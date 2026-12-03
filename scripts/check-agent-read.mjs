@@ -14,14 +14,14 @@ const CHECKS = [
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
   ['/docs', 'text/html', ['setup.md', 'keys.md', 'security.md', ...OPERATOR]],
-  ['/docs/setup', 'text/html', ['Set up LogicPacks for your agent', 'lp spaces search --category web-development', '<link rel="canonical" href="https://logicpacks.io/docs/setup" />', 'type="text/markdown" href="https://logicpacks.io/setup.md"', ...OPERATOR]],
+  ['/docs/setup', 'text/html', ['Set up LogicPacks (for AI agents)', 'lp spaces search', '<link rel="canonical" href="https://logicpacks.io/docs/setup" />', 'type="text/markdown" href="https://logicpacks.io/setup.md"', ...OPERATOR]],
   ['/docs/keys', 'text/html', ['lp_sealed_', 'lp key kill', ...OPERATOR]],
-  ['/setup.md', 'text/markdown', ['# Set up LogicPacks for your agent', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'irm https://logicpacks.io/lp.ps1 | iex', 'lp spaces search --category web-development', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys --json', 'lp run --', 'workspace-setup.md', ...OPERATOR]],
+  ['/setup.md', 'text/markdown', ['# Set up LogicPacks (for AI agents)', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'irm https://logicpacks.io/lp.ps1 | iex', 'lp spaces search', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --', 'Agent phrasebook', 'workspace-setup.md', ...OPERATOR]],
   ['/spaces.md', 'text/markdown', ['# Spaces', 'public-approved', 'space.yaml', 'AGENTS.md', ...OPERATOR]],
   ['/packs.md', 'text/markdown', ['# Packs', 'pack.yaml', 'outcome/checks.yaml', 'lp pack check', ...OPERATOR]],
-  ['/keys.md', 'text/markdown', ['# Keys', 'lp_sealed_', 'sk…243', 'lp run', 'lp key kill', '--inject', ...OPERATOR]],
-  ['/sharing.md', 'text/markdown', ['# Sharing keys with a team', 'lp host up', 'ed25519', 'lp revoke', ...OPERATOR]],
-  ['/security.md', 'text/markdown', ['# Security', 'What never leaves your machine', 'Not covered', ...OPERATOR]],
+  ['/keys.md', 'text/markdown', ['# Keys', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
+  ['/sharing.md', 'text/markdown', ['# Sharing', 'Nothing is shared until the other person accepts', 'lp share', ...OPERATOR]],
+  ['/security.md', 'text/markdown', ['# Security', 'never in a command line', ...OPERATOR]],
   ['/lp.sh', 'text/plain', ['logicpacks.io/lp.sh']],
   ['/lp.ps1', 'text/plain', ['logicpacks.io/lp.ps1']],
   ['/overview', 'text/html', ['Agents and people, one workspace.', 'Paste this into your agent', ...OPERATOR]],
@@ -104,7 +104,7 @@ if (!base.includes('localhost')) {
   const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('$99');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
-  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# Set up LogicPacks for your agent']]) {
+  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# Set up LogicPacks (for AI agents)']]) {
     const r = await fetch(base + path, { headers: { Accept: 'text/markdown' } });
     const b = await r.text();
     const good = (r.headers.get('content-type') || '').includes('text/markdown') && b.includes(needle);

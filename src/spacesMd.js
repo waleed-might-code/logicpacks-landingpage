@@ -8,7 +8,8 @@ import { COMING, DOCS, LIVE, LP_PS1, LP_SH, RELEASE_NAME, SPACES, TELL_AGENT, TE
 
 const u = (p) => `${SITE_URL}${p}`;
 const st = (k) => (LIVE[k] ? 'live' : COMING.toLowerCase());
-const allComing = !Object.values(LIVE).some(Boolean);
+// The release is usable once lp installs from the site; until then pages carry the banner.
+const allComing = !LIVE.cli;
 
 export const SPACES_DESCRIPTION =
   'LogicPacks is the domain knowledge layer for AI agents: tested outcomes, not prompts. Spaces (Git repositories filed by category) hold packs, each a spec, reusable code and outcome checks an agent runs to prove the job is done. Keys stay in a local vault and are swapped in by a local proxy, so agents and teammates use them without seeing them. Developed by TechRealm, operated by Al Jash Trading, Abu Dhabi.';

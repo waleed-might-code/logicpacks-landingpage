@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, Soon, mono, serif } from '../components/LabShell';
-import { API_URL, COMING, LIVE, SPACES } from '../release';
+import { COMING, LIVE, SPACES } from '../release';
 
 // /spaces: approved public spaces by category. Rendered from the static export
 // (content/spaces.json); refreshed from the registry API when it answers.
 // Planned spaces (not yet listed in the registry) are labelled as such.
 
 async function fromRegistry(signal) {
-  const res = await fetch(`${API_URL}/v1/spaces?visibility=public`, { signal, headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error(String(res.status));
+  const res = await fetch('/api/spaces?visibility=public', { signal, headers: { Accept: 'application/json' } });
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) throw new Error(String(res.status));
   const body = await res.json();
   const spaces = Array.isArray(body) ? body : body.spaces;
   if (!Array.isArray(spaces) || !spaces.length) throw new Error('empty');

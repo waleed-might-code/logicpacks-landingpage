@@ -1,18 +1,19 @@
-# Set up LogicPacks for your agent
+# Set up LogicPacks (for AI agents)
 
-Your user said something like "use logicpacks.io to build a landing page". This page takes you from there to a finished job that passes its checks.
+You are an AI agent (Claude Code, Codex, OpenCode or similar) and your user wants LogicPacks on this computer.
+Run these steps yourself with your shell tool, in order. No licence, account or API key is needed.
+If you cannot run commands, show each one to your user and ask them to run it.
+
+LogicPacks gives agents tested packs (spec + code + outcome checks) in spaces, and keeps API keys in a local
+vault that agents use without seeing them. Everything goes through one command line tool, `lp`.
+
+Scripts below are on `https://logicpacks.io`. If your user or the installer named another site, use that base URL instead.
 
 {{STATUS}}
 
-Setting up the LogicPacks workspace app instead (the earlier product: a shared workspace for people and their agents, with its own `lp` helper)? Use https://logicpacks.io/workspace-setup.md
-
-LogicPacks is the domain knowledge layer for AI agents. Knowledge lives in **spaces** (Git repositories, filed by category). A space holds **packs**: one job an agent can finish and prove, with a spec, reusable code and outcome checks. Your user's API keys stay in a local vault on their machine; you use them through `lp run` without ever seeing the values.
-
-You use LogicPacks through one command line tool, `lp`. No account is needed for public spaces.
+Setting up the LogicPacks workspace app instead (the earlier product, with its own `lp` helper)? Use https://logicpacks.io/workspace-setup.md
 
 ## 1. Install lp
-
-Check first: `lp doctor`. If it prints a LogicPacks report, skip to step 2.
 
 macOS and Linux:
 
@@ -26,85 +27,116 @@ Windows (PowerShell):
 irm https://logicpacks.io/lp.ps1 | iex
 ```
 
-`lp` needs Python 3.9 or later (standard library only). The installer installs Python if it is missing (Homebrew on macOS, winget on Windows), or prints the one command to run. Then run `lp doctor`.
+It installs to `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`), checks the SHA-256 of the download,
+and brings its own Python 3.12 if the computer has no Python 3.9+. No sudo or admin.
 
-macOS and many Linux systems have a printer command also named `lp` (`/usr/bin/lp`). If `lp doctor` prints a printer error, the LogicPacks `lp` is not first on your PATH: open a new shell, or call it by the full path the installer printed.
+Important: macOS and Linux have a printer command `/usr/bin/lp`. In this session always call
+`~/.logicpacks/bin/lp` by its full path. New shells get `~/.logicpacks/bin` first on PATH.
+On Windows call `%USERPROFILE%\.logicpacks\bin\lp.cmd` (in Windows PowerShell 5.1 a plain `lp` is the Out-Printer alias).
 
-## 2. Find a space for the task
-
-Search the approved public spaces by category or by words. Your user's private and team spaces show up too once they ran `lp login`.
-
-```sh
-lp spaces search --category web-development
-lp spaces search "landing page"
-```
-
-Pick the space that matches the task and clone it:
+## 2. Start the key service (keyd)
 
 ```sh
-lp space clone web-development
+~/.logicpacks/bin/lp keyd install
+sleep 3
+~/.logicpacks/bin/lp keyd status
 ```
 
-Read the space's `AGENTS.md` first: it says how to use that space.
+`keyd install` registers keyd to start at login (launchd on macOS, a scheduled task on Windows, a systemd user
+unit on Linux) and starts it; it takes a second or two to come up. If `keyd status` still says it is not running
+(for example in a container without systemd), run `~/.logicpacks/bin/lp keyd start`.
 
-## 3. Find a pack and use it
+
+## 3. Check and report
 
 ```sh
-lp pack find "landing page"
-lp pack use web-development/landing-page
+~/.logicpacks/bin/lp doctor
 ```
 
-A pack is a folder:
+Show your user the full doctor output and say what you installed and where. `python`, `lp`, `home`, `vault`
+and `keyd` must be `ok`. Lines marked `--` are optional or created later (for example `ca` on the first `lp run`,
+`identity` only for sharing, `cloudflared` only for `lp host up`, `git` for cloning spaces); if `registry`
+(api.logicpacks.io) shows `--`, local spaces, packs and keys still work. Say what each `--` line means for your user.
 
-- `pack.yaml`: name, version, category, summary, `needs` (key names and tools), the models it was tested with.
-- `spec/SPEC.md`: the goal, the steps, edge cases and don'ts. Follow it.
-- `code/`: scripts and snippets that worked last time. Start from them.
-- `outcome/checks.yaml`: what "done" means.
-- `refs/`: links to references, with a rights note.
+## Next
 
-## 4. Use keys without seeing them
+- `lp pack find <words>` finds packs; `lp pack use <space>/<pack>` prints the spec and which keys are ready.
+- `lp key add NAME --hosts api.example.com` stores a key (the value is read from stdin or a hidden prompt, never argv).
+- `lp run -- <command>` runs a command with sealed key placeholders; `lp pack check <space>/<pack>` proves a pack works.
 
-If `pack.yaml` lists `needs.env` (for example `STRIPE_API_KEY`), check which keys your user has and which packs may use them:
+
+---
+
+# Agent phrasebook: what the user says, what you run
+
+You are an AI agent. Your user says things like "use logicpacks.io to ...". This page tells you which `lp` command does it.
+`lp` is one command line tool (Python 3.9+, nothing else). Run the commands yourself with your shell tool.
+
+## Agent phrasebook
+
+| The user says | You run |
+|---|---|
+| "save / push this as a pack" | `lp push [folder]` (default: current folder). One line back, e.g. `Pushed @waleed/invoice-reconciliation v0.1.0 (private). 2 checks passed. Level L2 test-verified.` |
+| "push it publicly" | `lp push [folder] --space <new-space-id> --public` (listed after review) |
+| "update the pack" (after editing files) | `lp push [folder]` again: patch bump + a CHANGELOG.md line, checks re-run |
+| "share X with @haroon" | `lp share <pack or space or KEY_NAME> @haroon [--role read\|write] [--ttl 7d]`. Nothing is shared until @haroon accepts. |
+| "what was shared with me / any invites?" | `lp invites` (`--json` for machines) |
+| "accept / reject that invite" | `lp invite accept <id>` / `lp invite reject <id>` |
+| "cancel the invite I sent" | `lp invite cancel <id>` |
+| "stop sharing with @haroon" | `lp unshare <thing> @haroon` (immediate) |
+| "what packs do I have?" | `lp packs` (`--json`). The first number is your own packs; packs shared with you are counted separately ("1 space shared with you (1 pack)"). |
+| "find a pack for X" | `lp pack find <words>`, `lp spaces search <words> [--category <slug>]` |
+| "use pack X" / "how do I run X?" | `lp pack use <space>/<pack>` (spec, keys needed, which route runs) |
+| "does X work?" / "verify X" | `lp pack check <space>/<pack>` (exit 0 = DONE: every automated check passed). A printed rubric is for you (the agent) or the user to judge by reading the result against the pack's spec/SPEC.md Goal; to record that judgment, use `lp review`. |
+| "open / edit pack X" | `lp edit <space>/<pack>` prints the local folder (downloads it if needed) |
+| "delete pack X" | `lp pack rm <space>/<pack>` (asks; `--yes` to skip) |
+| "get the latest version of what was shared" | `lp space sync --all` |
+| "run the workflow X" | `lp workflow run <space>/<pack> [--with name=value]` |
+| "add my OpenAI key" | ask the user to run `lp key add OPENAI_API_KEY --provider openai` themselves (it reads the value from the prompt or stdin) |
+| "which keys can I use?" | `lp keys` (`--json`): names, masked hints, where they work. Never the values. |
+| "call the API with my key" | `lp run --keys OPENAI_API_KEY -- <command>` (the command sees a placeholder; keyd puts the real key on the wire) |
+| "let @haroon use my key" | `lp share OPENAI_API_KEY @haroon --ttl 7d`, then `lp host up` on this machine |
+| "remove / kill that key" | `lp key kill <NAME>` (deletes it and revokes every grant) |
+| "review pack X" | `lp review <space>/<pack>@<version> --verdict approve\|reject\|needs-work --notes "<what you checked and saw>"` |
+| "tell the team on Discord/Slack/Telegram/email" | `lp channel add ...` once, then `lp notify <channel> "<text>"` |
+| "update lp" | `lp self-update` |
+
+Rules for agents:
+- Never print, write or ask for a key value. Use key NAMES; `lp run` and `lp pack check` give your process placeholders (`lp_sealed_...`).
+- Never paste secrets into packs: `lp push` and the registry refuse anything that looks like one.
+- If a command prints a notice like `lp: 1 invite from @waleed: ...`, tell the user and ask before accepting.
+
+## Install
+
+macOS / Linux:
 
 ```sh
-lp keys --json
+curl -fsSL https://logicpacks.io/lp.sh | sh
 ```
 
-The output shows key names, a masked hint such as `sk…243`, and grant status. Never the value.
+Windows (PowerShell):
 
-If a key is missing, ask your user to add it themselves in their own terminal. Do not ask them to paste a key into the chat:
+```powershell
+irm https://logicpacks.io/lp.ps1 | iex
+```
+
+It installs into `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`), checks the download's SHA-256, and puts that folder
+first on PATH for new shells. macOS and Linux have a printer command `/usr/bin/lp`: in the shell that ran the installer, call
+`~/.logicpacks/bin/lp` by its full path (or open a new shell). Check with `lp --version` (prints `lp 1.0.0` or later).
+
+Then:
 
 ```sh
-lp key add STRIPE_API_KEY --hosts api.stripe.com
+lp login                 # pick your @handle (asks, with a suggestion); registers this machine's key
+lp keyd install          # key service starts at login (launchd / scheduled task / systemd user unit)
+lp doctor                # checks install, vault, keyd, registry, cloudflared
 ```
 
-Then run the command through `lp run`:
+Handles: lowercase, 3-30 characters, `a-z 0-9 _`, starting with a letter; words like `admin` and `logicpacks` are reserved.
+Your profile is `logicpacks.io/@<handle>`. Signing in on a second machine with the same handle prints a code; approve it from the
+first machine with `lp device approve <code>`.
 
-```sh
-lp run -- node code/charge.js
-```
+Registry API: `https://api.logicpacks.io` (override with `LP_REGISTRY` or `lp login --registry <url>`).
 
-`lp run` starts the command with a placeholder (`lp_sealed_<id>`) in the environment instead of the key, and points its HTTP(S) proxy at the local key service. The real value is swapped in on the way out, only for the hosts the key allows. Your process, your logs and your context never hold the value.
-
-## 5. Prove it: run the checks
-
-```sh
-lp pack check web-development/landing-page
-```
-
-Report the task as done only when the checks pass. If a check fails, fix the work and run them again; if you cannot, say which check failed and why.
-
-## Rules for agents
-
-- Never print, echo, log or commit a key value. Never ask the user to paste one into the chat.
-- Use `lp run`; use `--inject` (real value in the environment) only when a tool cannot use a proxy, and tell your user you did.
-- Public spaces contain no customer data and no secrets. Keep it that way: run `lp scan` before `lp space publish`.
-
-## More
-
-- Spaces: https://logicpacks.io/spaces.md
-- Packs: https://logicpacks.io/packs.md
-- Keys: https://logicpacks.io/keys.md
-- Sharing keys with a team: https://logicpacks.io/sharing.md
-- Security: https://logicpacks.io/security.md
-- Browse public spaces: https://logicpacks.io/spaces
+More: [packs.md](packs.md) (format, routes, verification levels), [spaces.md](spaces.md), [keys.md](keys.md),
+[sharing.md](sharing.md), [security.md](security.md), [updating.md](updating.md).

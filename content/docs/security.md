@@ -1,31 +1,22 @@
 # Security
 
-{{STATUS}}
+What lp promises: a key VALUE is never in a command line, a log, the registry, a ticket, git, or a markdown file.
 
-## What never leaves your machine
-
-- **Key values.** They live only in your local vault (or the team host you chose). They are swapped into requests by your own keyd, on your machine.
-- They are not sent to the LogicPacks registry, not written into any space or pack, not put in logs, and not put in run tickets.
-
-## What the registry (api.logicpacks.io) stores
-
-- Spaces you publish or share: their index entry (id, title, category, visibility, members) and pack index.
-- Key **metadata**: name, masked hint (`sk…243`), provider, owner, host id, created date, grants, revocations.
-- Signed run tickets, valid for 15 minutes at most.
-
-The registry rejects any request body that looks like a secret, and that rule is tested.
-
-## Safeguards
-
-- keyd listens on 127.0.0.1 only. Its TLS certificate is generated on your machine and trusted only by the command `lp run` started.
-- Each key has a policy: which hosts it may be sent to, which packs may use it, and a rate. A placeholder sent to any other host is not swapped.
-- Policy changes are signed by the owner's local key.
-- `lp scan` (a secret scanner) runs before every `lp space publish`; public spaces are reviewed before listing.
-- `lp revoke` is immediate on the owner's machine; `lp key kill` deletes and revokes everything.
-
-## Not covered
-
-- A command you run with `lp run` can still misuse a key against the hosts it is allowed to reach. Limit hosts and packs per key.
-- `--inject` mode puts the real value in the command's environment. Use it only when a tool cannot use a proxy.
-- If your machine itself is compromised, the vault on it is too.
-- Shared keys depend on the owner's machine (or team host) being on.
+- **Vault.** Values are encrypted on disk (`~/.logicpacks/vault.bin`: HKDF-SHA256 keys, HMAC-SHA256 keystream, encrypt-then-MAC).
+  The master key is in the OS keychain (macOS Keychain, Windows DPAPI, libsecret on Linux; a 0600 file only when none exists).
+  `keys.json` holds names, masked hints, hosts and packs only.
+- **Input.** `lp key add` reads from a hidden prompt or stdin, never from arguments.
+- **Use.** Programs get `lp_sealed_*` placeholders. keyd (127.0.0.1 only) swaps them only for hosts the key allows, and only for
+  sessions that `lp run` opened; responses are scrubbed (raw, URL-encoded and base64 forms). Control calls need a secret from
+  `~/.logicpacks/keyd.json` (0600).
+- **Scanning.** `lp scan` (and the pre-commit hook, `lp push`, `lp pack lint`) refuse secret-looking values. The registry scans every
+  request body and query with the same rules and answers 422 on a hit. Values are shown masked (`sk-…f3Q`).
+- **Identity.** `lp login` makes an Ed25519 key per machine (sealed in the vault); every registry request is signed
+  (method, path, time, body hash; 5 minute window). Reviews and key invites are signed with it too.
+- **Teammates.** A shared key is used through the owner's keyd only. The registry issues signed tickets (15 minutes at most); the
+  owner's keyd checks signature, expiry, revocations, its own grant record, hosts, packs and rate before injecting.
+  Revoke, unshare and `lp key kill` take effect on the next request.
+- **Registry.** Stores handles, public keys, space/pack metadata, pack files you push (secret-scanned), invites, grants and
+  masked key metadata. Never values. Logs hold method, path, status and time only.
+- **Known limits.** `--inject` exposes real values to the child process (logged and flagged). A teammate's request content is
+  visible to the owner's keyd while it is forwarded. Anyone with your OS account can use your keys through keyd.

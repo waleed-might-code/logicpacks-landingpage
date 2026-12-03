@@ -1,38 +1,53 @@
 # Spaces
 
-{{STATUS}}
+A space is a folder of packs (a Git repo when you want one) with a `space.yaml`. Format: [packs.md](packs.md).
 
-A **space** is a Git repository of know-how for one domain. It is private by default.
+## The easy way: lp push
 
-## What a space has
+`lp push [folder]` needs no setup. If the folder has no `pack.yaml`, lp writes one (name from the folder, summary from the
+README, key NAMES it finds in the code, checks it can infer: `npm test`, `python -m unittest`, compile checks, files present).
+It then scans for secrets (stops on any), lints, runs the checks, records the result, and pushes to your default private
+space `<handle>-packs` (shown as `@handle/packs`). `--space <id>` pushes to another space you own or can write to;
+`--public` asks for public listing, which an admin approves first.
 
-- A **category**, so agents can find it (for example `web-development`, `cloud-devops`, `integrations`).
-- A **visibility**: `private` (default), `team` (named people or a team), or `public-approved` (reviewed by us, then listed for everyone).
-- **Members**, for private and team spaces.
-- **Packs**: one folder per job. See https://logicpacks.io/packs.md
-- An **env manifest**: the NAMES of the keys its packs need, and which packs use them. Never the values.
+Pushing again after changes bumps the patch version and adds a `CHANGELOG.md` line listing the changed files.
 
-## Files at the root
+Your copy lives in `~/.logicpacks/spaces/<space-id>/`. `lp packs` shows counts; `lp edit <space>/<pack>` prints a pack's folder.
 
-```text
-space.yaml   id, title, category, visibility, owner, env: [key names + which packs use them]
-README.md    for people
-AGENTS.md    for agents: how to use this space
-<pack>/      one folder per pack
-```
+## Visibility
 
-## Commands
+| visibility | who sees it |
+|---|---|
+| `private` (default) | you, and people who accepted an invite (space or single pack) |
+| `team` | same as private, meant for spaces shared with a team |
+| `public-approved` | everyone, after an admin approves it (`public-pending` until then) |
+
+Private packs never show in anyone else's `lp spaces search` or `lp pack find`.
+
+## Finding and getting packs
 
 ```sh
-lp spaces search --category web-development   # approved public spaces in a category, plus yours
-lp spaces search "landing page"               # by words
-lp space clone web-development                # clone a space you can read
-lp space init my-space --category integrations  # start a private space
-lp space publish                               # push; runs lp scan first
+lp spaces search invoice --category data   # spaces you can see (public + shared with you)
+lp spaces categories
+lp pack find reconcile
+lp pack use waleed-packs/invoice-reconciliation   # downloads it if needed, shows spec, needs, route
+lp pack check waleed-packs/invoice-reconciliation # runs its checks here
 ```
 
-## Public spaces
+## Keeping current
 
-A space is listed publicly only after review. Public spaces never contain secrets, customer data or third-party material we have no rights to. Reading them needs no account.
+- `lp space sync --all`: spaces shared with you are downloaded again when the owner pushed a newer version. A file you changed
+  locally is never overwritten: sync stops and names it. Git spaces: fast-forward only; on divergence lp rebases if that is clean,
+  otherwise it aborts and leaves your work alone.
+- `lp status`: per space, ahead/behind, uncommitted packs, lint and scan state.
+- `lp docs build`: rewrites the part of README.md / AGENTS.md between `<!-- lp:generated:start -->` and
+  `<!-- lp:generated:end -->` (pack index, check status, levels). Text outside the markers is yours. Spaces with git get a
+  pre-commit hook that runs it, plus lint and `lp scan --staged`.
+- `lp pack bump <pack> patch|minor|major -m "<what changed>"`, `lp pack diff <space>/<pack>@0.1.0..0.1.1`.
+- Contributors without write access: `lp pack propose <pack> -m "..."` (a GitHub PR when the space has a GitHub remote,
+  otherwise a registry proposal); the owner runs `lp review proposals` and `lp accept <id>`.
 
-Browse them: https://logicpacks.io/spaces
+## Git spaces (optional)
+
+`lp space init <dir> --id <id> --category <slug> --owner <handle>`, `lp space clone <git-url>`, `lp space publish <dir>`
+(sends metadata only: names, summaries, check status, never file contents or key values).

@@ -11,7 +11,7 @@ export const COMING = 'Coming in this release';
 export const LIVE = {
   cli: false, // lp CLI installs from /lp.sh and /lp.ps1
   keys: false, // local vault + keyd swap-in proxy + lp run
-  registry: false, // api.logicpacks.io spaces index
+  registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
   publicSpaces: false, // public-approved spaces listed in the registry
   sharing: false, // lp share / lp host up over Cloudflare tunnels
   revoke: false, // lp revoke / lp key kill

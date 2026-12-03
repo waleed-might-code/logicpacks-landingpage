@@ -1,30 +1,223 @@
-# Packs
+# Packs and spaces: the format
 
-{{STATUS}}
+A **space** is a Git repo (private by default). A **pack** is a folder in a space: one job an agent can finish and prove.
+A **workflow** is a pack whose `workflow.yaml` chains other packs.
+`lp pack lint` is the validator; this page and `lp pack lint` describe the same format.
 
-A **pack** is one job an agent can finish and prove. It is a folder inside a space.
+Run lp from the installed CLI (`lp ...`) or, from a checkout of logicpacks-spaces, `python3 -m lp ...`.
+Python 3.9+ and nothing else.
 
-```text
-<pack>/pack.yaml          name, version, category, summary, needs: {env: [NAMES], tools: [...]}, tested_with: [models], license/rights
-<pack>/spec/SPEC.md       goal, steps, edge cases, don'ts (distilled)
-<pack>/spec/source.md     the conversation or notes it came from (redacted: no secrets, no customer data)
-<pack>/code/              reusable scripts and snippets
-<pack>/outcome/checks.yaml + fixtures/   what "done" means: command checks, assertions, an optional rubric
-<pack>/refs/              links to media and references (URLs and a rights note), never large binaries
+## Space layout
+
+```
+space.yaml      id, title, category, visibility, owner, env
+README.md       for people
+AGENTS.md       how an agent uses this space (lp space init writes a template)
+<pack>/         any folder (any depth) that holds a pack.yaml is a pack
 ```
 
-## Spec, code, tested outcome
+`space.yaml`:
 
-- **Spec**: the conversation in which a person explained the job, distilled into steps and edge cases an agent can follow.
-- **Code**: what did the work last time, so the next agent starts from what worked.
-- **Tested outcome**: checks the agent runs itself. Done means the checks pass, not that the agent says so.
+```yaml
+id: web-development            # lowercase slug: a-z 0-9 -
+title: Web development
+category: web-development      # lowercase slug
+visibility: private            # private | team | public-approved
+owner: waleed
+description: optional one line
+env:                           # key NAMES only, never values
+  - name: OPENAI_API_KEY       # UPPER_SNAKE
+    packs: [hero-section]      # packs that use it
+    provider: openai           # optional
+```
+
+`public-approved` in a file is only a request: the registry lists a space publicly only after review.
+
+## Pack layout
+
+```
+<pack>/pack.yaml            required
+<pack>/spec/SPEC.md         required, headings: Goal, Steps, Edge cases, Don'ts
+<pack>/spec/source.md       required, the redacted original conversation/notes (no secrets, no customer data)
+<pack>/code/                optional (warning if missing), reusable scripts/snippets
+<pack>/outcome/checks.yaml  required, what "done" means
+<pack>/outcome/fixtures/    optional
+<pack>/refs/                optional; refs/refs.yaml lists links + rights notes, never big binaries
+<pack>/workflow.yaml        optional; makes the pack a workflow (below)
+<pack>/CHANGELOG.md         written by lp push / lp pack bump
+<pack>/outcome/results.json written by lp pack check (runs, levels)
+<pack>/outcome/reviews/     signed human reviews (lp review)
+```
+
+`pack.yaml`:
+
+```yaml
+name: hero-section             # slug, must equal the folder name
+version: 1.0.0                 # 1.0 or 1.0.0 (+ optional -suffix)
+category: web-development
+summary: Build a full-screen hero with a motion background   # max 280 chars
+needs: {env: [OPENAI_API_KEY], tools: [node, ffmpeg]}        # both lists required, [] when none
+tested_with: [claude-opus-4, gpt-5]                          # non-empty
+license: proprietary           # license and/or rights (at least one)
+rights: NovaMotion originals are ours; third-party references private only
+```
+
+Every `needs.env` name must be declared in `space.yaml` `env` (error), and that entry should list the pack (warning).
+
+`spec/SPEC.md` needs these headings (any level, case-insensitive): `## Goal`, `## Steps`, `## Edge cases`, `## Don'ts`
+("Donts", "Do not", "Never" also accepted for the last; "Gotchas" for Edge cases).
+
+`outcome/checks.yaml`:
+
+```yaml
+checks:
+  - name: builds               # unique
+    run: npm run build         # shell command, run in the pack folder
+    expect_exit: 0             # default 0
+    expect_stdout: "built"     # optional substring of stdout
+    expect_regex: "^ok$"       # optional regex (multiline) on stdout
+    timeout: 120               # seconds, 1..3600, default 120
+rubric:                        # optional; read by the agent/person, not executed
+  - The hero fills the viewport on 390px and 1440px.
+```
+
+Checks get `LP_PACK_DIR` and `LP_PACK` in their env. When the pack needs keys and keyd is set up, `lp pack check` runs them like
+`lp run` does: key NAMES hold `lp_sealed_*` placeholders and HTTPS goes through keyd (see keys.md).
+
+`refs/refs.yaml`:
+
+```yaml
+refs:
+  - url: https://motionsites.waleeds.world/v/hero-12.mp4
+    rights: NovaMotion original (ours)
+    note: optional
+```
+
+## Workflows
+
+A workflow is a normal pack (pack.yaml, spec, checks) plus `workflow.yaml`:
+
+```yaml
+steps:
+  - id: title                              # short slug, unique (default step1, step2, ...)
+    use: launch-skills/make-title@1.0.0    # <space>/<pack>@<version>, version pin required
+    with: {topic: "${{ inputs.topic }}"}   # inputs -> env LP_IN_TOPIC for run + checks
+    run: python3 code/make.py              # optional command, run in that pack's folder via lp run
+    outputs: [TITLE]                       # names the step must write to $LP_OUTPUTS as NAME=value lines
+    timeout: 600                           # optional, seconds for run
+  - id: page
+    use: web-development/hero-section@1.0.0
+    with:
+      heading: "${{ steps.title.outputs.TITLE }}"   # only earlier steps' declared outputs
+```
+
+`lp pack lint` checks: steps non-empty, `use` pinned, ids unique, references only to earlier steps and declared outputs,
+and, when the used pack is present locally (same space or cloned), that its version equals the pin.
+Missing used packs are a warning (clone the space).
+
+`lp workflow run <space>/<pack> [--with topic=rocket]` runs the steps in order. For each step: run `run` (if set) with the
+pack's keys as placeholders, then that pack's `outcome/checks.yaml`; all must pass, and every declared output must be written,
+before the next step starts. It stops at the first failure and prints which step and why. At the end it runs the workflow
+pack's own checks (they see each output as `LP_OUT_<STEP>_<NAME>`). Each run is saved to `~/.logicpacks/runs/<id>.json`;
+`lp runs` lists them. Exit code 0 only when everything passed.
+
+## Routes (free first)
+
+A pack can say how it runs, in order of preference. `lp pack use`, `lp pack check` and `lp run --pack` pick the **first route
+whose needs are met** on this machine; `--route <id>` forces one. Put free routes first (lint warns otherwise).
+
+```yaml
+routes:
+  - id: codex                    # slug, unique
+    needs: {tools: [codex]}      # tools on PATH
+    run: codex exec "follow spec/SPEC.md"
+    cost: subscription           # free | subscription | local | paid
+  - id: local
+    needs: {machine: gpu-box}    # machines declared with `lp machine add gpu-box`
+    cost: local
+  - id: api
+    needs: {env: [OPENAI_API_KEY]}   # key NAMES: in your vault or an active grant; must also be in pack needs.env
+    run: python3 code/make.py
+    cost: paid
+```
+
+The route is passed to `run` and checks as `LP_ROUTE`, recorded with the check result, and shown by `lp keys` and the
+overlay ("runs free via codex; api route needs key OPENAI_API_KEY"). A pack with `needs.env` but no routes gets a warning.
+
+## Verification levels
+
+Every pack version has a level. lp computes it; a `verification:` value written in pack.yaml is ignored.
+
+| level | name | how a pack gets it |
+|---|---|---|
+| L0 | catalogued | listed, never run |
+| L1 | executed | `lp pack check` ran, but not every check passed |
+| L2 | test-verified | `lp pack check` passed all its independent checks (`outcome/checks.yaml`) |
+| L3 | human-verified | L2 plus at least one signed `approve` from someone other than the author, with real notes |
+| L4 | reproducible | L3 plus passing runs on at least 3 different inputs and 2 different environments |
+
+- `lp pack check` records each run in `outcome/results.json`: pass/fail, route, compute seconds, environment fingerprint
+  (OS, CPU, Python, machine), inputs fingerprint (`--input NAME=value`, passed as `LP_IN_NAME`), plus history.
+- `lp review queue` lists packs at L2 waiting for a person. `lp review <space>/<pack>@<version> --verdict approve|reject|needs-work
+  --notes "<what you checked and what you saw>" [--evidence <file or URL>]` writes a signed `outcome/reviews/<ver>-<handle>-<time>.yaml`
+  and sends it to the registry. Notes need 30+ characters and 5+ different words; `approve` needs passing checks for that version.
+  The author's own approval is saved but does not count.
+- Registry stats (`GET https://api.logicpacks.io/v1/stats`): `packs` (coverage), `unique_outcomes` (distinct `outcome_id`;
+  a pack without one counts alone), `levels` (packs per level), `unique_outcomes_by_level`, and the public headline
+  `headline.verified_outcomes_L2plus` with `headline.human_verified_L3plus` next to it. L3 in stats needs a registry-recorded
+  approve by someone other than the space owner.
+
+## Evidence
+
+Optional pack.yaml fields that say what the pack proves. Lint warns when the main ones are missing and never fails on them
+(an L0 pack can be catalogued without them), except a malformed `outcome_id`.
+
+```yaml
+outcome: A placed test order on the store, with order number      # the result, in one line
+outcome_id: store-place-order        # slug shared by every variant of the same outcome (431 store packs, one outcome)
+inputs: [store URL, product, test card]
+tools: [playwright]
+compute: laptop, ~2 min
+domain_knowledge: Shopify checkout flow; COD vs card
+verification: L2                     # computed by lp; ignored if written
+evidence: outcome/fixtures/order-1234.png
+reliability: computed                # ok/total from run history (outcome/results.json)
+cost: measured                       # compute seconds per run are recorded; API spend when known
+compatibility: [macos, windows]
+```
+
+## Publishing in one step
+
+`lp push [folder]` (see spaces.md) writes a pack.yaml if there is none, scans, lints, checks, bumps, commits and uploads.
+`lp pack bump <pack> patch|minor|major -m "..."` writes CHANGELOG.md and re-runs checks; `lp pack diff <space>/<pack>@a..b`
+shows what changed; `lp pack propose <pack> -m "..."` sends a change to a space you can't write to.
+
+## Rules lint enforces everywhere
+
+- No file over 1 MB (keep big media on the host, link it in refs/).
+- No secret values (`lp scan` rules). Env holds NAMES; values live in the vault (`lp key add`).
+- Errors fail lint (exit 1); warnings don't.
 
 ## Commands
 
-```sh
-lp pack find "invoice"                       # search packs in the spaces you can read
-lp pack use integrations/stripe              # fetch the pack and show its spec and needs
-lp pack check integrations/stripe            # run outcome/checks.yaml and report pass or fail
+```bash
+lp space init space-web --id web-development --category web-development --owner waleed
+lp pack new hero-section --category web-development --dir space-web
+lp pack lint space-web            # whole space (or a pack folder); --json for machine output
+lp scan space-web                 # secret scan; exit 1 on findings, values shown masked (sk-…243)
+lp scan --install-hook space-web  # git pre-commit hook: lp scan --staged
+lp pack check web-development/hero-section    # run outcome checks; exit 0 = DONE
+lp pack find hero --category web-development  # local spaces + registry
+lp pack use web-development/hero-section      # spec + env NAMES + whether each key is ready
+lp workflow run launch-skills/launch-page --with topic=rocket
+lp push ./my-folder               # make it a pack if needed, check it, push to @handle/packs
+lp pack check web-development/hero-section --input file=a.csv   # vary inputs to reach L4
+lp review queue
+lp space publish space-web        # lint + scan, then send metadata (never files or values) to the registry
 ```
 
-If a pack needs keys (`needs.env`), run its code with `lp run -- <command>`. See https://logicpacks.io/keys.md
+Local spaces are found in `~/.logicpacks/spaces/` (where `lp space clone` puts them) and in any folder listed in
+`LP_SPACES_PATH` (os.pathsep-separated; a folder that is itself a space or contains spaces).
+
+`lp scan` false positive: add `lp-scan: allow` on that line. Placeholders (`lp_sealed_...`), `${VAR}`, `<your-key>`,
+`xxxx`, and UPPER_SNAKE names are never flagged.

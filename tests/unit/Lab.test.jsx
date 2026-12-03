@@ -125,9 +125,9 @@ describe('/docs', () => {
 
   it('renders setup with the full agent path', () => {
     renderAt('/docs/setup');
-    expect(screen.getByRole('heading', { level: 1, name: 'Set up LogicPacks for your agent' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Set up LogicPacks (for AI agents)' })).toBeInTheDocument();
     const md = docMarkdown('setup');
-    for (const s of [LP_SH, LP_PS1, 'lp spaces search --category', 'lp pack use', 'lp pack check', 'lp keys --json', 'lp run --']) expect(md).toContain(s);
+    for (const s of [LP_SH, LP_PS1, 'lp spaces search', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --']) expect(md).toContain(s);
     if (!LIVE.cli) expect(md).toContain('coming in this release');
     expect(md).not.toContain('{{STATUS}}');
   });

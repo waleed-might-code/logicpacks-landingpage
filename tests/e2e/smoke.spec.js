@@ -192,7 +192,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.getByRole('link', { name: /^keys\.md/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Keys' })).toBeVisible();
     await page.goto('/docs/setup');
-    await expect(page.getByRole('heading', { level: 1, name: 'Set up LogicPacks for your agent' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Set up LogicPacks (for AI agents)' })).toBeVisible();
     expect(errors).toEqual([]);
   });
 

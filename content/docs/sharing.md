@@ -1,28 +1,35 @@
-# Sharing keys with a team
+# Sharing
 
-{{STATUS}}
-
-A teammate can use your key without ever holding it.
-
-## How it works
-
-1. The key owner (or a team host machine) runs `lp host up`. This exposes the owner's keyd to the team through a Cloudflare tunnel.
-2. The owner grants the key: `lp share STRIPE_API_KEY --to alex --ttl 7d`.
-3. When Alex's `lp run` needs the key, Alex's keyd asks the registry (api.logicpacks.io) for a **run ticket**: signed (ed25519), short-lived (15 minutes at most), naming the key, the grantee, the space, the pack and the host.
-4. Alex's request goes through the owner's tunnel. The owner's keyd checks the ticket signature, its own local grant list and the key's policy, swaps in the real value, forwards the request upstream and returns the response.
-
-Alex never receives the value. The registry never receives it either: it only signs tickets.
-
-## Revoke and kill
+Everything is shared by invite. Nothing is shared until the other person accepts.
 
 ```sh
-lp grants                          # who can use what
-lp revoke STRIPE_API_KEY --from alex   # immediate on the owner's machine; the registry refuses new tickets
-lp key kill STRIPE_API_KEY         # delete the key and revoke every grant
+lp share invoice-reconciliation @haroon            # a pack (name or space/pack); role read (default) or --role write
+lp share waleed-packs @haroon --role write         # a whole space
+lp share OPENAI_API_KEY @haroon --ttl 7d           # a key (use only, never the value; see keys.md)
+lp share invoice-reconciliation @haroon --notify team-discord   # also post the invite to a channel
 ```
 
-Policy changes (allowed hosts, packs, rate) are signed by the owner's local key, so the registry cannot loosen them.
+The person invited sees a notice on their next `lp` command (`lp: 1 invite from @waleed: pack ... Run lp invites.`), then:
 
-## When the owner's machine is off
+```sh
+lp invites                      # incoming and sent (--json)
+lp invite accept i_0123456789   # packs/spaces are downloaded; key grants start now and last --ttl
+lp invite reject i_0123456789
+```
 
-Shared keys work while the machine holding them is on and `lp host up` is running. For always-on sharing, keep the keys on a team host machine.
+The sender can `lp invite cancel <id>` while it is pending. `lp unshare <thing> @haroon` removes access immediately
+(and cancels pending invites for it). A rejected or cancelled invite gives no access and can't be accepted later.
+
+Roles: `read` (see, download, run checks), `write` (also push to the space), `use` (keys only).
+
+## Notifications
+
+```sh
+printf %s "$WEBHOOK_URL" | lp key add TEAM_DISCORD_WEBHOOK --hosts discord.com
+lp channel add team-discord --type discord --key TEAM_DISCORD_WEBHOOK
+lp notify team-discord "invoice-reconciliation 0.1.1 is out"
+lp notify team-discord --run <workflow-run-id>
+```
+
+Types: `discord`, `slack` (webhook URL in the vault), `telegram` (`--chat-id`, bot token in the vault), `email` (Resend;
+`--to`, `--from`). Channel files hold names and key NAMES only.

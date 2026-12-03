@@ -31,12 +31,12 @@ const num = (...vals) => {
 const pos = (n) => (n != null && n > 0 ? Math.floor(n) : null);
 
 export function verifiedCount(stats) {
-  return pos(num(stats?.unique_verified_l2plus, stats?.outcomes_verified_unique, stats?.levels_unique?.L2plus, stats?.outcomes_verified));
+  return pos(num(stats?.headline?.verified_outcomes_L2plus, stats?.unique_verified_l2plus, stats?.outcomes_verified_unique, stats?.levels_unique?.L2plus, stats?.outcomes_verified));
 }
 
 // L3+ unique outcomes; shown beside the count only once nonzero.
 export function humanVerifiedCount(stats) {
-  return pos(num(stats?.unique_verified_l3plus, stats?.outcomes_human_verified_unique, stats?.levels_unique?.L3plus, stats?.outcomes_human_verified));
+  return pos(num(stats?.headline?.human_verified_L3plus, stats?.unique_verified_l3plus, stats?.outcomes_human_verified_unique, stats?.levels_unique?.L3plus, stats?.outcomes_human_verified));
 }
 
 // Breakdown of verified outcomes by source, as [[label, n]]: accepts
@@ -54,8 +54,10 @@ export function verifiedBySource(stats) {
     .sort((a, b) => b[1] - a[1]);
 }
 
+// Live from the registry through the same-origin proxy (functions/api/stats.js), so no CORS.
 export async function fetchLiveStats(signal) {
   if (!LIVE.registry) return null;
-  const res = await fetch(`${API_URL}/v1/stats`, { signal, headers: { Accept: 'application/json' } });
-  return res.ok ? res.json() : null;
+  const res = await fetch('/api/stats', { signal, headers: { Accept: 'application/json' } });
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) return null;
+  return res.json();
 }

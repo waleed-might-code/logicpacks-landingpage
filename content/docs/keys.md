@@ -1,40 +1,48 @@
 # Keys
 
-{{STATUS}}
+API keys live in a local encrypted vault. Agents and the programs they start never see a value: they get a placeholder
+(`lp_sealed_<20 hex>`) and the local key service (keyd) swaps it for the real value only on HTTPS requests to the hosts that key allows.
 
-Add a key once. Every agent and teammate you allow reuses it. Nobody sees it.
-
-## Where a key lives
-
-Only in a local vault on the owner's machine (or a team host machine they choose). The vault is an encrypted file; its master key is kept in the operating system's key store (the macOS keychain, Windows DPAPI, Linux libsecret, or a 0600 file with a warning where none exists).
-
-The LogicPacks server stores **metadata only**: the key's name, a masked hint (`sk…243`: the first 2 or 3 characters and the last 3), provider, owner, which host holds it, when it was created, who has a grant, and whether it is revoked. Never the value.
-
-## How a command uses a key it cannot see
-
-`lp keyd` is a small local service, listening on 127.0.0.1 only. `lp run -- <command>`:
-
-1. starts the command with placeholders (`lp_sealed_<id>`) in its environment instead of key values,
-2. points the command's `HTTPS_PROXY` and `HTTP_PROXY` at keyd, with a locally generated certificate trusted only by that command,
-3. keyd swaps each placeholder for the real value in headers, query or body on the way out, only to the hosts the key allows, and only for the packs it allows.
-
-The command, its logs and the agent's context only ever hold the placeholder.
-
-`--inject` puts the real value in the environment, for the rare tool that cannot use a proxy. It is logged and flagged; avoid it.
-
-## Commands
+## Add, list, remove
 
 ```sh
-lp key add STRIPE_API_KEY --provider stripe --hosts api.stripe.com   # value from a prompt or stdin, never the command line
-lp key ls                    # names and masked hints
-lp keys --json               # what an agent checks: key names, hints, which spaces and packs may use them, grant status
-lp run -- python code/sync.py
-lp key kill STRIPE_API_KEY   # delete it locally and revoke every grant
+lp key add OPENAI_API_KEY --provider openai          # prompts for the value (hidden); or pipe it on stdin
+printf %s "$VALUE" | lp key add MY_KEY --hosts api.example.com
+lp key ls                                            # names, masked hints (sk-…f3Q), hosts, packs
+lp key policy OPENAI_API_KEY --hosts api.openai.com --packs invoice-reconciliation --rate 60
+lp key kill OPENAI_API_KEY                           # deletes it and revokes every grant made from it
 ```
 
-## Rules for agents
+Known providers (`--provider openai`, `anthropic`, `groq`, `stripe`, `github`, `resend`, ...) fill in their API hosts.
+Without hosts a key can't be sent anywhere. The value is never a command argument: lp reads it from a hidden prompt or stdin.
 
-- Never ask a user to paste a key into the chat. Ask them to run `lp key add NAME` in their own terminal.
-- Never print the environment of a command started by `lp run`; it only holds placeholders, but treat it as secret anyway.
+## Use
 
-Sharing a key with a teammate: https://logicpacks.io/sharing.md
+```sh
+lp run --keys OPENAI_API_KEY -- python3 make.py    # env OPENAI_API_KEY=lp_sealed_...; HTTPS goes through keyd
+lp run --pack invoice-reconciliation               # keys = the pack's needs.env; runs its route's command
+lp keys --json                                     # overlay for agents: which keys each space/pack can use, masked
+```
+
+`lp run` sets `HTTPS_PROXY` to keyd and trusts a local CA for the child (Python, Node, curl, git, requests, AWS SDK, Deno).
+For an allowed host keyd decrypts the TLS, replaces the placeholder in the URL, headers and body, forwards the request, and
+replaces the value with the placeholder again in the response. Other hosts are passed through untouched.
+`--inject` puts real values in the env instead (last resort for tools that ignore proxies). It is logged and flagged.
+
+## keyd
+
+`lp keyd install` (start at login), `lp keyd start|stop|status`. It listens on 127.0.0.1 only: proxy port 7480, relay port 7481
+(`LP_KEYD_PORT`, `LP_RELAY_PORT`).
+
+## Letting a teammate use a key
+
+```sh
+lp share OPENAI_API_KEY @haroon --ttl 7d   # an invite; @haroon runs: lp invite accept <id>
+lp host up                                 # Cloudflare quick tunnel to your keyd relay; keep this machine on
+```
+
+@haroon then runs `lp run --keys OPENAI_API_KEY -- ...` like a local key. His keyd gets a signed ticket (valid 15 minutes at most)
+from the registry and sends the request through your tunnel; your keyd checks the ticket, the grant, the key's hosts, packs
+and rate, injects the value and forwards. The value never leaves your machine except to the allowed API host.
+`lp revoke OPENAI_API_KEY --from haroon` (or `lp unshare OPENAI_API_KEY @haroon`) stops it at once; `lp grants` lists grants;
+`lp host down` closes the tunnel. Needs `cloudflared` (mac: `brew install cloudflared`; Windows: `winget install Cloudflare.cloudflared`).
