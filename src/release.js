@@ -16,6 +16,32 @@ export const LIVE = {
   sharing: false, // lp share / lp host up over Cloudflare tunnels
   revoke: false, // lp revoke / lp key kill
   windows: false, // lp.ps1 tested on Windows
+  // The registry checklist on /learn (Waleed's positioning, 2026-12-03).
+  discovery: false, // open-source discovery: indexes MCP servers, Apify actors, Trigger.dev jobs, ...
+  outcomeSearch: false, // natural-language search by outcome
+  measured: false, // reliability and execution cost measured per pack
+  sandboxes: false, // on-demand sandboxes to run packs
+  verification: false, // independent outcome verification (3 of 3 in a sandbox)
+  access: false, // MCP server + HTTP API + CLI for any agent
+  handles: false, // plain-sentence use, @handles, profiles at /@handle, invites (accept/reject)
+  review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
+  compute: false, // lp machine: compute layer (until Waleed confirms it shipped)
+};
+
+// "No registry combines all of these at scale." Each item is live or coming per LIVE.
+export const REGISTRY_CHECKLIST = [
+  ['discovery', 'Open-source discovery'],
+  ['outcomeSearch', 'Search by outcome, in plain language'],
+  ['cli', 'Tested, executable workflows'],
+  ['measured', 'Measured reliability and execution cost'],
+  ['sandboxes', 'On-demand sandboxes'],
+  ['verification', 'Independent outcome verification'],
+  ['access', 'MCP, API and CLI access for any agent'],
+];
+
+export const COMPUTE = {
+  targets: ['Vast spot GPUs', 'our homelab', 'Android emulators', 'VPS sandboxes'],
+  images: ['Chrome', 'Blender', 'DaVinci Resolve', 'ComfyUI', 'media tools', 'Android'],
 };
 
 export const isLive = (k) => !!LIVE[k];
@@ -29,11 +55,29 @@ export const LP_PS1 = `irm ${SITE}/lp.ps1 | iex`;
 
 // What a user types into any agent. The agent reads setup.md and does the rest.
 export const TELL_AGENT = 'use logicpacks.io to';
+// Each task maps to a real or planned space (space/pack in the comment).
 export const TELL_EXAMPLES = [
-  'build a landing page for my app',
-  'deploy this folder to Cloudflare Pages',
-  'call the Stripe API with my key',
-  'scrape these product pages every morning',
+  'build a landing page', // web-development
+  'deploy my site to Cloudflare', // cloudflare (planned public)
+  'crop a reel to 9:16', // video-editing/vertical-crop-9x16
+  'add a motion background', // web-development/motion-background
+  'place an order on a Shopify store', // ordering-web/shopify
+  'run a cold email campaign', // email-marketing/cold-outreach-campaign
+  'spin up a server', // vps-hosting
+  'scrape product pages every morning', // scraping-automation (planned public)
+  'level the audio on my video', // video-editing/loudness-master
+  'call the Stripe API with my key', // integrations (planned public)
+  'push this as a pack', // lp push (coming, handles)
+  'share it with @haroon', // invites (coming, handles)
+];
+
+// How people use it: plain sentences to their agent (the commands live in /docs).
+export const SAY = [
+  'use logicpacks.io to push this',
+  'edit my pack',
+  'how many packs do I have?',
+  'share this with @haroon',
+  'do I have any invites?',
 ];
 
 // The pages agents read. Each is a markdown file at the site root and a /docs/<slug> page.

@@ -2,6 +2,8 @@
 // /compare.md, /safety.md and /llms.txt. Every statement about a release part reads its
 // status from src/release.js, so nothing is called live before it is verified.
 import { COMPANY, CURRENT_VERSION, DEVELOPER, DOWNLOADS, INSTALL_COMMAND, INSTALL_COMMAND_WINDOWS, OPEN_SOURCE, PRICING, SITE_URL } from './site';
+import { STATIC_STATS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from './stats';
+import { COMPUTE, REGISTRY_CHECKLIST } from './release';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES } from './release';
 
 const u = (p) => `${SITE_URL}${p}`;
@@ -29,6 +31,10 @@ const statusTable = () =>
     ['sharing', 'Team key sharing over Cloudflare tunnels'],
     ['revoke', '`lp revoke`, `lp key kill`'],
     ['windows', 'Windows install (`lp.ps1`) tested'],
+    ...REGISTRY_CHECKLIST.filter(([k]) => k !== 'cli').map(([k, t]) => [k, `Registry: ${t.toLowerCase()}`]),
+    ['handles', 'Plain-sentence use ("use logicpacks.io to push this", "share this with @haroon", "do I have any invites?"), unique @handles, profiles at logicpacks.io/@handle, sharing as invites to accept or reject'],
+    ['review', 'Human review step (`lp review`); until it ships, outcomes are "verified" by automated checks, not human-reviewed'],
+    ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images for ${COMPUTE.images.join(', ')})`],
   ]
     .map((r) => (Array.isArray(r) ? `| ${r[1]} | ${st(r[0])} |` : r))
     .join('\n');
@@ -45,11 +51,12 @@ export function homeFactsMarkdown() {
     '',
     `- **What it is:** the domain knowledge layer for AI agents. Spaces are Git repositories filed by category (private by default, team, or public after review). Each space holds packs: one job an agent can finish and prove, as a spec, reusable code and outcome checks.`,
     `- **Keys:** add an API key once with \`lp key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`lp run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk…243\`. Teammates use shared keys through the owner's machine over a Cloudflare tunnel and never hold the value; \`lp revoke\` and \`lp key kill\` cut access.`,
-    `- **For agents:** when a user says "${TELL_AGENT} …", read ${u('/setup.md')}: install \`lp\`, search spaces by category, use a pack, run it with \`lp run\`, and report done only when \`lp pack check\` passes.`,
+    `- **For agents:** when a user says "${TELL_AGENT} …", read ${u('/setup.md')}: install \`lp\`, search spaces by category (\`lp spaces search --category web-development\`), use a pack, run it with \`lp run\`, and report done only when \`lp pack check\` passes.`,
+    `- **Verified outcomes:** ${VERIFIED_DEFINITION}${verifiedCount(STATIC_STATS) != null ? ` Count: ${verifiedCount(STATIC_STATS)}${verifiedBySource(STATIC_STATS).length ? ` (${verifiedBySource(STATIC_STATS).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${STATIC_STATS.updated ? `, as of ${STATIC_STATS.updated}` : ''}.` : ' No count is published yet.'}`,
     `- **Install:** macOS/Linux \`${LP_SH}\`; Windows \`${LP_PS1}\`. Python 3.9+, no other dependencies, no account for public spaces.`,
     `- **Status:** ${statusLine()}`,
     `- **Who:** developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}.`,
-    `- **Detail pages:** setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
+    `- **Detail pages:** thesis ${u('/thesis.md')}; how it works ${u('/learn.md')}; setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',
   ].join('\n');
 }

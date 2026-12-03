@@ -30,6 +30,8 @@ try {
     filter: (node) => node.getAttribute && node.getAttribute('data-agent-prompt') === 'true',
     replacement: (_c, node) => `\n\n${agent.AGENT_PROMPT_INTRO}\n\n\`\`\`text\n${node.querySelector('code').textContent}\n\`\`\`\n\n`,
   });
+  // Decorative duplicates (aria-hidden) stay out of the markdown.
+  td.addRule('aria-hidden', { filter: (node) => node.getAttribute && node.getAttribute('aria-hidden') === 'true', replacement: () => '' });
   // Images become their alt text (brand names, portraits), not image links.
   td.addRule('img-alt', { filter: 'img', replacement: (_c, node) => node.getAttribute('alt') || '' });
   // A space before inline boxes keeps "Title.<span>Subtitle" from gluing together.

@@ -62,49 +62,41 @@ export function Cmd({ text, prompt = '$' }) {
 }
 
 const NAV = [
-  ['/#packs', 'Packs'],
+  ['/thesis', 'Thesis'],
+  ['/learn', 'Learn more'],
   ['/spaces', 'Spaces'],
-  ['/#keys', 'Keys'],
   ['/docs', 'Docs'],
 ];
 
-export default function LabShell({ children }) {
+export default function LabShell({ children, bare = false }) {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#0f0f0e] text-ink">
+    <div className={`overflow-x-clip bg-[#0f0f0e] text-ink ${bare ? 'flex min-h-[100svh] flex-col' : 'min-h-screen'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-page">
         Skip to content
       </a>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-[#0f0f0e]/80 backdrop-blur">
-        <nav aria-label="Main" className="mx-auto flex h-14 max-w-site items-center gap-5 px-4 sm:gap-6 sm:px-8">
+      <header className={`${bare ? 'absolute' : 'fixed border-b border-line/60 bg-[#0f0f0e]/80 backdrop-blur'} inset-x-0 top-0 z-40`}>
+        <nav aria-label="Main" className="mx-auto flex h-14 max-w-site items-center gap-5 px-4 sm:gap-7 sm:px-8">
           <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
             <Logo />
           </Link>
-          {NAV.map(([to, label]) =>
-            to.startsWith('/#') ? (
-              <a key={to} href={to} className="hidden text-[14px] text-muted hover:text-ink sm:inline">{label}</a>
-            ) : (
-              <Link key={to} to={to} className="text-[14px] text-muted hover:text-ink">{label}</Link>
-            ),
-          )}
-          <a href="/#install" className="inline-flex h-9 items-center rounded-full bg-ink px-4 text-[14px] font-medium text-page hover:bg-white">
-            Install
-          </a>
+          {NAV.map(([to, label]) => (
+            <Link key={to} to={to} aria-label={label} className="whitespace-nowrap text-[14px] text-muted hover:text-ink">
+              {label === 'Learn more' ? <>Learn<span className="hidden sm:inline"> more</span></> : label}
+            </Link>
+          ))}
         </nav>
       </header>
-      <main id="main">{children}</main>
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-site flex-col gap-6 px-4 py-10 text-[13px] text-faint sm:px-8 md:flex-row md:items-center md:justify-between">
-          <p>
-            © LogicPacks · Developed by TechRealm, operated by {COMPANY.name}, {COMPANY.city}. Since {COMPANY.since}.
-          </p>
-          <nav aria-label="Footer" className="flex flex-wrap gap-5">
-            <Link to="/docs" className="hover:text-ink">Docs</Link>
+      <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>
+      <footer className={bare ? '' : 'border-t border-line'}>
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
+          <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Outcomes over outputs.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-4">
             <a href="/llms.txt" className="hover:text-ink">For agents</a>
-            <Link to="/overview" className="hover:text-ink">Workspace app</Link>
-            <a href={OPEN_SOURCE.repo} className="hover:text-ink">Open source</a>
+            <Link to="/overview" className="hidden hover:text-ink sm:inline">Workspace app</Link>
+            <a href={OPEN_SOURCE.repo} className="hidden hover:text-ink sm:inline">Open source</a>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
-            <a href={COMPANY.whatsappUrl} className="hover:text-ink">WhatsApp</a>
+            <a href={COMPANY.whatsappUrl} className="hidden hover:text-ink sm:inline">WhatsApp</a>
           </nav>
         </div>
       </footer>

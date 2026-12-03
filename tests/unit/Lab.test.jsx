@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
-import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES } from '../../src/release';
+import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES } from '../../src/release';
 import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
 
@@ -14,56 +14,82 @@ const renderAt = (path) =>
   );
 
 describe('Home (Spaces 1.0)', () => {
-  it('leads with the positioning line, install, spaces and docs', () => {
-    renderAt('/');
+  it('is the headline, the second line, one copy box and Learn more; nothing else', () => {
+    const { container } = renderAt('/');
     expect(screen.getByRole('heading', { level: 1, name: /The domain knowledge layer for AI/ })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Install lp' })[0]).toHaveAttribute('href', '#install');
-    expect(screen.getByRole('link', { name: 'Browse spaces' })).toHaveAttribute('href', '/spaces');
+    expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(screen.queryByTestId('soon')).toBeNull();
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(within(nav).getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs');
-    expect(within(nav).getByRole('link', { name: 'Spaces' })).toHaveAttribute('href', '/spaces');
+    expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/learn', '/spaces', '/docs']);
+    expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
+    expect(screen.getByText('An answer is not an outcome.')).toBeInTheDocument();
+    expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(container.textContent).not.toMatch(/human-verified|largest|slop/i);
   });
 
-  it('covers packs, spaces, keys, sharing, install and agents', () => {
-    const { container } = renderAt('/');
-    const h2 = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(h2).toEqual(
-      expect.arrayContaining([
-        'Spec, code, tested outcome.',
-        'Add once. Every agent reuses it. Nobody sees it.',
-        'Share the key, not the value.',
-        'One line. Mac, Windows, Linux.',
-      ]),
-    );
-    for (const id of ['packs', 'spaces', 'keys', 'sharing', 'install', 'agents', 'status']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
-    expect(container.textContent).toContain(LP_SH);
-    expect(container.textContent).toContain(LP_PS1);
-    expect(container.textContent).toContain('sk…243');
-    expect(container.textContent).toMatch(/Private.*Team.*Public, approved/s);
-    expect(container.textContent).toContain('lp key kill STRIPE_API_KEY');
-    expect(container.textContent).toContain('lp revoke STRIPE_API_KEY --from alex');
-  });
-
-  it('marks every part that is not verified live as coming in this release', () => {
-    const { container } = renderAt('/');
-    const notLive = Object.entries(LIVE).filter(([, v]) => !v).length;
-    if (notLive) expect(screen.getAllByTestId('soon').length).toBeGreaterThan(0);
-    const status = screen.getByTestId('status');
-    for (const [k, v] of Object.entries(LIVE)) {
-      if (k === 'windows') continue;
-      if (!v) expect(status.textContent).toContain(COMING);
-    }
-    expect(container.textContent).not.toMatch(/Request access/);
-  });
-
-  it('copies the "tell your agent" prompt', async () => {
+  it('copies the whole current sentence', async () => {
     const writeText = vi.fn().mockResolvedValue();
     Object.assign(navigator, { clipboard: { writeText } });
     renderAt('/');
-    const tell = screen.getByTestId('tell-agent');
-    expect(tell).toHaveTextContent('use logicpacks.io to build a landing page');
-    fireEvent.click(within(tell).getByRole('button', { name: 'Copy' }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith('use logicpacks.io to build a landing page for my app'));
+    expect(screen.getByTestId('tell-agent')).toHaveTextContent(`use logicpacks.io to ${TELL_EXAMPLES[0]}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy the sentence for your agent' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`use logicpacks.io to ${TELL_EXAMPLES[0]}`));
+  });
+});
+
+describe('/learn', () => {
+  it('covers packs, spaces, keys, sharing, revoke, install and status, with coming labels', () => {
+    const { container } = renderAt('/learn');
+    for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install', 'status']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    for (const t of [LP_SH, LP_PS1, 'sk…243', 'share this with @haroon', 'do I have any invites?']) expect(container.textContent).toContain(t);
+    expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
+    expect(within(document.querySelector('#use')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
+    if (!LIVE.handles) expect(within(document.querySelector('#use')).getByTestId('soon')).toBeInTheDocument();
+    if (Object.values(LIVE).some((v) => !v)) expect(screen.getAllByTestId('soon').length).toBeGreaterThan(0);
+    for (const [k, v] of Object.entries(LIVE)) if (!v && k !== 'windows') expect(screen.getByTestId('status').textContent).toContain(COMING);
+  });
+});
+
+describe('/learn registry checklist and compute', () => {
+  it('lists seven registry items and the compute layer, each live or coming per release.js', async () => {
+    const { REGISTRY_CHECKLIST, LIVE: L } = await import('../../src/release');
+    renderAt('/learn');
+    const items = within(screen.getByTestId('checklist')).getAllByRole('listitem');
+    expect(items).toHaveLength(7);
+    REGISTRY_CHECKLIST.forEach(([k, t], i) => {
+      expect(items[i]).toHaveTextContent(t);
+      expect(items[i]).toHaveTextContent(L[k] ? 'Live' : COMING);
+    });
+    const compute = document.querySelector('#compute');
+    for (const t of ['lp machine', 'Vast spot GPUs', 'Android emulators', 'Blender', 'DaVinci Resolve', 'ComfyUI']) expect(compute.textContent).toContain(t);
+    if (!L.compute) expect(within(compute).getByTestId('soon')).toBeInTheDocument();
+  });
+});
+
+describe('/thesis', () => {
+  it('has the thesis, the stack, the north star and the vision marked as ambition', () => {
+    const { container } = renderAt('/thesis');
+    expect(screen.getByRole('heading', { level: 1, name: 'An answer is not an outcome.' })).toBeInTheDocument();
+    const stack = screen.getByTestId('stack').textContent;
+    for (const t of ['Human intent', 'Foundation models', 'LogicPacks', 'Execution logic', 'Verification', 'Tools · Compute · Resources', 'Verified real-world outcome']) expect(stack).toContain(t);
+    expect(container.textContent).toContain('Not the number of tools indexed.');
+    expect(container.textContent).toMatch(/Vision · our ambition/);
+    expect(container.textContent).toContain('We aim to build the largest');
+    expect(container.textContent).not.toMatch(/We are the largest|human-verified|slop/i);
+    if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
+  });
+});
+
+describe('/learn ecosystem and flywheel', () => {
+  it('has six ecosystem rows and the flywheel, with human review marked coming until lp review ships', () => {
+    renderAt('/learn');
+    expect(within(screen.getByTestId('ecosystem')).getByText('Proven ways of doing work')).toBeInTheDocument();
+    const steps = within(screen.getByTestId('flywheel')).getAllByRole('listitem');
+    expect(steps).toHaveLength(6);
+    const review = steps.find((s) => s.textContent.includes('A human reviews'));
+    if (!LIVE.review) expect(review).toHaveTextContent(COMING);
   });
 });
 
@@ -105,5 +131,26 @@ describe('agent pages', () => {
     }
     expect(pages.llms).toContain('domain knowledge layer for AI agents');
     expect(agent.homeFactsMarkdown()).toContain('https://logicpacks.io/setup.md');
+  });
+});
+
+import { STATIC_STATS, verifiedBySource, verifiedCount } from '../../src/stats';
+
+describe('verified outcomes', () => {
+  it('shows only outcomes_verified, never listings, and nothing without a number', () => {
+    expect(verifiedCount(null)).toBeNull();
+    expect(verifiedCount({ listings: 900 })).toBeNull();
+    expect(verifiedCount({ outcomes_verified: 0, listings: 900 })).toBeNull();
+    expect(verifiedCount({ outcomes_verified: 42, listings: 900 })).toBe(42);
+    expect(verifiedBySource({ by_source: { mcp: 30, apify: 10, 'trigger.dev': 2, empty: 0 } })).toEqual([['MCP servers', 30], ['Apify', 10], ['Trigger.dev', 2]]);
+    expect(verifiedBySource({ by_source: [{ source: 'apify', outcomes_verified: 5, listings: 400 }] })).toEqual([['Apify', 5]]);
+  });
+
+  it('home hides the number until the stats file exists; /learn always defines it', () => {
+    renderAt('/');
+    if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
+    else expect(screen.getByTestId('verified')).toHaveTextContent('verified outcomes');
+    renderAt('/learn');
+    expect(screen.getByTestId('verified-definition')).toHaveTextContent('3 of 3');
   });
 });

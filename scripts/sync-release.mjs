@@ -19,3 +19,5 @@ const copy = (from, to) => {
 for (const d of ['setup', 'spaces', 'packs', 'keys', 'sharing', 'security']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
 for (const f of ['lp.sh', 'lp.ps1']) copy(pick(join(core, 'install', f), join(core, 'scripts', f), join(core, f)), `public/${f}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json'), join(lp, 'spaces', 'spaces.json')), 'content/spaces.json');
+// Verified-outcome stats from the harvester (only outcomes_verified is shown on the site).
+copy(pick(join(lp, 'spaces', 'export', 'outcomes-stats.json')), 'public/outcomes-stats.json');

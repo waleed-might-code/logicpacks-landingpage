@@ -4,8 +4,12 @@
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
-  ['/', 'text/html', ['"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'irm https://logicpacks.io/lp.ps1 | iex', 'sk…243', 'lp key kill', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
-  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk…243', 'Workspace app', ...OPERATOR]],
+  ['/', 'text/html', ['"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk…243', 'workspace app', 'Verified outcomes', ...OPERATOR]],
+  ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
+  ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
+  ['/learn', 'text/html', ['Existing ecosystem', 'Proven ways of doing work', 'A human reviews', 'Evidence improves it', 'Tested outcomes, not prompts.', 'irm https://logicpacks.io/lp.ps1 | iex', 'sk…243', 'Coming in this release', 'share this with @haroon', 'do I have any invites?', 'Independent outcome verification', 'MCP, API and CLI access for any agent', 'lp machine', 'Vast spot GPUs', 'verified outcome is a pack result', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
+  ['/learn.md', 'text/markdown', ['Tested outcomes, not prompts.', 'share this with @haroon', ...OPERATOR]],
   ['/spaces', 'text/html', ['Spaces any agent can use.', 'web-development', 'lp spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
@@ -38,7 +42,7 @@ const CHECKS = [
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What we store', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
-  ['/about.md', 'text/markdown', ['## What it is', '## Status', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk…243', ...OPERATOR]],
+  ['/about.md', 'text/markdown', ['## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk…243', ...OPERATOR]],
   ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'domain knowledge layer for AI agents', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
@@ -54,7 +58,7 @@ const CHECKS = [
 let failed = 0;
 const preview = !/^https:\/\/(www\.)?logicpacks\.io$/.test(base) && !base.includes('localhost');
 // Canonical tags point at production on every page; preview builds say they are previews.
-for (const [path, canonical] of [['/', 'https://logicpacks.io/'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/story', 'https://logicpacks.io/story'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy'], ['/new', 'https://logicpacks.io/new']]) {
+for (const [path, canonical] of [['/', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/story', 'https://logicpacks.io/story'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy'], ['/new', 'https://logicpacks.io/new']]) {
   const html = await (await fetch(base + path)).text();
   const ok = html.includes(`<link rel="canonical" href="${canonical}" />`) && (!preview || html.includes('<meta name="robots" content="noindex" />'));
   if (!ok) failed++;
@@ -77,7 +81,7 @@ if (preview) {
   }
 }
 // The brand list is for agents only (markdown and txt), never hidden in the HTML.
-for (const path of ['/', '/spaces', '/docs', '/story', '/new', '/pricing', '/research']) {
+for (const path of ['/', '/thesis', '/learn', '/spaces', '/docs', '/story', '/new', '/pricing', '/research']) {
   const html = await (await fetch(base + path)).text();
   const leak = ['Bank Muscat', 'Toshiba', 'third-party agencies'].filter((n) => html.includes(n));
   if (leak.length) failed++;

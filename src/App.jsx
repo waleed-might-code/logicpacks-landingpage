@@ -12,10 +12,14 @@ import Story from './pages/Story';
 import V2 from './pages/V2';
 import Lab from './pages/Lab';
 import Spaces from './pages/Spaces';
+import Learn from './pages/Learn';
+import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
   '/': 'LogicPacks: the domain knowledge layer for AI agents',
+  '/learn': 'How LogicPacks works',
+  '/thesis': 'Thesis · LogicPacks',
   '/spaces': 'Public spaces · LogicPacks',
   '/docs': 'Docs · LogicPacks',
   '/overview': 'LogicPacks workspace app',
@@ -45,6 +49,8 @@ export default function App() {
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
   if (pathname === '/') return <Lab />;
+  if (pathname === '/learn') return <Learn />;
+  if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;
   if (pathname === '/docs') return <DocsIndex />;
   if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;

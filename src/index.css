@@ -126,3 +126,7 @@ body {
 .lp-doc pre code { font-size: 13px; line-height: 1.6; }
 .lp-doc blockquote { border: 1px solid #2c2c2c; border-radius: 12px; background: #141413; padding: 1rem 1.25rem; font-size: 14px; }
 .lp-doc blockquote p:last-child { margin: 0; }
+
+.lp-caret { animation: lp-blink 1s steps(1) infinite; }
+@keyframes lp-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lp-caret { animation: none; } }

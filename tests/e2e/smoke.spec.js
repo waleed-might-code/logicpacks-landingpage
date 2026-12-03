@@ -108,7 +108,9 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 
   for (const [path, md, phrase] of [
-    ['/', '/index.md', 'Tested outcomes, not prompts.'],
+    ['/', '/index.md', 'use logicpacks.io to'],
+    ['/learn', '/learn.md', 'Tested outcomes, not prompts.'],
+    ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/overview', '/overview.md', 'Agents and people, one workspace.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
     ['/story', '/story.md', 'Public beta'],
@@ -170,12 +172,18 @@ test.describe('LogicPacks landing: smoke', () => {
     }
   });
 
-  test('Spaces pages: home, /spaces, /docs and a doc load with no console errors', async ({ page }) => {
+  test('Spaces pages: home (rolling task), /learn, /spaces, /docs and a doc load with no console errors', async ({ page }) => {
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('The domain knowledge layer for AI');
+    // The task types through several real tasks.
+    const first = await page.getByTestId('task').textContent();
+    await expect.poll(async () => page.getByTestId('task').textContent(), { timeout: 8000 }).not.toBe(first);
+    await page.getByRole('link', { name: 'Learn more →' }).click();
+    await expect(page).toHaveURL(/\/learn$/);
+    await expect(page.locator('#keys')).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();
     await expect(page).toHaveURL(/\/spaces$/);
     await expect(page.getByTestId('space-card').first()).toBeVisible();
@@ -205,14 +213,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/thesis', '/learn', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/thesis', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
@@ -220,4 +228,14 @@ test.describe('LogicPacks landing: smoke', () => {
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
+});
+
+test('reduced motion keeps the home task still', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  const first = await page.getByTestId('task').textContent();
+  await page.waitForTimeout(3500);
+  expect(await page.getByTestId('task').textContent()).toBe(first);
+  await context.close();
 });
