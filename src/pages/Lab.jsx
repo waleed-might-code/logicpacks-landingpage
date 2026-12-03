@@ -100,15 +100,16 @@ export default function Lab() {
           <p style={serif} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">An answer is not an outcome.</p>
 
           <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '150ms' }}>
-            <div data-testid="tell-agent" className="flex items-center gap-3 rounded-2xl border border-line bg-[#141413]/90 py-3 pl-5 pr-3 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
-              <p className="min-h-[3.2em] min-w-0 flex-1 py-1 font-mono text-[15px] leading-[1.6] text-muted sm:min-h-0 sm:text-[18px]">
+            <div data-testid="tell-agent" className="flex flex-col gap-3 rounded-2xl border border-line bg-[#141413]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] sm:flex-row sm:items-center sm:py-3 sm:pl-5 sm:pr-3">
+              <p data-testid="sentence" className="min-h-[4.8em] min-w-0 flex-1 font-mono text-[14px] leading-[1.6] text-muted sm:min-h-[3.2em] sm:text-[17px]">
                 <span className="sr-only">{sentence}</span>
                 <span aria-hidden="true">
-                  {TELL_AGENT} <span data-testid="task" className="text-ink">{still ? task : shown}</span>
+                  <span className="block sm:inline">{TELL_AGENT} </span>
+                  <span data-testid="task" className="text-ink">{still ? task : shown}</span>
                   {!still && <span className="lp-caret ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-ink" />}
                 </span>
               </p>
-              <CopyButton text={sentence} label="Copy the sentence for your agent" />
+              <div className="flex justify-end"><CopyButton text={sentence} label="Copy the sentence for your agent" /></div>
             </div>
 
             {verified != null && (

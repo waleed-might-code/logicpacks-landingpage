@@ -43,7 +43,7 @@ describe('/learn', () => {
   it('covers packs, spaces, keys, sharing, revoke, install and status, with coming labels', () => {
     const { container } = renderAt('/learn');
     for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install', 'status']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
-    for (const t of [LP_SH, LP_PS1, 'sk…243', 'share this with @haroon', 'do I have any invites?']) expect(container.textContent).toContain(t);
+    for (const t of [LP_SH, LP_PS1, 'sk…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
     expect(within(document.querySelector('#use')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
     if (!LIVE.handles) expect(within(document.querySelector('#use')).getByTestId('soon')).toBeInTheDocument();

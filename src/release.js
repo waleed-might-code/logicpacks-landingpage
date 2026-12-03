@@ -55,29 +55,30 @@ export const LP_PS1 = `irm ${SITE}/lp.ps1 | iex`;
 
 // What a user types into any agent. The agent reads setup.md and does the rest.
 export const TELL_AGENT = 'use logicpacks.io to';
-// Each task maps to a real or planned space (space/pack in the comment).
+// Multi-step outcomes that chain several packs (Waleed, 2026-12-04): things a plain agent
+// could not finish without LogicPacks. Commands and single steps live on /learn and /docs.
 export const TELL_EXAMPLES = [
-  'build a landing page', // web-development
-  'deploy my site to Cloudflare', // cloudflare (planned public)
-  'crop a reel to 9:16', // video-editing/vertical-crop-9x16
-  'add a motion background', // web-development/motion-background
-  'place an order on a Shopify store', // ordering-web/shopify
-  'run a cold email campaign', // email-marketing/cold-outreach-campaign
-  'spin up a server', // vps-hosting
-  'scrape product pages every morning', // scraping-automation (planned public)
-  'level the audio on my video', // video-editing/loudness-master
-  'call the Stripe API with my key', // integrations (planned public)
-  'push this as a pack', // lp push (coming, handles)
-  'share it with @haroon', // invites (coming, handles)
+  'create a checkout link for any Shopify store',
+  'turn this video into captioned reels and post them',
+  'launch my startup page with a launch film on my domain',
+  'find 50 dentists in Dubai and email each one personally',
+  'migrate my Squarespace site to WordPress on my own server',
+  'render my Blender character on a GPU and put it on my site',
+  'fine-tune a small model on my support chats and serve it',
+  'reconcile my bank CSV with Stripe and send me a P&L',
+  'host my own email server and warm it up',
+  'share my OpenAI key with @haroon for a week, without him seeing it',
+  'alert me on WhatsApp when any of my sites goes down',
+  'make a product photo, a 9:16 ad and a landing page from one image',
 ];
 
 // How people use it: plain sentences to their agent (the commands live in /docs).
 export const SAY = [
-  'use logicpacks.io to push this',
-  'edit my pack',
-  'how many packs do I have?',
-  'share this with @haroon',
-  'do I have any invites?',
+  'push this as a pack, run its checks and share it with @haroon',
+  'find a verified pack that migrates WordPress and run it on a fresh server',
+  "accept @waleed's invite and use his Stripe key without seeing it",
+  'fork the Shopify checkout pack, add my store and publish it privately',
+  'which of my packs failed their checks this week? fix and re-verify them',
 ];
 
 // The pages agents read. Each is a markdown file at the site root and a /docs/<slug> page.

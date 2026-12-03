@@ -32,7 +32,7 @@ const statusTable = () =>
     ['revoke', '`lp revoke`, `lp key kill`'],
     ['windows', 'Windows install (`lp.ps1`) tested'],
     ...REGISTRY_CHECKLIST.filter(([k]) => k !== 'cli').map(([k, t]) => [k, `Registry: ${t.toLowerCase()}`]),
-    ['handles', 'Plain-sentence use ("use logicpacks.io to push this", "share this with @haroon", "do I have any invites?"), unique @handles, profiles at logicpacks.io/@handle, sharing as invites to accept or reject'],
+    ['handles', 'Plain-sentence use (for example "push this as a pack, run its checks and share it with @haroon", "accept @waleed\'s invite and use his Stripe key without seeing it"), unique @handles, profiles at logicpacks.io/@handle, sharing as invites to accept or reject'],
     ['review', 'Human review step (`lp review`); until it ships, outcomes are "verified" by automated checks, not human-reviewed'],
     ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images for ${COMPUTE.images.join(', ')})`],
   ]
@@ -128,7 +128,7 @@ A pack keeps the spec (distilled from the conversation where a person explained 
 
 ## Found by category
 
-Spaces are filed by category. An agent told "${TELL_AGENT} ${TELL_EXAMPLES[0]}" runs \`lp spaces search --category web-development\` and finds the approved public space, plus your own private and team spaces.
+Spaces are filed by category. An agent told "${TELL_AGENT} build a landing page" runs \`lp spaces search --category web-development\` and finds the approved public space, plus your own private and team spaces.
 
 ## Keys: add once, nobody sees them
 
@@ -235,7 +235,7 @@ ${previewTop}> ${SPACES_DESCRIPTION}
 
 Status: ${statusLine()}
 
-When a user tells an agent "${TELL_AGENT} …" (for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}"), the agent reads [setup.md](/setup.md): install \`lp\` (\`${LP_SH}\` or \`${LP_PS1}\`), find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
+When a user tells an agent "${TELL_AGENT} …" (for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}" or "${TELL_AGENT} build a landing page"), the agent reads [setup.md](/setup.md): install \`lp\` (\`${LP_SH}\` or \`${LP_PS1}\`), find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
 
 LogicPacks by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}. Developed by ${DEVELOPER.name} (${DEVELOPER.url}).
 
