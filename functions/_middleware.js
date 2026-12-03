@@ -6,6 +6,7 @@ const TWINS = {
   '/v2': '/v2.md',
   '/overview': '/overview.md',
   '/learn': '/learn.md',
+  '/protocol': '/protocol.md',
   '/thesis': '/thesis.md',
   '/spaces': '/spaces-list.md',
   '/docs': '/docs.md',

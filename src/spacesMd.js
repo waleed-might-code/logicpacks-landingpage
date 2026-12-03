@@ -14,12 +14,31 @@ const allComing = !LIVE.cli;
 export const SPACES_DESCRIPTION =
   'LogicPacks is the domain knowledge layer for AI agents: tested outcomes, not prompts. Spaces (Git repositories filed by category) hold packs, each a spec, reusable code and outcome checks an agent runs to prove the job is done. Keys stay in a local vault and are swapped in by a local proxy, so agents and teammates use them without seeing them. Developed by TechRealm, operated by Al Jash Trading, Abu Dhabi.';
 
+const PART = {
+  cli: 'the lp command line tool on macOS and Linux (lp.sh)',
+  keys: 'keys (local vault, keyd swap-in proxy, lp run)',
+  registry: 'the registry api.logicpacks.io',
+  publicSpaces: 'approved public spaces',
+  sharing: 'team key sharing over Cloudflare tunnels',
+  revoke: 'revoke and kill',
+  windows: 'the Windows install (lp.ps1)',
+  discovery: 'open-source discovery',
+  outcomeSearch: 'search by outcome in plain language',
+  measured: 'measured reliability and execution cost',
+  sandboxes: 'on-demand sandboxes',
+  verification: 'independent outcome verification',
+  access: 'MCP access',
+  handles: '@handles and invites (accept, reject, unshare)',
+  profiles: 'profile pages at logicpacks.io/@handle',
+  review: 'human review (lp review)',
+  compute: 'compute (lp machine)',
+};
+const parts = (live) => Object.entries(LIVE).filter(([, v]) => v === live).map(([k]) => PART[k] ?? k).join('; ');
+
 export const statusLine = () =>
   allComing
     ? `${RELEASE_NAME} is ${COMING.toLowerCase()}: the \`lp\` command line tool, keys, the registry, public spaces and team sharing are being built and are not available to install yet. The site marks each part live only after it is installed and tested from logicpacks.io. The earlier product, the LogicPacks workspace app (version ${CURRENT_VERSION}), is available today.`
-    : `${RELEASE_NAME}: ${Object.entries(LIVE)
-        .map(([k, v]) => `${k} ${v ? 'live' : COMING.toLowerCase()}`)
-        .join(', ')}. The earlier product, the LogicPacks workspace app (version ${CURRENT_VERSION}), is available too.`;
+    : `${RELEASE_NAME}. Live, verified by installing from logicpacks.io on 2026-12-04: ${parts(true)}. ${COMING}: ${parts(false)}. The earlier product, the LogicPacks workspace app (version ${CURRENT_VERSION}), is available too.`;
 
 const statusTable = () =>
   [
@@ -33,7 +52,8 @@ const statusTable = () =>
     ['revoke', '`lp revoke`, `lp key kill`'],
     ['windows', 'Windows install (`lp.ps1`) tested'],
     ...REGISTRY_CHECKLIST.filter(([k]) => k !== 'cli').map(([k, t]) => [k, `Registry: ${t.toLowerCase()}`]),
-    ['handles', 'Plain-sentence use (for example "push this as a pack, run its checks and share it with @haroon", "accept @waleed\'s invite and use his Stripe key without seeing it"), unique @handles, profiles at logicpacks.io/@handle, sharing as invites to accept or reject'],
+    ['handles', 'Plain-sentence use (for example "push this as a pack, run its checks and share it with @haroon", "accept @waleed\'s invite and use his Stripe key without seeing it"), unique @handles, sharing as invites to accept or reject'],
+    ['profiles', 'Profile pages at logicpacks.io/@handle'],
     ['review', 'Human review step (`lp review`); until it ships, outcomes are "verified" by automated checks, not human-reviewed'],
     ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images for ${COMPUTE.images.join(', ')})`],
   ]
@@ -51,13 +71,14 @@ export function homeFactsMarkdown() {
     '## LogicPacks in brief',
     '',
     `- **What it is:** the domain knowledge layer for AI agents. Spaces are Git repositories filed by category (private by default, team, or public after review). Each space holds packs: one job an agent can finish and prove, as a spec, reusable code and outcome checks.`,
-    `- **Keys:** add an API key once with \`lp key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`lp run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk…243\`. Teammates use shared keys through the owner's machine over a Cloudflare tunnel and never hold the value; \`lp revoke\` and \`lp key kill\` cut access.`,
+    `- **Keys:** add an API key once with \`lp key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`lp run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`. Teammates use shared keys through the owner's machine over a Cloudflare tunnel and never hold the value; \`lp revoke\` and \`lp key kill\` cut access.`,
     `- **For agents:** when a user says "${TELL_AGENT} …", read ${u('/setup.md')}: install \`lp\`, search spaces by category (\`lp spaces search --category web-development\`), use a pack, run it with \`lp run\`, and report done only when \`lp pack check\` passes.`,
     `- **Verified outcomes:** Levels: ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. Each pack carries evidence: ${EVIDENCE.join(', ').toLowerCase()}. ${VERIFIED_DEFINITION}${verifiedCount(STATIC_STATS) != null ? ` Count: ${verifiedCount(STATIC_STATS)}${verifiedBySource(STATIC_STATS).length ? ` (${verifiedBySource(STATIC_STATS).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${STATIC_STATS.updated ? `, as of ${STATIC_STATS.updated}` : ''}.` : ' No count is published yet.'}`,
     `- **Install:** macOS/Linux \`${LP_SH}\`; Windows \`${LP_PS1}\`. Python 3.9+, no other dependencies, no account for public spaces.`,
     `- **Status:** ${statusLine()}`,
     `- **Who:** developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}.`,
-    `- **Detail pages:** thesis ${u('/thesis.md')}; how it works ${u('/learn.md')}; setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
+    `- **Free to access:** no subscription or platform fee; bring your own agent. Paid APIs run on your own keys at the provider's price; compute is free on your own machine, hosted GPU machines will be pay as you go. Details ${u('/pricing.md')}.`,
+    `- **Detail pages:** thesis ${u('/thesis.md')}; protocol ${u('/protocol.md')}; how it works ${u('/learn.md')}; setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',
   ].join('\n');
 }
@@ -75,7 +96,7 @@ LogicPacks is the domain knowledge layer for AI agents: tested outcomes, not pro
 
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after our review), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
-- **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, masked hint (\`sk…243\`), provider, owner, host, created, grants, revoked.
+- **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, masked hint (\`sk-…243\`), provider, owner, host, created, grants, revoked.
 - **lp:** one command line tool (Python 3.9+, standard library only) for macOS, Linux and Windows: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
 
 ## Status
@@ -133,7 +154,7 @@ Spaces are filed by category. An agent told "${TELL_AGENT} build a landing page"
 
 ## Keys: add once, nobody sees them
 
-\`lp key add\` stores a key in an encrypted local vault. \`lp run\` hands the command a placeholder; a proxy on 127.0.0.1 swaps in the value on the way out, only to the hosts you allow. The agent's context, logs and repositories never hold it. Our server stores only a masked hint (\`sk…243\`). Details: ${u('/keys.md')}.
+\`lp key add\` stores a key in an encrypted local vault. \`lp run\` hands the command a placeholder; a proxy on 127.0.0.1 swaps in the value on the way out, only to the hosts you allow. The agent's context, logs and repositories never hold it. Our server stores only a masked hint (\`sk-…243\`). Details: ${u('/keys.md')}.
 
 ## Share with a team without handing out keys
 
@@ -200,7 +221,7 @@ The value is not sent to the LogicPacks registry, not written to any space or pa
 
 ## 3. What the server stores
 
-api.logicpacks.io stores: the spaces index (public-approved readable without login; private and team by membership), categories, the pack index, key metadata (name, masked hint such as \`sk…243\`, provider, owner, host id, created, grants, revoked) and signed run tickets (ed25519, 15 minutes at most). It rejects any request body that matches common secret patterns.
+api.logicpacks.io stores: the spaces index (public-approved readable without login; private and team by membership), categories, the pack index, key metadata (name, masked hint such as \`sk-…243\`, provider, owner, host id, created, grants, revoked) and signed run tickets (ed25519, 15 minutes at most). It rejects any request body that matches common secret patterns.
 
 ## 4. Team sharing
 

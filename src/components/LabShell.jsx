@@ -63,6 +63,7 @@ export function Cmd({ text, prompt = '$' }) {
 
 const NAV = [
   ['/thesis', 'Thesis'],
+  ['/protocol', 'Protocol'],
   ['/learn', 'Learn more'],
   ['/spaces', 'Spaces'],
   ['/docs', 'Docs'],
@@ -75,12 +76,12 @@ export default function LabShell({ children, bare = false }) {
         Skip to content
       </a>
       <header className={`${bare ? 'absolute' : 'fixed border-b border-line/60 bg-[#0f0f0e]/80 backdrop-blur'} inset-x-0 top-0 z-40`}>
-        <nav aria-label="Main" className="mx-auto flex h-14 max-w-site items-center gap-5 px-4 sm:gap-7 sm:px-8">
+        <nav aria-label="Main" className="mx-auto flex h-14 max-w-site items-center gap-3 px-4 sm:gap-7 sm:px-8">
           <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
             <Logo />
           </Link>
           {NAV.map(([to, label]) => (
-            <Link key={to} to={to} aria-label={label} className="whitespace-nowrap text-[14px] text-muted hover:text-ink">
+            <Link key={to} to={to} aria-label={label} className={`whitespace-nowrap text-[13px] text-muted hover:text-ink sm:text-[14px]`}>
               {label === 'Learn more' ? <>Learn<span className="hidden sm:inline"> more</span></> : label}
             </Link>
           ))}
@@ -91,6 +92,7 @@ export default function LabShell({ children, bare = false }) {
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
           <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Outcomes over outputs.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
+            <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <a href="/llms.txt" className="hover:text-ink">For agents</a>
             <Link to="/overview" className="hidden hover:text-ink sm:inline">Workspace app</Link>
             <a href={OPEN_SOURCE.repo} className="hidden hover:text-ink sm:inline">Open source</a>

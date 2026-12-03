@@ -21,10 +21,11 @@ describe('Home (Spaces 1.0)', () => {
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/learn', '/spaces', '/docs']);
+    expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
     expect(screen.getByText('An answer is not an outcome.')).toBeInTheDocument();
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
+    expect(screen.getByTestId('free-line')).toHaveTextContent('Free · any agent · no subscription');
     expect(screen.queryByRole('tab')).toBeNull();
     expect(container.textContent).not.toMatch(/human-verified|largest|slop/i);
   });
@@ -43,7 +44,7 @@ describe('/learn', () => {
   it('covers packs, spaces, keys, sharing, revoke, install and status, with coming labels', () => {
     const { container } = renderAt('/learn');
     for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install', 'status']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
-    for (const t of [LP_SH, LP_PS1, 'sk…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
+    for (const t of [LP_SH, LP_PS1, 'sk-…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
     expect(within(document.querySelector('#use')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
     if (!LIVE.handles) expect(within(document.querySelector('#use')).getByTestId('soon')).toBeInTheDocument();
@@ -83,6 +84,38 @@ describe('/thesis', () => {
     expect(within(screen.getByTestId('expanding')).getAllByRole('listitem')).toHaveLength(13);
     expect(container.textContent).toContain('LogicPacks aims to index, verify and make executable');
     if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
+  });
+});
+
+describe('/protocol', () => {
+  it('names the protocol and its five verbs, lists MCP clients as coming until verified, never claims partnerships', async () => {
+    const { MCP_CLIENTS } = await import('../../src/release');
+    const { container } = renderAt('/protocol');
+    expect(screen.getByRole('heading', { level: 1, name: 'An open protocol for agent capabilities.' })).toBeInTheDocument();
+    expect(screen.getByTestId('verbs')).toHaveTextContent('Discover·Execute·Create·Share·Verify');
+    const rows = within(screen.getByTestId('mcp-clients')).getAllByRole('listitem');
+    expect(rows).toHaveLength(MCP_CLIENTS.length);
+    MCP_CLIENTS.forEach((c, i) => expect(rows[i]).toHaveTextContent(c.live ? 'Live' : 'Coming in this release'));
+    expect(within(screen.getByTestId('open-paid')).getAllByRole('term')).toHaveLength(7);
+    expect(container.textContent).toContain('Knowledge figured out in one AI ecosystem becomes useful in all of them.');
+    expect(container.textContent).toContain('A shared capability layer for the whole AI ecosystem.');
+    expect(container.textContent).not.toMatch(/partner|integrated with/i);
+    expect(container.querySelector('a[href*="pack-protocol"]')).toBeNull();
+  });
+  it('/thesis links to /protocol', () => {
+    renderAt('/thesis');
+    expect(within(screen.getByTestId('protocol-link')).getByRole('link')).toHaveAttribute('href', '/protocol');
+  });
+});
+
+describe('/learn free positioning', () => {
+  it('opens with capabilities, says access is free and what still costs money, and compares tool gateways', () => {
+    const { container } = renderAt('/learn');
+    expect(screen.getByRole('heading', { level: 1, name: 'Give your agent capabilities, not just tools.' })).toBeInTheDocument();
+    expect(container.textContent).toContain('Free to access. Open to everyone. Built for any agent.');
+    expect(screen.getByTestId('cost-note')).toHaveTextContent('own keys');
+    expect(within(screen.getByTestId('gateways')).getAllByRole('row')).toHaveLength(7);
+    expect(container.textContent).not.toMatch(/unlimited free|1,000 practical outcomes/i);
   });
 });
 

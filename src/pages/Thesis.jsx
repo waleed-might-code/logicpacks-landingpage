@@ -161,7 +161,10 @@ export default function Thesis() {
               <p className="text-ink">LogicPacks aims to index, verify and make executable the world’s AI capabilities.</p>
             </div>
           </div>
-          <Link to="/learn" className="mt-16 inline-block text-[15px] text-muted hover:text-ink">How it works →</Link>
+          <p data-testid="protocol-link" className="mt-16 text-[17px] text-muted">
+            Built on an open protocol any agent can speak: <Link to="/protocol" className="text-ink underline decoration-line underline-offset-4 hover:decoration-muted">Pack Protocol</Link>.
+          </p>
+          <Link to="/learn" className="mt-6 inline-block text-[15px] text-muted hover:text-ink">How it works →</Link>
         </section>
       </article>
     </LabShell>

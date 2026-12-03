@@ -119,7 +119,8 @@ export default function Lab() {
               </Link>
             )}
 
-            <div className="mt-6 text-center text-[13px]">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
+              <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>Free · any agent · no subscription</span>
               <Link to="/learn" className="text-muted hover:text-ink">Learn more →</Link>
             </div>
           </div>

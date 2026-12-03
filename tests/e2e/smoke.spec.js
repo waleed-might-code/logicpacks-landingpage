@@ -5,6 +5,12 @@ const PORTRAITS = false; // portraits were removed with Request assistance (0.1.
 const EXPERT_IDS = ['ingrid-solberg', 'tomas-reyes', 'anika-rao', 'jonas-weber', 'kofi-mensah', 'lea-moreau', 'yuna-park', 'karim-haddad'];
 
 test.describe('LogicPacks landing: smoke', () => {
+  // The registry proxy (functions/api) only runs on Cloudflare; locally answer with the live registry's current shape.
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/api/stats', (r) => r.fulfill({ json: { headline: { verified_outcomes_L2plus: 0, human_verified_L3plus: 0 } } }));
+    await page.route('**/api/spaces**', (r) => r.fulfill({ json: { spaces: [] } }));
+  });
+
   test('/overview (workspace app) is the hero, the launch film, every-app, three rows and a closing line', async ({ page }) => {
     await page.goto('/overview');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Agents and people, one workspace.');
@@ -109,13 +115,13 @@ test.describe('LogicPacks landing: smoke', () => {
 
   for (const [path, md, phrase] of [
     ['/', '/index.md', 'use logicpacks.io to'],
-    ['/learn', '/learn.md', 'Tested outcomes, not prompts.'],
+    ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/overview', '/overview.md', 'Agents and people, one workspace.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
     ['/story', '/story.md', 'Public beta'],
     ['/research', '/research.md', '139/139 passed'],
-    ['/pricing', '/pricing.md', '$99'],
+    ['/pricing', '/pricing.md', 'Free to access.'],
     ['/new', '/new.md', 'LogicPacks for Windows'],
   ]) {
     test(`${path} reads without JavaScript and has a markdown twin`, async ({ request, browser }) => {
@@ -155,7 +161,7 @@ test.describe('LogicPacks landing: smoke', () => {
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
     const top = md.split('\n').slice(0, 20).join('\n');
-    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'lp.ps1', 'sk…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
+    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'lp.ps1', 'sk-…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
     expect(md).not.toMatch(/\]\(\/[^/]/);
@@ -213,14 +219,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/thesis', '/learn', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/thesis', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

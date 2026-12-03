@@ -13,12 +13,15 @@ import V2 from './pages/V2';
 import Lab from './pages/Lab';
 import Spaces from './pages/Spaces';
 import Learn from './pages/Learn';
+import Protocol from './pages/Protocol';
+import PricingLab from './pages/PricingLab';
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
   '/': 'LogicPacks: the domain knowledge layer for AI agents',
   '/learn': 'How LogicPacks works',
+  '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
   '/spaces': 'Public spaces · LogicPacks',
   '/docs': 'Docs · LogicPacks',
@@ -27,7 +30,7 @@ const TITLES = {
   '/new': 'What\'s new in LogicPacks',
   '/privacy': 'Privacy · LogicPacks by TechRealm',
   '/terms': 'Terms · LogicPacks by TechRealm',
-  '/pricing': 'Pricing · LogicPacks by TechRealm',
+  '/pricing': 'Pricing · LogicPacks',
   '/research': 'Research · LogicPacks by TechRealm',
   '/story': 'Our story · LogicPacks by TechRealm',
   '/v2': 'The best way for teams and AI agents to work together · LogicPacks by TechRealm',
@@ -50,6 +53,8 @@ export default function App() {
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
   if (pathname === '/') return <Lab />;
   if (pathname === '/learn') return <Learn />;
+  if (pathname === '/protocol') return <Protocol />;
+  if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;
   if (pathname === '/docs') return <DocsIndex />;

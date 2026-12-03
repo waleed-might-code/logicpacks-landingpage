@@ -9,12 +9,12 @@ export const RELEASE_NAME = 'Spaces 1.0';
 export const COMING = 'Coming in this release';
 
 export const LIVE = {
-  cli: false, // lp CLI installs from /lp.sh and /lp.ps1
-  keys: false, // local vault + keyd swap-in proxy + lp run
+  cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
+  keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
   registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
   publicSpaces: false, // public-approved spaces listed in the registry
-  sharing: false, // lp share / lp host up over Cloudflare tunnels
-  revoke: false, // lp revoke / lp key kill
+  sharing: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): key shared to a 2nd handle over a quick tunnel; value never on the grantee machine
+  revoke: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp revoke --from: immediate, upstream gets nothing
   windows: false, // lp.ps1 tested on Windows
   // The registry checklist on /learn (Waleed's positioning, 2026-12-03).
   discovery: false, // open-source discovery: indexes MCP servers, Apify actors, Trigger.dev jobs, ...
@@ -23,10 +23,25 @@ export const LIVE = {
   sandboxes: false, // on-demand sandboxes to run packs
   verification: false, // independent outcome verification (3 of 3 in a sandbox)
   access: false, // MCP server + HTTP API + CLI for any agent
-  handles: false, // plain-sentence use, @handles, profiles at /@handle, invites (accept/reject)
+  handles: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp login --handle, share/invites/accept/reject/unshare
+  profiles: false, // logicpacks.io/@handle profile pages (not built on the site yet)
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: false, // lp machine: compute layer (until Waleed confirms it shipped)
 };
+
+// Pack Protocol 1.0. The spec repo is linked only once it exists (null until then).
+export const PROTOCOL = { version: '1.0', repo: null, license: 'Apache-2.0', verbs: ['Discover', 'Execute', 'Create', 'Share', 'Verify'] };
+
+// Pack Mode over MCP: one line per client. Each is live only once the core build verifies that client
+// (lp mcp is not in the released lp 1.0.0 yet). Works with any MCP client; no partnership implied.
+export const MCP_CLIENTS = [
+  { id: 'claude-code', name: 'Claude Code', add: 'claude mcp add logicpacks -- lp mcp', live: false },
+  { id: 'codex', name: 'Codex', add: 'codex mcp add logicpacks -- lp mcp', live: false },
+  { id: 'gemini', name: 'Gemini CLI', add: 'gemini mcp add logicpacks lp mcp', live: false },
+  { id: 'cursor', name: 'Cursor', add: '"logicpacks": { "command": "lp", "args": ["mcp"] }  in ~/.cursor/mcp.json', live: false },
+  { id: 'opencode', name: 'OpenCode', add: '"logicpacks": { "type": "local", "command": ["lp", "mcp"] }  in opencode.json', live: false },
+  { id: 'claude', name: 'Claude and ChatGPT apps', add: 'add a custom connector pointing at  lp mcp --http', live: false },
+];
 
 // "No registry combines all of these at scale." Each item is live or coming per LIVE.
 export const REGISTRY_CHECKLIST = [

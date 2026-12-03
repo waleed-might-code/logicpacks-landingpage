@@ -5,11 +5,11 @@ const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
   ['/', 'text/html', ['"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
-  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk…243', 'workspace app', 'Verified outcomes', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk-…243', 'workspace app', 'Verified outcomes', ...OPERATOR]],
   ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'Launch a startup.', 'Goals, not forecasts', 'Healthcare admin', 'aims to index, verify and make executable', 'unique verified outcomes, not listings', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
-  ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'A human reviews', 'Evidence improves it', 'Tested outcomes, not prompts.', 'irm https://logicpacks.io/lp.ps1 | iex', 'sk…243', 'Coming in this release', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'Independent outcome verification', 'MCP, API and CLI access for any agent', 'lp machine', 'Vast spot GPUs', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
-  ['/learn.md', 'text/markdown', ['Tested outcomes, not prompts.', 'run its checks and share it with @haroon', ...OPERATOR]],
+  ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'A human reviews', 'Evidence improves it', 'Give your agent capabilities, not just tools.', 'irm https://logicpacks.io/lp.ps1 | iex', 'sk-…243', 'Coming in this release', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'Independent outcome verification', 'MCP, API and CLI access for any agent', 'lp machine', 'Vast spot GPUs', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
+  ['/learn.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @haroon', ...OPERATOR]],
   ['/spaces', 'text/html', ['Spaces any agent can use.', 'web-development', 'lp spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
@@ -30,19 +30,21 @@ const CHECKS = [
   ['/v2.md', 'text/markdown', ['## LogicPacks in brief', 'vs Zed Delta', 'Get LogicPacks', ...OPERATOR]],
   ['/story', 'text/html', ['Our story', 'Nov 2025', 'Public beta', ...OPERATOR]],
   ['/research', 'text/html', ['Research', '139/139 passed', 'App sharing, every run', ...OPERATOR]],
-  ['/pricing', 'text/html', ['Free', '$99', 'per workspace / month', ...OPERATOR]],
+  ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
+  ['/protocol.md', 'text/markdown', ['An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
+  ['/pricing', 'text/html', ['Free to access.', 'Pay as you go', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/new', 'text/html', ['LogicPacks for Windows', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What we store', 'never store or proxy model API keys', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/terms', 'text/html', ['Features labelled Beta', 'courts of Abu Dhabi', ...OPERATOR]],
   ['/story.md', 'text/markdown', ['Nov 2025', 'Public beta', ...OPERATOR]],
   ['/research.md', 'text/markdown', ['## Methodology', '| Server tests, LogicPacks modules |', 'pending', ...OPERATOR]],
-  ['/pricing.md', 'text/markdown', ['$99', 'Free', ...OPERATOR]],
+  ['/pricing.md', 'text/markdown', ['Free to access.', 'Pay as you go', ...OPERATOR]],
   ['/new.md', 'text/markdown', ['LogicPacks for Windows', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What we store', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
-  ['/about.md', 'text/markdown', ['## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk…243', ...OPERATOR]],
+  ['/about.md', 'text/markdown', ['## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
   ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'domain knowledge layer for AI agents', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
@@ -101,7 +103,7 @@ for (const [path, type, needles] of CHECKS) {
 if (!base.includes('localhost')) {
   const res = await fetch(base + '/pricing', { headers: { Accept: 'text/markdown' } });
   const body = await res.text();
-  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('$99');
+  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to access.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
   for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# Set up LogicPacks (for AI agents)']]) {
