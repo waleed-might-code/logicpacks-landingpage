@@ -86,6 +86,7 @@ try {
 
 $Cmd = "@echo off`r`nrem LogicPacks Spaces lp (installed by lp.ps1)`r`n`"$Py`" `"%~dp0lp.pyz`" %*`r`n"
 [IO.File]::WriteAllText((Join-Path $Bin 'lp.cmd'), $Cmd, [Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $Bin 'logicpacks.cmd'), $Cmd, [Text.Encoding]::ASCII)  # same tool; `lp` is Out-Printer in PowerShell 5.1
 
 if ($Man -notlike 'https://downloads.logicpacks.io/*') {
   $cfgPath = Join-Path $LpDir 'config.json'

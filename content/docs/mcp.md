@@ -1,5 +1,7 @@
 # Pack Mode over MCP (`lp mcp`)
 
+`logicpacks` is the same program as `lp`. Configs use it because `lp` is also the printer command on macOS and Linux.
+
 `lp mcp` is an MCP server. Any MCP client (Claude Code, Codex, OpenCode, Cursor, Gemini CLI) can then find, run, check,
 push and share packs. Keys stay in keyd: the model sees key NAMES, masked hints and `lp_sealed_*` placeholders, never values.
 
@@ -7,11 +9,11 @@ push and share packs. Keys stay in keyd: the model sees key NAMES, masked hints 
 
 | client | command |
 |---|---|
-| Claude Code | `claude mcp add --scope user logicpacks -- ~/.logicpacks/bin/lp mcp` (or `lp mcp install claude --apply`), or the plugin in `integrations/claude-plugin` (MCP server + Pack Mode skill) |
-| Codex | `lp mcp install codex --apply` (adds `[mcp_servers.logicpacks]` to `~/.codex/config.toml`) |
-| OpenCode | `lp mcp install opencode --apply` (`mcp.logicpacks` in `~/.config/opencode/opencode.json`) |
-| Cursor | `lp mcp install cursor --apply` (`~/.cursor/mcp.json`) |
-| Gemini CLI | `lp mcp install gemini --apply` (`~/.gemini/settings.json`) |
+| Claude Code | `claude mcp add --scope user logicpacks -- ~/.logicpacks/bin/logicpacks mcp` (or `logicpacks mcp install claude --apply`), or the plugin in `integrations/claude-plugin` (MCP server + Pack Mode skill) |
+| Codex | `logicpacks mcp install codex --apply` (adds `[mcp_servers.logicpacks]` to `~/.codex/config.toml`) |
+| OpenCode | `logicpacks mcp install opencode --apply` (`mcp.logicpacks` in `~/.config/opencode/opencode.json`) |
+| Cursor | `logicpacks mcp install cursor --apply` (`~/.cursor/mcp.json`) |
+| Gemini CLI | `logicpacks mcp install gemini --apply` (`~/.gemini/settings.json`) |
 
 Without `--apply`, the command only prints the config. With `--apply`, lp first copies the file to `<file>.lp-backup` and then adds
 only the `logicpacks` entry. `lp mcp config <client>` prints the raw snippet. To undo: remove the `logicpacks` entry, or

@@ -70,7 +70,8 @@ and `keyd` must be `ok`. Lines marked `--` are optional or created later (for ex
 # Agent phrasebook: what the user says, what you run
 
 You are an AI agent. Your user says things like "use logicpacks.io to ...". This page tells you which `lp` command does it.
-`lp` is one command line tool (Python 3.9+, nothing else). Run the commands yourself with your shell tool.
+`lp` is one command line tool (Python 3.9+, nothing else), also installed as `logicpacks`. Run the commands yourself with your shell tool.
+If `lp --version` does not print `lp 1.x`, your shell found the printer command `/usr/bin/lp`: use `logicpacks` (same tool) or `~/.logicpacks/bin/lp`.
 
 ## Agent phrasebook
 
@@ -100,7 +101,7 @@ You are an AI agent. Your user says things like "use logicpacks.io to ...". This
 | "review pack X" | `lp review <space>/<pack>@<version> --verdict approve\|reject\|needs-work --notes "<what you checked and saw>"` |
 | "tell the team on Discord/Slack/Telegram/email" | `lp channel add ...` once, then `lp notify <channel> "<text>"` |
 | "update lp" | `lp self-update` |
-| "turn on Pack Mode in Claude Code / Codex / OpenCode / Cursor / Gemini" | `lp mcp install <client> --apply` (Claude Code: `claude mcp add --scope user logicpacks -- ~/.logicpacks/bin/lp mcp`). See [mcp.md](mcp.md). |
+| "turn on Pack Mode in Claude Code / Codex / OpenCode / Cursor / Gemini" | `lp mcp install <client> --apply` (Claude Code: `claude mcp add --scope user logicpacks -- ~/.logicpacks/bin/logicpacks mcp`). See [mcp.md](mcp.md). |
 | (Pack Mode, MCP tools present) "use logicpacks.io to do X" | `search_packs` then `get_pack` then `run_pack` then `check_pack`; ask before `push_pack`, `share`, `accept_invite` and `review_pack` |
 
 Rules for agents:
@@ -122,16 +123,16 @@ Windows (PowerShell):
 irm https://logicpacks.io/lp.ps1 | iex
 ```
 
-It installs into `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`), checks the download's SHA-256, and puts that folder
-first on PATH for new shells. macOS and Linux have a printer command `/usr/bin/lp`: in the shell that ran the installer, call
+It installs into `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`) as `lp` and `logicpacks`, checks the download's SHA-256, and puts that folder
+first on PATH (ahead of /usr/bin) for new shells. macOS and Linux have a printer command `/usr/bin/lp`: in the shell that ran the installer, call
 `~/.logicpacks/bin/lp` by its full path (or open a new shell). Check with `lp --version` (prints `lp 1.0.0` or later).
 
 Then:
 
 ```sh
 lp login                 # pick your @handle (asks, with a suggestion); registers this machine's key
-lp keyd install          # key service starts at login (launchd / scheduled task / systemd user unit)
-lp doctor                # checks install, vault, keyd, registry, cloudflared
+lp keyd install          # key service starts at login (launchd / scheduled task / systemd user unit; plain background start where there is no systemd)
+lp doctor                # checks install, PATH (`lp` vs the printer), vault, keyd, registry, cloudflared
 ```
 
 Handles: lowercase, 3-30 characters, `a-z 0-9 _`, starting with a letter; words like `admin` and `logicpacks` are reserved.

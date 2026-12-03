@@ -50,7 +50,7 @@ export default function Spaces() {
           {planned && ` These are the spaces planned for Spaces 1.0; they are listed here once reviewed and published.`}
         </p>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <Cmd text="lp spaces search --category web-development" />
+          <Cmd text="logicpacks spaces search --category web-development" />
           <label className="flex items-center gap-3 rounded-xl border border-line bg-[#141413] px-4 py-3">
             <span className={`${mono} text-faint`}>Filter</span>
             <input
@@ -99,7 +99,7 @@ export default function Spaces() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-site px-4 py-16 text-[15px] text-muted sm:px-8">
-          Private and team spaces show up in <code className="font-mono text-ink">lp spaces search</code> after <code className="font-mono text-ink">lp login</code>. How spaces work:{' '}
+          Private and team spaces show up in <code className="font-mono text-ink">logicpacks spaces search</code> after <code className="font-mono text-ink">logicpacks login</code>. How spaces work:{' '}
           <Link to="/docs/spaces" className="underline decoration-line underline-offset-4 hover:text-ink">docs</Link>. For agents:{' '}
           <a href="/spaces.json" className="underline decoration-line underline-offset-4 hover:text-ink">spaces.json</a>.
         </div>

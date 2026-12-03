@@ -35,11 +35,11 @@ export const PROTOCOL = { version: '1.0', repo: null, license: 'Apache-2.0', ver
 // Pack Mode over MCP: one line per client. Each is live only once the core build verifies that client
 // (lp mcp shipped in core 48e5c9a; Claude Code, Codex, OpenCode verified). Works with any MCP client; no partnership implied.
 export const MCP_CLIENTS = [
-  { id: 'claude-code', name: 'Claude Code', add: 'lp mcp install claude --apply', live: true },
-  { id: 'codex', name: 'Codex', add: 'lp mcp install codex --apply', live: true },
-  { id: 'opencode', name: 'OpenCode', add: 'lp mcp install opencode --apply', live: true },
-  { id: 'cursor', name: 'Cursor', add: 'lp mcp install cursor --apply', live: false },
-  { id: 'gemini', name: 'Gemini CLI', add: 'lp mcp install gemini --apply', live: false },
+  { id: 'claude-code', name: 'Claude Code', add: 'logicpacks mcp install claude --apply', live: true },
+  { id: 'codex', name: 'Codex', add: 'logicpacks mcp install codex --apply', live: true },
+  { id: 'opencode', name: 'OpenCode', add: 'logicpacks mcp install opencode --apply', live: true },
+  { id: 'cursor', name: 'Cursor', add: 'logicpacks mcp install cursor --apply', live: false },
+  { id: 'gemini', name: 'Gemini CLI', add: 'logicpacks mcp install gemini --apply', live: false },
   { id: 'remote', name: 'Claude.ai and ChatGPT (hosted connector)', add: 'mcp.logicpacks.io', live: false },
 ];
 

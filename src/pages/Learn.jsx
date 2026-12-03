@@ -243,7 +243,7 @@ export default function Learn() {
         <p className="text-[17px] text-muted">Revoke one person, or kill a key: it is deleted and every grant revoked.</p>
       </Section>
 
-      <Section id="compute" n="12" label="Compute" title="lp machine." aside={<Soon part="compute" />}>
+      <Section id="compute" n="12" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
         <p className="text-[17px] text-muted">Run packs on {COMPUTE.targets.join(', ')}.</p>
         <div className="mt-6 flex flex-wrap gap-2">
           {COMPUTE.images.map((i) => (

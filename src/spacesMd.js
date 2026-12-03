@@ -97,7 +97,7 @@ LogicPacks is the domain knowledge layer for AI agents: tested outcomes, not pro
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after our review), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
 - **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, masked hint (\`sk-…243\`), provider, owner, host, created, grants, revoked.
-- **lp:** one command line tool (Python 3.9+, standard library only) for macOS, Linux and Windows: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
+- **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+, standard library only) for macOS, Linux and Windows. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
 
 ## Status
 

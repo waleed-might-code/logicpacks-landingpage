@@ -32,7 +32,9 @@ replaces the value with the placeholder again in the response. Other hosts are p
 ## keyd
 
 `lp keyd install` (start at login), `lp keyd start|stop|status`. It listens on 127.0.0.1 only: proxy port 7480, relay port 7481
-(`LP_KEYD_PORT`, `LP_RELAY_PORT`).
+(`LP_KEYD_PORT`, `LP_RELAY_PORT`). Each `LP_HOME` gets its own service (`io.logicpacks.keyd` for the default home,
+`io.logicpacks.keyd.<id>` for others), and the service file names its LP_HOME explicitly. A non-default LP_HOME refuses to start
+keyd on a default port that is already taken, so a test home can't take over the real keyd or its `keyd.json`.
 
 ## Letting a teammate use a key
 

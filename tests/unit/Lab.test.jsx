@@ -64,7 +64,7 @@ describe('/learn registry checklist and compute', () => {
       expect(items[i]).toHaveTextContent(L[k] ? 'Live' : COMING);
     });
     const compute = document.querySelector('#compute');
-    for (const t of ['lp machine', 'Vast spot GPUs', 'Android emulators', 'Blender', 'DaVinci Resolve', 'ComfyUI']) expect(compute.textContent).toContain(t);
+    for (const t of ['logicpacks machine', 'Vast spot GPUs', 'Android emulators', 'Blender', 'DaVinci Resolve', 'ComfyUI']) expect(compute.textContent).toContain(t);
     if (!L.compute) expect(within(compute).getByTestId('soon')).toBeInTheDocument();
   });
 });

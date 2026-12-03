@@ -76,6 +76,8 @@ cat > "$BIN/lp.new" <<EOF
 exec "$PY" "$BIN/lp.pyz" "\$@"
 EOF
 chmod 755 "$BIN/lp.new"; mv -f "$BIN/lp.new" "$BIN/lp"
+# same tool under a name no OS command uses (macOS/Linux ship /usr/bin/lp, the printer command)
+cp -f "$BIN/lp" "$BIN/logicpacks"; chmod 755 "$BIN/logicpacks"
 # remember the update manifest when it is not the default
 case "$MAN" in
   https://downloads.logicpacks.io/*) ;;
@@ -106,5 +108,5 @@ if [ "${LP_NO_MODIFY_PATH:-}" != "1" ]; then
 fi
 
 "$BIN/lp" --version >/dev/null 2>&1 || fail "lp was installed but does not run: $BIN/lp --version"
-say "Installed $("$BIN/lp" --version) at $BIN/lp"
+say "Installed $("$BIN/lp" --version) at $BIN/lp (also as $BIN/logicpacks)"
 say "Open a new shell (or run: export PATH=\"\$HOME/.logicpacks/bin:\$PATH\") so \`lp\` is LogicPacks, not the printer command."
