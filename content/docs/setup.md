@@ -100,6 +100,8 @@ You are an AI agent. Your user says things like "use logicpacks.io to ...". This
 | "review pack X" | `lp review <space>/<pack>@<version> --verdict approve\|reject\|needs-work --notes "<what you checked and saw>"` |
 | "tell the team on Discord/Slack/Telegram/email" | `lp channel add ...` once, then `lp notify <channel> "<text>"` |
 | "update lp" | `lp self-update` |
+| "turn on Pack Mode in Claude Code / Codex / OpenCode / Cursor / Gemini" | `lp mcp install <client> --apply` (Claude Code: `claude mcp add --scope user logicpacks -- ~/.logicpacks/bin/lp mcp`). See [mcp.md](mcp.md). |
+| (Pack Mode, MCP tools present) "use logicpacks.io to do X" | `search_packs` then `get_pack` then `run_pack` then `check_pack`; ask before `push_pack`, `share`, `accept_invite` and `review_pack` |
 
 Rules for agents:
 - Never print, write or ask for a key value. Use key NAMES; `lp run` and `lp pack check` give your process placeholders (`lp_sealed_...`).
@@ -139,4 +141,4 @@ first machine with `lp device approve <code>`.
 Registry API: `https://api.logicpacks.io` (override with `LP_REGISTRY` or `lp login --registry <url>`).
 
 More: [packs.md](packs.md) (format, routes, verification levels), [spaces.md](spaces.md), [keys.md](keys.md),
-[sharing.md](sharing.md), [security.md](security.md), [updating.md](updating.md).
+[sharing.md](sharing.md), [security.md](security.md), [updating.md](updating.md), [mcp.md](mcp.md), [protocol.md](protocol.md).

@@ -27,7 +27,7 @@ const PART = {
   measured: 'measured reliability and execution cost',
   sandboxes: 'on-demand sandboxes',
   verification: 'independent outcome verification',
-  access: 'MCP access',
+  access: 'Pack Mode over MCP (lp mcp: Claude Code, Codex, OpenCode)',
   handles: '@handles and invites (accept, reject, unshare)',
   profiles: 'profile pages at logicpacks.io/@handle',
   review: 'human review (lp review)',

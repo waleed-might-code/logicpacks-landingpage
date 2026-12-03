@@ -32,7 +32,7 @@ if (boot) {
   writeFileSync('content/docs/setup.md', md);
   console.log(`${boot}${phrase ? ` + ${phrase}` : ''} -> content/docs/setup.md`);
 } else copy(phrase, 'content/docs/setup.md');
-for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
+for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security', 'mcp']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
 for (const f of ['lp.sh', 'lp.ps1']) copy(pick(join(core, 'install', f)), `public/${f}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json')), 'content/spaces.json');
 // Verified-outcome stats from the harvester (only unique L2+ is shown on the site).

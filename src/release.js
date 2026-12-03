@@ -22,7 +22,7 @@ export const LIVE = {
   measured: false, // reliability and execution cost measured per pack
   sandboxes: false, // on-demand sandboxes to run packs
   verification: false, // independent outcome verification (3 of 3 in a sandbox)
-  access: false, // MCP server + HTTP API + CLI for any agent
+  access: true, // verified 2026-12-04: lp mcp from a fresh logicpacks.io install; Claude Code shows Connected; 12 tools over stdio
   handles: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp login --handle, share/invites/accept/reject/unshare
   profiles: false, // logicpacks.io/@handle profile pages (not built on the site yet)
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
@@ -33,14 +33,14 @@ export const LIVE = {
 export const PROTOCOL = { version: '1.0', repo: null, license: 'Apache-2.0', verbs: ['Discover', 'Execute', 'Create', 'Share', 'Verify'] };
 
 // Pack Mode over MCP: one line per client. Each is live only once the core build verifies that client
-// (lp mcp is not in the released lp 1.0.0 yet). Works with any MCP client; no partnership implied.
+// (lp mcp shipped in core 48e5c9a; Claude Code, Codex, OpenCode verified). Works with any MCP client; no partnership implied.
 export const MCP_CLIENTS = [
-  { id: 'claude-code', name: 'Claude Code', add: 'claude mcp add logicpacks -- lp mcp', live: false },
-  { id: 'codex', name: 'Codex', add: 'codex mcp add logicpacks -- lp mcp', live: false },
-  { id: 'gemini', name: 'Gemini CLI', add: 'gemini mcp add logicpacks lp mcp', live: false },
-  { id: 'cursor', name: 'Cursor', add: '"logicpacks": { "command": "lp", "args": ["mcp"] }  in ~/.cursor/mcp.json', live: false },
-  { id: 'opencode', name: 'OpenCode', add: '"logicpacks": { "type": "local", "command": ["lp", "mcp"] }  in opencode.json', live: false },
-  { id: 'claude', name: 'Claude and ChatGPT apps', add: 'add a custom connector pointing at  lp mcp --http', live: false },
+  { id: 'claude-code', name: 'Claude Code', add: 'lp mcp install claude --apply', live: true },
+  { id: 'codex', name: 'Codex', add: 'lp mcp install codex --apply', live: true },
+  { id: 'opencode', name: 'OpenCode', add: 'lp mcp install opencode --apply', live: true },
+  { id: 'cursor', name: 'Cursor', add: 'lp mcp install cursor --apply', live: false },
+  { id: 'gemini', name: 'Gemini CLI', add: 'lp mcp install gemini --apply', live: false },
+  { id: 'remote', name: 'Claude.ai and ChatGPT (hosted connector)', add: 'mcp.logicpacks.io', live: false },
 ];
 
 // "No registry combines all of these at scale." Each item is live or coming per LIVE.
@@ -103,6 +103,7 @@ export const DOCS = [
   { slug: 'packs', title: 'Packs', summary: 'The pack folder: pack.yaml, spec, code, outcome checks, refs. Find, use and check a pack.' },
   { slug: 'keys', title: 'Keys', summary: 'The local vault and swap-in proxy: add a key once, every agent reuses it without seeing it. lp run, masked hints, kill.' },
   { slug: 'sharing', title: 'Sharing', summary: 'Share a key with a teammate over a tunnel, run tickets, revoke and kill.' },
+  { slug: 'mcp', title: 'Pack Mode (MCP)', summary: 'lp mcp: add LogicPacks to Claude Code, Codex, OpenCode, Cursor or Gemini CLI. The tools, approvals and transports.' },
   { slug: 'security', title: 'Security', summary: 'What leaves your machine and what never does, the threat model, and what is not covered.' },
 ];
 

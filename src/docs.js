@@ -9,7 +9,7 @@ const raw = import.meta.glob('../content/docs/*.md', { query: '?raw', import: 'd
 const file = (name) => raw[`../content/docs/${name}.md`] ?? '';
 
 // Which release part each doc depends on.
-const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys' };
+const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys', mcp: 'access' };
 
 export function docMarkdown(slug) {
   const status = LIVE[DOC_FLAG[slug]] ? '' : file('_status').trim();

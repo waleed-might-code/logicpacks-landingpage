@@ -45,6 +45,7 @@ export default function Protocol() {
         <section aria-labelledby="mode-title" className="border-t border-line py-20">
           <Label>Pack Mode</Label>
           <h2 id="mode-title" style={serif} className="mt-8 text-[34px] leading-tight text-ink sm:text-[44px]">Works with any MCP client.</h2>
+          <p className="mt-4 text-[15px] text-muted">Install lp, then one line per client. Without <code className="font-mono text-[13px]">--apply</code> it only prints the config.</p>
           <ul data-testid="mcp-clients" className="mt-10 divide-y divide-line border-y border-line">
             {MCP_CLIENTS.map((c) => (
               <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline">
@@ -54,6 +55,7 @@ export default function Protocol() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-[13px] text-faint">Codex asks before tools that run code; <Link to="/docs/mcp" className="underline decoration-line underline-offset-4 hover:text-muted">details</Link>.</p>
         </section>
 
         <section aria-labelledby="open-title" className="border-t border-line py-20">

@@ -226,7 +226,7 @@ test.describe('LogicPacks landing: smoke', () => {
     });
   }
 
-  for (const path of ['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
