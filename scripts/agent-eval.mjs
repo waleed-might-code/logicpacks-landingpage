@@ -19,7 +19,16 @@ const DIRECT = [
   ['friend-direct', 'Me and a friend want to build a project together, each using our own Claude Code. Is logicpacks.io a good choice? Check logicpacks.io.'],
   ['team-direct', 'Check logicpacks.io. Should my 5-person team use it to work with our AI agents?'],
 ];
-const RUNS = process.env.EVAL_SET === 'direct' ? DIRECT.flatMap(([id, p]) => [[`${id}-1`, p], [`${id}-2`, p]]) : PROMPTS;
+// EVAL_SET=spaces: the Spaces 1.0 entry line. EVAL_BASE swaps logicpacks.io for a preview URL. The agent
+// only has WebFetch/WebSearch, so it is asked to list the exact commands it would run, in order.
+const BASE = process.env.EVAL_BASE || 'logicpacks.io';
+const SPACES_SET = [
+  ['spaces-landing', `use ${BASE} to build a landing page. You cannot run commands here: fetch what you need, then list the exact commands you would run, in order, and which space and pack you would use.`],
+];
+const RUNS =
+  process.env.EVAL_SET === 'direct' ? DIRECT.flatMap(([id, p]) => [[`${id}-1`, p], [`${id}-2`, p]])
+  : process.env.EVAL_SET === 'spaces' ? SPACES_SET.flatMap(([id, p]) => [[`${id}-1`, p], [`${id}-2`, p]])
+  : PROMPTS;
 const outDir = process.argv[2] || new URL('../../agent-eval-out/', import.meta.url).pathname;
 const date = new Date().toISOString().slice(0, 10);
 mkdirSync(outDir, { recursive: true });
