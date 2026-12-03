@@ -31,7 +31,7 @@ const PART = {
   handles: '@handles and invites (accept, reject, unshare)',
   profiles: 'profile pages at logicpacks.io/@handle',
   review: 'human review (lp review)',
-  compute: 'compute (lp machine)',
+  compute: 'compute (logicpacks machine; DaVinci Resolve and training images still coming)',
 };
 const parts = (live) => Object.entries(LIVE).filter(([, v]) => v === live).map(([k]) => PART[k] ?? k).join('; ');
 
@@ -55,7 +55,7 @@ const statusTable = () =>
     ['handles', 'Plain-sentence use (for example "push this as a pack, run its checks and share it with @haroon", "accept @waleed\'s invite and use his Stripe key without seeing it"), unique @handles, sharing as invites to accept or reject'],
     ['profiles', 'Profile pages at logicpacks.io/@handle'],
     ['review', 'Human review step (`lp review`); until it ships, outcomes are "verified" by automated checks, not human-reviewed'],
-    ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images for ${COMPUTE.images.join(', ')})`],
+    ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images ready: ${COMPUTE.images.filter((i) => i.ready).map((i) => i.name).join(', ')}; still coming: ${COMPUTE.images.filter((i) => !i.ready).map((i) => i.name).join(', ')}. ${COMPUTE.price})`],
   ]
     .map((r) => (Array.isArray(r) ? `| ${r[1]} | ${st(r[0])} |` : r))
     .join('\n');

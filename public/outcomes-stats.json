@@ -1,0 +1,170 @@
+{
+  "unique_verified_l2plus": 162,
+  "unique_verified_l3plus": 0,
+  "by_level": {
+    "L1": 3,
+    "L2": 162
+  },
+  "listings": 80777,
+  "listings_by_kind": {
+    "mcp": 80777
+  },
+  "servers_deduped": 74509,
+  "servers_tested": 418,
+  "servers_verified": 68,
+  "outcomes_verified": 166,
+  "needs_key": 4860,
+  "failed": 300,
+  "flaky": 1,
+  "pending": 38641,
+  "unsupported": 30639,
+  "listed_only": 0,
+  "by_status": {
+    "failed": 300,
+    "flaky": 1,
+    "needs_account": 1,
+    "needs_key": 4859,
+    "pending": 38641,
+    "unsupported": 30639,
+    "verified": 68
+  },
+  "by_category": {
+    "ai-ml": {
+      "servers_verified": 16,
+      "outcomes_verified": 46,
+      "unique_verified_l2plus": 46
+    },
+    "browser": {
+      "servers_verified": 2,
+      "outcomes_verified": 6,
+      "unique_verified_l2plus": 6
+    },
+    "cloud": {
+      "servers_verified": 2,
+      "outcomes_verified": 2,
+      "unique_verified_l2plus": 2
+    },
+    "commerce": {
+      "servers_verified": 1,
+      "outcomes_verified": 4,
+      "unique_verified_l2plus": 4
+    },
+    "databases": {
+      "servers_verified": 3,
+      "outcomes_verified": 11,
+      "unique_verified_l2plus": 11
+    },
+    "dev-tools": {
+      "servers_verified": 8,
+      "outcomes_verified": 15,
+      "unique_verified_l2plus": 15
+    },
+    "files": {
+      "servers_verified": 8,
+      "outcomes_verified": 19,
+      "unique_verified_l2plus": 19
+    },
+    "knowledge": {
+      "servers_verified": 3,
+      "outcomes_verified": 8,
+      "unique_verified_l2plus": 8
+    },
+    "other": {
+      "servers_verified": 13,
+      "outcomes_verified": 29,
+      "unique_verified_l2plus": 28
+    },
+    "productivity": {
+      "servers_verified": 1,
+      "outcomes_verified": 5,
+      "unique_verified_l2plus": 2
+    },
+    "scraping": {
+      "servers_verified": 1,
+      "outcomes_verified": 1,
+      "unique_verified_l2plus": 1
+    },
+    "search": {
+      "servers_verified": 6,
+      "outcomes_verified": 15,
+      "unique_verified_l2plus": 15
+    },
+    "utilities": {
+      "servers_verified": 4,
+      "outcomes_verified": 5,
+      "unique_verified_l2plus": 5
+    }
+  },
+  "by_source": {
+    "awesome": {
+      "listings": 5058,
+      "servers_verified": 19,
+      "outcomes_verified": 50,
+      "unique_verified_l2plus": 47
+    },
+    "github": {
+      "listings": 28201,
+      "servers_verified": 3,
+      "outcomes_verified": 8,
+      "unique_verified_l2plus": 8
+    },
+    "mcpso": {
+      "listings": 1000,
+      "servers_verified": 0,
+      "outcomes_verified": 0
+    },
+    "npm": {
+      "listings": 4948,
+      "servers_verified": 62,
+      "outcomes_verified": 154,
+      "unique_verified_l2plus": 150
+    },
+    "official-registry": {
+      "listings": 38660,
+      "servers_verified": 5,
+      "outcomes_verified": 9,
+      "unique_verified_l2plus": 9
+    },
+    "pypi": {
+      "listings": 2165,
+      "servers_verified": 0,
+      "outcomes_verified": 0
+    },
+    "smithery": {
+      "listings": 712,
+      "servers_verified": 0,
+      "outcomes_verified": 0
+    }
+  },
+  "failure_reasons": {
+    "unsupported:git_build_only": 28817,
+    "needs_key:required_env": 4744,
+    "unsupported:no_package_or_repo": 1817,
+    "failed:no_executable_library": 128,
+    "failed:start_exit": 78,
+    "needs_key:required_arg": 66,
+    "needs_key:runtime": 49,
+    "failed:cli_needs_args": 30,
+    "failed:calls_failed": 25,
+    "failed:init_timeout": 17,
+    "failed:runtime_missing": 10,
+    "failed:install_failed": 6,
+    "unsupported:runtime_dotnet": 5,
+    "failed:init_timeout_noise_stdout": 3,
+    "failed:http_only_not_stdio": 2,
+    "flaky:flaky_lt_2_of_3": 1,
+    "needs_account:smithery_hosted_needs_smithery_key": 1,
+    "failed:tools_list_error": 1
+  },
+  "definitions": {
+    "listing": "a server/actor/task found in a directory or registry; not counted publicly",
+    "outcome_id": "sha256(canonical server = normalized repo URL, else package key + tool name)[:24]; variants of one server across npm/docker/remote/directories count once",
+    "levels": "L0 catalogued, L1 executed, L2 test-verified (3/3 fresh sandbox runs pass the deterministic check), L3 human-verified, L4 reproducible",
+    "unique_verified_l2plus": "distinct outcome_id at L2 or higher",
+    "outcomes_verified": "outcome rows (server x tool) passing >= 2 of 3 runs; variants not merged",
+    "outcome": "one tool of one server that, in an isolated sandbox, installed, started, answered initialize + tools/list, and returned a result passing a deterministic check (exact sha256, or JSON shape/regex/min length) with a fixed input in >= 2 of 3 fresh runs",
+    "flaky": "a tool passing in fewer than 2 of 3 runs; not counted",
+    "needs_key": "server needs an API key/config/account we do not supply in the keyless sandbox; listed, not verified"
+  },
+  "updated_at": "2026-12-03T20:13:06Z"
+}

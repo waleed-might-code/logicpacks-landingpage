@@ -16,6 +16,7 @@ const TWINS = {
   '/docs/keys': '/keys.md',
   '/docs/sharing': '/sharing.md',
   '/docs/mcp': '/mcp.md',
+  '/docs/machines': '/machines.md',
   '/docs/security': '/security.md',
   '/story': '/story.md',
   '/research': '/research.md',

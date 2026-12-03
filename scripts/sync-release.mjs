@@ -33,6 +33,12 @@ if (boot) {
   console.log(`${boot}${phrase ? ` + ${phrase}` : ''} -> content/docs/setup.md`);
 } else copy(phrase, 'content/docs/setup.md');
 for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security', 'mcp']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
+// machines.md: drop the internal "For the website" brief.
+const machines = pick(join(core, 'docs', 'machines.md'));
+if (machines) {
+  writeFileSync('content/docs/machines.md', readFileSync(machines, 'utf8').replace(/\n## For the website[\s\S]*?(?=\n## |$)/, '\n'));
+  console.log(`${machines} -> content/docs/machines.md`);
+}
 for (const f of ['lp.sh', 'lp.ps1']) copy(pick(join(core, 'install', f)), `public/${f}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json')), 'content/spaces.json');
 // Verified-outcome stats from the harvester (only unique L2+ is shown on the site).

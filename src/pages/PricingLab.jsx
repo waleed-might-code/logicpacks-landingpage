@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
-import { COMING, LIVE } from '../release';
+import { COMING, COMPUTE, LIVE } from '../release';
 
 // /pricing for Spaces 1.0: access is free; compute and enterprise are what we charge for.
 // Compute prices appear only once the compute layer ships (LIVE.compute).
@@ -42,7 +42,7 @@ export default function PricingLab() {
             <div className={`${mono} text-muted`}>Compute</div>
             <div style={serif} className="mt-4 text-[48px] leading-none text-ink">Pay as you go</div>
             <p className="mt-6 text-[15px] leading-relaxed text-muted">
-              Free on your own machine. Hosted GPU machines and sandboxes are billed by use; prices appear here when they ship.
+              {COMPUTE.price} GPUs are rented only when a job needs one, with a daily spend cap.
             </p>
             <div className="mt-4"><Soon part="compute" /></div>
           </div>

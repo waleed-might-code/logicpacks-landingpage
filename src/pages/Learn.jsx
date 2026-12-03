@@ -3,7 +3,7 @@ import LabShell, { Cmd, Label, Section, Soon, mono, serif } from '../components/
 import { CURRENT_VERSION, LINKS, OPEN_SOURCE } from '../site';
 import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
-import { COMPUTE, REGISTRY_CHECKLIST, SAY } from '../release';
+import { COMPUTE, REGISTRY_CHECKLIST, SAY, imageLive } from '../release';
 import { COMING, LIVE, LP_PS1, LP_SH, RELEASE_NAME, SPACES, VISIBILITY } from '../release';
 
 // /learn: how LogicPacks works, one or two lines per part. Parts not verified live
@@ -244,13 +244,16 @@ export default function Learn() {
       </Section>
 
       <Section id="compute" n="12" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
-        <p className="text-[17px] text-muted">Run packs on {COMPUTE.targets.join(', ')}.</p>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <p className="text-[17px] text-muted">One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}</p>
+        <ul data-testid="compute-images" className="mt-6 flex flex-wrap gap-2">
           {COMPUTE.images.map((i) => (
-            <span key={i} className="rounded-full border border-line px-3 py-1.5 font-mono text-[12px] text-muted">{i}</span>
+            <li key={i.name} className={`rounded-full border px-3 py-1.5 font-mono text-[12px] ${imageLive(i) ? 'border-muted text-ink' : 'border-line text-faint'}`}>
+              {i.name}
+              {LIVE.compute && !i.ready && <span className="ml-2 text-[10px] uppercase tracking-[0.12em]">{COMING}</span>}
+            </li>
           ))}
-        </div>
-        <p className="mt-3 text-[13px] text-faint">Ready-made images.</p>
+        </ul>
+        <p className="mt-4 text-[13px] text-faint">{COMPUTE.facts.join(' · ')}.</p>
       </Section>
 
       <Section id="install" n="13" label="Install" title="One line." aside={<Soon part="cli" />}>

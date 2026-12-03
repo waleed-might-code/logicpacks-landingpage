@@ -54,10 +54,24 @@ export const REGISTRY_CHECKLIST = [
   ['access', 'MCP, API and CLI access for any agent'],
 ];
 
+// Compute (logicpacks machine). Facts: logicpacks-spaces/docs/machines.md. An image marked ready shows live once
+// LIVE.compute is on; DaVinci Resolve and training stay coming until core finishes them.
 export const COMPUTE = {
   targets: ['Vast spot GPUs', 'our homelab', 'Android emulators', 'VPS sandboxes'],
-  images: ['Chrome', 'Blender', 'DaVinci Resolve', 'ComfyUI', 'media tools', 'Android'],
+  images: [
+    { name: 'Chrome', ready: true },
+    { name: 'Dev box', ready: true },
+    { name: 'Media tools and Whisper', ready: true },
+    { name: 'Android', ready: true },
+    { name: 'Blender (GPU)', ready: true },
+    { name: 'ComfyUI', ready: true },
+    { name: 'DaVinci Resolve', ready: false },
+    { name: 'Training', ready: false },
+  ],
+  price: "Pay the provider's spot price; free on your own machine.",
+  facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
+export const imageLive = (i) => !!LIVE.compute && i.ready;
 
 export const isLive = (k) => !!LIVE[k];
 export const statusOf = (k) => (LIVE[k] ? 'Live' : COMING);
@@ -104,6 +118,7 @@ export const DOCS = [
   { slug: 'keys', title: 'Keys', summary: 'The local vault and swap-in proxy: add a key once, every agent reuses it without seeing it. lp run, masked hints, kill.' },
   { slug: 'sharing', title: 'Sharing', summary: 'Share a key with a teammate over a tunnel, run tickets, revoke and kill.' },
   { slug: 'mcp', title: 'Pack Mode (MCP)', summary: 'lp mcp: add LogicPacks to Claude Code, Codex, OpenCode, Cursor or Gemini CLI. The tools, approvals and transports.' },
+  { slug: 'machines', title: 'Machines', summary: 'logicpacks machine: a fresh, checked machine per task (Chrome, dev, media, Android, Blender GPU, ComfyUI), spend caps, keys and isolation.' },
   { slug: 'security', title: 'Security', summary: 'What leaves your machine and what never does, the threat model, and what is not covered.' },
 ];
 
