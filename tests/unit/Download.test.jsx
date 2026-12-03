@@ -45,7 +45,7 @@ describe('Download page', () => {
     expect(screen.getByRole('heading', { name: 'LogicPacks for Windows' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Download \.exe/ })).toHaveAttribute('href', expect.stringMatching(/\/win\/LogicPacks-[\d.]+-x64\.exe/));
     expect(screen.getByText('irm https://logicpacks.io/install.ps1 | iex')).toBeInTheDocument();
-    expect(screen.getByText(/SmartScreen/)).toBeInTheDocument();
+    expect(screen.getAllByText(/SmartScreen/).length).toBeGreaterThan(0);
     expect(screen.getByText('irm https://logicpacks.io/helper.ps1 | iex')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Node\.js|npm/);
   });

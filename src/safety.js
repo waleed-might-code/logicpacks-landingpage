@@ -37,7 +37,7 @@ ${OPEN_SOURCE.message} You can read what the app and the helper do: ${OPEN_SOURC
 
 ## 1. Production URLs
 
-- Site: ${SITE_URL}. Agent setup guide: ${SITE_URL}/setup.md.
+- Site: ${SITE_URL}. Agent setup guide: ${SITE_URL}/workspace-setup.md.
 - Every page declares \`<link rel="canonical">\` to ${SITE_URL}, and every markdown file names its canonical URL at the bottom (and in a \`Link: rel="canonical"\` header).
 - Preview builds (for example \`*.logicpacks-landingpage.pages.dev\`) are test builds: they carry \`noindex\` and say so at the top of /llms.txt and /about.md. Use the production URLs above.
 

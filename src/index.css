@@ -108,3 +108,21 @@ body {
 /* /v2 scroll cue: a gentle bob. */
 @keyframes v2-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .v2-bob { animation: v2-bob 1.8s ease-in-out infinite; }
+
+/* Rendered markdown docs (/docs/<slug>). */
+.lp-doc { color: #a3a3a1; font-size: 16px; line-height: 1.7; }
+.lp-doc h1 { font-family: 'Instrument Serif', Georgia, serif; color: #ececea; font-size: 52px; line-height: 1; margin: 0 0 1.5rem; }
+.lp-doc h2 { color: #ececea; font-size: 22px; font-weight: 500; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #2c2c2c; }
+.lp-doc h3 { color: #ececea; font-size: 17px; font-weight: 500; margin: 2rem 0 0.75rem; }
+.lp-doc p, .lp-doc ul, .lp-doc ol, .lp-doc pre, .lp-doc blockquote, .lp-doc table { margin: 0 0 1.1rem; }
+.lp-doc ul { list-style: disc; padding-left: 1.25rem; }
+.lp-doc ol { list-style: decimal; padding-left: 1.25rem; }
+.lp-doc li { margin: 0.3rem 0; }
+.lp-doc a { color: #ececea; text-decoration: underline; text-decoration-color: #2c2c2c; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.lp-doc strong { color: #ececea; font-weight: 500; }
+.lp-doc code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.85em; color: #ececea; }
+.lp-doc :not(pre) > code { background: #1a1a19; border: 1px solid #2c2c2c; border-radius: 6px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+.lp-doc pre { background: #141413; border: 1px solid #2c2c2c; border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; }
+.lp-doc pre code { font-size: 13px; line-height: 1.6; }
+.lp-doc blockquote { border: 1px solid #2c2c2c; border-radius: 12px; background: #141413; padding: 1rem 1.25rem; font-size: 14px; }
+.lp-doc blockquote p:last-child { margin: 0; }

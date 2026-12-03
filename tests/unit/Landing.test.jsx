@@ -6,7 +6,7 @@ import App from '../../src/App';
 import { RunningAt } from '../../src/pages/Landing';
 import { CONNECT_PROMPT, EXPERT_PORTRAITS_READY, HAS_SETUP, TOOLS } from '../../src/site';
 
-function renderAt(path = '/') {
+function renderAt(path = '/overview') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <App />
@@ -16,7 +16,7 @@ function renderAt(path = '/') {
 
 describe('Landing', () => {
   it('leads with the positioning line, the two buttons, the install line and the launch film', () => {
-    renderAt('/');
+    renderAt('/overview');
     expect(
       screen.getByRole('heading', { level: 1, name: /Agents and people, one workspace\./ }),
     ).toBeInTheDocument();
@@ -31,13 +31,13 @@ describe('Landing', () => {
   });
 
   it('shows the paste-in install prompt under the "In your agent" tab', () => {
-    renderAt('/');
+    renderAt('/overview');
     fireEvent.click(screen.getByRole('tab', { name: 'In your agent' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Install LogicPacks on this computer');
   });
 
   it('has the nav in order: What’s new, Pricing, Docs, Open source, Download', () => {
-    renderAt('/');
+    renderAt('/overview');
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
     const names = nav.getAllByRole('link').map((a) => a.textContent);
     expect(names).toEqual(['LogicPacks', 'What’s new', 'Pricing', 'Docs', 'Open source', 'Download']);
@@ -48,7 +48,7 @@ describe('Landing', () => {
   });
 
   it('has the every-app demo, three rows and a closing line, nothing else', () => {
-    renderAt('/');
+    renderAt('/overview');
     const h2 = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(h2).toEqual([
       'Work together.',
@@ -66,7 +66,7 @@ describe('Landing', () => {
   });
 
   it('keeps Request assistance, every-app and expert cards off the main page', () => {
-    const { container } = renderAt('/');
+    const { container } = renderAt('/overview');
     expect(container.textContent).not.toMatch(/Request assistance|Pack context/);
     for (const title of ['The same machine', 'A cursor for everyone', 'Snapshots that merge back']) {
       expect(screen.getByText(title)).toBeInTheDocument();
@@ -76,7 +76,7 @@ describe('Landing', () => {
   });
 
   it('shows every harness and editor, with a CC0 mark or a wordmark', () => {
-    renderAt('/');
+    renderAt('/overview');
     const tiles = screen.getAllByTestId('agent-tile');
     expect(tiles.map((t) => t.textContent)).toEqual(TOOLS.map((t) => t.name));
     for (const name of ['Claude Code', 'Codex', 'Cursor', 'VS Code Copilot', 'Zed', 'JetBrains']) {
@@ -91,12 +91,12 @@ describe('Landing', () => {
   it('copies the connect prompt from the hero and from the copy line; Docs is setup.md once it ships', async () => {
     const writeText = vi.fn().mockResolvedValue();
     Object.assign(navigator, { clipboard: { writeText } });
-    const { container } = renderAt('/');
-    expect(CONNECT_PROMPT).toContain('https://logicpacks.io/setup.md');
+    const { container } = renderAt('/overview');
+    expect(CONNECT_PROMPT).toContain('https://logicpacks.io/workspace-setup.md');
     // The prompt is several lines; the copy line shows it as one (truncated) code line.
     expect(screen.getByText((_, element) => element?.tagName === 'CODE' && element.textContent === CONNECT_PROMPT)).toBeInTheDocument();
     const docs = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Docs' });
-    expect(docs).toHaveAttribute('href', HAS_SETUP ? '/setup.md' : 'https://github.com/Tech-Realm/logicpacks/tree/main/docs');
+    expect(docs).toHaveAttribute('href', HAS_SETUP ? '/workspace-setup.md' : 'https://github.com/Tech-Realm/logicpacks/tree/main/docs');
     if (!HAS_SETUP) expect(container.querySelector('a[href*="setup.md"]')).toBeNull();
     fireEvent.click(screen.getAllByRole('button', { name: 'Connect your agent' })[0]);
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(CONNECT_PROMPT));
@@ -106,7 +106,7 @@ describe('Landing', () => {
   });
 
   it('keeps user-facing copy free of em dashes on every page', () => {
-    for (const path of ['/', '/new', '/download']) {
+    for (const path of ['/', '/overview', '/spaces', '/docs', '/docs/setup', '/new', '/download']) {
       const { container, unmount } = renderAt(path);
       expect(container.textContent, path).not.toMatch(/—/);
       expect(container.textContent, path).not.toMatch(/enterprise/i);
@@ -116,43 +116,30 @@ describe('Landing', () => {
 
   it('sends unknown routes home', () => {
     renderAt('/store');
-    expect(screen.getByRole('heading', { level: 1, name: /one workspace/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /domain knowledge layer/ })).toBeInTheDocument();
   });
 });
 
 describe("What's new", () => {
-  it('lists Request assistance with eight sample experts, then every-app', () => {
+  it('lists the Windows app, then every-app (Beta); no Request assistance since 0.1.14', () => {
     renderAt('/new');
     expect(screen.getByRole('heading', { level: 1, name: /What’s new\./ })).toBeInTheDocument();
     const entries = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(entries[0]).toMatch(/^Request assistance\. When an agent is not enough, add an expert who gets it done for you\./);
+    expect(entries[0]).toMatch(/^LogicPacks for Windows/);
     expect(entries[1]).toMatch(/^Every app, every agent, one machine\./);
-    expect(screen.getAllByText('Beta').length).toBe(2);
-    for (const title of ['A curated panel', 'Your own subscription', 'Delegate to a human']) {
-      expect(screen.getByText(title)).toBeInTheDocument();
-    }
-    const cards = screen.queryAllByTestId('expert-card');
-    expect(cards).toHaveLength(EXPERT_PORTRAITS_READY ? 8 : 0);
-    if (!EXPERT_PORTRAITS_READY) return;
-    for (const role of ['Blender artist', 'DaVinci colourist', 'Frontend engineer', 'Backend engineer', 'DevOps engineer', 'Motion designer', 'AI/ML engineer', 'QA engineer']) {
-      expect(screen.getByText(role)).toBeInTheDocument();
-    }
-    for (const card of cards) {
-      expect(card.querySelector('img').getAttribute('src')).toMatch(/^\/experts\/[a-z-]+\.webp$/);
-      expect(card).toHaveTextContent('View profile');
-    }
-    expect(screen.getByText('Sample experts. Portraits are illustrative.')).toBeInTheDocument();
+    expect(screen.queryByText(/Request assistance/)).toBeNull();
+    expect(screen.queryAllByTestId('expert-card')).toHaveLength(0);
   });
 
   it('redirects /releases to /new', () => {
     renderAt('/releases');
-    expect(screen.getByRole('heading', { name: /Request assistance\./ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /What’s new\./ })).toBeInTheDocument();
   });
 });
 
 describe('Trust details', () => {
   it('names the operator in the footer, with privacy, terms and WhatsApp', () => {
-    renderAt('/');
+    renderAt('/overview');
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent(/© \d{4} LogicPacks by Al Jash Trading, Abu Dhabi, UAE/);
     expect(within(footer).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
@@ -162,7 +149,7 @@ describe('Trust details', () => {
   });
 
   it('explains where it runs: your machine, with our cloud coming soon', () => {
-    renderAt('/');
+    renderAt('/overview');
     const where = screen.getByRole('heading', { name: 'Where it runs.' }).closest('section');
     expect(where).toHaveTextContent('Your machine');
     expect(where).toHaveTextContent('your login stays on your machine');
@@ -191,20 +178,20 @@ describe('Trust details', () => {
   });
 
   it('keeps the brand strip off the human page, behind its flag', () => {
-    const { container } = renderAt('/');
+    const { container } = renderAt('/overview');
     expect(screen.queryByRole('region', { name: /Brands we/ })).toBeNull();
     expect(container.querySelector('img[src^="/brands/"]')).toBeNull();
     expect(container.textContent).not.toMatch(/Bank Muscat|Toshiba|Running at|Your team|small team|Aljash/);
   });
 
   it('labels the connect prompt as text to paste into your own agent', () => {
-    renderAt('/');
+    renderAt('/overview');
     expect(screen.getByText('Paste this into your agent:')).toBeInTheDocument();
     expect(document.querySelector('[data-agent-prompt="true"]')).toHaveTextContent('setup.md');
   });
 
   it('footer links the company site with the licence and address', () => {
-    renderAt('/');
+    renderAt('/overview');
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByRole('link', { name: 'Al Jash Trading' })).toHaveAttribute('href', 'https://aljashtrading.com');
     expect(footer).toHaveTextContent('CN-1030597');
@@ -214,7 +201,7 @@ describe('Trust details', () => {
 
 describe('Story, research and pricing', () => {
   it('main page only hints at story, research, pricing and what is new, one line each', () => {
-    const { container } = renderAt('/');
+    const { container } = renderAt('/overview');
     const hints = screen.getAllByTestId('hint');
     expect(hints.map((h) => h.getAttribute('href'))).toEqual(['/story', '/research', '/pricing', '/new']);
     expect(container.textContent).not.toMatch(/testimonial|Virtual sizing|Benchmark running|\$99|access code|waitlist|invite-only/i);

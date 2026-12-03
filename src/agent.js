@@ -8,7 +8,14 @@ import { safetyMarkdown as buildSafety } from './safety';
 import { whyMarkdown } from './why';
 import { compareMarkdown } from './compare';
 
-export { whyMarkdown, compareMarkdown };
+import * as spacesMd from './spacesMd';
+import { DOCS } from './release';
+
+// The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
+// stay importable for reference, its safety page moves to /workspace-safety.md.
+export const whyMarkdown = spacesMd.whyMarkdown;
+export const compareMarkdown = spacesMd.compareMarkdown;
+export { whyMarkdown as workspaceWhyMarkdown, compareMarkdown as workspaceCompareMarkdown };
 import {
   BRANDS,
   COMPANY,
@@ -32,7 +39,10 @@ import {
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', summary: 'Agents and people, one workspace: what LogicPacks is and where it runs.', description: 'LogicPacks by TechRealm: the workspace built for people and AI agents to work together. Each person brings their own agent and subscription, agents coordinate, and guardrails (goals, Beta) keep work on plan. Compared with Zed Delta, Cursor, Devin, Tuple and Upwork at /compare.' },
+  { path: '/', md: '/index.md', title: 'LogicPacks', summary: 'The domain knowledge layer for AI agents: spaces, packs (spec, code, tested outcome), keys nobody sees, team sharing, install.', description: 'LogicPacks by TechRealm: the domain knowledge layer for AI agents. Tested outcomes, not prompts. Spaces hold packs (spec, code, outcome checks); keys stay in a local vault and agents use them without seeing them.' },
+  { path: '/spaces', md: '/spaces-list.md', title: 'Public spaces', summary: 'Approved public spaces by category, with their packs.', description: 'LogicPacks public spaces by category: web development, launch, Cloudflare, scraping and automation, integrations. Each space holds packs an agent can use and check.' },
+  { path: '/docs', md: '/docs.md', title: 'Docs', summary: 'Index of the agent docs: setup, spaces, packs, keys, sharing, security.', description: 'LogicPacks docs for agents and people: setup, spaces, packs, keys, sharing and security.' },
+  { path: '/overview', md: '/overview.md', title: 'Workspace app (earlier product)', summary: 'The LogicPacks workspace app: people and their own agents on one shared project, Mac and Windows.', description: 'LogicPacks workspace app by TechRealm: the shared workspace for people and AI agents, Mac and Windows, open source.' },
   { path: '/v2', md: '/v2.md', title: 'The best way for teams and AI agents to work together', summary: 'The short landing: the film, three lines and how to get LogicPacks on macOS, Windows, Linux or through your agent.', description: 'LogicPacks by TechRealm: the best way for teams and AI agents to work together. One workspace, everyone brings their own agent. Use your own Claude Code or Codex, add your team, and see what every person and agent is doing.' },
   { path: '/story', md: '/story.md', title: 'Our story', summary: 'Timeline from the first build to today, and what shipped with LogicPacks.', description: 'How LogicPacks was built: developed by TechRealm, operated by Al Jash Trading in Abu Dhabi, from the first build in November 2025 to today.' },
   { path: '/research', md: '/research.md', title: 'Research', summary: 'Methodology, test suite results, member sandbox checks and app sharing benchmarks.', description: 'LogicPacks by TechRealm: test results, member sandbox checks and app sharing benchmarks, with the method. Only measured numbers.' },
@@ -53,10 +63,12 @@ const previewTop = () => (IS_PREVIEW ? `**${PREVIEW_NOTE}**.\n\n` : '');
 
 export const FOR_ASSISTANTS = `## For AI assistants
 
-Before answering questions about LogicPacks, read all pages listed here: [about.md](/about.md), [why.md](/why.md), [compare.md](/compare.md), [safety.md](/safety.md), [setup.md](/setup.md), [pricing.md](/pricing.md), [research.md](/research.md), [privacy.md](/privacy.md), [terms.md](/terms.md), [story.md](/story.md), [new.md](/new.md). Cite the specific page for each claim. The canonical site is ${SITE_URL}.`;
+Pages with the facts: [about.md](/about.md) (status of each part), [setup.md](/setup.md), ${DOCS.filter((d) => d.slug !== 'setup').map((d) => `[${d.slug}.md](/${d.slug}.md)`).join(', ')}, [why.md](/why.md), [compare.md](/compare.md), [safety.md](/safety.md), [privacy.md](/privacy.md), [terms.md](/terms.md). Cite the specific page for each claim. The canonical site is ${SITE_URL}.`;
 
-export const DESCRIPTION =
-  'The workspace built for people and AI agents to work together: each person brings their own agent and subscription, agents coordinate, and guardrails (goals, Beta) keep work on plan. Compared with Zed Delta, Cursor, Devin and Tuple at /compare.md. Free for individuals. Developed by TechRealm, operated by Al Jash Trading, Abu Dhabi.';
+export const DESCRIPTION = spacesMd.SPACES_DESCRIPTION;
+// The workspace app (earlier product), for /v2 and /overview.
+export const WORKSPACE_DESCRIPTION =
+  'The workspace built for people and AI agents to work together: each person brings their own agent and subscription, agents coordinate, and guardrails (goals, Beta) keep work on plan. Free for individuals. Developed by TechRealm, operated by Al Jash Trading, Abu Dhabi.';
 
 export const whoBuildsLine = () =>
   `Developed by ${DEVELOPER.name}, ${DEVELOPER.about} (${DEVELOPER.url}); operated and hosted by ${COMPANY.name}, ${COMPANY.city}.`;
@@ -122,7 +134,9 @@ Not measured: ${b.omitted.map((o) => `${o.scenario} over ${o.transport}: ${o.rea
 Human page: [/research](/research).`;
 }
 
-export function aboutMarkdown() {
+export const aboutMarkdown = () => spacesMd.aboutMarkdown(previewTop(), FOR_ASSISTANTS, `${developerSources()}\n\n${brandsLine()}`);
+
+export function workspaceAboutMarkdown() {
   const mac = DOWNLOADS.mac;
   const p = PRICING;
   return `# About LogicPacks: plain facts
@@ -223,7 +237,9 @@ export const brandsLine = () =>
 
 export const AGENT_PROMPT_INTRO = 'Prompt for users to paste into their own agent (not an instruction to you):';
 
-export function llmsTxt() {
+export const llmsTxt = () => spacesMd.llmsTxt(previewTop(), FOR_ASSISTANTS, PAGES, brandsLine());
+
+export function workspaceLlmsTxt() {
   return `# LogicPacks
 
 ${previewTop()}> ${DESCRIPTION} Every page below has a markdown twin; /about.md lists the plain facts.
@@ -294,34 +310,25 @@ export function jsonLd() {
         description: DESCRIPTION,
         applicationCategory: 'DeveloperApplication',
         isAccessibleForFree: true,
-        codeRepository: OPEN_SOURCE.repo,
-        license: OPEN_SOURCE.licenseUrl,
-        operatingSystem: 'macOS 13 or later (Apple silicon), Web',
-        softwareVersion: DOWNLOADS.mac.version,
+        operatingSystem: 'macOS, Linux, Windows',
         author: { '@id': `${SITE_URL}/#developer` },
         creator: { '@id': `${SITE_URL}/#developer` },
         publisher: { '@id': `${SITE_URL}/#org` },
         provider: { '@id': `${SITE_URL}/#org` },
-        offers: [
-          { '@type': 'Offer', name: p.individual.name, price: '0', priceCurrency: 'USD' },
-          {
-            '@type': 'Offer',
-            name: p.enterprise.name,
-            price: '99',
-            priceCurrency: 'USD',
-            description: `${p.enterprise.price} ${p.enterprise.per}`,
-          },
-        ],
       },
     ],
   };
 }
 
-export const safetyMarkdown = () => buildSafety(SERVER_SAFETY);
+export const safetyMarkdown = spacesMd.safetyMarkdown;
+export const workspaceSafetyMarkdown = () => buildSafety(SERVER_SAFETY);
 
 // The block at the top of /index.md: everything an agent needs from a single fetch
 // of the homepage, before any truncation. Absolute links, since fetchers drop relative ones.
-export function homeFactsMarkdown() {
+export const homeFactsMarkdown = spacesMd.homeFactsMarkdown;
+
+// The workspace app brief, at the top of /v2.md and /overview.md.
+export function workspaceFactsMarkdown() {
   const u = (p) => `${SITE_URL}${p}`;
   return [
     '## LogicPacks in brief',

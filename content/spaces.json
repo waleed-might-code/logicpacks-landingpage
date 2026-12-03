@@ -1,0 +1,19 @@
+{
+  "source": "planned",
+  "updated": "2026-12-03",
+  "note": "Planned public spaces for Spaces 1.0. Not listed in the registry yet; replaced by the content build's export (scripts/sync-release.mjs) once they are approved.",
+  "categories": [
+    { "id": "web-development", "title": "Web development" },
+    { "id": "launch", "title": "Launch" },
+    { "id": "cloud-devops", "title": "Cloud and DevOps" },
+    { "id": "scraping-automation", "title": "Scraping and automation" },
+    { "id": "integrations", "title": "Integrations" }
+  ],
+  "spaces": [
+    { "id": "web-development", "title": "Web development", "category": "web-development", "status": "planned", "summary": "Landing pages, heroes, navbars, footers, motion backgrounds, 3D and minimal sites, built from our NovaMotion library.", "packs": ["landing-page", "hero", "header-navbar", "footer", "motion-background", "minimal-site", "3d-site"] },
+    { "id": "launch-skills", "title": "Launch skills", "category": "launch", "status": "planned", "summary": "Startup launch pages and launch films.", "packs": ["launch-page", "launch-film"] },
+    { "id": "cloudflare", "title": "Cloudflare", "category": "cloud-devops", "status": "planned", "summary": "Deploy a site to Pages, named and quick tunnels, DNS, Access apps, R2.", "packs": ["pages-deploy", "tunnel", "dns", "access-app", "r2"] },
+    { "id": "scraping-automation", "title": "Scraping and automation", "category": "scraping-automation", "status": "planned", "summary": "Scrapers as reusable actors, and scheduled jobs.", "packs": ["scraper-actor", "scheduled-job"] },
+    { "id": "integrations", "title": "Integrations", "category": "integrations", "status": "planned", "summary": "One pack per provider: how it authenticates, the key names it needs, a minimal call and a cheap read-only check.", "packs": ["anthropic", "openai", "cloudflare", "github", "stripe", "resend", "posthog"] }
+  ]
+}

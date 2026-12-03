@@ -29,13 +29,13 @@ export const OPEN_SOURCE = {
 // The version the copy describes. DOWNLOADS.mac.version (below) is the shipped DMG and is set at release.
 export const CURRENT_VERSION = '0.1.16';
 
-// public/setup.md is the agent setup guide. Until it ships, Docs points at the repo
+// public/workspace-setup.md is the workspace app's agent setup guide (the Spaces guide is /setup.md). Until it ships, Docs points at the repo
 // docs so nothing links a 404. The build sets __HAS_SETUP__ (vite.config.js).
 // eslint-disable-next-line no-undef
 export const HAS_SETUP = typeof __HAS_SETUP__ !== 'undefined' && __HAS_SETUP__;
 
 export const LINKS = {
-  docs: HAS_SETUP ? '/setup.md' : 'https://github.com/Tech-Realm/logicpacks/tree/main/docs',
+  docs: HAS_SETUP ? '/workspace-setup.md' : 'https://github.com/Tech-Realm/logicpacks/tree/main/docs',
   download: '/download',
   whatsNew: '/new',
   privacy: '/privacy',
@@ -147,7 +147,7 @@ export const TOOLS = [
 ];
 
 // The paste-in prompt that connects an agent already in use to LogicPacks.
-export const SETUP_URL = 'https://logicpacks.io/setup.md';
+export const SETUP_URL = 'https://logicpacks.io/workspace-setup.md';
 // Not the helper's `lp setup-prompt`: this one installs the app first (no cloud sign-in; the cloud is coming soon).
 export const CONNECT_PROMPT = `Set up LogicPacks for me: read ${SETUP_URL} and follow it.
 1. If the LogicPacks app is missing, install it with one line, which also installs the lp helper: on macOS run ${INSTALL_COMMAND} in Terminal, on Windows run ${INSTALL_COMMAND_WINDOWS} in PowerShell.

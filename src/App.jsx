@@ -11,9 +11,13 @@ import Research from './pages/Research';
 import Story from './pages/Story';
 import V2 from './pages/V2';
 import Lab from './pages/Lab';
+import Spaces from './pages/Spaces';
+import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
   '/': 'LogicPacks: the domain knowledge layer for AI agents',
+  '/spaces': 'Public spaces · LogicPacks',
+  '/docs': 'Docs · LogicPacks',
   '/overview': 'LogicPacks workspace app',
   '/download': 'Download LogicPacks',
   '/new': 'What\'s new in LogicPacks',
@@ -29,7 +33,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? TITLES['/'];
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -41,6 +45,9 @@ export default function App() {
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
   if (pathname === '/') return <Lab />;
+  if (pathname === '/spaces') return <Spaces />;
+  if (pathname === '/docs') return <DocsIndex />;
+  if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;
   if (pathname === '/v2') return <V2 />;
   return (
     <div className="min-h-screen overflow-x-clip bg-page text-ink">

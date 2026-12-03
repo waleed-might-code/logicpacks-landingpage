@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 // Flip with EXPERT_PORTRAITS_READY in src/site.js.
-const PORTRAITS = true;
+const PORTRAITS = false; // portraits were removed with Request assistance (0.1.14)
 const EXPERT_IDS = ['ingrid-solberg', 'tomas-reyes', 'anika-rao', 'jonas-weber', 'kofi-mensah', 'lea-moreau', 'yuna-park', 'karim-haddad'];
 
 test.describe('LogicPacks landing: smoke', () => {
-  test('home is the hero, the launch film, every-app, three rows and a closing line', async ({ page }) => {
-    await page.goto('/');
+  test('/overview (workspace app) is the hero, the launch film, every-app, three rows and a closing line', async ({ page }) => {
+    await page.goto('/overview');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Agents and people, one workspace.');
     // The launch film loads over its poster and offers its voiceover.
     await expect(page.getByTestId('media-video').first()).toHaveCSS('opacity', '1', { timeout: 15_000 });
@@ -25,7 +25,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await together.scrollIntoViewIfNeeded();
     await expect(together).toHaveCSS('opacity', '1', { timeout: 15_000 });
     await expect(page.getByTestId('goal-diagram')).toBeVisible();
-    await expect(page.getByTestId('agent-tile')).toHaveCount(20);
+    await expect(page.getByTestId('agent-tile')).toHaveCount(19);
     await expect(page.locator('[data-testid="agent-tile"] svg')).toHaveCount(12);
     await expect(page.getByText(/Request assistance/i)).toHaveCount(0);
     await expect(page.getByTestId('expert-card')).toHaveCount(0);
@@ -54,45 +54,27 @@ test.describe('LogicPacks landing: smoke', () => {
     }
   });
 
-  test('setup.md is served as text when it is in the build', async ({ request }) => {
-    const response = await request.get('/setup.md');
-    const type = response.headers()['content-type'] ?? '';
-    // Until setup.md ships, the SPA fallback answers with HTML: then skip.
-    test.skip(type.includes('text/html'), 'public/setup.md is not in this build yet');
-    expect(response.status()).toBe(200);
+  test('the agent docs and installers are served as text, not the SPA fallback', async ({ request }) => {
+    for (const path of ['/setup.md', '/spaces.md', '/packs.md', '/keys.md', '/sharing.md', '/security.md', '/workspace-setup.md', '/workspace-safety.md', '/lp.sh', '/lp.ps1', '/spaces.json']) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(await response.text(), path).not.toContain('<!DOCTYPE html>');
+    }
   });
 
   test('Connect your agent copies the setup prompt', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/');
+    await page.goto('/overview');
     await page.getByRole('button', { name: 'Connect your agent' }).first().click();
     await expect(page.getByText(/Paste it into Claude Code/)).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toContain('https://logicpacks.io/setup.md');
-  });
-
-  test('What’s new lists Request assistance with eight loaded portraits, then every-app', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'What’s new' }).click();
-    await expect(page).toHaveURL(/\/new$/);
-    await expect(page).toHaveTitle("What's new in LogicPacks");
-    await expect(page.getByRole('heading', { name: /Request assistance\./ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Every app, every agent, one machine\./ })).toBeAttached();
-    await expect(page.getByTestId('expert-card')).toHaveCount(PORTRAITS ? 8 : 0);
-    if (!PORTRAITS) return;
-    const imgs = page.locator('[data-testid="expert-card"] img');
-    for (let i = 0; i < 8; i++) {
-      const img = imgs.nth(i);
-      await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0), { timeout: 10_000 }).toBe(true);
-    }
-    await expect(page.getByText('Sample experts. Portraits are illustrative.')).toBeVisible();
+    expect(copied).toContain('https://logicpacks.io/workspace-setup.md');
   });
 
   test('reduced motion shows everything without animation and keeps backgrounds still', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('/overview');
     await page.locator('#closing-title').scrollIntoViewIfNeeded();
     await expect(page.locator('#closing-title')).toHaveCSS('opacity', '1');
     const playing = await page.$$eval('[data-testid="motion-bg"]', (vs) => vs.filter((v) => !v.paused).length);
@@ -101,7 +83,7 @@ test.describe('LogicPacks landing: smoke', () => {
   });
 
   test('the header hides on the way down and returns on the way up', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/overview');
     const header = page.locator('header.lp-header');
     await page.mouse.wheel(0, 1600);
     await expect(header).toHaveAttribute('data-hidden', 'true');
@@ -126,11 +108,13 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 
   for (const [path, md, phrase] of [
-    ['/', '/index.md', 'Agents and people, one workspace.'],
+    ['/', '/index.md', 'Tested outcomes, not prompts.'],
+    ['/overview', '/overview.md', 'Agents and people, one workspace.'],
+    ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
     ['/story', '/story.md', 'Public beta'],
     ['/research', '/research.md', '139/139 passed'],
     ['/pricing', '/pricing.md', '$99'],
-    ['/new', '/new.md', 'Request assistance'],
+    ['/new', '/new.md', 'LogicPacks for Windows'],
   ]) {
     test(`${path} reads without JavaScript and has a markdown twin`, async ({ request, browser }) => {
       const html = await (await request.get(path)).text();
@@ -166,10 +150,10 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.locator('footer')).toContainText('Operated by Al Jash Trading');
   });
 
-  test('one fetch of the homepage (markdown) carries the facts first', async ({ request }) => {
+  test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
     const top = md.split('\n').slice(0, 20).join('\n');
-    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', '0.1.10', 'Free for individuals', '$99', 'vs Zed Delta', 'vs Cursor', 'vs Tuple', 'vs Upwork', 'https://logicpacks.io/compare.md', 'https://logicpacks.io/safety.md', 'https://logicpacks.io/llms-full.txt']) {
+    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'lp.ps1', 'sk…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
     expect(md).not.toMatch(/\]\(\/[^/]/);
@@ -177,16 +161,35 @@ test.describe('LogicPacks landing: smoke', () => {
 
   test('llms.txt and about.md give agents the plain facts', async ({ request }) => {
     const llms = await (await request.get('/llms.txt')).text();
-    expect(llms).toMatch(/^# LogicPacks\n\n> /);
+    expect(llms).toMatch(/^# LogicPacks\n\n(\*\*This is a preview build[^\n]*\n\n)?> /);
     expect(llms).toContain('[About LogicPacks](/about.md)');
+    expect(llms).toContain('[Setup](/setup.md)');
     const about = await (await request.get('/about.md')).text();
-    for (const text of ['Established: 1994', 'CN-1030597', '$99 per workspace / month', 'never stores or proxies model API keys', 'pending']) {
+    for (const text of ['Established 1994', 'CN-1030597', '## Status', 'lp run', 'Workspace app (earlier product)']) {
       expect(about).toContain(text);
     }
   });
 
-  test('the footer names the operator and links privacy and terms', async ({ page }) => {
+  test('Spaces pages: home, /spaces, /docs and a doc load with no console errors', async ({ page }) => {
+    const errors = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('The domain knowledge layer for AI');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();
+    await expect(page).toHaveURL(/\/spaces$/);
+    await expect(page.getByTestId('space-card').first()).toBeVisible();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
+    await expect(page).toHaveURL(/\/docs$/);
+    await page.getByRole('link', { name: /^keys\.md/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Keys' })).toBeVisible();
+    await page.goto('/docs/setup');
+    await expect(page.getByRole('heading', { level: 1, name: 'Set up LogicPacks for your agent' })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('the footer names the operator and links privacy and terms', async ({ page }) => {
+    await page.goto('/overview');
     const footer = page.getByRole('contentinfo');
     await expect(footer).toContainText(/© \d{4} LogicPacks by Al Jash Trading, Abu Dhabi, UAE/);
     await footer.getByRole('link', { name: 'Privacy' }).click();
@@ -195,21 +198,21 @@ test.describe('LogicPacks landing: smoke', () => {
   });
 
   test('Download for Mac opens the download page', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/overview');
     await page.getByRole('link', { name: 'Download for Mac' }).first().click();
     await expect(page).toHaveURL(/\/download$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Download LogicPacks.');
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
