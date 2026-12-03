@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, Section, Soon, mono, serif } from '../components/LabShell';
 import { CURRENT_VERSION, LINKS, OPEN_SOURCE } from '../site';
-import { VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
+import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import { COMPUTE, REGISTRY_CHECKLIST, SAY } from '../release';
 import { COMING, LIVE, LP_PS1, LP_SH, RELEASE_NAME, SPACES, VISIBILITY } from '../release';
@@ -142,6 +142,23 @@ export default function Learn() {
 
       <Section id="outcomes" n="06" label="Verified outcomes" title={verified != null ? `${verified.toLocaleString('en-US')} verified.` : 'Verified, not listed.'}>
         <p data-testid="verified-definition" className="text-[17px] text-muted">{VERIFIED_DEFINITION}</p>
+        <ol data-testid="levels" className="mt-8 grid grid-cols-5 gap-px overflow-hidden rounded-2xl border border-line bg-line text-center">
+          {LEVELS.map(([l, t]) => (
+            <li key={l} className={`min-w-0 px-1.5 py-3 sm:p-4 ${l >= 'L2' ? 'bg-[#1a1a19]' : 'bg-[#0f0f0e]'}`}>
+              <div className={`${mono} ${l >= 'L2' ? 'text-ink' : 'text-faint'}`}>{l}</div>
+              <div className="mt-1.5 text-[11px] leading-tight text-muted [overflow-wrap:anywhere] sm:text-[13px]">{t}</div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[13px] text-faint">The count is L2 and up.</p>
+        <div className="mt-8">
+          <div className={`${mono} text-faint`}>Evidence in every pack</div>
+          <ul data-testid="evidence" className="mt-3 flex flex-wrap gap-2">
+            {EVIDENCE.map((e) => (
+              <li key={e} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-muted">{e}</li>
+            ))}
+          </ul>
+        </div>
         {bySource.length > 0 && (
           <dl data-testid="verified-by-source" className="mt-8 divide-y divide-line border-y border-line">
             {bySource.map(([k, v]) => (

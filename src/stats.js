@@ -7,18 +7,36 @@ import { API_URL, LIVE } from './release';
 const files = import.meta.glob('../public/outcomes-stats.json', { import: 'default', eager: true });
 export const STATIC_STATS = Object.values(files)[0] ?? null;
 
-export const VERIFIED_DEFINITION = 'A verified outcome is a pack result that ran in a sandbox and passed its checks 3 of 3 times. Listings and untested imports do not count.';
+export const VERIFIED_DEFINITION = 'A verified outcome is a unique outcome at level L2 or higher: its checks passed in a sandbox, 3 of 3 runs. Variants of one outcome count once; listings do not count.';
+
+// Verification levels. The counter counts unique outcomes (distinct outcome_id) at L2+.
+export const LEVELS = [
+  ['L0', 'Catalogued'],
+  ['L1', 'Executed'],
+  ['L2', 'Test-verified'],
+  ['L3', 'Human-verified'],
+  ['L4', 'Reproducible'],
+];
+
+// What every pack carries as evidence.
+export const EVIDENCE = ['Inputs', 'Tools', 'Compute', 'Checks', 'Reliability runs (ok / total)', 'Measured cost', 'Compatibility'];
+
+const num = (...vals) => {
+  for (const v of vals) {
+    const n = Number(v);
+    if (v != null && Number.isFinite(n)) return n;
+  }
+  return null;
+};
+const pos = (n) => (n != null && n > 0 ? Math.floor(n) : null);
 
 export function verifiedCount(stats) {
-  const n = Number(stats?.outcomes_verified);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : null;
+  return pos(num(stats?.unique_verified_l2plus, stats?.outcomes_verified_unique, stats?.levels_unique?.L2plus, stats?.outcomes_verified));
 }
 
-// Shown only once `lp review` ships (LIVE.review); until then the site says "verified" only.
-export function humanReviewedCount(stats) {
-  if (!LIVE.review) return null;
-  const n = Number(stats?.outcomes_human_reviewed);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : null;
+// L3+ unique outcomes; shown beside the count only once nonzero.
+export function humanVerifiedCount(stats) {
+  return pos(num(stats?.unique_verified_l3plus, stats?.outcomes_human_verified_unique, stats?.levels_unique?.L3plus, stats?.outcomes_human_verified));
 }
 
 // Breakdown of verified outcomes by source, as [[label, n]]: accepts

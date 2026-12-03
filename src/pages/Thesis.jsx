@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import useStats from '../components/useStats';
-import { humanReviewedCount, verifiedCount } from '../stats';
+import { humanVerifiedCount, verifiedCount } from '../stats';
 
 // /thesis: the manifesto. Vision lines are ambitions and say so; the counter shows
 // only verified outcomes and hides until the stats file exists.
+
+const COMPOSITION = ['Research', 'Website', 'Launch film', 'Deploy', 'Marketing', 'Monitoring'];
+const MILESTONES = ['1k', '10k', '100k', '1M'];
+const EXPANDING = ['Accounting', 'Data science', 'Engineering', 'Architecture', 'Education', 'Business ops', 'Geospatial', 'Manufacturing', 'Security', 'Legal ops', 'Healthcare admin', 'Productivity', 'Accessibility'];
 
 const LAYER = ['Proven procedures', 'Domain expertise', 'Tool selection', 'Resource requirements', 'Execution logic', 'Verification'];
 
@@ -29,7 +33,7 @@ const Arrow = () => (
 export default function Thesis() {
   const stats = useStats();
   const verified = verifiedCount(stats);
-  const reviewed = humanReviewedCount(stats);
+  const reviewed = humanVerifiedCount(stats);
   return (
     <LabShell>
       <article className="mx-auto max-w-[52rem] px-4 sm:px-8">
@@ -81,6 +85,22 @@ export default function Thesis() {
           </figure>
         </section>
 
+        <section aria-labelledby="compose-title" className="border-t border-line py-24">
+          <Label>Composition · illustrative</Label>
+          <h2 id="compose-title" style={serif} className="mt-10 text-[34px] leading-tight text-ink sm:text-[44px]">Launch a startup.</h2>
+          <ol data-testid="composition" className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3">
+            {COMPOSITION.map((c, i) => (
+              <li key={c} className="flex items-center gap-2">
+                <span className="rounded-full border border-line bg-[#141413] px-4 py-2 text-[14px] text-ink">{c}</span>
+                {i < COMPOSITION.length - 1 && <span aria-hidden="true" className="text-faint">→</span>}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 text-[17px] text-muted">
+            Six verified capabilities, composed. The outcome: a live public site, with launch assets and monitoring.
+          </p>
+        </section>
+
         <section aria-labelledby="north-title" className="border-t border-line py-24">
           <Label>North star</Label>
           <div className="mt-10 grid gap-12 md:grid-cols-[1fr_auto] md:items-end">
@@ -91,12 +111,13 @@ export default function Thesis() {
               <h2 id="north-title" className="pt-4 text-[30px] leading-tight text-ink sm:text-[38px]">
                 The number of meaningful, verified outcomes that AI agents can reliably accomplish.
               </h2>
+              <p className="pt-2 font-sans text-[15px] text-muted">We never inflate the number: we count unique verified outcomes, not listings or variants.</p>
             </div>
             {verified != null && (
               <div data-testid="verified" className="md:text-right">
                 <div style={serif} className="text-[72px] leading-none text-ink sm:text-[96px]">{verified.toLocaleString('en-US')}</div>
                 <div className={`${mono} mt-3 text-faint`}>
-                  verified outcomes{reviewed != null && ` · ${reviewed.toLocaleString('en-US')} human-reviewed`}
+                  verified outcomes{reviewed != null && ` · ${reviewed.toLocaleString('en-US')} human-verified`}
                 </div>
               </div>
             )}
@@ -109,9 +130,36 @@ export default function Thesis() {
             We aim to build the largest verified capability layer for AI agents on the planet.
           </h2>
           <p className="mt-6 text-[18px] leading-relaxed text-muted">Models democratise intelligence. LogicPacks aims to democratise capability.</p>
+          <div data-testid="milestones" className="mt-12">
+            <div className={`${mono} text-faint`}>Goals, not forecasts · verified outcomes</div>
+            <ol className="mt-4 flex flex-wrap items-center gap-3">
+              {MILESTONES.map((m, i) => (
+                <li key={m} className="flex items-center gap-3">
+                  <span style={serif} className="text-[36px] leading-none text-ink">{m}</span>
+                  {i < MILESTONES.length - 1 && <span aria-hidden="true" className="text-faint">→</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div data-testid="expanding" className="mt-12">
+            <div className={`${mono} text-faint`}>Expanding into</div>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {EXPANDING.map((d) => (
+                <li key={d} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-muted">{d}</li>
+              ))}
+            </ul>
+          </div>
           <div className="mt-16">
             <Label>Mission</Label>
             <p style={serif} className="mt-6 text-[34px] leading-tight text-ink sm:text-[44px]">Make AI practically useful.</p>
+          </div>
+          <div className="mt-20 border-t border-line pt-16">
+            <Label>Our aim</Label>
+            <div style={serif} className="mt-8 space-y-3 text-[24px] leading-snug text-muted sm:text-[30px]">
+              <p>Google indexed the world’s information.</p>
+              <p>GitHub became home to the world’s software.</p>
+              <p className="text-ink">LogicPacks aims to index, verify and make executable the world’s AI capabilities.</p>
+            </div>
           </div>
           <Link to="/learn" className="mt-16 inline-block text-[15px] text-muted hover:text-ink">How it works →</Link>
         </section>

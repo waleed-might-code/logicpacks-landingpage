@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { mono, serif } from '../components/LabShell';
 import { TELL_AGENT, TELL_EXAMPLES } from '../release';
-import { verifiedCount, humanReviewedCount } from '../stats';
+import { verifiedCount, humanVerifiedCount } from '../stats';
 import useStats from '../components/useStats';
 
 // logicpacks.io home: one line and one copy box. "use logicpacks.io to {task}" types
@@ -77,7 +77,7 @@ export default function Lab() {
   const { task, shown, still } = useRollingTask();
   const stats = useStats();
   const verified = verifiedCount(stats);
-  const reviewed = humanReviewedCount(stats);
+  const reviewed = humanVerifiedCount(stats);
   const sentence = `${TELL_AGENT} ${task}`;
 
   return (
@@ -114,7 +114,7 @@ export default function Lab() {
             {verified != null && (
               <Link to="/learn#outcomes" data-testid="verified" className="mt-12 flex flex-col items-center gap-2 hover:opacity-90">
                 <span style={serif} className="text-[64px] leading-none text-ink sm:text-[88px]">{verified.toLocaleString('en-US')}</span>
-                <span className={`${mono} text-faint`}>verified outcomes{reviewed != null && ` · ${reviewed.toLocaleString('en-US')} human-reviewed`}</span>
+                <span className={`${mono} text-faint`}>verified outcomes{reviewed != null && ` · ${reviewed.toLocaleString('en-US')} human-verified`}</span>
               </Link>
             )}
 

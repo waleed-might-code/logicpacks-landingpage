@@ -77,8 +77,20 @@ describe('/thesis', () => {
     expect(container.textContent).toContain('Not the number of tools indexed.');
     expect(container.textContent).toMatch(/Vision · our ambition/);
     expect(container.textContent).toContain('We aim to build the largest');
-    expect(container.textContent).not.toMatch(/We are the largest|human-verified|slop/i);
+    expect(container.textContent).not.toMatch(/We are the largest|slop/i);
+    expect(screen.getByTestId('composition').textContent).toMatch(/Research.*Website.*Launch film.*Deploy.*Marketing.*Monitoring/);
+    expect(screen.getByTestId('milestones')).toHaveTextContent('Goals, not forecasts');
+    expect(within(screen.getByTestId('expanding')).getAllByRole('listitem')).toHaveLength(13);
+    expect(container.textContent).toContain('LogicPacks aims to index, verify and make executable');
     if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
+  });
+});
+
+describe('/learn verification levels', () => {
+  it('shows the five levels in one row and the evidence each pack carries', () => {
+    renderAt('/learn');
+    expect(within(screen.getByTestId('levels')).getAllByRole('listitem').map((l) => l.textContent)).toEqual(['L0Catalogued', 'L1Executed', 'L2Test-verified', 'L3Human-verified', 'L4Reproducible']);
+    expect(within(screen.getByTestId('evidence')).getAllByRole('listitem')).toHaveLength(7);
   });
 });
 
@@ -134,7 +146,7 @@ describe('agent pages', () => {
   });
 });
 
-import { STATIC_STATS, verifiedBySource, verifiedCount } from '../../src/stats';
+import { STATIC_STATS, humanVerifiedCount, verifiedBySource, verifiedCount } from '../../src/stats';
 
 describe('verified outcomes', () => {
   it('shows only outcomes_verified, never listings, and nothing without a number', () => {
@@ -142,6 +154,9 @@ describe('verified outcomes', () => {
     expect(verifiedCount({ listings: 900 })).toBeNull();
     expect(verifiedCount({ outcomes_verified: 0, listings: 900 })).toBeNull();
     expect(verifiedCount({ outcomes_verified: 42, listings: 900 })).toBe(42);
+    expect(verifiedCount({ unique_verified_l2plus: 7, outcomes_verified: 438 })).toBe(7);
+    expect(humanVerifiedCount({ unique_verified_l3plus: 0 })).toBeNull();
+    expect(humanVerifiedCount({ unique_verified_l3plus: 3 })).toBe(3);
     expect(verifiedBySource({ by_source: { mcp: 30, apify: 10, 'trigger.dev': 2, empty: 0 } })).toEqual([['MCP servers', 30], ['Apify', 10], ['Trigger.dev', 2]]);
     expect(verifiedBySource({ by_source: [{ source: 'apify', outcomes_verified: 5, listings: 400 }] })).toEqual([['Apify', 5]]);
   });
