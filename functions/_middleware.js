@@ -49,7 +49,8 @@ async function abHome(request, next, env, url) {
 export async function onRequest({ request, next, env }) {
   const accept = request.headers.get('Accept') || '';
   const home = new URL(request.url);
-  if (request.method === 'GET' && home.pathname === '/' && !accept.includes('text/markdown')) return abHome(request, next, env, home);
+  // A/B test retired: / is the research-lab page for everyone (abHome kept for reference).
+  if (false && request.method === 'GET' && home.pathname === '/' && !accept.includes('text/markdown')) return abHome(request, next, env, home);
   if (request.method !== 'GET' || !accept.includes('text/markdown')) return next();
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';

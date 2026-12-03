@@ -10,9 +10,11 @@ import Pricing from './pages/Pricing';
 import Research from './pages/Research';
 import Story from './pages/Story';
 import V2 from './pages/V2';
+import Lab from './pages/Lab';
 
 const TITLES = {
-  '/': 'LogicPacks by TechRealm: people and AI agents in one workspace',
+  '/': 'LogicPacks: the domain knowledge layer for AI agents',
+  '/overview': 'LogicPacks workspace app',
   '/download': 'Download LogicPacks',
   '/new': 'What\'s new in LogicPacks',
   '/privacy': 'Privacy · LogicPacks by TechRealm',
@@ -27,8 +29,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    const b = pathname === '/' && document.documentElement.dataset.variant === 'b';
-    document.title = TITLES[b ? '/v2' : pathname] ?? TITLES['/'];
+    document.title = TITLES[pathname] ?? TITLES['/'];
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -38,8 +39,9 @@ export default function App() {
   // /v2 is the quiet landing being compared with /: its own header and footer.
   const { pathname } = useLocation();
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
-  const variantB = pathname === '/' && typeof document !== 'undefined' && document.documentElement.dataset.variant === 'b';
-  if (pathname === '/v2' || variantB) return <V2 />;
+    // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
+  if (pathname === '/') return <Lab />;
+  if (pathname === '/v2') return <V2 />;
   return (
     <div className="min-h-screen overflow-x-clip bg-page text-ink">
       <a
