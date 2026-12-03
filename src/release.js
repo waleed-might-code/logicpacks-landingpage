@@ -26,7 +26,7 @@ export const LIVE = {
   handles: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp login --handle, share/invites/accept/reject/unshare
   profiles: false, // logicpacks.io/@handle profile pages (not built on the site yet)
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
-  compute: false, // lp machine: compute layer (until Waleed confirms it shipped)
+  compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
 
 // Pack Protocol 1.0. The spec repo is linked only once it exists (null until then).
