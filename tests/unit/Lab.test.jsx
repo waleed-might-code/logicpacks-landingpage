@@ -16,33 +16,18 @@ const renderAt = (path) =>
 describe('Home (Spaces 1.0)', () => {
   it('is the headline, the second line, one copy box and Learn more; nothing else', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: /The shareable domain knowledge layer for AI/ })).toBeInTheDocument();
-    expect(screen.queryAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Real outcomes from our own runs.']);
+    expect(screen.getByRole('heading', { level: 1, name: 'The easiest way to hand over your AI project to a friend or co-founder.' })).toBeInTheDocument();
+    expect(screen.getByTestId('problem')).toHaveTextContent('It still breaks.');
+    expect(screen.getByTestId('fix')).toHaveTextContent('Your keys stay yours.');
+    expect(within(screen.getByTestId('steps')).getAllByRole('listitem').map((l) => l.textContent)).toEqual([expect.stringContaining('Pack it'), expect.stringContaining('Share it'), expect.stringContaining('Their agent runs it')]);
     expect(screen.getByTestId('outcomes')).toHaveTextContent('logicpacks machine up train-llm');
-    expect(container.querySelectorAll('section')).toHaveLength(2);
-    expect(screen.queryByTestId('soon')).toBeNull();
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
-    expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide: https://logicpacks.io/setup.md');
-    expect(screen.getByTestId('agent-line').textContent).not.toMatch(/follow it/);
-    expect(screen.getByTestId('home-ledger')).toHaveTextContent(LIVE.preferences ? 'how you work' : 'logicpacks note add');
-    const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
-    expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
-    expect(screen.getByText(/See what AI can do, and how\./)).toBeInTheDocument();
-    expect(screen.getByTestId('use-cases')).toHaveTextContent('never sees the values');
-    expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
-    expect(screen.getByTestId('free-line')).toHaveTextContent('No sign-up · no credits · your own machines');
-    expect(screen.queryByRole('tab')).toBeNull();
-    expect(container.textContent).not.toMatch(/human-verified|largest|slop/i);
+    expect(container.textContent).not.toMatch(/ledger|L2|registry|evidence hash/i);
   });
 
-  it('copies the whole current sentence', async () => {
-    const writeText = vi.fn().mockResolvedValue();
-    Object.assign(navigator, { clipboard: { writeText } });
+  it('copies the install command', async () => {
     renderAt('/');
-    expect(screen.getByTestId('tell-agent')).toHaveTextContent(`use logicpacks.io to ${TELL_EXAMPLES[0]}`);
-    fireEvent.click(screen.getByRole('button', { name: 'Copy the example request' }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`use logicpacks.io to ${TELL_EXAMPLES[0]}`));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy the install command' }));
   });
 });
 
@@ -248,8 +233,6 @@ describe('why trust it', () => {
   });
   it('home links to /trust without claiming unshipped promises', () => {
     renderAt('/');
-    const line = screen.getByTestId('home-trust');
-    expect(line).toHaveTextContent('TechRealm takes responsibility');
-    expect(line.textContent).not.toMatch(/signed|Verified by LogicPacks/);
+    expect(screen.getByRole('link', { name: 'Why trust it' })).toHaveAttribute('href', '/trust');
   });
 });

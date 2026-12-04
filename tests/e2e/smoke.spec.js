@@ -114,7 +114,7 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 
   for (const [path, md, phrase] of [
-    ['/', '/index.md', 'use logicpacks.io to'],
+    ['/', '/index.md', 'The easiest way to hand over your AI project'],
     ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
@@ -180,12 +180,8 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The shareable domain knowledge layer for AI');
-    // The task types through several real tasks.
-    const first = await page.getByTestId('task').textContent();
-    await expect.poll(async () => page.getByTestId('task').textContent(), { timeout: 8000 }).not.toBe(first);
-    await page.getByRole('link', { name: 'Learn more →' }).click();
-    await expect(page).toHaveURL(/\/learn$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('The easiest way to hand over your AI project');
+    await page.goto('/learn');
     await expect(page.locator('#keys')).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();
     await expect(page).toHaveURL(/\/spaces$/);
@@ -233,12 +229,3 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 });
 
-test('reduced motion keeps the home task still', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  await page.goto('/');
-  const first = await page.getByTestId('task').textContent();
-  await page.waitForTimeout(3500);
-  expect(await page.getByTestId('task').textContent()).toBe(first);
-  await context.close();
-});
