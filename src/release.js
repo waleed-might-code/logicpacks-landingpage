@@ -245,7 +245,7 @@ export const TRUST = [
   {
     flag: 'trustListing',
     title: 'Verified by LogicPacks',
-    promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed.',
+    promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed. L3 counts only approvals by a reviewer on the LogicPacks team list, confirmed with the one passkey pinned for that reviewer.',
     nowTitle: 'Reviewed before it is listed',
     now: 'A space is public only after our review. Levels L0 to L4 show how far each pack is proven, with its evidence. L3 (human-verified) counts only approvals by a reviewer on the LogicPacks team list, confirmed with the one passkey pinned for that reviewer (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
   },
@@ -259,7 +259,7 @@ export const TRUST = [
   {
     flag: 'permissions',
     title: 'Only what it declares',
-    promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and your agent asks you before its first run.',
+    promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and its first run needs your yes, enforced by lp. The limit: an agent with full control of your terminal could type the answer itself; the Mac dialog cannot be answered from a shell.',
     nowTitle: 'Your yes before a first run',
     now: 'The first run of a pack someone else wrote needs your yes, enforced by lp, not by the agent: a dialog on your Mac, or typing RUN in your terminal. No flag skips it, each new version asks again, and with nobody to ask lp refuses. A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. The limit: an agent with full control of your terminal could type the answer itself; the Mac dialog cannot be answered from a shell.',
   },

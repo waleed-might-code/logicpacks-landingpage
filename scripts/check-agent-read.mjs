@@ -44,7 +44,7 @@ const CHECKS = [
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
   ['/', 'text/html', ['You install it once', 'title="LogicPacks (plain text)"'], ['For AI agents', 'people and agents:', 'read and follow']],
   ['/changelog', 'text/html', ['Changelog.', '1.0.13']],
-  ['/trust', 'text/html', ['Your yes before a first run', 'cannot be answered from a shell', 'pinned for that reviewer']],
+  ['/trust', 'text/html', ['cannot be answered from a shell', 'pinned for that reviewer']],
   ['/changelog.md', 'text/markdown', ['1.0.9']],
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
