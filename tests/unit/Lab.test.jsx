@@ -18,7 +18,8 @@ describe('Home (Spaces 1.0)', () => {
     const { container } = renderAt('/');
     expect(screen.getByRole('heading', { level: 1, name: /The shareable domain knowledge layer for AI/ })).toBeInTheDocument();
     expect(screen.getByTestId('subline')).toHaveTextContent('The easiest way to hand over your AI project to a friend or co-founder.');
-    expect(screen.getByTestId('just-say-it')).toHaveTextContent('logicpacks grants');
+    expect(screen.getByTestId('say')).toHaveTextContent('Give @sara my Stripe key for 1 day');
+    expect(screen.getByTestId('say-cmd')).toHaveTextContent('logicpacks share STRIPE_KEY @sara --ttl 1d');
     expect(screen.getByTestId('problem')).toHaveTextContent('It still breaks.');
     expect(screen.getByTestId('fix')).toHaveTextContent('Your keys stay yours.');
     expect(within(screen.getByTestId('steps')).getAllByRole('listitem').map((l) => l.textContent)).toEqual([expect.stringContaining('Pack it'), expect.stringContaining('Share it'), expect.stringContaining('Their agent runs it')]);
