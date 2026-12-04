@@ -1,6 +1,6 @@
 # LogicPacks landing
 
-Source for [logicpacks.io](https://logicpacks.io): the landing page and the `/download` page for LogicPacks, the best place for agents and humans to work together.
+Source for [logicpacks.io](https://logicpacks.io). LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. (`/download` still serves the earlier workspace app.)
 
 Vite, React and Tailwind. Black, white and greys only.
 
