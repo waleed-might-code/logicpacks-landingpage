@@ -38,7 +38,10 @@ const CHECKS = [
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
   ['/AGENTS.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'Not a collaboration workspace', '/setup.md']],
   ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks']],
-  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'open capability layer for AI agents', 'Not a collaboration workspace', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
+  ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
+  ['/packs.md', 'text/markdown', ['declared as']],
+  ['/mcp.md', 'text/markdown', ['ledger_share']],
+  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'open capability layer for AI agents', 'Not a collaboration workspace', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
@@ -59,6 +62,15 @@ if (!base.includes('localhost')) {
     const ok = res.status === 301 && loc === to;
     if (!ok) failed++;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${from} -> ${res.status} ${loc}`);
+  }
+}
+// Missing agent files 404 (Pages Function; not served by vite preview).
+if (!base.includes('localhost')) {
+  for (const f of ['/no-such-doc.md', '/nope.txt']) {
+    const res = await fetch(base + f);
+    const ok = res.status === 404;
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${f} -> ${res.status}`);
   }
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.

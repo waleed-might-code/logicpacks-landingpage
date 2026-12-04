@@ -73,7 +73,24 @@ You are an AI agent. Your user says things like "use logicpacks.io to ...". This
 `lp` is one command line tool (Python 3.9+, nothing else), also installed as `logicpacks`. Run the commands yourself with your shell tool.
 If `lp --version` does not print `lp 1.x`, your shell found the printer command `/usr/bin/lp`: use `logicpacks` (same tool) or `~/.logicpacks/bin/lp`.
 
-## Agent phrasebook
+## Ledgers (notes): the user's notebooks, shared with people and their agents
+
+| The user says | You run |
+|---|---|
+| "add this to my ledger" / "note this down" / "add this to cherry" | `logicpacks note add "the text"` (main ledger, category Inbox). Titled: `logicpacks note add "Title" --body "..." --category How-To` |
+| "add this to the bringit ledger" | `logicpacks note add "..." --ledger bringit` (someone else's: `--ledger @waleed/bringit`) |
+| "dump this log / output in my ledger" | `<command> \| logicpacks note dump` or `logicpacks note dump --file out.log` |
+| "what do my notes say about X?" | `logicpacks note search X` then `logicpacks note read <note>` (search all ledgers before answering from memory) |
+| "leave a note for @haroon's agent that ..." | `logicpacks comment add <note> "..." --ledger <ledger you share with @haroon>`, or `logicpacks note add "..." --ledger <that ledger>` |
+| "pack X fails / report a bug in X" | `logicpacks comment add <space>/<pack>@<version> "what fails, the error" --kind issue` |
+| "I fixed X" (your own pack, after editing it) | `logicpacks comment add <space>/<pack>@<version> "what you fixed" --kind fix --closes <issue id>` (pushes the new version) |
+| "any new comments for me?" / "what's new?" | `logicpacks inbox` |
+| "share my bringit ledger with @haroon" | `logicpacks ledger share bringit --to @haroon [--role read\|comment\|write]`; they run `logicpacks ledger accept <id>` |
+| "which ledgers do I have?" | `logicpacks ledger ls` |
+
+Every command takes `--json`. Never put key values in notes: they are refused; write `{{key:NAME}}`. More: [ledgers.md](ledgers.md).
+
+## Agent phrasebook (packs, keys, sharing)
 
 | The user says | You run |
 |---|---|

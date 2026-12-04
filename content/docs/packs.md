@@ -170,7 +170,10 @@ Every pack version has a level. lp computes it; a `verification:` value written 
   `--json`). `lp review <space>/<pack>@<version> --verdict approve|reject|needs-work --notes "<what you checked and what you saw>"
   [--evidence <file or URL>]` writes a signed `outcome/reviews/<ver>-<handle>-<time>.yaml` and sends it to the registry.
   Notes need 30+ characters and 5+ different words; `approve` needs passing checks for that version. A review run without a
-  terminal (an agent, or the MCP `review_pack` tool) is saved as `kind: agent` and never counts as human verification.
+  terminal (an agent, or the MCP `review_pack` tool) is saved as `kind: agent` and never counts as human verification. An
+  `approve` at a terminal asks the person to type `APPROVE 1`. Honest limit: a terminal check proves a terminal, not a
+  person; an agent that fakes one (a pseudo-terminal) can still sign. Treat L3 as "a signed review the reviewer declared as
+  human" until reviews are confirmed with a passkey.
 - **Many at once (evidence grid):** `lp review apply decisions.json` records one signed review per pack in `grid` mode and
   sends them in one call (`POST /v1/reviews/batch`). It asks you to type `APPROVE <n>` at your terminal, so an agent
   cannot record a human review on its own.

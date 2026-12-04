@@ -3,8 +3,6 @@
 // twin. Everything else passes straight through to the static site.
 const TWINS = {
   '/': '/index.md',
-  '/v2': '/v2.md',
-  '/overview': '/overview.md',
   '/learn': '/learn.md',
   '/protocol': '/protocol.md',
   '/thesis': '/thesis.md',
@@ -17,15 +15,12 @@ const TWINS = {
   '/docs/sharing': '/sharing.md',
   '/docs/mcp': '/mcp.md',
   '/docs/machines': '/machines.md',
+  '/docs/ledgers': '/ledgers.md',
   '/docs/security': '/security.md',
-  '/story': '/story.md',
-  '/research': '/research.md',
   '/pricing': '/pricing.md',
-  '/new': '/new.md',
   '/download': '/download.md',
   '/privacy': '/privacy.md',
   '/terms': '/terms.md',
-  '/about': '/about.md',
   '/why': '/why.md',
   '/compare': '/compare.md',
   '/safety': '/safety.md',
@@ -65,6 +60,13 @@ export async function onRequest({ request, next, env }) {
   const home = new URL(request.url);
   // A/B test retired: / is the research-lab page for everyone (abHome kept for reference).
   if (false && request.method === 'GET' && home.pathname === '/' && !accept.includes('text/markdown')) return abHome(request, next, env, home);
+  // A missing agent file (*.md, *.txt, *.json, *.yaml) is a 404, never the SPA home page: agents read a 200 as "this exists".
+  if (/\.(md|txt|json|ya?ml)$/i.test(home.pathname)) {
+    const res = await next();
+    if (res.status === 200 && (res.headers.get('Content-Type') || '').includes('text/html'))
+      return new Response(`Not found: ${home.pathname}\nIndex of agent docs: https://logicpacks.io/llms.txt\n`, { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+    return res;
+  }
   if (request.method !== 'GET' || !accept.includes('text/markdown')) return next();
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';

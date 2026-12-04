@@ -32,7 +32,7 @@ if (boot) {
   writeFileSync('content/docs/setup.md', md);
   console.log(`${boot}${phrase ? ` + ${phrase}` : ''} -> content/docs/setup.md`);
 } else copy(phrase, 'content/docs/setup.md');
-for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security', 'mcp']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
+for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security', 'mcp', 'ledgers']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
 // machines.md: drop the internal "For the website" brief.
 const machines = pick(join(core, 'docs', 'machines.md'));
 if (machines) {

@@ -37,6 +37,14 @@ Codex asks for approval before tools that aren't read-only. For non-interactive 
 | `review_pack(pack@version, verdict, notes, evidence?)` | no | signed human review (L3) in the user's name |
 | `my_packs()` | yes | own and shared packs with counts |
 | `list_keys()` | yes | key names, masked hints, which packs can use them |
+| `ledger_list()` | yes | your ledgers: main, shared with you, core |
+| `note_search(query, ledger?, category?)` | yes | search notes across your ledgers |
+| `note_read(note, ledger?)` | yes | one note with its comment thread |
+| `note_add(title, body?, ledger?, category?, tags?)` | no | add a note (default: main ledger, category Inbox); secrets refused |
+| `note_dump(text, ledger?)` | no | append raw text/logs to today's inbox note |
+| `comment_add(target, text, kind?, ledger?, closes?)` | no | comment / issue / fix / run on a note or a pack (`space/pack@ver`) |
+| `inbox(all?)` | yes | new comments, issues, fixes, notes and invites |
+| `ledger_share(ledger, user, role?)` | no | invite @someone to a ledger (they accept first) |
 
 Tools that aren't read-only say what they do in their description (for example "RUNS CODE ON THIS COMPUTER") and return a
 `did` line. Every call is logged to `~/.logicpacks/mcp.log` (tool and arguments; anything that looks like a secret is withheld).
@@ -64,7 +72,9 @@ Sign-in page: type your @handle. A new handle is created for you right away. For
 shows a code; approve it on a computer where you use LogicPacks: `logicpacks device approve <code>`. The page continues by
 itself. Nobody can sign in as you by typing your handle.
 
-Remote tools: `search_packs`, `get_pack`, `my_packs`, `list_invites`, `accept_invite`, `reject_invite`, `share`. Packs
+Remote tools: `search_packs`, `get_pack`, `my_packs`, `list_invites`, `accept_invite`, `reject_invite`, `share`, and the
+ledger tools (`ledger_list`, `note_search`, `note_read`, `note_add`, `note_dump`, `comment_add`, `inbox`, `ledger_share`) for
+shared and synced ledgers (a local-only `main` stays on your computer; notes are signed `agent:<connector>@<you>`). Packs
 are not run on the server: keys stay on your computer. `get_pack` returns `how_to_run` (install `logicpacks`, then run).
 To let an agent run packs, use the local `lp mcp` above.
 
