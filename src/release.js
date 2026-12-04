@@ -15,7 +15,7 @@ export const COMING = 'Coming in this release';
 export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
 
 export const REAL_LIVE = {
-  macApp: true, // verified 2026-12-04: LogicPacks.app 2.0.2 DMG (Developer ID signed, notarized, spctl accepted), cask majboor/tap/logicpacks
+  macApp: false, // HIDDEN until the cask/releases move to Tech-Realm (homepage logicpacks.io, no Cherry/personal domain). App itself verified 2026-12-04: LogicPacks.app 2.0.2 DMG (Developer ID signed, notarized, spctl accepted), cask majboor/tap/logicpacks
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill

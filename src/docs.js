@@ -71,6 +71,7 @@ What people ask for, and the \`lp\` command that does it. An agent with the buil
 
 `;
   return (head + rest)
+    .replace(' / "add this to cherry"', '')
     .replace(/^Rules for agents:/m, 'Key and secret handling:')
     .replace(/^- If a command prints a notice like/m, '- When a command prints a notice like');
 }
@@ -82,6 +83,8 @@ export function docMarkdown(slug) {
   if (!md.includes('{{STATUS}}')) md = md.replace(/^(# [^\n]*\n)/, '$1\n{{STATUS}}\n');
   // setup.md opens with the definition, usage and no-onboarding lead (agents often read only the top).
   const lead = slug === 'setup' ? `${leadMarkdown()}\n` : '';
+  // Internal names (the app's old Cherry name) stay out of public docs.
+  md = md.split('\n').filter((l) => !/cherry/i.test(l)).join('\n');
   if (slug === 'setup') md = humanSetup(md);
   if (slug === 'security') md = `${md.trimEnd()}\n\n${trustMarkdown()}`;
   return md
