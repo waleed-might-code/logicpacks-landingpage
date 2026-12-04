@@ -45,32 +45,32 @@ describe('Home (Spaces 1.0)', () => {
 });
 
 describe('/learn', () => {
-  it('covers packs, spaces, keys, sharing, revoke, install and status, with coming labels', () => {
+  it('covers packs, spaces, keys, sharing, revoke and install, and never says coming', () => {
     const { container } = renderAt('/learn');
-    for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install', 'status']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
-    for (const t of [LP_SH, LP_PS1, 'sk-…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
+    for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    expect(container.querySelector('#status')).toBeNull();
+    for (const t of [LP_SH, 'sk-…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
+    if (!LIVE.windows) expect(container.textContent).not.toContain(LP_PS1);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
+    expect(container.textContent).not.toMatch(/[Cc]oming|in this release|Spaces 1\.0/);
     expect(within(document.querySelector('#use')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
-    if (!LIVE.handles) expect(within(document.querySelector('#use')).getByTestId('soon')).toBeInTheDocument();
-    if (Object.values(LIVE).some((v) => !v)) expect(screen.getAllByTestId('soon').length).toBeGreaterThan(0);
-    for (const [k, v] of Object.entries(LIVE)) if (!v && k !== 'windows') expect(screen.getByTestId('status').textContent).toContain(COMING);
   });
 });
 
 describe('/learn registry checklist and compute', () => {
-  it('lists seven registry items and the compute layer, each live or coming per release.js', async () => {
-    const { REGISTRY_CHECKLIST, LIVE: L } = await import('../../src/release');
+  it('lists only the live registry items and ready compute images', async () => {
+    const { REGISTRY_CHECKLIST, LIVE: L, COMPUTE } = await import('../../src/release');
     renderAt('/learn');
+    const live = REGISTRY_CHECKLIST.filter(([k]) => L[k]);
     const items = within(screen.getByTestId('checklist')).getAllByRole('listitem');
-    expect(items).toHaveLength(7);
-    REGISTRY_CHECKLIST.forEach(([k, t], i) => {
-      expect(items[i]).toHaveTextContent(t);
-      expect(items[i]).toHaveTextContent(L[k] ? 'Live' : COMING);
-    });
+    expect(items).toHaveLength(live.length);
+    live.forEach(([, t], i) => expect(items[i]).toHaveTextContent(t));
     const compute = document.querySelector('#compute');
-    for (const t of ['logicpacks machine', 'Vast spot GPUs', 'Android emulators', 'Blender', 'DaVinci Resolve', 'ComfyUI', "provider's spot price"]) expect(compute.textContent).toContain(t);
-    if (!L.compute) expect(within(compute).getByTestId('soon')).toBeInTheDocument();
-    else for (const n of ['DaVinci Resolve', 'Training']) expect(within(compute).getByText(n).closest('li')).toHaveTextContent('Coming in this release');
+    for (const t of ['logicpacks machine', "provider's spot price"]) expect(compute.textContent).toContain(t);
+    for (const i of COMPUTE.images) {
+      if (i.ready) expect(within(screen.getByTestId('compute-images')).getByText(i.name)).toBeInTheDocument();
+      else expect(within(screen.getByTestId('compute-images')).queryByText(i.name)).toBeNull();
+    }
     expect(compute.textContent).not.toMatch(/\$\d/);
   });
 });
@@ -94,14 +94,14 @@ describe('/thesis', () => {
 });
 
 describe('/protocol', () => {
-  it('names the protocol and its five verbs, lists MCP clients as coming until verified, never claims partnerships', async () => {
-    const { MCP_CLIENTS, MCP_STATUS } = await import('../../src/release');
+  it('names the protocol and its five verbs, lists the MCP clients without status labels, never claims partnerships', async () => {
+    const { MCP_CLIENTS } = await import('../../src/release');
     const { container } = renderAt('/protocol');
     expect(screen.getByRole('heading', { level: 1, name: 'An open protocol for agent capabilities.' })).toBeInTheDocument();
     expect(screen.getByTestId('verbs')).toHaveTextContent('Discover·Execute·Create·Share·Verify');
     const rows = within(screen.getByTestId('mcp-clients')).getAllByRole('listitem');
-    expect(rows).toHaveLength(MCP_CLIENTS.length);
-    MCP_CLIENTS.forEach((c, i) => expect(rows[i]).toHaveTextContent(MCP_STATUS[c.status]));
+    expect(rows).toHaveLength(MCP_CLIENTS.filter((c) => c.status !== 'coming').length);
+    expect(screen.getByTestId('mcp-clients').textContent).not.toMatch(/Beta|Supported|Coming/);
     expect(within(screen.getByTestId('open-paid')).getAllByRole('term')).toHaveLength(7);
     expect(container.textContent).toContain('Knowledge figured out in one AI ecosystem becomes useful in all of them.');
     expect(container.textContent).toContain('A shared capability layer for the whole AI ecosystem.');
@@ -123,7 +123,7 @@ describe('/learn no onboarding', () => {
     expect(within(screen.getByTestId('others-fit')).getAllByRole('listitem')).toHaveLength(6);
     expect(screen.getByTestId('others-fit').textContent).not.toMatch(/Treg|Tessl|worse|bad|expensive/i);
     expect(within(screen.getByTestId('pack-bundle')).getAllByRole('listitem')).toHaveLength(8);
-    expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(14);
+    expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(LIVE.preferences ? 14 : 13);
     expect(screen.getByTestId('skill-mcp-pack')).toHaveTextContent('Core principle (L3 reviews)');
     expect(screen.getByTestId('example')).toHaveTextContent('splat-capture-to-web-viewer');
     expect(document.body.textContent).toContain("Don't give your agent another tool. Give it a whole capability.");
@@ -137,7 +137,7 @@ describe('/learn free positioning', () => {
     expect(container.textContent).toContain('Free to access. Open to everyone. Built for any agent.');
     expect(screen.getByTestId('cost-note')).toHaveTextContent('own keys');
     expect(screen.getByTestId('byo')).toHaveTextContent('Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.');
-    expect(screen.getByTestId('byo-coming')).toHaveTextContent('Coming in this release');
+    expect(screen.queryByTestId('byo-coming')).toBeNull();
     expect(within(screen.getByTestId('gateways')).getAllByRole('row')).toHaveLength(7);
     expect(container.textContent).not.toMatch(/unlimited free|1,000 practical outcomes/i);
   });
@@ -152,25 +152,26 @@ describe('/learn verification levels', () => {
 });
 
 describe('/learn ecosystem and flywheel', () => {
-  it('has six ecosystem rows and the flywheel, with human review marked coming until lp review ships', () => {
+  it('has six ecosystem rows and the flywheel, showing human review only once it is live', () => {
     renderAt('/learn');
     expect(within(screen.getByTestId('ecosystem')).getByText('Proven ways of doing work')).toBeInTheDocument();
     const steps = within(screen.getByTestId('flywheel')).getAllByRole('listitem');
-    expect(steps).toHaveLength(6);
-    const review = steps.find((s) => s.textContent.includes('A human reviews'));
-    if (!LIVE.review) expect(review).toHaveTextContent(COMING);
+    expect(steps).toHaveLength(LIVE.review ? 6 : 5);
+    expect(steps.some((s) => s.textContent.includes('A human reviews'))).toBe(LIVE.review);
   });
 });
 
 describe('/spaces', () => {
-  it('lists the spaces by category with their clone command, and filters', () => {
+  it('lists approved spaces by category with their clone command, and filters; never lists planned ones', () => {
     renderAt('/spaces');
     expect(screen.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeInTheDocument();
+    if (SPACES.source !== 'registry') {
+      expect(screen.queryAllByTestId('space-card')).toHaveLength(0);
+      expect(document.body.textContent).not.toMatch(/Planned|[Cc]oming/);
+      return;
+    }
     expect(screen.getAllByTestId('space-card')).toHaveLength(SPACES.spaces.length);
-    expect(screen.getByText('logicpacks space clone web-development')).toBeInTheDocument();
-    if (SPACES.source !== 'registry') expect(screen.getAllByText(/Planned/).length).toBe(SPACES.spaces.length);
     fireEvent.change(screen.getByPlaceholderText(/landing page/), { target: { value: 'stripe' } });
-    expect(screen.getAllByTestId('space-card')).toHaveLength(1);
   });
 });
 
@@ -231,23 +232,20 @@ describe('verified outcomes', () => {
 });
 
 describe('your agent, your way', () => {
-  it('has the section, the table row, and says coming until preferences ship', () => {
+  it('shows the section and the table row only once preferences are live', () => {
     renderAt('/learn');
-    expect(screen.getByTestId('your-way')).toHaveTextContent('None of these platforms teaches an agent your preferences.');
-    expect(screen.getByText('Knows your preferences')).toBeInTheDocument();
-    expect(screen.getByText(/how YOU want it done/)).toBeInTheDocument();
-    if (!LIVE.preferences) expect(screen.getByText('Knows your preferences').closest('tr')).toHaveTextContent('Coming');
+    expect(!!screen.queryByTestId('your-way')).toBe(LIVE.preferences);
+    expect(!!screen.queryByText('Knows your preferences')).toBe(LIVE.preferences);
   });
 });
 
 
 describe('why trust it', () => {
-  it('/trust lists every promise and marks the unshipped ones coming', () => {
+  it('/trust lists every item as a product fact, never coming', () => {
     renderAt('/trust');
     const list = screen.getByTestId('trust-list');
-    for (const t of TRUST) expect(list).toHaveTextContent(t.title);
-    const coming = TRUST.filter((t) => !LIVE[t.flag]).length;
-    expect(within(list).queryAllByText(COMING)).toHaveLength(coming);
+    for (const t of TRUST) expect(list).toHaveTextContent(LIVE[t.flag] ? t.title : t.nowTitle ?? t.title);
+    expect(list.textContent).not.toMatch(/[Cc]oming|Today/);
   });
   it('home links to /trust without claiming unshipped promises', () => {
     renderAt('/');

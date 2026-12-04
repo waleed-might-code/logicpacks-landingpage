@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
-import { COMING, MCP_CLIENTS, MCP_STATUS, PROTOCOL } from '../release';
+import { MCP_CLIENTS, PROTOCOL } from '../release';
 
 // /protocol: Pack Protocol 1.0 and Pack Mode for any MCP client. No partnerships implied:
 // "works with any MCP client". Client lines are live only once verified (release.js).
@@ -34,11 +34,7 @@ export default function Protocol() {
           </ol>
           <p className="mt-8 text-[16px] text-muted">
             The spec and schemas are open ({PROTOCOL.license}).{' '}
-            {PROTOCOL.repo ? (
-              <a href={PROTOCOL.repo} className="underline decoration-line underline-offset-4 hover:text-ink">Read the spec</a>
-            ) : (
-              <span className="text-faint">Public repository {COMING.toLowerCase()}.</span>
-            )}
+            {PROTOCOL.repo && <a href={PROTOCOL.repo} className="underline decoration-line underline-offset-4 hover:text-ink">Read the spec</a>}
           </p>
         </header>
 
@@ -47,12 +43,11 @@ export default function Protocol() {
           <h2 id="mode-title" style={serif} className="mt-8 text-[34px] leading-tight text-ink sm:text-[44px]">Works with any MCP client.</h2>
           <p className="mt-4 text-[15px] text-muted">Install LogicPacks, then one line per client. Without <code className="font-mono text-[13px]">--apply</code> it only prints the config.</p>
           <ul data-testid="mcp-clients" className="mt-10 divide-y divide-line border-y border-line">
-            {MCP_CLIENTS.map((c) => (
-              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline">
+            {MCP_CLIENTS.filter((c) => c.status !== 'coming').map((c) => (
+              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline">
                 <span className="text-[15px] text-ink">{c.name}<span className="sr-only">: </span></span>
                 <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-muted">{c.add}</code>
-                <span className={`${mono} text-[10px] ${c.status === 'live' ? 'text-ink' : 'text-faint'}`}><span className="sr-only"> · </span>{MCP_STATUS[c.status]}</span>
-                {c.note && <span className="text-[12px] text-faint sm:col-span-3">{c.note}</span>}
+                {c.note && <span className="text-[12px] text-faint sm:col-span-2">{c.note}</span>}
               </li>
             ))}
           </ul>

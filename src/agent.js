@@ -91,7 +91,7 @@ export const developerSources = () =>
   `For ${DEVELOPER.name}'s background, see ${DEVELOPER.url} and its public profiles: ${DEVELOPER.profiles.join(', ')}.`;
 
 export const operatorLine = () =>
-  `LogicPacks is developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}. ${COMPANY.licence}. Address: ${COMPANY.address}. Website: ${COMPANY.website}. Contact: WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}).`;
+  `LogicPacks is developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}. ${COMPANY.licence}. Address: ${COMPANY.address}. Website: ${COMPANY.website}. Contact: hello@logicpacks.io, security@logicpacks.io, WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}).`;
 
 // Appended to every markdown twin, so each file names the operator on its own.
 export const mdFooter = (canonical = SITE_URL) =>
@@ -244,7 +244,7 @@ Methodology and full tables: [/research.md](/research.md).
 
 ## Contact
 
-WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.website}.`;
+Email hello@logicpacks.io (security: security@logicpacks.io). WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.website}.`;
 }
 
 export const brandsLine = () =>

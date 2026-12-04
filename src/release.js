@@ -8,7 +8,13 @@ import spacesData from '../content/spaces.json';
 export const RELEASE_NAME = 'Spaces 1.0';
 export const COMING = 'Coming in this release';
 
-export const LIVE = {
+// STAGED: the full product on the preview branch (every part written as current, the "1,000+ verified packs"
+// headline), so Waleed can review it before it is true. Production (main) shows only REAL_LIVE parts, and a part
+// that is not live is not mentioned at all. Set at build time by vite.config.js (__STAGED__).
+// eslint-disable-next-line no-undef
+export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
+
+export const REAL_LIVE = {
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
   registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
@@ -29,10 +35,14 @@ export const LIVE = {
   signedPacks: false, // every pack and release signed; CLI refuses tampered or unsigned (today: installer checks the release SHA-256 only)
   permissions: false, // permissions manifest (network, files, keys) enforced + agent asks before the first run
   setupSigned: false, // setup.md signed and versioned in the public pack-protocol repo
+  chatRunner: false, // works in chat apps (Claude.ai, ChatGPT) through the paired runner
+  autoUse: false, // connect once: the agent uses matching packs and your preferences by itself (auto-use skill)
+  openSourceCli: false, // the lp CLI and keyd published as open source
   preferences: false, // your ledger as preferences: logicpacks me + MCP get_preferences (flip after verifying a fresh install)
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
+export const LIVE = STAGED ? Object.fromEntries(Object.keys(REAL_LIVE).map((k) => [k, true])) : REAL_LIVE;
 
 // "No onboarding": what a user does NOT need. Each line must stay true (checked 2026-12-04 against lp 1.0.4).
 export const NO_ONBOARDING = [
@@ -152,7 +162,7 @@ export const COMPUTE = {
   byo: 'Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.',
   // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your homelab box).
   // Not yet: registering your own server as a logicpacks machine provider, and public self-hosted email packs.
-  byoNow: 'Today: install lp on any Mac or Linux machine you own and packs run there.',
+  byoNow: 'Install lp on any Mac or Linux machine you own and packs run there.',
   byoComing: 'Adding your own homelab or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
   facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
@@ -222,39 +232,46 @@ export const VISIBILITY = [
   ['Public, approved', 'Reviewed by us before it is listed. Anyone and any agent can find it by category, no account needed.'],
 ];
 
-// "Why trust it": TechRealm takes responsibility. Each promise has a flag; it reads "coming" until core ships it and
-// we verify it. `today` is only what is true now (checked 2026-12-04 against lp 1.0.7 and core main 8377f5d).
-export const SECURITY_CONTACT = 'info@techrealm.online';
+// "Why trust it": TechRealm takes responsibility. When an item's flag is live it shows `promise`; until then it
+// shows `now`, a plain product fact that is already true (checked against lp 1.0.7 and core main 8377f5d).
+export const SECURITY_CONTACT = 'security@logicpacks.io';
+export const HELLO_CONTACT = 'hello@logicpacks.io';
 export const TRUST = [
   {
     flag: 'trustListing',
     title: 'Verified by LogicPacks',
     promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed.',
-    today: 'Public spaces are listed only after our review; none are public yet. Levels L0 to L4 say how far each pack is proven.',
+    nowTitle: 'Reviewed before it is listed',
+    now: 'A space is public only after our review. Levels L0 to L4 show how far each pack is proven, with its evidence.',
   },
   {
     flag: 'signedPacks',
     title: 'Signed, tamper-evident',
     promise: 'Every pack and every release is signed, and the CLI refuses anything tampered with or unsigned.',
-    today: 'The installer checks the SHA-256 of each release against its manifest. Registry requests, reviews and key invites are signed with an Ed25519 key per machine.',
+    nowTitle: 'Checked and signed',
+    now: 'The installer checks each release against its SHA-256. Registry requests, reviews and key invites are signed with an Ed25519 key per machine.',
   },
   {
     flag: 'permissions',
     title: 'Only what it declares',
     promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and your agent asks you before its first run.',
-    today: 'A pack only gets the key names it declares, injected by your local proxy; the agent never sees the values. Agents are told to ask you before running a pack the first time.',
+    nowTitle: 'Only the keys it declares',
+    now: 'A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. Your agent asks you before running a pack the first time.',
   },
   {
     flag: 'setupSigned',
     title: 'A small, public setup file',
     promise: 'setup.md is minimal, signed and versioned in the public pack-protocol repository.',
-    today: 'setup.md is public at logicpacks.io/setup.md; the protocol it follows is open (Apache-2.0).',
+    nowTitle: 'A small, public setup file',
+    now: 'setup.md is a short public file at logicpacks.io/setup.md, and the protocol it follows is open (Apache-2.0).',
   },
   {
     flag: 'revoke',
     title: 'Disclosure, review, revocation',
-    promise: `Report a problem to ${SECURITY_CONTACT}. A TechRealm reviewer checks it, and a bad pack or key can be revoked at once.`,
-    today: `Contact: ${SECURITY_CONTACT}, or privately on GitHub (Tech-Realm/pack-protocol, Report a vulnerability); both in /.well-known/security.txt. Revoking keys and access is live (logicpacks revoke).`,
+    promise: `Report a problem to ${SECURITY_CONTACT} or privately on GitHub (Tech-Realm/pack-protocol). A TechRealm reviewer checks it, and a bad pack or key can be revoked at once.`,
+    nowTitle: 'Disclosure and revocation',
+    now: `Report a problem to ${SECURITY_CONTACT} or privately on GitHub (Tech-Realm/pack-protocol).`,
   },
 ];
+export const trustItem = (t) => (LIVE[t.flag] ? { title: t.title, text: t.promise } : { title: t.nowTitle ?? t.title, text: t.now });
 export const TRUST_LINE = 'Your agent should not follow instructions from a stranger. TechRealm takes responsibility for what is listed.';

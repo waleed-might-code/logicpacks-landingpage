@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
-import { COMING, COMPUTE, LIVE } from '../release';
+import { COMPUTE, LIVE } from '../release';
 
 // /pricing for Spaces 1.0: access is free; compute and enterprise are what we charge for.
 // Compute prices appear only once the compute layer ships (LIVE.compute).
@@ -30,10 +30,9 @@ export default function PricingLab() {
             <div className={`${mono} text-ink`}>Free</div>
             <div style={serif} className="mt-4 text-[48px] leading-none text-ink">$0</div>
             <ul className="mt-6 space-y-2.5 text-[15px]">
-              {FREE.map(([t, k]) => (
+              {FREE.filter(([, k]) => LIVE[k]).map(([t, k]) => (
                 <li key={t} className="flex items-baseline justify-between gap-3">
                   <span className="text-ink">{t}</span>
-                  {!LIVE[k] && <span className={`${mono} text-[10px] text-faint`}>{COMING}</span>}
                 </li>
               ))}
             </ul>

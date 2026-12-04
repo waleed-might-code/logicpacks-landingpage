@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import LabShell, { Cmd, Label, Soon, mono, serif } from '../components/LabShell';
-import { COMING, LIVE, SPACES } from '../release';
+import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
+import { LIVE, SPACES, STAGED } from '../release';
 
 // /spaces: approved public spaces by category. Rendered from the static export
 // (content/spaces.json); refreshed from the registry API when it answers.
@@ -33,21 +33,21 @@ export default function Spaces() {
   const q = query.trim().toLowerCase();
   const match = (s) => !q || [s.title, s.summary, s.category, ...(s.packs ?? [])].join(' ').toLowerCase().includes(q);
   const categories = data.categories.filter((c) => data.spaces.some((s) => s.category === c.id));
-  const planned = data.source !== 'registry';
+  // Planned (not yet approved) spaces are shown only in the staged preview; production lists approved ones.
+  const planned = data.source !== 'registry' && !STAGED;
 
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
         <div className="flex flex-wrap items-center gap-4">
           <Label>Public spaces</Label>
-          {planned && <Soon part="publicSpaces" />}
         </div>
         <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">
           Spaces any agent can use.
         </h1>
         <p className="mt-6 max-w-[40rem] text-[18px] leading-relaxed text-muted">
           Approved public spaces, by category. Each holds packs: a spec, reusable code and outcome checks. No account needed to read them.
-          {planned && ` These are the spaces planned for Spaces 1.0; they are listed here once reviewed and published.`}
+          {planned && ' Spaces are listed here once our review approves them.'}
         </p>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Cmd text="logicpacks spaces search --category web-development" />
@@ -63,7 +63,7 @@ export default function Spaces() {
         </div>
       </section>
 
-      {categories.map((c) => {
+      {!planned && categories.map((c) => {
         const spaces = data.spaces.filter((s) => s.category === c.id && match(s));
         if (!spaces.length) return null;
         return (
@@ -78,7 +78,7 @@ export default function Spaces() {
                   <article key={s.id} data-testid="space-card" className="rounded-2xl border border-line bg-[#141413] p-6">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <h3 className="font-mono text-[15px] text-ink">{s.id}</h3>
-                      <span className={`${mono} text-[10px] text-faint`}>{s.status === 'planned' ? `Planned · ${COMING.toLowerCase()}` : 'Public · approved'}</span>
+                      <span className={`${mono} text-[10px] text-faint`}>Public · approved</span>
                     </div>
                     <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.summary}</p>
                     {s.packs?.length > 0 && (

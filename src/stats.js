@@ -2,7 +2,7 @@
 // Read from public/outcomes-stats.json (the harvester's export, copied by
 // scripts/sync-release.mjs); later from api.logicpacks.io/v1/stats. Only
 // outcomes_verified is ever shown, never listing counts. No file, no number.
-import { API_URL, LIVE } from './release';
+import { API_URL, LIVE, STAGED } from './release';
 
 const files = import.meta.glob('../public/outcomes-stats.json', { import: 'default', eager: true });
 export const STATIC_STATS = Object.values(files)[0] ?? null;
@@ -37,7 +37,10 @@ export function isPublicStats(stats) {
   return Number.isFinite(n) && n > 0;
 }
 
+// The headline: "1,000+" at 1,000 or more, else the exact live number; hidden at 0. The staged preview shows 1,000+.
+export const formatVerified = (n) => (n >= 1000 ? '1,000+' : n.toLocaleString('en-US'));
 export function verifiedCount(stats) {
+  if (STAGED) return 1000;
   if (!isPublicStats(stats)) return null;
   return pos(num(stats?.headline?.verified_outcomes_L2plus, stats?.unique_verified_l2plus, stats?.outcomes_verified_unique, stats?.levels_unique?.L2plus, stats?.outcomes_verified));
 }

@@ -158,7 +158,7 @@ test.describe('LogicPacks landing: smoke', () => {
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
     const top = md.split('\n').slice(0, 20).join('\n');
-    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'lp.ps1', 'sk-…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
+    for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'sk-…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
     expect(md).not.toMatch(/\]\(\/[^/]/);
@@ -170,7 +170,7 @@ test.describe('LogicPacks landing: smoke', () => {
     expect(llms).toContain('[About LogicPacks](/about.md)');
     expect(llms).toContain('[Setup](/setup.md)');
     const about = await (await request.get('/about.md')).text();
-    for (const text of ['Established 1994', 'CN-1030597', '## Status', 'lp run', 'Workspace app (earlier product)']) {
+    for (const text of ['Established 1994', 'CN-1030597', '## What it includes', 'lp run', 'Workspace app (earlier product)']) {
       expect(about).toContain(text);
     }
   });
@@ -189,7 +189,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.locator('#keys')).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();
     await expect(page).toHaveURL(/\/spaces$/);
-    await expect(page.getByTestId('space-card').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
     await expect(page).toHaveURL(/\/docs$/);
     await page.getByRole('link', { name: /^keys\.md/ }).click();

@@ -3,7 +3,7 @@
 // status from src/release.js, so nothing is called live before it is verified.
 import { COMPANY, CURRENT_VERSION, DEVELOPER, DOWNLOADS, INSTALL_COMMAND, INSTALL_COMMAND_WINDOWS, OPEN_SOURCE, PRICING, SITE_URL } from './site';
 import { EVIDENCE, LEVELS, STATIC_STATS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from './stats';
-import { COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE } from './release';
+import { COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE, trustItem } from './release';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES, UVX } from './release';
 
 const u = (p) => `${SITE_URL}${p}`;
@@ -47,7 +47,7 @@ const PART = {
   measured: 'measured reliability and execution cost',
   sandboxes: 'on-demand sandboxes',
   verification: 'independent outcome verification',
-  access: 'Pack Mode over MCP (local lp mcp: Claude Code, Codex, OpenCode live; Cursor, Gemini CLI supported; remote connector https://mcp.logicpacks.io/mcp for any MCP client with OAuth, discover and share only)',
+  access: 'Pack Mode over MCP (Claude Code, Codex, OpenCode, Cursor, Gemini CLI; a remote connector at https://mcp.logicpacks.io/mcp for any MCP client with OAuth)',
   handles: '@handles and invites (accept, reject, unshare)',
   profiles: 'profile pages at logicpacks.io/@handle',
   review: 'human review (lp review)',
@@ -56,34 +56,18 @@ const PART = {
   signedPacks: 'signed packs and releases (CLI refuses tampered or unsigned)',
   permissions: 'pack permission manifests (network, files, keys)',
   setupSigned: 'setup.md signed and versioned in pack-protocol',
-  compute: 'compute (logicpacks machine; DaVinci Resolve and training images still coming)',
+  compute: 'compute on your own machines or a fresh logicpacks machine',
+  chatRunner: 'works in chat apps (Claude.ai, ChatGPT) through the paired runner',
+  autoUse: 'auto-use: connect once and the agent uses matching packs and your preferences by itself',
+  openSourceCli: 'the open-source lp CLI and keyd',
 };
 const parts = (live) => Object.entries(LIVE).filter(([, v]) => v === live).map(([k]) => PART[k] ?? k).join('; ');
 
-export const statusLine = () =>
-  allComing
-    ? `${RELEASE_NAME} is ${COMING.toLowerCase()}: the \`lp\` command line tool, keys, the registry, public spaces and team sharing are being built and are not available to install yet. The site marks each part live only after it is installed and tested from logicpacks.io. The earlier product, the LogicPacks workspace app (version ${CURRENT_VERSION}), is available today.`
-    : `${RELEASE_NAME}. Live, verified by installing from logicpacks.io on 2026-12-04: ${parts(true)}. ${COMING}: ${parts(false)}. The earlier product, the LogicPacks workspace app (version ${CURRENT_VERSION}), is available too.`;
+// What LogicPacks includes: live parts only. Production never lists a part that is not live, and has no
+// version, roadmap or "coming" wording (Waleed 2026-12-04).
+export const statusLine = () => `LogicPacks includes: ${parts(true)}.`;
 
-const statusTable = () =>
-  [
-    '| Part | Status |',
-    '|---|---|',
-    ['cli', '`lp` command line tool (macOS, Linux, Windows)'],
-    ['keys', 'Keys: local vault, keyd swap-in proxy, `lp run`'],
-    ['registry', 'Registry api.logicpacks.io (spaces index, key metadata, grants, run tickets)'],
-    ['publicSpaces', 'Approved public spaces'],
-    ['sharing', 'Team key sharing over Cloudflare tunnels'],
-    ['revoke', '`lp revoke`, `lp key kill`'],
-    ['windows', 'Windows install (`lp.ps1`) tested'],
-    ...REGISTRY_CHECKLIST.filter(([k]) => k !== 'cli').map(([k, t]) => [k, `Registry: ${t.toLowerCase()}`]),
-    ['handles', 'Plain-sentence use (for example "push this as a pack, run its checks and share it with @haroon", "accept @waleed\'s invite and use his Stripe key without seeing it"), unique @handles, sharing as invites to accept or reject'],
-    ['profiles', 'Profile pages at logicpacks.io/@handle'],
-    ['review', 'Human review step (`lp review`); until it ships, outcomes are "verified" by automated checks, not human-reviewed'],
-    ['compute', `Compute, lp machine (${COMPUTE.targets.join(', ')}; images ready: ${COMPUTE.images.filter((i) => i.ready).map((i) => i.name).join(', ')}; still coming: ${COMPUTE.images.filter((i) => !i.ready).map((i) => i.name).join(', ')}. ${COMPUTE.price})`],
-  ]
-    .map((r) => (Array.isArray(r) ? `| ${r[1]} | ${st(r[0])} |` : r))
-    .join('\n');
+const statusTable = () => Object.entries(LIVE).filter(([, v]) => v).map(([k]) => `- ${PART[k] ?? k}`).join('\n');
 
 const docsList = () => DOCS.map((d) => `- [${d.slug}.md](${u(`/${d.slug}.md`)}): ${d.summary}`).join('\n');
 
@@ -95,18 +79,18 @@ export function homeFactsMarkdown() {
   return [
     '## LogicPacks in brief',
     '',
-    `- **What it is:** LogicPacks (logicpacks.io) is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. Its line: the domain knowledge layer for AI agents. Spaces are Git repositories filed by category (private by default, team, or public after review). Each space holds packs: one job an agent can finish and prove, as a spec, reusable code and outcome checks.`,
-    `- **Keys:** add an API key once with \`lp key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`lp run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`. Teammates use shared keys through the owner's machine over a Cloudflare tunnel and never hold the value; \`lp revoke\` and \`lp key kill\` cut access.`,
-    `- **For agents:** when a user says "${TELL_AGENT} …", read ${u('/setup.md')}: install \`lp\`, search spaces by category (\`lp spaces search --category web-development\`), use a pack, run it with \`lp run\`, and report done only when \`lp pack check\` passes.`,
-    `- **Verified outcomes:** Levels: ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. Each pack carries evidence: ${EVIDENCE.join(', ').toLowerCase()}. ${VERIFIED_DEFINITION}${verifiedCount(STATIC_STATS) != null ? ` Count: ${verifiedCount(STATIC_STATS)}${verifiedBySource(STATIC_STATS).length ? ` (${verifiedBySource(STATIC_STATS).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${STATIC_STATS.updated ? `, as of ${STATIC_STATS.updated}` : ''}.` : ' No count is published yet.'}`,
-    `- **Install:** macOS/Linux \`${LP_SH}\`; Windows \`${LP_PS1}\`. Python 3.9+, no other dependencies, no account for public spaces.`,
-    `- **Ledgers (live):** a private notebook of markdown notes that you and your agents read and write (\`logicpacks note add\`, \`logicpacks note search\`, MCP \`note_search\`). It stays on your machine unless you sync it or invite someone. Details ${u('/ledgers.md')}. ${LIVE.preferences ? '' : 'Preferences (your agent reading how you like things done, \`logicpacks me\`) are coming.'}`,
-    `- **Status:** ${statusLine()}`,
-    `- **Trust and legal:** why trust it ${u('/trust')} (${u('/trust.md')}); security ${u('/security.md')}; disclosure ${u('/.well-known/security.txt')}; terms ${u('/terms')}; privacy ${u('/privacy')}; for non-developers ${u('/for-everyone')}.`,
-    `- **Who:** developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}.`,
-    `- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription, no separate app. The user says "use logicpacks.io to …"; the agent installs the lp CLI itself (or uses MCP), finds the pack and runs it. An @handle is only needed to push, share or review.`,
-    `- **Free to access:** no subscription or platform fee; bring your own agent. Bring your own compute: packs run on your machine, your server or your homelab, end to end (install lp there); renting a GPU is optional, never required, at the provider's price. Paid APIs run on your own keys at the provider's price. Details ${u('/pricing.md')}.`,
-    `- **Detail pages:** thesis ${u('/thesis.md')}; protocol ${u('/protocol.md')}; how it works ${u('/learn.md')}; setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
+    `- **What it is:** LogicPacks (logicpacks.io) is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.`,
+    `- **What it does for you:** you tell the AI agent you already use (Claude Code, Codex, Cursor and others) "${TELL_AGENT} <task>". Your agent finds a verified, reusable recipe for that job (a pack), sets it up, runs it on your own computer and reports done only when the pack's checks pass. Free, no sign-up.`,
+    '- **Who does the typing:** your agent, not you. It installs the small `logicpacks` tool and runs the commands. It is told to ask you before running a pack for the first time. Once Pack Mode (MCP) is added to your agent, it sees the LogicPacks tools in every session, so it can look for a pack without you naming logicpacks.io.',
+    `- **Remembering how you work:** ${LIVE.preferences ? 'your preferences (how you work, your technical level, your style, budget and approval rules) live in a private ledger that every agent reads first (`logicpacks me`), and agents add what they learn.' : `a private ledger: markdown notes you and your agents read and write (\`logicpacks note add\`, \`logicpacks note search\`); it stays on your machine unless you sync it or invite someone (${u('/ledgers.md')}).`}`,
+    `- **What you get:** ${parts(true)}. Open protocol: Pack Protocol 1.0, Apache-2.0, with a conformance suite (https://github.com/Tech-Realm/pack-protocol).`,
+    `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and keyd are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
+    `- **Who runs this:** TechRealm (${DEVELOPER.url}), ${DEVELOPER.about}, builds and maintains LogicPacks. The licensed legal entity is ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
+    `- **Cost:** free to access: no subscription, no platform fee, no credits. Packs run on your own machines; paid APIs use your own keys at the provider's price; renting a GPU is optional. We plan to charge only for optional rented compute and enterprise features (private packs, governance) (${u('/pricing.md')}).`,
+    `- **Install (your agent does this):** macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
+    `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`.`,
+    `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
+    `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',
   ].join('\n');
 }
@@ -126,13 +110,11 @@ LogicPacks is the open capability layer for AI agents: verified, reusable outcom
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after our review), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
 - **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, masked hint (\`sk-…243\`), provider, owner, host, created, grants, revoked.
-- **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+, standard library only) for macOS, Linux and Windows. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
+- **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+, standard library only) for macOS and Linux${LIVE.windows ? ' and Windows' : ''}. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
 
-## Status
+## What it includes
 
 ${statusTable()}
-
-${statusLine()}
 
 ## Install
 
@@ -286,9 +268,9 @@ ${previewTop}> ${SPACES_DESCRIPTION}
 
 ${leadMarkdown()}
 
-Status: ${statusLine()}
+${statusLine()}
 
-When a user tells an agent "${TELL_AGENT} …" (for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}" or "${TELL_AGENT} build a landing page"), the agent reads [setup.md](/setup.md): install \`lp\` (\`${LP_SH}\` or \`${LP_PS1}\`), find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
+When a user tells an agent "${TELL_AGENT} …" (for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}" or "${TELL_AGENT} build a landing page"), the agent reads [setup.md](/setup.md): install \`lp\` (\`${LP_SH}\`${LIVE.windows ? ` or \`${LP_PS1}\`` : ''}), find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
 
 LogicPacks by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}. Developed by ${DEVELOPER.name} (${DEVELOPER.url}).
 
@@ -322,13 +304,13 @@ ${pages.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 `;
 }
 
-// "Why trust it" for /trust.md and the end of /security.md. Coming items say so; "Today" is only what is true now.
+// "Why trust it" for /trust.md and the end of /security.md.
 export function trustMarkdown() {
   return `## Why trust it
 
 ${TRUST_LINE}
 
-${TRUST.map((t, i) => `${i + 1}. **${t.title}**${LIVE[t.flag] ? '' : ` (${COMING.toLowerCase()})`}: ${t.promise}${LIVE[t.flag] ? '' : ` Today: ${t.today}`}`).join('\n')}
+${TRUST.map(trustItem).map((t, i) => `${i + 1}. **${t.title}:** ${t.text}`).join('\n')}
 
 Report a problem: ${SECURITY_CONTACT} (see https://logicpacks.io/.well-known/security.txt).
 `;

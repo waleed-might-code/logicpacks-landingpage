@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
-import LabShell, { Cmd, Label, Section, Soon, mono, serif } from '../components/LabShell';
+import LabShell, { Cmd, Label, Section, mono, serif } from '../components/LabShell';
 import TrustList from '../components/TrustList';
-import { CURRENT_VERSION, LINKS, OPEN_SOURCE } from '../site';
-import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
+import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, formatVerified, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, YOUR_WAY, imageLive } from '../release';
-import { COMING, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, UVX, VISIBILITY } from '../release';
+import { LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, SPACES, UVX, VISIBILITY } from '../release';
 
-// /learn: how LogicPacks works, one or two lines per part. Parts not verified live
-// (src/release.js LIVE) carry "Coming in this release".
+// /learn: how LogicPacks works, one or two lines per part. Production shows only what is live
+// (src/release.js LIVE); a part that is not live is simply not mentioned. Section numbers count what is shown.
 
 const GATEWAYS = [
   ['Business model', 'Monetise tool access', 'Free capability access'],
@@ -47,31 +46,16 @@ const PACK_PARTS = [
 ];
 
 
-const STATUS_ROWS = [
-  ['cli', 'lp command line tool'],
-  ['keys', 'Keys: vault, proxy, lp run'],
-  ['registry', 'Registry, api.logicpacks.io'],
-  ['publicSpaces', 'Public spaces'],
-  ['sharing', 'Team sharing'],
-  ['revoke', 'Revoke and kill'],
-  ['handles', '@handles and invites'],
-  ['profiles', 'Profile pages at logicpacks.io/@handle'],
-  ['review', 'Human review (lp review)'],
-  ['preferences', 'Your preferences (ledger, logicpacks me)'],
-  ['compute', 'Compute (lp machine)'],
-];
-
 export default function Learn() {
   const stats = useStats();
   const verified = verifiedCount(stats);
   const bySource = verifiedBySource(stats);
+  let n = 0;
+  const next = () => String(++n).padStart(2, '0');
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
-        <div className="flex flex-wrap items-center gap-4">
-          <Label>LogicPacks {RELEASE_NAME}</Label>
-          <Soon part="cli" />
-        </div>
+        <Label>LogicPacks</Label>
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">
           Give your agent capabilities, not just tools.
         </h1>
@@ -82,7 +66,7 @@ export default function Learn() {
         <p data-testid="byo" className="mt-6 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{COMPUTE.byo}</p>
       </section>
 
-      <Section id="onboarding" n="01" label="No onboarding" title="One sentence. No sign-up.">
+      <Section id="onboarding" n={next()} label="No onboarding" title="One sentence. No sign-up.">
         <p className="max-w-[40rem] text-[17px] leading-relaxed text-muted">
           Say <span className="font-mono text-[15px] text-ink">use logicpacks.io to …</span> to the agent you already use. It finds the pack, sets itself up and runs it. A public resource, like Wikipedia, not a SaaS.
         </p>
@@ -96,7 +80,7 @@ export default function Learn() {
         </ul>
       </Section>
 
-      <Section id="fit" n="02" label="Where others fit" title="Many of these can live inside a pack.">
+      <Section id="fit" n={next()} label="Where others fit" title="Many of these can live inside a pack.">
         <ul data-testid="others-fit" className="divide-y divide-line border-y border-line">
           {OTHERS_FIT.rows.map((r) => (
             <li key={r.name} className="grid gap-1 py-3.5 sm:grid-cols-[10rem_12rem_1fr] sm:items-baseline">
@@ -111,7 +95,7 @@ export default function Learn() {
         <p className="mt-3 text-[12px] text-faint">In their own words, from their home pages, checked {OTHERS_FIT.checked}.</p>
       </Section>
 
-      <Section id="gateways" n="03" label="Compared" title="Tool gateways vs LogicPacks.">
+      <Section id="gateways" n={next()} label="Compared" title="Tool gateways vs LogicPacks.">
         <div data-testid="gateways" className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[30rem] text-left text-[14px] sm:text-[15px]">
             <thead className={`${mono} bg-[#141413] text-faint`}>
@@ -134,33 +118,38 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="use" n="04" label="How to use it" title="Just say it." aside={<Soon part="handles" />}>
+      <Section id="use" n={next()} label="How to use it" title="Just say it.">
         <ul data-testid="say" className="space-y-3">
           {SAY.map((t) => (
             <li key={t} className="rounded-xl border border-line bg-[#141413] px-5 py-4 font-mono text-[15px] text-ink">“{t}”</li>
           ))}
         </ul>
+        {(LIVE.autoUse || LIVE.chatRunner) && (
+          <p data-testid="auto-use" className="mt-5 text-[16px] leading-relaxed text-ink">
+            {LIVE.autoUse && 'Connect once: your agent uses matching packs and your preferences by itself. '}
+            {LIVE.chatRunner && 'Works in chat apps too: Claude.ai and ChatGPT run packs through a runner paired with your machine.'}
+          </p>
+        )}
         <p className="mt-5 text-[14px] text-faint">
-          Everyone gets a unique @handle; sharing is an invite they accept or reject. Profile pages at logicpacks.io/@handle are coming. Commands for agents: <Link to="/docs" className="underline decoration-line underline-offset-4 hover:text-muted">docs</Link>.
+          Everyone gets a unique @handle; sharing is an invite they accept or reject.{LIVE.profiles ? ' Profile pages live at logicpacks.io/@handle.' : ''} Commands for agents: <Link to="/docs" className="underline decoration-line underline-offset-4 hover:text-muted">docs</Link>.
         </p>
       </Section>
 
-      <Section id="registry" n="05" label="The registry" title="All of it, in one place.">
-        <p className="text-[17px] text-muted">No registry combines these at scale. LogicPacks is built to do all seven.</p>
+      <Section id="registry" n={next()} label="The registry" title="All of it, in one place.">
+        <p className="text-[17px] text-muted">No other registry combines these. LogicPacks does.</p>
         <ul data-testid="checklist" className="mt-8 divide-y divide-line border-y border-line">
-          {REGISTRY_CHECKLIST.map(([k, t]) => (
+          {REGISTRY_CHECKLIST.filter(([k]) => LIVE[k]).map(([k, t]) => (
             <li key={k} className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
               <span className="flex items-baseline gap-3 text-[16px] text-ink">
-                <span aria-hidden="true" className={`font-mono text-[13px] ${LIVE[k] ? 'text-ink' : 'text-faint'}`}>{LIVE[k] ? '✓' : '○'}</span>
+                <span aria-hidden="true" className="font-mono text-[13px] text-ink">✓</span>
                 {t}
               </span>
-              <span className={`${mono} text-[10px] ${LIVE[k] ? 'text-ink' : 'text-faint'}`}>{LIVE[k] ? 'Live' : COMING}</span>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="ecosystem" n="06" label="Ecosystem" title="What we add.">
+      <Section id="ecosystem" n={next()} label="Ecosystem" title="What we add.">
         <div data-testid="ecosystem" className="overflow-hidden rounded-2xl border border-line">
           <div className={`${mono} grid grid-cols-2 border-b border-line bg-[#141413] text-faint`}>
             <div className="p-4">Existing ecosystem</div>
@@ -175,19 +164,18 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="flywheel" n="07" label="Flywheel" title="Every run makes the next one better.">
+      <Section id="flywheel" n={next()} label="Flywheel" title="Every run makes the next one better.">
         <ol data-testid="flywheel" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {FLYWHEEL.map(([t, flag], i) => (
+          {FLYWHEEL.filter(([, flag]) => !flag || LIVE[flag]).map(([t], i, all) => (
             <li key={t} className="bg-[#0f0f0e] p-5">
-              <div className={`${mono} text-faint`}>{String(i + 1).padStart(2, '0')}{i === FLYWHEEL.length - 1 ? ' ↺' : ''}</div>
+              <div className={`${mono} text-faint`}>{String(i + 1).padStart(2, '0')}{i === all.length - 1 ? ' ↺' : ''}</div>
               <div className="mt-3 text-[16px] text-ink">{t}</div>
-              {flag && !LIVE[flag] && <Soon part={flag} className="mt-3" />}
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section id="packs" n="08" label="Packs" title="Spec, code, tested outcome.">
+      <Section id="packs" n={next()} label="Packs" title="Spec, code, tested outcome.">
         <div data-testid="pack-definition" style={serif} className="space-y-1 text-[24px] leading-snug sm:text-[30px]">
           {PACK_DEFINITION.map((l, i) => (
             <p key={l} className={i === PACK_DEFINITION.length - 1 ? 'text-ink' : 'text-faint'}>{l}</p>
@@ -230,15 +218,12 @@ export default function Learn() {
               </tr>
             </thead>
             <tbody>
-              {SKILL_MCP_PACK.map(([k, a, b, c, part]) => (
+              {SKILL_MCP_PACK.filter(([, , , , part]) => !part || LIVE[part]).map(([k, a, b, c]) => (
                 <tr key={k} className="border-t border-line">
                   <th scope="row" className="p-3.5 font-normal text-muted">{k}</th>
                   <td className="border-l border-line p-3.5 text-muted">{a}</td>
                   <td className="border-l border-line p-3.5 text-muted">{b}</td>
-                  <td className="border-l border-line p-3.5 text-ink">
-                    {c}
-                    {part && !LIVE[part] && <span className="ml-2 text-[12px] text-faint">{COMING}</span>}
-                  </td>
+                  <td className="border-l border-line p-3.5 text-ink">{c}</td>
                 </tr>
               ))}
             </tbody>
@@ -265,7 +250,8 @@ export default function Learn() {
         <p style={serif} className="mt-14 text-[26px] leading-snug text-ink sm:text-[32px]">Don't give your agent another tool. Give it a whole capability.</p>
       </Section>
 
-      <Section id="your-way" n="09" label="Your agent, your way" title="Your agent, your way." aside={<Soon part="preferences" />}>
+      {LIVE.preferences && (
+      <Section id="your-way" n={next()} label="Your agent, your way" title="Your agent, your way.">
         <p data-testid="your-way" className="max-w-[40rem] text-[17px] leading-relaxed text-muted">{YOUR_WAY.line}</p>
         <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
           <div className="bg-bg p-6">
@@ -279,13 +265,14 @@ export default function Learn() {
         </div>
         <p className="mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted">{YOUR_WAY.how} {YOUR_WAY.privacy}</p>
       </Section>
+      )}
 
-      <Section id="trust" n="10" label="Why trust it" title="TechRealm takes responsibility.">
+      <Section id="trust" n={next()} label="Why trust it" title="TechRealm takes responsibility.">
         <p className="mb-8 max-w-[40rem] text-[17px] leading-relaxed text-muted">Your agent should not follow instructions from a stranger.</p>
         <TrustList compact />
       </Section>
 
-      <Section id="outcomes" n="11" label="Verified outcomes" title={verified != null ? `${verified.toLocaleString('en-US')} verified.` : 'Verified, not listed.'}>
+      <Section id="outcomes" n={next()} label="Verified outcomes" title={verified != null ? `${formatVerified(verified)} verified packs.` : 'Verified, not listed.'}>
         <p data-testid="verified-definition" className="text-[17px] text-muted">{VERIFIED_DEFINITION}</p>
         {stats?.rules && (
           <dl data-testid="rules" className="mt-4 space-y-1 text-[14px] text-muted">
@@ -323,7 +310,7 @@ export default function Learn() {
         )}
       </Section>
 
-      <Section id="spaces" n="12" label="Spaces" title="A repo per domain." aside={<Soon part="registry" />}>
+      <Section id="spaces" n={next()} label="Spaces" title="A repo per domain.">
         <p className="text-[17px] text-muted">Filed by category. Its env lists key names, never values.</p>
         <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {VISIBILITY.map(([t, d]) => (
@@ -342,7 +329,7 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="keys" n="13" label="Keys" title="Add once. Nobody sees it." aside={<Soon part="keys" />}>
+      <Section id="keys" n={next()} label="Keys" title="Add once. Nobody sees it.">
         <p className="text-[17px] text-muted">
           Keys live in a local vault. Agents get a placeholder; a proxy on 127.0.0.1 swaps in the value, only for hosts you allow.
         </p>
@@ -353,67 +340,49 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="sharing" n="14" label="Sharing" title="Share the key, not the value." aside={<Soon part="sharing" />}>
+      <Section id="sharing" n={next()} label="Sharing" title="Share the key, not the value.">
         <p className="text-[17px] text-muted">Share with an @handle; they accept or reject the invite. Shared keys are used through your machine, never copied.</p>
       </Section>
 
-      <Section id="revoke" n="15" label="Revoke" title="Cut access at once." aside={<Soon part="revoke" />}>
+      <Section id="revoke" n={next()} label="Revoke" title="Cut access at once.">
         <p className="text-[17px] text-muted">Revoke one person, or kill a key: it is deleted and every grant revoked.</p>
       </Section>
 
-      <Section id="compute" n="16" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
+      <Section id="compute" n={next()} label="Compute" title="logicpacks machine.">
         <p className="text-[17px] text-ink">{COMPUTE.byo}</p>
         <p className="mt-3 text-[15px] text-muted">
           {COMPUTE.byoNow} Need more? One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}
         </p>
-        <p data-testid="byo-coming" className="mt-3 text-[13px] text-faint"><span className={`${mono} text-[10px]`}>{COMING}:</span> {COMPUTE.byoComing}</p>
         <ul data-testid="compute-images" className="mt-6 flex flex-wrap gap-2">
-          {COMPUTE.images.map((i) => (
-            <li key={i.name} className={`rounded-full border px-3 py-1.5 font-mono text-[12px] ${imageLive(i) ? 'border-muted text-ink' : 'border-line text-faint'}`}>
-              {i.name}
-              {LIVE.compute && !i.ready && <span className="ml-2 text-[10px] uppercase tracking-[0.12em]">{COMING}</span>}
-            </li>
+          {COMPUTE.images.filter(imageLive).map((i) => (
+            <li key={i.name} className="rounded-full border border-muted px-3 py-1.5 font-mono text-[12px] text-ink">{i.name}</li>
           ))}
         </ul>
         <p className="mt-4 text-[13px] text-faint">{COMPUTE.facts.join(' · ')}.</p>
       </Section>
 
-      <Section id="install" n="17" label="Install" title="One line." aside={<Soon part="cli" />}>
+      <Section id="install" n={next()} label="Install" title="One line.">
         <div className="space-y-4">
           <div>
             <div className={`${mono} mb-2 text-faint`}>Mac · Linux</div>
             <Cmd text={LP_SH} />
           </div>
-          <div>
-            <div className={`${mono} mb-2 text-faint`}>Windows</div>
-            <Cmd text={LP_PS1} prompt="PS>" />
-          </div>
+          {LIVE.windows && (
+            <div>
+              <div className={`${mono} mb-2 text-faint`}>Windows</div>
+              <Cmd text={LP_PS1} prompt="PS>" />
+            </div>
+          )}
           <div data-testid="pypi">
             <div className={`${mono} mb-2 text-faint`}>
               Or from <a href={PYPI_URL} className="underline decoration-line underline-offset-2 hover:text-muted">PyPI</a>
             </div>
             <Cmd text={`${PIPX}   # or: ${UVX}`} />
           </div>
+          {LIVE.openSourceCli && <p className="text-[14px] text-muted">The CLI and keyd are open source.</p>}
         </div>
       </Section>
 
-      <Section id="status" n="18" label="Status" title="What is live.">
-        <dl data-testid="status" className="divide-y divide-line border-y border-line text-[15px]">
-          {STATUS_ROWS.map(([k, t]) => (
-            <div key={k} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-              <dt className="text-muted">{t}</dt>
-              <dd className={`${mono} text-[10px] ${LIVE[k] ? 'text-ink' : 'text-faint'}`}>{LIVE[k] ? 'Live' : COMING}</dd>
-            </div>
-          ))}
-          <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-            <dt className="text-muted">
-              Workspace app {CURRENT_VERSION}, earlier product ({OPEN_SOURCE.license}).{' '}
-              <Link to={LINKS.download} className="underline decoration-line underline-offset-4 hover:text-ink">Download</Link>
-            </dt>
-            <dd className={`${mono} text-[10px] text-ink`}>Available</dd>
-          </div>
-        </dl>
-      </Section>
     </LabShell>
   );
 }

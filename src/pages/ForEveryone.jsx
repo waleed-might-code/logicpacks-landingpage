@@ -1,3 +1,4 @@
+import Email from '../components/Email';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import { LIVE, LP_SH, SECURITY_CONTACT } from '../release';
 
@@ -41,7 +42,7 @@ export default function ForEveryone() {
             </li>
           ))}
         </ol>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
           <div>
             <h2 className="text-[18px] text-ink">What stays on your machine</h2>
             <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">{STAYS_LOCAL.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -50,18 +51,9 @@ export default function ForEveryone() {
             <h2 className="text-[18px] text-ink">How to undo it</h2>
             <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">{UNDO.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
-          <div data-testid="not-yet">
-            <h2 className="text-[18px] text-ink">What does not exist yet</h2>
-            <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">
-              {!LIVE.publicSpaces && <li>Public packs: there are 0 public packs today. Until our review approves the first ones, your agent will find nothing to run.</li>}
-              {!LIVE.windows && <li>Windows support is coming; macOS and Linux work today.</li>}
-              {!LIVE.preferences && <li>Preferences (your agent reading how you like things done) are coming.</li>}
-              {!LIVE.signedPacks && <li>Signed packs and permission manifests are coming; see <a href="/trust" className="underline decoration-line underline-offset-4 hover:text-ink">Why trust it</a>.</li>}
-            </ul>
-          </div>
         </div>
         <p className="mt-14 max-w-[40rem] text-[15px] leading-relaxed text-muted">
-          Questions or a problem: <a href={`mailto:${SECURITY_CONTACT}`} className="text-ink underline decoration-line underline-offset-4">{SECURITY_CONTACT}</a>.
+          Questions or a problem: <Email address={SECURITY_CONTACT} className="text-ink underline decoration-line underline-offset-4" />.
         </p>
       </section>
     </LabShell>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { mono, serif } from '../components/LabShell';
-import { TELL_AGENT, TELL_EXAMPLES } from '../release';
-import { verifiedCount, humanVerifiedCount } from '../stats';
+import { LIVE, TELL_AGENT, TELL_EXAMPLES } from '../release';
+import { formatVerified, verifiedCount, humanVerifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import HeroField from '../components/HeroField';
 
@@ -117,11 +117,12 @@ export default function Lab() {
               </p>
               <div className="flex justify-end"><CopyButton text={sentence} label="Copy the sentence for your agent" /></div>
             </div>
+            <p data-testid="examples-note" className="mt-3 text-center text-[11px] text-faint">Examples of what you can ask.</p>
 
             {verified != null && (
               <Link to="/learn#outcomes" data-testid="verified" className="mt-12 flex flex-col items-center gap-2 hover:opacity-90">
-                <span style={serif} className="text-[64px] leading-none text-ink sm:text-[88px]">{verified.toLocaleString('en-US')}</span>
-                <span className={`${mono} text-faint`}>verified outcomes{reviewed != null && ` · ${reviewed.toLocaleString('en-US')} human-verified`}</span>
+                <span style={serif} className="text-[64px] leading-none text-ink sm:text-[88px]">{formatVerified(verified)}</span>
+                <span className={`${mono} text-faint`}>verified packs{LIVE.review && reviewed != null && ` · ${formatVerified(reviewed)} human-verified`}</span>
               </Link>
             )}
 
@@ -134,10 +135,11 @@ export default function Lab() {
             </p>
             <p data-testid="home-trust" className="mx-auto mt-6 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
               Why trust it: TechRealm takes responsibility for what is listed.{" "}
-              <Link to="/trust" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">What is true today, and what is coming →</Link>
+              <Link to="/trust" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">How we check what is listed →</Link>
             </p>
             <p data-testid="home-ledger" className="mx-auto mt-3 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
-              Remembers your notes: a private ledger that you and your agents read and write (<code className="font-mono">logicpacks note add</code>). Not a developer?{' '}
+              Your agent does the typing and asks before a pack's first run.{' '}
+              {LIVE.preferences ? 'It remembers how you work: your preferences live in a private ledger every agent reads first.' : <>It remembers your notes in a private ledger (<code className="font-mono">logicpacks note add</code>).</>} Not a developer?{' '}
               <Link to="/for-everyone" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">What happens, step by step →</Link>
             </p>
           </div>

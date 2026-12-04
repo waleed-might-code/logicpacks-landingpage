@@ -1,4 +1,4 @@
-Contact: mailto:info@techrealm.online
+Contact: mailto:security@logicpacks.io
 Contact: https://github.com/Tech-Realm/pack-protocol/security/advisories/new
 Expires: 2027-12-04T00:00:00.000Z
 Preferred-Languages: en

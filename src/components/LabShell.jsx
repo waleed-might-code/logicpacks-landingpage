@@ -1,8 +1,8 @@
+import Email from './Email';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { COMPANY, LINKS, OPEN_SOURCE } from '../site';
-import { COMING, isLive } from '../release';
 
 // Shared chrome for the research-lab pages (/, /spaces, /docs): header, footer and
 // small pieces (labels, status chips, copy blocks) in the same type and greys.
@@ -22,14 +22,9 @@ export function Label({ n, children }) {
 }
 
 // "Coming in this release" until the part is verified live (src/release.js).
-export function Soon({ part, className = '' }) {
-  if (part && isLive(part)) return null;
-  return (
-    <span data-testid="soon" className={`${mono} inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[10px] text-muted ${className}`}>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-faint" />
-      {COMING}
-    </span>
-  );
+// Production never labels a part "coming": parts that are not live are not shown at all (src/release.js LIVE).
+export function Soon() {
+  return null;
 }
 
 export function Copy({ text, label = 'Copy', className = '' }) {
@@ -101,7 +96,9 @@ export default function LabShell({ children, bare = false }) {
             <a href={OPEN_SOURCE.repo} className="hidden hover:text-ink sm:inline">Open source</a>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
+            <Email address="hello@logicpacks.io" className="hover:text-ink" />
             <a href={COMPANY.whatsappUrl} className="hidden hover:text-ink sm:inline">WhatsApp</a>
+            <Link to="/trust" className="hover:text-ink">Trust</Link>
           </nav>
         </div>
       </footer>

@@ -1,3 +1,4 @@
+import Email from '../components/Email';
 import LabShell, { Label, serif } from '../components/LabShell';
 import TrustList from '../components/TrustList';
 import { SECURITY_CONTACT, TRUST_LINE } from '../release';
@@ -14,7 +15,7 @@ export default function Trust() {
         <TrustList />
         <p className="mt-10 max-w-[40rem] text-[15px] leading-relaxed text-muted">
           Found a problem with a pack, a key or the site? Write to{' '}
-          <a href={`mailto:${SECURITY_CONTACT}`} className="text-ink underline decoration-line underline-offset-4">{SECURITY_CONTACT}</a>. The technical details are in{' '}
+          <Email address={SECURITY_CONTACT} className="text-ink underline decoration-line underline-offset-4" />. The technical details are in{' '}
           <a href="/security.md" className="text-ink underline decoration-line underline-offset-4">security.md</a>.
         </p>
       </section>

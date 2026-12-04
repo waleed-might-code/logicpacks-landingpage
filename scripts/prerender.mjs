@@ -83,6 +83,8 @@ try {
     const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. The open capability layer for AI agents.`;
     return shell
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+      .replace(/<!--email_off-->|<!--\/email_off-->/g, '')
+      .replace('<div id="root">', '<!--email_off--><div id="root">').replace('</body>', '<!--/email_off--></body>')
       .replace('<meta charset="UTF-8" />', agent.IS_PREVIEW || noindex ? '<meta charset="UTF-8" />\n  <meta name="robots" content="noindex, follow" />' : '<meta charset="UTF-8" />')
       .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImage}" />`)
       .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogAlt}" />`)
