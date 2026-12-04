@@ -108,7 +108,7 @@ export default function Lab() {
           <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '650ms' }}>
             <div data-testid="tell-agent" className="flex flex-col gap-3 rounded-2xl border border-line bg-[#141413]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] sm:flex-row sm:items-center sm:py-3 sm:pl-5 sm:pr-3">
               <p data-testid="sentence" className="min-h-[4.8em] min-w-0 flex-1 font-mono text-[14px] leading-[1.6] text-muted sm:min-h-[3.2em] sm:text-[17px]">
-                <span className="sr-only">{sentence}</span>
+                <span className="sr-only">Example request a user might type: “{sentence}”</span>
                 <span aria-hidden="true">
                   <span className="block sm:inline">{TELL_AGENT} </span>
                   <span data-testid="task" className="text-ink">{still ? task : shown}</span>

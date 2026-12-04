@@ -59,6 +59,26 @@ async function abHome(request, next, env, url) {
   return new Response(out.body, { status: out.status, headers });
 }
 
+// The home brief's "Public catalogue: N verified packs" is written at build time; this keeps N live (5 minute cache).
+const COUNT_RE = /Public catalogue: [\d,+]+ verified packs/;
+async function liveCount() {
+  try {
+    const r = await fetch('https://api.logicpacks.io/v1/stats', { cf: { cacheTtl: 300, cacheEverything: true }, signal: AbortSignal.timeout(4000) });
+    const n = Number((await r.json())?.headline?.verified_outcomes_L2plus);
+    return Number.isFinite(n) ? (n >= 1000 ? '1,000+' : n.toLocaleString('en-US')) : null;
+  } catch {
+    return null;
+  }
+}
+async function withLiveCount(res) {
+  const type = res.headers.get('Content-Type') || '';
+  if (res.status !== 200 || !/markdown|text\/plain/.test(type)) return res;
+  const body = await res.text();
+  if (!COUNT_RE.test(body)) return new Response(body, res);
+  const n = await liveCount();
+  return new Response(n == null ? body : body.replace(new RegExp(COUNT_RE.source, 'g'), `Public catalogue: ${n} verified packs`), res);
+}
+
 export async function onRequest({ request, next, env }) {
   const accept = request.headers.get('Accept') || '';
   const home = new URL(request.url);
@@ -66,6 +86,7 @@ export async function onRequest({ request, next, env }) {
   if (false && request.method === 'GET' && home.pathname === '/' && !accept.includes('text/markdown')) return abHome(request, next, env, home);
   // A missing agent file (*.md, *.txt, *.json, *.yaml) is a 404, never the SPA home page: agents read a 200 as "this exists".
   if (/\.(md|txt|json|ya?ml)$/i.test(home.pathname)) {
+    if (/^\/(index\.md|llms-full\.txt)$/.test(home.pathname)) return withLiveCount(await next());
     const res = await next();
     if (res.status === 200 && (res.headers.get('Content-Type') || '').includes('text/html'))
       return new Response(`Not found: ${home.pathname}\nIndex of agent docs: https://logicpacks.io/llms.txt\n`, { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
@@ -76,8 +97,9 @@ export async function onRequest({ request, next, env }) {
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const twin = TWINS[path];
   if (!twin) return next();
-  const md = await env.ASSETS.fetch(new URL(twin, url));
+  let md = await env.ASSETS.fetch(new URL(twin, url));
   if (!md.ok) return next();
+  if (twin === '/index.md') md = await withLiveCount(md);
   return new Response(md.body, {
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',

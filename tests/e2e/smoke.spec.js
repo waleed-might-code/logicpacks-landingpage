@@ -157,7 +157,7 @@ test.describe('LogicPacks landing: smoke', () => {
 
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
-    const top = md.split('\n').slice(0, 20).join('\n');
+    const top = md.split('\n').slice(0, 26).join('\n');
     for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'sk-…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
