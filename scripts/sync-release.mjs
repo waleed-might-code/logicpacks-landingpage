@@ -50,7 +50,7 @@ if (machines) {
   writeFileSync('content/docs/machines.md', readFileSync(machines, 'utf8').replace(/\n## For the website[\s\S]*?(?=\n## |$)/, '\n'));
   console.log(`${machines} -> content/docs/machines.md`);
 }
-for (const f of ['lp.sh', 'lp.ps1']) copy(pick(join(core, 'install', f)), `public/${f}`);
+for (const f of ['lp.sh', 'lp.ps1', 'app.sh']) copy(pick(join(core, 'install', f)), `public/${f}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json')), 'content/spaces.json');
 // Verified-outcome stats from the harvester (only unique L2+ is shown on the site).
 copy(pick(join(lp, 'spaces', 'export', 'outcomes-stats.json')), 'public/outcomes-stats.json');

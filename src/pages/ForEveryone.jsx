@@ -1,14 +1,14 @@
 import Email from '../components/Email';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
-import { LIVE, LP_SH, SECURITY_CONTACT } from '../release';
+import { CONNECT_AGENT, LIVE, LP_SH, PIPX, SECURITY_CONTACT } from '../release';
 
-// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.7).
+// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.9).
 export const STEPS = [
-  ['You say it', 'You tell the agent you already use (Claude Code, Codex, Cursor and others): "use logicpacks.io to …" and the task.'],
-  ['It reads one page', 'The agent reads logicpacks.io/setup.md, a public text file that says how to install and use LogicPacks.'],
-  ['It installs a small tool', `The agent runs ${LP_SH}. That puts the logicpacks command (also called lp) in a folder in your home directory, ~/.logicpacks, and adds that folder to your PATH in your shell settings. Nothing starts at login: keyd, a small helper that keeps your keys hidden (a proxy on 127.0.0.1), starts only when a command needs it and stops after 15 idle minutes. No app, no account, no payment.`],
-  ['It asks you first', 'Before it runs a pack for the first time, the agent should tell you what the pack does, which keys it needs and where it runs, and wait for your yes.'],
-  ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder.'],
+  ['You install it once', `You run one command on your Mac or Linux computer: ${PIPX} (or ${LP_SH}). That puts the logicpacks command (also called lp) in ~/.logicpacks. Then ${CONNECT_AGENT} connects the agent you use (Claude Code, Codex, OpenCode, Cursor or Gemini CLI). In Claude.ai or ChatGPT you add a connector in Settings instead, with no terminal.${LIVE.macApp ? ' On a Mac there is also the LogicPacks app.' : ''} No account, no payment.`],
+  ['A small skill tells your agent how', 'Setup puts a short instruction file (a skill called logicpacks) on your own computer. It tells your agent to read how you like things done, check your notes and look for a verified pack before improvising. You can read, edit or delete it; this website does not instruct your agent.'],
+  ['You ask as usual', 'You ask your agent for a task, for example: "make a checkout link for my Shopify store". You can also name it: "use logicpacks.io to …".'],
+  ['It asks you first', 'Before a pack runs for the first time, your agent tells you what the pack does, which keys it needs, where it runs and what it costs, and waits for your yes.'],
+  ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder. Nothing starts at login: keyd, the small helper that keeps keys hidden, starts only when needed.'],
   ['It proves it', 'The agent reports done only when the pack\'s checks pass, so you get an outcome, not just an answer.'],
 ];
 export const STAYS_LOCAL = [
@@ -26,7 +26,7 @@ export default function ForEveryone() {
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-10 pt-32 sm:px-8 md:pt-40">
         <Label>For everyone</Label>
-        <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">What happens when you say it.</h1>
+        <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">What happens, step by step.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
           LogicPacks (logicpacks.io) is the open capability layer for AI agents. Here is, step by step, what happens when you tell your agent "use logicpacks.io to …", in plain words.
         </p>

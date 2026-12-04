@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
-import { COMPUTE, LIVE } from '../release';
+import { COMPUTE, LIVE, freeCommitment } from '../release';
 
 // /pricing for Spaces 1.0: access is free; compute and enterprise are what we charge for.
 // Compute prices appear only once the compute layer ships (LIVE.compute).
@@ -23,6 +23,7 @@ export default function PricingLab() {
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
           No subscription, no platform fee, no lock-in. Bring your own agent and your own machines. Paid APIs run on your own keys and cost what the provider charges.
         </p>
+        <p data-testid="free-commitment" className="mt-4 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{freeCommitment()}</p>
       </section>
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-site gap-px px-4 py-16 sm:px-8 md:grid-cols-3">

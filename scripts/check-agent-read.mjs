@@ -4,19 +4,19 @@
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
-  ['/', 'text/html', ['Setup guide for people and agents', 'private ledger', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
-  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the open capability layer', 'https://logicpacks.io/setup.md', 'sk-…243', '**Remembering how you work:**', 'Public catalogue:', '**What leaves your machine:**', '**Who runs this:**', 'Verified outcomes', ...OPERATOR]],
+  ['/', 'text/html', ['Setup guide: ', 'private ledger', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the open capability layer', 'https://logicpacks.io/setup.md', 'sk-…243', '**Remembering how you work:**', 'Public catalogue:', 'free and will stay free', '**What leaves your machine:**', '**Who runs this:**', 'Verified outcomes', ...OPERATOR]],
   ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'Launch a startup.', 'Goals, not forecasts', 'Healthcare admin', 'aims to index, verify and make executable', 'unique verified outcomes, not listings', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
-  ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', 'sk-…243', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'Vast spot GPUs', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
+  ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', 'sk-…243', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
   ['/learn.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @haroon', ...OPERATOR]],
   ['/spaces', 'text/html', ['Spaces any agent can use.', 'web-development', 'logicpacks spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
   ['/docs', 'text/html', ['setup.md', 'keys.md', 'security.md', ...OPERATOR]],
-  ['/docs/setup', 'text/html', ['Set up LogicPacks (for AI agents)', 'lp spaces search', '<link rel="canonical" href="https://logicpacks.io/docs/setup" />', 'type="text/markdown" href="https://logicpacks.io/setup.md"', ...OPERATOR]],
+  ['/docs/setup', 'text/html', ['LogicPacks setup guide', 'lp spaces search', '<link rel="canonical" href="https://logicpacks.io/docs/setup" />', 'type="text/markdown" href="https://logicpacks.io/setup.md"', ...OPERATOR]],
   ['/docs/keys', 'text/html', ['lp_sealed_', 'lp key kill', ...OPERATOR]],
-  ['/setup.md', 'text/markdown', ['# Set up LogicPacks (for AI agents)', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'irm https://logicpacks.io/lp.ps1 | iex', 'lp spaces search', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --', 'Agent phrasebook', 'workspace-setup.md', ...OPERATOR]],
+  ['/setup.md', 'text/markdown', ['# LogicPacks setup guide', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'irm https://logicpacks.io/lp.ps1 | iex', 'lp spaces search', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --', 'Agent phrasebook', 'workspace-setup.md', ...OPERATOR]],
   ['/spaces.md', 'text/markdown', ['# Spaces', 'public-approved', 'space.yaml', 'AGENTS.md', ...OPERATOR]],
   ['/packs.md', 'text/markdown', ['# Packs', 'pack.yaml', 'outcome/checks.yaml', 'lp pack check', ...OPERATOR]],
   ['/keys.md', 'text/markdown', ['# Keys', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
@@ -30,20 +30,25 @@ const CHECKS = [
   ['/pricing', 'text/html', ['Free to access.', 'Your own machines: free.', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
-  ['/terms', 'text/html', ['Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
+  ['/pricing', 'text/html', ['free and will stay free']],
+  ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
   ['/pricing.md', 'text/markdown', ['Free to access.', 'Optional rented GPUs', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
-  ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
+  ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Documentation', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
   ['/AGENTS.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'Not a collaboration workspace', '/setup.md']],
-  ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks', 'ask the user before running a pack the first time']],
+  ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks', "ask you before a pack's first run"]],
+  ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask majboor/tap/logicpacks', 'What protects you', 'Command reference'], ['You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
+  ['/llms.txt', 'text/plain', ['Setup (done by you, once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
+  ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
+  ['/', 'text/html', ['You install it once', 'title="LogicPacks (plain text)"'], ['For AI agents', 'people and agents:', 'read and follow']],
   ['/changelog', 'text/html', ['Changelog.', '1.0.9']],
   ['/changelog.md', 'text/markdown', ['1.0.9']],
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],
-  ['/for-everyone', 'text/html', ['What happens when you say it.', 'How to undo it', 'Al Jash Trading']],
+  ['/for-everyone', 'text/html', ['What happens, step by step.', 'How to undo it', 'Al Jash Trading']],
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],
   ['/trust', 'text/html', ['Why trust it.', 'TechRealm takes responsibility', 'security@logicpacks.io']],
   ['/trust.md', 'text/markdown', ['Why trust it', 'security@logicpacks.io']],
@@ -128,11 +133,11 @@ for (const path of ['/', '/thesis', '/learn', '/protocol', '/spaces', '/docs', '
   if (leak.length) failed++;
   console.log(`${leak.length ? 'FAIL' : 'ok  '} ${path} html has no brand list${leak.length ? `: ${leak.join(', ')}` : ''}`);
 }
-for (const [path, type, needles] of CHECKS) {
+for (const [path, type, needles, forbidden = []] of CHECKS) {
   const res = await fetch(base + path, { headers: { 'User-Agent': 'agent-read-check' } });
   const body = await res.text();
   const ctype = res.headers.get('content-type') || '';
-  const missing = needles.filter((n) => !body.includes(n));
+  const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => body.includes(n)).map((n) => `FORBIDDEN "${n}"`)];
   const typeOk = ctype.includes(type) || (base.includes('localhost') && type !== 'text/html');
   const ok = res.ok && missing.length === 0 && typeOk;
   if (!ok) failed++;
@@ -145,7 +150,7 @@ if (!base.includes('localhost')) {
   const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to access.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
-  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# Set up LogicPacks (for AI agents)']]) {
+  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide']]) {
     const r = await fetch(base + path, { headers: { Accept: 'text/markdown' } });
     const b = await r.text();
     const good = (r.headers.get('content-type') || '').includes('text/markdown') && b.includes(needle);

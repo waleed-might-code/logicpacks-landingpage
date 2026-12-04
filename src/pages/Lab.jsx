@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { mono, serif } from '../components/LabShell';
-import { LIVE, TELL_AGENT, TELL_EXAMPLES } from '../release';
+import { CONNECT_AGENT, LIVE, PIPX, TELL_AGENT, TELL_EXAMPLES } from '../release';
 import { formatVerified, verifiedCount, humanVerifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import HeroField from '../components/HeroField';
@@ -106,6 +106,17 @@ export default function Lab() {
           <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">An answer is not an outcome.</p>
 
           <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '650ms' }}>
+            <p className={`${mono} mb-3 text-center text-[10px] text-faint`}>1 · You install it once</p>
+            <div data-testid="install" className="mb-3 flex flex-col gap-3 rounded-2xl border border-line bg-[#141413]/90 p-4 sm:flex-row sm:items-center sm:py-3 sm:pl-5 sm:pr-3">
+              <code className="min-w-0 flex-1 break-all font-mono text-[14px] text-ink sm:text-[16px]">{PIPX}</code>
+              <div className="flex justify-end"><CopyButton text={PIPX} label="Copy the install command" /></div>
+            </div>
+            <p data-testid="install-ways" className="mb-10 text-center text-[12px] leading-relaxed text-faint">
+              Then <code className="font-mono">{CONNECT_AGENT}</code> (or codex, cursor…).{' '}
+              {LIVE.macApp && <>Or the <a href="/docs/setup" className="underline decoration-line underline-offset-2 hover:text-muted">Mac app</a>, or </>}
+              {!LIVE.macApp && 'Or '}add the <a href="/docs/setup" className="underline decoration-line underline-offset-2 hover:text-muted">Claude.ai / ChatGPT connector</a>, no terminal.
+            </p>
+            <p className={`${mono} mb-3 text-center text-[10px] text-faint`}>2 · Then ask your agent</p>
             <div data-testid="tell-agent" className="flex flex-col gap-3 rounded-2xl border border-line bg-[#141413]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] sm:flex-row sm:items-center sm:py-3 sm:pl-5 sm:pr-3">
               <p data-testid="sentence" className="min-h-[4.8em] min-w-0 flex-1 font-mono text-[14px] leading-[1.6] text-muted sm:min-h-[3.2em] sm:text-[17px]">
                 <span className="sr-only">Example request a user might type: “{sentence}”</span>
@@ -115,9 +126,9 @@ export default function Lab() {
                   {!still && <span className="lp-caret ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-ink" />}
                 </span>
               </p>
-              <div className="flex justify-end"><CopyButton text={sentence} label="Copy the sentence for your agent" /></div>
+              <div className="flex justify-end"><CopyButton text={sentence} label="Copy the example request" /></div>
             </div>
-            <p data-testid="examples-note" className="mt-3 text-center text-[11px] text-faint">Examples of what you can ask.</p>
+            <p data-testid="examples-note" className="mt-3 text-center text-[11px] text-faint">Examples of what you can ask once it is installed. A skill on your machine, which you can read or delete, tells your agent to check LogicPacks first.</p>
 
             {verified != null && (
               <Link to="/learn#outcomes" data-testid="verified" className="mt-12 flex flex-col items-center gap-2 hover:opacity-90">
@@ -131,14 +142,14 @@ export default function Lab() {
               <Link to="/learn" className="text-muted hover:text-ink">Learn more →</Link>
             </div>
             <p data-testid="agent-line" className="mt-10 text-center font-mono text-[11px] text-faint">
-              Setup guide for people and agents: <a href="/setup.md" className="underline decoration-line underline-offset-2 hover:text-muted">https://logicpacks.io/setup.md</a>
+              Setup guide: <a href="/setup.md" className="underline decoration-line underline-offset-2 hover:text-muted">https://logicpacks.io/setup.md</a>
             </p>
             <p data-testid="home-trust" className="mx-auto mt-6 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
               Why trust it: TechRealm takes responsibility for what is listed.{" "}
               <Link to="/trust" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">How we check what is listed →</Link>
             </p>
             <p data-testid="home-ledger" className="mx-auto mt-3 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
-              Your agent does the typing and asks before a pack's first run.{' '}
+              After setup your agent runs the commands and asks before a pack's first run; key values never reach it.{' '}
               {LIVE.preferences ? 'It remembers how you work: your preferences live in a private ledger every agent reads first.' : <>It remembers your notes in a private ledger (<code className="font-mono">logicpacks note add</code>).</>} Not a developer?{' '}
               <Link to="/for-everyone" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">What happens, step by step →</Link>
             </p>

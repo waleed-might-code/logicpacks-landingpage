@@ -1,3 +1,4 @@
+import { freeCommitment } from '../release';
 import Email from '../components/Email';
 import { OPERATOR_SENTENCE } from '../spacesMd';
 import { Link } from 'react-router-dom';
@@ -117,14 +118,14 @@ export function Terms() {
       </Part>
       <Part title="Using LogicPacks">
         <p>
-          LogicPacks is free to access: the registry, public packs, the CLI and Pack Mode. You are responsible for your @handle, for the people you
+          {freeCommitment()} LogicPacks is free to access: the registry, public packs, the CLI and Pack Mode. You are responsible for your @handle, for the people you
           invite and share keys with, and for what you and your agents do with LogicPacks. Paid third-party APIs and rented machines are billed by
           their providers under their own terms.
         </p>
       </Part>
       <Part title="Packs run on your side">
         <p>
-          Packs run on your machine (or machines you choose), with your own keys. Your agent asks you before running a pack the first time; review
+          Packs run on your machine (or machines you choose), with your own keys. The built-in skill has your agent ask you before a pack&rsquo;s first run; review
           what a pack does before you approve it. Each pack shows its level (L0 to L4) and evidence; a level is not a guarantee for your situation.
         </p>
       </Part>

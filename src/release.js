@@ -15,6 +15,8 @@ export const COMING = 'Coming in this release';
 export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
 
 export const REAL_LIVE = {
+  macApp: true, // verified 2026-12-04: LogicPacks.app 2.0.2 DMG (Developer ID signed, notarized, spctl accepted), cask majboor/tap/logicpacks
+  superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
   registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
@@ -147,7 +149,7 @@ export const REGISTRY_CHECKLIST = [
 // Compute (logicpacks machine). Facts: logicpacks-spaces/docs/machines.md. An image marked ready shows live once
 // LIVE.compute is on; DaVinci Resolve and training stay coming until core finishes them.
 export const COMPUTE = {
-  targets: ['Vast spot GPUs', 'our homelab', 'Android emulators', 'VPS sandboxes'],
+  targets: ['your own computer', 'your own machines over ssh', 'Android emulators', 'a rented spot GPU if you opt in'],
   images: [
     { name: 'Chrome', ready: true },
     { name: 'Dev box', ready: true },
@@ -156,13 +158,14 @@ export const COMPUTE = {
     { name: 'Blender (GPU)', ready: true },
     { name: 'ComfyUI', ready: true },
     { name: 'DaVinci Resolve', ready: false },
-    { name: 'Training', ready: false },
+    { name: 'LLM fine-tuning (LoRA)', ready: true }, // lp 1.0.8 train-llm, evidence ~/Desktop/waleed_codes/lp/evidence/train-llm-* (MLX M3 Pro 0.00->0.80 in 42 s; QLoRA 4090 0.00->1.00). Image/diffusion LoRA NOT proven: stays off.
   ],
   price: "Pay the provider's spot price; free on your own machine.",
   byo: 'Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.',
   // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your homelab box).
   // Not yet: registering your own server as a logicpacks machine provider, and public self-hosted email packs.
-  byoNow: 'Install lp on any Mac or Linux machine you own and packs run there.',
+  byoNow: 'Packs use your own computer first, then your own machines over ssh (logicpacks machine add), and a rented GPU only if you opt in.',
+  training: 'Fine-tune a small language model with LoRA on your own Mac (MLX) or an NVIDIA GPU (QLoRA): logicpacks machine up train-llm. In our test run on a MacBook M3 Pro, held-out exact match went from 0.00 to 0.80 after 42 seconds of training, free.',
   byoComing: 'Adding your own homelab or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
   facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
@@ -181,7 +184,7 @@ export const PYPI_URL = 'https://pypi.org/project/logicpacks/';
 export const PIPX = 'pipx install logicpacks';
 export const UVX = 'uvx logicpacks';
 
-// What a user types into any agent. The agent reads setup.md and does the rest.
+// An example of what a user can type into their agent once LogicPacks is installed (the built-in skill does the rest).
 export const TELL_AGENT = 'use logicpacks.io to';
 // Multi-step outcomes that chain several packs (Waleed, 2026-12-04): things a plain agent
 // could not finish without LogicPacks. Commands and single steps live on /learn and /docs.
@@ -256,7 +259,7 @@ export const TRUST = [
     title: 'Only what it declares',
     promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and your agent asks you before its first run.',
     nowTitle: 'Only the keys it declares',
-    now: 'A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. Your agent asks you before running a pack the first time.',
+    now: 'A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. Before a pack\'s first run, the built-in skill on your machine has your agent ask you.',
   },
   {
     flag: 'setupSigned',
@@ -275,3 +278,16 @@ export const TRUST = [
 ];
 export const trustItem = (t) => (LIVE[t.flag] ? { title: t.title, text: t.promise } : { title: t.nowTitle ?? t.title, text: t.now });
 export const TRUST_LINE = 'Your agent should not follow instructions from a stranger. TechRealm takes responsibility for what is listed.';
+
+// Free commitment (Waleed, 2026-12-04). The self-hosted sentence speaks about listed packs, so it shows once public
+// spaces are live (content: 314 of 320 verified packs run without a key).
+export const FREE_COMMITMENT = 'Using packs, spaces and your own machines is free and will stay free. You only pay a provider directly if you choose to rent a GPU or use a paid API.';
+export const SELF_HOSTED_LINE = 'Many packs include a self-hosted route, so you can run the service yourself and avoid paying a provider until you really need one.';
+export const freeCommitment = () => (LIVE.publicSpaces ? `${FREE_COMMITMENT} ${SELF_HOSTED_LINE}` : FREE_COMMITMENT);
+
+// The ways a person installs LogicPacks themselves (2026-12-04 reframe: the person installs; the site gives agents no orders).
+export const MAC_APP_BREW = 'brew install --cask majboor/tap/logicpacks';
+export const MAC_APP_SH = 'curl -fsSL https://logicpacks.io/app.sh | bash';
+export const MCP_CONNECTOR = 'https://mcp.logicpacks.io/mcp';
+export const CONNECT_AGENT = 'logicpacks mcp install claude --apply';
+export const SUPER_SKILLS_LINE = 'Install a Super Skill like any other skill: it does the whole job and proves it.';

@@ -118,7 +118,7 @@ try {
   writeFileSync('dist/about.md', about);
   // The research twin is the generated tables (methodology + every result), not the page render.
   // AGENTS.md: the same lead for agents that look for it at the site root.
-  writeFileSync('dist/AGENTS.md', `# LogicPacks: instructions for AI agents\n\n${agent.leadMarkdown()}\nStart here: ${SITE_URL}/setup.md (install, find a pack, run it, check it). Everything in one file: ${SITE_URL}/llms-full.txt\n`);
+  writeFileSync('dist/AGENTS.md', `# LogicPacks: facts for AI assistants\n\n${agent.leadMarkdown()}\nSetup guide (for the person installing it): ${SITE_URL}/setup.md. Everything in one file: ${SITE_URL}/llms-full.txt\n`);
   // Old URLs: 301 ahead of the SPA fallback.
   const redirects = readFileSync('dist/_redirects', 'utf8');
   const old = agent.OLD_REDIRECTS.map(([from, to]) => `${from.padEnd(18)} ${to.padEnd(14)} 301`).join('\n');

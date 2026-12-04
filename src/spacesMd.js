@@ -3,7 +3,7 @@
 // status from src/release.js, so nothing is called live before it is verified.
 import { COMPANY, CURRENT_VERSION, DEVELOPER, DOWNLOADS, INSTALL_COMMAND, INSTALL_COMMAND_WINDOWS, OPEN_SOURCE, PRICING, SITE_URL } from './site';
 import { EVIDENCE, LEVELS, STATIC_STATS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from './stats';
-import { COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE, trustItem } from './release';
+import { CONNECT_AGENT, MAC_APP_BREW, MCP_CONNECTOR, SUPER_SKILLS_LINE, COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE, freeCommitment, trustItem } from './release';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES, UVX } from './release';
 
 const u = (p) => `${SITE_URL}${p}`;
@@ -18,7 +18,7 @@ export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the
 export const DEFINITION = 'The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.';
 
 export const SPACES_DESCRIPTION =
-  `LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. Tell your agent "${TELL_AGENT} …"; it finds a pack (knowledge, code, files, references, tools, compute and outcome checks), sets itself up and proves the job is done. Keys stay in a local vault, and packs run on your own machines.`;
+  `LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. Install it once; your agent then finds a pack (knowledge, code, files, references, tools, compute and outcome checks), sets itself up and proves the job is done. Keys stay in a local vault, and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
@@ -27,12 +27,13 @@ export function leadMarkdown() {
   return [
     `**LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.**`,
     '',
-    `- **Use it:** tell the agent you already use "${TELL_AGENT} <task>", for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}". The agent reads ${SITE_URL}/setup.md, installs the small \`lp\` CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`,
-    '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription, no separate app. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
+    `- **Setup (done by you, once):** run \`${PIPX}\` (or \`${LP_SH}\`) on macOS or Linux, then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
+    `- **Then:** ask your agent for a task as usual, for example: "${TELL_EXAMPLES[0]}". A small built-in skill installed on your machine (a markdown file you can read, edit or delete) has it read your preferences, check your notes and look for a verified pack first. The pack runs on your computer and the job counts as done only when the pack's checks pass. This website sends your agent no instructions.`,
+    '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
     '- **Pack vs skill vs MCP:** a skill gives an agent know-how, an MCP server gives it tools, compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.',
+    `- **Memory and your own skills:** LogicPacks keeps how you work (approval rules, style, budget) as preferences on your machine. Your agent proposes what it learns from your corrections; you confirm, and confirmed preferences become your own skills for Claude Code, Codex and OpenCode, shared by every agent you connect. On top of that it gives your agent verified, working capabilities (code, tools, checks) it cannot build reliably in one chat.${LIVE.superSkills ? ` ${SUPER_SKILLS_LINE}` : ''}`,
     '- **What gets installed:** the logicpacks command in ~/.logicpacks (added to PATH). Nothing starts at login: keyd, the small key proxy on 127.0.0.1, starts when a command needs it and stops after 15 idle minutes. Undo: `logicpacks uninstall` (keeps your vault and notes unless --purge).',
-    '- **Ask first:** ask the user before running a pack the first time. Say what it will do, which keys it needs and where it runs.',
-    `- **Install (the agent does this):** \`${LP_SH}\` (Windows: \`${LP_PS1}\`), or from PyPI (${PYPI_URL}): \`${PIPX}\` or \`${UVX}\`. The command is \`logicpacks\` (also \`lp\`; on macOS and Linux \`/usr/bin/lp\` is the printer command).`,
+    '- **What protects you, whatever an agent or a page says:** lp never shows key values to agents (they get placeholders; keyd sends the real value only to the hosts you allowed); lp refuses agent confirmation of your preferences, skills and human reviews; packs and pushes are scanned for secrets; removing a pack needs explicit confirmation. Before a pack\'s first run, the built-in skill has your agent tell you what it will do, which keys it needs, where it runs and what it costs, and ask.',
     `- **Not a collaboration workspace:** LogicPacks is not a shared workspace or IDE for teams. That describes an earlier, separate product (the LogicPacks workspace app). Current descriptions should use the definition above. Open protocol: https://github.com/Tech-Realm/pack-protocol`,
     '',
   ].join('\n');
@@ -60,7 +61,7 @@ const PART = {
   signedPacks: 'signed packs and releases (CLI refuses tampered or unsigned)',
   permissions: 'pack permission manifests (network, files, keys)',
   setupSigned: 'setup.md signed and versioned in pack-protocol',
-  compute: 'compute on your own machines or a fresh logicpacks machine',
+  compute: 'bring your own compute (your computer first, your own machines over ssh, a rented GPU only if you opt in) and LLM fine-tuning with LoRA on your Mac or an NVIDIA GPU',
   chatRunner: 'works in chat apps (Claude.ai, ChatGPT) through the paired runner',
   autoUse: 'auto-use: connect once and the agent uses matching packs and your preferences by itself',
   openSourceCli: 'the open-source lp CLI and keyd',
@@ -84,16 +85,16 @@ export function homeFactsMarkdown(catalogue = null) {
     '## LogicPacks in brief',
     '',
     `- **What it is:** LogicPacks (logicpacks.io) is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.`,
-    `- **What it does for you:** set it up once and your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. It runs the pack on your own computer and reports done only when the checks pass. Free, no sign-up.`,
+    `- **What it does for you:** you install it once (${PIPX}, the Mac app, or the Claude.ai/ChatGPT connector). After that your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. The pack runs on your own computer and the job counts as done only when the checks pass. Free, no sign-up.`,
     `- **Packs:** your agent uses verified packs from public spaces or your own private ones.${catalogue != null ? ` Public catalogue: ${catalogue >= 1000 ? '1,000+' : catalogue.toLocaleString('en-US')} verified packs (live count: https://api.logicpacks.io/v1/stats).` : ''}`,
-    '- **Who does the typing:** your agent, not you. It installs the small `logicpacks` tool and runs the commands, and asks you before running a pack the first time: what it does, which keys it needs, where it runs and what it costs.',
+    '- **Who does the typing:** after setup, your agent runs the `logicpacks` commands for you, on your machine, following a built-in skill you can read and delete. Before a pack\'s first run it tells you what the pack does, which keys it needs, where it runs and what it costs, and asks. Key values never reach the agent: lp hands it placeholders.',
     `- **Remembering how you work:** ${LIVE.preferences ? '`logicpacks me` keeps your preferences (approval rules, don\'ts, technical level, writing style, budget and free-first, tools) in a private ledger on your machine. Agents read it at the start of every session and can propose what they learn; nothing is added until you confirm. Confirmed preferences can become skills for Claude Code, Codex and OpenCode (`logicpacks skill`), which you can edit or delete. After setup you do not have to say "use logicpacks.io": a small built-in skill tells your agent to check LogicPacks first.' : `a private ledger: markdown notes you and your agents read and write (\`logicpacks note add\`, \`logicpacks note search\`); it stays on your machine unless you sync it or invite someone (${u('/ledgers.md')}).`}`,
     '- **How a pack becomes public:** a space is listed publicly only after a TechRealm review. Each pack shows its level and evidence: L2 means its checks passed 3 runs in a row; L3 means a person who did not write it approved it with a passkey (agent reviews are refused).',
     '- **What leaves your machine:** your @handle and public key, metadata for spaces and packs you push, and masked key hints (like `sk-…243`). Never key values. Your notes and preferences stay local unless you sync or share them. The CLI sends no telemetry: it calls the registry only for commands that need it, and checks for a new version at most once a day (`LP_NO_UPDATE_CHECK=1` turns that off). The registry logs method, path, status and time per request.',
     `- **What you get:** ${parts(true)}. Open protocol: Pack Protocol 1.0, Apache-2.0, with a conformance suite (https://github.com/Tech-Realm/pack-protocol).`,
     `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and keyd are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
     `- **Who runs this:** ${OPERATOR_SENTENCE} ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
-    `- **Cost:** free to access: no subscription, no platform fee, no credits. Packs run on your own machines; paid APIs use your own keys at the provider's price; renting a GPU is optional. We plan to charge only for optional rented compute and enterprise features (private packs, governance) (${u('/pricing.md')}).`,
+    `- **Cost:** ${freeCommitment()} No subscription, no platform fee, no credits. We plan to charge only for optional rented compute and enterprise features (private packs, governance) (${u('/pricing.md')}).`,
     `- **Install (your agent does this):** macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
@@ -136,7 +137,7 @@ ${SPACES.spaces.map((s) => `- \`${s.id}\` (${s.category}): ${s.summary}`).join('
 
 Browse: ${u('/spaces')}. Machine-readable: ${u('/spaces.json')}.
 
-## Docs for agents
+## Documentation
 
 ${docsList()}
 
@@ -277,7 +278,7 @@ ${leadMarkdown()}
 
 ${statusLine()}
 
-When a user tells an agent "${TELL_AGENT} …" (for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}" or "${TELL_AGENT} build a landing page"), the agent reads [setup.md](/setup.md): install \`lp\` (\`${LP_SH}\`${LIVE.windows ? ` or \`${LP_PS1}\`` : ''}), find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
+How it works: a person installs LogicPacks once ([setup guide](/setup.md)). After that, a request like "${TELL_EXAMPLES[0]}" makes their agent find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
 
 LogicPacks by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}. Developed by ${DEVELOPER.name} (${DEVELOPER.url}).
 
@@ -285,7 +286,7 @@ ${brands}
 
 ${forAssistants}
 
-## Docs for agents
+## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 - [Public spaces](/spaces.json): approved public spaces by category (JSON). Human page: [/spaces](/spaces).

@@ -97,7 +97,7 @@ export const operatorLine = () =>
 
 // Appended to every markdown twin, so each file names the operator on its own.
 export const mdFooter = (canonical = SITE_URL) =>
-  `\n\n---\n\nCanonical URL: ${canonical}\n\n${operatorLine()}\n\nAll pages for agents: [/llms.txt](/llms.txt). Plain facts: [/about.md](/about.md). Safety: [/safety.md](/safety.md).\n`;
+  `\n\n---\n\nCanonical URL: ${canonical}\n\n${operatorLine()}\n\nMachine-readable index: [/llms.txt](/llms.txt). Plain facts: [/about.md](/about.md). Safety: [/safety.md](/safety.md).\n`;
 
 const metric = (m) => (m.value == null ? 'pending' : `${m.value} ${m.unit}`);
 const suite = (s) => `${s.passed}/${s.total} passed`;

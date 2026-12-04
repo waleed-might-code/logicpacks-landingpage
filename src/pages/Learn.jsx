@@ -351,7 +351,7 @@ export default function Learn() {
       <Section id="compute" n={next()} label="Compute" title="logicpacks machine.">
         <p className="text-[17px] text-ink">{COMPUTE.byo}</p>
         <p className="mt-3 text-[15px] text-muted">
-          {COMPUTE.byoNow} Need more? One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}
+          {COMPUTE.byoNow} One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price} {COMPUTE.training}
         </p>
         <ul data-testid="compute-images" className="mt-6 flex flex-wrap gap-2">
           {COMPUTE.images.filter(imageLive).map((i) => (

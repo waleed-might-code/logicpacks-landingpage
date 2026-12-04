@@ -21,7 +21,7 @@ describe('Home (Spaces 1.0)', () => {
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
-    expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide for people and agents: https://logicpacks.io/setup.md');
+    expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide: https://logicpacks.io/setup.md');
     expect(screen.getByTestId('agent-line').textContent).not.toMatch(/follow it/);
     expect(screen.getByTestId('home-ledger')).toHaveTextContent(LIVE.preferences ? 'how you work' : 'logicpacks note add');
     const nav = screen.getByRole('navigation', { name: 'Main' });
@@ -39,7 +39,7 @@ describe('Home (Spaces 1.0)', () => {
     Object.assign(navigator, { clipboard: { writeText } });
     renderAt('/');
     expect(screen.getByTestId('tell-agent')).toHaveTextContent(`use logicpacks.io to ${TELL_EXAMPLES[0]}`);
-    fireEvent.click(screen.getByRole('button', { name: 'Copy the sentence for your agent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy the example request' }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(`use logicpacks.io to ${TELL_EXAMPLES[0]}`));
   });
 });
@@ -183,7 +183,7 @@ describe('/docs', () => {
 
   it('renders setup with the full agent path', () => {
     renderAt('/docs/setup');
-    expect(screen.getByRole('heading', { level: 1, name: 'Set up LogicPacks (for AI agents)' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'LogicPacks setup guide' })).toBeInTheDocument();
     const md = docMarkdown('setup');
     for (const s of [LP_SH, LP_PS1, 'lp spaces search', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --']) expect(md).toContain(s);
     if (!LIVE.cli) expect(md).toContain('coming in this release');
