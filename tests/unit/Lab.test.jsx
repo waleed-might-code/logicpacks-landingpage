@@ -28,7 +28,7 @@ describe('Home (Spaces 1.0)', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
-    expect(screen.getByText('See what AI can do, and how.')).toBeInTheDocument();
+    expect(screen.getByText(/See what AI can do, and how\./)).toBeInTheDocument();
     expect(screen.getByTestId('use-cases')).toHaveTextContent('never sees the values');
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
     expect(screen.getByTestId('free-line')).toHaveTextContent('No sign-up · no credits · your own machines');

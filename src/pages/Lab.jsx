@@ -91,7 +91,7 @@ export default function Lab() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0f0f0e]" />
         <div className="relative mx-auto w-full max-w-[60rem] px-4 py-28 sm:px-8">
           <p data-testid="kicker" className="mx-auto mb-8 max-w-[34rem] text-center text-[14px] leading-relaxed text-muted sm:text-[15px]">
-            <strong className="font-medium text-ink">LogicPacks is the shareable domain knowledge layer for AI agents:</strong> verified, reusable outcomes your agent can use, free, with no sign-up.
+            <strong className="font-medium text-ink">LogicPacks is the shareable domain knowledge layer for AI agents:</strong> share working skills, notes and packs with your team and their agents, free, with no sign-up.
           </p>
           <h1 style={serif} className="text-center text-[46px] leading-[0.98] text-ink sm:text-[80px] md:text-[96px]">
             <span className="sr-only">The shareable domain knowledge layer for AI&nbsp;agents.</span>
