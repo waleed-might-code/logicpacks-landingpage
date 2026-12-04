@@ -89,6 +89,7 @@ export default function Lab() {
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0f0f0e]" />
         <div className="relative mx-auto w-full max-w-[60rem] px-4 py-28 sm:px-8">
+          <p data-testid="kicker" className={`${mono} lp-rise mb-8 text-center text-[10px] text-muted sm:text-[11px]`}>The open capability layer for AI agents</p>
           <h1 style={serif} className="text-center text-[46px] leading-[0.98] text-ink sm:text-[80px] md:text-[96px]">
             <span className="sr-only">The domain knowledge layer for AI&nbsp;agents.</span>
             <span aria-hidden="true">
@@ -123,7 +124,7 @@ export default function Lab() {
             )}
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
-              <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>Free · any agent · your own machines</span>
+              <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>No sign-up · no credits · your own machines</span>
               <Link to="/learn" className="text-muted hover:text-ink">Learn more →</Link>
             </div>
           </div>

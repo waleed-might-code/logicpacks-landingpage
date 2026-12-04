@@ -77,6 +77,7 @@ export function homeFactsMarkdown() {
     `- **Install:** macOS/Linux \`${LP_SH}\`; Windows \`${LP_PS1}\`. Python 3.9+, no other dependencies, no account for public spaces.`,
     `- **Status:** ${statusLine()}`,
     `- **Who:** developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}, ${COMPANY.licence}.`,
+    `- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription, no separate app. The user says "use logicpacks.io to …"; the agent installs the lp CLI itself (or uses MCP), finds the pack and runs it. An @handle is only needed to push, share or review.`,
     `- **Free to access:** no subscription or platform fee; bring your own agent. Bring your own compute: packs run on your machine, your server or your homelab, end to end (install lp there); renting a GPU is optional, never required, at the provider's price. Paid APIs run on your own keys at the provider's price. Details ${u('/pricing.md')}.`,
     `- **Detail pages:** thesis ${u('/thesis.md')}; protocol ${u('/protocol.md')}; how it works ${u('/learn.md')}; setup ${u('/setup.md')}; spaces ${u('/spaces.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; sharing ${u('/sharing.md')}; security ${u('/security.md')}; public spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); why ${u('/why.md')}; compare ${u('/compare.md')}; safety ${u('/safety.md')}; company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',

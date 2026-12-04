@@ -29,6 +29,68 @@ export const LIVE = {
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
 
+// "No onboarding": what a user does NOT need. Each line must stay true (checked 2026-12-04 against lp 1.0.4).
+export const NO_ONBOARDING = [
+  ['No registration', 'Finding and running public packs needs no account. An @handle is only for pushing, sharing or reviewing.'],
+  ['No LogicPacks API key', 'The registry is public to read.'],
+  ['No credits, no subscription', 'Nothing to top up. Third-party APIs run on your own keys; compute runs on your own machines, rented GPUs optional.'],
+  ['No separate app', 'Your agent installs the small lp CLI itself and works in the chat you already use. You install nothing by hand.'],
+];
+
+// "Where others fit": what each is for, in its own words (official home pages, checked 2026-12-04).
+export const OTHERS_FIT = {
+  checked: '2026-12-04',
+  rows: [
+    { name: 'Skills.sh', fit: 'Skills', own: 'The Agent Skills Directory', src: 'https://skills.sh' },
+    { name: 'GitHub', fit: 'Code', own: 'Developer platform where developers build software', src: 'https://github.com' },
+    { name: 'Hugging Face', fit: 'Models and datasets', own: 'Open source and open science for AI', src: 'https://huggingface.co' },
+    { name: 'Smithery', fit: 'Tool discovery', own: 'Discover MCP servers that connect agents to tools and services', src: 'https://smithery.ai' },
+    { name: 'Composio', fit: 'Integrations', own: 'Tools across 2,000+ apps', src: 'https://composio.dev' },
+    { name: 'E2B', fit: 'Sandboxes', own: 'An isolated machine for every AI agent', src: 'https://e2b.dev' },
+  ],
+};
+
+// What a pack bundles, and how it relates to skills and MCP. Neutral cells: skills and MCP servers
+// can carry scripts and assets too. LogicPacks GPU/isolation = yes only because logicpacks machine exists.
+export const PACK_DEFINITION = [
+  'A skill gives your agent know-how.',
+  'MCP gives it tools.',
+  'Compute gives it somewhere to work.',
+  'A pack gives it everything needed to finish an outcome.',
+];
+export const PACK_BUNDLE = ['Knowledge', 'Code', 'Files', 'References', 'Tools', 'Compute', 'Environment', 'Verification'];
+export const SKILL_MCP_PACK = [
+  ['Instructions', '✓', 'Tool descriptions', '✓'],
+  ['Domain knowledge', '✓', 'Tool-dependent', '✓'],
+  ['References', 'Optional', 'Tool-dependent', '✓'],
+  ['Code', 'Optional (scripts)', 'Runs on the server', '✓'],
+  ['Project files and assets', 'Optional', 'Tool-dependent', '✓'],
+  ['Tool access', 'Depends on host', '✓', '✓ (lp, MCP, your keys)'],
+  ['Compute', 'Depends on host', 'Depends on host', '✓ (your machine or logicpacks machine)'],
+  ['GPU', 'Depends on host', 'Tool-dependent', '✓ (logicpacks machine)'],
+  ['Isolated runs', 'Depends on host', 'Tool-dependent', '✓ (logicpacks machine)'],
+  ['Defined outcome', 'Optional', 'Tool-dependent', '✓ (spec goal)'],
+  ['Outcome verification', 'Optional', 'Tool-dependent', '✓ (checks, L1 to L2)'],
+  ['Human verification', 'Optional', 'Tool-dependent', 'Core principle (L3 reviews)'],
+];
+// Worked example. The pack column is our splat-capture-to-web-viewer pack (checks passed 3/3 on 2026-12-04,
+// one video; in our spaces, not yet in the public registry).
+export const EXAMPLE = {
+  task: 'Reconstruct a 3D scene from video',
+  parts: [
+    ['A skill', 'How to shoot and which steps to run'],
+    ['An MCP server', 'A tool to call, if one exists for the step'],
+    ['GitHub', 'COLMAP, GLOMAP, gsplat and a web viewer, each to install and wire up'],
+    ['A sandbox', 'A machine, which you still have to set up'],
+    ['Hugging Face', 'Models and sample datasets'],
+  ],
+  pack: {
+    name: 'splat-capture-to-web-viewer',
+    has: 'Frame extraction, pose solving and training scripts, three routes (your Mac, your homelab, a rented GPU), a web viewer, and checks: frames extracted, scripts parse, viewer loads headless.',
+    note: 'Ours, checks passed on 2026-12-04 for a single video; not in the public registry yet.',
+  },
+};
+
 // Pack Protocol 1.0. The spec repo is linked only once it exists (null until then).
 export const PROTOCOL = { version: '1.0', repo: null, license: 'Apache-2.0', verbs: ['Discover', 'Execute', 'Create', 'Share', 'Verify'] };
 

@@ -26,7 +26,7 @@ describe('Home (Spaces 1.0)', () => {
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
     expect(screen.getByText('An answer is not an outcome.')).toBeInTheDocument();
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
-    expect(screen.getByTestId('free-line')).toHaveTextContent('Free · any agent · your own machines');
+    expect(screen.getByTestId('free-line')).toHaveTextContent('No sign-up · no credits · your own machines');
     expect(screen.queryByRole('tab')).toBeNull();
     expect(container.textContent).not.toMatch(/human-verified|largest|slop/i);
   });
@@ -108,6 +108,22 @@ describe('/protocol', () => {
   it('/thesis links to /protocol', () => {
     renderAt('/thesis');
     expect(within(screen.getByTestId('protocol-link')).getByRole('link')).toHaveAttribute('href', '/protocol');
+  });
+});
+
+describe('/learn no onboarding', () => {
+  it('lists what users do not need and keeps the account caveat', () => {
+    renderAt('/learn');
+    const list = screen.getByTestId('no-onboarding');
+    for (const t of ['No registration', 'No LogicPacks API key', 'No credits, no subscription', 'No separate app']) expect(list).toHaveTextContent(t);
+    expect(list).toHaveTextContent('only for pushing, sharing or reviewing');
+    expect(within(screen.getByTestId('others-fit')).getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.getByTestId('others-fit').textContent).not.toMatch(/Treg|Tessl|worse|bad|expensive/i);
+    expect(within(screen.getByTestId('pack-bundle')).getAllByRole('listitem')).toHaveLength(8);
+    expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(13);
+    expect(screen.getByTestId('skill-mcp-pack')).toHaveTextContent('Core principle (L3 reviews)');
+    expect(screen.getByTestId('example')).toHaveTextContent('splat-capture-to-web-viewer');
+    expect(document.body.textContent).toContain("Don't give your agent another tool. Give it a whole capability.");
   });
 });
 
