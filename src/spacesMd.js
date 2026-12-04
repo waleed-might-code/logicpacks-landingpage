@@ -3,7 +3,7 @@
 // status from src/release.js, so nothing is called live before it is verified.
 import { COMPANY, CURRENT_VERSION, DEVELOPER, DOWNLOADS, INSTALL_COMMAND, INSTALL_COMMAND_WINDOWS, OPEN_SOURCE, PRICING, SITE_URL } from './site';
 import { EVIDENCE, LEVELS, STATIC_STATS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from './stats';
-import { COMPUTE, REGISTRY_CHECKLIST } from './release';
+import { COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE } from './release';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES, UVX } from './release';
 
 const u = (p) => `${SITE_URL}${p}`;
@@ -27,6 +27,7 @@ export function leadMarkdown() {
     `- **Use it:** tell the agent you already use "${TELL_AGENT} <task>", for example "${TELL_AGENT} ${TELL_EXAMPLES[0]}". The agent reads ${SITE_URL}/setup.md, installs the small \`lp\` CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`,
     '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription, no separate app. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
     '- **Pack vs skill vs MCP:** a skill gives an agent know-how, an MCP server gives it tools, compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.',
+    '- **Ask first:** ask the user before running a pack the first time. Say what it will do, which keys it needs and where it runs.',
     `- **Install (the agent does this):** \`${LP_SH}\` (Windows: \`${LP_PS1}\`), or from PyPI (${PYPI_URL}): \`${PIPX}\` or \`${UVX}\`. The command is \`logicpacks\` (also \`lp\`; on macOS and Linux \`/usr/bin/lp\` is the printer command).`,
     `- **Not a collaboration workspace:** LogicPacks is not a shared workspace or IDE for teams. That describes an earlier, separate product (the LogicPacks workspace app). Current descriptions should use the definition above. Open protocol: https://github.com/Tech-Realm/pack-protocol`,
     '',
@@ -50,6 +51,11 @@ const PART = {
   handles: '@handles and invites (accept, reject, unshare)',
   profiles: 'profile pages at logicpacks.io/@handle',
   review: 'human review (lp review)',
+  preferences: 'your preferences from your ledger (logicpacks me, MCP get_preferences)',
+  trustListing: 'the Verified by LogicPacks listing (sandbox-tested, TechRealm-reviewed)',
+  signedPacks: 'signed packs and releases (CLI refuses tampered or unsigned)',
+  permissions: 'pack permission manifests (network, files, keys)',
+  setupSigned: 'setup.md signed and versioned in pack-protocol',
   compute: 'compute (logicpacks machine; DaVinci Resolve and training images still coming)',
 };
 const parts = (live) => Object.entries(LIVE).filter(([, v]) => v === live).map(([k]) => PART[k] ?? k).join('; ');
@@ -311,5 +317,17 @@ ${pages.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 ## Everything in one file
 
 - [llms-full.txt](/llms-full.txt)
+`;
+}
+
+// "Why trust it" for /trust.md and the end of /security.md. Coming items say so; "Today" is only what is true now.
+export function trustMarkdown() {
+  return `## Why trust it
+
+${TRUST_LINE}
+
+${TRUST.map((t, i) => `${i + 1}. **${t.title}**${LIVE[t.flag] ? '' : ` (${COMING.toLowerCase()})`}: ${t.promise}${LIVE[t.flag] ? '' : ` Today: ${t.today}`}`).join('\n')}
+
+Report a problem: ${SECURITY_CONTACT} (see https://logicpacks.io/.well-known/security.txt).
 `;
 }

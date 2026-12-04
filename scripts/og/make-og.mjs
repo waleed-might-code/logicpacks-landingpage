@@ -11,6 +11,7 @@ const CARDS = {
   thesis: ['An answer is not an outcome.', 'Why agents need verified, reusable capabilities.'],
   spaces: ['Spaces any agent can use.', 'Public packs by category, free, no sign-up.'],
   docs: ['Docs, written for agents first.', 'Setup, packs, keys, sharing, MCP, machines.'],
+  trust: ['Why trust it.', 'Verified by LogicPacks. Signed. Only what it declares.'],
   pricing: ['Free to access.', 'Your own machines: free. Optional rented GPUs: provider price.'],
 };
 const html = (title, sub) => `<!doctype html><html><head><style>

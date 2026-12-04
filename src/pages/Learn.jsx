@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, Section, Soon, mono, serif } from '../components/LabShell';
+import TrustList from '../components/TrustList';
 import { CURRENT_VERSION, LINKS, OPEN_SOURCE } from '../site';
 import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
-import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, imageLive } from '../release';
+import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, YOUR_WAY, imageLive } from '../release';
 import { COMING, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, UVX, VISIBILITY } from '../release';
 
 // /learn: how LogicPacks works, one or two lines per part. Parts not verified live
@@ -56,6 +57,7 @@ const STATUS_ROWS = [
   ['handles', '@handles and invites'],
   ['profiles', 'Profile pages at logicpacks.io/@handle'],
   ['review', 'Human review (lp review)'],
+  ['preferences', 'Your preferences (ledger, logicpacks me)'],
   ['compute', 'Compute (lp machine)'],
 ];
 
@@ -228,12 +230,15 @@ export default function Learn() {
               </tr>
             </thead>
             <tbody>
-              {SKILL_MCP_PACK.map(([k, a, b, c]) => (
+              {SKILL_MCP_PACK.map(([k, a, b, c, part]) => (
                 <tr key={k} className="border-t border-line">
                   <th scope="row" className="p-3.5 font-normal text-muted">{k}</th>
                   <td className="border-l border-line p-3.5 text-muted">{a}</td>
                   <td className="border-l border-line p-3.5 text-muted">{b}</td>
-                  <td className="border-l border-line p-3.5 text-ink">{c}</td>
+                  <td className="border-l border-line p-3.5 text-ink">
+                    {c}
+                    {part && !LIVE[part] && <span className="ml-2 text-[12px] text-faint">{COMING}</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -260,7 +265,27 @@ export default function Learn() {
         <p style={serif} className="mt-14 text-[26px] leading-snug text-ink sm:text-[32px]">Don't give your agent another tool. Give it a whole capability.</p>
       </Section>
 
-      <Section id="outcomes" n="09" label="Verified outcomes" title={verified != null ? `${verified.toLocaleString('en-US')} verified.` : 'Verified, not listed.'}>
+      <Section id="your-way" n="09" label="Your agent, your way" title="Your agent, your way." aside={<Soon part="preferences" />}>
+        <p data-testid="your-way" className="max-w-[40rem] text-[17px] leading-relaxed text-muted">{YOUR_WAY.line}</p>
+        <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          <div className="bg-bg p-6">
+            <div className={`${mono} text-faint`}>Packs</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{YOUR_WAY.packs.replace(/^Packs: /, "")}</p>
+          </div>
+          <div className="bg-bg p-6">
+            <div className={`${mono} text-faint`}>Your ledger</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{YOUR_WAY.ledger.replace(/^Your ledger: /, "")}</p>
+          </div>
+        </div>
+        <p className="mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted">{YOUR_WAY.how} {YOUR_WAY.privacy}</p>
+      </Section>
+
+      <Section id="trust" n="10" label="Why trust it" title="TechRealm takes responsibility.">
+        <p className="mb-8 max-w-[40rem] text-[17px] leading-relaxed text-muted">Your agent should not follow instructions from a stranger.</p>
+        <TrustList compact />
+      </Section>
+
+      <Section id="outcomes" n="11" label="Verified outcomes" title={verified != null ? `${verified.toLocaleString('en-US')} verified.` : 'Verified, not listed.'}>
         <p data-testid="verified-definition" className="text-[17px] text-muted">{VERIFIED_DEFINITION}</p>
         {stats?.rules && (
           <dl data-testid="rules" className="mt-4 space-y-1 text-[14px] text-muted">
@@ -298,7 +323,7 @@ export default function Learn() {
         )}
       </Section>
 
-      <Section id="spaces" n="10" label="Spaces" title="A repo per domain." aside={<Soon part="registry" />}>
+      <Section id="spaces" n="12" label="Spaces" title="A repo per domain." aside={<Soon part="registry" />}>
         <p className="text-[17px] text-muted">Filed by category. Its env lists key names, never values.</p>
         <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {VISIBILITY.map(([t, d]) => (
@@ -317,7 +342,7 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="keys" n="11" label="Keys" title="Add once. Nobody sees it." aside={<Soon part="keys" />}>
+      <Section id="keys" n="13" label="Keys" title="Add once. Nobody sees it." aside={<Soon part="keys" />}>
         <p className="text-[17px] text-muted">
           Keys live in a local vault. Agents get a placeholder; a proxy on 127.0.0.1 swaps in the value, only for hosts you allow.
         </p>
@@ -328,15 +353,15 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="sharing" n="12" label="Sharing" title="Share the key, not the value." aside={<Soon part="sharing" />}>
+      <Section id="sharing" n="14" label="Sharing" title="Share the key, not the value." aside={<Soon part="sharing" />}>
         <p className="text-[17px] text-muted">Share with an @handle; they accept or reject the invite. Shared keys are used through your machine, never copied.</p>
       </Section>
 
-      <Section id="revoke" n="13" label="Revoke" title="Cut access at once." aside={<Soon part="revoke" />}>
+      <Section id="revoke" n="15" label="Revoke" title="Cut access at once." aside={<Soon part="revoke" />}>
         <p className="text-[17px] text-muted">Revoke one person, or kill a key: it is deleted and every grant revoked.</p>
       </Section>
 
-      <Section id="compute" n="14" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
+      <Section id="compute" n="16" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
         <p className="text-[17px] text-ink">{COMPUTE.byo}</p>
         <p className="mt-3 text-[15px] text-muted">
           {COMPUTE.byoNow} Need more? One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}
@@ -353,7 +378,7 @@ export default function Learn() {
         <p className="mt-4 text-[13px] text-faint">{COMPUTE.facts.join(' · ')}.</p>
       </Section>
 
-      <Section id="install" n="15" label="Install" title="One line." aside={<Soon part="cli" />}>
+      <Section id="install" n="17" label="Install" title="One line." aside={<Soon part="cli" />}>
         <div className="space-y-4">
           <div>
             <div className={`${mono} mb-2 text-faint`}>Mac · Linux</div>
@@ -372,7 +397,7 @@ export default function Learn() {
         </div>
       </Section>
 
-      <Section id="status" n="16" label="Status" title="What is live.">
+      <Section id="status" n="18" label="Status" title="What is live.">
         <dl data-testid="status" className="divide-y divide-line border-y border-line text-[15px]">
           {STATUS_ROWS.map(([k, t]) => (
             <div key={k} className="flex flex-wrap items-baseline justify-between gap-2 py-4">

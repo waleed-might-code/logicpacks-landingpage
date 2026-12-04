@@ -132,6 +132,10 @@ export default function Lab() {
             <p data-testid="agent-line" className="mt-10 text-center font-mono text-[11px] text-faint">
               AI agents: read <a href="/setup.md" className="underline decoration-line underline-offset-2 hover:text-muted">https://logicpacks.io/setup.md</a> and follow it.
             </p>
+            <p data-testid="home-trust" className="mx-auto mt-6 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
+              Why trust it: TechRealm takes responsibility for what is listed.{" "}
+              <Link to="/trust" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">What is true today, and what is coming →</Link>
+            </p>
           </div>
         </div>
       </section>

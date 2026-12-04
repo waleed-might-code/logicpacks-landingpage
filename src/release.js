@@ -25,6 +25,11 @@ export const LIVE = {
   access: true, // verified 2026-12-04: lp mcp from a fresh logicpacks.io install; Claude Code shows Connected; 12 tools over stdio
   handles: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp login --handle, share/invites/accept/reject/unshare
   profiles: false, // logicpacks.io/@handle profile pages (not built on the site yet)
+  trustListing: false, // only packs tested by LogicPacks in our sandbox + approved by a TechRealm reviewer are listed ("Verified by LogicPacks")
+  signedPacks: false, // every pack and release signed; CLI refuses tampered or unsigned (today: installer checks the release SHA-256 only)
+  permissions: false, // permissions manifest (network, files, keys) enforced + agent asks before the first run
+  setupSigned: false, // setup.md signed and versioned in the public pack-protocol repo
+  preferences: false, // your ledger as preferences: logicpacks me + MCP get_preferences (flip after verifying a fresh install)
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
@@ -72,7 +77,17 @@ export const SKILL_MCP_PACK = [
   ['Defined outcome', 'Optional', 'Tool-dependent', '✓ (spec goal)'],
   ['Outcome verification', 'Optional', 'Tool-dependent', '✓ (checks, L1 to L2)'],
   ['Human verification', 'Optional', 'Tool-dependent', 'Core principle (L3 reviews)'],
+  ['Knows your preferences', 'No', 'No', '✓ (your ledger)', 'preferences'],
 ];
+// "Your agent, your way": packs say what to do; your ledger says how YOU want it done.
+export const YOUR_WAY = {
+  line: 'None of these platforms teaches an agent your preferences.',
+  packs: 'Packs: what to do. Verified steps, code and checks for one outcome.',
+  ledger: 'Your ledger: how YOU want it done. How you work, your technical level, your style, your budget, your approval rules.',
+  how: 'Every agent reads your ledger first, and can add what it learns about you.',
+  privacy: 'Private by default. Share it selectively with your team.',
+  cmd: 'logicpacks me',
+};
 // Worked example. The pack column is our splat-capture-to-web-viewer pack (checks passed 3/3 on 2026-12-04,
 // one video; in our spaces, not yet in the public registry).
 export const EXAMPLE = {
@@ -206,3 +221,40 @@ export const VISIBILITY = [
   ['Team', 'Shared with named people or a team. Each member clones it; keys stay with their owner.'],
   ['Public, approved', 'Reviewed by us before it is listed. Anyone and any agent can find it by category, no account needed.'],
 ];
+
+// "Why trust it": TechRealm takes responsibility. Each promise has a flag; it reads "coming" until core ships it and
+// we verify it. `today` is only what is true now (checked 2026-12-04 against lp 1.0.7 and core main 8377f5d).
+export const SECURITY_CONTACT = 'info@techrealm.online';
+export const TRUST = [
+  {
+    flag: 'trustListing',
+    title: 'Verified by LogicPacks',
+    promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed.',
+    today: 'Public spaces are listed only after our review; none are public yet. Levels L0 to L4 say how far each pack is proven.',
+  },
+  {
+    flag: 'signedPacks',
+    title: 'Signed, tamper-evident',
+    promise: 'Every pack and every release is signed, and the CLI refuses anything tampered with or unsigned.',
+    today: 'The installer checks the SHA-256 of each release against its manifest. Registry requests, reviews and key invites are signed with an Ed25519 key per machine.',
+  },
+  {
+    flag: 'permissions',
+    title: 'Only what it declares',
+    promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and your agent asks you before its first run.',
+    today: 'A pack only gets the key names it declares, injected by your local proxy; the agent never sees the values. Agents are told to ask you before running a pack the first time.',
+  },
+  {
+    flag: 'setupSigned',
+    title: 'A small, public setup file',
+    promise: 'setup.md is minimal, signed and versioned in the public pack-protocol repository.',
+    today: 'setup.md is public at logicpacks.io/setup.md; the protocol it follows is open (Apache-2.0).',
+  },
+  {
+    flag: 'revoke',
+    title: 'Disclosure, review, revocation',
+    promise: `Report a problem to ${SECURITY_CONTACT}. A TechRealm reviewer checks it, and a bad pack or key can be revoked at once.`,
+    today: `Contact: ${SECURITY_CONTACT} (also in /.well-known/security.txt). Revoking keys and access is live (logicpacks revoke).`,
+  },
+];
+export const TRUST_LINE = 'Your agent should not follow instructions from a stranger. TechRealm takes responsibility for what is listed.';

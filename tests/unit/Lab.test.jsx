@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
-import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES } from '../../src/release';
+import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES, TRUST } from '../../src/release';
 import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
 
@@ -121,7 +121,7 @@ describe('/learn no onboarding', () => {
     expect(within(screen.getByTestId('others-fit')).getAllByRole('listitem')).toHaveLength(6);
     expect(screen.getByTestId('others-fit').textContent).not.toMatch(/Treg|Tessl|worse|bad|expensive/i);
     expect(within(screen.getByTestId('pack-bundle')).getAllByRole('listitem')).toHaveLength(8);
-    expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(13);
+    expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(14);
     expect(screen.getByTestId('skill-mcp-pack')).toHaveTextContent('Core principle (L3 reviews)');
     expect(screen.getByTestId('example')).toHaveTextContent('splat-capture-to-web-viewer');
     expect(document.body.textContent).toContain("Don't give your agent another tool. Give it a whole capability.");
@@ -225,5 +225,32 @@ describe('verified outcomes', () => {
     else expect(screen.getByTestId('verified')).toHaveTextContent('verified outcomes');
     renderAt('/learn');
     expect(screen.getByTestId('verified-definition')).toHaveTextContent('3 of 3');
+  });
+});
+
+describe('your agent, your way', () => {
+  it('has the section, the table row, and says coming until preferences ship', () => {
+    renderAt('/learn');
+    expect(screen.getByTestId('your-way')).toHaveTextContent('None of these platforms teaches an agent your preferences.');
+    expect(screen.getByText('Knows your preferences')).toBeInTheDocument();
+    expect(screen.getByText(/how YOU want it done/)).toBeInTheDocument();
+    if (!LIVE.preferences) expect(screen.getByText('Knows your preferences').closest('tr')).toHaveTextContent('Coming');
+  });
+});
+
+
+describe('why trust it', () => {
+  it('/trust lists every promise and marks the unshipped ones coming', () => {
+    renderAt('/trust');
+    const list = screen.getByTestId('trust-list');
+    for (const t of TRUST) expect(list).toHaveTextContent(t.title);
+    const coming = TRUST.filter((t) => !LIVE[t.flag]).length;
+    expect(within(list).queryAllByText(COMING)).toHaveLength(coming);
+  });
+  it('home links to /trust without claiming unshipped promises', () => {
+    renderAt('/');
+    const line = screen.getByTestId('home-trust');
+    expect(line).toHaveTextContent('TechRealm takes responsibility');
+    expect(line.textContent).not.toMatch(/signed|Verified by LogicPacks/);
   });
 });

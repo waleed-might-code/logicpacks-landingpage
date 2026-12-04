@@ -18,6 +18,7 @@ const TWINS = {
   '/docs/ledgers': '/ledgers.md',
   '/docs/security': '/security.md',
   '/pricing': '/pricing.md',
+  '/trust': '/trust.md',
   '/download': '/download.md',
   '/privacy': '/privacy.md',
   '/terms': '/terms.md',
