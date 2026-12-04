@@ -30,12 +30,21 @@ const num = (...vals) => {
 };
 const pos = (n) => (n != null && n > 0 ? Math.floor(n) : null);
 
+// Only public numbers are shown: until the registry reports at least one public-approved space, every
+// count is hidden (QA 2026-12-04: /v1/stats and the harvester export still include private packs).
+export function isPublicStats(stats) {
+  const n = Number(stats?.public_spaces ?? stats?.headline?.public_spaces);
+  return Number.isFinite(n) && n > 0;
+}
+
 export function verifiedCount(stats) {
+  if (!isPublicStats(stats)) return null;
   return pos(num(stats?.headline?.verified_outcomes_L2plus, stats?.unique_verified_l2plus, stats?.outcomes_verified_unique, stats?.levels_unique?.L2plus, stats?.outcomes_verified));
 }
 
 // L3+ unique outcomes; shown beside the count only once nonzero.
 export function humanVerifiedCount(stats) {
+  if (!isPublicStats(stats)) return null;
   return pos(num(stats?.headline?.human_verified_L3plus, stats?.unique_verified_l3plus, stats?.outcomes_human_verified_unique, stats?.levels_unique?.L3plus, stats?.outcomes_human_verified));
 }
 
@@ -43,6 +52,7 @@ export function humanVerifiedCount(stats) {
 // { by_source: { mcp: 3 } } or { by_source: [{ source, outcomes_verified|verified|count }] }.
 const LABELS = { mcp: 'MCP servers', apify: 'Apify', trigger: 'Trigger.dev', 'trigger.dev': 'Trigger.dev', triggerdev: 'Trigger.dev', cherry: 'Our notes', spaces: 'Our spaces' };
 export function verifiedBySource(stats) {
+  if (!isPublicStats(stats)) return [];
   const raw = stats?.by_source ?? stats?.sources;
   if (!raw) return [];
   const rows = Array.isArray(raw)

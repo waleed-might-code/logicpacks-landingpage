@@ -127,6 +127,9 @@ export default function Lab() {
               <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>No sign-up · no credits · your own machines</span>
               <Link to="/learn" className="text-muted hover:text-ink">Learn more →</Link>
             </div>
+            <p data-testid="agent-line" className="mt-10 text-center font-mono text-[11px] text-faint">
+              AI agents: read <a href="/setup.md" className="underline decoration-line underline-offset-2 hover:text-muted">https://logicpacks.io/setup.md</a> and follow it.
+            </p>
           </div>
         </div>
       </section>

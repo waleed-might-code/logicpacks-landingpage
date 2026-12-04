@@ -88,7 +88,7 @@ export default function Spaces() {
                         ))}
                       </div>
                     )}
-                    <code className="mt-5 block overflow-x-auto whitespace-nowrap font-mono text-[12px] text-faint">lp space clone {s.id}</code>
+                    <code className="mt-5 block overflow-x-auto whitespace-nowrap font-mono text-[12px] text-faint">logicpacks space clone {s.id}</code>
                   </article>
                 ))}
               </div>

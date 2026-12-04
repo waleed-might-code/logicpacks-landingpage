@@ -21,6 +21,7 @@ describe('Home (Spaces 1.0)', () => {
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
+    expect(screen.getByTestId('agent-line')).toHaveTextContent('AI agents: read https://logicpacks.io/setup.md and follow it.');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
@@ -164,7 +165,7 @@ describe('/spaces', () => {
     renderAt('/spaces');
     expect(screen.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeInTheDocument();
     expect(screen.getAllByTestId('space-card')).toHaveLength(SPACES.spaces.length);
-    expect(screen.getByText('lp space clone web-development')).toBeInTheDocument();
+    expect(screen.getByText('logicpacks space clone web-development')).toBeInTheDocument();
     if (SPACES.source !== 'registry') expect(screen.getAllByText(/Planned/).length).toBe(SPACES.spaces.length);
     fireEvent.change(screen.getByPlaceholderText(/landing page/), { target: { value: 'stripe' } });
     expect(screen.getAllByTestId('space-card')).toHaveLength(1);
@@ -205,14 +206,16 @@ import { STATIC_STATS, humanVerifiedCount, verifiedBySource, verifiedCount } fro
 describe('verified outcomes', () => {
   it('shows only outcomes_verified, never listings, and nothing without a number', () => {
     expect(verifiedCount(null)).toBeNull();
-    expect(verifiedCount({ listings: 900 })).toBeNull();
-    expect(verifiedCount({ outcomes_verified: 0, listings: 900 })).toBeNull();
-    expect(verifiedCount({ outcomes_verified: 42, listings: 900 })).toBe(42);
-    expect(verifiedCount({ unique_verified_l2plus: 7, outcomes_verified: 438 })).toBe(7);
-    expect(humanVerifiedCount({ unique_verified_l3plus: 0 })).toBeNull();
-    expect(humanVerifiedCount({ unique_verified_l3plus: 3 })).toBe(3);
-    expect(verifiedBySource({ by_source: { mcp: 30, apify: 10, 'trigger.dev': 2, empty: 0 } })).toEqual([['MCP servers', 30], ['Apify', 10], ['Trigger.dev', 2]]);
-    expect(verifiedBySource({ by_source: [{ source: 'apify', outcomes_verified: 5, listings: 400 }] })).toEqual([['Apify', 5]]);
+    expect(verifiedCount({ public_spaces: 0, unique_verified_l2plus: 121 })).toBeNull();
+    expect(verifiedCount({ unique_verified_l2plus: 162 })).toBeNull();
+    expect(verifiedCount({ public_spaces: 1, listings: 900 })).toBeNull();
+    expect(verifiedCount({ public_spaces: 1, outcomes_verified: 0, listings: 900 })).toBeNull();
+    expect(verifiedCount({ public_spaces: 1, outcomes_verified: 42, listings: 900 })).toBe(42);
+    expect(verifiedCount({ public_spaces: 1, unique_verified_l2plus: 7, outcomes_verified: 438 })).toBe(7);
+    expect(humanVerifiedCount({ public_spaces: 1, unique_verified_l3plus: 0 })).toBeNull();
+    expect(humanVerifiedCount({ public_spaces: 1, unique_verified_l3plus: 3 })).toBe(3);
+    expect(verifiedBySource({ public_spaces: 1, by_source: { mcp: 30, apify: 10, 'trigger.dev': 2, empty: 0 } })).toEqual([['MCP servers', 30], ['Apify', 10], ['Trigger.dev', 2]]);
+    expect(verifiedBySource({ public_spaces: 1, by_source: [{ source: 'apify', outcomes_verified: 5, listings: 400 }] })).toEqual([['Apify', 5]]);
   });
 
   it('home hides the number until the stats file exists; /learn always defines it', () => {

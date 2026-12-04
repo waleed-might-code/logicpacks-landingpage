@@ -53,7 +53,8 @@ const STATUS_ROWS = [
   ['publicSpaces', 'Public spaces'],
   ['sharing', 'Team sharing'],
   ['revoke', 'Revoke and kill'],
-  ['handles', '@handles, profiles and invites'],
+  ['handles', '@handles and invites'],
+  ['profiles', 'Profile pages at logicpacks.io/@handle'],
   ['review', 'Human review (lp review)'],
   ['compute', 'Compute (lp machine)'],
 ];
