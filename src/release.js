@@ -191,18 +191,10 @@ export const TELL_AGENT = 'use logicpacks.io to';
 // Multi-step outcomes that chain several packs (Waleed, 2026-12-04): things a plain agent
 // could not finish without LogicPacks. Commands and single steps live on /learn and /docs.
 export const TELL_EXAMPLES = [
-  'create a checkout link for any Shopify store',
-  'turn this video into captioned reels and post them',
-  'launch my startup page with a launch film on my domain',
-  'find 50 dentists in Dubai and email each one personally',
-  'migrate my Squarespace site to WordPress on my own server',
-  'render my Blender character on a GPU and put it on my site',
-  'fine-tune a small model on my support chats and serve it',
-  'reconcile my bank CSV with Stripe and send me a P&L',
-  'host my own email server and warm it up',
-  'share my OpenAI key with @haroon for a week, without him seeing it',
-  'alert me on WhatsApp when any of my sites goes down',
-  'make a product photo, a 9:16 ad and a landing page from one image',
+  'share our deploy notes with @sara',
+  'let @omar use my Shopify checkout setup',
+  'save how I fixed this as a skill',
+  'check our team notes before you start',
 ];
 
 // How people use it: plain sentences to their agent (the commands live in /docs).

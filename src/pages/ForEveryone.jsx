@@ -28,7 +28,7 @@ export default function ForEveryone() {
         <Label>For everyone</Label>
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">What happens, step by step.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
-          LogicPacks (logicpacks.io) is the open capability layer for AI agents. Here is, step by step, what happens when you tell your agent "use logicpacks.io to …", in plain words.
+          LogicPacks (logicpacks.io) is the shareable domain knowledge layer for AI agents. Here is, step by step, what happens when you tell your agent "use logicpacks.io to …", in plain words.
         </p>
       </section>
       <section className="mx-auto max-w-site px-4 pb-24 sm:px-8">

@@ -4,9 +4,9 @@
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
-  ['/', 'text/html', ['Setup guide: ', 'private ledger', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
-  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the open capability layer', 'https://logicpacks.io/setup.md', 'sk-…243', '**Remembering how you work:**', 'Public catalogue:', 'free and will stay free', '**What leaves your machine:**', '**Who runs this:**', 'Verified outcomes', ...OPERATOR]],
-  ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'Launch a startup.', 'Goals, not forecasts', 'Healthcare admin', 'aims to index, verify and make executable', 'unique verified outcomes, not listings', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
+  ['/', 'text/html', ['Setup guide: ', 'private ledger', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The shareable domain knowledge layer for AI', 'use logicpacks.io to', 'Just prompt and use. No IDE.', 'never sees the values', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['# The shareable domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the shareable domain knowledge layer', 'https://logicpacks.io/setup.md', 'sk-…243', '**Remembering how you work:**', 'Public catalogue:', 'free and will stay free', '**What leaves your machine:**', '**Who runs this:**', 'Verified outcomes', ...OPERATOR]],
+  ['/thesis', 'text/html', ['Bridging the gaps.', 'Built with LogicPacks', 'bringit', 'doless.work', 'An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Launch a startup.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
   ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', 'sk-…243', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
   ['/learn.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @haroon', ...OPERATOR]],
@@ -37,8 +37,8 @@ const CHECKS = [
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Documentation', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
-  ['/AGENTS.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'Not a collaboration workspace', '/setup.md']],
-  ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
+  ['/AGENTS.md', 'text/markdown', ['LogicPacks is the shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', '/setup.md']],
+  ['/setup.md', 'text/markdown', ['LogicPacks is the shareable domain knowledge layer for AI agents', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
   ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask tech-realm/tap/logicpacks', 'logicpacks pack allow', 'typing RUN', 'What protects you', 'Command reference'], ['majboor/tap', 'cherry', 'lp.ps1', 'You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
   ['/llms.txt', 'text/plain', ['Setup (done by you, once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
@@ -59,7 +59,7 @@ const CHECKS = [
   ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
   ['/packs.md', 'text/markdown', ['passkey']],
   ['/mcp.md', 'text/markdown', ['ledger_share']],
-  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'open capability layer for AI agents', 'Not a collaboration workspace', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
+  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
@@ -93,7 +93,7 @@ if (!base.includes('localhost')) {
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.
 for (const [path, needles] of [
-  ['/', ['<title>LogicPacks (logicpacks.io): the open capability layer for AI agents</title>', 'content="The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/', ['<title>LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents</title>', 'content="The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
   ['/learn', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
   ['/download', ['content="noindex']],

@@ -55,7 +55,7 @@ try {
     if (!body.includes('Al Jash Trading')) throw new Error(`${page.path} rendered without the operator`);
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
     const canonical = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
-    const title = page.path === '/' ? 'LogicPacks (logicpacks.io): the open capability layer for AI agents' : `${page.title} · LogicPacks`;
+    const title = page.path === '/' ? 'LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents' : `${page.title} · LogicPacks`;
     const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path });
     writeFileSync(`dist/${file}`, html);
 
@@ -87,7 +87,7 @@ try {
   function pageHtml(body, { canonical, title, md, mdTitle, description, og = 'home', noindex = false, path = '/' }) {
     description = String(description).replace(/"/g, '&quot;');
     const ogImage = `${SITE_URL}/og/${og}.png`;
-    const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. The open capability layer for AI agents.`;
+    const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. The shareable domain knowledge layer for AI agents.`;
     return shell
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
       .replace(/<!--email_off-->|<!--\/email_off-->/g, '')

@@ -180,7 +180,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The domain knowledge layer for AI');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('The shareable domain knowledge layer for AI');
     // The task types through several real tasks.
     const first = await page.getByTestId('task').textContent();
     await expect.poll(async () => page.getByTestId('task').textContent(), { timeout: 8000 }).not.toBe(first);

@@ -16,7 +16,7 @@ const renderAt = (path) =>
 describe('Home (Spaces 1.0)', () => {
   it('is the headline, the second line, one copy box and Learn more; nothing else', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: /The domain knowledge layer for AI/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /The shareable domain knowledge layer for AI/ })).toBeInTheDocument();
     expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
@@ -27,7 +27,8 @@ describe('Home (Spaces 1.0)', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
-    expect(screen.getByText('An answer is not an outcome.')).toBeInTheDocument();
+    expect(screen.getByText('Just prompt and use. No IDE.')).toBeInTheDocument();
+    expect(screen.getByTestId('use-cases')).toHaveTextContent('never sees the values');
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
     expect(screen.getByTestId('free-line')).toHaveTextContent('No sign-up · no credits · your own machines');
     expect(screen.queryByRole('tab')).toBeNull();
@@ -81,14 +82,10 @@ describe('/thesis', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'An answer is not an outcome.' })).toBeInTheDocument();
     const stack = screen.getByTestId('stack').textContent;
     for (const t of ['Human intent', 'Foundation models', 'LogicPacks', 'Execution logic', 'Verification', 'Tools · Compute · Resources', 'Verified real-world outcome']) expect(stack).toContain(t);
-    expect(container.textContent).toContain('Not the number of tools indexed.');
-    expect(container.textContent).toMatch(/Vision · our ambition/);
-    expect(container.textContent).toContain('We aim to build the largest');
+    expect(container.textContent).toContain('Bridging the gaps.');
+    expect(screen.getByTestId('built-with')).toHaveTextContent('bringit');
     expect(container.textContent).not.toMatch(/We are the largest|slop/i);
     expect(screen.getByTestId('composition').textContent).toMatch(/Research.*Website.*Launch film.*Deploy.*Marketing.*Monitoring/);
-    expect(screen.getByTestId('milestones')).toHaveTextContent('Goals, not forecasts');
-    expect(within(screen.getByTestId('expanding')).getAllByRole('listitem')).toHaveLength(13);
-    expect(container.textContent).toContain('LogicPacks aims to index, verify and make executable');
     if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
   });
 });
@@ -200,8 +197,8 @@ describe('agent pages', () => {
       expect(md, name).not.toMatch(/—/);
       if (!Object.values(LIVE).some(Boolean)) expect(md, name).toMatch(/coming in this release/i);
     }
-    expect(pages.llms).toContain('open capability layer for AI agents');
-    expect(pages.llms).toContain('Not a collaboration workspace');
+    expect(pages.llms).toContain('shareable domain knowledge layer for AI agents');
+    expect(pages.llms).toContain('Team sharing, not an IDE');
     expect(agent.homeFactsMarkdown()).toContain('https://logicpacks.io/setup.md');
   });
 });

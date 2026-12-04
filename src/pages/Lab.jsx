@@ -6,7 +6,7 @@ import { formatVerified, verifiedCount, humanVerifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import HeroField from '../components/HeroField';
 
-const HEADLINE = ['The', 'domain', 'knowledge', 'layer', 'for', 'AI\u00a0agents.'];
+const HEADLINE = ['The', 'shareable', 'domain', 'knowledge', 'layer', 'for', 'AI\u00a0agents.'];
 
 // logicpacks.io home: one line and one copy box. "use logicpacks.io to {task}" types
 // through real tasks from our spaces (~2.5 s each); reduced motion shows the first one.
@@ -90,10 +90,10 @@ export default function Lab() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0f0f0e]" />
         <div className="relative mx-auto w-full max-w-[60rem] px-4 py-28 sm:px-8">
           <p data-testid="kicker" className="mx-auto mb-8 max-w-[34rem] text-center text-[14px] leading-relaxed text-muted sm:text-[15px]">
-            <strong className="font-medium text-ink">LogicPacks is the open capability layer for AI agents:</strong> verified, reusable outcomes your agent can use, free, with no sign-up.
+            <strong className="font-medium text-ink">LogicPacks is the shareable domain knowledge layer for AI agents:</strong> verified, reusable outcomes your agent can use, free, with no sign-up.
           </p>
           <h1 style={serif} className="text-center text-[46px] leading-[0.98] text-ink sm:text-[80px] md:text-[96px]">
-            <span className="sr-only">The domain knowledge layer for AI&nbsp;agents.</span>
+            <span className="sr-only">The shareable domain knowledge layer for AI&nbsp;agents.</span>
             <span aria-hidden="true">
               {HEADLINE.map((w, i) => (
                 <span key={w}>
@@ -103,7 +103,20 @@ export default function Lab() {
               ))}
             </span>
           </h1>
-          <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">An answer is not an outcome.</p>
+          <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">Just prompt and use. No IDE.</p>
+
+          <div data-testid="use-cases" className="lp-rise mx-auto mt-12 grid max-w-[52rem] gap-4 sm:grid-cols-2" style={{ '--d': '600ms' }}>
+            <div className="rounded-2xl border border-line bg-[#141413]/90 p-5">
+              <p className={`${mono} text-[10px] text-faint`}>Share a working project</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink">You have an AI project working, keys and all. Add your friend, and their agent can use it too.</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">Your keys stay in your vault: their agent uses them through your machine and never sees the values. Revoke any time.</p>
+            </div>
+            <div className="rounded-2xl border border-line bg-[#141413]/90 p-5">
+              <p className={`${mono} text-[10px] text-faint`}>Share what works for you</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink">You found an approach that makes life simpler. Share it with your friend straight from Claude Code.</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">Notes and skills go into a shared ledger; their agent reads them. Works in any agent with MCP, from opposite sides of the earth.</p>
+            </div>
+          </div>
 
           <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '650ms' }}>
             <p className={`${mono} mb-3 text-center text-[10px] text-faint`}>1 · You install it once</p>
@@ -130,12 +143,6 @@ export default function Lab() {
             </div>
             <p data-testid="examples-note" className="mt-3 text-center text-[11px] text-faint">Examples of what you can ask once it is installed. A skill on your machine, which you can read or delete, tells your agent to check LogicPacks first.</p>
 
-            {verified != null && (
-              <Link to="/learn#outcomes" data-testid="verified" className="mt-12 flex flex-col items-center gap-2 hover:opacity-90">
-                <span style={serif} className="text-[64px] leading-none text-ink sm:text-[88px]">{formatVerified(verified)}</span>
-                <span className={`${mono} text-faint`}>verified packs{LIVE.review && reviewed != null && ` · ${formatVerified(reviewed)} human-verified`}</span>
-              </Link>
-            )}
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
               <span data-testid="free-line" className={`${mono} text-center text-[10px] tracking-[0.1em] text-faint sm:tracking-[0.18em]`}>No sign-up · no credits · your own machines</span>

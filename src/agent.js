@@ -39,7 +39,7 @@ import {
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: 'The open capability layer for AI agents: tell your agent "use logicpacks.io to …"; verified, reusable outcomes, free, no sign-up.', description: 'The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up. Tell your agent "use logicpacks.io to …".' },
+  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: 'The shareable domain knowledge layer for AI agents: tell your agent "use logicpacks.io to …"; verified, reusable outcomes, free, no sign-up.', description: 'The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up. Tell your agent "use logicpacks.io to …".' },
   { path: '/learn', md: '/learn.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
   { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', og: 'protocol', summary: 'Pack Protocol 1.0, an open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client.', description: 'Pack Protocol 1.0 (Apache-2.0): an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client: Claude Code, Codex, OpenCode, Cursor, Gemini CLI.' },
   { path: '/thesis', md: '/thesis.md', title: 'Thesis', og: 'thesis', summary: 'Why LogicPacks exists: an answer is not an outcome. The stack, the north star (verified outcomes), vision and mission.', description: 'An answer is not an outcome. Why AI agents need verified, reusable capabilities, and the north star: meaningful outcomes agents can reliably accomplish.' },
@@ -292,7 +292,7 @@ ${PAGES.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 // FAQ for /learn (FAQPage). Every answer must stay true; same facts as the page.
 export const FAQ = [
-  ['What is LogicPacks?', 'The open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.'],
+  ['What is LogicPacks?', 'The shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.'],
   ['How do I use LogicPacks?', `Tell the agent you already use "use logicpacks.io to <task>". It reads ${SITE_URL}/setup.md, installs the small lp CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`],
   ['Do I need an account, an API key or credits?', 'No. There is no registration, no LogicPacks API key, no credits and no subscription. An @handle is only needed to push, share or review packs.'],
   ['How is a pack different from a skill or an MCP server?', 'A skill gives an agent know-how, an MCP server gives it tools and compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.'],

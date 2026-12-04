@@ -27,7 +27,7 @@ import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
-  '/': 'LogicPacks (logicpacks.io): the open capability layer for AI agents',
+  '/': 'LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents',
   '/learn': 'How LogicPacks works',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',

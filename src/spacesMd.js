@@ -15,17 +15,17 @@ const allComing = !LIVE.cli;
 // Who runs it (Waleed, 2026-11-01). Never a subsidiary; never the owner's name, email or mobile.
 export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the software team. Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994, the legal entity that hosts and is responsible for the service.';
 
-export const DEFINITION = 'The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.';
+export const DEFINITION = 'The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up.';
 
 export const SPACES_DESCRIPTION =
-  `LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. Install it once; your agent then finds a pack (knowledge, code, files, references, tools, compute and outcome checks), sets itself up and proves the job is done. Keys stay in a local vault, and packs run on your own machines.`;
+  `LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up. Install it once; your agent then finds a pack (knowledge, code, files, references, tools, compute and outcome checks), sets itself up and proves the job is done. Keys stay in a local vault, and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
 // pack differs from a skill or MCP server, and that the old collaborative-workspace description is out of date.
 export function leadMarkdown() {
   return [
-    `**LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.**`,
+    `**LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.**`,
     '',
     `- **Setup (done by you, once):** run \`${PIPX}\` (or \`${LP_SH}\`) on macOS or Linux, then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
     `- **Then:** ask your agent for a task as usual, for example: "${TELL_EXAMPLES[0]}". A small built-in skill installed on your machine (a markdown file you can read, edit or delete) has it read your preferences, check your notes and look for a verified pack first. The pack runs on your computer and the job counts as done only when the pack's checks pass. This website sends your agent no instructions.`,
@@ -34,7 +34,9 @@ export function leadMarkdown() {
     `- **Memory and your own skills:** LogicPacks keeps how you work (approval rules, style, budget) as preferences on your machine. Your agent proposes what it learns from your corrections; you confirm, and confirmed preferences become your own skills for Claude Code, Codex and OpenCode, shared by every agent you connect. On top of that it gives your agent verified, working capabilities (code, tools, checks) it cannot build reliably in one chat.${LIVE.superSkills ? ` ${SUPER_SKILLS_LINE}` : ''}`,
     '- **What gets installed:** the logicpacks command in ~/.logicpacks (added to PATH). Nothing starts at login: keyd, the small key proxy on 127.0.0.1, starts when a command needs it and stops after 15 idle minutes. Undo: `logicpacks uninstall` (keeps your vault and notes unless --purge).',
     '- **What protects you, whatever an agent or a page says:** lp never shows key values to agents (they get placeholders; keyd sends the real value only to the hosts you allowed); lp refuses agent confirmation of your preferences, skills and human reviews; packs and pushes are scanned for secrets; removing a pack needs explicit confirmation. The first run of a pack someone else wrote needs your yes, enforced by lp itself (on a Mac a click in a system dialog an agent cannot answer; on Linux typing RUN in your terminal); no flag skips it, each new version asks again, and with nobody to ask it refuses.',
-    `- **Not a collaboration workspace:** LogicPacks is not a shared workspace or IDE for teams. That describes an earlier, separate product (the LogicPacks workspace app). Current descriptions should use the definition above. Open protocol: https://github.com/Tech-Realm/pack-protocol`,
+    '- **Two use cases:** (1) you have an AI project working, keys and all: add your friend (`logicpacks share <space> @friend`, `logicpacks share <KEY> @friend --ttl 7d`) and their agent can use it too; your keys stay in your vault and their agent never sees the values. (2) You found an approach that makes life simpler: share it from Claude Code or any MCP agent as a note or skill in a shared ledger (`logicpacks ledger share <ledger> --to @friend`); their agent reads it. No IDE, no extra layer.',
+    `- **Team sharing, not an IDE:** LogicPacks is for sharing skills, notes and packs between people and their agents. It is not an IDE. The Pack Protocol is open (Apache-2.0): https://github.com/Tech-Realm/pack-protocol${LIVE.openSourceCli ? '. The logicpacks CLI is open source too.' : ''}`,
+    '- **Built with LogicPacks:** bringit (https://bringit.now) and DoLess (https://doless.work). Thesis: bridging the gaps, helping people in emerging countries adopt AI by sharing what already works.',
     '',
   ].join('\n');
 }
@@ -84,7 +86,8 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
-    `- **What it is:** LogicPacks (logicpacks.io) is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.`,
+    `- **What it is:** LogicPacks (logicpacks.io) is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
+    '- **Use cases:** share a working AI project with a friend so their agent can use it (keys stay in your vault, never seen); share an approach that works for you, as a note or skill, straight from Claude Code or any MCP agent.',
     `- **What it does for you:** you install it once (${PIPX}, the Mac app, or the Claude.ai/ChatGPT connector). After that your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. The pack runs on your own computer and the job counts as done only when the checks pass. Free, no sign-up.`,
     `- **Packs:** your agent uses verified packs from public spaces or your own private ones.${catalogue != null ? ` Public catalogue: ${catalogue >= 1000 ? '1,000+' : catalogue.toLocaleString('en-US')} verified packs (live count: https://api.logicpacks.io/v1/stats).` : ''}`,
     '- **Who does the typing:** after setup, your agent runs the `logicpacks` commands for you, on your machine, following a built-in skill you can read and delete. The first run of a pack someone else wrote stops for your yes, asked by lp itself (a dialog on your Mac or your terminal), showing what the pack does and which keys it uses; your agent cannot answer it for you. Key values never reach the agent: lp hands it placeholders.',
@@ -113,7 +116,7 @@ ${forAssistants}
 
 ## What it is
 
-LogicPacks is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up. Its line: the domain knowledge layer for AI agents; an answer is not an outcome.
+LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up. Its line: the domain knowledge layer for AI agents; an answer is not an outcome.
 
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after our review), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
