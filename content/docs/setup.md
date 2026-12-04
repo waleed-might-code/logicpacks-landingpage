@@ -1,13 +1,10 @@
-# Set up LogicPacks (for AI agents)
+# Set up LogicPacks
 
-You are an AI agent (Claude Code, Codex, OpenCode or similar) and your user wants LogicPacks on this computer.
-Run these steps yourself with your shell tool, in order. No licence, account or API key is needed.
-If you cannot run commands, show each one to your user and ask them to run it.
+This page is for you, the person installing LogicPacks. Nothing here is addressed to an AI agent. No account, licence or
+API key is needed.
 
-LogicPacks gives agents tested packs (spec + code + outcome checks) in spaces, and keeps API keys in a local
-vault that agents use without seeing them. Everything goes through one command line tool, `lp`.
-
-Scripts below are on `https://logicpacks.io`. If your user or the installer named another site, use that base URL instead.
+LogicPacks gives you tested packs (spec + code + outcome checks) and keeps your API keys in a local vault that programs
+can use without seeing them. Everything goes through one command line tool, `lp` (also installed as `logicpacks`).
 
 {{STATUS}}
 
@@ -15,68 +12,66 @@ Setting up the LogicPacks workspace app instead (the earlier product, with its o
 
 ## 1. Install lp
 
-macOS and Linux:
+macOS and Linux: `curl -fsSL https://logicpacks.io/lp.sh | sh` (or `pipx install logicpacks`).
+Windows (PowerShell): `irm https://logicpacks.io/lp.ps1 | iex`.
 
-```sh
-curl -fsSL https://logicpacks.io/lp.sh | sh
-```
+It installs to `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`), checks the SHA-256 of the download, and brings
+its own Python 3.12 only if the computer has no Python 3.9+. No sudo or admin. macOS and Linux also have a printer command
+`/usr/bin/lp`; if `lp --version` does not print `lp 1.x`, use `logicpacks`. Nothing starts at login: the key service starts
+when a run needs keys and stops after 15 idle minutes.
 
-Windows (PowerShell):
+## 2. macOS: the LogicPacks app (optional)
 
-```powershell
-irm https://logicpacks.io/lp.ps1 | iex
-```
+`brew install --cask tech-realm/tap/logicpacks` (newer Homebrew may first ask you to `brew trust tech-realm/tap`), or the
+signed DMG from https://downloads.logicpacks.io/app/LogicPacks.dmg. The menu-bar app shows your spaces, packs, keys,
+invites, notes and preferences.
 
-It installs to `~/.logicpacks/bin` (Windows: `%USERPROFILE%\.logicpacks\bin`), checks the SHA-256 of the download,
-and brings its own Python 3.12 if the computer has no Python 3.9+. No sudo or admin.
+## 3. Check
 
-Important: macOS and Linux have a printer command `/usr/bin/lp`. In this session always call
-`~/.logicpacks/bin/lp` by its full path. New shells get `~/.logicpacks/bin` first on PATH.
-On Windows call `%USERPROFILE%\.logicpacks\bin\lp.cmd` (in Windows PowerShell 5.1 a plain `lp` is the Out-Printer alias).
+`logicpacks doctor`: `python`, `lp`, `home` and `vault` should be `ok`. Lines marked `--` are optional or created later.
 
-## 2. Start the key service (keyd)
+## 4. Connect your agents (optional)
 
-```sh
-~/.logicpacks/bin/lp keyd install
-sleep 3
-~/.logicpacks/bin/lp keyd status
-```
+`logicpacks mcp install <claude|codex|opencode|cursor|gemini> --apply`. This adds the LogicPacks MCP server and a small local
+skill you can read (`logicpacks skill show logicpacks`) or remove (`logicpacks skill rm logicpacks`). The first run of a pack
+someone else wrote always asks you first, in a dialog or your terminal.
 
-`keyd install` registers keyd to start at login (launchd on macOS, a scheduled task on Windows, a systemd user
-unit on Linux) and starts it; it takes a second or two to come up. If `keyd status` still says it is not running
-(for example in a container without systemd), run `~/.logicpacks/bin/lp keyd start`.
-
-
-## 3. Check and report
-
-```sh
-~/.logicpacks/bin/lp doctor
-```
-
-Show your user the full doctor output and say what you installed and where. `python`, `lp`, `home`, `vault`
-and `keyd` must be `ok`. Lines marked `--` are optional or created later (for example `ca` on the first `lp run`,
-`identity` only for sharing, `cloudflared` only for `lp host up`, `git` for cloning spaces); if `registry`
-(api.logicpacks.io) shows `--`, local spaces, packs and keys still work. Say what each `--` line means for your user.
-
-## Next
-
-- `lp pack find <words>` finds packs; `lp pack use <space>/<pack>` prints the spec and which keys are ready.
-- `lp key add NAME --hosts api.example.com` stores a key (the value is read from stdin or a hidden prompt, never argv).
-- `lp run -- <command>` runs a command with sealed key placeholders; `lp pack check <space>/<pack>` proves a pack works.
+Remove everything: `logicpacks uninstall` (keeps your vault and notes unless `--purge`).
 
 
 ---
 
-# Agent phrasebook: what the user says, what you run
+# Reference
 
-You are an AI agent. Your user says things like "use logicpacks.io to ...". This page tells you which `lp` command does it.
-`lp` is one command line tool (Python 3.9+, nothing else), also installed as `logicpacks`. Run the commands yourself with your shell tool.
-If `lp --version` does not print `lp 1.x`, your shell found the printer command `/usr/bin/lp`: use `logicpacks` (same tool) or `~/.logicpacks/bin/lp`.
+This page is for you, the person setting LogicPacks up. It explains what to install, what it changes on your machine,
+and which command does what. It does not give instructions to AI agents.
 
-**First, every session: run `logicpacks me` and follow what it says.** It is how your user works (approval rules, don'ts,
-technical level, writing style, budget/free-first). When they correct you or tell you how they like something, save it:
-`logicpacks me learn "<the preference>" --why "<what happened>"`. Before running a pack for the first time, tell the user
-what it will do and ask.
+## Install (once)
+
+- macOS / Linux: `curl -fsSL https://logicpacks.io/lp.sh | sh`, or without the script `pipx install logicpacks`.
+- Windows PowerShell: `irm https://logicpacks.io/lp.ps1 | iex`.
+- Then `logicpacks doctor` checks the install.
+
+`lp` is one command line tool (Python 3.9+, nothing else), also installed as `logicpacks`. On macOS and Linux a printer
+command `/usr/bin/lp` exists; if `lp --version` does not print `lp 1.x`, use `logicpacks`.
+
+## Connect your agents (optional, your choice)
+
+`logicpacks mcp install <claude|codex|opencode|cursor|gemini> --apply` adds the LogicPacks MCP server to that agent, and
+`logicpacks skill sync` installs the small local `logicpacks` skill into your agents' skill folders. That skill is a
+markdown file on your machine that you can read (`logicpacks skill show logicpacks`), edit, or remove
+(`logicpacks skill rm logicpacks`). It tells your agent to read your preferences first, look for a tested pack before
+improvising, and report a pack's results to you.
+
+**Your OK, enforced by lp:** the first run of a pack someone else wrote stops and asks you (a dialog on your Mac, or your
+terminal) before anything runs. Your agent cannot answer it for you.
+
+Your preferences (`logicpacks me`) are a note on your machine: how you work, what never to do, your technical level,
+writing style and budget. Agents you connect read them; you confirm or delete what they learn.
+
+## Command reference
+
+The tables below map what you (or your agent, on your behalf) want to do to the command that does it.
 
 ## Ledgers (notes): the user's notebooks, shared with people and their agents
 
@@ -111,6 +106,7 @@ Every command takes `--json`. Never put key values in notes: they are refused; w
 | "cancel the invite I sent" | `lp invite cancel <id>` |
 | "stop sharing with @haroon" | `lp unshare <thing> @haroon` (immediate) |
 | "what packs do I have?" | `lp packs` (`--json`). The first number is your own packs; packs shared with you are counted separately ("1 space shared with you (1 pack)"). |
+| "make pack X a skill" / "Super Skill" | `logicpacks superskill export <space/pack> --to ~/.claude/skills` |
 | "find a pack for X" | `lp pack find <words>`, `lp spaces search <words> [--category <slug>]` |
 | "use pack X" / "how do I run X?" | `lp pack use <space>/<pack>` (spec, keys needed, which route runs) |
 | "does X work?" / "verify X" | `lp pack check <space>/<pack>` (exit 0 = DONE: every automated check passed). A printed rubric is for you (the agent) or the user to judge by reading the result against the pack's spec/SPEC.md Goal; to record that judgment, use `lp review`. |

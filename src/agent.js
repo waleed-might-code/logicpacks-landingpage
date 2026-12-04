@@ -355,7 +355,7 @@ export function jsonLd(path = '/') {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       installUrl: `${SITE_URL}/setup.md`,
       downloadUrl: 'https://pypi.org/project/logicpacks/',
-      softwareVersion: '1.0.9',
+      softwareVersion: '1.0.13',
       softwareHelp: `${SITE_URL}/docs`,
       author: { '@id': `${SITE_URL}/#developer` },
       publisher: { '@id': `${SITE_URL}/#logicpacks` },

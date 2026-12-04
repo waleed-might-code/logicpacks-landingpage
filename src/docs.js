@@ -16,8 +16,12 @@ const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', shar
 // The synced core file opens with an agent-addressed bootstrap and phrasebook intro; replace those with a guide
 // written for people, and keep the command reference. check-agent-read fails if agent-addressed lines come back.
 function humanSetup(md) {
+  // Keep core's reference from "## Ledgers" (the first section after its own install/connect text).
   const ref = md.indexOf('## Ledgers');
-  const rest = ref >= 0 ? md.slice(ref) : '';
+  const rest = (ref >= 0 ? md.slice(ref) : '')
+    // Windows is untested on a real machine: keep it off the site.
+    .replace(/Windows \(PowerShell\):\n\n```powershell\n[^`]*```\n\n/g, '')
+    .replace(/ \(Windows: `%USERPROFILE%[^`]*`\)/g, '');
   const head = `# LogicPacks setup guide
 
 {{STATUS}}
@@ -38,7 +42,7 @@ Then connect the agent you use:
 ${CONNECT_AGENT}
 \`\`\`
 
-(or \`codex\`, \`opencode\`, \`cursor\`, \`gemini\`). This adds Pack Mode over MCP and installs a small built-in skill called \`logicpacks\` into ~/.claude/skills and ~/.agents/skills (\`logicpacks skill sync\` refreshes it). The skill is a plain markdown file on your machine; read it, edit it or delete it. It has your agent read your preferences (\`logicpacks me\`), search your notes and look for a pack before improvising, and ask you before a pack's first run.
+(or \`codex\`, \`opencode\`, \`cursor\`, \`gemini\`). This adds Pack Mode over MCP and installs a small built-in skill called \`logicpacks\` into ~/.claude/skills and ~/.agents/skills (\`logicpacks skill sync\` refreshes it). The skill is a plain markdown file on your machine; read it, edit it or delete it. It has your agent read your preferences (\`logicpacks me\`), search your notes, look for a pack before improvising and report the pack's results to you. See it with \`logicpacks skill show logicpacks\`; remove it with \`logicpacks skill rm logicpacks\`.
 
 Setting up the LogicPacks workspace app instead (the earlier, separate product)? See https://logicpacks.io/workspace-setup.md
 
@@ -52,7 +56,7 @@ LogicPacks for Mac is a menu bar app for your spaces, packs, keys and notes (mac
 ${MAC_APP_BREW}
 \`\`\`
 
-Without Homebrew: \`${MAC_APP_SH}\`.
+Newer Homebrew may first ask you to run \`brew trust tech-realm/tap\`. Without Homebrew: \`${MAC_APP_SH}\` (downloads the DMG from downloads.logicpacks.io and checks its SHA-256).
 ` : ''}
 ## Claude.ai or ChatGPT (no terminal)
 
@@ -61,6 +65,7 @@ Add \`${MCP_CONNECTOR}\` as a custom connector (Claude.ai: Settings > Connectors
 ## What protects you
 
 - Key values never reach an agent. lp gives it placeholders (\`lp_sealed_...\`); keyd, on 127.0.0.1, swaps in the real value only for the hosts you allowed.
+- The first run of a pack someone else wrote needs your yes, enforced by lp: a dialog on your Mac, or typing RUN in your terminal. No flag skips it, each new version asks again, and with nobody to ask lp refuses. To allow a pack ahead of time, run \`logicpacks pack allow <space/pack>\` in your own terminal. Limits: [/trust](https://logicpacks.io/trust).
 - Your agent can propose preferences, skills and reviews; lp refuses to let an agent confirm them. Human reviews need your passkey.
 - \`lp push\` and the registry refuse anything that looks like a secret.
 - Nothing starts at login. keyd starts when a command needs it and stops after 15 idle minutes.
@@ -73,6 +78,8 @@ What people ask for, and the \`lp\` command that does it. An agent with the buil
   return (head + rest)
     .replace(' / "add this to cherry"', '')
     .replace(/^Rules for agents:/m, 'Key and secret handling:')
+    .replace('| The user says | You run |', '| What you ask for | Command |')
+    .replace('## Agent phrasebook (packs, keys, sharing)', '## Packs, keys and sharing')
     .replace(/^- If a command prints a notice like/m, '- When a command prints a notice like');
 }
 

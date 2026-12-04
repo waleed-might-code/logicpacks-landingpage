@@ -15,7 +15,7 @@ export const COMING = 'Coming in this release';
 export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
 
 export const REAL_LIVE = {
-  macApp: false, // HIDDEN until the cask/releases move to Tech-Realm (homepage logicpacks.io, no Cherry/personal domain). App itself verified 2026-12-04: LogicPacks.app 2.0.2 DMG (Developer ID signed, notarized, spctl accepted), cask majboor/tap/logicpacks
+  macApp: true, // verified 2026-12-04: cask tech-realm/tap/logicpacks (public, homepage logicpacks.io) -> downloads.logicpacks.io/app/LogicPacks-2.0.3.dmg, SHA-256 matches the cask, notarized Developer ID (spctl accepted)
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
@@ -45,7 +45,7 @@ export const REAL_LIVE = {
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
 // Held back even in the staged preview: parts that must not show anywhere yet (not just "not shipped").
-const HELD = new Set(['macApp']);
+const HELD = new Set([]);
 export const LIVE = STAGED ? Object.fromEntries(Object.keys(REAL_LIVE).map((k) => [k, HELD.has(k) ? REAL_LIVE[k] : true])) : REAL_LIVE;
 
 // "No onboarding": what a user does NOT need. Each line must stay true (checked 2026-12-04 against lp 1.0.4).
@@ -247,7 +247,7 @@ export const TRUST = [
     title: 'Verified by LogicPacks',
     promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed.',
     nowTitle: 'Reviewed before it is listed',
-    now: 'A space is public only after our review. Levels L0 to L4 show how far each pack is proven, with its evidence.',
+    now: 'A space is public only after our review. Levels L0 to L4 show how far each pack is proven, with its evidence. L3 (human-verified) counts only approvals by a reviewer on the LogicPacks team list, confirmed with the one passkey pinned for that reviewer (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
   },
   {
     flag: 'signedPacks',
@@ -260,15 +260,15 @@ export const TRUST = [
     flag: 'permissions',
     title: 'Only what it declares',
     promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and your agent asks you before its first run.',
-    nowTitle: 'Only the keys it declares',
-    now: 'A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. Before a pack\'s first run, the built-in skill on your machine has your agent ask you.',
+    nowTitle: 'Your yes before a first run',
+    now: 'The first run of a pack someone else wrote needs your yes, enforced by lp, not by the agent: a dialog on your Mac, or typing RUN in your terminal. No flag skips it, each new version asks again, and with nobody to ask lp refuses. A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. The limit: an agent with full control of your terminal could type the answer itself; the Mac dialog cannot be answered from a shell.',
   },
   {
     flag: 'setupSigned',
     title: 'A small, public setup file',
     promise: 'setup.md is minimal, signed and versioned in the public pack-protocol repository.',
-    nowTitle: 'A small, public setup file',
-    now: 'setup.md is a short public file at logicpacks.io/setup.md, and the protocol it follows is open (Apache-2.0).',
+    nowTitle: 'No instructions from this site',
+    now: 'setup.md is a short guide for the person installing; it gives agents no instructions. What your agent does comes from a skill on your own machine, which you can read or delete. The protocol is open (Apache-2.0).',
   },
   {
     flag: 'revoke',
@@ -288,7 +288,7 @@ export const SELF_HOSTED_LINE = 'Many packs include a self-hosted route, so you 
 export const freeCommitment = () => (LIVE.publicSpaces ? `${FREE_COMMITMENT} ${SELF_HOSTED_LINE}` : FREE_COMMITMENT);
 
 // The ways a person installs LogicPacks themselves (2026-12-04 reframe: the person installs; the site gives agents no orders).
-export const MAC_APP_BREW = 'brew install --cask majboor/tap/logicpacks';
+export const MAC_APP_BREW = 'brew install --cask tech-realm/tap/logicpacks';
 export const MAC_APP_SH = 'curl -fsSL https://logicpacks.io/app.sh | bash';
 export const MCP_CONNECTOR = 'https://mcp.logicpacks.io/mcp';
 export const CONNECT_AGENT = 'logicpacks mcp install claude --apply';

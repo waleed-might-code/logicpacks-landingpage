@@ -125,7 +125,7 @@ export function Terms() {
       </Part>
       <Part title="Packs run on your side">
         <p>
-          Packs run on your machine (or machines you choose), with your own keys. The built-in skill has your agent ask you before a pack&rsquo;s first run; review
+          Packs run on your machine (or machines you choose), with your own keys. The first run of a pack someone else wrote needs your yes, asked by LogicPacks itself; review
           what a pack does before you approve it. Each pack shows its level (L0 to L4) and evidence; a level is not a guarantee for your situation.
         </p>
       </Part>

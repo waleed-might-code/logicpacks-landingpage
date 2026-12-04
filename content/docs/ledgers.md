@@ -10,7 +10,10 @@ other people. `logicpacks note add "..."` is "add this to my ledger", from any t
 | `core` (`logicpacks/core`) | everyone reads it; its members write; signed-in users comment |
 
 Notes are markdown with frontmatter (`title`, `category`, `tags`, `author`, `links`). `author` is `@handle` for a person at a
-terminal, or `agent:<name>@<handle>` for an agent (set `LP_AGENT=<name>`; MCP clients are named automatically). Categories
+terminal, or `agent:<name>@<handle>` for an agent (set `LP_AGENT=<name>`; MCP clients are named automatically). A command with no terminal counts as an agent, except one started directly by the
+signed LogicPacks app with `LP_AS_USER=1`: lp checks with macOS that its parent process is that app (Developer ID
+7GY3J6PBQF). Setting `LP_AS_USER=1` anywhere else changes nothing. This decides authorship only; a human review always needs
+your passkey. Categories
 are merged by case and spacing (How-to = How-To), and the most-used spelling wins.
 
 ## Commands (all take `--json`; text can come from stdin)

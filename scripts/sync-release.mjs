@@ -27,7 +27,7 @@ if (boot) {
   if (!existsSync('public/app.sh')) {
     md = md.replace(/\n## 3\. macOS only: install the LogicPacks app[\s\S]*?(?=\n## )/, '\n').replace(/\n## 4\. Check and report/, '\n## 3. Check and report');
   }
-  if (phrase) md += `\n\n---\n\n${readFileSync(phrase, 'utf8').replace(/^# .*\n/, '# Agent phrasebook: what the user says, what you run\n')}`;
+  if (phrase) md += `\n\n---\n\n${readFileSync(phrase, 'utf8').replace(/^# .*\n/, '# Reference\n')}`;
   md = md.replace(/\n## 1\. /, '\n{{STATUS}}\n\nSetting up the LogicPacks workspace app instead (the earlier product, with its own `lp` helper)? Use https://logicpacks.io/workspace-setup.md\n\n## 1. ');
   writeFileSync('content/docs/setup.md', md);
   console.log(`${boot}${phrase ? ` + ${phrase}` : ''} -> content/docs/setup.md`);
@@ -50,7 +50,7 @@ if (machines) {
   writeFileSync('content/docs/machines.md', readFileSync(machines, 'utf8').replace(/\n## For the website[\s\S]*?(?=\n## |$)/, '\n'));
   console.log(`${machines} -> content/docs/machines.md`);
 }
-for (const f of ['lp.sh', 'lp.ps1']) copy(pick(join(core, 'install', f)), `public/${f}`);
+for (const f of ['lp.sh', 'lp.ps1', 'app.sh']) copy(pick(join(core, 'install', f)), `public/${f}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json')), 'content/spaces.json');
 // Verified-outcome stats from the harvester (only unique L2+ is shown on the site).
 copy(pick(join(lp, 'spaces', 'export', 'outcomes-stats.json')), 'public/outcomes-stats.json');

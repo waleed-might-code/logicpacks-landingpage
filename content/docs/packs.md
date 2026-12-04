@@ -119,7 +119,9 @@ Missing used packs are a warning (clone the space).
 pack's keys as placeholders, then that pack's `outcome/checks.yaml`; all must pass, and every declared output must be written,
 before the next step starts. It stops at the first failure and prints which step and why. At the end it runs the workflow
 pack's own checks (they see each output as `LP_OUT_<STEP>_<NAME>`). Each run is saved to `~/.logicpacks/runs/<id>.json`;
-`lp runs` lists them. Exit code 0 only when everything passed.
+`lp runs` lists them. Exit code 0 only when everything passed. At the end it prints `OUTPUTS (show these to the user):` with every
+declared output as `step.NAME = value` (plus any `RESULT ...` line a step printed); the MCP `run_pack` tool returns them as
+`outputs`. Secret-looking values are masked.
 
 ## Routes (free first)
 
@@ -183,6 +185,13 @@ Every pack version has a level. lp computes it; a `verification:` value written 
   passkey is announced in your `logicpacks inbox`. `logicpacks passkey ls` lists them. Honest limit: the very first passkey
   of an account is trusted on first use, so add yours before you let agents work under your handle; lost every device? an
   admin resets it.
+- **Vetted reviewers on the public registry.** A passkey proves a person was there, not who they are, and anyone can make
+  a new account. So on api.logicpacks.io an approval raises a pack to L3 (and counts in the public "human-verified"
+  number) only when the reviewer is on the LogicPacks team list (`GET /v1/reviewers`) AND confirmed with the one passkey
+  pinned for them when they joined the list (a Touch ID / Windows Hello passkey they registered themselves; an extra
+  passkey someone else adds to the account does not count). Other passkey-confirmed
+  approvals are shown per pack as `community_approvals` and never raise the level. Self-hosted registries count every
+  passkey-confirmed approval unless they set `LP_REVIEWERS_VETTED_ONLY=1`.
 - **Many at once (evidence grid):** `lp review apply decisions.json` records one signed review per pack in `grid` mode and
   sends them in one call (`POST /v1/reviews/batch`). One passkey confirmation (one Touch ID) covers the whole batch, and
   the page lists every decision before you confirm.
@@ -259,3 +268,23 @@ Local spaces are found in `~/.logicpacks/spaces/` (where `lp space clone` puts t
 
 `lp scan` false positive: add `lp-scan: allow` on that line. Placeholders (`lp_sealed_...`), `${VAR}`, `<your-key>`,
 `xxxx`, and UPPER_SNAKE names are never flagged.
+
+## Super Skills: a pack as an Agent Skill
+
+A LogicPacks Super Skill is a standard Agent Skill (skills.sh, Claude Code, Codex, Cursor, OpenCode) backed by a tested
+pack. `logicpacks superskill export <space/pack> [--to <folder>]` (alias `pack export-skill`) writes `<pack>/SKILL.md` (when to use it, the exact run line,
+keys/tools/inputs it needs, which checks prove the result) and `scripts/run.sh` (installs lp if missing, then
+`logicpacks run --pack <space/pack> "$@"`). Copy the folder into `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, or
+publish it in a git repo for `npx skills add`. The skill does not contain the pack's code or any key: it runs the pack
+through lp, so keys stay sealed and the checks still decide "done".
+
+## First run of someone else's pack: your OK, enforced by lp
+
+`lp run --pack`, `lp pack check` and `lp workflow run` of a pack you did not write stop the first time and ask you, not the
+agent: on a Mac a system dialog ("Run" / "Don't run", showing what the pack does, the keys it uses and its declared
+network/side effects); elsewhere a prompt on your terminal where you type RUN. No flag or environment variable skips it.
+With nobody to ask (CI, a headless server) it refuses and tells the agent to have you run `logicpacks pack allow
+<space/pack>` in your own terminal (MCP run_pack returns `needs_user_confirmation` with the exact prompt). Your own packs and folders are never asked about. Each new version asks again;
+`logicpacks pack allow <space/pack> --revoke` makes it ask again. Honest limits: the terminal prompt can be faked by an
+agent that drives a pseudo-terminal (the Mac dialog cannot be answered from a shell), and anything running as you can
+edit `~/.logicpacks/consent.json`.

@@ -2,12 +2,12 @@ import Email from '../components/Email';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import { CONNECT_AGENT, LIVE, LP_SH, PIPX, SECURITY_CONTACT } from '../release';
 
-// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.9).
+// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.13).
 export const STEPS = [
   ['You install it once', `You run one command on your Mac or Linux computer: ${PIPX} (or ${LP_SH}). That puts the logicpacks command (also called lp) in ~/.logicpacks. Then ${CONNECT_AGENT} connects the agent you use (Claude Code, Codex, OpenCode, Cursor or Gemini CLI). In Claude.ai or ChatGPT you add a connector in Settings instead, with no terminal.${LIVE.macApp ? ' On a Mac there is also the LogicPacks app.' : ''} No account, no payment.`],
   ['A small skill tells your agent how', 'Setup puts a short instruction file (a skill called logicpacks) on your own computer. It tells your agent to read how you like things done, check your notes and look for a verified pack before improvising. You can read, edit or delete it; this website does not instruct your agent.'],
   ['You ask as usual', 'You ask your agent for a task, for example: "make a checkout link for my Shopify store". You can also name it: "use logicpacks.io to …".'],
-  ['It asks you first', 'Before a pack runs for the first time, your agent tells you what the pack does, which keys it needs, where it runs and what it costs, and waits for your yes.'],
+  ['You say yes first', 'The first time a pack someone else wrote runs, LogicPacks itself stops and asks you: a dialog on your Mac (or your terminal) shows what the pack does and which keys it uses. Nothing runs until you say yes, and a new version asks again.'],
   ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder. Nothing starts at login: keyd, the small helper that keeps keys hidden, starts only when needed.'],
   ['It proves it', 'The agent reports done only when the pack\'s checks pass, so you get an outcome, not just an answer.'],
 ];

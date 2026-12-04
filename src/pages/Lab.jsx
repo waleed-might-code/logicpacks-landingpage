@@ -149,7 +149,7 @@ export default function Lab() {
               <Link to="/trust" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">How we check what is listed →</Link>
             </p>
             <p data-testid="home-ledger" className="mx-auto mt-3 max-w-[34rem] text-center text-[13px] leading-relaxed text-faint">
-              After setup your agent runs the commands and asks before a pack's first run; key values never reach it.{' '}
+              After setup your agent runs the commands; a pack someone else wrote runs only after your yes, and key values never reach the agent.{' '}
               {LIVE.preferences ? 'It remembers how you work: your preferences live in a private ledger every agent reads first.' : <>It remembers your notes in a private ledger (<code className="font-mono">logicpacks note add</code>).</>} Not a developer?{' '}
               <Link to="/for-everyone" className="text-muted underline decoration-line underline-offset-2 hover:text-ink">What happens, step by step →</Link>
             </p>

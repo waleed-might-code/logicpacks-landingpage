@@ -181,11 +181,12 @@ describe('/docs', () => {
     for (const d of DOCS) expect(screen.getByRole('link', { name: new RegExp(`^${d.slug}\\.md`) })).toBeInTheDocument();
   });
 
-  it('renders setup with the full agent path', () => {
+  it('renders the setup guide with the full command path, no Windows', () => {
     renderAt('/docs/setup');
     expect(screen.getByRole('heading', { level: 1, name: 'LogicPacks setup guide' })).toBeInTheDocument();
     const md = docMarkdown('setup');
-    for (const s of [LP_SH, LP_PS1, 'lp spaces search', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --']) expect(md).toContain(s);
+    expect(md).not.toContain(LP_PS1);
+    for (const s of [LP_SH, 'lp spaces search', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --']) expect(md).toContain(s);
     if (!LIVE.cli) expect(md).toContain('coming in this release');
     expect(md).not.toContain('{{STATUS}}');
   });
