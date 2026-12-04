@@ -114,9 +114,9 @@ describe('Landing', () => {
     }
   });
 
-  it('sends unknown routes home', () => {
-    renderAt('/store');
-    expect(screen.getByRole('heading', { level: 1, name: /domain knowledge layer/ })).toBeInTheDocument();
+  it('shows a not-found page for unknown routes (the server returns 404)', () => {
+    renderAt('/no-such-page');
+    expect(screen.getByRole('heading', { level: 1, name: 'Not found.' })).toBeInTheDocument();
   });
 });
 

@@ -48,7 +48,7 @@ try {
     if (!body.includes('Al Jash Trading')) throw new Error(`${page.path} rendered without the operator`);
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
     const canonical = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
-    const title = page.path === '/' ? 'LogicPacks: the open capability layer for AI agents' : `${page.title} · LogicPacks`;
+    const title = page.path === '/' ? 'LogicPacks (logicpacks.io): the open capability layer for AI agents' : `${page.title} · LogicPacks`;
     const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path });
     writeFileSync(`dist/${file}`, html);
 
@@ -113,7 +113,9 @@ try {
   // Old URLs: 301 ahead of the SPA fallback.
   const redirects = readFileSync('dist/_redirects', 'utf8');
   const old = agent.OLD_REDIRECTS.map(([from, to]) => `${from.padEnd(18)} ${to.padEnd(14)} 301`).join('\n');
-  writeFileSync('dist/_redirects', redirects.replace(/^\/\*\s+\/index\.html\s+200/m, `# Old URLs (earlier eras) -> current pages\n${old}\n\n/*    /index.html   200`));
+  writeFileSync('dist/_redirects', redirects.replace(/^\/\*\s+\/index\.html\s+200\s*$/m, `# Old URLs (earlier eras) -> current pages\n${old}\n\n# No SPA fallback: unknown paths get dist/404.html with a real 404.\n`));
+  // The 404 page: Cloudflare Pages serves dist/404.html with status 404 for any path without a file.
+  writeFileSync('dist/404.html', pageHtml(render('/404'), { canonical: `${SITE_URL}/404`, title: 'Not found · LogicPacks', md: '/llms.txt', mdTitle: 'LogicPacks', description: 'Page not found.', noindex: true, path: '/404' }));
   writeFileSync('dist/llms.txt', agent.llmsTxt());
   const full = [
     agent.llmsTxt(),

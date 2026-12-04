@@ -16,11 +16,16 @@ import Learn from './pages/Learn';
 import Protocol from './pages/Protocol';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
+import ForEveryone from './pages/ForEveryone';
+import NotFound from './pages/NotFound';
+
+// Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
+const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/about', '/releases', '/whats-new']);
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
-  '/': 'LogicPacks: the domain knowledge layer for AI agents',
+  '/': 'LogicPacks (logicpacks.io): the open capability layer for AI agents',
   '/learn': 'How LogicPacks works',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
@@ -33,6 +38,7 @@ const TITLES = {
   '/terms': 'Terms · LogicPacks by TechRealm',
   '/pricing': 'Pricing · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
+  '/for-everyone': 'What happens when you say it · LogicPacks',
   '/research': 'Research · LogicPacks by TechRealm',
   '/story': 'Our story · LogicPacks by TechRealm',
   '/v2': 'The best way for teams and AI agents to work together · LogicPacks by TechRealm',
@@ -58,11 +64,13 @@ export default function App() {
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/trust') return <Trust />;
+  if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;
   if (pathname === '/docs') return <DocsIndex />;
   if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;
   if (pathname === '/v2') return <V2 />;
+  if (!LEGACY.has(pathname.replace(/\/$/, '') || '/')) return <NotFound />;
   return (
     <div className="min-h-screen overflow-x-clip bg-page text-ink">
       <a

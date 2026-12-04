@@ -4,8 +4,8 @@
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
-  ['/', 'text/html', ['AI agents: read', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
-  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk-…243', 'workspace app', 'Verified outcomes', ...OPERATOR]],
+  ['/', 'text/html', ['Setup guide for people and agents', 'logicpacks note add', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Ledgers (live):**', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the open capability layer', 'https://logicpacks.io/setup.md', 'lp spaces search', 'sk-…243', 'workspace app', 'Verified outcomes', ...OPERATOR]],
   ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'Launch a startup.', 'Goals, not forecasts', 'Healthcare admin', 'aims to index, verify and make executable', 'unique verified outcomes, not listings', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
   ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'A human reviews', 'Evidence improves it', 'Give your agent capabilities, not just tools.', 'irm https://logicpacks.io/lp.ps1 | iex', 'sk-…243', 'Coming in this release', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'Independent outcome verification', 'MCP, API and CLI access for any agent', 'lp machine', 'Vast spot GPUs', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
@@ -38,6 +38,8 @@ const CHECKS = [
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
   ['/AGENTS.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'Not a collaboration workspace', '/setup.md']],
   ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks', 'ask the user before running a pack the first time']],
+  ['/for-everyone', 'text/html', ['What happens when you say it.', 'How to undo it', 'What does not exist yet', 'Al Jash Trading']],
+  ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],
   ['/trust', 'text/html', ['Why trust it.', 'TechRealm takes responsibility', 'info@techrealm.online']],
   ['/trust.md', 'text/markdown', ['Verified by LogicPacks', 'Today:']],
   ['/security.md', 'text/markdown', ['## Why trust it']],
@@ -71,7 +73,7 @@ if (!base.includes('localhost')) {
 }
 // Missing agent files 404 (Pages Function; not served by vite preview).
 if (!base.includes('localhost')) {
-  for (const f of ['/no-such-doc.md', '/nope.txt']) {
+  for (const f of ['/no-such-doc.md', '/nope.txt', '/no-such-page', '/for-everyone-not']) {
     const res = await fetch(base + f);
     const ok = res.status === 404;
     if (!ok) failed++;
@@ -80,7 +82,7 @@ if (!base.includes('localhost')) {
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.
 for (const [path, needles] of [
-  ['/', ['<title>LogicPacks: the open capability layer for AI agents</title>', 'content="The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/', ['<title>LogicPacks (logicpacks.io): the open capability layer for AI agents</title>', 'content="The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
   ['/learn', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
   ['/download', ['content="noindex']],

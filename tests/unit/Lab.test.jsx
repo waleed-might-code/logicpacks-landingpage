@@ -21,7 +21,9 @@ describe('Home (Spaces 1.0)', () => {
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
-    expect(screen.getByTestId('agent-line')).toHaveTextContent('AI agents: read https://logicpacks.io/setup.md and follow it.');
+    expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide for people and agents: https://logicpacks.io/setup.md');
+    expect(screen.getByTestId('agent-line').textContent).not.toMatch(/follow it/);
+    expect(screen.getByTestId('home-ledger')).toHaveTextContent('logicpacks note add');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
