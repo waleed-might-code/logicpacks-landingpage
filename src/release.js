@@ -254,7 +254,7 @@ export const TRUST = [
     flag: 'revoke',
     title: 'Disclosure, review, revocation',
     promise: `Report a problem to ${SECURITY_CONTACT}. A TechRealm reviewer checks it, and a bad pack or key can be revoked at once.`,
-    today: `Contact: ${SECURITY_CONTACT} (also in /.well-known/security.txt). Revoking keys and access is live (logicpacks revoke).`,
+    today: `Contact: ${SECURITY_CONTACT}, or privately on GitHub (Tech-Realm/pack-protocol, Report a vulnerability); both in /.well-known/security.txt. Revoking keys and access is live (logicpacks revoke).`,
   },
 ];
 export const TRUST_LINE = 'Your agent should not follow instructions from a stranger. TechRealm takes responsibility for what is listed.';
