@@ -4,6 +4,9 @@ import LabShell, { mono, serif } from '../components/LabShell';
 import { TELL_AGENT, TELL_EXAMPLES } from '../release';
 import { verifiedCount, humanVerifiedCount } from '../stats';
 import useStats from '../components/useStats';
+import HeroField from '../components/HeroField';
+
+const HEADLINE = ['The', 'domain', 'knowledge', 'layer', 'for', 'AI\u00a0agents.'];
 
 // logicpacks.io home: one line and one copy box. "use logicpacks.io to {task}" types
 // through real tasks from our spaces (~2.5 s each); reduced motion shows the first one.
@@ -83,23 +86,23 @@ export default function Lab() {
   return (
     <LabShell bare>
       <section className="relative flex flex-1 items-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage: 'linear-gradient(#2c2c2c 1px, transparent 1px), linear-gradient(90deg, #2c2c2c 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse at 50% 45%, black 10%, transparent 70%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 10%, transparent 70%)',
-          }}
-        />
+        <HeroField />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0f0f0e]" />
         <div className="relative mx-auto w-full max-w-[60rem] px-4 py-28 sm:px-8">
-          <h1 style={serif} className="lp-rise text-center text-[48px] leading-[0.95] tracking-[-0.01em] text-ink sm:text-[80px] md:text-[96px]">
-            The domain knowledge layer for AI&nbsp;agents.
+          <h1 style={serif} className="text-center text-[46px] leading-[0.98] text-ink sm:text-[80px] md:text-[96px]">
+            <span className="sr-only">The domain knowledge layer for AI&nbsp;agents.</span>
+            <span aria-hidden="true">
+              {HEADLINE.map((w, i) => (
+                <span key={w}>
+                  <span className="lp-word" style={{ '--i': i }}>{w}</span>
+                  {i < HEADLINE.length - 1 && ' '}
+                </span>
+              ))}
+            </span>
           </h1>
-          <p style={serif} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">An answer is not an outcome.</p>
+          <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">An answer is not an outcome.</p>
 
-          <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '150ms' }}>
+          <div className="lp-rise mx-auto mt-14 max-w-[44rem]" style={{ '--d': '650ms' }}>
             <div data-testid="tell-agent" className="flex flex-col gap-3 rounded-2xl border border-line bg-[#141413]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] sm:flex-row sm:items-center sm:py-3 sm:pl-5 sm:pr-3">
               <p data-testid="sentence" className="min-h-[4.8em] min-w-0 flex-1 font-mono text-[14px] leading-[1.6] text-muted sm:min-h-[3.2em] sm:text-[17px]">
                 <span className="sr-only">{sentence}</span>
@@ -120,7 +123,7 @@ export default function Lab() {
             )}
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
-              <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>Free · any agent · no subscription</span>
+              <span data-testid="free-line" className={`${mono} text-[10px] text-faint`}>Free · any agent · your own machines</span>
               <Link to="/learn" className="text-muted hover:text-ink">Learn more →</Link>
             </div>
           </div>

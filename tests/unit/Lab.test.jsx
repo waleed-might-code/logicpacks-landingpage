@@ -20,12 +20,13 @@ describe('Home (Spaces 1.0)', () => {
     expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
     expect(container.querySelectorAll('section')).toHaveLength(1);
     expect(screen.queryByTestId('soon')).toBeNull();
+    expect(screen.getByTestId('hero-field')).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
     expect(screen.getByText('An answer is not an outcome.')).toBeInTheDocument();
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
-    expect(screen.getByTestId('free-line')).toHaveTextContent('Free · any agent · no subscription');
+    expect(screen.getByTestId('free-line')).toHaveTextContent('Free · any agent · your own machines');
     expect(screen.queryByRole('tab')).toBeNull();
     expect(container.textContent).not.toMatch(/human-verified|largest|slop/i);
   });
@@ -116,6 +117,8 @@ describe('/learn free positioning', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Give your agent capabilities, not just tools.' })).toBeInTheDocument();
     expect(container.textContent).toContain('Free to access. Open to everyone. Built for any agent.');
     expect(screen.getByTestId('cost-note')).toHaveTextContent('own keys');
+    expect(screen.getByTestId('byo')).toHaveTextContent('Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.');
+    expect(screen.getByTestId('byo-coming')).toHaveTextContent('Coming in this release');
     expect(within(screen.getByTestId('gateways')).getAllByRole('row')).toHaveLength(7);
     expect(container.textContent).not.toMatch(/unlimited free|1,000 practical outcomes/i);
   });

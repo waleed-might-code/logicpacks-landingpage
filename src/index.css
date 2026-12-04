@@ -1,3 +1,32 @@
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-opsz.woff2') format('woff2-variations'), url('/fonts/fraunces-opsz.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-opsz-italic.woff2') format('woff2-variations'), url('/fonts/fraunces-opsz-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist.woff2') format('woff2-variations'), url('/fonts/geist.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-mono.woff2') format('woff2-variations'), url('/fonts/geist-mono.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,8 +39,7 @@ html {
 body {
   background-color: #181818;
   color: #ececea;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-feature-settings: 'cv11', 'ss01';
+  font-family: 'Geist', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,6 +70,18 @@ body {
   opacity: 1;
   transform: none;
 }
+/* Home headline: words rise one by one (NovaMotion text-ui "split" effect). */
+@keyframes lp-word {
+  from { opacity: 0; transform: translate3d(0, 0.45em, 0); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.lp-word {
+  display: inline-block;
+  opacity: 0;
+  animation: lp-word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
 @keyframes lp-rise {
   from { opacity: 0; transform: translate3d(0, 20px, 0); }
   to { opacity: 1; transform: none; }
@@ -94,7 +134,7 @@ body {
   -webkit-text-stroke: 1px rgb(236 236 234 / 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-reveal, .lp-rise { opacity: 1; transform: none; animation: none; transition: none; }
+  .lp-reveal, .lp-rise, .lp-word { opacity: 1; transform: none; filter: none; animation: none; transition: none; }
   .lp-marquee { animation: none; }
   .lp-header { transition: none; }
 }
@@ -111,7 +151,7 @@ body {
 
 /* Rendered markdown docs (/docs/<slug>). */
 .lp-doc { color: #a3a3a1; font-size: 16px; line-height: 1.7; }
-.lp-doc h1 { font-family: 'Instrument Serif', Georgia, serif; color: #ececea; font-size: 52px; line-height: 1; margin: 0 0 1.5rem; }
+.lp-doc h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 380; letter-spacing: -0.02em; color: #ececea; font-size: 52px; line-height: 1; margin: 0 0 1.5rem; }
 .lp-doc h2 { color: #ececea; font-size: 22px; font-weight: 500; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #2c2c2c; }
 .lp-doc h3 { color: #ececea; font-size: 17px; font-weight: 500; margin: 2rem 0 0.75rem; }
 .lp-doc p, .lp-doc ul, .lp-doc ol, .lp-doc pre, .lp-doc blockquote, .lp-doc table { margin: 0 0 1.1rem; }
@@ -120,7 +160,7 @@ body {
 .lp-doc li { margin: 0.3rem 0; }
 .lp-doc a { color: #ececea; text-decoration: underline; text-decoration-color: #2c2c2c; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .lp-doc strong { color: #ececea; font-weight: 500; }
-.lp-doc code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.85em; color: #ececea; }
+.lp-doc code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.85em; color: #ececea; }
 .lp-doc :not(pre) > code { background: #1a1a19; border: 1px solid #2c2c2c; border-radius: 6px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
 .lp-doc pre { background: #141413; border: 1px solid #2c2c2c; border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; }
 .lp-doc pre code { font-size: 13px; line-height: 1.6; }

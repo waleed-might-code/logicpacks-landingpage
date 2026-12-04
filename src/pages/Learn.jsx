@@ -74,9 +74,9 @@ export default function Learn() {
         </h1>
         <p className="mt-6 max-w-[36rem] text-[20px] leading-relaxed text-ink">Free to access. Open to everyone. Built for any agent.</p>
         <p data-testid="cost-note" className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-muted">
-          Packs, the registry and the CLI are free. Paid APIs run on your own keys and cost what the provider charges. Compute runs free on your own
-          machine; hosted GPU machines will be pay as you go. <Link to="/pricing" className="underline decoration-line underline-offset-4 hover:text-ink">Pricing</Link>
+          Packs, the registry and the CLI are free. Paid APIs run on your own keys and cost what the provider charges. <Link to="/pricing" className="underline decoration-line underline-offset-4 hover:text-ink">Pricing</Link>
         </p>
+        <p data-testid="byo" className="mt-6 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{COMPUTE.byo}</p>
       </section>
 
       <Section id="gateways" n="01" label="Compared" title="Tool gateways vs LogicPacks.">
@@ -244,7 +244,11 @@ export default function Learn() {
       </Section>
 
       <Section id="compute" n="12" label="Compute" title="logicpacks machine." aside={<Soon part="compute" />}>
-        <p className="text-[17px] text-muted">One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}</p>
+        <p className="text-[17px] text-ink">{COMPUTE.byo}</p>
+        <p className="mt-3 text-[15px] text-muted">
+          {COMPUTE.byoNow} Need more? One command gives your agent a working machine: {COMPUTE.targets.join(', ')}. {COMPUTE.price}
+        </p>
+        <p data-testid="byo-coming" className="mt-3 text-[13px] text-faint"><span className={`${mono} text-[10px]`}>{COMING}:</span> {COMPUTE.byoComing}</p>
         <ul data-testid="compute-images" className="mt-6 flex flex-wrap gap-2">
           {COMPUTE.images.map((i) => (
             <li key={i.name} className={`rounded-full border px-3 py-1.5 font-mono text-[12px] ${imageLive(i) ? 'border-muted text-ink' : 'border-line text-faint'}`}>

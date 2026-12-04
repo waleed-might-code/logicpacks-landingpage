@@ -21,7 +21,7 @@ export default function PricingLab() {
         <Label>Pricing</Label>
         <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Free to access.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
-          No subscription, no platform fee, no lock-in. Bring your own agent. Paid APIs run on your own keys and cost what the provider charges.
+          No subscription, no platform fee, no lock-in. Bring your own agent and your own machines. Paid APIs run on your own keys and cost what the provider charges.
         </p>
       </section>
       <section className="border-t border-line">
@@ -40,10 +40,9 @@ export default function PricingLab() {
           </div>
           <div data-testid="plan-compute" className="rounded-2xl border border-line p-6 md:rounded-none md:border-l-0">
             <div className={`${mono} text-muted`}>Compute</div>
-            <div style={serif} className="mt-4 text-[48px] leading-none text-ink">Pay as you go</div>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted">
-              {COMPUTE.price} GPUs are rented only when a job needs one, with a daily spend cap.
-            </p>
+            <div style={serif} className="mt-4 text-[48px] leading-none text-ink">Your own, free</div>
+            <p data-testid="compute-price" className="mt-6 text-[15px] leading-relaxed text-ink">Your own machines: free. Optional rented GPUs: provider's price.</p>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">{COMPUTE.byo.replace('Bring your own compute: p', 'P')} Rented GPUs have a daily spend cap.</p>
             <div className="mt-4"><Soon part="compute" /></div>
           </div>
           <div data-testid="plan-enterprise" className="rounded-2xl border border-line p-6 md:rounded-l-none md:border-l-0">

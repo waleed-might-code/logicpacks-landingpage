@@ -7,7 +7,8 @@ import { COMING, isLive } from '../release';
 // Shared chrome for the research-lab pages (/, /spaces, /docs): header, footer and
 // small pieces (labels, status chips, copy blocks) in the same type and greys.
 
-export const serif = { fontFamily: "'Instrument Serif', Georgia, serif" };
+// Display face: Fraunces (variable, optical size follows the font size), slightly light and tight.
+export const serif = { fontFamily: "'Fraunces', Georgia, serif", fontWeight: 380, letterSpacing: '-0.02em' };
 export const mono = 'font-mono text-[11px] uppercase tracking-[0.18em]';
 
 export function Label({ n, children }) {

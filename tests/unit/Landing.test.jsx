@@ -245,7 +245,7 @@ describe('Story, research and pricing', () => {
     const { container } = renderAt('/pricing');
     expect(screen.getByRole('heading', { level: 1, name: 'Free to access.' })).toBeInTheDocument();
     expect(screen.getByTestId('plan-free')).toHaveTextContent('$0');
-    expect(screen.getByTestId('plan-compute')).toHaveTextContent('Pay as you go');
+    expect(screen.getByTestId('plan-compute')).toHaveTextContent("Your own machines: free. Optional rented GPUs: provider's price.");
     if (!LIVE.compute) expect(screen.getByTestId('plan-compute')).toHaveTextContent('Coming in this release');
     expect(within(screen.getByTestId('plan-enterprise')).getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/17136322262');
     expect(container.textContent).not.toMatch(/unlimited|\$99/i);

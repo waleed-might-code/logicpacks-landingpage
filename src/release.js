@@ -69,6 +69,11 @@ export const COMPUTE = {
     { name: 'Training', ready: false },
   ],
   price: "Pay the provider's spot price; free on your own machine.",
+  byo: 'Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.',
+  // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your homelab box).
+  // Not yet: registering your own server as a logicpacks machine provider, and public self-hosted email packs.
+  byoNow: 'Today: install lp on any Mac or Linux machine you own and packs run there.',
+  byoComing: 'Adding your own homelab or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
   facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
 export const imageLive = (i) => !!LIVE.compute && i.ready;
