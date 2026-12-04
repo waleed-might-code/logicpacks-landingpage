@@ -17,8 +17,9 @@ describe('Home (Spaces 1.0)', () => {
   it('is the headline, the second line, one copy box and Learn more; nothing else', () => {
     const { container } = renderAt('/');
     expect(screen.getByRole('heading', { level: 1, name: /The shareable domain knowledge layer for AI/ })).toBeInTheDocument();
-    expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
-    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(screen.queryAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Real outcomes from our own runs.']);
+    expect(screen.getByTestId('outcomes')).toHaveTextContent('logicpacks machine up train-llm');
+    expect(container.querySelectorAll('section')).toHaveLength(2);
     expect(screen.queryByTestId('soon')).toBeNull();
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
     expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide: https://logicpacks.io/setup.md');
@@ -27,7 +28,7 @@ describe('Home (Spaces 1.0)', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');
-    expect(screen.getByText('Just prompt and use. No IDE.')).toBeInTheDocument();
+    expect(screen.getByText('See what AI can do, and how.')).toBeInTheDocument();
     expect(screen.getByTestId('use-cases')).toHaveTextContent('never sees the values');
     expect(screen.getByText('Outcomes over outputs.')).toBeInTheDocument();
     expect(screen.getByTestId('free-line')).toHaveTextContent('No sign-up · no credits · your own machines');

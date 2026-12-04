@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Outcomes from '../components/Outcomes';
 import LabShell, { mono, serif } from '../components/LabShell';
 import { CONNECT_AGENT, LIVE, PIPX, TELL_AGENT, TELL_EXAMPLES } from '../release';
 import { formatVerified, verifiedCount, humanVerifiedCount } from '../stats';
@@ -103,7 +104,7 @@ export default function Lab() {
               ))}
             </span>
           </h1>
-          <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">Just prompt and use. No IDE.</p>
+          <p style={{ ...serif, '--d': '520ms' }} className="lp-rise mt-6 text-center text-[22px] italic text-muted sm:text-[28px]">See what AI can do, and how. Share it with a friend, inside Claude.</p>
 
           <div data-testid="use-cases" className="lp-rise mx-auto mt-12 grid max-w-[52rem] gap-4 sm:grid-cols-2" style={{ '--d': '600ms' }}>
             <div className="rounded-2xl border border-line bg-[#141413]/90 p-5">
@@ -163,6 +164,7 @@ export default function Lab() {
           </div>
         </div>
       </section>
+      <Outcomes />
     </LabShell>
   );
 }

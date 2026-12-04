@@ -1,3 +1,4 @@
+import { OUTCOMES } from './components/Outcomes';
 // Agent-readable pages for LogicPacks Spaces 1.0: /index.md brief, /about.md, /why.md,
 // /compare.md, /safety.md and /llms.txt. Every statement about a release part reads its
 // status from src/release.js, so nothing is called live before it is verified.
@@ -87,6 +88,7 @@ export function homeFactsMarkdown(catalogue = null) {
     '## LogicPacks in brief',
     '',
     `- **What it is:** LogicPacks (logicpacks.io) is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
+    `- **Outcomes, with how:** ${OUTCOMES.map((o) => `${o.outcome} (used: ${o.used.join(', ')}; how: \`${o.how}\`)`).join('; ')}. Evidence from our own runs.`,
     '- **Use cases:** share a working AI project with a friend so their agent can use it (keys stay in your vault, never seen); share an approach that works for you, as a note or skill, straight from Claude Code or any MCP agent.',
     `- **What it does for you:** you install it once (${PIPX}, the Mac app, or the Claude.ai/ChatGPT connector). After that your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. The pack runs on your own computer and the job counts as done only when the checks pass. Free, no sign-up.`,
     `- **Packs:** your agent uses verified packs from public spaces or your own private ones.${catalogue != null ? ` Public catalogue: ${catalogue >= 1000 ? '1,000+' : catalogue.toLocaleString('en-US')} verified packs (live count: https://api.logicpacks.io/v1/stats).` : ''}`,
