@@ -4,7 +4,7 @@
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
-  ['/', 'text/html', ['Setup guide for people and agents', 'logicpacks note add', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
+  ['/', 'text/html', ['Setup guide for people and agents', 'private ledger', '/for-everyone', 'https://logicpacks.io/setup.md', '"@id":"https://logicpacks.io/#developer"', '"author":{"@id":"https://logicpacks.io/#developer"}', 'The domain knowledge layer for AI', 'use logicpacks.io to', 'An answer is not an outcome.', 'Outcomes over outputs.', 'href="/learn"', 'href="/thesis"', 'application/ld+json', '"foundingDate":"1994"', 'type="text/markdown" href="https://logicpacks.io/index.md"', ...OPERATOR]],
   ['/index.md', 'text/markdown', ['# The domain knowledge layer for AI agents.', '## LogicPacks in brief', '**Trust and legal:**', 'LogicPacks (logicpacks.io) is the open capability layer', 'https://logicpacks.io/setup.md', 'sk-…243', '**Remembering how you work:**', '**Who runs this:**', 'Verified outcomes', ...OPERATOR]],
   ['/thesis', 'text/html', ['An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Not the number of tools indexed.', 'Launch a startup.', 'Goals, not forecasts', 'Healthcare admin', 'aims to index, verify and make executable', 'unique verified outcomes, not listings', 'We aim to build the largest verified capability layer', 'Make AI practically useful.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
@@ -41,7 +41,7 @@ const CHECKS = [
   ['/for-everyone', 'text/html', ['What happens when you say it.', 'How to undo it', 'Al Jash Trading']],
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],
   ['/trust', 'text/html', ['Why trust it.', 'TechRealm takes responsibility', 'security@logicpacks.io']],
-  ['/trust.md', 'text/markdown', ['## Why trust it', 'security@logicpacks.io']],
+  ['/trust.md', 'text/markdown', ['Why trust it', 'security@logicpacks.io']],
   ['/security.md', 'text/markdown', ['## Why trust it']],
   ['/.well-known/security.txt', 'text/plain', ['Contact: mailto:security@logicpacks.io']],
   ['/learn', 'text/html', ['TechRealm takes responsibility.']],
