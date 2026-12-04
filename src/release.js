@@ -44,7 +44,9 @@ export const REAL_LIVE = {
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
-export const LIVE = STAGED ? Object.fromEntries(Object.keys(REAL_LIVE).map((k) => [k, true])) : REAL_LIVE;
+// Held back even in the staged preview: parts that must not show anywhere yet (not just "not shipped").
+const HELD = new Set(['macApp']);
+export const LIVE = STAGED ? Object.fromEntries(Object.keys(REAL_LIVE).map((k) => [k, HELD.has(k) ? REAL_LIVE[k] : true])) : REAL_LIVE;
 
 // "No onboarding": what a user does NOT need. Each line must stay true (checked 2026-12-04 against lp 1.0.4).
 export const NO_ONBOARDING = [
