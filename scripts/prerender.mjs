@@ -20,6 +20,13 @@ try {
   const { PAGES, DESCRIPTION, mdFooter } = agent;
 
   const shell = readFileSync('dist/index.html', 'utf8');
+  // The public catalogue count for the home brief, read live from the registry at build time (null if unreachable).
+  let catalogue = null;
+  try {
+    const st = await (await fetch('https://api.logicpacks.io/v1/stats', { signal: AbortSignal.timeout(8000) })).json();
+    const n = Number(st?.headline?.verified_outcomes_L2plus);
+    if (Number.isFinite(n)) catalogue = n;
+  } catch {}
   const ldFor = (path) => `<script type="application/ld+json">${JSON.stringify(agent.jsonLd(path)).replace(/</g, '\\u003c')}</script>`;
 
   const td = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
@@ -55,7 +62,7 @@ try {
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
     let mdBody = toMd(main).replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     // The homepage twin carries the facts right after its H1; the workspace pages carry the workspace brief.
-    if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown()}`);
+    if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown(catalogue)}`);
     const md = `${mdBody}${mdFooter(canonical)}`.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     writeFileSync(`dist${page.md}`, md);
     twins.push([page, md]);

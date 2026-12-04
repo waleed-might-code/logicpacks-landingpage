@@ -9,7 +9,7 @@ import { whyMarkdown } from './why';
 import { compareMarkdown } from './compare';
 
 import * as spacesMd from './spacesMd';
-import { DOCS } from './release';
+import { DOCS, LIVE } from './release';
 
 // The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
 // stay importable for reference, its safety page moves to /workspace-safety.md.
@@ -46,6 +46,8 @@ export const PAGES = [
   { path: '/spaces', md: '/spaces-list.md', title: 'Public spaces', og: 'spaces', summary: 'Approved public spaces by category, with their packs.', description: 'LogicPacks public spaces by category: Git repositories of packs your agent can find and run, free, with no sign-up.' },
   { path: '/docs', md: '/docs.md', title: 'Docs', og: 'docs', summary: 'Index of the agent docs: setup, spaces, packs, keys, sharing, security, MCP, machines.', description: 'LogicPacks docs for agents and people: setup, spaces, packs, keys, sharing, security, Pack Mode over MCP and machines.' },
   { path: '/for-everyone', md: '/for-everyone.md', title: 'What happens when you say it', og: 'learn', summary: 'For people who are not developers: what your agent installs, what it asks first, what stays on your machine, how to undo it, and what does not exist yet.', description: 'LogicPacks in plain words: what happens when you tell your agent "use logicpacks.io to …", what gets installed, what stays on your machine, how to undo it.' },
+  { path: '/changelog', md: '/changelog.md', title: 'Changelog', og: 'docs', summary: 'Every release of the logicpacks CLI, newest first.', description: 'LogicPacks changelog: every release of the logicpacks CLI, newest first.' },
+  { path: '/status', md: '/status.md', title: 'Status', og: 'docs', summary: 'Live checks of the registry, the remote MCP connector, release downloads and PyPI.', description: 'LogicPacks status: live checks of the registry, the remote MCP connector, release downloads and the PyPI package.' },
   { path: '/trust', md: '/trust.md', title: 'Why trust it', og: 'trust', summary: 'TechRealm takes responsibility: verified listing, signed packs and releases, permissions, a public setup file, disclosure and revocation. What is true today.', description: 'Why trust LogicPacks: only packs verified by LogicPacks are listed, signed packs and releases, permissions your agent asks about first, a public setup file, disclosure and revocation.' },
   { path: '/pricing', md: '/pricing.md', title: 'Pricing', og: 'pricing', summary: 'Free to access, no sign-up. Your own machines: free. Optional rented GPUs: provider price. Enterprise: talk to us.', description: 'LogicPacks is free to access: no subscription, no credits, no sign-up. Packs run on your own machines; rented GPUs are optional at the provider price.' },
   { path: '/download', md: '/download.md', title: 'Download the workspace app (earlier product)', noindex: true, summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
@@ -91,7 +93,7 @@ export const developerSources = () =>
   `For ${DEVELOPER.name}'s background, see ${DEVELOPER.url} and its public profiles: ${DEVELOPER.profiles.join(', ')}.`;
 
 export const operatorLine = () =>
-  `LogicPacks is developed by ${DEVELOPER.name} (${DEVELOPER.url}). Operated by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.country}, established ${COMPANY.since}. ${COMPANY.licence}. Address: ${COMPANY.address}. Website: ${COMPANY.website}. Contact: hello@logicpacks.io, security@logicpacks.io, WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}).`;
+  `${spacesMd.OPERATOR_SENTENCE} ${COMPANY.licence}. Address: ${COMPANY.address}. Website: ${COMPANY.website}. Contact: hello@logicpacks.io, security@logicpacks.io, WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}).`;
 
 // Appended to every markdown twin, so each file names the operator on its own.
 export const mdFooter = (canonical = SITE_URL) =>
@@ -348,12 +350,12 @@ export function jsonLd(path = '/') {
       description: spacesMd.DEFINITION,
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'AI agent capabilities',
-      operatingSystem: 'macOS, Linux, Windows',
+      operatingSystem: LIVE.windows ? 'macOS, Linux, Windows' : 'macOS, Linux',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       installUrl: `${SITE_URL}/setup.md`,
       downloadUrl: 'https://pypi.org/project/logicpacks/',
-      softwareVersion: '1.0.5',
+      softwareVersion: '1.0.9',
       softwareHelp: `${SITE_URL}/docs`,
       author: { '@id': `${SITE_URL}/#developer` },
       publisher: { '@id': `${SITE_URL}/#logicpacks` },

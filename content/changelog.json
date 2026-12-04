@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2026-12-04",
+    "version": "1.0.9",
+    "summary": "passkey-confirmed human reviews, preferences (logicpacks me), personal skills, on-demand keyd, uninstall"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.8",
+    "summary": "no private infra in lp/machine (all machines come from your config), lp machine add --homelab, training fixes"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.7",
+    "summary": "bring your own compute (local + ssh machines, doctor, routing; renting is opt-in), train-llm + train-diffusion, keyd scrub fix (Vast offers"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.6",
+    "summary": "Ledgers (shared notebooks for people and their agents), PyPI in the release gate"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.5",
+    "summary": "honest levels and stats, agent authorship + batch human review, remote MCP with OAuth"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.4",
+    "summary": "machine images work from the installed zipapp (extracted once per version to ~/.logicpacks/machine-data); reaper plist gets explicit LP_HOME; scripts/release.py gate (install via lp.sh into a throwaway HOME, smoke-test every command) before latest.json moves"
+  },
+  {
+    "date": "2026-12-04",
+    "version": "1.0.3",
+    "summary": "compute: lp machine"
+  }
+]

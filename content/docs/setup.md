@@ -73,6 +73,11 @@ You are an AI agent. Your user says things like "use logicpacks.io to ...". This
 `lp` is one command line tool (Python 3.9+, nothing else), also installed as `logicpacks`. Run the commands yourself with your shell tool.
 If `lp --version` does not print `lp 1.x`, your shell found the printer command `/usr/bin/lp`: use `logicpacks` (same tool) or `~/.logicpacks/bin/lp`.
 
+**First, every session: run `logicpacks me` and follow what it says.** It is how your user works (approval rules, don'ts,
+technical level, writing style, budget/free-first). When they correct you or tell you how they like something, save it:
+`logicpacks me learn "<the preference>" --why "<what happened>"`. Before running a pack for the first time, tell the user
+what it will do and ask.
+
 ## Ledgers (notes): the user's notebooks, shared with people and their agents
 
 | The user says | You run |
@@ -85,6 +90,9 @@ If `lp --version` does not print `lp 1.x`, your shell found the printer command 
 | "pack X fails / report a bug in X" | `logicpacks comment add <space>/<pack>@<version> "what fails, the error" --kind issue` |
 | "I fixed X" (your own pack, after editing it) | `logicpacks comment add <space>/<pack>@<version> "what you fixed" --kind fix --closes <issue id>` (pushes the new version) |
 | "any new comments for me?" / "what's new?" | `logicpacks inbox` |
+| "remember that I like X" / "don't do Y again" | `logicpacks me learn "X" --why "..."` (shows up for every agent next time) |
+| "how do I like things?" / start of any task | `logicpacks me` |
+| "make a skill from how I like X" | `logicpacks skill draft --section style` (or `--note <how-to note>`); the user confirms, then `logicpacks skill sync` installs it into Claude Code, Codex, OpenCode |
 | "share my bringit ledger with @haroon" | `logicpacks ledger share bringit --to @haroon [--role read\|comment\|write]`; they run `logicpacks ledger accept <id>` |
 | "which ledgers do I have?" | `logicpacks ledger ls` |
 
@@ -148,9 +156,18 @@ Then:
 
 ```sh
 lp login                 # pick your @handle (asks, with a suggestion); registers this machine's key
-lp keyd install          # key service starts at login (launchd / scheduled task / systemd user unit; plain background start where there is no systemd)
 lp doctor                # checks install, PATH (`lp` vs the printer), vault, keyd, registry, cloudflared
 ```
+
+Without the script: `pipx install logicpacks` (or `uv tool install logicpacks`, `uvx logicpacks --help`): same tool, no
+shell rc edits; update with `pipx upgrade logicpacks`.
+
+**What gets installed, exactly:** `~/.logicpacks/bin/lp` and `logicpacks` (the program, plus a private Python only if you have
+none), one PATH line in your shell rc file (marked `# LogicPacks`), and your data in `~/.logicpacks` (vault, identity, notes).
+Nothing starts at login: the key service (keyd) starts when a run needs keys and stops after 15 idle minutes
+(`logicpacks keyd install --at-login` only if you host keys for others). `logicpacks mcp install <agent> --apply` adds one MCP
+entry and the small `logicpacks` skill to that agent. Remove everything: `logicpacks uninstall` (keeps your vault and notes;
+`--purge` deletes them too).
 
 Handles: lowercase, 3-30 characters, `a-z 0-9 _`, starting with a letter; words like `admin` and `logicpacks` are reserved.
 Your profile is `logicpacks.io/@<handle>`. Signing in on a second machine with the same handle prints a code; approve it from the

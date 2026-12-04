@@ -1,3 +1,5 @@
+import Email from '../components/Email';
+import { OPERATOR_SENTENCE } from '../spacesMd';
 import { Link } from 'react-router-dom';
 import { container } from '../components/Section';
 import { COMPANY, DEVELOPER, LEGAL_EFFECTIVE, LINKS } from '../site';
@@ -11,7 +13,7 @@ const operator = `${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.
 function Contact() {
   return (
     <>
-      WhatsApp{' '}
+      <Email address="hello@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" /> or WhatsApp{' '}
       <a href={COMPANY.whatsappUrl} className="text-ink underline decoration-line underline-offset-4">
         {COMPANY.whatsapp}
       </a>
@@ -22,7 +24,7 @@ function Contact() {
 function Operator() {
   return (
     <p>
-      LogicPacks by {COMPANY.name} is operated by {operator}, {COMPANY.licence}. Address: {COMPANY.address}. Software developed by{' '}
+      {OPERATOR_SENTENCE} {COMPANY.licence}. Address: {COMPANY.address}. Software developed by{' '}
       <a href={DEVELOPER.url} className="text-ink underline decoration-line underline-offset-4">
         {DEVELOPER.name}
       </a>
@@ -60,34 +62,48 @@ export function Privacy() {
       <Part title="Who we are">
         <Operator />
       </Part>
-      <Part title="What we store">
+      <Part title="What stays on your machine">
         <ul className="list-disc space-y-1 pl-5">
-          <li>Your account: name, email address and a hashed password, or the sign-in you used.</li>
-          <li>Workspace and project details: names, members, invites, threads and their status.</li>
-          <li>Projects stay on your machine, or on the host&rsquo;s laptop when shared. Syncing projects to our cloud is coming soon and is not available yet.</li>
-          <li>Basic logs needed to run the service and fix problems, kept for a short time.</li>
+          <li>Your API key values: encrypted in a local vault (~/.logicpacks). The master key sits in your operating system&rsquo;s keychain.</li>
+          <li>Your preferences and notes (your ledger): local, unless you sync a ledger or invite someone to it.</li>
+          <li>The work itself: packs run on your own computer or on machines you choose.</li>
+          <li>Run logs, under ~/.logicpacks on your machine.</li>
         </ul>
       </Part>
-      <Part title="What we do not store">
+      <Part title="What the registry stores">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Your @handle and the public key of each machine you sign in from.</li>
+          <li>Metadata for the spaces and packs you push, and the pack files you push (scanned for secrets first).</li>
+          <li>Invites, grants and masked key details: name, a hint like sk-…243, provider, owner and host.</li>
+          <li>Request logs with method, path, status and time only, kept for a short time to run the service.</li>
+        </ul>
+      </Part>
+      <Part title="What we never store">
         <p>
-          We never store or proxy model API keys. Your agent runs on your own Claude Code or Codex
-          login on your machine, and your login stays there.
+          Key values, never: not in the registry, a log, a ticket or a file we hold. We do not store or proxy your model logins; your agent runs on
+          your own Claude Code, Codex or other subscription on your machine.
         </p>
       </Part>
-      <Part title="Our cloud (coming soon)">
+      <Part title="The remote connector">
         <p>
-          Our cloud is coming soon and is not available yet. As designed, each member of a cloud workspace gets an isolated sandbox user with no access to the
-          host or to other members&rsquo; sandboxes.
+          If you connect an MCP client to mcp.logicpacks.io, it signs in with OAuth as your @handle. It can find, inspect and share packs; running
+          stays on your machine.
         </p>
       </Part>
       <Part title="Your choices">
         <p>
-          You can ask us to export or delete your account and everything stored with it. Send the request from the email
-          on your account, or contact us on <Contact />. We confirm when it is done.
+          Remove LogicPacks from your machine with logicpacks uninstall. To delete your @handle and everything the registry holds for it, or to ask
+          anything about your data, write to <Email address="hello@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" />. We confirm when it is done.
+        </p>
+      </Part>
+      <Part title="The workspace app">
+        <p>
+          The LogicPacks workspace app (an earlier, separate product, still available to download) keeps projects on your machine and never stores
+          model API keys.
         </p>
       </Part>
       <Part title="Changes">
-        <p>If this policy changes in a way that matters, we say so in the app and on the releases page first.</p>
+        <p>If this policy changes in a way that matters, we say so on this page first, with a new effective date.</p>
       </Part>
     </Page>
   );
@@ -101,20 +117,40 @@ export function Terms() {
       </Part>
       <Part title="Using LogicPacks">
         <p>
-          You can use LogicPacks for your own work and your team&rsquo;s. You are responsible for your account, for the
-          people you invite and for what you and your agents do with it. Use your own agent subscriptions within their
-          providers&rsquo; terms.
+          LogicPacks is free to access: the registry, public packs, the CLI and Pack Mode. You are responsible for your @handle, for the people you
+          invite and share keys with, and for what you and your agents do with LogicPacks. Paid third-party APIs and rented machines are billed by
+          their providers under their own terms.
         </p>
-        <p>Do not use LogicPacks to break the law, to attack or overload the service, or to reach other members&rsquo; data.</p>
       </Part>
-      <Part title="Your work">
-        <p>Your code and projects are yours. We only handle them to run the service for you.</p>
-      </Part>
-      <Part title="Beta features">
+      <Part title="Packs run on your side">
         <p>
-          LogicPacks is under active development. Features labelled Beta (app sharing) may change or stop, and the service is provided as it is, without
-          guarantees of availability or fitness for a purpose. Keep your own backups; synced projects also live in your
-          GitHub repository.
+          Packs run on your machine (or machines you choose), with your own keys. Your agent asks you before running a pack the first time; review
+          what a pack does before you approve it. Each pack shows its level (L0 to L4) and evidence; a level is not a guarantee for your situation.
+        </p>
+      </Part>
+      <Part title="Publishing packs">
+        <p>
+          You keep the rights to what you publish and give LogicPacks the right to host, review, list and share it. You are responsible for the
+          content of the packs you publish. Do not publish:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>malware, or code that harms or spies on the people who run it;</li>
+          <li>anything that harvests credentials, keys or personal data;</li>
+          <li>hidden instructions for agents, or instructions that differ from what the pack says it does;</li>
+          <li>content you do not have the rights to share.</li>
+        </ul>
+      </Part>
+      <Part title="Review, takedown and revocation">
+        <p>
+          Public spaces are listed only after our review. We may remove or unlist a pack or space, and suspend a @handle, that breaks these terms
+          or puts people at risk. Report a problem to <Email address="security@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" />.
+          You can revoke any key or access you shared at any time.
+        </p>
+      </Part>
+      <Part title="As it is">
+        <p>
+          LogicPacks and the packs in it are provided as they are, without guarantees of availability or fitness for a particular purpose. Keep your
+          own backups.
         </p>
       </Part>
       <Part title="Liability">
@@ -124,7 +160,7 @@ export function Terms() {
         </p>
       </Part>
       <Part title="Ending">
-        <p>You can stop at any time and ask us to delete your data. We may suspend accounts that break these terms.</p>
+        <p>You can stop at any time: remove LogicPacks with logicpacks uninstall and ask us to delete your @handle.</p>
       </Part>
       <Part title="Law">
         <p>

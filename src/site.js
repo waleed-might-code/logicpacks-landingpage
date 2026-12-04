@@ -173,7 +173,7 @@ export const COMPANY = {
 
 export { DEVELOPER };
 
-export const LEGAL_EFFECTIVE = '1 November 2026';
+export const LEGAL_EFFECTIVE = '4 December 2026';
 
 // Brands we've built for, from src/confirm.js.
 export const BRANDS = BRANDS_CONFIRMED;

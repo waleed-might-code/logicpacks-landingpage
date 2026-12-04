@@ -36,9 +36,9 @@ export const REAL_LIVE = {
   permissions: false, // permissions manifest (network, files, keys) enforced + agent asks before the first run
   setupSigned: false, // setup.md signed and versioned in the public pack-protocol repo
   chatRunner: false, // works in chat apps (Claude.ai, ChatGPT) through the paired runner
-  autoUse: false, // connect once: the agent uses matching packs and your preferences by itself (auto-use skill)
+  autoUse: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME): skill sync installs the built-in `logicpacks` skill into ~/.claude/skills and ~/.agents/skills (read preferences, search notes, find a pack before improvising, ask before a first run)
   openSourceCli: false, // the lp CLI and keyd published as open source
-  preferences: false, // your ledger as preferences: logicpacks me + MCP get_preferences (flip after verifying a fresh install)
+  preferences: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME, throwaway handle deleted): me init/learn (proposed until the user confirms; agents refused), skill draft; MCP get_preferences, learn_preference, propose_skill in the zipapp
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
@@ -94,7 +94,7 @@ export const YOUR_WAY = {
   line: 'None of these platforms teaches an agent your preferences.',
   packs: 'Packs: what to do. Verified steps, code and checks for one outcome.',
   ledger: 'Your ledger: how YOU want it done. How you work, your technical level, your style, your budget, your approval rules.',
-  how: 'Every agent reads your ledger first, and can add what it learns about you.',
+  how: 'Every agent reads your preferences first, and can propose what it learns; nothing is added until you confirm. Confirmed preferences can become skills for Claude Code, Codex and OpenCode.',
   privacy: 'Private by default. Share it selectively with your team.',
   cmd: 'logicpacks me',
 };

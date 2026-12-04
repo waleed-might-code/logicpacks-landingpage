@@ -97,12 +97,12 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(header).toHaveAttribute('data-hidden', 'false');
   });
 
-  for (const [path, heading] of [['/privacy', 'What we store'], ['/terms', 'Law']]) {
+  for (const [path, heading] of [['/privacy', 'What the registry stores'], ['/terms', 'Law']]) {
     test(`${path} is real HTML that reads without JavaScript`, async ({ request, browser }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(200);
       const html = await response.text();
-      expect(html).toContain('Al Jash Trading (Establishment), Abu Dhabi, UAE');
+      expect(html).toContain('Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994');
       expect(html).toContain('CN-1030597');
       expect(html).toContain(heading);
       const context = await browser.newContext({ javaScriptEnabled: false });
@@ -170,7 +170,7 @@ test.describe('LogicPacks landing: smoke', () => {
     expect(llms).toContain('[About LogicPacks](/about.md)');
     expect(llms).toContain('[Setup](/setup.md)');
     const about = await (await request.get('/about.md')).text();
-    for (const text of ['Established 1994', 'CN-1030597', '## What it includes', 'lp run', 'Workspace app (earlier product)']) {
+    for (const text of ['since 1994', 'CN-1030597', '## What it includes', 'lp run', 'Workspace app (earlier product)']) {
       expect(about).toContain(text);
     }
   });

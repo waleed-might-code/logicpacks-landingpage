@@ -34,6 +34,17 @@ if (boot) {
 } else copy(phrase, 'content/docs/setup.md');
 for (const d of ['spaces', 'packs', 'keys', 'sharing', 'security', 'mcp', 'ledgers']) copy(pick(join(core, 'docs', `${d}.md`)), `content/docs/${d}.md`);
 // machines.md: drop the internal "For the website" brief.
+// Public changelog: one entry per lp release, from core's commit subjects ("lp 1.0.x: ...").
+try {
+  const { execFileSync } = await import('node:child_process');
+  // LP_CORE_LOG: a saved `git log --format=%ad|%s --date=short` (when syncing from an exported release tree).
+  const log = process.env.LP_CORE_LOG ? readFileSync(process.env.LP_CORE_LOG, 'utf8') : execFileSync('git', ['-C', core, 'log', '--format=%ad|%s', '--date=short'], { encoding: 'utf8' });
+  const seen = new Set();
+  const entries = log.split('\n').map((l) => l.match(/^(\d{4}-\d\d-\d\d)\|lp (1\.\d+\.\d+)(?::\s*|\s+\()(.*?)\)?$/)).filter(Boolean)
+    .filter((m) => !seen.has(m[2]) && seen.add(m[2])).map((m) => ({ date: m[1], version: m[2], summary: m[3] }));
+  writeFileSync('content/changelog.json', `${JSON.stringify(entries, null, 2)}\n`);
+  console.log(`changelog: ${entries.length} releases -> content/changelog.json`);
+} catch (e) { console.log(`changelog skipped: ${e.message}`); }
 const machines = pick(join(core, 'docs', 'machines.md'));
 if (machines) {
   writeFileSync('content/docs/machines.md', readFileSync(machines, 'utf8').replace(/\n## For the website[\s\S]*?(?=\n## |$)/, '\n'));

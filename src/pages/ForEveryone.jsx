@@ -6,7 +6,7 @@ import { LIVE, LP_SH, SECURITY_CONTACT } from '../release';
 export const STEPS = [
   ['You say it', 'You tell the agent you already use (Claude Code, Codex, Cursor and others): "use logicpacks.io to …" and the task.'],
   ['It reads one page', 'The agent reads logicpacks.io/setup.md, a public text file that says how to install and use LogicPacks.'],
-  ['It installs a small tool', `The agent runs ${LP_SH}. That puts the logicpacks command (also called lp) in a folder in your home directory, ~/.logicpacks, and adds that folder to your PATH in your shell settings. It also sets up keyd, a small background helper that keeps your keys hidden (a proxy on 127.0.0.1), and registers it to start when you log in (launchd on macOS, a systemd user service on Linux). No app, no account, no payment.`],
+  ['It installs a small tool', `The agent runs ${LP_SH}. That puts the logicpacks command (also called lp) in a folder in your home directory, ~/.logicpacks, and adds that folder to your PATH in your shell settings. Nothing starts at login: keyd, a small helper that keeps your keys hidden (a proxy on 127.0.0.1), starts only when a command needs it and stops after 15 idle minutes. No app, no account, no payment.`],
   ['It asks you first', 'Before it runs a pack for the first time, the agent should tell you what the pack does, which keys it needs and where it runs, and wait for your yes.'],
   ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder.'],
   ['It proves it', 'The agent reports done only when the pack\'s checks pass, so you get an outcome, not just an answer.'],
@@ -17,9 +17,7 @@ export const STAYS_LOCAL = [
   'The work itself: packs run on your computer or machines you choose.',
 ];
 export const UNDO = [
-  'Stop the background helper and remove its login item: logicpacks keyd uninstall.',
-  'Delete the folder ~/.logicpacks.',
-  'Remove the line that mentions .logicpacks/bin from ~/.zshrc, ~/.bashrc or ~/.profile.',
+  'Run logicpacks uninstall. It removes LogicPacks and keeps your vault and notes; add --purge to delete those too.',
   'If you gave anyone access to a key, run logicpacks revoke first.',
 ];
 

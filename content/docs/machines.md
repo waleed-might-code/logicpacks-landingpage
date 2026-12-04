@@ -29,17 +29,53 @@ lp machine down <id>                           # destroy (do this when done; it 
 lp machine ls | status <id> | spend | images | offers --gpu 4090
 ```
 
-## Which provider runs it
+## Which provider runs it: bring your own compute first
 
-`--provider auto` (default): **homelab first (free)**, then the vps sandbox, and **Vast only when a GPU is needed**
-(the image needs one, or you pass `--gpu`). Android images always run on the homelab emulator host.
+`lp machine up IMAGE` (auto) never spends money unless the owner opted in. Order:
+
+1. **this computer** (`local`): Docker / Podman / Colima on a Mac, Docker (or WSL) on Windows, Docker on Linux;
+   with no container engine, a folder machine (bare recipe) where the image has one.
+2. **your own machines over ssh** (`lp machine add NAME --ssh user@host [--jump j] [--key k] [--port p]`), in the
+   order you added them. Uses your ssh config and keys; a container when the box has docker/podman, else bare.
+3. Waleed's homelab / vps sandbox (non-GPU images, when configured).
+4. **a rented GPU (Vast)** only if BOTH: the owner ran `lp machine config allow_rent true` at a terminal (agents
+   cannot set it), and the job passes `--allow-rent` (a pack declares it). Otherwise `up` fails and lists why each
+   own machine could not run the image.
+
+`--on local|NAME` picks one machine; `--provider` still forces one provider.
+
+Nothing about anyone's network is built in: every machine is yours, in `~/.logicpacks/machines/config.json`.
+
+```
+lp machine add box1 --ssh me@box1.lan                       # any Linux/Mac box with docker/podman (or bare)
+lp machine add pve1 --homelab root@10.0.0.5 [--remote-ssh root@pve1-ssh.example.com] [--storage local-zfs]
+                    [--gw 10.0.0.1] [--emulator] [--vps-host]   # a Proxmox node: LXC per machine (homelab provider)
+lp machine config desktop.zone example.com                   # lp machine desktop: a Cloudflare zone you own
+lp machine config desktop.zone_id <id>; lp machine config desktop.account_id <id>
+lp machine config android.base_image <emulator image>; lp machine config android.sdk_src <SDK path on the node>
+```
+
+GPU detection: NVIDIA (driver + container runtime, `--gpus all`; podman uses CDI) runs every GPU image on your own
+box. Apple Silicon: containers cannot reach Metal, so GPU work runs bare with MLX (today: `train-llm`).
+
+`lp machine doctor [NAME] [--fix]` shows engine, GPU, KVM, free disk and which images fit, per machine. Facts are
+cached for an hour; `--fix` starts Colima on a Mac.
 
 | provider | what you get | cost |
 |---|---|---|
-| `homelab` | Proxmox LXC container cloned from a per-image template on the healthiest node (T430 now; T7500 when it is up) | free |
-| `vps` | a locked-down docker container inside the dedicated sandbox VM `lp-sandbox` (a VM boundary, for untrusted code) | free |
-| `vast` | a rented GPU on Vast.ai, on-demand by default (`--spot` for interruptible) | $/h, capped |
+| `local` | a container on this computer (or a folder machine under ~/.logicpacks/machines/bare) | free |
+| `ssh` | a container (or folder) on your own machine over ssh | free |
+| `homelab` | Proxmox LXC container cloned from a per-image template | free |
+| `vps` | a locked-down docker container inside the sandbox VM `lp-sandbox` | free |
+| `vast` | a rented GPU on Vast.ai, opt-in only, on-demand by default (`--spot` for interruptible) | $/h, capped |
 | `android` | a fresh Android 11 emulator (KVM) per task | free |
+
+Local/ssh containers: caps dropped, no-new-privileges, CPU and memory capped (memory at most 75% of the host), the
+same lp-guard (idle 15 min, deadline) inside. Images are built once per recipe hash (`lp/<image>:<hash>`); later
+machines start in seconds. Persistent model caches are named volumes (`lp-models`), never host paths.
+
+`lp machine sync ID /work/out ./out [--every 300] [--until-job JOB]` pulls a folder (checkpoints) home while a job
+runs: rsync over ssh when possible, else a tar copy. Each round counts as an lp heartbeat.
 
 ## Images
 
@@ -47,11 +83,16 @@ lp machine ls | status <id> | spend | images | offers --gpu 4090
 |---|---|---|
 | `chrome` | Google Chrome headless, CDP on 127.0.0.1:9222, Playwright (node + python), `lp-chrome`, `shot.mjs` | Chrome opens a page through CDP and screenshots it |
 | `media` | ffmpeg, yt-dlp, faster-whisper (`lp-whisper`), ImageMagick, espeak-ng, sox | speech -> video -> transcribed back by whisper |
-| `dev` | Node 22, Python 3 + uv, Bun, git, gh, Docker (homelab only) | node/bun/python run, git works, docker runs hello-world |
+| `dev` | Node 22, Python 3 + uv, Bun, git, gh, Docker (homelab/vps only, not inside containers) | node/bun/python run, git works, docker runs hello-world |
 | `blender-gpu` | Blender 4.5 LTS, `lp-blender-render`, Cycles on OptiX/CUDA, logicpacks_bridge add-on when present | Blender renders a frame (reports the device) |
 | `comfyui` | ComfyUI, `lp-comfy` (start, models, run API workflows), Wan 2.2 TI2V 5B models + workflow (`wan22-14b-i2v` set also available) | makes a 49-frame 640x352 clip on the GPU |
 | `davinci` | DaVinci Resolve free, Xvfb + VirtualGL (EGL on the NVIDIA GPU), `lp-resolve`, noVNC | builds a timeline from two clips and renders it on the GPU |
 | `android` | Android 11 (Google APIs x86_64), adb, Chrome | boots and opens a page in Chrome |
+| `train-llm` | `lp-train-llm`: LoRA (MLX on Apple Silicon) / QLoRA (NVIDIA, peft + bitsandbytes), eval, GGUF export via llama.cpp | a 0.5B model learns a made-up answer format from 100 rows (held-out exact match up), GGUF written |
+| `train-diffusion` | `lp-train-diffusion`: ostris ai-toolkit, FLUX.1-schnell LoRA (quantized, 24 GB) | 100-step style LoRA trains and renders a sample |
+
+`chrome` on arm64 uses Playwright's Chromium as `google-chrome` (Google ships no Linux arm64 Chrome). `davinci`
+shows `needs-zip` in `lp machine images` until it is verified end to end: bring the free Linux zip.
 
 ## Spend safety (always on, no flag turns it off)
 
@@ -99,14 +140,14 @@ The Vast account key itself comes from the vault (`lp key add VAST_API_KEY --hos
 - adb for Android stays inside its instance; you reach it only through `lp machine tunnel <id> adb` (authenticated ssh tunnel),
   then `adb -P 5091 connect 127.0.0.1:<port>` (a private adb server: never the shared one some Macs forward on 5037).
   Simple commands work without a tunnel: `lp machine exec <id> -- shell getprop ro.product.model` runs `adb <args>` inside the instance.
-- The `vps` sandbox is a separate VM (`lp-sandbox`, VMID 7699 on the T430), not the bringit VPS; containers there run without NET_RAW/NET_ADMIN/SYS_ADMIN and with
+- The `vps` sandbox is a separate VM (`lp-sandbox`, VMID 7699 on your `--vps-host` Proxmox node), never a production server; containers there run without NET_RAW/NET_ADMIN/SYS_ADMIN and with
   no-new-privileges, no host mounts, no inter-container traffic, and cannot open connections to the sandbox VM itself. It is kept isolated so it can later run untrusted code
   (e.g. an MCP verification harvester).
 
 ## Desktop (watch / take over)
 
 `lp machine desktop <id> on --email you@example.com` starts noVNC on the machine and publishes it as
-`https://desk-<id>.waleeds.world` behind Cloudflare Access (only that email). `off` (or `down`) removes the hostname, tunnel and Access app.
+`https://desk-<id>.<your zone>` behind Cloudflare Access (only that email). `off` (or `down`) removes the hostname, tunnel and Access app.
 
 Measured: tunnel registered and the hostname answered with the Cloudflare Access login (302) within ~10 s of `on`;
 `down` left no tunnel, DNS record or Access app behind.
@@ -139,9 +180,9 @@ Measured: tunnel registered and the hostname answered with the Cloudflare Access
 |---|---|---|
 | blender-gpu | Vast RTX 3090 ($0.195/h); GTX 1070 via the pack check ($0.005 total) | OptiX render 960x540 / 128 samples in 5.5 s (3090), 11.2 s (1070) |
 | comfyui | Vast RTX 4090 ($0.408/h) | Wan 2.2 TI2V 5B, 49 frames 640x352 in 22.5 s (after 21 GB of model downloads) |
-| chrome | homelab LXC (T430) | Chrome 158 via CDP opened example.com and screenshotted it (also the pack check) |
-| dev | homelab LXC (T430) | node 22.12, bun 1.4.5, python 3.11, uv, docker hello-world |
-| android | homelab emulator (T430) | Android 11 booted in ~64 s, Chrome opened a page; adb worked through the tunnel |
+| chrome | homelab LXC | Chrome 158 via CDP opened example.com and screenshotted it (also the pack check) |
+| dev | homelab LXC | node 22.12, bun 1.4.5, python 3.11, uv, docker hello-world |
+| android | homelab emulator | Android 11 booted in ~64 s, Chrome opened a page; adb worked through the tunnel |
 | media | vps sandbox and homelab | espeak -> ffmpeg -> faster-whisper tiny transcribed "hello from the logic packs media machine" |
 | idle guard | Vast | an idle machine destroyed itself through the Vast API ~15 min after the last activity (verified: instance gone); a box `lp` could not reach also ended itself after 15 min ($0.014) |
 

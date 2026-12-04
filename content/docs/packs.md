@@ -170,13 +170,22 @@ Every pack version has a level. lp computes it; a `verification:` value written 
   `--json`). `lp review <space>/<pack>@<version> --verdict approve|reject|needs-work --notes "<what you checked and what you saw>"
   [--evidence <file or URL>]` writes a signed `outcome/reviews/<ver>-<handle>-<time>.yaml` and sends it to the registry.
   Notes need 30+ characters and 5+ different words; `approve` needs passing checks for that version. A review run without a
-  terminal (an agent, or the MCP `review_pack` tool) is saved as `kind: agent` and never counts as human verification. An
-  `approve` at a terminal asks the person to type `APPROVE 1`. Honest limit: a terminal check proves a terminal, not a
-  person; an agent that fakes one (a pseudo-terminal) can still sign. Treat L3 as "a signed review the reviewer declared as
-  human" until reviews are confirmed with a passkey.
+  terminal (an agent, or the MCP `review_pack` tool) is saved as `kind: agent` and never counts as human verification.
+  At a terminal, lp opens a logicpacks page that shows exactly what you are signing; you confirm with your **passkey**
+  (Touch ID / Face ID, Windows Hello, your phone or a security key, with fingerprint/PIN). Nothing is recorded until you do.
+- **Why the passkey.** The registry accepts a human review only with a one-time confirmation whose passkey signature
+  (WebAuthn, user verification required) covers a registry nonce and the digest of exactly those review records (pack,
+  version, verdict, notes, evidence hash). It is used once, within 30 minutes. The private key never leaves the
+  authenticator, so an agent on the same machine cannot produce it: faking a terminal, posting `kind: human` directly,
+  replaying a confirmation onto other reviews or doctoring the batch are all refused (tests/test_presence.py). Reviews made
+  before 1.0.7 without a passkey no longer count as human. Your first human review creates your passkey (or
+  `logicpacks passkey add`); later ones can only be added or removed after confirming with an existing one, and every new
+  passkey is announced in your `logicpacks inbox`. `logicpacks passkey ls` lists them. Honest limit: the very first passkey
+  of an account is trusted on first use, so add yours before you let agents work under your handle; lost every device? an
+  admin resets it.
 - **Many at once (evidence grid):** `lp review apply decisions.json` records one signed review per pack in `grid` mode and
-  sends them in one call (`POST /v1/reviews/batch`). It asks you to type `APPROVE <n>` at your terminal, so an agent
-  cannot record a human review on its own.
+  sends them in one call (`POST /v1/reviews/batch`). One passkey confirmation (one Touch ID) covers the whole batch, and
+  the page lists every decision before you confirm.
 
   ```json
   {"mode": "grid", "notes": "Shared note used when a row has none (30+ chars, what you checked)",

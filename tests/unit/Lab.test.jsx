@@ -23,7 +23,7 @@ describe('Home (Spaces 1.0)', () => {
     expect(screen.getByTestId('hero-field')).toBeInTheDocument();
     expect(screen.getByTestId('agent-line')).toHaveTextContent('Setup guide for people and agents: https://logicpacks.io/setup.md');
     expect(screen.getByTestId('agent-line').textContent).not.toMatch(/follow it/);
-    expect(screen.getByTestId('home-ledger')).toHaveTextContent('logicpacks note add');
+    expect(screen.getByTestId('home-ledger')).toHaveTextContent(LIVE.preferences ? 'how you work' : 'logicpacks note add');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs']);
     expect(screen.getByRole('link', { name: 'Learn more →' })).toHaveAttribute('href', '/learn');

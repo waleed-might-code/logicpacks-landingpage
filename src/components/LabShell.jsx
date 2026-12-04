@@ -99,6 +99,8 @@ export default function LabShell({ children, bare = false }) {
             <Email address="hello@logicpacks.io" className="hover:text-ink" />
             <a href={COMPANY.whatsappUrl} className="hidden hover:text-ink sm:inline">WhatsApp</a>
             <Link to="/trust" className="hover:text-ink">Trust</Link>
+            <Link to="/changelog" className="hidden hover:text-ink sm:inline">Changelog</Link>
+            <Link to="/status" className="hidden hover:text-ink sm:inline">Status</Link>
           </nav>
         </div>
       </footer>

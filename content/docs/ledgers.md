@@ -63,3 +63,45 @@ says which), sharing a ledger that still has one is refused, and the registry re
 - MCP (local `logicpacks mcp` and remote `https://mcp.logicpacks.io/mcp`): `ledger_list`, `note_search`, `note_read`,
   `note_add`, `note_dump`, `comment_add`, `inbox`, `ledger_share`. The remote server reaches shared and synced ledgers; a
   local-only `main` stays on your computer.
+
+## Preferences: how you work, for every agent (`logicpacks me`)
+
+Your main ledger has one note, `me.md` (category Preferences): approval rules, don'ts, how you work, technical level,
+writing style, budget/free-first, tools. Agents read it first and follow it.
+
+| do | run |
+|---|---|
+| what agents load (most important first, ~1.5k tokens) | `logicpacks me` (`--full`, `--json`; MCP `get_preferences`, also sent with every MCP session start and `pack use`) |
+| an agent learned something | `logicpacks me learn "keep updates to 3-6 short lines" --why "user corrected a long reply"` (MCP `learn_preference`) |
+| list with ids | `logicpacks me ls` |
+| confirm / edit / remove (you only) | `logicpacks me confirm <id>`, `logicpacks me edit <id> "new text"`, `logicpacks me rm <id>` |
+| let a shared ledger see one entry | `logicpacks me share <id> --ledger team` (`unshare` to stop); members read it with `logicpacks me --of @you` |
+
+- Entries an agent adds are marked proposed (shown as "(proposed)") until you confirm. The same preference said again is
+  merged (counted, newest reason kept), opposites are never merged, and each section is capped at 25 entries (an agent's
+  unconfirmed ones go first). Secrets are refused.
+- Nothing leaves your machine: `main` is local, and a shared ledger gets only the entries you shared (as
+  `preferences-<you>.md`). Default: nothing shared.
+- Runs use them too: budget rules decide routes ("free-first" picks free/local/subscription routes even if a paid one is
+  listed first; "ask me before paid" stops on a paid route until you pass `--route`), and packs get `LP_USER_PREFS` (a
+  file) and `LP_USER_TECH_LEVEL` in their environment.
+
+## Personal skills, written for you (`logicpacks skill`)
+
+| do | run |
+|---|---|
+| draft a skill from your preferences in one area | `logicpacks skill draft --section style` (-> `write-as-<you>`: style rules + writing don'ts) |
+| draft one from how-to notes | `logicpacks skill draft deploy-api --note how-i-deploy` (code blocks become `scripts/`) |
+| an agent proposes one | MCP `propose_skill` / `logicpacks skill propose <name> --description "Use when ..." --body "..."` |
+| review, edit, confirm, delete | `logicpacks skill ls`, `show <name>`, `edit <name>`, `confirm <name>`, `rm <name>` |
+| install confirmed skills into your agents | `logicpacks skill sync` |
+| a skill with working code -> a pack | `logicpacks skill promote <name> --to ~/packs` then `logicpacks push` |
+
+- Skills live in your main ledger (`skills/<name>/SKILL.md`, standard Agent Skills format); drafts stay proposed until you
+  confirm. `sync` copies confirmed ones to `~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skill` (for agents
+  you have) and `~/.agents/skills`, marks each copy `.lp-managed`, and removes copies of skills you deleted. Folders it did
+  not create are never touched.
+- After 3 new learned preferences in one area, `logicpacks me` suggests drafting (or updating) a skill.
+- Built-in `logicpacks` skill: `sync` (and `logicpacks mcp install <agent> --apply`) also installs one small skill that tells
+  the agent to read your preferences and check for a tested pack before improvising, so you do not have to say "use
+  logicpacks.io" each time. See it: `logicpacks skill show logicpacks`. Remove it for good: `logicpacks skill rm logicpacks`.

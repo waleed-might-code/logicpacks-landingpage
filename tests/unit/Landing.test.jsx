@@ -162,16 +162,16 @@ describe('Trust details', () => {
   it('renders the privacy policy with what we store, what we never store, deletion and the operator', () => {
     const { container } = renderAt('/privacy');
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
-    for (const text of ['Al Jash Trading (Establishment), Abu Dhabi, UAE', 'CN-1030597', 'Office 5, Bani Yas West 4', 'What we store', 'never store or proxy model API keys', 'isolated sandbox user', 'delete your account', 'Effective 1 November 2026']) {
+    for (const text of ['Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994', 'CN-1030597', 'Office 5, Bani Yas West 4', 'What the registry stores', 'Key values, never', 'What stays on your machine', 'logicpacks uninstall', 'Effective 4 December 2026']) {
       expect(container.textContent).toContain(text);
     }
-    expect(container.textContent).not.toMatch(/—|Waleed/);
+    expect(container.textContent).not.toMatch(/—|Waleed|coming soon/i);
   });
 
-  it('renders the terms with the beta disclaimer and UAE law', () => {
+  it('renders the terms with publishing rules, takedown, as-is and UAE law', () => {
     const { container } = renderAt('/terms');
     expect(screen.getByRole('heading', { level: 1, name: 'Terms' })).toBeInTheDocument();
-    for (const text of ['Al Jash Trading (Establishment), Abu Dhabi, UAE', 'CN-1030597', 'Features labelled Beta', 'laws of the United Arab Emirates', 'courts of Abu Dhabi']) {
+    for (const text of ['Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994', 'CN-1030597', 'hidden instructions for agents', 'Review, takedown and revocation', 'provided as they are', 'laws of the United Arab Emirates', 'courts of Abu Dhabi']) {
       expect(container.textContent).toContain(text);
     }
     expect(container.textContent).not.toMatch(/—|Waleed/);

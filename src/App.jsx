@@ -18,6 +18,8 @@ import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
 import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
+import Status from './pages/Status';
+import Changelog from './pages/Changelog';
 
 // Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
 const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/about', '/releases', '/whats-new']);
@@ -38,6 +40,8 @@ const TITLES = {
   '/terms': 'Terms · LogicPacks by TechRealm',
   '/pricing': 'Pricing · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
+  '/status': 'Status · LogicPacks',
+  '/changelog': 'Changelog · LogicPacks',
   '/for-everyone': 'What happens when you say it · LogicPacks',
   '/research': 'Research · LogicPacks by TechRealm',
   '/story': 'Our story · LogicPacks by TechRealm',
@@ -65,6 +69,8 @@ export default function App() {
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/for-everyone') return <ForEveryone />;
+  if (pathname === '/status') return <Status />;
+  if (pathname === '/changelog') return <Changelog />;
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;
   if (pathname === '/docs') return <DocsIndex />;
