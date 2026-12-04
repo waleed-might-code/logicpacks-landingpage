@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-04",
+    "version": "1.0.14",
+    "summary": "consent cannot be steered to the terminal on a desktop Mac; consent entries carry an HMAC"
+  },
+  {
+    "date": "2026-12-04",
     "version": "1.0.13",
     "summary": "setup pages for people, agent steps in the local skill, consent per version, app from Tech-Realm"
   },

@@ -2,7 +2,7 @@ import Email from '../components/Email';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import { CONNECT_AGENT, LIVE, LP_SH, PIPX, SECURITY_CONTACT } from '../release';
 
-// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.13).
+// Plain-language walkthrough for people who are not developers. Every step is what happens today (lp 1.0.14).
 export const STEPS = [
   ['You install it once', `You run one command on your Mac or Linux computer: ${PIPX} (or ${LP_SH}). That puts the logicpacks command (also called lp) in ~/.logicpacks. Then ${CONNECT_AGENT} connects the agent you use (Claude Code, Codex, OpenCode, Cursor or Gemini CLI). In Claude.ai or ChatGPT you add a connector in Settings instead, with no terminal.${LIVE.macApp ? ' On a Mac there is also the LogicPacks app.' : ''} No account, no payment.`],
   ['A small skill tells your agent how', 'Setup puts a short instruction file (a skill called logicpacks) on your own computer. It tells your agent to read how you like things done, check your notes and look for a verified pack before improvising. You can read, edit or delete it; this website does not instruct your agent.'],

@@ -259,9 +259,9 @@ export const TRUST = [
   {
     flag: 'permissions',
     title: 'Only what it declares',
-    promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and its first run needs your yes, enforced by lp. The limit: an agent with full control of your terminal could type the answer itself; the Mac dialog cannot be answered from a shell.',
+    promise: 'A pack can only do what its permissions manifest declares (network, files, keys), and its first run needs your yes, enforced by lp. On a Mac that yes is a click in a system dialog that no setting or environment variable can turn into a prompt an agent could answer, and your OKs are signed with a key from your vault. Limits: a program running as you with full access to your account, including your vault, can forge anything stored on that account; on Linux, a program driving a pseudo-terminal can type the answer.',
     nowTitle: 'Your yes before a first run',
-    now: 'The first run of a pack someone else wrote needs your yes, enforced by lp, not by the agent: a dialog on your Mac, or typing RUN in your terminal. No flag skips it, each new version asks again, and with nobody to ask lp refuses. A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. The limit: an agent with full control of your terminal could type the answer itself; the Mac dialog cannot be answered from a shell.',
+    now: 'The first run of a pack someone else wrote needs your yes, enforced by lp, not by the agent. On a Mac it is a click in a system dialog; no setting or environment variable turns that into a prompt an agent could answer. On Linux or over ssh you type RUN in your terminal. No flag skips it, each new version asks again, with nobody to ask lp refuses, and your OKs are signed with a key from your vault so a hand-written entry does not count. A pack gets only the key names it declares, injected by your local proxy; the agent never sees the values. Limits: a program running as you with full access to your account, including your vault, can forge anything stored on that account; on Linux, a program driving a pseudo-terminal can type the answer.',
   },
   {
     flag: 'setupSigned',

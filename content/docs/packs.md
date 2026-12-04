@@ -285,6 +285,8 @@ agent: on a Mac a system dialog ("Run" / "Don't run", showing what the pack does
 network/side effects); elsewhere a prompt on your terminal where you type RUN. No flag or environment variable skips it.
 With nobody to ask (CI, a headless server) it refuses and tells the agent to have you run `logicpacks pack allow
 <space/pack>` in your own terminal (MCP run_pack returns `needs_user_confirmation` with the exact prompt). Your own packs and folders are never asked about. Each new version asks again;
-`logicpacks pack allow <space/pack> --revoke` makes it ask again. Honest limits: the terminal prompt can be faked by an
-agent that drives a pseudo-terminal (the Mac dialog cannot be answered from a shell), and anything running as you can
-edit `~/.logicpacks/consent.json`.
+`logicpacks pack allow <space/pack> --revoke` makes it ask again. On a desktop Mac only the dialog is used (no environment variable switches it to a terminal prompt, which an agent could
+type into); the terminal prompt is for Linux, Windows and ssh sessions. Each OK is stored with an HMAC keyed from your vault,
+so a hand-written entry in `~/.logicpacks/consent.json` does not count. Honest limit: a program running as you with full
+access to your account (vault included) can forge anything stored on that account, and on Linux/Windows a program driving a
+pseudo-terminal can type the answer.
