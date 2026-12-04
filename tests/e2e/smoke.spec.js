@@ -180,7 +180,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The easiest way to hand over your AI project');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('The shareable domain knowledge layer for AI');
     await page.goto('/learn');
     await expect(page.locator('#keys')).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();

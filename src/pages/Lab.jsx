@@ -13,6 +13,13 @@ export const STEPS = [
   ['Their agent runs it', 'They accept, and their agent (Claude Code, Codex, Cursor and others) can use it. Your keys stay on your machine.', 'logicpacks run --pack my-project'],
 ];
 
+// Plain requests that work today (lp 1.0.14): key shares are use-only, expire and can be revoked.
+export const SAY = [
+  ['Give @sara my Stripe key for 1 day', 'logicpacks share STRIPE_KEY @sara --ttl 1d'],
+  ['Share the calling pack with @jack', 'logicpacks share calling @jack'],
+  ['See who has access', 'logicpacks grants'],
+];
+
 function CopyButton({ text, label }) {
   const [done, setDone] = useState(false);
   return (
@@ -39,10 +46,12 @@ export default function Lab() {
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0f0f0e]" />
         <div className="relative mx-auto w-full max-w-[52rem] px-4 pb-16 pt-28 sm:px-8">
-          <p data-testid="kicker" className={`${mono} text-center text-[10px] text-faint`}>LogicPacks · the shareable domain knowledge layer for AI agents</p>
-          <h1 style={serif} className="mt-6 text-center text-[40px] leading-[1.02] text-ink sm:text-[64px]">
-            The easiest way to hand over your AI project to a friend or co-founder.
+          <h1 style={serif} className="text-center text-[44px] leading-[1.0] text-ink sm:text-[72px]">
+            The shareable domain knowledge layer for AI&nbsp;agents.
           </h1>
+          <p data-testid="subline" style={serif} className="mt-6 text-center text-[20px] italic text-muted sm:text-[26px]">
+            The easiest way to hand over your AI project to a friend or co-founder.
+          </p>
 
           <div className="mx-auto mt-12 max-w-[38rem] space-y-3 text-center text-[17px] leading-relaxed">
             <p data-testid="problem" className="text-muted">Handing over an AI setup means sending keys, docs, scripts and long explanations. It still breaks.</p>
@@ -59,6 +68,17 @@ export default function Lab() {
               </li>
             ))}
           </ol>
+
+          <div data-testid="just-say-it" className="mt-10">
+            <p className={`${mono} text-center text-[10px] text-faint`}>Just say it to your agent</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {SAY.map(([say, cmd]) => (
+                <li key={say} title={cmd} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-muted">
+                  &ldquo;{say}&rdquo; <code className="ml-1 font-mono text-[11px] text-faint">{cmd}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div data-testid="install" className="mx-auto mt-10 flex max-w-[30rem] items-center gap-3 rounded-2xl border border-line bg-[#141413]/90 py-2 pl-5 pr-2">
             <code className="min-w-0 flex-1 font-mono text-[15px] text-ink">{PIPX}</code>
