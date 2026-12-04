@@ -4,7 +4,7 @@ import { CURRENT_VERSION, LINKS, OPEN_SOURCE } from '../site';
 import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, imageLive } from '../release';
-import { COMING, LIVE, LP_PS1, LP_SH, RELEASE_NAME, SPACES, VISIBILITY } from '../release';
+import { COMING, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, UVX, VISIBILITY } from '../release';
 
 // /learn: how LogicPacks works, one or two lines per part. Parts not verified live
 // (src/release.js LIVE) carry "Coming in this release".
@@ -362,6 +362,12 @@ export default function Learn() {
           <div>
             <div className={`${mono} mb-2 text-faint`}>Windows</div>
             <Cmd text={LP_PS1} prompt="PS>" />
+          </div>
+          <div data-testid="pypi">
+            <div className={`${mono} mb-2 text-faint`}>
+              Or from <a href={PYPI_URL} className="underline decoration-line underline-offset-2 hover:text-muted">PyPI</a>
+            </div>
+            <Cmd text={`${PIPX}   # or: ${UVX}`} />
           </div>
         </div>
       </Section>

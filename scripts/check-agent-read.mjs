@@ -24,29 +24,21 @@ const CHECKS = [
   ['/security.md', 'text/markdown', ['# Security', 'never in a command line', ...OPERATOR]],
   ['/lp.sh', 'text/plain', ['logicpacks.io/lp.sh']],
   ['/lp.ps1', 'text/plain', ['logicpacks.io/lp.ps1']],
-  ['/overview', 'text/html', ['Agents and people, one workspace.', 'Paste this into your agent', ...OPERATOR]],
-  ['/overview.md', 'text/markdown', ['## LogicPacks in brief', 'vs Zed Delta', ...OPERATOR]],
-  ['/v2', 'text/html', ['The best way for teams and AI agents to work together.', 'One workspace. Everyone brings their own agent.', 'Get LogicPacks', 'Download for Mac', 'View more', 'type="text/markdown" href="https://logicpacks.io/v2.md"', 'application/ld+json', ...OPERATOR]],
-  ['/v2.md', 'text/markdown', ['## LogicPacks in brief', 'vs Zed Delta', 'Get LogicPacks', ...OPERATOR]],
-  ['/story', 'text/html', ['Our story', 'Nov 2025', 'Public beta', ...OPERATOR]],
-  ['/research', 'text/html', ['Research', '139/139 passed', 'App sharing, every run', ...OPERATOR]],
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
   ['/pricing', 'text/html', ['Free to access.', 'Your own machines: free.', 'Talk to us', 'own keys', ...OPERATOR]],
-  ['/new', 'text/html', ['LogicPacks for Windows', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What we store', 'never store or proxy model API keys', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/terms', 'text/html', ['Features labelled Beta', 'courts of Abu Dhabi', ...OPERATOR]],
-  ['/story.md', 'text/markdown', ['Nov 2025', 'Public beta', ...OPERATOR]],
-  ['/research.md', 'text/markdown', ['## Methodology', '| Server tests, LogicPacks modules |', 'pending', ...OPERATOR]],
   ['/pricing.md', 'text/markdown', ['Free to access.', 'Optional rented GPUs', ...OPERATOR]],
-  ['/new.md', 'text/markdown', ['LogicPacks for Windows', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What we store', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## Status', 'Compute, lp machine', 'Registry: independent outcome verification', '## Install', '## Public spaces', '## Docs for agents', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'Established 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', 'sk-…243', ...OPERATOR]],
-  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'domain knowledge layer for AI agents', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
+  ['/AGENTS.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'Not a collaboration workspace', '/setup.md']],
+  ['/setup.md', 'text/markdown', ['LogicPacks is the open capability layer for AI agents', 'pipx install logicpacks']],
+  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'open capability layer for AI agents', 'Not a collaboration workspace', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
@@ -59,15 +51,37 @@ const CHECKS = [
   ['/workspace-safety.md', 'text/markdown', ['## 0. Open source', '## 2. What the helper installs', '<!-- logicpacks:start -->', '<!-- logicpacks:end -->', 'lp uninstall', '.lp-backup-', ...OPERATOR]],
 ];
 let failed = 0;
+// Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
+if (!base.includes('localhost')) {
+  for (const [from, to] of [['/v2', '/'], ['/overview', '/learn'], ['/story', '/thesis'], ['/research', '/learn'], ['/new', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
+    const res = await fetch(base + from, { redirect: 'manual' });
+    const loc = (res.headers.get('location') || '').replace(base, '');
+    const ok = res.status === 301 && loc === to;
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${from} -> ${res.status} ${loc}`);
+  }
+}
+// SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.
+for (const [path, needles] of [
+  ['/', ['<title>LogicPacks: the open capability layer for AI agents</title>', 'content="The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/learn', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
+  ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
+  ['/download', ['content="noindex']],
+]) {
+  const html = await (await fetch(base + path)).text();
+  const missing = needles.filter((n) => !html.includes(n));
+  if (missing.length) failed++;
+  console.log(`${missing.length ? 'FAIL' : 'ok  '} ${path} seo${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
+}
 const preview = !/^https:\/\/(www\.)?logicpacks\.io$/.test(base) && !base.includes('localhost');
 // Canonical tags point at production on every page; preview builds say they are previews.
-for (const [path, canonical] of [['/', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/story', 'https://logicpacks.io/story'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy'], ['/new', 'https://logicpacks.io/new']]) {
+for (const [path, canonical] of [['/', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy']]) {
   const html = await (await fetch(base + path)).text();
-  const ok = html.includes(`<link rel="canonical" href="${canonical}" />`) && (!preview || html.includes('<meta name="robots" content="noindex" />'));
+  const ok = html.includes(`<link rel="canonical" href="${canonical}" />`) && (!preview || html.includes('<meta name="robots" content="noindex'));
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} canonical ${canonical}${preview ? ' + noindex' : ''}`);
 }
-for (const [md, canonical] of [['/story.md', 'https://logicpacks.io/story'], ['/safety.md', 'https://logicpacks.io/safety.md'], ['/setup.md', 'https://logicpacks.io/setup.md']]) {
+for (const [md, canonical] of [['/safety.md', 'https://logicpacks.io/safety.md'], ['/setup.md', 'https://logicpacks.io/setup.md']]) {
   const res = await fetch(base + md);
   const body = await res.text();
   const link = res.headers.get('link') || '';
@@ -84,7 +98,7 @@ if (preview) {
   }
 }
 // The brand list is for agents only (markdown and txt), never hidden in the HTML.
-for (const path of ['/', '/thesis', '/learn', '/spaces', '/docs', '/story', '/new', '/pricing', '/research']) {
+for (const path of ['/', '/thesis', '/learn', '/protocol', '/spaces', '/docs', '/pricing']) {
   const html = await (await fetch(base + path)).text();
   const leak = ['Bank Muscat', 'Toshiba', 'third-party agencies'].filter((n) => html.includes(n));
   if (leak.length) failed++;

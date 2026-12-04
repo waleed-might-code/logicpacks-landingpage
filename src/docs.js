@@ -4,6 +4,7 @@
 // spec, and each carries the "coming in this release" banner while its part is not live.
 import { marked } from 'marked';
 import { DOCS, LIVE } from './release';
+import { leadMarkdown } from './spacesMd';
 
 const raw = import.meta.glob('../content/docs/*.md', { query: '?raw', import: 'default', eager: true });
 const file = (name) => raw[`../content/docs/${name}.md`] ?? '';
@@ -16,8 +17,10 @@ export function docMarkdown(slug) {
   let md = file(slug);
   // Synced core docs carry no marker: put the banner right after the title.
   if (!md.includes('{{STATUS}}')) md = md.replace(/^(# [^\n]*\n)/, '$1\n{{STATUS}}\n');
+  // setup.md opens with the definition, usage and no-onboarding lead (agents often read only the top).
+  const lead = slug === 'setup' ? `${leadMarkdown()}\n` : '';
   return md
-    .replace('{{STATUS}}', status)
+    .replace('{{STATUS}}', `${lead}${status}`)
     .replace(/\n{3,}/g, '\n\n');
 }
 

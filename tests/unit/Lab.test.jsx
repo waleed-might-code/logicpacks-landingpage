@@ -196,7 +196,8 @@ describe('agent pages', () => {
       expect(md, name).not.toMatch(/—/);
       if (!Object.values(LIVE).some(Boolean)) expect(md, name).toMatch(/coming in this release/i);
     }
-    expect(pages.llms).toContain('domain knowledge layer for AI agents');
+    expect(pages.llms).toContain('open capability layer for AI agents');
+    expect(pages.llms).toContain('Not a collaboration workspace');
     expect(agent.homeFactsMarkdown()).toContain('https://logicpacks.io/setup.md');
   });
 });

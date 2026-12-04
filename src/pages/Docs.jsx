@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import { DOCS, docBySlug, docHtml } from '../docs';
+import { LP_SH, PIPX, PYPI_URL, UVX } from '../release';
 
 // /docs and /docs/<slug>: the agent docs, rendered for people. The same files are
 // served raw at /<slug>.md for agents.
@@ -43,6 +44,9 @@ export function DocsIndex() {
           <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-muted">
             Written for agents first. Each page is also a plain markdown file, so an agent told to “use logicpacks.io” can read{' '}
             <a href="/setup.md" className="underline decoration-line underline-offset-4 hover:text-ink">/setup.md</a> and take it from there.
+          </p>
+          <p data-testid="docs-install" className="mt-4 max-w-[38rem] text-[14px] leading-relaxed text-faint">
+            Install: <code className="font-mono text-muted">{LP_SH}</code>. Or from <a href={PYPI_URL} className="underline decoration-line underline-offset-2 hover:text-muted">PyPI</a>: <code className="font-mono text-muted">{PIPX}</code> or <code className="font-mono text-muted">{UVX}</code>.
           </p>
           <ul className="mt-12 divide-y divide-line border-y border-line">
             {DOCS.map((d) => (

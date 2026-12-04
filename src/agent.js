@@ -39,22 +39,32 @@ import {
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', summary: 'The domain knowledge layer for AI agents: spaces, packs (spec, code, tested outcome), keys nobody sees, team sharing, install.', description: 'LogicPacks by TechRealm: the domain knowledge layer for AI agents. Give your agent capabilities, not just tools. Spaces hold packs (spec, code, outcome checks); keys stay in a local vault and agents use them without seeing them.' },
-  { path: '/thesis', md: '/thesis.md', title: 'Thesis', summary: 'Why LogicPacks exists: an answer is not an outcome. The stack, the north star (verified outcomes), vision and mission.', description: 'LogicPacks thesis: an answer is not an outcome. We turn AI outputs into verified, reproducible, reusable capabilities other agents can inherit and run.' },
-  { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', summary: 'An open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client (coming). Open vs paid.', description: 'Pack Protocol 1.0: an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client. The knowledge is free; compute and enterprise are paid.' },
-  { path: '/learn', md: '/learn.md', title: 'How LogicPacks works', summary: 'Packs, spaces, keys, sharing, revoke, install and the status of each part.', description: 'How LogicPacks works: packs (spec, code, tested outcome), spaces, keys nobody sees, team sharing, revoke, install, and what is live.' },
-  { path: '/spaces', md: '/spaces-list.md', title: 'Public spaces', summary: 'Approved public spaces by category, with their packs.', description: 'LogicPacks public spaces by category: web development, launch, Cloudflare, scraping and automation, integrations. Each space holds packs an agent can use and check.' },
-  { path: '/docs', md: '/docs.md', title: 'Docs', summary: 'Index of the agent docs: setup, spaces, packs, keys, sharing, security.', description: 'LogicPacks docs for agents and people: setup, spaces, packs, keys, sharing and security.' },
-  { path: '/overview', md: '/overview.md', title: 'Workspace app (earlier product)', summary: 'The LogicPacks workspace app: people and their own agents on one shared project, Mac and Windows.', description: 'LogicPacks workspace app by TechRealm: the shared workspace for people and AI agents, Mac and Windows, open source.' },
-  { path: '/v2', md: '/v2.md', title: 'The best way for teams and AI agents to work together', summary: 'The short landing: the film, three lines and how to get LogicPacks on macOS, Windows, Linux or through your agent.', description: 'LogicPacks by TechRealm: the best way for teams and AI agents to work together. One workspace, everyone brings their own agent. Use your own Claude Code or Codex, add your team, and see what every person and agent is doing.' },
-  { path: '/story', md: '/story.md', title: 'Our story', summary: 'Timeline from the first build to today, and what shipped with LogicPacks.', description: 'How LogicPacks was built: developed by TechRealm, operated by Al Jash Trading in Abu Dhabi, from the first build in November 2025 to today.' },
-  { path: '/research', md: '/research.md', title: 'Research', summary: 'Methodology, test suite results, member sandbox checks and app sharing benchmarks.', description: 'LogicPacks by TechRealm: test results, member sandbox checks and app sharing benchmarks, with the method. Only measured numbers.' },
-  { path: '/pricing', md: '/pricing.md', title: 'Pricing', summary: 'Free to access (packs, registry, CLI, sharing). Compute pay as you go (coming). Enterprise: talk to us.', description: 'LogicPacks pricing: free to access, no subscription or platform fee. Paid APIs use your own keys. Compute pay as you go (coming). Enterprise private spaces and governance.' },
-  { path: '/new', md: '/new.md', title: 'What’s new', summary: 'Releases, newest first: the Windows app and every-app sharing (preview).', description: 'What is new in LogicPacks by TechRealm: the Windows app, and sharing the host machine apps (preview).' },
-  { path: '/download', md: '/download.md', title: 'Download', summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
+  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: 'The open capability layer for AI agents: tell your agent "use logicpacks.io to …"; verified, reusable outcomes, free, no sign-up.', description: 'The open capability layer for AI agents. Verified, reusable outcomes your agent can use, free, with no sign-up. Tell your agent "use logicpacks.io to …".' },
+  { path: '/learn', md: '/learn.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
+  { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', og: 'protocol', summary: 'Pack Protocol 1.0, an open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client.', description: 'Pack Protocol 1.0 (Apache-2.0): an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client: Claude Code, Codex, OpenCode, Cursor, Gemini CLI.' },
+  { path: '/thesis', md: '/thesis.md', title: 'Thesis', og: 'thesis', summary: 'Why LogicPacks exists: an answer is not an outcome. The stack, the north star (verified outcomes), vision and mission.', description: 'An answer is not an outcome. Why AI agents need verified, reusable capabilities, and the north star: meaningful outcomes agents can reliably accomplish.' },
+  { path: '/spaces', md: '/spaces-list.md', title: 'Public spaces', og: 'spaces', summary: 'Approved public spaces by category, with their packs.', description: 'LogicPacks public spaces by category: Git repositories of packs your agent can find and run, free, with no sign-up.' },
+  { path: '/docs', md: '/docs.md', title: 'Docs', og: 'docs', summary: 'Index of the agent docs: setup, spaces, packs, keys, sharing, security, MCP, machines.', description: 'LogicPacks docs for agents and people: setup, spaces, packs, keys, sharing, security, Pack Mode over MCP and machines.' },
+  { path: '/pricing', md: '/pricing.md', title: 'Pricing', og: 'pricing', summary: 'Free to access, no sign-up. Your own machines: free. Optional rented GPUs: provider price. Enterprise: talk to us.', description: 'LogicPacks is free to access: no subscription, no credits, no sign-up. Packs run on your own machines; rented GPUs are optional at the provider price.' },
+  { path: '/download', md: '/download.md', title: 'Download the workspace app (earlier product)', noindex: true, summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
   { path: '/privacy', md: '/privacy.md', title: 'Privacy', summary: 'What we store, what we never store, the cloud sandbox and deletion.', description: 'LogicPacks by TechRealm privacy policy: what we store, what we never store, the cloud sandbox and deletion. Operated by Al Jash Trading, Abu Dhabi.' },
   { path: '/terms', md: '/terms.md', title: 'Terms', summary: 'Terms of use, Beta features, liability and governing law.', description: 'LogicPacks by TechRealm terms of use. Operated by Al Jash Trading, Abu Dhabi, under UAE law.' },
 ];
+
+// Old URLs from earlier eras (marketplace, store, workspace app pages) that 301 to the closest current page
+// (written to dist/_redirects by the prerender, ahead of the SPA fallback). No old URL returns 404.
+export const OLD_REDIRECTS = [
+  ['/v2', '/'], ['/v2.md', '/index.md'],
+  ['/overview', '/learn'], ['/overview.md', '/learn.md'],
+  ['/story', '/thesis'], ['/story.md', '/thesis.md'],
+  ['/research', '/learn'], ['/research.md', '/learn.md'],
+  ['/new', '/learn'], ['/new.md', '/learn.md'], ['/whats-new', '/learn'], ['/releases', '/learn'],
+  ['/about', '/learn'], ['/cli', '/docs/setup'], ['/stack', '/learn'],
+  ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
+  ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
+  ['/ventures', '/'], ['/courses', '/learn'],
+];
+
 
 // Preview builds (any Cloudflare Pages branch but main, or LP_PREVIEW=1) say so at the
 // top of llms.txt and about.md and carry noindex; production builds do not.
@@ -276,51 +286,85 @@ ${PAGES.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 `;
 }
 
-export function jsonLd() {
-  const p = PRICING;
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#org`,
-        name: COMPANY.name,
-        legalName: 'AL JASH TRADING',
-        url: COMPANY.website,
-        foundingDate: String(COMPANY.since),
-        identifier: 'CN-1030597',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Office 5, Bani Yas West 4, Bani Yas',
-          addressLocality: 'Abu Dhabi',
-          addressCountry: 'AE',
-        },
-        contactPoint: { '@type': 'ContactPoint', telephone: '+17136322262', contactType: 'customer support' },
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#developer`,
-        name: DEVELOPER.name,
-        url: DEVELOPER.url,
-        description: `${DEVELOPER.name}, ${DEVELOPER.about}.`,
-        sameAs: DEVELOPER.profiles,
-      },
-      {
-        '@type': 'SoftwareApplication',
-        '@id': `${SITE_URL}/#app`,
-        name: 'LogicPacks',
-        url: SITE_URL,
-        description: DESCRIPTION,
-        applicationCategory: 'DeveloperApplication',
-        isAccessibleForFree: true,
-        operatingSystem: 'macOS, Linux, Windows',
-        author: { '@id': `${SITE_URL}/#developer` },
-        creator: { '@id': `${SITE_URL}/#developer` },
-        publisher: { '@id': `${SITE_URL}/#org` },
-        provider: { '@id': `${SITE_URL}/#org` },
-      },
-    ],
-  };
+// FAQ for /learn (FAQPage). Every answer must stay true; same facts as the page.
+export const FAQ = [
+  ['What is LogicPacks?', 'The open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.'],
+  ['How do I use LogicPacks?', `Tell the agent you already use "use logicpacks.io to <task>". It reads ${SITE_URL}/setup.md, installs the small lp CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`],
+  ['Do I need an account, an API key or credits?', 'No. There is no registration, no LogicPacks API key, no credits and no subscription. An @handle is only needed to push, share or review packs.'],
+  ['How is a pack different from a skill or an MCP server?', 'A skill gives an agent know-how, an MCP server gives it tools and compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.'],
+  ['What does it cost?', 'LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys at the provider price; rented GPUs are optional.'],
+  ['Is LogicPacks a collaboration workspace?', 'No. LogicPacks is not a shared workspace or IDE for teams; that describes an earlier, separate product (the LogicPacks workspace app).'],
+  ['Which agents does it work with?', 'Any agent that can run shell commands or speak MCP. Pack Mode is live in Claude Code, Codex and OpenCode, supported in Cursor and Gemini CLI, and a remote connector serves any MCP client with OAuth.'],
+];
+
+export function jsonLd(path = '/') {
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#logicpacks`,
+      name: 'LogicPacks',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+      description: spacesMd.DEFINITION,
+      sameAs: ['https://github.com/Tech-Realm/pack-protocol', 'https://github.com/Tech-Realm', 'https://pypi.org/project/logicpacks/'],
+      parentOrganization: { '@id': `${SITE_URL}/#org` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#org`,
+      name: COMPANY.name,
+      legalName: 'AL JASH TRADING',
+      url: COMPANY.website,
+      foundingDate: String(COMPANY.since),
+      identifier: 'CN-1030597',
+      address: { '@type': 'PostalAddress', streetAddress: 'Office 5, Bani Yas West 4, Bani Yas', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+      contactPoint: { '@type': 'ContactPoint', telephone: '+17136322262', contactType: 'customer support' },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#developer`,
+      name: DEVELOPER.name,
+      url: DEVELOPER.url,
+      description: `${DEVELOPER.name}, ${DEVELOPER.about}.`,
+      sameAs: DEVELOPER.profiles,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'LogicPacks',
+      url: `${SITE_URL}/`,
+      description: spacesMd.DEFINITION,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE_URL}/#logicpacks` },
+      potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/spaces?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'LogicPacks',
+      url: `${SITE_URL}/`,
+      description: spacesMd.DEFINITION,
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'AI agent capabilities',
+      operatingSystem: 'macOS, Linux, Windows',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      installUrl: `${SITE_URL}/setup.md`,
+      downloadUrl: 'https://pypi.org/project/logicpacks/',
+      softwareVersion: '1.0.5',
+      softwareHelp: `${SITE_URL}/docs`,
+      author: { '@id': `${SITE_URL}/#developer` },
+      publisher: { '@id': `${SITE_URL}/#logicpacks` },
+      provider: { '@id': `${SITE_URL}/#org` },
+    },
+  ];
+  if (path === '/learn')
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/learn#faq`,
+      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    });
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 export const safetyMarkdown = spacesMd.safetyMarkdown;
@@ -329,6 +373,7 @@ export const workspaceSafetyMarkdown = () => buildSafety(SERVER_SAFETY);
 // The block at the top of /index.md: everything an agent needs from a single fetch
 // of the homepage, before any truncation. Absolute links, since fetchers drop relative ones.
 export const homeFactsMarkdown = spacesMd.homeFactsMarkdown;
+export const leadMarkdown = spacesMd.leadMarkdown;
 
 // The workspace app brief, at the top of /v2.md and /overview.md.
 export function workspaceFactsMarkdown() {

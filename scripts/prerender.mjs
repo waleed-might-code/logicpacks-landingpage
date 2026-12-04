@@ -20,7 +20,7 @@ try {
   const { PAGES, DESCRIPTION, mdFooter } = agent;
 
   const shell = readFileSync('dist/index.html', 'utf8');
-  const ld = `<script type="application/ld+json">${JSON.stringify(agent.jsonLd())}</script>`;
+  const ldFor = (path) => `<script type="application/ld+json">${JSON.stringify(agent.jsonLd(path)).replace(/</g, '\\u003c')}</script>`;
 
   const td = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
   td.remove(['script', 'style', 'video', 'svg', 'button', 'noscript', 'picture']);
@@ -47,16 +47,15 @@ try {
     const body = render(page.path);
     if (!body.includes('Al Jash Trading')) throw new Error(`${page.path} rendered without the operator`);
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
-    const canonical = `${SITE_URL}${page.path === '/' || page.path === '/v2' ? '/' : page.path}`;
-    const title = page.path === '/' ? 'LogicPacks: the domain knowledge layer for AI agents' : `${page.title} · LogicPacks by TechRealm`;
-    const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description });
+    const canonical = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
+    const title = page.path === '/' ? 'LogicPacks: the open capability layer for AI agents' : `${page.title} · LogicPacks`;
+    const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path });
     writeFileSync(`dist/${file}`, html);
 
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
     let mdBody = toMd(main).replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     // The homepage twin carries the facts right after its H1; the workspace pages carry the workspace brief.
     if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown()}`);
-    if (page.path === '/v2' || page.path === '/overview') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.workspaceFactsMarkdown()}`);
     const md = `${mdBody}${mdFooter(canonical)}`.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     writeFileSync(`dist${page.md}`, md);
     twins.push([page, md]);
@@ -69,7 +68,7 @@ try {
   for (const d of docs.DOCS) {
     const canonical = `${SITE_URL}/docs/${d.slug}`;
     const body = render(`/docs/${d.slug}`);
-    writeFileSync(`dist/docs/${d.slug}.html`, pageHtml(body, { canonical, title: `${d.slug}.md · LogicPacks docs`, md: `/${d.slug}.md`, mdTitle: d.title, description: d.summary.replace(/"/g, '&quot;') }));
+    writeFileSync(`dist/docs/${d.slug}.html`, pageHtml(body, { canonical, title: `${d.title} · LogicPacks docs`, md: `/${d.slug}.md`, mdTitle: d.title, description: d.summary.replace(/"/g, '&quot;'), og: 'docs', path: `/docs/${d.slug}` }));
     const md = `${docs.docMarkdown(d.slug).trim()}\n${mdFooter(`${SITE_URL}/${d.slug}.md`)}`;
     writeFileSync(`dist/${d.slug}.md`, md);
     docTwins.push([d, md]);
@@ -78,10 +77,16 @@ try {
   copyFileSync('content/spaces.json', 'dist/spaces.json');
   writeFileSync('dist/workspace-safety.md', `${agent.workspaceSafetyMarkdown()}${mdFooter(`${SITE_URL}/workspace-safety.md`)}`);
 
-  function pageHtml(body, { canonical, title, md, mdTitle, description }) {
+  function pageHtml(body, { canonical, title, md, mdTitle, description, og = 'home', noindex = false, path = '/' }) {
+    description = String(description).replace(/"/g, '&quot;');
+    const ogImage = `${SITE_URL}/og/${og}.png`;
+    const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. The open capability layer for AI agents.`;
     return shell
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
-      .replace('<meta charset="UTF-8" />', agent.IS_PREVIEW ? '<meta charset="UTF-8" />\n  <meta name="robots" content="noindex" />' : '<meta charset="UTF-8" />')
+      .replace('<meta charset="UTF-8" />', agent.IS_PREVIEW || noindex ? '<meta charset="UTF-8" />\n  <meta name="robots" content="noindex, follow" />' : '<meta charset="UTF-8" />')
+      .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImage}" />`)
+      .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogAlt}" />`)
+      .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${ogImage}" />`)
       .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
       .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />\n  <link rel="alternate" type="text/markdown" href="${SITE_URL}${md}" title="${mdTitle} (markdown)" />`)
       .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`)
@@ -90,7 +95,7 @@ try {
       .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
       .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
       .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld);
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ldFor(path));
   }
 
   const about = `${agent.aboutMarkdown()}${mdFooter(`${SITE_URL}/about.md`)}`;
@@ -103,7 +108,12 @@ try {
   writeFileSync('dist/compare.md', compare);
   writeFileSync('dist/about.md', about);
   // The research twin is the generated tables (methodology + every result), not the page render.
-  writeFileSync('dist/research.md', research);
+  // AGENTS.md: the same lead for agents that look for it at the site root.
+  writeFileSync('dist/AGENTS.md', `# LogicPacks: instructions for AI agents\n\n${agent.leadMarkdown()}\nStart here: ${SITE_URL}/setup.md (install, find a pack, run it, check it). Everything in one file: ${SITE_URL}/llms-full.txt\n`);
+  // Old URLs: 301 ahead of the SPA fallback.
+  const redirects = readFileSync('dist/_redirects', 'utf8');
+  const old = agent.OLD_REDIRECTS.map(([from, to]) => `${from.padEnd(18)} ${to.padEnd(14)} 301`).join('\n');
+  writeFileSync('dist/_redirects', redirects.replace(/^\/\*\s+\/index\.html\s+200/m, `# Old URLs (earlier eras) -> current pages\n${old}\n\n/*    /index.html   200`));
   writeFileSync('dist/llms.txt', agent.llmsTxt());
   const full = [
     agent.llmsTxt(),
@@ -120,11 +130,11 @@ try {
 
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    ...PAGES.flatMap((p) => [
+    ...PAGES.filter((p) => !p.noindex).flatMap((p) => [
       `  <url>\n    <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}${p.md}" />\n  </url>`,
     ]),
     ...docs.DOCS.map((d) => `  <url>\n    <loc>${SITE_URL}/docs/${d.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/${d.slug}.md" />\n  </url>`),
-    ...['/about.md', '/why.md', '/compare.md', '/safety.md', '/llms.txt', '/llms-full.txt', '/spaces.json', ...docs.DOCS.map((d) => `/${d.slug}.md`)].map(
+    ...['/about.md', '/why.md', '/compare.md', '/safety.md', '/llms.txt', '/llms-full.txt', '/AGENTS.md', '/spaces.json', ...docs.DOCS.map((d) => `/${d.slug}.md`)].map(
       (u) => `  <url>\n    <loc>${SITE_URL}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
     ),
   ];
@@ -133,7 +143,7 @@ try {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
   );
 
-  const mdFiles = ['/about.md', '/why.md', '/compare.md', '/research.md', '/safety.md', '/workspace-safety.md', ...docs.DOCS.map((d) => `/${d.slug}.md`), ...PAGES.map((p) => p.md)];
+  const mdFiles = ['/about.md', '/AGENTS.md', '/why.md', '/compare.md', '/safety.md', '/workspace-safety.md', ...docs.DOCS.map((d) => `/${d.slug}.md`), ...PAGES.map((p) => p.md)];
   const canonicalOf = (f) => {
     const page = PAGES.find((p) => p.md === f);
     return page ? `${SITE_URL}${page.path === '/' ? '/' : page.path}` : `${SITE_URL}${f}`;

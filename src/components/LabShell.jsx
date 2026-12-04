@@ -94,6 +94,8 @@ export default function LabShell({ children, bare = false }) {
           <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Outcomes over outputs.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
+            <a href="https://pypi.org/project/logicpacks/" className="hidden hover:text-ink sm:inline">PyPI</a>
+            <a href="https://github.com/Tech-Realm/pack-protocol" className="hidden hover:text-ink sm:inline">Pack Protocol</a>
             <a href="/llms.txt" className="hover:text-ink">For agents</a>
             <Link to="/overview" className="hidden hover:text-ink sm:inline">Workspace app</Link>
             <a href={OPEN_SOURCE.repo} className="hidden hover:text-ink sm:inline">Open source</a>

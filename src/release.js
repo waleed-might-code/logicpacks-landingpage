@@ -151,6 +151,10 @@ export const SITE = 'https://logicpacks.io';
 export const API_URL = 'https://api.logicpacks.io';
 export const LP_SH = `curl -fsSL ${SITE}/lp.sh | sh`;
 export const LP_PS1 = `irm ${SITE}/lp.ps1 | iex`;
+// Alternative install from PyPI (logicpacks 1.0.5, verified 2026-12-04: uvx logicpacks --version -> lp 1.0.5). lp.sh stays primary.
+export const PYPI_URL = 'https://pypi.org/project/logicpacks/';
+export const PIPX = 'pipx install logicpacks';
+export const UVX = 'uvx logicpacks';
 
 // What a user types into any agent. The agent reads setup.md and does the rest.
 export const TELL_AGENT = 'use logicpacks.io to';

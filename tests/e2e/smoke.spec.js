@@ -117,12 +117,9 @@ test.describe('LogicPacks landing: smoke', () => {
     ['/', '/index.md', 'use logicpacks.io to'],
     ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
-    ['/overview', '/overview.md', 'Agents and people, one workspace.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
-    ['/story', '/story.md', 'Public beta'],
-    ['/research', '/research.md', '139/139 passed'],
     ['/pricing', '/pricing.md', 'Free to access.'],
-    ['/new', '/new.md', 'LogicPacks for Windows'],
+    ['/protocol', '/protocol.md', 'Pack Protocol'],
   ]) {
     test(`${path} reads without JavaScript and has a markdown twin`, async ({ request, browser }) => {
       const html = await (await request.get(path)).text();
