@@ -16,6 +16,7 @@ export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
 
 export const REAL_LIVE = {
   macApp: true, // verified 2026-12-04: cask tech-realm/tap/logicpacks (public, homepage logicpacks.io) -> downloads.logicpacks.io/app/LogicPacks-2.0.3.dmg, SHA-256 matches the cask, notarized Developer ID (spctl accepted)
+  teamHandover: false, // agent-tooling/team-handover pack (repo invites via gh, per-person key usage, team progress): draft L0 spec only on 2026-12-04, not published; flip when it is pushed public and I verify it
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill

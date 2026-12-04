@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Outcomes from '../components/Outcomes';
 import LabShell, { mono, serif } from '../components/LabShell';
-import { PIPX } from '../release';
+import { LIVE, PIPX } from '../release';
 import HeroField from '../components/HeroField';
 
 // logicpacks.io home (Waleed, 2026-12-04): problem, fix, 3 steps, real outcomes, badge. Short and plain.
@@ -16,8 +16,14 @@ export const STEPS = [
 // Plain requests that work today (lp 1.0.14): key shares are use-only, expire and can be revoked.
 export const SAY = [
   ['Give @sara my Stripe key for 1 day', 'logicpacks share STRIPE_KEY @sara --ttl 1d'],
+  ['Give my developers temporary keys for today', 'logicpacks share OPENAI_KEY @dev --ttl 1d'],
   ['Share the calling pack with @jack', 'logicpacks share calling @jack'],
   ['See who has access', 'logicpacks grants'],
+];
+// With the team-handover pack (lp + gh). Shown once that pack is live; the row stays at 6.
+export const SAY_TEAM = [
+  ['Add @shivam to the repo', 'team-handover pack'],
+  ['Catch me up on what the team pushed', 'team-handover pack'],
 ];
 
 function CopyButton({ text, label }) {
@@ -72,7 +78,7 @@ export default function Lab() {
           <div data-testid="just-say-it" className="mt-10">
             <p className={`${mono} text-center text-[10px] text-faint`}>Just say it to your agent</p>
             <ul className="mt-3 flex flex-wrap justify-center gap-2">
-              {SAY.map(([say, cmd]) => (
+              {[...SAY, ...(LIVE.teamHandover ? SAY_TEAM : [])].map(([say, cmd]) => (
                 <li key={say} title={cmd} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-muted">
                   &ldquo;{say}&rdquo; <code className="ml-1 font-mono text-[11px] text-faint">{cmd}</code>
                 </li>
