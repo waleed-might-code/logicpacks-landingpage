@@ -240,7 +240,7 @@ export default function Learn() {
           </table>
         </div>
 
-        <h3 style={serif} className="mt-16 text-[28px] text-ink sm:text-[34px]">Example: {EXAMPLE.task.toLowerCase()}.</h3>
+        <h3 style={serif} className="mt-16 text-[28px] text-ink sm:text-[34px]">Example: {EXAMPLE.task}.</h3>
         <div data-testid="example" className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
           <dl className="bg-[#0f0f0e] p-5">
             {EXAMPLE.parts.map(([k, v]) => (

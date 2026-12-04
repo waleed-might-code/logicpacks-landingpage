@@ -76,7 +76,7 @@ export const SKILL_MCP_PACK = [
 // Worked example. The pack column is our splat-capture-to-web-viewer pack (checks passed 3/3 on 2026-12-04,
 // one video; in our spaces, not yet in the public registry).
 export const EXAMPLE = {
-  task: 'Reconstruct a 3D scene from video',
+  task: 'reconstruct a 3D scene from video',
   parts: [
     ['A skill', 'How to shoot and which steps to run'],
     ['An MCP server', 'A tool to call, if one exists for the step'],
