@@ -31,7 +31,7 @@ env:                           # key NAMES only, never values
     provider: openai           # optional
 ```
 
-`public-approved` in a file is only a request: the registry lists a space publicly only after review.
+`public-approved` in a file is only a request: the registry lists a space publicly only after a secret scan and lint.
 
 ## Pack layout
 

@@ -91,7 +91,7 @@ export const SKILL_MCP_PACK = [
   ['Isolated runs', 'Depends on host', 'Tool-dependent', '✓ (logicpacks machine)'],
   ['Defined outcome', 'Optional', 'Tool-dependent', '✓ (spec goal)'],
   ['Outcome verification', 'Optional', 'Tool-dependent', '✓ (checks, L1 to L2)'],
-  ['Human verification', 'Optional', 'Tool-dependent', 'Core principle (L3 reviews)'],
+  ['Human verification', 'Optional', 'Tool-dependent', 'L3 only with a signed approval'],
   ['Knows your preferences', 'No', 'No', '✓ (your ledger)', 'preferences'],
 ];
 // "Your agent, your way": packs say what to do; your ledger says how YOU want it done.
@@ -238,9 +238,9 @@ export const TRUST = [
   {
     flag: 'trustListing',
     title: 'Verified by LogicPacks',
-    promise: 'Only packs tested by LogicPacks in our own sandbox and approved by a TechRealm reviewer are listed. L3 counts only approvals by a reviewer on the LogicPacks team list, confirmed with the one passkey pinned for that reviewer.',
-    nowTitle: 'Reviewed before it is listed',
-    now: 'A space is public only after our review. Levels L0 to L4 show how far each pack is proven, with its evidence. L3 (human-verified) counts only approvals by a reviewer on the LogicPacks team list, confirmed with the one passkey pinned for that reviewer (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
+    promise: 'Public packs are scanned for secrets and show only the level their automated checks earned, with the evidence. L3 counts only a signed approval by a reviewer on the LogicPacks team list, confirmed with their passkey; no pack is called human-checked without one.',
+    nowTitle: 'Honest levels, with evidence',
+    now: 'A space is public only after a secret scan and lint pass. Levels L0 to L4 show how far each pack is proven, with its evidence; today the public packs sit at their machine level (L1 executed, L2 checks passed 3 of 3 runs). L3 (human-verified) needs a signed approval by a reviewer on the LogicPacks team list (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
   },
   {
     flag: 'signedPacks',

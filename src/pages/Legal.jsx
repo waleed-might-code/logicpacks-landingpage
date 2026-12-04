@@ -143,7 +143,7 @@ export function Terms() {
       </Part>
       <Part title="Review, takedown and revocation">
         <p>
-          Public spaces are listed only after our review. We may remove or unlist a pack or space, and suspend a @handle, that breaks these terms
+          Public spaces are listed only after a secret scan and lint. We may remove or unlist a pack or space, and suspend a @handle, that breaks these terms
           or puts people at risk. Report a problem to <Email address="security@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" />.
           You can revoke any key or access you shared at any time.
         </p>
