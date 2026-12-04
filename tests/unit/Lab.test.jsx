@@ -93,18 +93,18 @@ describe('/thesis', () => {
 
 describe('/protocol', () => {
   it('names the protocol and its five verbs, lists MCP clients as coming until verified, never claims partnerships', async () => {
-    const { MCP_CLIENTS } = await import('../../src/release');
+    const { MCP_CLIENTS, MCP_STATUS } = await import('../../src/release');
     const { container } = renderAt('/protocol');
     expect(screen.getByRole('heading', { level: 1, name: 'An open protocol for agent capabilities.' })).toBeInTheDocument();
     expect(screen.getByTestId('verbs')).toHaveTextContent('Discover·Execute·Create·Share·Verify');
     const rows = within(screen.getByTestId('mcp-clients')).getAllByRole('listitem');
     expect(rows).toHaveLength(MCP_CLIENTS.length);
-    MCP_CLIENTS.forEach((c, i) => expect(rows[i]).toHaveTextContent(c.live ? 'Live' : 'Coming in this release'));
+    MCP_CLIENTS.forEach((c, i) => expect(rows[i]).toHaveTextContent(MCP_STATUS[c.status]));
     expect(within(screen.getByTestId('open-paid')).getAllByRole('term')).toHaveLength(7);
     expect(container.textContent).toContain('Knowledge figured out in one AI ecosystem becomes useful in all of them.');
     expect(container.textContent).toContain('A shared capability layer for the whole AI ecosystem.');
     expect(container.textContent).not.toMatch(/partner|integrated with/i);
-    expect(container.querySelector('a[href*="pack-protocol"]')).toBeNull();
+    expect(container.querySelector('a[href="https://github.com/Tech-Realm/pack-protocol"]')).not.toBeNull();
   });
   it('/thesis links to /protocol', () => {
     renderAt('/thesis');

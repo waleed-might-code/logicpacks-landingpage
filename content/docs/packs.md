@@ -151,21 +151,46 @@ Every pack version has a level. lp computes it; a `verification:` value written 
 | level | name | how a pack gets it |
 |---|---|---|
 | L0 | catalogued | listed, never run |
-| L1 | executed | `lp pack check` ran, but not every check passed |
-| L2 | test-verified | `lp pack check` passed all its independent checks (`outcome/checks.yaml`) |
-| L3 | human-verified | L2 plus at least one signed `approve` from someone other than the author, with real notes |
+| L1 | executed | checks ran, but did not yet pass 3 of 3 runs in a row (or some failed) |
+| L2 | test-verified | every check in `outcome/checks.yaml` passed **3 of 3 runs in a row** |
+| L3 | human-verified | L2 plus a signed `approve` of this exact evidence by a human who did not write the pack, with real notes |
 | L4 | reproducible | L3 plus passing runs on at least 3 different inputs and 2 different environments |
 
-- `lp pack check` records each run in `outcome/results.json`: pass/fail, route, compute seconds, environment fingerprint
+- `lp push` runs the checks up to 3 times (stopping at the first failure); `lp pack check --runs 3` does the same by hand.
+  Each run is recorded in `outcome/results.json`: pass/fail, route, compute seconds, environment fingerprint
   (OS, CPU, Python, machine), inputs fingerprint (`--input NAME=value`, passed as `LP_IN_NAME`), plus history.
-- `lp review queue` lists packs at L2 waiting for a person. `lp review <space>/<pack>@<version> --verdict approve|reject|needs-work
-  --notes "<what you checked and what you saw>" [--evidence <file or URL>]` writes a signed `outcome/reviews/<ver>-<handle>-<time>.yaml`
-  and sends it to the registry. Notes need 30+ characters and 5+ different words; `approve` needs passing checks for that version.
-  The author's own approval is saved but does not count.
-- Registry stats (`GET https://api.logicpacks.io/v1/stats`): `packs` (coverage), `unique_outcomes` (distinct `outcome_id`;
-  a pack without one counts alone), `levels` (packs per level), `unique_outcomes_by_level`, and the public headline
-  `headline.verified_outcomes_L2plus` with `headline.human_verified_L3plus` next to it. L3 in stats needs a registry-recorded
-  approve by someone other than the space owner.
+- **Who wrote it.** `authored_by: agent:<name>` in pack.yaml (or `lp push --authored-by agent:<name>`, or `LP_AUTHORED_BY`)
+  says an AI agent wrote the pack. The space owner (e.g. `@waleed`) still owns it. The no-self-review rule is about the
+  human who wrote the content: for an agent-written pack, the owner's own review counts as human verification. A human
+  author's own approval never counts. Stats show how many L3 outcomes were approved only by their owner.
+- **Evidence hash.** A review signs `evidence_hash`: the SHA-256 of what was judged (spec, code, checks, fixtures, evidence
+  files, pack.yaml minus computed fields). Re-running checks does not change it. Changing the pack does, and its L3 drops
+  back to L2 until someone reviews the new evidence.
+- **One at a time:** `lp review queue` lists packs at L2 waiting for a person (with `authored_by` and `evidence_hash` in
+  `--json`). `lp review <space>/<pack>@<version> --verdict approve|reject|needs-work --notes "<what you checked and what you saw>"
+  [--evidence <file or URL>]` writes a signed `outcome/reviews/<ver>-<handle>-<time>.yaml` and sends it to the registry.
+  Notes need 30+ characters and 5+ different words; `approve` needs passing checks for that version. A review run without a
+  terminal (an agent, or the MCP `review_pack` tool) is saved as `kind: agent` and never counts as human verification.
+- **Many at once (evidence grid):** `lp review apply decisions.json` records one signed review per pack in `grid` mode and
+  sends them in one call (`POST /v1/reviews/batch`). It asks you to type `APPROVE <n>` at your terminal, so an agent
+  cannot record a human review on its own.
+
+  ```json
+  {"mode": "grid", "notes": "Shared note used when a row has none (30+ chars, what you checked)",
+   "decisions": [{"pack": "space/pack@0.1.0", "verdict": "approve", "evidence_hash": "sha256:..."},
+                 {"pack": "space/other@0.2.0", "verdict": "reject", "evidence_hash": "sha256:...",
+                  "notes": "Reasons the owner can act on (required for reject / needs-work)"}]}
+  ```
+
+  A row whose evidence hash no longer matches the pack is skipped ("review it again"). A rejected pack stays at L2, and
+  its owner sees the reasons with `lp review list <space/pack>`.
+- **One source of truth.** The registry reports the same level everywhere (space reads, search, stats). It takes the
+  pack's claimed level and caps it by what it can check: 3 recorded OK runs for L2, and a recorded human approve of the
+  published version and evidence hash for L3. Reviews of a version or evidence that is not published are refused (409).
+- Registry stats (`GET https://api.logicpacks.io/v1/stats`) count **public-approved packs only** (`scope=all` is admin-only):
+  `packs` (coverage), `unique_outcomes` (distinct `outcome_id`; a pack without one counts alone), `levels`,
+  `unique_outcomes_by_level`, the headline `headline.verified_outcomes_L2plus` with `headline.human_verified_L3plus`,
+  `human_review_modes` (`single` vs `grid`) and `owner_reviewed_L3plus`.
 
 ## Evidence
 
@@ -179,6 +204,7 @@ inputs: [store URL, product, test card]
 tools: [playwright]
 compute: laptop, ~2 min
 domain_knowledge: Shopify checkout flow; COD vs card
+authored_by: agent:content         # or human:@handle; default: you
 verification: L2                     # computed by lp; ignored if written
 evidence: outcome/fixtures/order-1234.png
 reliability: computed                # ok/total from run history (outcome/results.json)

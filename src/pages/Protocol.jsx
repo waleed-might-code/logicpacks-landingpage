@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
-import { COMING, MCP_CLIENTS, PROTOCOL } from '../release';
+import { COMING, MCP_CLIENTS, MCP_STATUS, PROTOCOL } from '../release';
 
 // /protocol: Pack Protocol 1.0 and Pack Mode for any MCP client. No partnerships implied:
 // "works with any MCP client". Client lines are live only once verified (release.js).
@@ -51,7 +51,8 @@ export default function Protocol() {
               <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline">
                 <span className="text-[15px] text-ink">{c.name}<span className="sr-only">: </span></span>
                 <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-muted">{c.add}</code>
-                <span className={`${mono} text-[10px] ${c.live ? 'text-ink' : 'text-faint'}`}><span className="sr-only"> · </span>{c.live ? 'Live' : COMING}</span>
+                <span className={`${mono} text-[10px] ${c.status === 'live' ? 'text-ink' : 'text-faint'}`}><span className="sr-only"> · </span>{MCP_STATUS[c.status]}</span>
+                {c.note && <span className="text-[12px] text-faint sm:col-span-3">{c.note}</span>}
               </li>
             ))}
           </ul>

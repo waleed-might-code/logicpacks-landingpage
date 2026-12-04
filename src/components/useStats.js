@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { STATIC_STATS, fetchLiveStats } from '../stats';
+import { fetchLiveStats } from '../stats';
 
+// Live registry stats only (public-approved packs). No static fallback: old or private numbers are never shown.
 export default function useStats() {
-  const [stats, setStats] = useState(STATIC_STATS);
+  const [stats, setStats] = useState(null);
   useEffect(() => {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 5000);

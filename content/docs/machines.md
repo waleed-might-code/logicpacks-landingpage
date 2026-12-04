@@ -122,10 +122,16 @@ Measured: tunnel registered and the hostname answered with the Cloudflare Access
   person to edit by hand.
 - EULA: one end user per machine; the machine is single-use and destroyed after the task; the install is never snapshotted,
   committed to an image or copied elsewhere.
-- **Status (2026-12-04): blocked on the download.** Blackmagic's registration API now answers 403 "Must register" to scripted
-  requests (it worked in October through the browser form). Until that is solved, the person who will use the seat downloads
-  `DaVinci_Resolve_<ver>_Linux.zip` from blackmagicdesign.com and the image installs that file when it is placed in
-  `/work/resolve/` before setup.
+- **Install (2026-12-04): bring your own zip.** Blackmagic's registration API answers 403 "Must register" to scripted
+  requests, so the person who will use the seat downloads `DaVinci_Resolve_<ver>_Linux.zip` (free, not Studio) from
+  blackmagicdesign.com and runs:
+
+  ```bash
+  lp machine setup davinci --zip ~/Downloads/DaVinci_Resolve_21.2.1_Linux.zip --gpu any --max-price 0.30 --max-hours 2
+  lp machine setup <id> --zip ~/Downloads/DaVinci_Resolve_21.2.1_Linux.zip     # re-run setup on a live machine
+  ```
+
+  The zip is streamed over ssh (no copy in memory, no mirror) and dies with the machine.
 
 ## Real runs (2026-12-03/04)
 

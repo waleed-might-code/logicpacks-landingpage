@@ -262,6 +262,13 @@ export default function Learn() {
 
       <Section id="outcomes" n="09" label="Verified outcomes" title={verified != null ? `${verified.toLocaleString('en-US')} verified.` : 'Verified, not listed.'}>
         <p data-testid="verified-definition" className="text-[17px] text-muted">{VERIFIED_DEFINITION}</p>
+        {stats?.rules && (
+          <dl data-testid="rules" className="mt-4 space-y-1 text-[14px] text-muted">
+            {Object.entries(stats.rules).map(([k, v]) => (
+              <div key={k} className="flex gap-3"><dt className={`${mono} w-14 shrink-0 pt-0.5 text-[10px] text-faint`}>{k}</dt><dd>{String(v)}</dd></div>
+            ))}
+          </dl>
+        )}
         <ol data-testid="levels" className="mt-8 grid grid-cols-5 gap-px overflow-hidden rounded-2xl border border-line bg-line text-center">
           {LEVELS.map(([l, t]) => (
             <li key={l} className={`min-w-0 px-1.5 py-3 sm:p-4 ${l >= 'L2' ? 'bg-[#1a1a19]' : 'bg-[#0f0f0e]'}`}>

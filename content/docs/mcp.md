@@ -47,4 +47,26 @@ Tools that aren't read-only say what they do in their description (for example "
 - Streamable HTTP: `lp mcp --http [--port 7490] [--host 127.0.0.1] [--token-file FILE]`; send JSON-RPC as `POST /mcp`,
   health check at `GET /health`. With a token, every request needs `Authorization: Bearer <token>`. lp refuses to listen on
   anything other than localhost without a token.
-- Remote connector for ChatGPT / Claude.ai (`mcp.logicpacks.io`): not live yet. It needs OAuth sign-in, which is not built.
+- Remote connector: `https://mcp.logicpacks.io/mcp` (below).
+
+## Remote connector (ChatGPT, Claude.ai, any MCP client with OAuth)
+
+Add `https://mcp.logicpacks.io/mcp` as a custom connector (Claude.ai: Settings > Connectors > Add custom connector;
+ChatGPT: Settings > Connectors > Create, developer mode). The client discovers sign-in by itself:
+
+- `POST /mcp` without a token answers 401 with `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"`.
+- `/.well-known/oauth-protected-resource` (RFC 9728) names the authorization server; `/.well-known/oauth-authorization-server`
+  (RFC 8414) lists `/authorize`, `/token`, `/register`, `/revoke`.
+- Dynamic client registration (RFC 7591), authorization code with PKCE S256 (required), `resource` binding (RFC 8707),
+  rotating refresh tokens (reuse revokes the whole sign-in), revocation (RFC 7009). Access tokens last 1 hour.
+
+Sign-in page: type your @handle. A new handle is created for you right away. For a handle that already exists, the page
+shows a code; approve it on a computer where you use LogicPacks: `logicpacks device approve <code>`. The page continues by
+itself. Nobody can sign in as you by typing your handle.
+
+Remote tools: `search_packs`, `get_pack`, `my_packs`, `list_invites`, `accept_invite`, `reject_invite`, `share`. Packs
+are not run on the server: keys stay on your computer. `get_pack` returns `how_to_run` (install `logicpacks`, then run).
+To let an agent run packs, use the local `lp mcp` above.
+
+The server keeps a per-connector signing key, encrypted at rest; tokens are stored only as SHA-256 hashes. Arguments that
+look like a secret are refused.

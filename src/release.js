@@ -92,18 +92,21 @@ export const EXAMPLE = {
 };
 
 // Pack Protocol 1.0. The spec repo is linked only once it exists (null until then).
-export const PROTOCOL = { version: '1.0', repo: null, license: 'Apache-2.0', verbs: ['Discover', 'Execute', 'Create', 'Share', 'Verify'] };
+export const PROTOCOL = { version: '1.0', repo: 'https://github.com/Tech-Realm/pack-protocol', license: 'Apache-2.0', verbs: ['Discover', 'Execute', 'Create', 'Share', 'Verify'] };
 
 // Pack Mode over MCP: one line per client. Each is live only once the core build verifies that client
-// (lp mcp shipped in core 48e5c9a; Claude Code, Codex, OpenCode verified). Works with any MCP client; no partnership implied.
+// (lp 1.0.5: remote connector verified 2026-12-04: OAuth metadata + 401 challenge; local Claude Code/Codex/OpenCode end to end). Works with any MCP client; no partnership implied.
+// status: live (verified end to end) | supported (config verified, no full model run) | beta | coming.
 export const MCP_CLIENTS = [
-  { id: 'claude-code', name: 'Claude Code', add: 'logicpacks mcp install claude --apply', live: true },
-  { id: 'codex', name: 'Codex', add: 'logicpacks mcp install codex --apply', live: true },
-  { id: 'opencode', name: 'OpenCode', add: 'logicpacks mcp install opencode --apply', live: true },
-  { id: 'cursor', name: 'Cursor', add: 'logicpacks mcp install cursor --apply', live: false },
-  { id: 'gemini', name: 'Gemini CLI', add: 'logicpacks mcp install gemini --apply', live: false },
-  { id: 'remote', name: 'Claude.ai and ChatGPT (hosted connector)', add: 'mcp.logicpacks.io', live: false },
+  { id: 'claude-code', name: 'Claude Code', add: 'logicpacks mcp install claude --apply', status: 'live' },
+  { id: 'codex', name: 'Codex', add: 'logicpacks mcp install codex --apply', status: 'live' },
+  { id: 'opencode', name: 'OpenCode', add: 'logicpacks mcp install opencode --apply', status: 'live' },
+  { id: 'cursor', name: 'Cursor', add: 'logicpacks mcp install cursor --apply', status: 'supported' },
+  { id: 'gemini', name: 'Gemini CLI', add: 'logicpacks mcp install gemini --apply', status: 'supported' },
+  { id: 'remote', name: 'Remote connector (any MCP client with OAuth)', add: 'https://mcp.logicpacks.io/mcp', status: 'live', note: 'Find, inspect and share packs; running stays local.' },
+  { id: 'apps', name: 'Claude.ai and ChatGPT', add: 'add https://mcp.logicpacks.io/mcp as a custom connector', status: 'beta' },
 ];
+export const MCP_STATUS = { live: 'Live', supported: 'Supported', beta: 'Beta', coming: 'Coming in this release' };
 
 // "No registry combines all of these at scale." Each item is live or coming per LIVE.
 export const REGISTRY_CHECKLIST = [
