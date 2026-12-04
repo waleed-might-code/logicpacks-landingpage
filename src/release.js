@@ -37,15 +37,15 @@ export const NO_ONBOARDING = [
   ['No separate app', 'Your agent installs the small lp CLI itself and works in the chat you already use. You install nothing by hand.'],
 ];
 
-// "Where others fit": what each is for, in its own words (official home pages, checked 2026-12-04).
+// "Where others fit": `own` is a VERBATIM quote from each official home page (title/description), checked 2026-12-04.
 export const OTHERS_FIT = {
   checked: '2026-12-04',
   rows: [
     { name: 'Skills.sh', fit: 'Skills', own: 'The Agent Skills Directory', src: 'https://skills.sh' },
-    { name: 'GitHub', fit: 'Code', own: 'Developer platform where developers build software', src: 'https://github.com' },
-    { name: 'Hugging Face', fit: 'Models and datasets', own: 'Open source and open science for AI', src: 'https://huggingface.co' },
-    { name: 'Smithery', fit: 'Tool discovery', own: 'Discover MCP servers that connect agents to tools and services', src: 'https://smithery.ai' },
-    { name: 'Composio', fit: 'Integrations', own: 'Tools across 2,000+ apps', src: 'https://composio.dev' },
+    { name: 'GitHub', fit: 'Code', own: 'AI-powered developer platform', src: 'https://github.com' },
+    { name: 'Hugging Face', fit: 'Models and datasets', own: 'The AI community building the future.', src: 'https://huggingface.co' },
+    { name: 'Smithery', fit: 'Tool discovery', own: 'Discover MCP servers that connect agents to thousands of tools and services.', src: 'https://smithery.ai' },
+    { name: 'Composio', fit: 'Integrations', own: 'Put the AI you already use to work across 2,000+ apps.', src: 'https://composio.dev' },
     { name: 'E2B', fit: 'Sandboxes', own: 'An isolated machine for every AI agent', src: 'https://e2b.dev' },
   ],
 };
