@@ -339,6 +339,7 @@ export const PITCH_KEYS = [
   ['Used by us', `${PROOF} ${SECURITY_PROOF}`],
   ['Your keys', TRUST_LINE],
   ['Example', `${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`],
+  ['Why not just a separate provider key', FOR_NOT.vsProvider],
   ['Who it is not for', NOT_FOR.join(' ')],
   ['History', HISTORY],
 ];
