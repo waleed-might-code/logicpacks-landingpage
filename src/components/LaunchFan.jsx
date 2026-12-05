@@ -58,9 +58,10 @@ export default function LaunchFan() {
           </p>
         ) : tool.href ? (
           <div>
-            <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}: {tool.sub}</p>
+            <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}</p>
+            <p className="mt-1 font-mono text-[12px] text-[#9a978f]">Not part of the free machines: pay your provider by the hour, or apply for a grant.</p>
             <p className="mt-3">
-              <Link to={tool.href} className="px-btn" onPointerDown={haptic}>Get a GPU <span aria-hidden="true">&gt;</span></Link>
+              <Link to={tool.href} className="px-btn" onPointerDown={haptic}>GPU prices and grants <span aria-hidden="true">&gt;</span></Link>
             </p>
           </div>
         ) : (

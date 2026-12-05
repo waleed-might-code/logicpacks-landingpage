@@ -24,7 +24,7 @@ export const LAUNCH_TOOLS = [
   { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
   { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
   { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'gpu', name: 'GPU', sub: 'grant or bring your own', sprite: 'gpu', rare: true, href: '/gpu' },
+  { id: 'gpu', name: 'GPU', sub: 'rent by the hour, or apply for a grant', sprite: 'gpu', rare: true, href: '/gpu' },
 ];
 
 export const MACHINES = {

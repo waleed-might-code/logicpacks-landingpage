@@ -505,7 +505,7 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     expect(within(launch).queryAllByTestId('launch-open').length).toBe(tool.browserLive ? 1 : 0);
     const gpu = LAUNCH_TOOLS.find((t) => t.id === 'gpu');
     fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${gpu.name}:`) }));
-    expect(within(launch).getByRole('link', { name: /Get a GPU/ })).toHaveAttribute('href', '/gpu');
+    expect(within(launch).getByRole('link', { name: /GPU prices and grants/ })).toHaveAttribute('href', '/gpu');
   });
 
   it('the honest free-tier line sits by the cards and uses the shared notice', () => {
