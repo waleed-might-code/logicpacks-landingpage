@@ -552,7 +552,8 @@ describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on m
     render(<MemoryRouter><Lesson slug="sql-injection-dvwa" track={trackById('cyber')} /></MemoryRouter>);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SQL injection on DVWA');
     expect(screen.getByTestId('ethics')).toHaveTextContent('Only test systems you own or have written permission to test');
-    expect(screen.getByTestId('machine')).toHaveTextContent('image cyber');
+    expect(screen.getByTestId('machine')).toHaveTextContent('learn-cyber');
+    expect(screen.getByTestId('machine')).toHaveTextContent('ssh -p 2200 m.logicpacks.io new cyber --name learn-cyber');
     expect(screen.getByTestId('check-work')).toBeInTheDocument();
     expect(screen.getByTestId('try-it')).toHaveTextContent('sqlmap');
     fireEvent.click(screen.getByTestId('complete'));

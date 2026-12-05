@@ -4,7 +4,8 @@ import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { BUNDLE_LINE, COURSE, LESSON_MINUTES, MISSION, tokens } from '../course';
 import { decodeAll, encodeAll, nextLesson, useProgress } from '../courseProgress';
 import { TRACKS, trackLessonPath, visibleTracks } from '../tracks';
-import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, newMachineCmd, sshCmd } from '../courseMachines';
+import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, machineName, newMachineCmd, sshCmd, webSignInCmd } from '../courseMachines';
+import { FRONT } from '../machines';
 import { LessonFigures, LessonPoster, LessonVideo, TrackTrailer } from '../components/CourseMedia';
 import NotFound from './NotFound';
 
@@ -413,38 +414,60 @@ export function TrackIndex({ track }) {
   );
 }
 
-// The machine for a lab: the embedded terminal once it can be iframed, otherwise the exact commands to open it.
+// The machine for a lab: the embedded terminal (loads on click; same machine as over ssh) and the ssh commands.
 function MachineBox({ lab }) {
+  const [open, setOpen] = useState(false);
   return (
     <section data-testid="machine" aria-labelledby="machine-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-[#0b0b0a]">
       <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /></span>
-        <h2 id="machine-title" className="font-mono text-[12px] text-muted">Your machine · image {lab.image} · lab {lab.id}</h2>
+        <h2 id="machine-title" className="font-mono text-[12px] text-muted">Your machine · {machineName(lab.image)} · lab {lab.id}</h2>
       </div>
-      {MACHINES.embedLive ? (
-        <iframe title={`Your ${lab.image} machine`} src={embedUrl(lab.image, lab.id)} className="block h-[420px] w-full bg-black" allow="clipboard-read; clipboard-write" />
-      ) : (
-        <div className="p-4 sm:p-5">
-          {!MACHINES.live && <p data-testid="machines-soon" className="text-[14px] text-ink">Machines are launching soon.</p>}
-          <p className="mt-2 text-[14px] leading-relaxed text-muted">First time, make your {lab.image} machine from any terminal (Mac, Linux, Windows 10+ all have ssh):</p>
-          <div className="mt-3" data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
-          <p className="mt-3 text-[14px] leading-relaxed text-muted">After that, go back into the same machine; your files are still there:</p>
-          <div className="mt-3" data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
-          {MACHINES.launcherLive && <p className="mt-3 text-[14px] text-muted">In the browser: <a href={launchUrl(lab.image, lab.id)} className={linkCls}>{launchUrl(lab.image, lab.id).replace('https://', '')}</a></p>}
-          <p className="mt-3 text-[13px] text-faint">How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link></p>
+      {MACHINES.embedLive && (
+        <div data-md-skip="true" className="border-b border-line">
+          {open ? (
+            <iframe title={`Your ${lab.image} machine`} src={embedUrl(lab.image, lab.id)} className="block h-[520px] w-full bg-black" allow="clipboard-read; clipboard-write" />
+          ) : (
+            <div className="flex flex-col items-start gap-3 p-4 sm:p-5">
+              <button type="button" data-testid="open-machine" onClick={() => setOpen(true)} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-[#0f0f0e] hover:bg-white">
+                Open my machine here
+              </button>
+              <p className="text-[13px] leading-relaxed text-faint">A terminal on your own {lab.image} machine, right in this page. It keeps your files between lessons.</p>
+            </div>
+          )}
         </div>
       )}
+      <div className="p-4 sm:p-5">
+        {!MACHINES.live && <p data-testid="machines-soon" className="mb-3 text-[14px] text-ink">This track is a preview.</p>}
+        <p className="text-[14px] leading-relaxed text-muted">First time? Connect once from any terminal (Mac, Linux and Windows 10+ all have ssh). Your ssh key is your login:</p>
+        <div className="mt-3" data-cmd={FRONT}><Cmd text={FRONT} /></div>
+        {MACHINES.embedLive && (
+          <>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">To use the terminal in this page, sign this browser in: run this and open the link it prints.</p>
+            <div className="mt-3" data-cmd={webSignInCmd}><Cmd text={webSignInCmd} /></div>
+          </>
+        )}
+        <p className="mt-3 text-[14px] leading-relaxed text-muted">Or work over ssh. Make the course machine once, then come back to it any time:</p>
+        <div className="mt-3 space-y-2">
+          <div data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
+          <div data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
+        </div>
+        <p className="mt-3 text-[13px] leading-relaxed text-faint">
+          {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
+          A guest key gets one machine; if you already have one, delete it or link a free account. How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
+        </p>
+      </div>
     </section>
   );
 }
 
 function CheckWork({ lab }) {
   const [shown, setShown] = useState(false);
-  const cmd = labCheckCmd(lab.id);
+  const cmd = labCheckCmd(lab.id, lab.image);
   return (
     <section aria-labelledby="check-title" className="mt-8 rounded-2xl border border-line p-5">
       <h2 id="check-title" className="text-[18px] text-ink">Check my work</h2>
-      <p className="mt-2 text-[14px] leading-relaxed text-muted">Run this in your machine. It checks the lab and says pass or what is missing.</p>
+      <p className="mt-2 text-[14px] leading-relaxed text-muted">Run this in your machine. It checks your work and prints PASS, or FAIL with a hint about what is missing.</p>
       <div className="mt-3" data-cmd={cmd}><Cmd text={cmd} /></div>
       <div data-md-skip="true" className="mt-3">
         <button type="button" data-testid="check-work" onClick={() => { navigator.clipboard?.writeText(cmd).catch(() => {}); setShown(true); }} className="rounded-full border border-line px-4 py-2 text-[13px] text-ink hover:border-muted">
