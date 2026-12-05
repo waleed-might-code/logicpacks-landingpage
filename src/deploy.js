@@ -44,7 +44,7 @@ export const HOW_IT_RUNS = [
 export const LIMITS = [
   'Home-hosted, not a data center. The servers run on solar and battery. A long load-shedding cut can pause backends; they shut down cleanly and start again by themselves when power returns.',
   'No uptime number is promised in early access. Do not host anything that must never go down, or payments.',
-  '/data survives deploys but is not backed up. Keep anything important in a real database.',
+  '/data survives deploys and is snapshotted daily on the same server (7 days kept); that is not an off-site backup, so keep anything important in a real database too.',
   'Backends sleep after 10 minutes without requests unless they are always-on; the next request wakes them (about 3 s) and nothing is lost on disk, but anything kept only in memory is gone, and websockets are not supported.',
   'Python (FastAPI, Flask, anything with a Procfile) and Node (Express and friends) only. No Docker images, no websockets yet, request bodies up to 25 MB.',
   'Rate limits per app and per visitor; deploys are limited to 30 per hour.',
