@@ -16,6 +16,11 @@ const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
 // /m works only after an ssh sign-in, so every flag is false and each card says how to get the browser link.
 // Held: T3 Code (no card). OpenCode: starts over ssh; a chat with its free model is not yet confirmed, so no model claim.
 const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in link.`;
+// What "free" means for a visitor who clicks a card (live limits from deployd PLANS, Machines agent 2026-12-05): a guest key
+// gets 1 small machine and 20 credits (= 20 small-hours) a month. The 200-hour Deploy tier needs lp 1.0.22: add it here only
+// after that ships and is verified.
+export const GUEST_FREE = { hours: 20, size: 'small' };
+export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux machine, ${GUEST_FREE.hours} hours a month, no card, no sign-up form.`;
 export const LAUNCH_TOOLS = [
   { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
   { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
@@ -24,7 +29,7 @@ export const LAUNCH_TOOLS = [
   { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
   { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
   { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'gpu', name: 'GPU', sub: 'rent by the hour, or apply for a grant', sprite: 'gpu', rare: true, href: '/gpu' },
+  { id: 'gpu', name: 'GPU', sub: 'grant or bring your own', sprite: 'gpu', rare: true, href: '/gpu' },
 ];
 
 export const MACHINES = {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LAUNCH_TOOLS } from '../machines';
+import { FREE_LINE, LAUNCH_TOOLS } from '../machines';
 import { FREE_TIER_NOTICE } from '../computeNotice';
 import { haptic } from '../lib/motion';
 import { PackCard } from './Pixel';
@@ -59,7 +59,7 @@ export default function LaunchFan() {
         ) : tool.href ? (
           <div>
             <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}</p>
-            <p className="mt-1 font-mono text-[12px] text-[#9a978f]">Not part of the free machines: pay your provider by the hour, or apply for a grant.</p>
+            <p className="mt-1 font-mono text-[12px] text-[#9a978f]">GPUs are separate: apply for a grant, or bring your own provider account.</p>
             <p className="mt-3">
               <Link to={tool.href} className="px-btn" onPointerDown={haptic}>GPU prices and grants <span aria-hidden="true">&gt;</span></Link>
             </p>
@@ -81,9 +81,10 @@ export default function LaunchFan() {
         )}
       </div>
       <p className="mt-2 font-mono text-[11px] leading-snug text-[#8C8A85]" data-testid="free-tier-line" title={FREE_TIER_NOTICE}>
-        {NOTICE_LINE} <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Expect outages</Link>
+        <span className="text-[#C9C5BC]">{FREE_LINE}</span> {NOTICE_LINE}{' '}
+        <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Expect outages</Link>
         {' · '}
-        <Link to="/machines" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">More tools</Link>
+        <Link to="/machines" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Details and more tools</Link>
       </p>
     </div>
   );

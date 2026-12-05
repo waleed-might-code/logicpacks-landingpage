@@ -345,7 +345,7 @@ html.lp-fl .lp-home main { visibility: hidden; }
 .px-fan__slot .px-card__holo { animation: px-holo 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.4s); }
 @keyframes px-holo { 0%, 55% { background-position: -120% 0; } 100% { background-position: 220% 0; } }
 html[data-open] .px-fan__slot { visibility: hidden; }
-@media (max-width: 639px) { .px-fan { height: 170px; } .px-fan__slot { --cw: 78px; bottom: 6px; } }
+@media (max-width: 639px) { .px-fan { height: 170px; } .px-fan__slot, .px-fan:hover .px-fan__slot { --cw: 74px; bottom: 6px; --fx: calc(var(--o) * var(--cw) * 0.36); --fr: calc(var(--o) * 5deg); } }
 
 /* ---- The opening (overlay) ---- */
 .px-open { display: none; }

@@ -7,7 +7,7 @@ import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
 import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
 import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
-import { FRONT, LAUNCH_TOOLS } from '../../src/machines';
+import { FREE_LINE, FRONT, LAUNCH_TOOLS } from '../../src/machines';
 import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { PACKS, rank } from '../../src/packsData';
 import { FROM_US } from '../../src/fromUs';
@@ -506,12 +506,18 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     const gpu = LAUNCH_TOOLS.find((t) => t.id === 'gpu');
     fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${gpu.name}:`) }));
     expect(within(launch).getByRole('link', { name: /GPU prices and grants/ })).toHaveAttribute('href', '/gpu');
+    // The GPU card never reads as free (the hero says free compute; GPUs are a grant or your own provider).
+    expect(gpu.sub).not.toMatch(/free/i);
+    expect(screen.getByRole('region', { name: 'How to start it' }).textContent).not.toMatch(/free/i);
   });
 
   it('the honest free-tier line sits by the cards and uses the shared notice', () => {
     renderAt('/');
     const line = screen.getByTestId('free-tier-line');
+    expect(line).toHaveTextContent(FREE_LINE);
+    expect(FREE_LINE).toMatch(/20 hours a month/);
     expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
+    expect(within(line).getByRole('link', { name: 'Details and more tools' })).toHaveAttribute('href', '/machines');
     expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);
     expect(within(line).getByRole('link', { name: 'Expect outages' })).toHaveAttribute('href', '/machines/terms');
   });
