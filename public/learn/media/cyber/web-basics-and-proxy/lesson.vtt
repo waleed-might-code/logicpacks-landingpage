@@ -69,73 +69,77 @@ is you.
 That is why attackers want it.
 
 18
-00:00:34.090 --> 00:00:36.780
-An intercepting proxy, like ZAP or Burp,
+00:00:34.090 --> 00:00:36.600
+An intercepting proxy sits between your
 
 19
-00:00:36.780 --> 00:00:39.680
-sits between your browser and the server.
+00:00:36.600 --> 00:00:38.230
+browser and the server.
 
 20
-00:00:39.850 --> 00:00:42.200
+00:00:38.400 --> 00:00:40.750
 Every request stops there first.
 
 21
-00:00:42.370 --> 00:00:43.900
+00:00:40.920 --> 00:00:42.450
 You can read it, pause it,
 
 22
-00:00:43.900 --> 00:00:45.760
+00:00:42.450 --> 00:00:44.310
 change it, and send it again.
 
 23
-00:00:46.610 --> 00:00:48.130
+00:00:45.160 --> 00:00:46.680
 The lesson for builders:
 
 24
-00:00:48.130 --> 00:00:50.940
+00:00:46.680 --> 00:00:49.490
 anything the browser sends can be changed.
 
 25
-00:00:51.110 --> 00:00:52.740
+00:00:49.660 --> 00:00:51.290
 Hidden fields. Prices.
 
 26
-00:00:52.740 --> 00:00:54.080
+00:00:51.290 --> 00:00:52.630
 Account numbers.
 
 27
-00:00:54.250 --> 00:00:55.950
+00:00:52.800 --> 00:00:54.500
 A check that only runs in the
 
 28
-00:00:55.950 --> 00:00:57.280
+00:00:54.500 --> 00:00:55.830
 page can be skipped.
 
 29
-00:00:57.450 --> 00:01:00.110
+00:00:56.000 --> 00:00:58.660
 So the server must check everything itself.
 
 30
-00:01:00.960 --> 00:01:03.560
+00:00:59.510 --> 00:01:02.110
 So: read the request, then question it.
 
 31
-00:01:03.730 --> 00:01:05.410
+00:01:02.280 --> 00:01:03.990
 In the lab, you read a raw
 
 32
-00:01:05.410 --> 00:01:07.600
+00:01:03.990 --> 00:01:06.220
 exchange, find the session cookie,
 
 33
-00:01:07.600 --> 00:01:10.130
-and send a request through the proxy.
+00:01:06.220 --> 00:01:08.390
+record traffic through the proxy,
 
 34
-00:01:10.300 --> 00:01:12.890
-Only intercept traffic to apps you own,
+00:01:08.390 --> 00:01:09.990
+and run a web scanner.
 
 35
-00:01:12.890 --> 00:01:14.570
+00:01:10.160 --> 00:01:12.750
+Only intercept traffic to apps you own,
+
+36
+00:01:12.750 --> 00:01:14.420
 or are allowed to test.

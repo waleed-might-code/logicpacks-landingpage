@@ -268,7 +268,7 @@
     "cyber/networking-and-nmap": {
       "video": {
         "title": "Networking basics and nmap against the lab",
-        "duration": 74.36,
+        "duration": 74.84,
         "width": 1280,
         "height": 720,
         "poster": "poster.webp",
@@ -276,14 +276,14 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 2867624,
+        "bytes": 2888471,
         "transcript": [
           "You cannot defend, or test, what you have not found. So every real assessment starts with recon: mapping what is there.",
           "Every machine on a network has an address. Think of it as a building. Ports are its numbered doors. Behind an open door, a service is listening: a web server, a remote login, a database.",
           "A port scanner, like nmap, knocks on each door and notes the answer. Open: a service answered. Closed: nothing is there. Filtered: a firewall dropped the knock.",
-          "Recon goes in two steps. First, find which hosts on the network are alive. Then pick one, and list its open ports, and which service and version sits behind each. Old versions are where known bugs live.",
+          "Recon goes in two steps. First, find the practice hosts, and check that each one answers. Then pick one, and list its open ports, and which service and version sits behind each. Old versions are where known bugs live.",
           "One rule before anything else. Scanning is knocking on someone's doors. Only scan systems you own, or have written permission to test. The practice lab is yours to scan.",
-          "So: find it first, then test it. In the lab, you map the practice network: every live host, then the open ports and services on the target."
+          "So: find it first, then test it. In the lab, you find the three practice hosts, then list the open ports and services on the target."
         ]
       },
       "figures": [
@@ -300,8 +300,8 @@
     },
     "cyber/password-hashes": {
       "video": {
-        "title": "Password hashes with john and hashcat",
-        "duration": 81.94,
+        "title": "Password hashes with John the Ripper",
+        "duration": 82.35,
         "width": 1280,
         "height": 720,
         "poster": "poster.webp",
@@ -309,13 +309,13 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3384075,
+        "bytes": 3401340,
         "transcript": [
           "A good site never stores your password. It stores a hash: a one-way scramble of it. The same password always gives the same hash, but you cannot run a hash backwards.",
           "At login, the site hashes what you typed, and compares the two hashes. If they match, you are in. So when a database leaks, the attacker gets hashes, not passwords.",
-          "But a hash can be guessed. A cracking tool takes a wordlist of common passwords, hashes each guess, and compares it with the leaked hash. A match means the password is found. Tools like john and hashcat do exactly this, millions of times a second.",
+          "But a hash can be guessed. A cracking tool takes a wordlist of common passwords, hashes each guess, and compares it with the leaked hash. A match means the password is found. A tool like John the Ripper does exactly this, millions of times a second.",
           "Two things decide how long a hash holds. Old, fast hashes like MD5 let an attacker try billions of guesses. Modern ones like bcrypt and argon2 are slow on purpose, and add a salt, so the same password never hashes the same way twice. And a long, uncommon password is not in any wordlist.",
-          "So: weak passwords fall. Slow, salted hashes hold. In the lab, you will identify the type of a set of practice hashes, and crack them with a wordlist. Only crack hashes you own, or are allowed to test."
+          "So: weak passwords fall. Slow, salted hashes hold. In the lab, you will crack a set of weak practice hashes with a wordlist, then see why bcrypt holds up. Only crack hashes you own, or are allowed to test."
         ]
       },
       "figures": [
@@ -366,7 +366,7 @@
     "cyber/web-basics-and-proxy": {
       "video": {
         "title": "Web app basics and an intercepting proxy",
-        "duration": 76.02,
+        "duration": 75.87,
         "width": 1280,
         "height": 720,
         "poster": "poster.webp",
@@ -374,14 +374,14 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3099299,
+        "bytes": 3147609,
         "transcript": [
           "Every click in a web app is a request. Most real bugs live in how the app handles those requests. A proxy lets you read them.",
           "When you click, your browser sends a request: a method, a path, and some headers. The server sends back a response: a status code, headers, and the page.",
           "After you log in, the server hands your browser a session cookie. The browser sends it back with every request. To the server, whoever holds that cookie is you. That is why attackers want it.",
-          "An intercepting proxy, like ZAP or Burp, sits between your browser and the server. Every request stops there first. You can read it, pause it, change it, and send it again.",
+          "An intercepting proxy sits between your browser and the server. Every request stops there first. You can read it, pause it, change it, and send it again.",
           "The lesson for builders: anything the browser sends can be changed. Hidden fields. Prices. Account numbers. A check that only runs in the page can be skipped. So the server must check everything itself.",
-          "So: read the request, then question it. In the lab, you read a raw exchange, find the session cookie, and send a request through the proxy. Only intercept traffic to apps you own, or are allowed to test."
+          "So: read the request, then question it. In the lab, you read a raw exchange, find the session cookie, record traffic through the proxy, and run a web scanner. Only intercept traffic to apps you own, or are allowed to test."
         ]
       },
       "figures": [

@@ -5,7 +5,7 @@ export default (ctx) => {
   const { C, sprite } = ctx;
   const K = kit(ctx);
   const door = (cls, y, n, what) => `<div class="abs ${cls}" style="left:70px;top:${y}px;display:flex;gap:30px;align-items:center"><span class="chip" style="width:230px;text-align:center">door ${n}</span><span class="t40">${what}</span></div>`;
-  const hostX = [196, 506, 816, 1126, 1436];
+  const hostX = [196, 506, 816];
   return {
     title: 'Networking basics and nmap against the lab', kicker: 'Cyber 02 · Networking',
     scenes: [
@@ -50,17 +50,16 @@ hide('.fw'); tl.to(q('.fw'),{opacity:1,duration:0.2},T[3]); draw('.a2',T[3],0.6)
       },
       {
         id: 's4', label: '04 / 06',
-        vo: ['Recon goes in two steps.', 'First, find which hosts on the network are alive.', 'Then pick one, and list its open ports, and which service and version sits behind each.', 'Old versions are where known bugs live.'],
+        vo: ['Recon goes in two steps.', 'First, find the practice hosts, and check that each one answers.', 'Then pick one, and list its open ports, and which service and version sits behind each.', 'Old versions are where known bugs live.'],
         html: `${K.head('two steps')}
-<div class="abs t34 muted s1" style="left:96px;top:270px"><span class="amber">1</span> &nbsp;which hosts are alive?</div>
+<div class="abs t34 muted s1" style="left:96px;top:270px"><span class="amber">1</span> &nbsp;do the practice hosts answer?</div>
 ${hostX.map((x, i) => `<div class="abs hh h${i}" style="left:${x}px;top:350px">${sprite('server', 10)}</div>`).join('')}
-${[0, 2, 3].map((i) => `<div class="abs tag up u${i}" style="left:${hostX[i] + 28}px;top:500px">alive</div>`).join('')}
+${[0, 1, 2].map((i) => `<div class="abs tag up u${i}" style="left:${hostX[i] + 28}px;top:500px">answers</div>`).join('')}
 <div class="abs t34 muted s2" style="left:96px;top:590px"><span class="amber">2</span> &nbsp;for one host:</div>
 <div class="abs" style="left:96px;top:670px;display:flex;gap:30px"><span class="chip v0">open ports</span><span class="chip v1">the service on each</span><span class="chip v2">its version</span><span class="chip on v3">old version = known bugs</span></div>`,
         js: `
 inn('.hd',T[0],{y:0}); inn('.s1',T[1],{y:0}); inn('.hh',T[1]+0.3,{y:16,s:0.12}); hide('.up'); pop('.up',T[1]+1.8,{s:0.25});
-dim('.h1',T[1]+2.0,0.3); dim('.h4',T[1]+2.0,0.3);
-inn('.s2',T[2],{y:0}); bump('.h2',T[2]+0.5); pop('.v0',T[2]+1.8); pop('.v1',T[2]+3.4); pop('.v2',T[2]+4.6); pop('.v3',T[3]+0.6);`,
+inn('.s2',T[2],{y:0}); bump('.h1',T[2]+0.5); pop('.v0',T[2]+1.8); pop('.v1',T[2]+3.4); pop('.v2',T[2]+4.6); pop('.v3',T[3]+0.6);`,
       },
       {
         id: 's5', label: '05 / 06',
@@ -78,8 +77,8 @@ inn('.r2',T[3]+0.2,{y:0,x:-24}); inn('.r3',T[3]+1.4,{y:0,x:-24});`,
       },
       {
         id: 's6', label: '06 / 06', tail: 1.6,
-        vo: ['So: find it first, then test it.', 'In the lab, you map the practice network: every live host, then the open ports and services on the target.'],
-        html: K.end('Find it first.', 'Then test it.', ['Find every live host on the lab network.', 'List the open ports and services on the target.'], 'globe', 20),
+        vo: ['So: find it first, then test it.', 'In the lab, you find the three practice hosts, then list the open ports and services on the target.'],
+        html: K.end('Find it first.', 'Then test it.', ['Find the three practice hosts.', 'List the open ports and services on the target.'], 'globe', 20),
         js: K.endJs,
       },
     ],

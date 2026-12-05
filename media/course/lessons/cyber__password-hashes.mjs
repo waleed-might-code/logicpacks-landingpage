@@ -1,11 +1,11 @@
-// Cyber 06: Password hashes with john and hashcat. Concept video only (no commands, no hostnames, no recordings):
+// Cyber 06: Password hashes with John the Ripper. Concept video only (no commands, no hostnames, no recordings):
 // the lab steps are not final yet. One idea: a site stores hashes, not passwords; weak passwords and fast hashes fall.
 export default ({ C, sprite }) => {
   const kicker = 'Cyber 06 · Password hashes';
   const row = (cls, x, y, s, main, sub) => `<div class="abs ${cls}" style="left:${x}px;top:${y}px;display:flex;gap:30px;align-items:center">${s}<span class="t40">${main}${sub ? `<br/><span class="t34 muted">${sub}</span>` : ''}</span></div>`;
   const arrow = (cls, d, col = C.amber) => `<path class="${cls}" d="${d}" fill="none" stroke="${col}" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
   return {
-    title: 'Password hashes with john and hashcat', kicker,
+    title: 'Password hashes with John the Ripper', kicker,
     scenes: [
       {
         id: 's1', label: '01 / 05',
@@ -55,7 +55,7 @@ inn('.lk',T[2]+1.0,{y:0,x:-20});`,
       },
       {
         id: 's3', label: '03 / 05',
-        vo: ['But a hash can be guessed.', 'A cracking tool takes a wordlist of common passwords, hashes each guess, and compares it with the leaked hash.', 'A match means the password is found.', { text: 'Tools like john and hashcat do exactly this, millions of times a second.', say: 'Tools like John and hash cat do exactly this, millions of times a second.' }],
+        vo: ['But a hash can be guessed.', 'A cracking tool takes a wordlist of common passwords, hashes each guess, and compares it with the leaked hash.', 'A match means the password is found.', 'A tool like John the Ripper does exactly this, millions of times a second.'],
         html: `
 <div class="abs h3 rose hd" style="left:96px;top:160px">how cracking works</div>
 <div class="frame f1" style="left:96px;top:280px;width:520px;height:540px"><div class="stitch"></div>
@@ -107,7 +107,7 @@ inn('.hd',T[0],{y:0}); inn('.g0',T[1]+0.1,{}); inn('.g1',T[2]+0.1,{}); inn('.pw'
       },
       {
         id: 's5', label: '05 / 05', tail: 1.8,
-        vo: ['So: weak passwords fall. Slow, salted hashes hold.', 'In the lab, you will identify the type of a set of practice hashes, and crack them with a wordlist.', 'Only crack hashes you own, or are allowed to test.'],
+        vo: ['So: weak passwords fall. Slow, salted hashes hold.', { text: 'In the lab, you will crack a set of weak practice hashes with a wordlist, then see why bcrypt holds up.', say: 'In the lab, you will crack a set of weak practice hashes with a wordlist, then see why bee crypt holds up.' }, 'Only crack hashes you own, or are allowed to test.'],
         html: `
 <div class="abs" style="left:96px;top:160px">
   <div class="h2 e0">Weak passwords fall.</div>
@@ -115,7 +115,7 @@ inn('.hd',T[0],{y:0}); inn('.g0',T[1]+0.1,{}); inn('.g1',T[2]+0.1,{}); inn('.pw'
 </div>
 <div class="abs try" style="left:96px;top:420px">
   <div class="t34 muted"><span class="amber">[</span> IN THE LAB <span class="amber">]</span></div>
-  <div class="t40" style="margin-top:24px">Identify the type of the practice hashes,<br/>then crack them with a wordlist.</div>
+  <div class="t40" style="margin-top:24px">Crack the weak practice hashes with a wordlist,<br/>then see why bcrypt holds up.</div>
 </div>
 <div class="abs rule" style="left:96px;top:690px;display:flex;gap:30px;align-items:center">${sprite('lock', 6)}<span class="t34 muted">only hashes you own, or are allowed to test</span></div>
 <div class="abs fin" style="right:120px;top:170px">${sprite('lock', 20)}</div>`,

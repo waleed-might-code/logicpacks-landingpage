@@ -55,7 +55,7 @@ pop('.w0',T[2]+0.8); pop('.w1',T[3]+0.2);`,
       },
       {
         id: 's4', label: '04 / 06',
-        vo: [{ text: 'An intercepting proxy, like ZAP or Burp, sits between your browser and the server.', say: 'An intercepting proxy, like Zap or Burp, sits between your browser and the server.' }, 'Every request stops there first.', 'You can read it, pause it, change it, and send it again.'],
+        vo: ['An intercepting proxy sits between your browser and the server.', 'Every request stops there first.', 'You can read it, pause it, change it, and send it again.'],
         html: `${K.label('AN INTERCEPTING PROXY (diagram)')}
 ${K.node('f1', 96, 280, 400, 380, 'person', 12, 'your browser')}
 ${K.node('f2', 760, 240, 400, 460, 'code', 12, 'the proxy', 'on your machine', { raised: true, color: 'amber', st: 70 })}
@@ -82,8 +82,8 @@ inn('.r2',T[2]+0.4,{y:0,x:-24}); inn('.r3',T[3]+0.4,{y:0,x:-24});`,
       },
       {
         id: 's6', label: '06 / 06', tail: 1.6,
-        vo: ['So: read the request, then question it.', 'In the lab, you read a raw exchange, find the session cookie, and send a request through the proxy.', 'Only intercept traffic to apps you own, or are allowed to test.'],
-        html: K.end('Read the request.', 'Then question it.', ['Read a raw HTTP exchange.', 'Find the session cookie.', 'Send one request through the proxy.'], 'code', 18) +
+        vo: ['So: read the request, then question it.', 'In the lab, you read a raw exchange, find the session cookie, record traffic through the proxy, and run a web scanner.', 'Only intercept traffic to apps you own, or are allowed to test.'],
+        html: K.end('Read the request.', 'Then question it.', ['Read a raw HTTP exchange.', 'Find the session cookie.', 'Record traffic through the proxy, then run a web scanner.'], 'code', 18) +
           `<div class="abs t34 muted rule" style="left:96px;top:800px">only on apps you own, or are allowed to test</div>`,
         js: K.endJs + `inn('.rule',T[2]+0.2,{y:0});`,
       },

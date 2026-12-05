@@ -65,12 +65,12 @@ and compares it with the leaked hash.
 A match means the password is found.
 
 17
-00:00:37.180 --> 00:00:39.880
-Tools like john and hashcat do exactly
+00:00:37.180 --> 00:00:39.390
+A tool like John the Ripper does
 
 18
-00:00:39.880 --> 00:00:42.370
-this, millions of times a second.
+00:00:39.390 --> 00:00:42.370
+exactly this, millions of times a second.
 
 19
 00:00:43.220 --> 00:00:46.080
@@ -117,21 +117,21 @@ So: weak passwords fall.
 Slow, salted hashes hold.
 
 30
-00:01:10.160 --> 00:01:12.280
-In the lab, you will identify the
+00:01:10.160 --> 00:01:12.000
+In the lab, you will crack a
 
 31
-00:01:12.280 --> 00:01:14.400
-type of a set of practice hashes,
+00:01:12.000 --> 00:01:14.230
+set of weak practice hashes with a
 
 32
-00:01:14.400 --> 00:01:16.540
-and crack them with a wordlist.
+00:01:14.230 --> 00:01:16.940
+wordlist, then see why bcrypt holds up.
 
 33
-00:01:16.710 --> 00:01:18.530
+00:01:17.110 --> 00:01:18.930
 Only crack hashes you own,
 
 34
-00:01:18.530 --> 00:01:20.290
+00:01:18.930 --> 00:01:20.700
 or are allowed to test.
