@@ -510,6 +510,9 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
   .px-term__head > p { width: auto; }
   .px-term__cmd { order: 5; flex-basis: 100%; font-size: 12px; }
 }
+/* Home: the sections below the hero are not laid out or painted until they near the viewport (a slow phone spent
+   ~0.45 s on them before its first paint). Each keeps a full-screen placeholder size, so the page height is stable. */
+.lp-home #mission, .lp-home #numbers, .lp-home #requests, .lp-home #from-us, .lp-home #more { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .px-fan__btn { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 0; }
 .px-fan__btn:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }
