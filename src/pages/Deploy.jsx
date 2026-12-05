@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { CopyLine } from '../components/Buttons';
+import { FREE_TIER_NOTICE, PAID_TIER_NOTE, PAID_TIER_WAITLIST, STATUS_URL } from '../computeNotice';
 import { AGENT_PROMPT, HOW_IT_RUNS, LIMITS, MORE, PLANS, PRICING_NOTE, STEPS, TERMS } from '../deploy';
 
 // /deploy: LogicPacks Deploy. Pakistan sees how to deploy; everyone else sees the page with "Coming soon" + waitlist.
@@ -15,21 +16,21 @@ function useGeo() {
   return geo;
 }
 
-function Waitlist() {
+function Waitlist({ source = 'site', label = 'Join the waitlist', testid = 'waitlist' }) {
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
   const submit = (e) => {
     e.preventDefault();
-    fetch('/api/deploy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
+    fetch('/api/deploy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source }) })
       .then((r) => r.json())
       .then((d) => setMsg(d.message || d.error || 'Saved.'))
       .catch(() => setMsg('Could not reach the waitlist. Try again later.'));
   };
   return (
-    <form onSubmit={submit} data-testid="waitlist" className="mt-6 flex max-w-[34rem] flex-wrap gap-3">
+    <form onSubmit={submit} data-testid={testid} className="mt-6 flex max-w-[34rem] flex-wrap gap-3">
       <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-label="Email"
         className="h-11 min-w-0 flex-1 rounded-full border border-line bg-transparent px-5 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none" />
-      <button type="submit" className="h-11 rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white">Join the waitlist</button>
+      <button type="submit" className="h-11 rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white">{label}</button>
       {msg && <p className="w-full text-[14px] text-muted">{msg}</p>}
     </form>
   );
@@ -55,7 +56,7 @@ export default function Deploy() {
         <Label>Deploy · early access</Label>
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Deploy from your agent. Pakistan first.</h1>
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">
-          LogicPacks Deploy puts your frontend on your own Cloudflare account and runs your backend API on our servers in Lahore. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Free for students.
+          LogicPacks Deploy puts your frontend on your own Cloudflare account and runs your backend API on our servers in Lahore. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Backends run on free monthly compute credits, more for students.
         </p>
         <div data-testid="geo" className="mt-8 max-w-[42rem] rounded-2xl border border-line p-6">
           {!geo && <p className="text-[15px] text-muted">Open in Pakistan first. Elsewhere: coming soon, with a waitlist.</p>}
@@ -76,6 +77,12 @@ export default function Deploy() {
               <Waitlist />
             </>
           )}
+        </div>
+        <div data-testid="free-tier-notice" className="mt-4 max-w-[42rem] rounded-2xl border border-line p-6">
+          <p className="text-[15px] leading-relaxed text-muted">{FREE_TIER_NOTICE} <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">Live status</a>.</p>
+          <p id="paid" className="mt-4 text-[15px] leading-relaxed text-ink">{PAID_TIER_WAITLIST}</p>
+          <Waitlist source="paid-site" label="Join the paid-tier waitlist" testid="paid-waitlist" />
+          <p className="mt-3 text-[13px] text-faint">{PAID_TIER_NOTE}</p>
         </div>
       </section>
 
