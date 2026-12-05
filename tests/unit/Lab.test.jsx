@@ -33,7 +33,8 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
     expect(screen.getByTestId('pack-opening')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(LAUNCH_TOOLS.length);
+    // The pack is built only after first paint and only when the opening plays (phone LCP): not in the first render.
+    expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(0);
     // Kept, collapsed: the PITCH block for agents.
     expect(screen.getByTestId('for-agents').tagName).toBe('DETAILS');
     expect(screen.getByTestId('for-agents')).toHaveTextContent('We never store your keys.');
@@ -494,6 +495,16 @@ describe('/start', () => {
     expect(document.body.textContent).toContain('opencode/big-pickle');
     expect(document.body.textContent).toContain('logicpacks uninstall');
     if (!LIVE.startWindows) expect(document.body.textContent).not.toContain('install.ps1 | iex');
+  });
+});
+
+describe('Home pack opening (built after first paint)', () => {
+  afterEach(() => document.documentElement.removeAttribute('data-open'));
+  it('builds the pack with one card per launch tool once the opening plays', async () => {
+    document.documentElement.setAttribute('data-open', '1');
+    renderAt('/');
+    await waitFor(() => expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(LAUNCH_TOOLS.length));
+    await waitFor(() => expect(screen.getByTestId('pack-opening')).toHaveAttribute('data-ready', 'true'));
   });
 });
 

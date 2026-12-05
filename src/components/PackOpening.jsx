@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PACK_CARDS, PackCard, Sprite } from './Pixel';
 
 // The opening screen (Waleed 2026-12-05: "make the opening screen more immersive", the feel of a card-game pack
@@ -15,6 +15,8 @@ import { PACK_CARDS, PackCard, Sprite } from './Pixel';
 //   overlay fades. Skip (or Esc) is always available.
 // - Reduced motion (<html data-open="still">): a still frame of the pack, then a fade. No tear, no flight.
 // - The hero (real <h1>) is painted underneath from the first frame, so the opening never delays LCP.
+// - Only the dark backdrop is in the prerendered HTML; the pack and its cards are built right after the page's first
+//   paint (a slow phone spent ~0.3 s laying them out before it could paint anything).
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const AUTO_MS = 4500;
 
@@ -41,12 +43,21 @@ function PackFace({ top = false }) {
 
 export default function PackOpening() {
   const ref = useRef(null);
+  const [full, setFull] = useState(false);
+
+  // Build the pack only after the first paint, and only when the opening will play.
+  useEffect(() => {
+    if (!document.documentElement.getAttribute('data-open')) return undefined;
+    let t = 0;
+    const raf = requestAnimationFrame(() => { t = setTimeout(() => setFull(true), 0); });
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
     const mode = root.getAttribute('data-open');
     const el = ref.current;
-    if (!mode || !el) return undefined;
+    if (!full || !mode || !el) return undefined;
     let finished = false;
     const done = () => {
       if (finished) return;
@@ -211,11 +222,13 @@ export default function PackOpening() {
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [full]);
 
   return (
     <div ref={ref} className="px-open" aria-hidden="true" data-md-skip="true" data-testid="pack-opening">
       <div className="px-open__bg" />
+      {full ? (
+      <>
       <div className="px-open__stage">
         <div className="px-open__cards">
           {PACK_CARDS.map((c, i) => (
@@ -235,6 +248,8 @@ export default function PackOpening() {
       </div>
       <p className="px-open__hint"><span className="px-open__hint-touch">Swipe across the top to tear</span><span className="px-open__hint-mouse">Drag across the top, or hold, to tear</span></p>
       <button type="button" tabIndex={-1} className="px-open__skip">Skip &gt;</button>
+      </>
+      ) : null}
     </div>
   );
 }
