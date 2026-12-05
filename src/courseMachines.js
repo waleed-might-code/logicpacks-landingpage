@@ -13,7 +13,7 @@ export const MACHINES = {
   launcherLive: true, // logicpacks.io/m (machines.techrealm.online): sign in with `ssh -p 2200 m.logicpacks.io web`
   embedLive: true, // machines.techrealm.online/embed, allowed on logicpacks.io pages only (verified by the Machines agent)
   labChecksLive: true, // public/labs/<id>/check.sh published and passing in a real cyber machine
-  deployLive: false, // `logicpacks deploy` + `deploy stats` released (lp 1.0.22)
+  deployLive: false, // `logicpacks deploy` + `deploy stats` released (lp 1.0.22). Not before 1.0.22: the deploy lab 1 recording shows `logicpacks deploy waitlist --paid` (1.0.22 only)
   host: 'm.logicpacks.io',
   launcher: 'https://logicpacks.io/m',
   embed: 'https://machines.techrealm.online/embed',
