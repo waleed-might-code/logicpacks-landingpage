@@ -110,9 +110,9 @@ export default function Deploy() {
         </div>
       </section>
 
-      <section className="border-t border-line" id="pricing">
+      <section className="border-t border-line" id="credits">
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
-          <Label n="03">Pricing</Label>
+          <Label n="03">Compute credits</Label>
           <div className="mt-8 grid gap-4 md:grid-cols-3 lg:grid-cols-5">
             {PLANS.map((p) => (
               <div key={p.id} data-testid={`plan-${p.id}`} className="rounded-2xl border border-line p-5">
