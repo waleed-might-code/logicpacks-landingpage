@@ -309,3 +309,18 @@ describe('why trust it', () => {
     expect(screen.getByRole('link', { name: TRUST_LINE })).toHaveAttribute('href', '/docs/security');
   });
 });
+
+describe('managed key host page', () => {
+  it('/managed says not live until the flag flips, states the no-enclave limit and every section', async () => {
+    const { MANAGED_PAGE } = await import('../../src/managed');
+    const { LIVE } = await import('../../src/release');
+    renderAt('/managed');
+    if (!LIVE.managedHost) expect(screen.getByTestId('managed-not-live')).toHaveTextContent('Not live yet');
+    expect(screen.getByTestId('managed-honest')).toHaveTextContent('no hardware enclave');
+    for (const [h] of MANAGED_PAGE.sections) expect(screen.getByRole('heading', { name: h })).toBeInTheDocument();
+  });
+  it('/pricing links to /managed', () => {
+    renderAt('/pricing');
+    expect(screen.getByTestId('managed-link')).toHaveAttribute('href', '/managed');
+  });
+});

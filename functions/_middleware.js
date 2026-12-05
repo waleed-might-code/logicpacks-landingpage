@@ -21,6 +21,7 @@ const TWINS = {
   '/docs/security': '/security.md',
   '/pricing': '/pricing.md',
   '/trust': '/trust.md',
+  '/managed': '/managed.md',
   '/changelog': '/changelog.md',
   '/status': '/status.md',
   '/for-everyone': '/for-everyone.md',

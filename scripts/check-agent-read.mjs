@@ -59,6 +59,7 @@ const CHECKS = [
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],
   ['/trust', 'text/html', ['Why trust it.', 'TechRealm takes responsibility', 'security@logicpacks.io']],
   ['/trust.md', 'text/markdown', ['Why trust it', 'security@logicpacks.io']],
+  ['/managed.md', 'text/markdown', ['What we store', 'no hardware enclave', 'lp keys managed off']],
   ['/security.md', 'text/markdown', ['## Why trust it']],
   ['/.well-known/security.txt', 'text/plain', ['Contact: mailto:security@logicpacks.io']],
   ['/learn', 'text/html', ['TechRealm takes responsibility.']],

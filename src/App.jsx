@@ -16,6 +16,7 @@ import Learn from './pages/Learn';
 import Protocol from './pages/Protocol';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
+import Managed from './pages/Managed';
 import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
 import Status from './pages/Status';
@@ -43,6 +44,7 @@ const TITLES = {
   '/terms': 'Terms · LogicPacks by TechRealm',
   '/pricing': 'Pricing · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
+  '/managed': 'Managed key host · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/changelog': 'Changelog · LogicPacks',
   '/for-everyone': 'What happens when you say it · LogicPacks',
@@ -73,6 +75,7 @@ export default function App() {
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/trust') return <Trust />;
+  if (pathname === '/managed') return <Managed />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
   if (pathname === '/changelog') return <Changelog />;

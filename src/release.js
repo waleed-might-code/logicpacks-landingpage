@@ -43,6 +43,7 @@ export const REAL_LIVE = {
   openSourceCli: true, // the lp CLI and keyd published as open source
   preferences: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME, throwaway handle deleted): me init/learn (proposed until the user confirms; agents refused), skill draft; MCP get_preferences, learn_preference, propose_skill in the zipapp
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
+  managedHost: false, // LogicPacks managed key host (lp keys managed on): flip once the managed server is deployed and verified from a fresh install (offline owner + managed key works, canary sweep clean)
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
 // Held back even in the staged preview: parts that must not show anywhere yet (not just "not shipped").

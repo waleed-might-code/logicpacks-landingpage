@@ -72,6 +72,7 @@ export default function PricingLab() {
           </div>
         </div>
         <p data-testid="compute-price" className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8">Compute: your own machines are free. Optional rented GPUs: provider's price, with a daily spend cap.</p>
+        <p className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8"><a data-testid="managed-link" href="/managed" className="text-ink underline decoration-line underline-offset-4">Managed key host: what we store, and who could see a key</a></p>
         <p className="mx-auto max-w-site px-4 pb-16 text-[13px] text-faint sm:px-8">
           The workspace app (earlier product) keeps its own plans: <Link to="/overview" className="underline decoration-line underline-offset-4 hover:text-muted">overview</Link>.
         </p>
