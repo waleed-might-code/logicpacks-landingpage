@@ -8,6 +8,9 @@ export default (ctx) => {
   const dirs = [['home', 'your own files'], ['etc', 'settings'], ['var', 'logs and data'], ['tmp', 'scratch space']];
   return {
     title: 'Linux and your own machine', kicker: 'Cyber 01 · Linux',
+    // Real first run of LogicPacks Machines, recorded by the Machines agent from the live ssh front door (throwaway handle).
+    clips: { firstrun: { src: 'recM/take-cyber-lab1.mp4', cuts: [[0, 22.8, 1]] } },
+    figClips: [{ name: 'fig-first-run', clip: 'firstrun', after: 'try', alt: 'Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, "Learn (the cybersecurity course machine)" and "No AI tool, a shell" are chosen, the machine learn-cyber is ready in 13 seconds, and the shell prompt shows a lab folder.', caption: 'A real first run: pick a handle, choose the cybersecurity course machine, and you land at a shell on your own machine with a lab folder.' }],
     scenes: [
       {
         id: 's1', label: '01 / 06',

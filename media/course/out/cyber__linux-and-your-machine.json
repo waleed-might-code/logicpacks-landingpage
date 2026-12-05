@@ -15,12 +15,30 @@
   ],
   "files": {
     "card.webp": 9662,
+    "fig-first-run.mp4": 638105,
+    "fig-first-run.webm": 577063,
+    "fig-first-run.webp": 56798,
     "lesson.mp4": 2659749,
     "lesson.vtt": 1882,
     "lesson.webm": 1477240,
     "poster.webp": 20368
   },
-  "figClips": [],
-  "recordings": [],
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-first-run.mp4",
+      "webm": "fig-first-run.webm",
+      "poster": "fig-first-run.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 22.8,
+      "alt": "Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, \"Learn (the cybersecurity course machine)\" and \"No AI tool, a shell\" are chosen, the machine learn-cyber is ready in 13 seconds, and the shell prompt shows a lab folder.",
+      "caption": "A real first run: pick a handle, choose the cybersecurity course machine, and you land at a shell on your own machine with a lab folder."
+    }
+  ],
+  "recordings": [
+    "firstrun"
+  ],
   "built": "2026-12-05"
 }

@@ -14,12 +14,30 @@
   ],
   "files": {
     "card.webp": 7628,
+    "fig-first-run.mp4": 585807,
+    "fig-first-run.webm": 576935,
+    "fig-first-run.webp": 45532,
     "lesson.mp4": 2450760,
     "lesson.vtt": 1658,
     "lesson.webm": 1390777,
     "poster.webp": 16366
   },
-  "figClips": [],
-  "recordings": [],
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-first-run.mp4",
+      "webm": "fig-first-run.webm",
+      "poster": "fig-first-run.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 24,
+      "alt": "Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, \"Data and notebooks (Python, Jupyter, DuckDB)\" and \"No AI tool, a shell\" are chosen, the machine my-python is ready in 13 seconds on the python image, and the shell prompt appears.",
+      "caption": "A real first run: pick a handle, choose the Python option, and about 13 seconds later you are at a shell on a machine with Python ready."
+    }
+  ],
+  "recordings": [
+    "firstrun"
+  ],
   "built": "2026-12-05"
 }
