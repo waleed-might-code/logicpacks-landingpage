@@ -25,6 +25,7 @@ import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
 import DeployTerms from './pages/DeployTerms';
 import Gpu, { GpuStatus, GpuTerms } from './pages/Gpu';
+import Machines from './pages/Machines';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
 import ForEveryone from './pages/ForEveryone';
@@ -64,6 +65,8 @@ const TITLES = {
   '/gpu': 'GPUs for builders: live prices and grants · LogicPacks',
   '/gpu/status': 'GPU grant status · LogicPacks',
   '/gpu/terms': 'Terms for GPUs · LogicPacks',
+  '/machines': 'Machines: a Linux machine over plain ssh · LogicPacks',
+  '/machines/terms': 'Terms for machines · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
@@ -108,6 +111,8 @@ export default function App() {
   if (pathname === '/gpu' || pathname === '/gpu/') return <Gpu />;
   if (pathname === '/gpu/status') return <GpuStatus />;
   if (pathname === '/gpu/terms') return <GpuTerms />;
+  if (pathname === '/machines') return <Machines />;
+  if (pathname === '/machines/terms') return <Machines termsOnly />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;

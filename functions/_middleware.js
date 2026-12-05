@@ -16,6 +16,8 @@ const TWINS = {
   '/deploy/terms': '/deploy/terms.md',
   '/gpu': '/gpu.md',
   '/gpu/terms': '/gpu/terms.md',
+  '/machines': '/machines-page.md',
+  '/machines/terms': '/machines/terms.md',
   '/docs/setup': '/setup.md',
   '/docs/spaces': '/spaces.md',
   '/docs/packs': '/pack-format.md',
