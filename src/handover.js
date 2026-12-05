@@ -92,7 +92,7 @@ export const MOCKS_LIVE = true;
 // The command a recipient's agent runs (the converter page's own instructions use @latest).
 export const AGENT_ADD = 'uvx logicpacks@latest add github.com/<owner>/<repo> --clone';
 // The URL swap line under the hero bar (branch hero-runnable): github.com/<owner>/<repo> -> logicpacks.io/<owner>/<repo>.
-export const SWAP = { example: 'acme/orders', from: 'github.com', to: 'logicpacks.io' };
+export const SWAP = { example: 'Tech-Realm/pack-protocol', from: 'github.com', to: 'logicpacks.io' };
 export const swapUrl = (input) => String(input || '').trim().replace(/^(https?:\/\/)?(www\.)?github\.com\/?/i, '').replace(/^\/+|\/+$/g, '').replace(/\.git$/, '');
 
 export const HOW = [
