@@ -206,6 +206,8 @@ test.describe('LogicPacks landing: smoke', () => {
   test('home: prompt bar types and pauses on hover, copy gives a full prompt; the flood on /how-it-works loads X embeds lazily', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
     const bar = page.getByTestId('prompt-bar');
     await expect(bar).toContainText('Use logicpacks.io to');
     await bar.hover();
@@ -221,31 +223,54 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect.poll(() => page.locator('script[src*="platform.twitter.com"]').count()).toBeGreaterThan(0);
   });
 
-  test('home splash: the pack tears open once per session, skips on click, never under reduced motion', async ({ page, browser }) => {
+  test('home pack opening: drag tears it, cards settle into the hero, once per session; Esc skips; reduced motion gets a still frame', async ({ page, browser }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('data-splash', '');
-    await expect(page.getByTestId('splash')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-open', '1');
+    await expect(page.getByTestId('pack-opening')).toBeVisible();
+    // The real h1 is painted under the overlay from the start.
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let someone work on your app without giving them your keys.');
-    await page.mouse.click(10, 300);
-    await expect(page.locator('html')).not.toHaveAttribute('data-splash', /.*/, { timeout: 3000 });
+    const box = await page.locator('.px-pack').boundingBox();
+    const y = box.y + box.height * 0.12;
+    await page.mouse.move(box.x + 4, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 12; i++) await page.mouse.move(box.x + (box.width * i) / 10, y);
+    await page.mouse.up();
+    await expect(page.locator('html')).toHaveAttribute('data-open-stage', /open|settle/, { timeout: 2000 });
+    await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 6000 });
+    await expect(page.locator('[data-slot="gpu"]')).toBeVisible();
     await page.reload();
-    await expect(page.locator('html')).not.toHaveAttribute('data-splash', /.*/);
+    await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/);
+    // A new tab session: Esc skips straight away.
+    const c1 = await browser.newContext();
+    const p1 = await c1.newPage();
+    await p1.goto('/');
+    await expect(p1.locator('html')).toHaveAttribute('data-open', '1');
+    await p1.keyboard.press('Escape');
+    await expect(p1.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
+    await c1.close();
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const p2 = await ctx.newPage();
     await p2.goto('/');
-    await expect(p2.locator('html')).not.toHaveAttribute('data-splash', /.*/);
-    await expect(p2.getByTestId('splash')).toBeHidden();
+    await expect(p2.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 3000 });
+    await expect(p2.getByTestId('pack-opening')).toBeHidden();
     await ctx.close();
   });
 
-  test('home numbers count up to the rounded-down totals and the bars grow in view', async ({ page }) => {
+  test('home numbers: the token total in full digits rolls up, requests count up and the bars grow in view', async ({ page }) => {
     await page.goto('/');
-    await page.mouse.click(10, 300);
-    const tokens = page.getByTestId('stat-tokens').locator('p').first();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
+    const full = (await page.getByTestId('stat-tokens').locator('.sr-only').textContent()).trim();
+    expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
     await page.locator('#numbers').scrollIntoViewIfNeeded();
+    // The last tile lands on the last digit of the total.
+    const last = page.locator('.px-flap__d').last().locator('> span');
+    await expect.poll(async () => last.evaluate((e) => e.style.transform), { timeout: 4000 }).toBe(`translateY(${-Number(full.at(-1)) * 1.08}em)`);
+    await page.locator('#requests').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true');
-    await expect(tokens).toHaveText(/^\d+(\.\d)?B$/, { timeout: 4000 });
-    await expect(page.getByTestId('stat-requests').locator('p').first()).toHaveText(/^\d+k$/);
+    await expect(page.getByTestId('stat-requests').locator('p').first()).toHaveText(/^\d+k$/, { timeout: 4000 });
+    // No horizontal scroll.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {
