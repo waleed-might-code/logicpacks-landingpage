@@ -179,3 +179,6 @@ body {
   opacity: 0.07;
   mix-blend-mode: overlay;
 }
+/* The hero's animated example is drawn from data attributes, so a page's plain text holds each example only once
+   (in the labelled example list), never as a bare line. */
+.lp-attr::before { content: attr(data-t); }

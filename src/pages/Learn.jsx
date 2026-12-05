@@ -272,7 +272,7 @@ export default function Learn() {
         <TrustList compact />
       </Section>
 
-      <Section id="outcomes" n={next()} label="Verified outcomes" title={verified != null ? `${formatVerified(verified)} verified packs.` : 'Verified, not listed.'}>
+      <Section id="outcomes" n={next()} label="Verified outcomes" title={verified != null ? `${formatVerified(verified)} of the public packs pass their own checks.` : 'Verified, not listed.'}>
         <p data-testid="verified-definition" className="text-[17px] text-muted">{VERIFIED_DEFINITION}</p>
         {stats?.rules && (
           <dl data-testid="rules" className="mt-4 space-y-1 text-[14px] text-muted">

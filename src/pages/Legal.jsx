@@ -81,7 +81,7 @@ export function Privacy() {
         </ul>
       </Part>
       <Part title="What we never store">
-        <p className="mb-3 text-ink">We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.</p>
+        <p className="mb-3 text-ink">We never store your keys. Your real key never leaves your machine: calls made with a guest's key are made from your machine, so access pauses when your machine is offline.</p>
         <p>
           Key values, never: not in the registry, a log, a ticket or a file we hold. We do not store or proxy your model logins; your agent runs on
           your own Claude Code, Codex or other subscription on your machine.

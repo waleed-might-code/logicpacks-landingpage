@@ -2,13 +2,14 @@
 
 ## In plain words
 
-**Your real keys never leave your machine. LogicPacks never sees them.**
+**We never store your keys. Your real key never leaves your machine: calls made with a guest’s key are made from your machine, so access pauses when your machine is offline.**
 
-- Your machine holds the real key, encrypted in a local vault. It never goes to LogicPacks, the registry or your teammate.
-- A teammate (or their agent) gets their own per-person key. Their calls go through your machine, which adds the real key and sends the request straight to the API.
-- You choose which hosts each key may reach and how long a grant lasts, and you can revoke it at once.
-- Protected: the key value. It is never shown to an agent, written to a log, a ticket, git or the registry.
-- Not protected: what the API itself allows that key to do on the allowed hosts, and anyone who already has your OS account. Your machine has to be on for a teammate's calls to work.
+- The real key sits in an encrypted vault on your machine; the vault’s master key is in your OS keychain. LogicPacks servers never receive it.
+- A guest’s agent only ever gets a sealed placeholder, never the key.
+- When the guest’s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.
+- So calls made with a guest’s key are made from your machine, and access pauses while your machine is offline. You can revoke a grant at once.
+- The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.
+- For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-…243) so you can tell keys apart.
 
 ## The details
 

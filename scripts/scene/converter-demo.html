@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+  "From a GitHub link to a pack": the looping home animation (Waleed 2026-12-05).
+  Deterministic: window.render(t) draws the frame at t seconds; scripts/scene/render.mjs steps it at 30 fps and encodes.
+  The repo page is a clean mock of a generic repo (acme/orders), not a screenshot of anyone's site.
+  END SCENE: until the converter is live on production it ends on a neutral "Building pack..." state.
+  To show the real result once it ships, replace the contents of #lp-result (and set RESULT_READY = true).
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Geist'; src: url('fonts/geist.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Geist Mono'; src: url('fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-opsz.woff2') format('woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 960px; height: 540px; overflow: hidden; background: #121419; font-family: Geist, system-ui, sans-serif; color: #ECE8DF; }
+  .stage { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 40%, #1a1d24, #121419 70%); }
+  .win { position: absolute; left: 60px; top: 34px; width: 840px; height: 472px; border-radius: 16px; background: #16181E; border: 1px solid #2A2D35; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+  .chrome { height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #2A2D35; background: #191B22; }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3A3E48; display: block; }
+  .url { position: relative; flex: 1; height: 32px; border-radius: 9px; background: #121419; border: 1px solid #2A2D35; display: flex; align-items: center; padding: 0 12px; font: 14px 'Geist Mono', monospace; color: #8C8A85; transition: none; }
+  .url.focus { border-color: rgba(240,180,76,.6); box-shadow: 0 0 0 3px rgba(240,180,76,.12); }
+  .url .lock { width: 12px; height: 12px; margin-right: 9px; opacity: .7; }
+  .url .host { color: #ECE8DF; }
+  .url .sel { background: rgba(240,180,76,.35); color: #fff; }
+  .url .caret { display: inline-block; width: 2px; height: 16px; background: #F0B44C; margin: 0 1px; vertical-align: -3px; }
+  .bar { position: absolute; left: 0; bottom: -1px; height: 2px; background: #F0B44C; width: 0; }
+  .page { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; }
+  /* mock repo page */
+  .repo { padding: 26px 30px; }
+  .repo h1 { font-size: 20px; font-weight: 500; color: #ECE8DF; }
+  .repo h1 b { font-weight: 500; color: #8C8A85; }
+  .tabs { display: flex; gap: 22px; margin-top: 16px; font-size: 13px; color: #8C8A85; border-bottom: 1px solid #2A2D35; padding-bottom: 10px; }
+  .tabs span:first-child { color: #ECE8DF; }
+  .files { margin-top: 16px; border: 1px solid #2A2D35; border-radius: 10px; overflow: hidden; }
+  .files div { display: flex; justify-content: space-between; padding: 9px 14px; font-size: 13px; border-top: 1px solid #23262d; color: #c9c5bc; }
+  .files div:first-child { border-top: 0; background: #1a1c23; color: #8C8A85; }
+  .files em { font-style: normal; color: #6f6f6d; }
+  .readme { margin-top: 16px; font-size: 13px; color: #8C8A85; line-height: 1.55; }
+  /* logicpacks screen */
+  .lp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #121419; }
+  .lp .brand { font-weight: 600; font-size: 15px; letter-spacing: -.01em; color: #ECE8DF; }
+  .lp .name { font-family: Fraunces; font-variation-settings: 'opsz' 144; font-weight: 360; font-size: 44px; letter-spacing: -.02em; }
+  .lp .status { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #8C8A85; }
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #2A2D35; border-top-color: #F0B44C; }
+  .track { width: 280px; height: 3px; border-radius: 3px; background: #23262d; overflow: hidden; position: relative; }
+  .track i { position: absolute; top: 0; height: 100%; width: 90px; border-radius: 3px; background: linear-gradient(90deg, transparent, #F0B44C, transparent); }
+  .cursor { position: absolute; width: 22px; height: 22px; left: 0; top: 0; z-index: 9; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+  .key { position: absolute; z-index: 8; padding: 6px 12px; border-radius: 8px; border: 1px solid #3A3E48; background: #1d2027; font: 13px 'Geist Mono', monospace; color: #ECE8DF; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="win">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url" id="url">
+        <svg class="lock" viewBox="0 0 12 12"><rect x="2" y="5" width="8" height="6" rx="1.5" fill="#8C8A85"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5" stroke="#8C8A85" stroke-width="1.3" fill="none"/></svg>
+        <span id="urltext"></span>
+        <div class="bar" id="bar"></div>
+      </div>
+    </div>
+    <div class="page" id="repo">
+      <div class="repo">
+        <h1><b>acme /</b> orders</h1>
+        <div class="tabs"><span>Code</span><span>Issues</span><span>Pull requests</span><span>Actions</span></div>
+        <div class="files">
+          <div><span>main</span><em>42 commits</em></div>
+          <div><span>src/</span><em>add refunds endpoint</em></div>
+          <div><span>migrations/</span><em>orders table</em></div>
+          <div><span>.env.example</span><em>STRIPE_KEY, DATABASE_URL</em></div>
+          <div><span>package.json</span><em>bump deps</em></div>
+          <div><span>README.md</span><em>setup notes</em></div>
+        </div>
+        <p class="readme">Order service for the shop. Needs Stripe and a Postgres database to run.</p>
+      </div>
+    </div>
+    <div class="page lp" id="lp" style="opacity:0">
+      <div class="brand">LogicPacks</div>
+      <div class="name">acme/orders</div>
+      <div id="lp-result">
+        <div class="status"><div class="spin" id="spin"></div><span>Building pack&hellip;</span></div>
+      </div>
+      <div class="track"><i id="shimmer"></i></div>
+    </div>
+  </div>
+  <div class="key" id="key">Enter &#9166;</div>
+  <svg class="cursor" id="cursor" viewBox="0 0 22 22"><path d="M3 2l14 8-6 1.6L8 18z" fill="#ECE8DF" stroke="#121419" stroke-width="1.2" stroke-linejoin="round"/></svg>
+</div>
+<script>
+  const RESULT_READY = false; // flip when #lp-result shows the converter's real output
+  const DURATION = 7.2; // seconds; the last ~1.6 s hold the end frame
+  const HOST = 'github.com', NEW = 'logicpacks.io', PATH = '/acme/orders';
+  const $ = (id) => document.getElementById(id);
+  const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // cursor targets in stage px
+  const P0 = [700, 420], P1 = [256, 70], P2 = [186, 70];
+  window.render = function (t) {
+    // cursor: glide to the url bar host, click, drag-select to its start
+    let [x, y] = P0;
+    const m = seg(t, .3, 1.2); x = lerp(P0[0], P1[0], m); y = lerp(P0[1], P1[1], m);
+    const d = seg(t, 1.45, 1.95); x = lerp(x, P2[0], d);
+    const gone = seg(t, 3.3, 3.6);
+    const press = (t > 1.25 && t < 1.38) ? .86 : 1;
+    $('cursor').style.transform = `translate(${x}px, ${y}px) scale(${press})`;
+    $('cursor').style.opacity = String(1 - gone);
+    // url text
+    const focus = t >= 1.3 && t < 3.75;
+    $('url').classList.toggle('focus', focus);
+    let html;
+    if (t < 1.45) html = `<span class="host">${HOST}</span>${PATH}`;
+    else if (t < 2.05) {
+      const n = Math.round(HOST.length * seg(t, 1.45, 1.95));
+      html = `<span class="host">${HOST.slice(0, HOST.length - n)}</span><span class="sel">${HOST.slice(HOST.length - n)}</span>${PATH}`;
+    } else {
+      const typed = Math.min(NEW.length, Math.floor((t - 2.15) / 0.085) + 1);
+      const shown = t < 2.15 ? '' : NEW.slice(0, Math.max(0, typed));
+      html = `<span class="host">${shown}</span>${t < 3.75 ? '<span class="caret"></span>' : ''}${PATH}`;
+      if (t >= 2.05 && t < 2.15) html = `<span class="caret"></span>${PATH}`;
+    }
+    $('urltext').innerHTML = html;
+    // Enter key hint and the loading bar
+    const k = t >= 3.4 && t < 4.1 ? 1 - seg(t, 3.85, 4.1) : 0;
+    $('key').style.opacity = String(k);
+    $('key').style.transform = `translate(${300}px, ${86 + (t < 3.5 ? 6 : 0)}px)`;
+    $('bar').style.width = t < 3.55 ? '0%' : `${Math.min(100, seg(t, 3.55, 4.2) * 100)}%`;
+    $('bar').style.opacity = String(t < 4.25 ? 1 : 0);
+    // page swap
+    const sw = seg(t, 3.95, 4.45);
+    $('repo').style.opacity = String(1 - sw);
+    $('lp').style.opacity = String(sw);
+    $('lp').style.transform = `translateY(${(1 - sw) * 10}px)`;
+    // loading state: spinner and shimmer keep moving
+    $('spin').style.transform = `rotate(${t * 360}deg)`;
+    $('shimmer').style.left = `${(((t * 0.75) % 1) * 370) - 90}px`;
+  };
+  window.DURATION = DURATION;
+  render(0);
+</script>
+</body>
+</html>

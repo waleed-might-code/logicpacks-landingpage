@@ -48,7 +48,7 @@ export default function PricingLab() {
           <div data-testid="plan-enterprise" className="rounded-2xl border border-line p-6 md:rounded-l-none md:border-l-0">
             <div className={`${mono} text-muted`}>Enterprise</div>
             <div style={serif} className="mt-4 text-[48px] leading-none text-ink">Talk to us</div>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted">Private spaces and governance for your company.</p>
+            <p className="mt-6 text-[15px] leading-relaxed text-muted">Help rolling LogicPacks out across a company. Private spaces and packs are free on every plan.</p>
             <a href={COMPANY.whatsappUrl} className="mt-6 inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">
               WhatsApp
             </a>

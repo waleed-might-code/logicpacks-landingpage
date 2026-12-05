@@ -30,7 +30,7 @@ export const WHY_NOT = {
   title: 'Why not just ask your agent?',
   rows: [
     { k: 'Keys', text: 'Your agent can only paste raw keys into a file or chat, and the dev keeps them forever. A pack gives each dev their own key through your overlay: the real key never leaves your machine, with endpoint rules, a call log, and revoke.', status: 'live', note: 'Endpoint rules and the call log: Coming' },
-    { k: 'Taking access back', text: "An agent can't un-share anything. With a pack, one revoke stops every key, server login and private file.", status: 'coming' },
+    { k: 'Taking access back', text: "An agent can't un-share anything. With LogicPacks, one revoke stops a teammate's key or pack access at once.", status: 'live' },
     { k: 'Seeing what happened', text: "A pack logs which keys the dev's agent used, when, and for what.", status: 'coming' },
     { k: 'Any agent, same rules', text: 'The dev may use Cursor or Codex starting cold. A pack loads the same way into any agent, and the "don\u2019t touch the payment flow" lines arrive as guardrails, not a doc it may skim.', status: 'beta' },
     { k: "What's not in the repo", text: 'Env files, private scripts, logs and DB schema move with access control instead of a zip in a chat.', status: 'coming' },
@@ -171,13 +171,15 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 // key's name, placeholder, hosts, rules and a masked hint (scan.mask: a few leading and trailing characters), never the
 // value; tickets carry no value; a teammate's call is relayed over the owner's own tunnel to the owner's machine; the
 // remote MCP server has no key tools. The hint is disclosed on /security.
-export const TRUST_LINE = 'We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.';
+export const TRUST_LINE = 'We never store your keys. Your real key never leaves your machine: calls made with a guest\u2019s key are made from your machine, so access pauses when your machine is offline.';
+// Where the key lives (coordinator, from the code at core 3ccc259, 2026-12-05).
 export const TRUST_PLAIN = [
-  "Your machine holds the real key, encrypted in a local vault. It never goes to LogicPacks, the registry or your teammate.",
-  "A teammate (or their agent) gets their own per-person key. Their calls go through your machine, which adds the real key and sends the request straight to the API.",
-  "You choose which hosts each key may reach and how long a grant lasts, and you can revoke it at once.",
-  "Protected: the key value. It is never shown to an agent, written to a log, a ticket, git or the registry. For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-\u2026243) so you can tell keys apart.",
-  "Not protected: what the API itself allows that key to do on the allowed hosts, and anyone who already has your OS account. Your machine has to be on for a teammate's calls to work.",
+  'The real key sits in an encrypted vault on your machine; the vault\u2019s master key is in your OS keychain. LogicPacks servers never receive it.',
+  'A guest\u2019s agent only ever gets a sealed placeholder, never the key.',
+  'When the guest\u2019s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.',
+  'So calls made with a guest\u2019s key are made from your machine, and access pauses while your machine is offline. You can revoke a grant at once.',
+  'The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.',
+  'For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-\u2026243) so you can tell keys apart.',
 ];
 // Honest status for /keys, /security and /why (not shown on the home page).
 export const ROADMAP = [
@@ -185,6 +187,7 @@ export const ROADMAP = [
   'Block specific queries.',
   'A call log you can view per person (today: local log lines on your machine).',
   'Changing the rules by asking your agent.',
+  'A spend cap per key (today: a rate limit per key, shared by its guests).',
   'The github.com to logicpacks.io converter, with mock endpoints and demo data.',
 ];
 export const FOR_NOT = {
@@ -251,4 +254,4 @@ export const TRUST_FACTS = [
 // two-way GitHub sync), Bolt (support.bolt.new/integrations/git, GitHub button creates a repo), Replit
 // (docs.replit.com/build/code/connect-your-repository, push from the Git pane), v0 (v0.app/docs/github, GitHub sync).
 export const VIBE = () =>
-  `Built it in Lovable, Bolt, Replit or v0? Each one can put the project in a GitHub repository (Lovable and v0 sync with GitHub, Bolt creates a repo from its GitHub button, Replit pushes from its Git pane). ${CONVERTER.live ? 'Then swap github.com for logicpacks.io in the repo link.' : 'From there it is a normal repo you can hand over with LogicPacks; the github.com to logicpacks.io swap is on the roadmap.'}`;
+  `Vibe-coded a web or mobile app in Lovable, Bolt, Replit or v0? Each one can put the project in a GitHub repository (Lovable and v0 sync with GitHub, Bolt creates a repo from its GitHub button, Replit pushes from its Git pane). ${CONVERTER.live ? 'Then swap github.com for logicpacks.io in the repo link.' : 'From there it is a normal repo you can hand over with LogicPacks; the github.com to logicpacks.io swap is on the roadmap.'}`;

@@ -49,16 +49,18 @@ export default function HeroPrompt({ items, children }) {
   const copy = () =>
     navigator.clipboard?.writeText(promptFor(text)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }, () => {});
 
+  // Glyphs come from data-t via CSS (::before), so they are not in the page text; see the example list below.
   const line = (body, caret) => (
     <>
-      <span className="font-sans font-[350] text-[#8C8A85]">{PROMPT_LEAD} </span>
-      <span className="font-display text-[#ECE8DF]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>{body}</span>
+      <span className="lp-attr font-sans font-[350] text-[#8C8A85]" data-t={`${PROMPT_LEAD}\u00a0`} />
+      <span className="lp-attr font-display text-[#ECE8DF]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
       {caret}
     </>
   );
 
   return (
-    <div
+    <figure
+      aria-labelledby="example-caption"
       data-testid="prompt-bar"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -66,20 +68,24 @@ export default function HeroPrompt({ items, children }) {
       onBlur={() => setPaused(false)}
       className="group relative w-full rounded-[30px] border border-[#2A2D35] bg-[#16181E]/80 shadow-[0_40px_140px_-60px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-[#F0B44C]/35 hover:shadow-[0_0_0_6px_rgba(240,180,76,0.06),0_40px_160px_-50px_rgba(240,180,76,0.22)] focus-within:border-[#F0B44C]/45 focus-within:shadow-[0_0_0_6px_rgba(240,180,76,0.08),0_40px_160px_-50px_rgba(240,180,76,0.26)]"
     >
-      <div className="px-6 pb-5 pt-7 sm:px-11 sm:pb-7 sm:pt-11">
+      <div className="px-6 pb-5 pt-6 sm:px-11 sm:pb-7 sm:pt-8">
+        <figcaption id="example-caption" className="mb-4 text-[13px] text-[#8C8A85] sm:mb-6 sm:text-[14px]">Example request, typed to your own agent</figcaption>
         {/* One grid cell holds an invisible copy of the longest line, so the box never changes height while typing. */}
         <p className="grid text-left text-[34px] leading-[1.12] tracking-[-0.015em] sm:text-[52px] lg:text-[64px]" aria-hidden="true">
           <span className="invisible col-start-1 row-start-1">{line(longest, <span className="inline-block w-[0.5em]" />)}</span>
-          <span data-testid="prompt-text-row" className="col-start-1 row-start-1">
+          <span data-testid="prompt-text-row" data-shown={shown} className="col-start-1 row-start-1">
             {line(
-              <span data-testid="prompt-text">{shown}</span>,
+              shown,
               <span
                 className={`ml-[0.06em] inline-block h-[0.95em] w-[0.5em] translate-y-[0.14em] rounded-[3px] bg-[#F0B44C] ${still || paused ? '' : 'motion-safe:animate-[lp-caret_1.05s_steps(1)_infinite]'}`}
               />,
             )}
           </span>
         </p>
-        <p className="sr-only" aria-live="off">{`${PROMPT_LEAD} ${text}`}</p>
+        {/* The only text copy of the examples: each once, quoted and labelled as an example. */}
+        <ol data-testid="prompt-examples" className="sr-only" aria-label="Example requests">
+          {items.map((it) => <li key={it}>{`Example: \u201c${PROMPT_LEAD} ${it}.\u201d`}</li>)}
+        </ol>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-[#2A2D35] pt-5 sm:mt-10">
           <div className="flex items-center gap-2" role="group" aria-label="Choose an example">
@@ -88,7 +94,7 @@ export default function HeroPrompt({ items, children }) {
                 key={it}
                 type="button"
                 onClick={() => pick(k)}
-                aria-label={`${PROMPT_LEAD} ${it}`}
+                aria-label={`Show example ${k + 1} of ${items.length}`}
                 aria-pressed={k === i}
                 className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C] ${k === i ? 'w-7 bg-[#ECE8DF]' : 'w-2.5 bg-[#3A3E48] hover:bg-[#8C8A85]'}`}
               />
@@ -99,7 +105,7 @@ export default function HeroPrompt({ items, children }) {
             <button
               type="button"
               onClick={copy}
-              aria-label="Copy this prompt for your agent"
+              aria-label="Copy this example as a prompt for your agent"
               className="rounded-full bg-[#ECE8DF] px-5 py-2.5 text-[15px] font-medium text-[#121419] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C]"
             >
               {copied ? 'Copied. Paste it into your agent' : 'Copy prompt'}
@@ -108,6 +114,6 @@ export default function HeroPrompt({ items, children }) {
         </div>
         {children}
       </div>
-    </div>
+    </figure>
   );
 }

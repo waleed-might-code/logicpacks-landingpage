@@ -1,6 +1,6 @@
 # Keys
 
-**We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.**
+**We never store your keys. Your real key never leaves your machine: calls made with a guest’s key are made from your machine, so access pauses when your machine is offline.**
 
 API keys live in a local encrypted vault. Agents and the programs they start never see a value: they get a placeholder
 (`lp_sealed_<20 hex>`) and the local key service (LogicPacks keys) swaps it for the real value only on HTTPS requests to the hosts that key allows.

@@ -25,7 +25,7 @@ describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
     expect(screen.getByTestId('proof')).toHaveTextContent(PROOF);
     expect(screen.getByTestId('trust-line')).toHaveTextContent(TRUST_LINE);
     expect(screen.getByTestId('trust-line').querySelector('a').getAttribute('href')).toBe('/docs/security');
-    for (const id of ['why-not', 'keys', 'problem', 'belief', 'pack', 'how', 'packs', 'today', 'open']) expect(container.querySelector(`#${id}`), id).toBeNull();
+    for (const id of ['why-not', 'keys', 'problem', 'belief', 'pack', 'packs', 'today', 'open']) expect(container.querySelector(`#${id}`), id).toBeNull();
     expect(container.querySelector('main').textContent).not.toMatch(/\bComing\b|\bBeta\b/);
     expect(container.textContent).not.toMatch(/\u2014|human-reviewed/);
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
@@ -56,7 +56,7 @@ describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
 
   it('copy gives the full prompt', () => {
     renderAt('/');
-    expect(screen.getByRole('button', { name: 'Copy this prompt for your agent' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy this example as a prompt for your agent' })).toBeInTheDocument();
     expect(promptFor(PROMPT_LINES[0])).toBe(`${PROMPT_LEAD} ${PROMPT_LINES[0]}. Read https://logicpacks.io/setup.md first.`);
   });
 });

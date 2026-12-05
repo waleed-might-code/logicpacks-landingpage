@@ -200,10 +200,10 @@ test.describe('LogicPacks landing: smoke', () => {
     const bar = page.getByTestId('prompt-bar');
     await expect(bar).toContainText('Use logicpacks.io to');
     await bar.hover();
-    const a = await page.getByTestId('prompt-text').textContent();
+    const a = await page.getByTestId('prompt-text-row').getAttribute('data-shown');
     await page.waitForTimeout(1500);
-    expect(await page.getByTestId('prompt-text').textContent()).toBe(a);
-    await bar.getByRole('button', { name: /Copy this prompt/ }).click();
+    expect(await page.getByTestId('prompt-text-row').getAttribute('data-shown')).toBe(a);
+    await bar.getByRole('button', { name: /Copy this example/ }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toMatch(/^Use logicpacks\.io to .+\. Read https:\/\/logicpacks\.io\/setup\.md first\.$/);
     expect(await page.locator('script[src*="platform.twitter.com"]').count()).toBe(0);
