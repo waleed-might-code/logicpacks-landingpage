@@ -165,6 +165,10 @@ export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.
 // logicpacks-v2-spec.md). Checked 2026-12-05: 424 repos owned by Majboor + 470 by waleedsworld (about 790 non-fork,
 // ~15 GB), consistent with 400+ repos and 50M+ lines. Never name clients.
 export const PROOF = 'Since February 2026, TechRealm, our AI development arm, has handed 400+ repos and over 50 million lines of code between people and agents with packs, across our own companies.';
+// Waleed 2026-12-05 (via coordinator): a PRIVATE disclosure program exists and independent researchers have tested it.
+// No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
+export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
+export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
 // owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
 // Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared

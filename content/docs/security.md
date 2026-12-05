@@ -12,6 +12,10 @@
 - The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.
 - For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-…243) so you can tell keys apart.
 
+## Independent testing
+
+Tested by independent security researchers through our private disclosure program. Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io.
+
 ## Try it safely
 
 Test it before you hand a real key to anyone.

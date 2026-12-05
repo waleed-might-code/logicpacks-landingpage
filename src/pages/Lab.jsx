@@ -5,7 +5,7 @@ import Flood from '../components/Flood';
 import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
 import { Link } from 'react-router-dom';
-import { CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, TRUST_LINE } from '../handover';
+import { CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
 // Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
@@ -24,7 +24,7 @@ export default function Lab() {
           <p data-testid="category" className="mt-7 text-center font-display text-[18px] italic text-[#ECE8DF] sm:text-[21px]" style={{ fontVariationSettings: '"opsz" 24' }}>
             {HERO.category}
           </p>
-          <p data-testid="proof" className="mx-auto mt-3 max-w-[44rem] text-center text-[14px] leading-relaxed text-[#8C8A85] sm:text-[15px]">{PROOF}</p>
+          <p data-testid="proof" className="mx-auto mt-3 max-w-[44rem] text-center text-[14px] leading-relaxed text-[#8C8A85] sm:text-[15px]">{PROOF} {SECURITY_PROOF}</p>
           <p data-testid="trust-line" className="mt-2 text-center text-[14px] text-[#8C8A85] sm:text-[15px]">
             <Link to="/docs/security" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">{TRUST_LINE}</Link>
           </p>
