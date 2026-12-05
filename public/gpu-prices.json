@@ -1,6 +1,6 @@
 {
- "updated": 1796484551,
- "updated_iso": "2026-12-05T15:29:11Z",
+ "updated": 1796487821,
+ "updated_iso": "2026-12-05T16:23:41Z",
  "source": "Vast.ai public offers (community GPU providers)",
  "currency": "USD",
  "filter": "on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. 20 GB disk; provider price as-is, no markup",
@@ -10,71 +10,71 @@
   {
    "gpu": "RTX 3060",
    "vram_gb": 12,
-   "available": 29,
-   "lowest_usd_h": 0.063,
-   "median_usd_h": 0.085,
+   "available": 30,
+   "lowest_usd_h": 0.056,
+   "median_usd_h": 0.078,
    "grant_ok": true
   },
   {
    "gpu": "RTX 3090",
    "vram_gb": 24,
-   "available": 32,
+   "available": 23,
    "lowest_usd_h": 0.171,
-   "median_usd_h": 0.251,
+   "median_usd_h": 0.244,
    "grant_ok": true
   },
   {
    "gpu": "RTX 4090",
    "vram_gb": 24,
-   "available": 55,
+   "available": 59,
    "lowest_usd_h": 0.371,
-   "median_usd_h": 0.514,
+   "median_usd_h": 0.539,
    "grant_ok": true
   },
   {
    "gpu": "RTX 5090",
    "vram_gb": 32,
-   "available": 50,
-   "lowest_usd_h": 0.497,
-   "median_usd_h": 0.826,
+   "available": 49,
+   "lowest_usd_h": 0.481,
+   "median_usd_h": 0.744,
    "grant_ok": false
   },
   {
    "gpu": "RTX A5000",
    "vram_gb": 24,
-   "available": 7,
-   "lowest_usd_h": 0.232,
+   "available": 5,
+   "lowest_usd_h": 0.215,
    "median_usd_h": 0.236,
    "grant_ok": false
   },
   {
    "gpu": "RTX A6000",
    "vram_gb": 48,
-   "available": 6,
+   "available": 7,
    "lowest_usd_h": 0.406,
-   "median_usd_h": 0.507,
+   "median_usd_h": 0.499,
    "grant_ok": true
   },
   {
    "gpu": "L40S",
    "vram_gb": 45,
    "available": 7,
-   "lowest_usd_h": 0.606,
-   "median_usd_h": 0.805,
+   "lowest_usd_h": 0.604,
+   "median_usd_h": 0.804,
    "grant_ok": true
   },
   {
    "gpu": "A100 PCIE",
    "vram_gb": 40,
-   "available": 12,
-   "lowest_usd_h": 0.35,
-   "median_usd_h": 0.765,
+   "available": 11,
+   "lowest_usd_h": 0.604,
+   "median_usd_h": 0.81,
    "grant_ok": false
   },
   {
    "gpu": "A100 SXM4",
    "vram_gb": 40,
-   "available": 18,
+   "available": 20,
    "lowest_usd_h": 0.437,
    "median_usd_h": 0.912,
    "grant_ok": false
@@ -90,17 +90,17 @@
   {
    "gpu": "H100 SXM",
    "vram_gb": 80,
-   "available": 4,
-   "lowest_usd_h": 1.739,
-   "median_usd_h": 2.912,
+   "available": 3,
+   "lowest_usd_h": 2.406,
+   "median_usd_h": 3.952,
    "grant_ok": false
   },
   {
    "gpu": "H200",
    "vram_gb": 140,
    "available": 2,
-   "lowest_usd_h": 3.834,
-   "median_usd_h": 4.321,
+   "lowest_usd_h": 4.611,
+   "median_usd_h": 4.938,
    "grant_ok": false
   }
  ]

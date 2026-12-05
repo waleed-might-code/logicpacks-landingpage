@@ -128,7 +128,7 @@ export function TrackTrailer({ track }) {
   const k = `_tracks/${track}`;
   return (
     <section data-testid="track-trailer" aria-label="Course trailer" className="mt-8 max-w-[46rem]">
-      <Player k={k} v={m.trailer} label={m.trailer.title} />
+      <Player k={k} v={m.trailer} label={m.trailer.title} eager />
       <Transcript k={k} v={m.trailer} title="Trailer transcript" />
     </section>
   );
