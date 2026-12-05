@@ -21,7 +21,7 @@ export const MANAGED = {
   per: 'per month per owner',
   status: 'Launching soon',
   points: [
-    'We run an always-on key host for you, so guests keep access while your machine is off. Keys are stored only as ciphertext.',
+    'Opt-in: we run an always-on key host for you, so guests keep access while your machine is off. It holds keys only as ciphertext; self-host stays the default.',
     'We run the LLM work for you, so you need no LLM key.',
     'Unlimited guests, fair-use conversions.',
   ],
@@ -35,7 +35,7 @@ export default function PricingLab() {
         <Label>Pricing</Label>
         <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Self-host free. Managed for $2.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
-          Everything runs on your machine with your own LLM key, free. No account needed for the people you send a pack to. Paid APIs run on your own keys and cost what the provider charges.
+          Everything runs on your machine, free. An LLM key of your own is needed only for optional LLM steps such as summaries. No account needed for the people you send a pack to. Paid APIs run on your own keys and cost what the provider charges.
         </p>
         <p data-testid="free-commitment" className="mt-4 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{freeCommitment()}</p>
       </section>
@@ -44,7 +44,7 @@ export default function PricingLab() {
           <div data-testid="plan-free" className="rounded-2xl border border-muted bg-[#141413] p-6 md:rounded-r-none">
             <div className={`${mono} text-ink`}>Self-host</div>
             <div style={serif} className="mt-4 text-[48px] leading-none text-ink">$0</div>
-            <p className="mt-4 text-[14px] leading-relaxed text-muted">On your machine, with your own LLM key.</p>
+            <p className="mt-4 text-[14px] leading-relaxed text-muted">On your machine. Today we never store your keys.</p>
             <ul className="mt-4 space-y-2.5 text-[15px] text-ink">
               {SELF_HOST.map((t) => (
                 <li key={t}>{t}</li>
