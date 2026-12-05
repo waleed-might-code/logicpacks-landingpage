@@ -57,6 +57,7 @@ try {
     const canonical = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
     const title = page.path === '/' ? agent.HOME_TITLE : `${page.title} · LogicPacks`;
     const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path, social: page.social });
+    mkdirSync(`dist/${file}`.replace(/\/[^/]+$/, ''), { recursive: true });
     writeFileSync(`dist/${file}`, html);
 
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;

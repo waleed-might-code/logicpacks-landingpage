@@ -8,7 +8,7 @@ export const RESERVED = new Set([
   // site routes (SPA + markdown twins)
   'about', 'changelog', 'compare', 'demo', 'docs', 'download', 'flood', 'for-everyone', 'learn', 'llms', 'new', 'overview',
   'packs', 'pricing', 'privacy', 'protocol', 'releases', 'research', 'safety', 'spaces', 'status', 'story', 'terms', 'thesis',
-  'trust', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security',
+  'deploy', 'trust', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security',
   // static folders and functions
   'api', 'assets', 'badge', 'bg', 'brands', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'windows', 'content',
   // legacy URLs that 301 to site pages (src/agent.js OLD_REDIRECTS)

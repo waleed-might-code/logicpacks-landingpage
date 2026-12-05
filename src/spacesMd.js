@@ -396,7 +396,7 @@ ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 
 ## Pages
 
-${pages.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${pages.filter((p) => !p.path?.startsWith('/deploy')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## Workspace app (earlier product)
 

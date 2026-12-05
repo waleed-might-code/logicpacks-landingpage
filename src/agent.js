@@ -53,6 +53,7 @@ export const PAGES = [
   { path: '/changelog', md: '/changelog.md', title: 'Changelog', og: 'docs', summary: 'Every release of the logicpacks CLI, newest first.', description: 'LogicPacks changelog: every release of the logicpacks CLI, newest first.' },
   { path: '/status', md: '/status.md', title: 'Status', og: 'docs', summary: 'Live checks of the registry, the remote MCP connector, release downloads and PyPI.', description: 'LogicPacks status: live checks of the registry, the remote MCP connector, release downloads and the PyPI package.' },
   { path: '/trust', md: '/trust.md', title: 'Why trust it', og: 'trust', summary: 'TechRealm takes responsibility: verified listing, signed packs and releases, permissions, a public setup file, disclosure and revocation. What is true today.', description: 'Why trust LogicPacks: only packs verified by LogicPacks are listed, signed packs and releases, permissions your agent asks about first, a public setup file, disclosure and revocation.' },
+  { path: '/deploy/terms', md: '/deploy/terms.md', title: 'Terms for deploy', og: 'docs', noindex: true, summary: 'The terms for LogicPacks Deploy: what is not allowed, suspension, your data, what we store, the waitlist and early access.', description: 'Terms for LogicPacks Deploy: acceptable use, suspension, your responsibility for your app and data, what we store, the waitlist and early access.' },
   { path: '/pricing', md: '/pricing.md', title: 'Pricing', og: 'pricing', summary: 'Self-host: free, on your machine. Enterprise: talk to us.', description: 'LogicPacks is free to access: no subscription, no credits, no sign-up. Packs run on your own machines; rented GPUs are optional at the provider price.' },
   { path: '/download', md: '/download.md', title: 'Download the workspace app (earlier product)', noindex: true, summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
   { path: '/privacy', md: '/privacy.md', title: 'Privacy', summary: 'What we store, what we never store, the cloud sandbox and deletion.', description: 'LogicPacks by TechRealm privacy policy: what we store, what we never store, the cloud sandbox and deletion. Operated by Al Jash Trading, Abu Dhabi.' },
@@ -70,7 +71,7 @@ export const OLD_REDIRECTS = [
   ['/about', '/learn'], ['/cli', '/docs/setup'], ['/stack', '/learn'],
   ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
   ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
-  ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/roadmap', '/docs/roadmap'], ['/everyone', '/for-everyone'],
+  ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/roadmap', '/docs/roadmap'], ['/deploy', '/deploy/terms'], ['/everyone', '/for-everyone'],
 ];
 
 
@@ -285,7 +286,7 @@ ${FOR_ASSISTANTS}
 
 ## Pages
 
-${PAGES.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${PAGES.filter((p) => !p.path.startsWith('/deploy')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## For agents
 
