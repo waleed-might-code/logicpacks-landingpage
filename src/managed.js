@@ -33,6 +33,7 @@ export const MANAGED_PAGE = {
     ]],
     ['Deletion', [
       'lp keys managed off KEY: the key goes back to your machine and its ciphertext is deleted on our side at once. lp keys managed status shows what is left.',
+      'When no key of yours is left on managed, lp first pulls your call log to your machine, then everything of yours on our side is deleted: call log, cap counters, grants and settings.',
       'Managed ciphertext is not copied into our backups, so the deleted copy is the only copy.',
       'Revoking a guest reaches the managed host when you revoke (lp pushes it), and the host also re-checks every grant with the registry at least every 15 seconds. Tickets for a revoked grant are refused.',
     ]],
