@@ -244,6 +244,7 @@ export function CourseIndex() {
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[64px]">{`${COURSE.title}.`}</h1>
         <p className="mt-6 max-w-[40rem] text-[18px] leading-relaxed text-ink">{COURSE.lead}</p>
         <p data-testid="course-free" className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-muted">{COURSE.free}</p>
+        <p data-testid="course-templates" className="mt-2 max-w-[40rem] text-[15px] leading-relaxed text-muted">Want a real app to practice on? <a href="/templates" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Start from a template</a>: each one runs with one command, no keys.</p>
         <div data-md-skip="true" className="mt-7 flex flex-wrap items-center gap-3">
           {complete ? (
             <div data-testid="course-complete" className="w-full max-w-[40rem] rounded-2xl border border-ink/40 p-5">

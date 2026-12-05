@@ -8,6 +8,7 @@ const TWINS = {
   '/about': '/about.md',
   '/build': '/build.md',
   '/install': '/install.md',
+  '/templates': '/templates.md',
   '/protocol': '/protocol.md',
   '/thesis': '/thesis.md',
   '/spaces': '/spaces-list.md',

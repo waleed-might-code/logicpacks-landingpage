@@ -94,6 +94,9 @@ const CHECKS = [
   ['/compare.md', 'text/markdown', ['# LogicPacks compared', 'As of 2026-12-03', 'AGENTS.md', 'MCP servers', 'not a secret manager', 'When to pick something else', ...OPERATOR]],
   ['/safety.md', 'text/markdown', ['# LogicPacks safety', '## 1. Key values never leave your machine', '127.0.0.1', '## 5. Removing access', '## 7. What this does not protect against', 'workspace-safety.md', ...OPERATOR]],
   ['/workspace-safety.md', 'text/markdown', ['## 0. Open source', '## 2. What the helper installs', '<!-- logicpacks:start -->', '<!-- logicpacks:end -->', 'lp uninstall', '.lp-backup-', ...OPERATOR]],
+  ['/templates', 'text/html', ['Start from a template.', 'Tech-Realm/starter-saas', 'type="text/markdown" href="https://logicpacks.io/templates.md"', ...OPERATOR]],
+  ['/templates.md', 'text/markdown', ['Start from a template', 'github.com/Tech-Realm/starter-fullstack', '/edit', ...OPERATOR]],
+  ['/llms.txt', 'text/plain', ['## Starter templates', 'Tech-Realm/starter-landing']],
 ];
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
@@ -114,6 +117,29 @@ if (!base.includes('localhost')) {
     if (!ok) failed++;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${f} -> ${res.status}`);
   }
+}
+// The repo -> pack converter behind logicpacks.io/<owner>/<repo> (proxied; not served by vite preview): agents get
+// markdown by Accept header and by .md, people get the page, JSON stays JSON.
+if (!base.includes('localhost')) {
+  for (const [path, accept, type, needles] of [
+    ['/Tech-Realm/pack-protocol', 'text/markdown', 'text/markdown', ['# Tech-Realm/pack-protocol as a LogicPacks pack', '## Run it locally', 'uvx logicpacks@latest add github.com/Tech-Realm/pack-protocol --clone']],
+    ['/Tech-Realm/pack-protocol.md', '*/*', 'text/markdown', ['# Tech-Realm/pack-protocol as a LogicPacks pack']],
+    ['/Tech-Realm/pack-protocol', 'text/html', 'text/html', ['Give this to your agent', 'Run it yourself', "What's inside this pack", 'type="text/markdown"']],
+    ['/Tech-Realm/pack-protocol/edit.md', '*/*', 'text/markdown', ['uvx logicpacks@latest remix github.com/Tech-Realm/pack-protocol']],
+    ['/Tech-Realm/pack-protocol/edit', 'text/html', 'text/html', ['Make your own flavour of', 'never']],
+    ['/Tech-Realm/pack-protocol/invite.md', '*/*', 'text/markdown', ['invite']],
+  ]) {
+    const res = await fetch(base + path, { headers: { Accept: accept, 'User-Agent': 'Mozilla/5.0' } });
+    const body = await res.text();
+    const missing = needles.filter((n) => !body.includes(n));
+    const ok = res.ok && (res.headers.get('content-type') || '').includes(type) && !missing.length && !body.includes('Public repos for now');
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} converter ${path} (${accept}) ${res.status}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
+  }
+  const j = await fetch('https://convert.logicpacks.io/api/repo/Tech-Realm/pack-protocol/bundle');
+  const jok = j.ok && (j.headers.get('content-type') || '').includes('application/json') && Array.isArray((await j.json()).files);
+  if (!jok) failed++;
+  console.log(`${jok ? 'ok  ' : 'FAIL'} converter bundle JSON`);
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /how-it-works, Course on /learn; /download is noindex.
 for (const [path, needles] of [
