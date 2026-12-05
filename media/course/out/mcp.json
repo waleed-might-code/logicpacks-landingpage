@@ -1,0 +1,46 @@
+{
+  "slug": "mcp",
+  "file": "lesson",
+  "title": "What is MCP, and how do agents use tools?",
+  "duration": 110.77,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "MCP, the Model Context Protocol, is an open standard for plugging tools into any agent. One server, every agent that speaks MCP.",
+    "On its own, a model can only write text. Tools let it act: search the web, query a database, open a ticket. An MCP server lists its tools, each with a name, a description and the inputs it takes. The agent is the client. It calls them when it needs to.",
+    "A local server runs on your computer, as a small program the agent starts. A remote server lives at a URL. Public tools can work without an account. Private ones sign in, usually with OAuth. Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Claude.ai and ChatGPT can all connect.",
+    "Here it is for real. One command adds the LogicPacks server to Claude Code, by its URL. List the servers, and it shows as connected.",
+    "Then ask the agent to use the tools. It shows the tool call and its input, and asks before it runs. The public tools need no account. The server answers, and the agent reports back.",
+    "Be careful what you connect. A tool can do whatever its server allows. Connect servers you trust, give them the least access they need, and never put a raw API key where the agent can read it. Try it: add the server, then ask your agent to look up a repo as a pack."
+  ],
+  "files": {
+    "card.webp": 11236,
+    "fig-tool-call.mp4": 304159,
+    "fig-tool-call.webm": 349803,
+    "fig-tool-call.webp": 33122,
+    "lesson.mp4": 4364677,
+    "lesson.vtt": 2601,
+    "lesson.webm": 2703756,
+    "poster.webp": 22988
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-tool-call.mp4",
+      "webm": "fig-tool-call.webm",
+      "poster": "fig-tool-call.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 14.7,
+      "alt": "Screen recording of a real terminal session: Claude Code is asked to look up the repo Tech-Realm/pack-protocol with the logicpacks tools. It shows each tool call with its input and asks before running it, then reports what the server returned.",
+      "caption": "A real session (waiting sped up): the agent shows each MCP tool call and asks before it runs."
+    }
+  ],
+  "recordings": [
+    "add",
+    "call",
+    "loop"
+  ],
+  "built": "2026-12-05"
+}

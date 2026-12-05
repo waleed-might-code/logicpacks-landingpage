@@ -78,6 +78,10 @@ const CHECKS = [
   ['/learn/ai-coding-agents', 'text/html', ['What is an AI coding agent?', 'Roman Urdu', 'Try it', 'npx @google/gemini-cli', 'type="text/markdown" href="https://logicpacks.io/learn/ai-coding-agents.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan', '\u2014']],
   ['/learn/mocks.md', 'text/markdown', ['# Mocks and demo data', '```sh\nuvx logicpacks@latest add github.com/waleedsworld/ai-seo-tool --clone\n```', ...OPERATOR]],
   ['/learn/put-it-live.md', 'text/markdown', ['logicpacks deploy', 'host anywhere'], ['Pakistan first', 'starting with Pakistan']],
+  // Course media (2026-12-05): the lesson is complete without the video. The twin carries the transcript and a link to the file.
+  ['/learn/ai-coding-agents.md', 'text/markdown', ['## Video transcript', 'A chat assistant answers. A coding agent acts.', '/learn/media/ai-coding-agents/lesson.mp4', 'npx @google/gemini-cli', 'Diagram: a coding agent works in a loop.']],
+  ['/learn/ai-coding-agents', 'text/html', ['data-testid="lesson-video"', '/learn/media/ai-coding-agents/poster.webp', 'Video transcript', 'fig-loop.svg']],
+  ['/learn/media/ai-coding-agents/lesson.vtt', 'text/vtt', ['WEBVTT', 'A coding agent acts.']],
   ['/about', 'text/html', ["Why it's called LogicPacks.", 'An initiative to close the AI gap in emerging countries.', 'Let someone work on your app without giving them your keys.', 'Start the course', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
   ['/', 'text/html', ["Why it's called LogicPacks", 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
   ['/index.md', 'text/markdown', ["**Why it's called LogicPacks:** We pack logic, tools, skills and compute", 'https://logicpacks.io/learn']],

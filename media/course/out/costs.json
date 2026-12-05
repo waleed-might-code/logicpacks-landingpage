@@ -1,0 +1,44 @@
+{
+  "slug": "costs",
+  "file": "lesson",
+  "title": "Costs: free tiers, student options, staying within budget",
+  "duration": 109.14,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "You can learn and build a lot for free. The money goes to two things: model use, and paid APIs. Watch those two.",
+    "Free to start. LogicPacks is free, and needs no account for public packs, the URL swap or local mocks. Agents: Gemini CLI has a free tier with a Google account, GitHub Copilot has a free plan, and OpenCode is open source. Local models: tools like Ollama run open models on your own computer. Hosting: Vercel, Netlify and Cloudflare Pages have free plans. And GPUs are free to start: apply for a GPU grant, or bring your own provider account.",
+    "Here is a local model, for real. One command starts llama3.2 with Ollama. We ask a question, and the answer comes from this computer. No API bill.",
+    "Students: the GitHub Student Developer Pack gives verified students free access to GitHub Copilot, and offers from other developer tools. Check the current list there.",
+    "To stay within budget: Build on mocks, so experiments cost nothing. Set a monthly spending limit in every provider's dashboard. Share per-person, rate-limited keys instead of your main key. Use a smaller, cheaper model for simple or bulk tasks. And free tiers change, so check the pricing page before you rely on one.",
+    "So: learning is mostly free. Watch model use and paid APIs. Try it. Run a small model on your own computer, then set a spending limit today, before you need it."
+  ],
+  "files": {
+    "card.webp": 7256,
+    "fig-ollama.mp4": 97062,
+    "fig-ollama.webm": 101224,
+    "fig-ollama.webp": 19868,
+    "lesson.mp4": 4274788,
+    "lesson.vtt": 2911,
+    "lesson.webm": 2534851,
+    "poster.webp": 15088
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-ollama.mp4",
+      "webm": "fig-ollama.webm",
+      "poster": "fig-ollama.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 14.5,
+      "alt": "Screen recording of a real terminal session: ollama run starts the open model llama3.2 on this computer, a one-sentence question is typed, and the model answers locally.",
+      "caption": "A real session: Ollama runs an open model on your own computer and answers a question, with no API bill."
+    }
+  ],
+  "recordings": [
+    "ollama"
+  ],
+  "built": "2026-12-05"
+}

@@ -1,4 +1,15 @@
 {
+  "add-a-contributor": [
+    {
+      "kind": "svg",
+      "src": "fig-access.svg",
+      "after": 1,
+      "width": 800,
+      "height": 450,
+      "alt": "Diagram: you invite a contributor through a set of rules: which keys, which hosts, how long before keys expire, and how fast with a rate limit. Your real keys stay with you. To offboard, take back each key and remove them from the repo, with nothing to rotate.",
+      "caption": "Access goes through your rules: which keys, which hosts, how long, how fast. Offboarding leaves nothing to rotate."
+    }
+  ],
   "ade-vs-ide": [
     {
       "kind": "svg",
@@ -19,6 +30,114 @@
       "height": 500,
       "alt": "Diagram: a coding agent works in a loop. Read the files, make a plan, edit, run the app or the tests, check the result, then repeat until the task is done.",
       "caption": "The loop every coding agent runs: read, plan, edit, run, check, and again until the task is done."
+    }
+  ],
+  "costs": [
+    {
+      "kind": "svg",
+      "src": "fig-costs.svg",
+      "after": 2,
+      "width": 800,
+      "height": 410,
+      "alt": "Diagram: on the left, things that are free to start: LogicPacks, local mocks, local models and free hosting plans. On the right, the two costs to watch, model use and paid APIs, each as a bar that stops at your spending limit, set in every provider dashboard.",
+      "caption": "Most of the learning is free. Watch the two meters that cost money, model use and paid APIs, and put a spending limit on each."
+    }
+  ],
+  "mcp": [
+    {
+      "kind": "svg",
+      "src": "fig-mcp-plug.svg",
+      "after": 0,
+      "width": 800,
+      "height": 450,
+      "alt": "Diagram: three agents, Claude Code, Codex and Cursor, each connect to the same MCP server. The server lists its tools: search_packs, get_pack and convert_repo. Each agent is a client that calls them.",
+      "caption": "One MCP server lists its tools once. Every agent that speaks MCP can call them."
+    }
+  ],
+  "mocks": [
+    {
+      "kind": "svg",
+      "src": "fig-stateful.svg",
+      "after": 1,
+      "width": 800,
+      "height": 470,
+      "alt": "Diagram: a simple mock returns the same canned list, so a customer you create is not in it. A stateful mock remembers: create a customer, list customers, and the new one is there.",
+      "caption": "A stateful mock remembers what you create, which is enough to click through most of an app."
+    }
+  ],
+  "packs": [
+    {
+      "kind": "svg",
+      "src": "fig-inside.svg",
+      "after": 0,
+      "width": 800,
+      "height": 500,
+      "alt": "Diagram: a pack holds four things. The core logic and purpose in plain words; playbooks for design, deploy, CI/CD and security; the names of the keys (never the values) with local mocks for the rest; and rules for the agent working on the code.",
+      "caption": "What a pack carries besides the code: purpose, playbooks, key names with mocks, and rules for the agent."
+    }
+  ],
+  "prompt-and-review": [
+    {
+      "kind": "svg",
+      "src": "fig-verify.svg",
+      "after": 1,
+      "width": 800,
+      "height": 430,
+      "alt": "Diagram: the agent says done, which is a claim. Before the commit you check five things: read the diff, run the app, run the tests, nothing invented, and no key in the commit.",
+      "caption": "Between \"done\" and the commit sits your review: read the diff, run the app, run the tests, look for invented things, keep keys out."
+    }
+  ],
+  "put-it-live": [
+    {
+      "kind": "svg",
+      "src": "fig-live.svg",
+      "after": 2,
+      "width": 800,
+      "height": 420,
+      "alt": "Diagram: your code holds no keys and keeps .env ignored. It is built and sent to your host. On the host, live keys are set as environment variables. The host serves the app to users. Live keys are yours and set on the host, never in the code.",
+      "caption": "Putting it live: the code is built and sent to your host, and your live keys are set there as environment variables, never in the code."
+    }
+  ],
+  "remix": [
+    {
+      "kind": "svg",
+      "src": "fig-remix.svg",
+      "after": 2,
+      "width": 800,
+      "height": 450,
+      "alt": "Diagram: the original repo is forked into your fork. The owner's keys are never copied. Your fork starts on mocks and uses your own keys. A credit line, Remixed from, points back from your fork to the original, and your fork gets its own Edit button.",
+      "caption": "A remix is your own fork: the owner's keys stay behind, yours runs on mocks until you add your own keys, and a credit line points back."
+    }
+  ],
+  "share-safely": [
+    {
+      "kind": "svg",
+      "src": "fig-vault.svg",
+      "after": 2,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: a teammate's agent holds only a placeholder. Its call goes through your machine, where the key sits in a vault; your machine adds the key for an allowed host, calls the API, and scrubs the key from the response before it goes back.",
+      "caption": "The key never leaves your machine: it is added there for allowed hosts and scrubbed from the response."
+    }
+  ],
+  "skills": [
+    {
+      "kind": "svg",
+      "src": "fig-skill-load.svg",
+      "after": 0,
+      "width": 800,
+      "height": 430,
+      "alt": "Diagram: four installed skills, each shown as one line. The task \"write a commit message\" matches the commit-message skill, and only that skill opens in full to show its instructions.",
+      "caption": "The agent reads one line per skill. Only the skill that matches the task opens in full."
+    },
+    {
+      "kind": "svg",
+      "src": "fig-skill-vs.svg",
+      "after": 1,
+      "width": 800,
+      "height": 400,
+      "alt": "Diagram comparing three things. AGENTS.md carries house rules for one project. A skill carries instructions for one kind of job. A Super Skill carries instructions plus code plus checks.",
+      "caption": "AGENTS.md is house rules, a skill is instructions, a Super Skill adds the code and the checks."
     }
   ]
 }

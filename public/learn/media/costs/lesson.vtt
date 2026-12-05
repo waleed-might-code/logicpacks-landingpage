@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.420
+You can learn and build a lot
+
+2
+00:00:02.420 --> 00:00:03.180
+for free.
+
+3
+00:00:03.350 --> 00:00:05.600
+The money goes to two things:
+
+4
+00:00:05.600 --> 00:00:07.530
+model use, and paid APIs.
+
+5
+00:00:07.530 --> 00:00:08.920
+Watch those two.
+
+6
+00:00:09.770 --> 00:00:10.920
+Free to start.
+
+7
+00:00:10.920 --> 00:00:14.200
+LogicPacks is free, and needs no account
+
+8
+00:00:14.200 --> 00:00:16.910
+for public packs, the URL swap or
+
+9
+00:00:16.910 --> 00:00:18.050
+local mocks.
+
+10
+00:00:18.220 --> 00:00:21.010
+Agents: Gemini CLI has a free tier
+
+11
+00:00:21.010 --> 00:00:24.040
+with a Google account, GitHub Copilot
+
+12
+00:00:24.040 --> 00:00:26.660
+has a free plan, and OpenCode is
+
+13
+00:00:26.660 --> 00:00:27.800
+open source.
+
+14
+00:00:27.970 --> 00:00:30.600
+Local models: tools like Ollama run
+
+15
+00:00:30.600 --> 00:00:33.240
+open models on your own computer.
+
+16
+00:00:33.410 --> 00:00:36.380
+Hosting: Vercel, Netlify and Cloudflare
+
+17
+00:00:36.380 --> 00:00:38.210
+Pages have free plans.
+
+18
+00:00:38.380 --> 00:00:40.640
+And GPUs are free to start:
+
+19
+00:00:40.640 --> 00:00:43.240
+apply for a GPU grant, or bring
+
+20
+00:00:43.240 --> 00:00:45.570
+your own provider account.
+
+21
+00:00:46.420 --> 00:00:49.050
+Here is a local model, for real.
+
+22
+00:00:49.050 --> 00:00:52.480
+One command starts llama3.2 with Ollama.
+
+23
+00:00:52.650 --> 00:00:54.980
+We ask a question, and the answer
+
+24
+00:00:54.980 --> 00:00:56.750
+comes from this computer.
+
+25
+00:00:56.750 --> 00:00:57.750
+No API bill.
+
+26
+00:01:01.620 --> 00:01:04.280
+Students: the GitHub Student Developer
+
+27
+00:01:04.280 --> 00:01:07.080
+Pack gives verified students free access
+
+28
+00:01:07.080 --> 00:01:09.890
+to GitHub Copilot, and offers from other
+
+29
+00:01:09.890 --> 00:01:11.160
+developer tools.
+
+30
+00:01:11.330 --> 00:01:13.100
+Check the current list there.
+
+31
+00:01:13.950 --> 00:01:15.610
+To stay within budget:
+
+32
+00:01:15.720 --> 00:01:18.900
+Build on mocks, so experiments cost nothing.
+
+33
+00:01:19.010 --> 00:01:21.420
+Set a monthly spending limit in every
+
+34
+00:01:21.420 --> 00:01:22.940
+provider's dashboard.
+
+35
+00:01:23.050 --> 00:01:25.350
+Share per-person, rate-limited keys
+
+36
+00:01:25.350 --> 00:01:27.150
+instead of your main key.
+
+37
+00:01:27.260 --> 00:01:29.910
+Use a smaller, cheaper model for simple
+
+38
+00:01:29.910 --> 00:01:31.010
+or bulk tasks.
+
+39
+00:01:31.120 --> 00:01:33.460
+And free tiers change, so check the
+
+40
+00:01:33.460 --> 00:01:36.010
+pricing page before you rely on one.
+
+41
+00:01:36.860 --> 00:01:39.190
+So: learning is mostly free.
+
+42
+00:01:39.190 --> 00:01:41.830
+Watch model use and paid APIs.
+
+43
+00:01:42.000 --> 00:01:42.480
+Try it.
+
+44
+00:01:42.480 --> 00:01:44.450
+Run a small model on your own
+
+45
+00:01:44.450 --> 00:01:46.830
+computer, then set a spending limit
+
+46
+00:01:46.830 --> 00:01:48.740
+today, before you need it.

@@ -1,0 +1,44 @@
+{
+  "slug": "share-safely",
+  "file": "lesson",
+  "title": "Sharing a codebase with a person and their agent, safely",
+  "duration": 93.2,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "GitHub shares the code. The hard part is the keys. Never paste a key into a chat, a .env file you send, or an agent's context.",
+    "A secret key usually gives full access. Once someone has it, you cannot take it back without rotating it everywhere, and you cannot tell their calls from yours. And an agent that sees a key can leak it into logs, commits or chats.",
+    "Here is the safe way, with LogicPacks. Your key sits in an encrypted vault, on your machine. Your teammate's agent only gets a placeholder. Their call goes through your machine, which adds the real key, only for hosts you allow, and scrubs it from the response. Access expires by itself, or ends at once when you revoke it.",
+    "For real: we store a key. The value goes into a hidden prompt, so it never appears on screen. key ls shows it masked. And logicpacks scan catches a key left in a .env file, before you push.",
+    "Two things to know. Access pauses while your machine is offline. And there is no spend cap per key yet, so set a spending limit at the provider too.",
+    "So: they use the key. They never see it. Try it. Store a key, share it with someone for a week, then take it back."
+  ],
+  "files": {
+    "card.webp": 9408,
+    "fig-keys.mp4": 180795,
+    "fig-keys.webm": 198544,
+    "fig-keys.webp": 20446,
+    "lesson.mp4": 3459445,
+    "lesson.vtt": 2392,
+    "lesson.webm": 2038935,
+    "poster.webp": 19972
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-keys.mp4",
+      "webm": "fig-keys.webm",
+      "poster": "fig-keys.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 21.68,
+      "alt": "Screen recording of a real terminal session: logicpacks key add stores a key through a hidden prompt, key ls lists it masked, and logicpacks scan finds a key left in a .env file.",
+      "caption": "A real session: the key value goes into a hidden prompt, is listed masked, and logicpacks scan catches a key left in .env."
+    }
+  ],
+  "recordings": [
+    "keys"
+  ],
+  "built": "2026-12-05"
+}

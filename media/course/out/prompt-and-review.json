@@ -1,0 +1,44 @@
+{
+  "slug": "prompt-and-review",
+  "file": "lesson",
+  "title": "Prompting and reviewing agent work: verify, don't trust",
+  "duration": 95.08,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "An agent saying \"done\" is a claim. Your job is to check it. Read the diff. Run the app. Run the tests.",
+    "Start with the prompt. Prompt like a good manager. One task at a time, small enough to review in a few minutes. Say what done means. Ask for a plan first on anything big. And give context: the file, the error message, a screenshot.",
+    "Then review it like it is someone else's code. Read the diff, and look for files it should not have touched. Run the app yourself, and click through the change. Run the tests, and ask it to add one for the bug it fixed. And watch for invented things: functions, packages or API fields that do not exist.",
+    "And never let a key end up in a commit. Here is a real repo. git diff stat shows what the agent changed. One command installs a hook that scans every commit. This commit carries a .env file with a key in it. The hook refuses it. Take the file out of the commit, and it goes through.",
+    "When the agent goes in circles, stop it. Undo with git, write down what you learned in the prompt, and start a fresh session. A clean start with a better prompt beats ten corrections.",
+    "So: done is a claim. Verify, don't trust. Try it. See what changed, and install the hook that keeps keys out of every commit."
+  ],
+  "files": {
+    "card.webp": 8086,
+    "fig-hook.mp4": 267723,
+    "fig-hook.webm": 299547,
+    "fig-hook.webp": 34190,
+    "lesson.mp4": 3499222,
+    "lesson.vtt": 2828,
+    "lesson.webm": 2171092,
+    "poster.webp": 17920
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-hook.mp4",
+      "webm": "fig-hook.webm",
+      "poster": "fig-hook.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 25.04,
+      "alt": "Screen recording of a real terminal session: git diff --stat shows one changed file, logicpacks scan --install-hook installs a pre-commit hook, a commit that includes a .env file with a key is blocked by the hook, and after the file is taken out of the commit and added to .gitignore the commit goes through.",
+      "caption": "A real session: the hook from logicpacks scan --install-hook blocks a commit that carries a key, then lets the clean commit through."
+    }
+  ],
+  "recordings": [
+    "hook"
+  ],
+  "built": "2026-12-05"
+}

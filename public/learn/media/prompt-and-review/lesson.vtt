@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.890
+An agent saying "done" is a claim.
+
+2
+00:00:02.890 --> 00:00:04.760
+Your job is to check it.
+
+3
+00:00:04.930 --> 00:00:05.910
+Read the diff.
+
+4
+00:00:05.910 --> 00:00:06.750
+Run the app.
+
+5
+00:00:06.750 --> 00:00:07.870
+Run the tests.
+
+6
+00:00:08.720 --> 00:00:10.110
+Start with the prompt.
+
+7
+00:00:10.110 --> 00:00:11.960
+Prompt like a good manager.
+
+8
+00:00:12.130 --> 00:00:14.190
+One task at a time, small enough
+
+9
+00:00:14.190 --> 00:00:16.080
+to review in a few minutes.
+
+10
+00:00:16.250 --> 00:00:17.850
+Say what done means.
+
+11
+00:00:18.020 --> 00:00:20.710
+Ask for a plan first on anything big.
+
+12
+00:00:20.880 --> 00:00:22.690
+And give context: the file,
+
+13
+00:00:22.690 --> 00:00:24.980
+the error message, a screenshot.
+
+14
+00:00:25.830 --> 00:00:27.800
+Then review it like it is someone
+
+15
+00:00:27.800 --> 00:00:28.670
+else's code.
+
+16
+00:00:28.840 --> 00:00:30.680
+Read the diff, and look for files
+
+17
+00:00:30.680 --> 00:00:32.340
+it should not have touched.
+
+18
+00:00:32.510 --> 00:00:34.650
+Run the app yourself, and click through
+
+19
+00:00:34.650 --> 00:00:35.410
+the change.
+
+20
+00:00:35.580 --> 00:00:37.370
+Run the tests, and ask it to
+
+21
+00:00:37.370 --> 00:00:39.380
+add one for the bug it fixed.
+
+22
+00:00:39.550 --> 00:00:41.910
+And watch for invented things:
+
+23
+00:00:41.910 --> 00:00:44.900
+functions, packages or API fields that
+
+24
+00:00:44.900 --> 00:00:46.080
+do not exist.
+
+25
+00:00:46.930 --> 00:00:48.690
+And never let a key end up
+
+26
+00:00:48.690 --> 00:00:49.500
+in a commit.
+
+27
+00:00:49.500 --> 00:00:51.010
+Here is a real repo.
+
+28
+00:00:51.180 --> 00:00:53.910
+git diff stat shows what the agent changed.
+
+29
+00:00:54.880 --> 00:00:57.330
+One command installs a hook that scans
+
+30
+00:00:57.330 --> 00:00:58.320
+every commit.
+
+31
+00:00:59.680 --> 00:01:02.070
+This commit carries a .env file with
+
+32
+00:01:02.070 --> 00:01:02.870
+a key in it.
+
+33
+00:01:02.870 --> 00:01:04.350
+The hook refuses it.
+
+34
+00:01:05.680 --> 00:01:07.500
+Take the file out of the commit,
+
+35
+00:01:07.500 --> 00:01:08.800
+and it goes through.
+
+36
+00:01:13.330 --> 00:01:15.500
+When the agent goes in circles,
+
+37
+00:01:15.500 --> 00:01:16.210
+stop it.
+
+38
+00:01:16.380 --> 00:01:18.390
+Undo with git, write down what you
+
+39
+00:01:18.390 --> 00:01:20.400
+learned in the prompt, and start a
+
+40
+00:01:20.400 --> 00:01:21.370
+fresh session.
+
+41
+00:01:21.540 --> 00:01:23.630
+A clean start with a better prompt
+
+42
+00:01:23.630 --> 00:01:25.130
+beats ten corrections.
+
+43
+00:01:25.980 --> 00:01:27.460
+So: done is a claim.
+
+44
+00:01:27.460 --> 00:01:29.100
+Verify, don't trust.
+
+45
+00:01:29.270 --> 00:01:29.720
+Try it.
+
+46
+00:01:29.720 --> 00:01:32.190
+See what changed, and install the hook
+
+47
+00:01:32.190 --> 00:01:34.680
+that keeps keys out of every commit.

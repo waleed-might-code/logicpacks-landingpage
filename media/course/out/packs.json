@@ -1,0 +1,47 @@
+{
+  "slug": "packs",
+  "file": "lesson",
+  "title": "What is a pack?",
+  "duration": 92.28,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Code alone is not enough. The next person, or their agent, also needs to know what it is for, how to run it, and how to change it safely. A pack writes that down.",
+    "So what is inside a pack? The core logic and purpose, in plain words. Playbooks for design, deploy, CI/CD and security. The names of the keys it needs, never the values, with local mocks for the ones you do not have. And rules for the agent working on it.",
+    "The format is the Pack Protocol. It is open source, under Apache-2.0, with JSON schemas, a registry API and a conformance suite. Anyone can read packs, host a registry, or build it into an agent.",
+    "You can get a pack from any public GitHub repo. Swap github.com for logicpacks.io in the link. No account needed.",
+    "Here is the Pack Protocol repo itself, opened as a pack, in a real browser. Its keys, on local mocks. Its playbooks. And its purpose, in plain words.",
+    "Add .md to the link, and your agent gets the same pack as markdown. Real output: the keys it needs, and how to run it locally.",
+    "So: a pack is everything needed to take over a codebase safely, in an open format. Try it. Run this command, or swap the link on any public repo you like."
+  ],
+  "files": {
+    "card.webp": 10250,
+    "fig-pack-page.mp4": 878996,
+    "fig-pack-page.webm": 488158,
+    "fig-pack-page.webp": 25652,
+    "lesson.mp4": 4591310,
+    "lesson.vtt": 2553,
+    "lesson.webm": 2671709,
+    "poster.webp": 21380
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-pack-page.mp4",
+      "webm": "fig-pack-page.webm",
+      "poster": "fig-pack-page.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 11.01,
+      "alt": "Screen recording of a real browser: the Pack Protocol repository opened as a pack on logicpacks.io, scrolling past its keys on local mocks, its playbooks and its purpose in plain words.",
+      "caption": "A real page: the Pack Protocol repo opened as a pack. Keys, playbooks and purpose, with no account."
+    }
+  ],
+  "recordings": [
+    "packweb",
+    "packmd",
+    "packmd2"
+  ],
+  "built": "2026-12-05"
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "mocks",
+  "file": "lesson",
+  "title": "Mocks and demo data: building without paid API keys",
+  "duration": 94.79,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "A mock is a fake version of an API, that answers like the real one. With mocks, anyone can run and change an app before a single paid key is shared.",
+    "Why mock? New contributors start in minutes, instead of waiting for access. Nobody burns your credits while experimenting. And tests run the same way every time, offline.",
+    "Your app normally calls the real API, with a paid key. A stateful mock runs on your computer instead, and it remembers. Create a customer, then list customers, and it is there. That is enough to click through most of an app.",
+    "For real: one command clones an open-source app, with its pack. All six of its AI keys are on local mocks, with demo data. LOGICPACKS.md lists the same thing for your agent.",
+    "Start the local mock. Create a customer. Now list customers. Test Customer is there. The mock remembered.",
+    "Know the limits. A mock is not the real service. Before you ship, test the parts that matter against the real API, or its test mode, like Stripe test keys.",
+    "So: build on mocks first, and share real keys later. Try it. Clone the app, read LOGICPACKS.md, and start the mock."
+  ],
+  "files": {
+    "card.webp": 8476,
+    "fig-mock.mp4": 279366,
+    "fig-mock.webm": 295549,
+    "fig-mock.webp": 45966,
+    "lesson.mp4": 3785749,
+    "lesson.vtt": 2455,
+    "lesson.webm": 2374996,
+    "poster.webp": 17948
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-mock.mp4",
+      "webm": "fig-mock.webm",
+      "poster": "fig-mock.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 16.27,
+      "alt": "Screen recording of a real terminal session: the local LogicPacks mock starts, a POST creates a customer named Test Customer, and a GET then lists the customers with Test Customer at the end.",
+      "caption": "A real session: the local mock starts, a customer is created, and the next request lists it. The mock remembers."
+    }
+  ],
+  "recordings": [
+    "mockadd",
+    "mockrun",
+    "mockrun2",
+    "mockfig"
+  ],
+  "built": "2026-12-05"
+}

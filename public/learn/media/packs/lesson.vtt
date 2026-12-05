@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.200
+Code alone is not enough.
+
+2
+00:00:02.370 --> 00:00:04.480
+The next person, or their agent,
+
+3
+00:00:04.480 --> 00:00:06.390
+also needs to know what it is
+
+4
+00:00:06.390 --> 00:00:08.180
+for, how to run it, and how
+
+5
+00:00:08.180 --> 00:00:09.650
+to change it safely.
+
+6
+00:00:09.820 --> 00:00:11.760
+A pack writes that down.
+
+7
+00:00:12.610 --> 00:00:14.550
+So what is inside a pack?
+
+8
+00:00:14.720 --> 00:00:16.590
+The core logic and purpose,
+
+9
+00:00:16.590 --> 00:00:17.770
+in plain words.
+
+10
+00:00:17.940 --> 00:00:20.310
+Playbooks for design, deploy,
+
+11
+00:00:20.310 --> 00:00:22.020
+CI/CD and security.
+
+12
+00:00:22.190 --> 00:00:24.260
+The names of the keys it needs,
+
+13
+00:00:24.260 --> 00:00:26.790
+never the values, with local mocks for
+
+14
+00:00:26.790 --> 00:00:28.610
+the ones you do not have.
+
+15
+00:00:28.780 --> 00:00:31.380
+And rules for the agent working on it.
+
+16
+00:00:32.230 --> 00:00:34.910
+The format is the Pack Protocol.
+
+17
+00:00:34.910 --> 00:00:38.080
+It is open source, under Apache-2.0,
+
+18
+00:00:38.250 --> 00:00:41.130
+with JSON schemas, a registry API and
+
+19
+00:00:41.130 --> 00:00:42.830
+a conformance suite.
+
+20
+00:00:43.000 --> 00:00:45.700
+Anyone can read packs, host a registry,
+
+21
+00:00:45.700 --> 00:00:47.650
+or build it into an agent.
+
+22
+00:00:48.500 --> 00:00:50.250
+You can get a pack from any
+
+23
+00:00:50.250 --> 00:00:51.640
+public GitHub repo.
+
+24
+00:00:51.810 --> 00:00:55.130
+Swap github.com for logicpacks.io in
+
+25
+00:00:55.130 --> 00:00:55.970
+the link.
+
+26
+00:00:55.970 --> 00:00:57.780
+No account needed.
+
+27
+00:00:58.630 --> 00:01:01.500
+Here is the Pack Protocol repo itself,
+
+28
+00:01:01.500 --> 00:01:04.370
+opened as a pack, in a real browser.
+
+29
+00:01:04.540 --> 00:01:06.260
+Its keys, on local mocks.
+
+30
+00:01:06.260 --> 00:01:07.220
+Its playbooks.
+
+31
+00:01:07.220 --> 00:01:09.570
+And its purpose, in plain words.
+
+32
+00:01:10.420 --> 00:01:12.590
+Add .md to the link, and your
+
+33
+00:01:12.590 --> 00:01:15.500
+agent gets the same pack as markdown.
+
+34
+00:01:16.370 --> 00:01:18.440
+Real output: the keys it needs,
+
+35
+00:01:18.440 --> 00:01:20.320
+and how to run it locally.
+
+36
+00:01:21.170 --> 00:01:23.460
+So: a pack is everything needed to
+
+37
+00:01:23.460 --> 00:01:25.350
+take over a codebase safely,
+
+38
+00:01:25.350 --> 00:01:26.720
+in an open format.
+
+39
+00:01:26.890 --> 00:01:27.380
+Try it.
+
+40
+00:01:27.380 --> 00:01:29.760
+Run this command, or swap the link
+
+41
+00:01:29.760 --> 00:01:31.880
+on any public repo you like.

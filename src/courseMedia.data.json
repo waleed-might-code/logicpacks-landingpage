@@ -11,7 +11,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3777849,
+        "bytes": 3773246,
         "transcript": [
           "An IDE is where you write code. An ADE is where you hand tasks to agents, and review what they did.",
           "An integrated development environment, like VS Code, JetBrains or Xcode, puts an editor, a terminal, a debugger and git in one window. It assumes a person types every line.",
@@ -56,7 +56,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 4436054,
+        "bytes": 4443046,
         "transcript": [
           "A chat assistant answers. A coding agent acts. In a chat app, you paste code in and copy answers out. You do the work in between.",
           "A coding agent works inside your project folder. You give it a task in plain words, and it does the work itself. Claude Code, Codex, Cursor, Gemini CLI and others differ in price and style. The idea is the same.",
@@ -90,7 +90,394 @@
           "caption": "A real session (Claude Code, waiting sped up): asked to explain a project, the agent reads the files itself, then answers."
         }
       ]
+    },
+    "costs": {
+      "video": {
+        "title": "Costs: free tiers, student options, staying within budget",
+        "duration": 109.14,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 4274788,
+        "transcript": [
+          "You can learn and build a lot for free. The money goes to two things: model use, and paid APIs. Watch those two.",
+          "Free to start. LogicPacks is free, and needs no account for public packs, the URL swap or local mocks. Agents: Gemini CLI has a free tier with a Google account, GitHub Copilot has a free plan, and OpenCode is open source. Local models: tools like Ollama run open models on your own computer. Hosting: Vercel, Netlify and Cloudflare Pages have free plans. And GPUs are free to start: apply for a GPU grant, or bring your own provider account.",
+          "Here is a local model, for real. One command starts llama3.2 with Ollama. We ask a question, and the answer comes from this computer. No API bill.",
+          "Students: the GitHub Student Developer Pack gives verified students free access to GitHub Copilot, and offers from other developer tools. Check the current list there.",
+          "To stay within budget: Build on mocks, so experiments cost nothing. Set a monthly spending limit in every provider's dashboard. Share per-person, rate-limited keys instead of your main key. Use a smaller, cheaper model for simple or bulk tasks. And free tiers change, so check the pricing page before you rely on one.",
+          "So: learning is mostly free. Watch model use and paid APIs. Try it. Run a small model on your own computer, then set a spending limit today, before you need it."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-costs.svg",
+          "after": 2,
+          "width": 800,
+          "height": 410,
+          "alt": "Diagram: on the left, things that are free to start: LogicPacks, local mocks, local models and free hosting plans. On the right, the two costs to watch, model use and paid APIs, each as a bar that stops at your spending limit, set in every provider dashboard.",
+          "caption": "Most of the learning is free. Watch the two meters that cost money, model use and paid APIs, and put a spending limit on each."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-ollama.mp4",
+          "webm": "fig-ollama.webm",
+          "poster": "fig-ollama.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 14.5,
+          "alt": "Screen recording of a real terminal session: ollama run starts the open model llama3.2 on this computer, a one-sentence question is typed, and the model answers locally.",
+          "caption": "A real session: Ollama runs an open model on your own computer and answers a question, with no API bill."
+        }
+      ]
+    },
+    "mcp": {
+      "video": {
+        "title": "What is MCP, and how do agents use tools?",
+        "duration": 110.77,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 4364677,
+        "transcript": [
+          "MCP, the Model Context Protocol, is an open standard for plugging tools into any agent. One server, every agent that speaks MCP.",
+          "On its own, a model can only write text. Tools let it act: search the web, query a database, open a ticket. An MCP server lists its tools, each with a name, a description and the inputs it takes. The agent is the client. It calls them when it needs to.",
+          "A local server runs on your computer, as a small program the agent starts. A remote server lives at a URL. Public tools can work without an account. Private ones sign in, usually with OAuth. Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Claude.ai and ChatGPT can all connect.",
+          "Here it is for real. One command adds the LogicPacks server to Claude Code, by its URL. List the servers, and it shows as connected.",
+          "Then ask the agent to use the tools. It shows the tool call and its input, and asks before it runs. The public tools need no account. The server answers, and the agent reports back.",
+          "Be careful what you connect. A tool can do whatever its server allows. Connect servers you trust, give them the least access they need, and never put a raw API key where the agent can read it. Try it: add the server, then ask your agent to look up a repo as a pack."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-mcp-plug.svg",
+          "after": 0,
+          "width": 800,
+          "height": 450,
+          "alt": "Diagram: three agents, Claude Code, Codex and Cursor, each connect to the same MCP server. The server lists its tools: search_packs, get_pack and convert_repo. Each agent is a client that calls them.",
+          "caption": "One MCP server lists its tools once. Every agent that speaks MCP can call them."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-tool-call.mp4",
+          "webm": "fig-tool-call.webm",
+          "poster": "fig-tool-call.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 14.7,
+          "alt": "Screen recording of a real terminal session: Claude Code is asked to look up the repo Tech-Realm/pack-protocol with the logicpacks tools. It shows each tool call with its input and asks before running it, then reports what the server returned.",
+          "caption": "A real session (waiting sped up): the agent shows each MCP tool call and asks before it runs."
+        }
+      ]
+    },
+    "mocks": {
+      "video": {
+        "title": "Mocks and demo data: building without paid API keys",
+        "duration": 94.79,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 3785749,
+        "transcript": [
+          "A mock is a fake version of an API, that answers like the real one. With mocks, anyone can run and change an app before a single paid key is shared.",
+          "Why mock? New contributors start in minutes, instead of waiting for access. Nobody burns your credits while experimenting. And tests run the same way every time, offline.",
+          "Your app normally calls the real API, with a paid key. A stateful mock runs on your computer instead, and it remembers. Create a customer, then list customers, and it is there. That is enough to click through most of an app.",
+          "For real: one command clones an open-source app, with its pack. All six of its AI keys are on local mocks, with demo data. LOGICPACKS.md lists the same thing for your agent.",
+          "Start the local mock. Create a customer. Now list customers. Test Customer is there. The mock remembered.",
+          "Know the limits. A mock is not the real service. Before you ship, test the parts that matter against the real API, or its test mode, like Stripe test keys.",
+          "So: build on mocks first, and share real keys later. Try it. Clone the app, read LOGICPACKS.md, and start the mock."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-stateful.svg",
+          "after": 1,
+          "width": 800,
+          "height": 470,
+          "alt": "Diagram: a simple mock returns the same canned list, so a customer you create is not in it. A stateful mock remembers: create a customer, list customers, and the new one is there.",
+          "caption": "A stateful mock remembers what you create, which is enough to click through most of an app."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-mock.mp4",
+          "webm": "fig-mock.webm",
+          "poster": "fig-mock.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 16.27,
+          "alt": "Screen recording of a real terminal session: the local LogicPacks mock starts, a POST creates a customer named Test Customer, and a GET then lists the customers with Test Customer at the end.",
+          "caption": "A real session: the local mock starts, a customer is created, and the next request lists it. The mock remembers."
+        }
+      ]
+    },
+    "packs": {
+      "video": {
+        "title": "What is a pack?",
+        "duration": 92.28,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 4591310,
+        "transcript": [
+          "Code alone is not enough. The next person, or their agent, also needs to know what it is for, how to run it, and how to change it safely. A pack writes that down.",
+          "So what is inside a pack? The core logic and purpose, in plain words. Playbooks for design, deploy, CI/CD and security. The names of the keys it needs, never the values, with local mocks for the ones you do not have. And rules for the agent working on it.",
+          "The format is the Pack Protocol. It is open source, under Apache-2.0, with JSON schemas, a registry API and a conformance suite. Anyone can read packs, host a registry, or build it into an agent.",
+          "You can get a pack from any public GitHub repo. Swap github.com for logicpacks.io in the link. No account needed.",
+          "Here is the Pack Protocol repo itself, opened as a pack, in a real browser. Its keys, on local mocks. Its playbooks. And its purpose, in plain words.",
+          "Add .md to the link, and your agent gets the same pack as markdown. Real output: the keys it needs, and how to run it locally.",
+          "So: a pack is everything needed to take over a codebase safely, in an open format. Try it. Run this command, or swap the link on any public repo you like."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-inside.svg",
+          "after": 0,
+          "width": 800,
+          "height": 500,
+          "alt": "Diagram: a pack holds four things. The core logic and purpose in plain words; playbooks for design, deploy, CI/CD and security; the names of the keys (never the values) with local mocks for the rest; and rules for the agent working on the code.",
+          "caption": "What a pack carries besides the code: purpose, playbooks, key names with mocks, and rules for the agent."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-pack-page.mp4",
+          "webm": "fig-pack-page.webm",
+          "poster": "fig-pack-page.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 11.01,
+          "alt": "Screen recording of a real browser: the Pack Protocol repository opened as a pack on logicpacks.io, scrolling past its keys on local mocks, its playbooks and its purpose in plain words.",
+          "caption": "A real page: the Pack Protocol repo opened as a pack. Keys, playbooks and purpose, with no account."
+        }
+      ]
+    },
+    "prompt-and-review": {
+      "video": {
+        "title": "Prompting and reviewing agent work: verify, don't trust",
+        "duration": 95.08,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 3499222,
+        "transcript": [
+          "An agent saying \"done\" is a claim. Your job is to check it. Read the diff. Run the app. Run the tests.",
+          "Start with the prompt. Prompt like a good manager. One task at a time, small enough to review in a few minutes. Say what done means. Ask for a plan first on anything big. And give context: the file, the error message, a screenshot.",
+          "Then review it like it is someone else's code. Read the diff, and look for files it should not have touched. Run the app yourself, and click through the change. Run the tests, and ask it to add one for the bug it fixed. And watch for invented things: functions, packages or API fields that do not exist.",
+          "And never let a key end up in a commit. Here is a real repo. git diff stat shows what the agent changed. One command installs a hook that scans every commit. This commit carries a .env file with a key in it. The hook refuses it. Take the file out of the commit, and it goes through.",
+          "When the agent goes in circles, stop it. Undo with git, write down what you learned in the prompt, and start a fresh session. A clean start with a better prompt beats ten corrections.",
+          "So: done is a claim. Verify, don't trust. Try it. See what changed, and install the hook that keeps keys out of every commit."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-verify.svg",
+          "after": 1,
+          "width": 800,
+          "height": 430,
+          "alt": "Diagram: the agent says done, which is a claim. Before the commit you check five things: read the diff, run the app, run the tests, nothing invented, and no key in the commit.",
+          "caption": "Between \"done\" and the commit sits your review: read the diff, run the app, run the tests, look for invented things, keep keys out."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-hook.mp4",
+          "webm": "fig-hook.webm",
+          "poster": "fig-hook.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 25.04,
+          "alt": "Screen recording of a real terminal session: git diff --stat shows one changed file, logicpacks scan --install-hook installs a pre-commit hook, a commit that includes a .env file with a key is blocked by the hook, and after the file is taken out of the commit and added to .gitignore the commit goes through.",
+          "caption": "A real session: the hook from logicpacks scan --install-hook blocks a commit that carries a key, then lets the clean commit through."
+        }
+      ]
+    },
+    "share-safely": {
+      "video": {
+        "title": "Sharing a codebase with a person and their agent, safely",
+        "duration": 93.2,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 3459445,
+        "transcript": [
+          "GitHub shares the code. The hard part is the keys. Never paste a key into a chat, a .env file you send, or an agent's context.",
+          "A secret key usually gives full access. Once someone has it, you cannot take it back without rotating it everywhere, and you cannot tell their calls from yours. And an agent that sees a key can leak it into logs, commits or chats.",
+          "Here is the safe way, with LogicPacks. Your key sits in an encrypted vault, on your machine. Your teammate's agent only gets a placeholder. Their call goes through your machine, which adds the real key, only for hosts you allow, and scrubs it from the response. Access expires by itself, or ends at once when you revoke it.",
+          "For real: we store a key. The value goes into a hidden prompt, so it never appears on screen. key ls shows it masked. And logicpacks scan catches a key left in a .env file, before you push.",
+          "Two things to know. Access pauses while your machine is offline. And there is no spend cap per key yet, so set a spending limit at the provider too.",
+          "So: they use the key. They never see it. Try it. Store a key, share it with someone for a week, then take it back."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-vault.svg",
+          "after": 2,
+          "width": 800,
+          "height": 480,
+          "alt": "Diagram: a teammate's agent holds only a placeholder. Its call goes through your machine, where the key sits in a vault; your machine adds the key for an allowed host, calls the API, and scrubs the key from the response before it goes back.",
+          "caption": "The key never leaves your machine: it is added there for allowed hosts and scrubbed from the response."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-keys.mp4",
+          "webm": "fig-keys.webm",
+          "poster": "fig-keys.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 21.68,
+          "alt": "Screen recording of a real terminal session: logicpacks key add stores a key through a hidden prompt, key ls lists it masked, and logicpacks scan finds a key left in a .env file.",
+          "caption": "A real session: the key value goes into a hidden prompt, is listed masked, and logicpacks scan catches a key left in .env."
+        }
+      ]
+    },
+    "skills": {
+      "video": {
+        "title": "What are skills and Super Skills?",
+        "duration": 111.4,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 4435614,
+        "transcript": [
+          "A skill is a folder with a SKILL.md file. It teaches an agent how to do one kind of job. A Super Skill also carries the code and the checks, to do the job and prove it.",
+          "Agent Skills is an open format, first published by Anthropic. A skill is a folder. Inside is SKILL.md: a short header with a name and a description, then plain instructions. Scripts and templates are optional.",
+          "The agent only reads the description at first. When a task matches, it opens the full instructions.",
+          "Here it is for real. Two commands make the folder and write the file. Then we stage a change and ask the agent: write a commit message. It finds the skill by its description, loads it, and follows it. A short summary line, then why the change was made.",
+          "AGENTS.md is one file of house rules for a project. A skill is reusable know-how for one kind of job, across projects. A Super Skill is a LogicPacks pack exported as a standard skill: the instructions, plus the code and the checks.",
+          "One command exports a tested pack as a standard skill folder. Inside: SKILL.md, plus a run script that does the job. Its description tells any agent when to use it.",
+          "To write a good skill: say when to use it, keep the steps short, and say how to check the result. If a step needs a secret, name the key, never paste its value. Try it: write your first skill."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-skill-load.svg",
+          "after": 0,
+          "width": 800,
+          "height": 430,
+          "alt": "Diagram: four installed skills, each shown as one line. The task \"write a commit message\" matches the commit-message skill, and only that skill opens in full to show its instructions.",
+          "caption": "The agent reads one line per skill. Only the skill that matches the task opens in full."
+        },
+        {
+          "kind": "svg",
+          "src": "fig-skill-vs.svg",
+          "after": 1,
+          "width": 800,
+          "height": 400,
+          "alt": "Diagram comparing three things. AGENTS.md carries house rules for one project. A skill carries instructions for one kind of job. A Super Skill carries instructions plus code plus checks.",
+          "caption": "AGENTS.md is house rules, a skill is instructions, a Super Skill adds the code and the checks."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-skill-used.mp4",
+          "webm": "fig-skill-used.webm",
+          "poster": "fig-skill-used.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 10.75,
+          "alt": "Screen recording of a real terminal session: Claude Code is asked to write a commit message. It loads the commit-message skill, reads the staged diff, and writes a summary line followed by why the change was made.",
+          "caption": "A real session (waiting sped up): asked for a commit message, the agent loads the skill and follows it."
+        }
+      ]
+    },
+    "add-a-contributor": {
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-access.svg",
+          "after": 1,
+          "width": 800,
+          "height": 450,
+          "alt": "Diagram: you invite a contributor through a set of rules: which keys, which hosts, how long before keys expire, and how fast with a rate limit. Your real keys stay with you. To offboard, take back each key and remove them from the repo, with nothing to rotate.",
+          "caption": "Access goes through your rules: which keys, which hosts, how long, how fast. Offboarding leaves nothing to rotate."
+        }
+      ]
+    },
+    "put-it-live": {
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-live.svg",
+          "after": 2,
+          "width": 800,
+          "height": 420,
+          "alt": "Diagram: your code holds no keys and keeps .env ignored. It is built and sent to your host. On the host, live keys are set as environment variables. The host serves the app to users. Live keys are yours and set on the host, never in the code.",
+          "caption": "Putting it live: the code is built and sent to your host, and your live keys are set there as environment variables, never in the code."
+        }
+      ]
+    },
+    "remix": {
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-remix.svg",
+          "after": 2,
+          "width": 800,
+          "height": 450,
+          "alt": "Diagram: the original repo is forked into your fork. The owner's keys are never copied. Your fork starts on mocks and uses your own keys. A credit line, Remixed from, points back from your fork to the original, and your fork gets its own Edit button.",
+          "caption": "A remix is your own fork: the owner's keys stay behind, yours runs on mocks until you add your own keys, and a credit line points back."
+        }
+      ]
     }
   },
-  "tracks": {}
+  "tracks": {
+    "agents": {
+      "trailer": {
+        "title": "Learn to build with AI agents: course trailer",
+        "duration": 23.01,
+        "width": 1280,
+        "height": 720,
+        "poster": "trailer-poster.webp",
+        "card": "trailer-card.webp",
+        "webm": "trailer.webm",
+        "mp4": "trailer.mp4",
+        "vtt": "trailer.vtt",
+        "bytes": 1020600,
+        "transcript": [
+          "AI agents can build real things, if you know how to work with them.",
+          "Twelve short lessons: agents and tools, packs and sharing, build and ship.",
+          "Short videos, real sessions, and a step you can try today.",
+          "Free, no account needed, about five minutes each. Start with lesson one."
+        ]
+      }
+    }
+  }
 }

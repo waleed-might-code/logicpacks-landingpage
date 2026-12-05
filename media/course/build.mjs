@@ -107,14 +107,15 @@ const transcript = spec.scenes.filter((s) => (s.vo || []).length).map((s) => lin
 // ---------- 5. recordings: trim / speed up real captures into clips ----------
 // spec.clips = { name: { src: 'rec/file.mp4' (under $WORK), cuts: [[from, to, speed], ...], crop?: 'w:h:x:y' } }
 const clipDur = {};
+const HOLD = 4; // every clip file ends with its last frame held this long, so a window never goes empty before its scene ends
 for (const [name, c] of Object.entries(spec.clips || {})) {
   const out = path.join(proj, 'assets/rec', `${name}.mp4`);
   // A cut is [from, to, speed, src?]: cuts may come from different takes.
   const srcs = [...new Set(c.cuts.map((x) => x[3] || c.src))];
-  const key = JSON.stringify(c) + srcs.map((x) => fs.statSync(path.join(WORK, x)).mtimeMs).join(','); const stamp = out + '.key';
+  const key = `hold${HOLD}` + JSON.stringify(c) + srcs.map((x) => fs.statSync(path.join(WORK, x)).mtimeMs).join(','); const stamp = out + '.key';
   const parts = c.cuts.map(([a, b, sp = 1, x], i) => `[${srcs.indexOf(x || c.src)}:v]trim=${a}:${b},setpts=(PTS-STARTPTS)/${sp}${c.crop ? `,crop=${c.crop}` : ''},fps=${FPS}[v${i}]`);
   if (!fs.existsSync(out) || !fs.existsSync(stamp) || fs.readFileSync(stamp, 'utf8') !== key) {
-    sh('ffmpeg', ['-v', 'error', '-y', ...srcs.flatMap((x) => ['-i', path.join(WORK, x)]), '-filter_complex', `${parts.join(';')};${c.cuts.map((_, i) => `[v${i}]`).join('')}concat=n=${c.cuts.length}:v=1[o]`, '-map', '[o]', '-c:v', 'libx264', '-crf', '14', '-g', '15', '-pix_fmt', 'yuv420p', '-an', out]);
+    sh('ffmpeg', ['-v', 'error', '-y', ...srcs.flatMap((x) => ['-i', path.join(WORK, x)]), '-filter_complex', `${parts.join(';')};${c.cuts.map((_, i) => `[v${i}]`).join('')}concat=n=${c.cuts.length}:v=1,tpad=stop_mode=clone:stop_duration=${HOLD}[o]`, '-map', '[o]', '-c:v', 'libx264', '-crf', '14', '-g', '15', '-pix_fmt', 'yuv420p', '-an', out]);
     fs.writeFileSync(stamp, key);
   }
   clipDur[name] = r2(c.cuts.reduce((n, [a, b, sp = 1]) => n + (b - a) / sp, 0));
@@ -143,6 +144,7 @@ const BASE = `${FONTS}
 .h1{font:600 104px/1.04 'Pixelify Sans',monospace;color:${C.text};}
 .h2{font:600 72px/1.08 'Pixelify Sans',monospace;color:${C.text};}
 .h3{font:600 52px/1.1 'Pixelify Sans',monospace;color:${C.text};}
+.px,.h1,.h2,.h3{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0;}
 .mono{font-family:'Geist Mono',monospace;}
 .t40{font-size:40px;line-height:1.3}.t34{font-size:34px;line-height:1.35}.t30{font-size:30px;line-height:1.35}
 .amber{color:${C.amber}}.mint{color:${C.mint}}.sky{color:${C.sky}}.rose{color:${C.rose}}.muted{color:${C.muted}}.faint{color:${C.faint}}
@@ -205,6 +207,7 @@ for (const sc of spec.scenes) {
   // {{T0}} / {{D}} / {{CLIP.name}} in html (used for a <video> clip's data-start / data-duration).
   sc.html = sc.html.replace(/\{\{T(\d+)([+-][\d.]+)?\}\}/g, (_, i, off) => r2(sc.T[+i] + (off ? parseFloat(off) : 0)))
     .replace(/\{\{D([+-][\d.]+)?\}\}/g, (_, off) => r2(sc.D + (off ? parseFloat(off) : 0)))
+    .replace(/data-start="([\d.]+)" data-duration="\{\{CLIP\.(\w+)\}\}"/g, (_, st, n) => `data-start="${st}" data-duration="${r2(Math.min(clipDur[n] + HOLD, sc.D - parseFloat(st)))}"`)
     .replace(/\{\{CLIP\.(\w+)\}\}/g, (_, n) => clipDur[n]);
   fs.writeFileSync(path.join(proj, 'compositions', `${sc.id}.html`), sceneFile(sc));
 }
@@ -255,7 +258,12 @@ if (flag('--no-render')) process.exit(0);
 const master = path.join(WORK, 'renders', `${slug}.mp4`);
 fs.mkdirSync(path.dirname(master), { recursive: true });
 if (!flag('--only-encode')) {
-  const r = spawnSync('npx', ['hyperframes', 'render', proj, '-o', master, '--fps', String(FPS), '--quality', flag('--draft') ? 'draft' : 'looks', '--video-frame-format', 'png', '--skill', 'hyperframes', '--quiet'], { stdio: 'inherit', env: { ...process.env, HYPERFRAMES_PYTHON: PY } });
+  // Parallel workers store every frame on disk (about 1.5 GB for a lesson); one worker streams frames into the
+  // encoder instead. Use one worker when the disk is tight, and as the retry when a parallel render fails.
+  const freeGb = Number(sh('df', ['-k', WORK]).trim().split('\n').pop().split(/\s+/)[3]) / 1048576;
+  const run = (workers) => spawnSync('npx', ['hyperframes', 'render', proj, '-o', master, '--fps', String(FPS), '--quality', flag('--draft') ? 'draft' : 'looks', '--video-frame-format', 'png', '--skill', 'hyperframes', '--quiet', ...(workers ? ['--workers', String(workers)] : [])], { stdio: 'inherit', env: { ...process.env, HYPERFRAMES_PYTHON: PY } });
+  let r = run(freeGb < 4 ? 1 : 0);
+  if (r.status !== 0 && freeGb >= 4) { console.error('parallel render failed, retrying on one worker'); r = run(1); }
   if (r.status !== 0) { console.error('render failed'); process.exit(1); }
 }
 
@@ -275,13 +283,13 @@ fs.writeFileSync(o(`${name}.vtt`), vtt);
 const figClips = [];
 for (const fc of spec.figClips || []) {
   const src = path.join(proj, 'assets/rec', `${fc.clip}.mp4`);
-  sh('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p', '-g', '60', '-movflags', '+faststart', o(`${fc.name}.mp4`)]);
-  sh('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libvpx-vp9', '-crf', '42', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2', '-g', '60', o(`${fc.name}.webm`)]);
+  sh('ffmpeg', ['-v', 'error', '-y', '-t', String(clipDur[fc.clip] + 1.2), '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p', '-g', '60', '-movflags', '+faststart', o(`${fc.name}.mp4`)]);
+  sh('ffmpeg', ['-v', 'error', '-y', '-t', String(clipDur[fc.clip] + 1.2), '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libvpx-vp9', '-crf', '42', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2', '-g', '60', o(`${fc.name}.webm`)]);
   webp(src, fc.posterAt ?? clipDur[fc.clip] - 0.2, 960, 540, 75, o(`${fc.name}.webp`));
   figClips.push({ after: fc.after, kind: 'clip', mp4: `${fc.name}.mp4`, webm: `${fc.name}.webm`, poster: `${fc.name}.webp`, width: 960, height: 540, seconds: clipDur[fc.clip], alt: fc.alt, caption: fc.caption });
 }
 const meta = {
-  slug, file: name, title: spec.title, duration: TOTAL, width: 1280, height: 720, transcript,
+  slug: spec.slug || slug, track: spec.track, file: name, title: spec.title, duration: TOTAL, width: 1280, height: 720, transcript,
   files: Object.fromEntries(fs.readdirSync(outDir).filter((f) => name === 'lesson' ? !f.endsWith('.svg') : f.startsWith(name)).map((f) => [f, size(f)])),
   figClips, recordings: Object.keys(spec.clips || {}), built: new Date().toISOString().slice(0, 10),
 };

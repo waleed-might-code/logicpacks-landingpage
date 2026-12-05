@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.150
+GitHub shares the code.
+
+2
+00:00:02.150 --> 00:00:04.230
+The hard part is the keys.
+
+3
+00:00:04.400 --> 00:00:06.780
+Never paste a key into a chat,
+
+4
+00:00:06.780 --> 00:00:08.930
+a .env file you send, or an
+
+5
+00:00:08.930 --> 00:00:10.350
+agent's context.
+
+6
+00:00:11.200 --> 00:00:14.290
+A secret key usually gives full access.
+
+7
+00:00:14.460 --> 00:00:16.730
+Once someone has it, you cannot take
+
+8
+00:00:16.730 --> 00:00:19.180
+it back without rotating it everywhere,
+
+9
+00:00:19.180 --> 00:00:22.040
+and you cannot tell their calls from yours.
+
+10
+00:00:22.210 --> 00:00:23.970
+And an agent that sees a key
+
+11
+00:00:23.970 --> 00:00:26.650
+can leak it into logs, commits or chats.
+
+12
+00:00:27.500 --> 00:00:30.360
+Here is the safe way, with LogicPacks.
+
+13
+00:00:30.530 --> 00:00:32.820
+Your key sits in an encrypted vault,
+
+14
+00:00:32.820 --> 00:00:33.990
+on your machine.
+
+15
+00:00:34.160 --> 00:00:37.290
+Your teammate's agent only gets a placeholder.
+
+16
+00:00:37.460 --> 00:00:39.760
+Their call goes through your machine,
+
+17
+00:00:39.760 --> 00:00:41.250
+which adds the real key,
+
+18
+00:00:41.250 --> 00:00:42.950
+only for hosts you allow,
+
+19
+00:00:43.120 --> 00:00:45.120
+and scrubs it from the response.
+
+20
+00:00:45.290 --> 00:00:47.140
+Access expires by itself,
+
+21
+00:00:47.140 --> 00:00:49.880
+or ends at once when you revoke it.
+
+22
+00:00:50.730 --> 00:00:52.440
+For real: we store a key.
+
+23
+00:00:52.440 --> 00:00:54.890
+The value goes into a hidden prompt,
+
+24
+00:00:54.890 --> 00:00:57.090
+so it never appears on screen.
+
+25
+00:01:00.680 --> 00:01:02.640
+key ls shows it masked.
+
+26
+00:01:04.680 --> 00:01:07.460
+And logicpacks scan catches a key left
+
+27
+00:01:07.460 --> 00:01:09.950
+in a .env file, before you push.
+
+28
+00:01:13.330 --> 00:01:14.850
+Two things to know.
+
+29
+00:01:15.020 --> 00:01:18.090
+Access pauses while your machine is offline.
+
+30
+00:01:18.260 --> 00:01:20.110
+And there is no spend cap per
+
+31
+00:01:20.110 --> 00:01:22.150
+key yet, so set a spending limit
+
+32
+00:01:22.150 --> 00:01:23.570
+at the provider too.
+
+33
+00:01:24.420 --> 00:01:25.760
+So: they use the key.
+
+34
+00:01:25.760 --> 00:01:27.070
+They never see it.
+
+35
+00:01:27.240 --> 00:01:27.650
+Try it.
+
+36
+00:01:27.650 --> 00:01:29.640
+Store a key, share it with someone
+
+37
+00:01:29.640 --> 00:01:31.550
+for a week, then take it back.

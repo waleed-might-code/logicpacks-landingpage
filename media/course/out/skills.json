@@ -1,0 +1,47 @@
+{
+  "slug": "skills",
+  "file": "lesson",
+  "title": "What are skills and Super Skills?",
+  "duration": 111.4,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "A skill is a folder with a SKILL.md file. It teaches an agent how to do one kind of job. A Super Skill also carries the code and the checks, to do the job and prove it.",
+    "Agent Skills is an open format, first published by Anthropic. A skill is a folder. Inside is SKILL.md: a short header with a name and a description, then plain instructions. Scripts and templates are optional.",
+    "The agent only reads the description at first. When a task matches, it opens the full instructions.",
+    "Here it is for real. Two commands make the folder and write the file. Then we stage a change and ask the agent: write a commit message. It finds the skill by its description, loads it, and follows it. A short summary line, then why the change was made.",
+    "AGENTS.md is one file of house rules for a project. A skill is reusable know-how for one kind of job, across projects. A Super Skill is a LogicPacks pack exported as a standard skill: the instructions, plus the code and the checks.",
+    "One command exports a tested pack as a standard skill folder. Inside: SKILL.md, plus a run script that does the job. Its description tells any agent when to use it.",
+    "To write a good skill: say when to use it, keep the steps short, and say how to check the result. If a step needs a secret, name the key, never paste its value. Try it: write your first skill."
+  ],
+  "files": {
+    "card.webp": 10062,
+    "fig-skill-used.mp4": 169356,
+    "fig-skill-used.webm": 177641,
+    "fig-skill-used.webp": 27452,
+    "lesson.mp4": 4435614,
+    "lesson.vtt": 2918,
+    "lesson.webm": 2804963,
+    "poster.webp": 21156
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-skill-used.mp4",
+      "webm": "fig-skill-used.webm",
+      "poster": "fig-skill-used.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 10.75,
+      "alt": "Screen recording of a real terminal session: Claude Code is asked to write a commit message. It loads the commit-message skill, reads the staged diff, and writes a summary line followed by why the change was made.",
+      "caption": "A real session (waiting sped up): asked for a commit message, the agent loads the skill and follows it."
+    }
+  ],
+  "recordings": [
+    "skill",
+    "exp",
+    "loop"
+  ],
+  "built": "2026-12-05"
+}
