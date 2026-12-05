@@ -51,11 +51,11 @@ export default function HeroPrompt({ items, children, compact = false }) {
     navigator.clipboard?.writeText(promptFor(text)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }, () => {});
 
   // Glyphs come from data-t via CSS (::before), so they are not in the page text; see the example list below.
-  const line = (body, caret) => (
+  // The caret is the typed span's own ::after (lp-tcaret), so no element jumps when a line wraps or empties (CLS ~0).
+  const line = (body, caret, blink = false) => (
     <>
       <span className="lp-attr font-sans font-[350] text-[#8C8A85]" data-t={`${PROMPT_LEAD}\u00a0`} />
-      <span className="lp-attr font-display text-[#ECE8DF]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
-      {caret}
+      <span className={`lp-attr font-display text-[#ECE8DF] ${caret ? 'lp-tcaret' : ''}`} data-blink={blink ? 'true' : 'false'} style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
     </>
   );
 
@@ -73,14 +73,9 @@ export default function HeroPrompt({ items, children, compact = false }) {
         <figcaption id="example-caption" className={`text-[#8C8A85] ${compact ? 'mb-3 font-mono text-[11px] uppercase tracking-[0.16em]' : 'mb-4 text-[13px] sm:mb-6 sm:text-[14px]'}`}>{compact ? 'Ask your agent' : 'Example request, typed to your own agent'}</figcaption>
         {/* One grid cell holds an invisible copy of the longest line, so the box never changes height while typing. */}
         <p className={`grid text-left leading-[1.12] tracking-[-0.015em] ${compact ? 'text-[24px] sm:text-[32px] lg:text-[38px]' : 'text-[34px] sm:text-[52px] lg:text-[64px]'}`} aria-hidden="true">
-          <span className="invisible col-start-1 row-start-1">{line(longest, <span className="inline-block w-[0.5em]" />)}</span>
+          <span className="invisible col-start-1 row-start-1">{line(longest, true)}</span>
           <span data-testid="prompt-text-row" data-shown={shown} className="col-start-1 row-start-1">
-            {line(
-              shown,
-              <span
-                className={`ml-[0.06em] inline-block h-[0.95em] w-[0.5em] translate-y-[0.14em] rounded-[3px] bg-[#F0B44C] ${still || paused ? '' : 'motion-safe:animate-[lp-caret_1.05s_steps(1)_infinite]'}`}
-              />,
-            )}
+            {line(shown, true, !(still || paused))}
           </span>
         </p>
         {/* The only text copy of the examples: each once, quoted and labelled as an example. */}

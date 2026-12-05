@@ -70,7 +70,7 @@ export default function Initiative() {
     <section id="mission" aria-labelledby="mission-title" className="lp-snap relative flex min-h-[100svh] items-center">
       <div ref={ref} className="mx-auto w-full max-w-[72rem] px-5 py-24 sm:px-8">
         <h2 id="mission-title" className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#8C8A85]">{MISSION.title}</h2>
-        <p data-testid="mission" className="lp-in mt-6 max-w-[22ch] font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-[#ECE8DF] sm:text-[56px]" data-in={inView ? 'true' : 'false'} style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
+        <p data-testid="mission" className="lp-in mt-6 max-w-[26ch] font-display text-[32px] leading-[1.1] tracking-[-0.02em] text-[#ECE8DF] sm:text-[48px]" data-in={inView ? 'true' : 'false'} style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
           {MISSION.lead}
         </p>
         <p className="lp-in mt-5 text-[18px] text-[#efb548] sm:text-[20px]" data-in={inView ? 'true' : 'false'} style={{ '--d': '150ms' }}>{MISSION.initiative}</p>

@@ -281,6 +281,10 @@ html[data-splash] .lp-hfade { animation-delay: calc(1.3s + var(--d, 0ms)); }
 .lp-in { transition: opacity 0.8s var(--lp-ease), transform 0.9s var(--lp-ease); transition-delay: var(--d, 0ms); }
 .lp-in[data-in='false'] { opacity: 0; transform: translate3d(0, 28px, 0); }
 
+/* Hero prompt caret: an amber block drawn as the typed text's ::after. */
+.lp-tcaret::after { content: ''; display: inline-block; margin-left: 0.06em; width: 0.5em; height: 0.95em; transform: translateY(0.14em); border-radius: 3px; background: #F0B44C; }
+.lp-tcaret[data-blink='true']::after { animation: lp-caret 1.05s steps(1) infinite; }
+
 /* Haptic-feeling buttons: a quick squash on press, a springy release. */
 .lp-press { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.3s; -webkit-tap-highlight-color: transparent; }
 .lp-press:active { transform: scale(0.95); transition-duration: 0.08s; }
@@ -295,8 +299,8 @@ html[data-splash] .lp-hfade { animation-delay: calc(1.3s + var(--d, 0ms)); }
 .lp-ico-share .ray { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lp-ray 3.2s var(--lp-ease) infinite; animation-delay: var(--d, 0ms); }
 .lp-ico-share .node { transform-box: fill-box; transform-origin: center; animation: lp-node 3.2s var(--lp-ease) infinite; animation-delay: var(--d, 0ms); }
 .lp-ico-share .core { transform-box: fill-box; transform-origin: center; animation: lp-core 3.2s ease-in-out infinite; }
-@keyframes lp-ray { 10% { stroke-dashoffset: 1; } 40%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
-@keyframes lp-node { 0%, 30% { transform: scale(0); } 45% { transform: scale(1.25); } 55%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes lp-ray { 0% { stroke-dashoffset: 1; } 22%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes lp-node { 0%, 16% { transform: scale(0); } 28% { transform: scale(1.25); } 36%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
 @keyframes lp-core { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } }
 .lp-ico-build .blk { animation: lp-blk 3.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; animation-delay: var(--d, 0ms); }
 @keyframes lp-blk { 0% { transform: translateY(-60px); opacity: 0; } 18% { opacity: 1; } 30%, 86% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
@@ -320,6 +324,7 @@ html[data-splash] .lp-hfade { animation-delay: calc(1.3s + var(--d, 0ms)); }
   html:has(.lp-home) { scroll-behavior: auto; }
   .lp-splash { display: none !important; }
   .lp-hword { animation: none; }
+  .lp-tcaret[data-blink='true']::after { animation: none; }
   .lp-hfade { animation: lp-fade 0.4s ease-out both; animation-delay: 0ms !important; }
   .lp-in, .lp-in[data-in='false'] { opacity: 1; transform: none; transition: none; }
   .lp-ico *, .lp-ico[data-in='true'] * { animation: none !important; }
