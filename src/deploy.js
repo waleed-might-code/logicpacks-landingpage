@@ -49,6 +49,7 @@ export const LIMITS = [
 
 export const TERMS = [
   'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking other systems, or anything illegal in Pakistan.',
+  'Acceptable use: outbound traffic is capped per app (about 10 Mbit/s and a limit on new connections), mail, IRC and mining-pool ports are blocked, and an app that sends more than its plan\'s daily volume (Hobby 2 GB, Student 5 GB, Starter 20 GB, Pro 50 GB) is suspended automatically.',
   'We can stop or suspend any app at any time to protect the service or others (every deployment has an operator kill switch), and tell you why when we can.',
   'You are responsible for your app and its data. /data is not backed up.',
   'We store your email, handle, plan, deploy logs and the env values you set for your app. We never receive your Cloudflare token.',

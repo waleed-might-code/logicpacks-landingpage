@@ -146,7 +146,7 @@ export default function Deploy() {
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
           <Label n="06">Terms for deploy</Label>
           <List items={TERMS} />
-          <p className="mt-6 text-[13px] text-faint">These add to the general <a href="/terms" className="underline decoration-line underline-offset-4 hover:text-muted">terms</a>. Status of the deploy API: <a href="https://deploy.logicpacks.io/v1/status" className="underline decoration-line underline-offset-4 hover:text-muted">deploy.logicpacks.io/v1/status</a>.</p>
+          <p className="mt-6 text-[13px] text-faint">Full text: <a href="/deploy/terms" className="underline decoration-line underline-offset-4 hover:text-muted">deploy terms</a>. These add to the general <a href="/terms" className="underline decoration-line underline-offset-4 hover:text-muted">terms</a>. Status of the deploy API: <a href="https://deploy.logicpacks.io/v1/status" className="underline decoration-line underline-offset-4 hover:text-muted">deploy.logicpacks.io/v1/status</a>.</p>
         </div>
       </section>
     </LabShell>
