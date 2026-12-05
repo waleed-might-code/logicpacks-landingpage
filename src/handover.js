@@ -90,7 +90,7 @@ export const CONVERTER = { live: false, label: 'Beta', soon: 'Coming this week',
 export const HOW = [
   ['Swap the URL', 'Change github.com to logicpacks.io/github.com in any repository link.', 'logicpacks.io/github.com/<owner>/<repo>'],
   ['Keys and dependencies are found', 'The converter reads the code and lists the keys, environments and dependencies it needs.', null],
-  ['Decide on each key', 'Enter it, mock it, or hand it over to your agent with a signing link. Keys stay use-only.', null],
+  ['Decide on each key', 'Enter it, mock it locally, or hand it over to your agent with a signing link. Keys stay use-only.', null],
   ['Publish or share', 'Make the pack public, or share it privately with a pack code.', null],
   ['Add it to your repo', 'The pack lives next to the code, so the next agent or developer starts from it.', null],
 ];
@@ -153,12 +153,13 @@ export const PROMPT_EXAMPLES = [
   // reported them live yet: `direction: true` shows them; `works` still records verification.
   { text: 'generate temporary keys for the new dev', works: true, direction: true }, // 2026-12-05: lp share KEY @dev --ttl 1d, used, revoked
   { text: 'generate keys with access to only the orders API', works: false, direction: true },
-  { text: 'give Haroon access to the VPS for a day', works: false, direction: true },
-  { text: 'expose the sandbox for Haroon', works: false, direction: true },
+  // 2026-12-05: the two server-access lines were removed (product decision: everything runs locally; LogicPacks is not a
+  // sandbox or infra provider: no hosted sandboxes, no server access, no hosted runtimes).
 ];
 // The lines the bar rotates through. Since the 2026-12-05 review ("agents verify the claims"): verified flows only.
-// The other direction lines (orders-API-only keys, VPS for a day, expose the sandbox) need features that are not built
-// yet; flip `works` once they are verified with test accounts.
+// The other direction line (orders-API-only keys) needs a feature that is not built yet; flip `works` once it is verified
+// with test accounts. 'mock the API keys…' stays false until lp ships `logicpacks open` + local stateful mocks (lp branch
+// hand/skills, acceptance tests/acceptance/skills.py 1-5 green) and it is verified from a logicpacks.io/lp.sh install.
 export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.text);
 
 // Proof line (Waleed 2026-12-05). logicpacks.io registered 2026-02-27 (RDAP). TechRealm is the dev arm (Cherry note
