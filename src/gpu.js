@@ -4,6 +4,9 @@
 // Truth rules: no "free GPUs for everyone", no markup claims, no paid "we bill you" option (payments are a separate project).
 import snapshot from '../public/gpu-prices.json';
 import { GPU_GRANTS_LIVE } from './release';
+import { PAID_TIER_NOTE, PAID_TIER_WAITLIST, STATUS_URL } from './computeNotice';
+
+export { PAID_TIER_NOTE, PAID_TIER_WAITLIST, STATUS_URL };
 
 export const PRICES_SNAPSHOT = snapshot;
 export const PRICES_URL = '/api/gpu-prices';
@@ -26,6 +29,10 @@ export const IMAGES = [
   ['comfyui', 'ComfyUI on PyTorch (UI over an SSH tunnel)'],
   ['ollama', 'Ollama on CUDA (API over an SSH tunnel)'],
 ];
+
+// The honest free-tier notice (shared wording in src/computeNotice.js is for Deploy; GPUs are not on our hardware, so the
+// cached-copy part does not apply). The CLI prints the same text on the first grant launch (lp/gpu.py GPU_NOTICE).
+export const GPU_FREE_NOTICE = 'Grant GPUs run on community provider hosts (Vast.ai) that we sponsor. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
 
 export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
 

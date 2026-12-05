@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import {
   CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
-  SAFETY, WAYS, fmtUsd, minutesFor,
+  SAFETY, WAYS, fmtUsd, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST, STATUS_URL,
 } from '../gpu';
 
 const browser = () => typeof window !== 'undefined' && typeof fetch !== 'undefined' && !navigator.userAgent.includes('jsdom');
@@ -137,6 +137,7 @@ export default function Gpu() {
         <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">{GPU_PAGE.title}</h1>
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">{GPU_PAGE.lead}</p>
         <p data-testid="gpu-pay-line" className="mt-4 max-w-[42rem] border-l border-muted pl-4 text-[16px] text-ink">{GPU_PAGE.payLine}</p>
+        <p data-testid="gpu-free-notice" className="mt-4 max-w-[42rem] text-[14px] leading-relaxed text-muted">{GPU_FREE_NOTICE} Status: <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">{STATUS_URL.replace('https://', '')}</a>.{GPU_LIVE.deploy ? <> {PAID_TIER_WAITLIST.replace(/: join the waitlist\.$/, ':')} <a href="/deploy#paid" className="underline decoration-line underline-offset-4 hover:text-ink">join the waitlist</a>.</> : null}</p>
       </section>
 
       <section id="prices" className="border-t border-line">
