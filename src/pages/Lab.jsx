@@ -5,12 +5,33 @@ import Flood from '../components/Flood';
 import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
 import UrlSwap from '../components/UrlSwap';
+import { byTheNumbers } from '../siteStats';
 import { Link } from 'react-router-dom';
 import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, PITCH, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
 // Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
 // /why.md, /compare.md, /keys.md, /protocol, /packs and the docs carry the details.
+// "By the numbers" (Waleed 2026-12-05): real figures from public/site-stats.json (scripts/update-stats.py); nothing without data.
+function ByTheNumbers() {
+  const b = byTheNumbers();
+  if (!b) return null;
+  return (
+    <div data-testid="by-the-numbers" className="mx-auto mt-6 max-w-[46rem]">
+      <ul className="grid gap-3 text-center sm:grid-cols-3">
+        {b.items.map((i) => (
+          <li key={i.id} className="rounded-[14px] border border-[#2A2D35] px-3 py-3">
+            <div className="font-display text-[22px] text-[#ECE8DF] sm:text-[26px]">{i.value}</div>
+            <div className="mt-1 text-[13px] leading-snug text-[#8C8A85]">{i.label}</div>
+            <div className="mt-1 text-[12px] text-[#6E6C68]">{i.note}</div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-center text-[12px] text-[#6E6C68]">{b.source}</p>
+    </div>
+  );
+}
+
 export default function Lab() {
   return (
     <MinimalShell>
@@ -32,6 +53,7 @@ export default function Lab() {
           <p data-testid="trust-line" className="mt-2 text-center text-[14px] text-[#8C8A85] sm:text-[15px]">
             <Link to="/docs/security" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">{TRUST_LINE}</Link>
           </p>
+          <ByTheNumbers />
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FROM_US, TEAM_LINE } from '../fromUs';
 import { CONVERTER } from '../handover';
+import { appStat } from '../siteStats';
 
 // A real capture of the project: a muted loop that loads and plays only while it is on screen, or a still.
 // Under prefers-reduced-motion only the poster shows. Sources: see src/fromUs.js.
@@ -53,6 +54,7 @@ export default function FromUs() {
               <p className="text-[17px] text-[#ECE8DF]">{r.name} <span className="font-mono text-[13px] text-[#8C8A85]">{r.repo}</span></p>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#8C8A85]">{r.what}</p>
               <p className="mt-4 text-[13px] text-[#8C8A85]">{r.stack}</p>
+              {appStat(r.repo) ? <p data-testid="from-us-stat" className="mt-1 text-[13px] text-[#8C8A85]">{appStat(r.repo)} <span className="text-[#6E6C68]">(Cloudflare)</span></p> : null}
               <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
                 <a href={`https://github.com/${r.repo}`} className={link}>GitHub</a>{' '}
                 {CONVERTER.live ? <><a href={`/${r.repo}`} className={link}>As a pack</a>{' '}</> : null}

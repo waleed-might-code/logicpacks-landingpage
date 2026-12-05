@@ -1,0 +1,61 @@
+// "By the numbers" (Waleed 2026-12-05): real usage, read from public/site-stats.json, which
+// scripts/update-stats.py writes (Cloudflare analytics for our own apps + token usage from our agents' logs).
+// Rules: no file or no number, nothing shown; numbers are rounded DOWN ("k" formatting), never up; only our own apps
+// (no client sites, stores, bringit or sevenarts.media); tokens are "processed by our AI agents", not served to users.
+const files = import.meta.glob('../public/site-stats.json', { import: 'default', eager: true });
+export const SITE_STATS = Object.values(files)[0] ?? null;
+
+const down = (n, unit) => Math.floor((n / unit) * 10) / 10;
+// 999 -> "999", 37570 -> "37.5k", 2_345_678 -> "2.3M", 12_987_000_000 -> "12.9 billion". Never rounds up.
+export function fmtCount(n) {
+  if (!Number.isFinite(n) || n < 0) return null;
+  if (n < 1e3) return String(Math.floor(n));
+  if (n < 1e6) return `${down(n, 1e3)}k`;
+  if (n < 1e9) return `${down(n, 1e6)}M`;
+  return `${down(n, 1e9)} billion`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (iso) => (iso ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : '');
+
+export function byTheNumbers(stats = SITE_STATS) {
+  if (!stats) return null;
+  const cf = stats.cloudflare;
+  const tk = stats.tokens;
+  const items = [];
+  const tokTotal = tk?.combined?.total_with_cache_reads;
+  if (tokTotal > 0) {
+    items.push({
+      id: 'tokens',
+      value: fmtCount(tokTotal),
+      label: `tokens processed by our AI coding agents (Claude Code + Codex) since ${monthYear(tk.since)}`,
+      note: `incl. cache reads; ${fmtCount(tk.combined.total_without_cache_reads)} without`,
+    });
+  }
+  if (cf?.totals?.requests > 0) {
+    items.push({ id: 'requests', value: fmtCount(cf.totals.requests), label: 'requests served by our apps in the last 30 days', note: `${fmtCount(cf.totals.visits)} visits` });
+    items.push({ id: 'apps', value: String(cf.totals.apps), label: 'of our apps measured', note: cf.apps.map((a) => a.name).join(', ') });
+  }
+  if (!items.length) return null;
+  const sources = [
+    cf ? `Cloudflare analytics, last 30 days (${cf.window.from} to ${cf.window.to}; sampled, includes bots)` : null,
+    tk ? `Claude Code and Codex usage logs on our lead developer's Mac (${tk.since} to ${tk.to})` : null,
+  ].filter(Boolean);
+  return { items, source: `${sources.join('; ')}. Updated ${stats.updated}.` };
+}
+
+// The small stat on a "From us, with love" card, only where real data exists for that repo's live app.
+export function appStat(repo, stats = SITE_STATS) {
+  const a = stats?.cloudflare?.apps?.find((x) => x.repo === repo);
+  if (!a || !(a.visits > 0)) return null;
+  return `${fmtCount(a.visits)} visits / 30d`;
+}
+
+export function byTheNumbersMarkdown(stats = SITE_STATS) {
+  const b = byTheNumbers(stats);
+  if (!b) return '';
+  const cf = stats.cloudflare;
+  const lines = b.items.map((i) => `- ${i.value} ${i.label} (${i.note}).`);
+  if (cf?.apps?.length) lines.push(`- Per app, last 30 days: ${cf.apps.map((a) => `${a.name} ${fmtCount(a.requests)} requests, ${fmtCount(a.visits)} visits, ${a.countries} countries`).join('; ')}.`);
+  return `${lines.join('\n')}\n\nSource: ${b.source}`;
+}

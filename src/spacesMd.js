@@ -1,4 +1,5 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
+import { appStat, byTheNumbersMarkdown } from './siteStats';
 import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
@@ -115,6 +116,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What a pack is:** ${PACK_DEF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
+    ...(byTheNumbersMarkdown() ? [`- **By the numbers:** ${byTheNumbersMarkdown().replace(/^- /gm, '').replace(/\n+/g, ' ')}`] : []),
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
@@ -349,7 +351,7 @@ What the workspace app's setup installs and changes, what teammates see in a sha
 
 // "From us, with love": the same repos as the home page section (src/fromUs.js).
 export function fromUsMarkdownList() {
-  return `${TEAM_LINE} Open source codebases we build and run with packs:\n\n${FROM_US.map((r) => `- [${r.name}](https://github.com/${r.repo}) (${r.repo}): ${r.what} Stack: ${r.stack}. As a pack: ${SITE_URL}/${r.repo}${r.demo ? `. Live demo: ${r.demo}` : ''}`).join('\n')}`;
+  return `${TEAM_LINE} Open source codebases we build and run with packs:\n\n${FROM_US.map((r) => `- [${r.name}](https://github.com/${r.repo}) (${r.repo}): ${r.what} Stack: ${r.stack}. As a pack: ${SITE_URL}/${r.repo}${r.demo ? `. Live demo: ${r.demo}` : ''}${appStat(r.repo) ? `. Traffic: ${appStat(r.repo)} (Cloudflare)` : ''}`).join('\n')}`;
 }
 
 export function llmsTxt(previewTop = '', forAssistants = '', pages = [], brands = '') {
@@ -372,7 +374,7 @@ ${forAssistants}
 ## From us, with love
 
 ${fromUsMarkdownList()}
-
+${byTheNumbersMarkdown() ? `\n## By the numbers\n\n${byTheNumbersMarkdown()}\n` : ''}
 ## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}

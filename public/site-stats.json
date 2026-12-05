@@ -1,0 +1,205 @@
+{
+ "updated": "2026-12-05",
+ "cloudflare": {
+  "source": "Cloudflare GraphQL Analytics (httpRequestsAdaptiveGroups, eyeball traffic, per hostname)",
+  "window": {
+   "from": "2026-11-05",
+   "to": "2026-12-04",
+   "days": 30
+  },
+  "note": "Cloudflare samples these counts (estimates); requests include bots and crawlers; visits are Cloudflare visits.",
+  "apps": [
+   {
+    "id": "techrealm",
+    "name": "techrealm.online",
+    "hosts": [
+     "techrealm.online",
+     "www.techrealm.online",
+     "services.techrealm.online"
+    ],
+    "requests": 103210,
+    "visits": 53050,
+    "bytes": 1485536800,
+    "countries": 62
+   },
+   {
+    "id": "waleeds-world",
+    "name": "waleeds.world",
+    "hosts": [
+     "waleeds.world",
+     "www.waleeds.world"
+    ],
+    "requests": 76500,
+    "visits": 29550,
+    "bytes": 4141146390,
+    "countries": 49
+   },
+   {
+    "id": "preservemy-world",
+    "name": "preservemy.world",
+    "hosts": [
+     "preservemy.world",
+     "game.preservemy.world"
+    ],
+    "requests": 67490,
+    "visits": 19840,
+    "bytes": 10008812300,
+    "countries": 49
+   },
+   {
+    "id": "logicpacks",
+    "name": "logicpacks.io",
+    "hosts": [
+     "logicpacks.io",
+     "www.logicpacks.io"
+    ],
+    "requests": 37570,
+    "visits": 21380,
+    "bytes": 805529690,
+    "countries": 49
+   },
+   {
+    "id": "lazyware",
+    "name": "Lazyware",
+    "repo": "waleedsworld/lazyware",
+    "hosts": [
+     "lazyware.me",
+     "www.lazyware.me"
+    ],
+    "requests": 32420,
+    "visits": 21620,
+    "bytes": 2365624240,
+    "countries": 73
+   }
+  ],
+  "totals": {
+   "apps": 5,
+   "requests": 317190,
+   "visits": 145440,
+   "bytes": 18806649420
+  }
+ },
+ "tokens": {
+  "source": "Claude Code and Codex session logs (usage fields only), this Mac only",
+  "scope": "Tokens processed by our team's AI agents (Claude Code + Codex) on Waleed's Mac. Not tokens served to users.",
+  "since": "2026-05-06",
+  "to": "2026-12-05",
+  "claude_code": {
+   "input": 7007173,
+   "output": 142902951,
+   "cache_write": 1217453056,
+   "cache_read": 45921039909,
+   "turns": 229728,
+   "total_with_cache_reads": 47288403089,
+   "total_without_cache_reads": 1367363180,
+   "by_month": {
+    "2026-08": {
+     "with_cache_reads": 1538177099,
+     "without_cache_reads": 14364579
+    },
+    "2026-09": {
+     "with_cache_reads": 1077209801,
+     "without_cache_reads": 23982078
+    },
+    "2026-10": {
+     "with_cache_reads": 16576919232,
+     "without_cache_reads": 516949551
+    },
+    "2026-11": {
+     "with_cache_reads": 24953811794,
+     "without_cache_reads": 723735463
+    },
+    "2026-12": {
+     "with_cache_reads": 3142285163,
+     "without_cache_reads": 88331509
+    }
+   }
+  },
+  "codex": {
+   "input": 222191875,
+   "output": 19205281,
+   "cache_write": 0,
+   "cache_read": 5559457408,
+   "turns": 49205,
+   "total_with_cache_reads": 5800854564,
+   "total_without_cache_reads": 241397156,
+   "by_month": {
+    "2026-05": {
+     "with_cache_reads": 562508694,
+     "without_cache_reads": 86661910
+    },
+    "2026-06": {
+     "with_cache_reads": 34858508,
+     "without_cache_reads": 2108812
+    },
+    "2026-07": {
+     "with_cache_reads": 131737866,
+     "without_cache_reads": 12999690
+    },
+    "2026-08": {
+     "with_cache_reads": 6007590,
+     "without_cache_reads": 440614
+    },
+    "2026-09": {
+     "with_cache_reads": 38190233,
+     "without_cache_reads": 1080601
+    },
+    "2026-10": {
+     "with_cache_reads": 3188442769,
+     "without_cache_reads": 69543441
+    },
+    "2026-11": {
+     "with_cache_reads": 1006504774,
+     "without_cache_reads": 41579078
+    },
+    "2026-12": {
+     "with_cache_reads": 832604130,
+     "without_cache_reads": 26983010
+    }
+   }
+  },
+  "combined": {
+   "input": 229199048,
+   "output": 162108232,
+   "cache_write": 1217453056,
+   "cache_read": 51480497317,
+   "turns": 278933,
+   "total_with_cache_reads": 53089257653,
+   "total_without_cache_reads": 1608760336,
+   "by_month": {
+    "2026-05": {
+     "with_cache_reads": 562508694,
+     "without_cache_reads": 86661910
+    },
+    "2026-06": {
+     "with_cache_reads": 34858508,
+     "without_cache_reads": 2108812
+    },
+    "2026-07": {
+     "with_cache_reads": 131737866,
+     "without_cache_reads": 12999690
+    },
+    "2026-08": {
+     "with_cache_reads": 1544184689,
+     "without_cache_reads": 14805193
+    },
+    "2026-09": {
+     "with_cache_reads": 1115400034,
+     "without_cache_reads": 25062679
+    },
+    "2026-10": {
+     "with_cache_reads": 19765362001,
+     "without_cache_reads": 586492992
+    },
+    "2026-11": {
+     "with_cache_reads": 25960316568,
+     "without_cache_reads": 765314541
+    },
+    "2026-12": {
+     "with_cache_reads": 3974889293,
+     "without_cache_reads": 115314519
+    }
+   }
+  }
+ }
+}
