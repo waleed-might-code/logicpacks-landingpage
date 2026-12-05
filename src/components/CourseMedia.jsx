@@ -114,7 +114,7 @@ export function LessonPoster({ slug, track, className = '' }) {
   const m = lessonMedia(slug, track);
   if (!m?.video?.card) return null;
   return (
-    <span data-md-skip="true" data-testid="lesson-poster" aria-hidden="true" className={`relative block aspect-video overflow-hidden border border-line bg-[#0b0d10] ${className}`}>
+    <span data-md-skip="true" data-testid="lesson-poster" aria-hidden="true" className={`relative block aspect-video self-start overflow-hidden border border-line bg-[#0b0d10] ${className}`}>
       <img src={mediaUrl(mediaKey(slug, track), m.video.card)} alt="" width="640" height="360" loading="lazy" decoding="async" className="h-full w-full object-cover" />
       <span className="absolute bottom-1 right-1 bg-[#0b0d10]/90 px-1.5 py-0.5 font-mono text-[10px] text-[#ece8df]">{durationText(m.video.duration)}</span>
     </span>
