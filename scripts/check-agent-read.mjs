@@ -154,7 +154,8 @@ for (const path of ['/', '/thesis', '/learn', '/protocol', '/spaces', '/docs', '
 }
 for (const [path, type, needles, forbidden = []] of CHECKS) {
   const res = await fetch(base + path, { headers: { 'User-Agent': 'agent-read-check' } });
-  const body = await res.text();
+  // React escapes ' as &#x27; in HTML text; compare the text as a reader sees it.
+  const body = (await res.text()).replace(/&#x27;/g, "'");
   const ctype = res.headers.get('content-type') || '';
   const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => body.includes(n)).map((n) => `FORBIDDEN "${n}"`)];
   const typeOk = ctype.includes(type) || (base.includes('localhost') && type !== 'text/html');

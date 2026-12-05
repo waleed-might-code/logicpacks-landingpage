@@ -378,3 +378,50 @@ describe('/learn free course and the mission', () => {
     expect(JSON.stringify([MISSION, LESSONS])).not.toMatch(/Pakistan/);
   });
 });
+
+describe('/learn course layout and progress (Waleed 2026-12-05: sidebar, modules, mark as completed)', () => {
+  it('progress codes round-trip and reject junk', async () => {
+    const { encodeProgress, decodeProgress } = await import('../../src/courseProgress');
+    const { LESSONS } = await import('../../src/course');
+    const some = [LESSONS[0].slug, LESSONS[3].slug, LESSONS[11].slug];
+    expect(decodeProgress(encodeProgress(some)).sort()).toEqual([...some].sort());
+    expect(decodeProgress(encodeProgress(LESSONS.map((l) => l.slug)))).toHaveLength(12);
+    expect(decodeProgress('hello')).toBeNull();
+    expect(decodeProgress('LP1-ZZZZ')).toBeNull();
+  });
+
+  it('three modules of four, a sidebar with the current lesson marked, and mark as completed saves and advances', async () => {
+    window.localStorage.clear();
+    const { MODULES, LESSONS } = await import('../../src/course');
+    expect(MODULES.map((m) => m.lessons.length)).toEqual([4, 4, 4]);
+    expect(MODULES.flatMap((m) => m.lessons)).toEqual(LESSONS.map((l) => l.slug));
+    renderAt('/learn/skills');
+    const side = screen.getByRole('navigation', { name: 'Course' });
+    expect(within(side).getAllByTestId('side-lesson')).toHaveLength(12);
+    expect(within(side).getByRole('link', { current: 'page' })).toHaveTextContent('What are skills and Super Skills?');
+    expect(screen.getByTestId('progress-text')).toHaveTextContent('0 of 12 done');
+    fireEvent.click(screen.getByTestId('complete'));
+    expect(JSON.parse(window.localStorage.getItem('lp.course.v1')).done).toEqual(['skills']);
+    expect(screen.getByTestId('progress-text')).toHaveTextContent('1 of 12 done');
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('What is MCP'), { timeout: 2000 });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('What are skills'));
+    expect(screen.getByTestId('complete')).toHaveTextContent('Completed');
+  });
+
+  it('course home: continue where you left off, restore by code, and the completed state', async () => {
+    window.localStorage.clear();
+    const { LESSONS } = await import('../../src/course');
+    window.localStorage.setItem('lp.course.v1', JSON.stringify({ done: [LESSONS[0].slug] }));
+    const { unmount } = renderAt('/learn');
+    expect(screen.getAllByTestId('module')).toHaveLength(3);
+    await waitFor(() => expect(screen.getByTestId('continue')).toHaveTextContent('Continue where you left off'));
+    expect(screen.getByTestId('continue')).toHaveAttribute('href', `/learn/${LESSONS[1].slug}`);
+    fireEvent.change(screen.getByLabelText('Progress code from another device'), { target: { value: 'LP1-' + (4095).toString(36) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
+    await waitFor(() => expect(screen.getByTestId('course-complete')).toHaveTextContent('Course complete'));
+    expect(screen.getByTestId('course-complete').textContent).not.toMatch(/certificate/i);
+    unmount();
+    window.localStorage.clear();
+  });
+});

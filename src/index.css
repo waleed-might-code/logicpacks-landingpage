@@ -182,3 +182,21 @@ body {
 /* The hero's animated example is drawn from data attributes, so a page's plain text holds each example only once
    (in the labelled example list), never as a bare line. */
 .lp-attr::before { content: attr(data-t); }
+
+/* /learn course: lesson transition, drawer, check and progress motion. Off with prefers-reduced-motion. */
+@keyframes lp-lesson-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lp-drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes lp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lp-check-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.lp-lesson-in { animation: lp-lesson-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lp-drawer-in { animation: lp-drawer-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lp-fade-in { animation: lp-fade-in 200ms ease-out both; }
+.lp-check { border-color: #3a3a38; color: transparent; transition: background-color 200ms, border-color 200ms, color 200ms; }
+.lp-check path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 320ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms; }
+.lp-check[data-on='true'] { background: #ececea; border-color: #ececea; color: #0f0f0e; animation: lp-check-pop 360ms ease-out; }
+.lp-check[data-on='true'] path { stroke-dashoffset: 0; }
+.lp-bar, .lp-ring { transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .lp-lesson-in, .lp-drawer-in, .lp-fade-in, .lp-check[data-on='true'] { animation: none; }
+  .lp-check, .lp-check path, .lp-bar, .lp-ring { transition: none; }
+}

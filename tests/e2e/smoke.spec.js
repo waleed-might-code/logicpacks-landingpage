@@ -187,7 +187,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.goto('/how-it-works');
     await expect(page.locator('#keys')).toBeVisible();
     await page.goto('/learn');
-    await page.getByRole('link', { name: /What is an ADE/ }).click();
+    await page.getByTestId('lessons').getByRole('link', { name: /What is an ADE/ }).click();
     await expect(page).toHaveURL(/\/learn\/ade-vs-ide$/);
     await expect(page.getByTestId('try-it')).toBeVisible();
     await page.goto('/spaces');

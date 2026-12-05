@@ -42,6 +42,8 @@ try {
     filter: (node) => node.getAttribute && node.getAttribute('data-cmd') != null,
     replacement: (_c, node) => `\n\n\`\`\`sh\n${node.getAttribute('data-cmd')}\n\`\`\`\n\n`,
   });
+  // Course chrome (sidebar, progress, Mark as completed, progress code): interactive only, never in the twins.
+  td.addRule('md-skip', { filter: (node) => node.getAttribute && node.getAttribute('data-md-skip') === 'true', replacement: () => '' });
   // Decorative duplicates (aria-hidden) stay out of the markdown.
   td.addRule('aria-hidden', { filter: (node) => node.getAttribute && node.getAttribute('aria-hidden') === 'true', replacement: () => '' });
   // Images become their alt text (brand names, portraits), not image links.

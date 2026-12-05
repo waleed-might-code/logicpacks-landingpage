@@ -360,6 +360,15 @@ export const LESSONS = [
   },
 ];
 
+// Modules (Waleed 2026-12-05: "proper modules, Coursera kind of effect"): four lessons each, in order.
+export const MODULES = [
+  { n: 1, title: 'Agents & tools', lessons: ['ai-coding-agents', 'ade-vs-ide', 'skills', 'mcp'] },
+  { n: 2, title: 'Packs & sharing', lessons: ['packs', 'share-safely', 'mocks', 'add-a-contributor'] },
+  { n: 3, title: 'Build & ship', lessons: ['remix', 'put-it-live', 'prompt-and-review', 'costs'] },
+];
+export const moduleOf = (slug) => MODULES.find((m) => m.lessons.includes(slug)) ?? null;
+export const LESSON_MINUTES = 5;
+
 export const lessonPath = (l) => `${COURSE.path}/${l.slug}`;
 export const lessonBySlug = (slug) => LESSONS.find((l) => l.slug === slug) ?? null;
 export const lessonIndex = (slug) => LESSONS.findIndex((l) => l.slug === slug);
