@@ -247,8 +247,8 @@ if (stagedPreview) {
     ['/learn/cyber', 'text/html', ['Cybersecurity hands-on.', 'Only test systems you own or have written permission to test', '/learn/cyber/sql-injection-dvwa']],
     ['/learn/cyber.md', 'text/markdown', ['Cybersecurity hands-on', 'Only test systems you own']],
     ['/learn/cyber/sql-injection-dvwa', 'text/html', ['SQL injection on DVWA', 'Check my work', 'Roman Urdu', 'Only test systems you own']],
-    ['/learn/cyber/sql-injection-dvwa.md', 'text/markdown', ['# SQL injection on DVWA', '## Goal', '## Step by step', 'sqlmap -u', 'lab check cyber-04', 'Only test systems you own']],
-    ['/learn/deploy/deploy-it.md', 'text/markdown', ['logicpacks deploy', 'lab check deploy-03']],
+    ['/learn/cyber/sql-injection-dvwa.md', 'text/markdown', ['# SQL injection on DVWA', '## Goal', '## Step by step', 'sqlmap -u', 'lab check cyber-04', 'learn-cyber', 'dvwa.lab', 'Only test systems you own']],
+    ['/learn/deploy/deploy-it.md', 'text/markdown', ['logicpacks deploy', 'lab.sh check deploy-03']],
   ]) {
     const res = await fetch(base + path);
     const body = (await res.text()).replace(/&#x27;/g, "'");
