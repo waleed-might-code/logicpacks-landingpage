@@ -15,6 +15,11 @@ import Spaces from './pages/Spaces';
 import Learn from './pages/Learn';
 import About from './pages/About';
 import { CourseIndex, Lesson } from './pages/Course';
+import { BuildIndex, Goal } from './pages/Build';
+import { Guide, InstallIndex } from './pages/Install';
+import Leaderboard from './pages/Leaderboard';
+import { goalBySlug } from './build';
+import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
 import DeployTerms from './pages/DeployTerms';
@@ -38,6 +43,9 @@ const TITLES = {
   '/learn': 'Free course: learn to build with AI agents · LogicPacks',
   '/how-it-works': 'How LogicPacks works',
   '/about': 'About · LogicPacks',
+  '/build': 'What to build: project ideas for the UN SDGs · LogicPacks',
+  '/install': 'Install guides: git, Python, Node, agents · LogicPacks',
+  '/leaderboard': 'Leaderboard: tokens spent building with AI · LogicPacks',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
   '/spaces': 'Public spaces · LogicPacks',
@@ -62,7 +70,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/learn/') && lessonBySlug(pathname.slice(7)) ? `${lessonBySlug(pathname.slice(7)).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && lessonBySlug(pathname.slice(7)) ? `${lessonBySlug(pathname.slice(7)).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -78,6 +86,11 @@ export default function App() {
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;
   if (pathname === '/learn' || pathname === '/learn/') return <CourseIndex />;
   if (pathname.startsWith('/learn/')) return <Lesson slug={pathname.slice(7).replace(/\/$/, '')} />;
+  if (pathname === '/build' || pathname === '/build/') return <BuildIndex />;
+  if (pathname.startsWith('/build/')) return <Goal slug={pathname.slice(7).replace(/\/$/, '')} />;
+  if (pathname === '/install' || pathname === '/install/') return <InstallIndex />;
+  if (pathname.startsWith('/install/')) return <Guide slug={pathname.slice(9).replace(/\/$/, '')} />;
+  if (pathname === '/leaderboard' || pathname === '/leaderboard/') return <Leaderboard />;
   if (pathname === '/how-it-works') return <Learn />;
   if (pathname === '/about') return <About />;
   if (pathname === '/protocol') return <Protocol />;

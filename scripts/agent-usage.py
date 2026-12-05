@@ -7,11 +7,19 @@ Prints base64(gzip(JSON)): {"homes": {...file counts...}, "entries": {hash: [day
 The hash is sha1 of the message id (Claude) or the turn's timestamp + totals (Codex), so the same turn found on two
 machines (a synced copy) counts once. No conversation text is read into the output.
 Run remotely with: ssh host 'python3 -' < scripts/agent-usage.py   (update-stats.py does this for LP_STATS_HOSTS).
+With LP_USAGE_SALT set (scripts/seed-leaderboard.py), keys are the leaderboard's salted turn hashes, identical to `logicpacks stats`.
 """
 import base64, glob, gzip, hashlib, json, os, subprocess, sys
 
 
+SALT = os.environ.get('LP_USAGE_SALT')  # leaderboard mode: the CLI's salted turn hash (logicpacks stats), zero-usage records skipped
+
+
 def key(k):
+    if SALT:
+        import hmac
+        raw = 'c|%s' % k[1] if k[0] == 'c' else 'x|%s|%s|%s' % k[1:]
+        return hmac.new(SALT.encode(), raw.encode(), hashlib.sha256).hexdigest()[:20]
     return hashlib.sha1(repr(k).encode()).hexdigest()[:16]
 
 
@@ -33,6 +41,8 @@ def main():
     entries, info = {}, {}
 
     def add(k, ts, row):
+        if SALT and not any(row[1:]):
+            return
         h = key(k)
         if h not in entries:
             entries[h] = [(ts or '')[:10]] + row

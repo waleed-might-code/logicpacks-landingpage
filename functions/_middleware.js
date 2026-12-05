@@ -6,6 +6,8 @@ const TWINS = {
   '/learn': '/learn.md',
   '/how-it-works': '/how-it-works.md',
   '/about': '/about.md',
+  '/build': '/build.md',
+  '/install': '/install.md',
   '/protocol': '/protocol.md',
   '/thesis': '/thesis.md',
   '/spaces': '/spaces-list.md',
@@ -87,10 +89,13 @@ async function withLiveCount(res) {
 
 import { converterRoute } from './_converter.js';
 import { identityRoute } from './_identity.js';
+import { leaderboardRoute } from './_leaderboard.js';
 
 export async function onRequest({ request, next, env }) {
   const id = await identityRoute(request, env); // /@handle profiles and /j/<LP-code> share links (before the converter: /j is ours)
   if (id) return id;
+  const lb = await leaderboardRoute(request, env); // live /leaderboard.json and .md
+  if (lb) return lb;
   const cv = await converterRoute(request); // logicpacks.io/<owner>/<repo>: repo -> pack converter
   if (cv) return cv;
   const accept = request.headers.get('Accept') || '';
@@ -129,7 +134,7 @@ export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   // Course lessons (/learn/<slug>) have their twin next to them (/learn/<slug>.md).
-  const twin = TWINS[path] ?? (/^\/learn\/[a-z0-9-]+$/.test(path) ? `${path}.md` : undefined);
+  const twin = TWINS[path] ?? (/^\/(learn|build|install)\/[a-z0-9-]+$/.test(path) ? `${path}.md` : undefined);
   if (!twin) return next();
   let md = await env.ASSETS.fetch(new URL(twin, url));
   if (!md.ok) return next();

@@ -1,6 +1,9 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
 import { appStat, byTheNumbersMarkdown } from './siteStats';
 import { MISSION, COURSE, LESSONS, lessonPath } from './course';
+import { BUILD, FOCUS, goalPath } from './build';
+import { GUIDES, INSTALL, guidePath } from './install';
+import { BOARD } from './leaderboard';
 import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
@@ -396,6 +399,22 @@ ${COURSE.lead} ${COURSE.free}
 
 ${LESSONS.map((l, i) => `- [${i + 1}. ${l.title}](${lessonPath(l)}.md)`).join('\n')}
 
+## Install guides
+
+${INSTALL.lead} Commands checked against each tool's official docs on ${INSTALL.checked}.
+
+${GUIDES.map((g) => `- [${g.h1}](${guidePath(g)}.md)`).join('\n')}
+
+## What to build (UN Sustainable Development Goals)
+
+${BUILD.lead.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')} Index: [/build.md](/build.md).
+
+${FOCUS.map((g) => `- [Goal ${g.n}: ${g.name}](${goalPath(g)}.md): ${g.ideas.map((x) => x.title).join('; ')}`).join('\n')}
+
+## Leaderboard
+
+${BOARD.lead} ${BOARD.rankLine} Live: [/leaderboard.md](/leaderboard.md), [/leaderboard.json](/leaderboard.json). Push your own totals with \`logicpacks stats push\` (preview first) or the \`push_stats\` MCP tool.
+
 ## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
@@ -410,7 +429,7 @@ ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 
 ## Pages
 
-${pages.filter((p) => !p.path?.startsWith('/deploy') && !p.path?.startsWith('/learn/')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${pages.filter((p) => !p.path?.startsWith('/deploy') && !/^\/(learn|build|install)\//.test(p.path || '')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## Workspace app (earlier product)
 

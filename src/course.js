@@ -66,7 +66,7 @@ export const LESSONS = [
       cmds: ['npx @google/gemini-cli'],
       after: 'Inside any project folder, ask: "Explain what this project does and how to run it. Do not change any files." Already use Claude Code, Codex or Cursor? Use that instead.',
     },
-    more: [['What happens when you tell an agent "use logicpacks.io to …"', '/for-everyone']],
+    more: [['Install guides: git, Python + uv, Node, VS Code, Claude Code, Codex, Cursor, LogicPacks', '/install'], ['What happens when you tell an agent "use logicpacks.io to …"', '/for-everyone']],
   },
   {
     slug: 'ade-vs-ide',

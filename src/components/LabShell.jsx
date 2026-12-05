@@ -61,6 +61,7 @@ export function Cmd({ text, prompt = '$' }) {
 const NAV = [
   ['/packs', 'Packs'],
   ['/learn', 'Learn'],
+  ['/install', 'Install'],
   ['/protocol', 'Protocol'],
   ['/docs', 'Docs'],
 ];
@@ -69,6 +70,7 @@ const NAV = [
 const NAV_MIN = [
   ['/packs', 'Packs'],
   ['/learn', 'Learn'],
+  ['/install', 'Install'],
   ['/docs', 'Docs'],
   ['/download', 'Download'],
 ];
@@ -85,7 +87,7 @@ export function MinimalShell({ children }) {
             <Logo />
           </Link>
           {NAV_MIN.map(([to, label]) => (
-            <Link key={to} to={to} className="text-[14px] text-[#8C8A85] transition-colors hover:text-ink focus-visible:text-ink">
+            <Link key={to} to={to} className={`${to === '/install' ? 'hidden sm:inline ' : ''}text-[14px] text-[#8C8A85] transition-colors hover:text-ink focus-visible:text-ink`}>
               {label}
             </Link>
           ))}
@@ -97,6 +99,9 @@ export function MinimalShell({ children }) {
           <p>&copy; LogicPacks, TechRealm, {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
             <Link to="/learn" className="hover:text-ink">Learn</Link>
+            <Link to="/install" className="hover:text-ink">Install</Link>
+            <Link to="/build" className="hover:text-ink">Build</Link>
+            <Link to="/leaderboard" className="hover:text-ink">Leaderboard</Link>
             <Link to="/about" className="hover:text-ink">About</Link>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
@@ -135,6 +140,9 @@ export default function LabShell({ children, bare = false }) {
           <p><span style={serif} className="mr-3 block text-[15px] italic text-muted sm:inline">{BUNDLE_LINE}</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             <Link to="/learn" className="hover:text-ink">Learn</Link>
+            <Link to="/install" className="hover:text-ink">Install</Link>
+            <Link to="/build" className="hover:text-ink">Build</Link>
+            <Link to="/leaderboard" className="hover:text-ink">Leaderboard</Link>
             <Link to="/about" className="hover:text-ink">About</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <Link to="/thesis" className="hover:text-ink">Thesis</Link>

@@ -254,14 +254,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/build', '/build/clean-energy', '/install', '/install/git', '/leaderboard', '/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/leaderboard', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

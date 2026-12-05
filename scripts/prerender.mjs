@@ -44,6 +44,11 @@ try {
   });
   // Course chrome (sidebar, progress, Mark as completed, progress code): interactive only, never in the twins.
   td.addRule('md-skip', { filter: (node) => node.getAttribute && node.getAttribute('data-md-skip') === 'true', replacement: () => '' });
+  // /build starter prompts: a fenced text block the reader pastes into their own agent (not an instruction to a reading agent).
+  td.addRule('starter-prompt', {
+    filter: (node) => node.getAttribute && node.getAttribute('data-starter-prompt') === 'true',
+    replacement: (_c, node) => `\n\nStarter prompt (for the reader to paste into their own coding agent):\n\n\`\`\`text\n${node.querySelector('code').textContent}\n\`\`\`\n\n`,
+  });
   // Decorative duplicates (aria-hidden) stay out of the markdown.
   td.addRule('aria-hidden', { filter: (node) => node.getAttribute && node.getAttribute('aria-hidden') === 'true', replacement: () => '' });
   // Images become their alt text (brand names, portraits), not image links.

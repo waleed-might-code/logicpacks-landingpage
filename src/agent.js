@@ -11,6 +11,9 @@ import { compareMarkdown } from './compare';
 import * as spacesMd from './spacesMd';
 import { DOCS, LIVE } from './release';
 import { BUNDLE_LINE, COURSE, LESSONS, MISSION, lessonPath } from './course';
+import { BUILD, FOCUS, goalPath } from './build';
+import { GUIDES, INSTALL, guidePath } from './install';
+import { BOARD } from './leaderboard';
 
 // The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
 // stay importable for reference, its safety page moves to /workspace-safety.md.
@@ -47,6 +50,11 @@ export const PAGES = [
   { path: '/packs', md: '/packs.md', title: 'Packs', og: 'packs', summary: 'Every public pack: level, required key names, usage and a one-line install. JSON at /packs.json.', description: 'LogicPacks public packs: what each does, its level, the keys it needs (names only), real usage counts and a one-line install.' },
   { path: '/learn', md: '/learn.md', title: 'Free course: learn to build with AI agents', og: 'learn', summary: `${COURSE.lead} ${COURSE.free} Lessons: ${LESSONS.map((l) => l.title.replace(/\?$/, '')).join('; ')}.`, description: `${COURSE.lead} ${COURSE.free}`, social: `${COURSE.lead} ${BUNDLE_LINE}` },
   ...LESSONS.map((l, i) => ({ path: lessonPath(l), md: `${lessonPath(l)}.md`, title: l.title, og: 'learn', summary: `Free course, lesson ${i + 1} of ${LESSONS.length}: ${l.lead.replace(/`/g, '')}`, description: `Free course, lesson ${i + 1}: ${l.lead.replace(/`/g, '')}` })),
+  { path: '/install', md: '/install.md', title: 'Install guides', og: 'learn', summary: `${INSTALL.lead} Guides: ${GUIDES.map((g) => g.title).join(', ')}.`, description: `${INSTALL.lead}` },
+  ...GUIDES.map((g) => ({ path: guidePath(g), md: `${guidePath(g)}.md`, title: g.h1, og: 'learn', summary: `Install guide: ${g.what.replace(/`|\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}`, description: `${g.h1}, step by step for Windows, macOS and Linux: ${g.what.replace(/`|\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}` })),
+  { path: '/build', md: '/build.md', title: 'What to build', og: 'learn', summary: `${BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')} Mapped to the UN Sustainable Development Goals: ${FOCUS.map((g) => `${g.n} ${g.name}`).join(', ')}.`, description: BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
+  ...FOCUS.map((g) => ({ path: goalPath(g), md: `${goalPath(g)}.md`, title: `Goal ${g.n}: ${g.name}`, og: 'learn', summary: `What to build for UN SDG ${g.n} (${g.name}): ${g.ideas.map((x) => x.title).join('; ')}.`, description: `Project ideas for UN Sustainable Development Goal ${g.n}, ${g.name}: ${g.ideas.map((x) => x.title).join('; ')}.` })),
+  { path: '/leaderboard', md: '/leaderboard.md', title: 'Leaderboard', og: 'learn', summary: `${BOARD.lead} ${BOARD.rankLine} Live JSON: /leaderboard.json.`, description: `${BOARD.lead}` },
   { path: '/about', md: '/about.md', title: 'About', og: 'home', summary: `${MISSION.title}: ${MISSION.line}`, description: `${MISSION.title}: ${MISSION.lead} ${BUNDLE_LINE}`, social: `${MISSION.lead} ${BUNDLE_LINE}` },
   { path: '/how-it-works', md: '/how-it-works.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
   { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', og: 'protocol', summary: 'Pack Protocol 1.0, an open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client.', description: 'Pack Protocol 1.0 (Apache-2.0): an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client: Claude Code, Codex, OpenCode, Cursor, Gemini CLI.' },

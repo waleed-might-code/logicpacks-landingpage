@@ -308,6 +308,11 @@ export function CourseIndex() {
           <h2 className="text-[18px] text-ink">{MISSION.title}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted">{MISSION.lead} {BUNDLE_LINE} <Link to="/about" className={linkCls}>About LogicPacks</Link></p>
         </div>
+        <ul data-testid="course-more" className="mt-8 max-w-[40rem] space-y-2 text-[15px] leading-relaxed text-muted">
+          <li><Link to="/install" className={linkCls}>Install guides</Link>: set up git, Python + uv, Node, VS Code, an AI agent and LogicPacks, step by step for Windows, macOS and Linux.</li>
+          <li><Link to="/build" className={linkCls}>What to build</Link>: project ideas mapped to the UN Sustainable Development Goals, each with a weekend version and a starter prompt.</li>
+          <li><Link to="/leaderboard" className={linkCls}>Leaderboard</Link>: tokens people spend building with AI, pushed from their own agent logs.</li>
+        </ul>
         <p className="mt-8 max-w-[40rem] text-[14px] leading-relaxed text-faint">
           Want the product details instead? <Link to="/how-it-works" className={linkCls}>How LogicPacks works</Link>, <Link to="/for-everyone" className={linkCls}>what happens when you say it</Link> and the <Link to="/docs" className={linkCls}>docs</Link>.
         </p>
