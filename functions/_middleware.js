@@ -81,7 +81,11 @@ async function withLiveCount(res) {
   return new Response(n == null ? body : body.replace(new RegExp(COUNT_RE.source, 'g'), `Public catalogue: ${n} verified packs`), res);
 }
 
+import { converterRoute } from './_converter.js';
+
 export async function onRequest({ request, next, env }) {
+  const cv = await converterRoute(request); // logicpacks.io/<owner>/<repo>: repo -> pack converter
+  if (cv) return cv;
   const accept = request.headers.get('Accept') || '';
   const home = new URL(request.url);
   // A/B test retired: / is the research-lab page for everyone (abHome kept for reference).
