@@ -14,6 +14,7 @@ import Lab from './pages/Lab';
 import Spaces from './pages/Spaces';
 import Learn from './pages/Learn';
 import About from './pages/About';
+import Templates from './pages/Templates';
 import { CourseIndex, Lesson } from './pages/Course';
 import { BuildIndex, Goal } from './pages/Build';
 import { Guide, InstallIndex } from './pages/Install';
@@ -48,6 +49,7 @@ const TITLES = {
   '/build': 'What to build: project ideas for the UN SDGs · LogicPacks',
   '/install': 'Install guides: git, Python, Node, agents · LogicPacks',
   '/leaderboard': 'Leaderboard: tokens spent building with AI · LogicPacks',
+  '/templates': 'Starter templates · LogicPacks',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
   '/spaces': 'Spaces for teams and agencies · LogicPacks',
@@ -99,6 +101,7 @@ export default function App() {
   if (pathname === '/leaderboard' || pathname === '/leaderboard/') return <Leaderboard />;
   if (pathname === '/how-it-works') return <Learn />;
   if (pathname === '/about') return <About />;
+  if (pathname === '/templates') return <Templates />;
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/deploy/terms') return <DeployTerms />;
