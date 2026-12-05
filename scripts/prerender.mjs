@@ -84,7 +84,13 @@ try {
     mkdirSync(`dist/${file}`.replace(/\/[^/]+$/, ''), { recursive: true });
     // Home (v2 pixel theme) paints its h1 in Pixelify Sans and its prompt in Geist Mono and uses no Fraunces:
     // preload what it paints instead of 67 KB of Fraunces competing with the LCP text on phones.
-    const out = page.path === '/' ? html.replace('<link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />') : html;
+    // The h1 font (Pixelify Sans, 12 KB) is inlined after the stylesheet so the LCP text needs no extra request.
+    const out = page.path === '/'
+      ? html
+        .replace('<link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />')
+        .replace('<link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />\n', '')
+        .replace('</head>', `<style>@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/woff2;base64,${readFileSync('public/fonts/pixelify-sans.woff2').toString('base64')}) format('woff2')}</style>\n</head>`)
+      : html;
     writeFileSync(`dist/${file}`, out);
 
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
