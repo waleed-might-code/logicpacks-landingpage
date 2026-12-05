@@ -6,10 +6,12 @@ import PackOpening from '../components/PackOpening';
 import Initiative from '../components/Initiative';
 import { Requests, Tokens } from '../components/Numbers';
 import FromUs from '../components/FromUs';
-import HeroWord from '../components/HeroWord';
+import HeroWord, { HERO_SENTENCE } from '../components/HeroWord';
+import { HOME_MISSION } from '../components/Initiative';
 import LaunchFan from '../components/LaunchFan';
 import { haptic } from '../lib/motion';
-import { HERO, PITCH, PROMPT_LINES } from '../handover';
+import { PITCH, PROMPT_LINES } from '../handover';
+import { MISSION } from '../course';
 
 // logicpacks.io home, v2 (Waleed 2026-12-05: "use the novamotion library ... end to end use templates to remake the
 // landing page", "make the opening screen more immersive", the pack-opening feel of a card game, the onecli.sh
@@ -33,10 +35,9 @@ const MORE = [
   ['/trust', 'Trust'],
 ];
 
-// Visible h1, home only (Waleed 2026-12-05: "free compute for ambitious people"). The long HERO.headline stays the
-// agent-readable headline: /index.md gets it through data-md (scripts/prerender.mjs), and <title>, meta description,
-// JSON-LD, llms.txt and PITCH are unchanged.
-export const HERO_SHORT = 'Free compute for ambitious people.';
+// Home h1 (Waleed 2026-12-05): visible "[Skills] for AI agents." (rotating word, src/components/HeroWord.jsx); real text
+// "Skills, tools and compute for AI agents.". "Free compute for ambitious people." is now the title of the launch cards.
+export const CARDS_TITLE = 'Free compute for ambitious people.';
 
 export default function Lab() {
   return (
@@ -45,27 +46,30 @@ export default function Lab() {
       <section className="lp-snap relative isolate flex min-h-[100svh] items-start">
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(11,13,16,0.15),rgba(11,13,16,0.82)_72%,#0b0d10)]" />
-        <div className="px-hero relative mx-auto grid w-full max-w-[76rem] gap-x-8 gap-y-6 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pt-[max(8rem,calc(50svh-17rem))]">
-          <h1 data-testid="headline" data-md={HERO.headline} className="px-hero__h1 px-font text-[42px] leading-[1.04] text-[#ECE8DF] min-[400px]:text-[46px] sm:text-[68px] lg:text-[76px]">
-            {HERO_SHORT.split(' ').map((w, i, all) => (
-              <span key={i}>
-                <span className="lp-hword" style={{ '--i': i }}>{w === 'compute' ? <HeroWord /> : w}</span>
-                {i < all.length - 1 ? ' ' : ''}
-              </span>
-            ))}
+        <div className="px-hero relative mx-auto grid w-full max-w-[76rem] gap-x-10 gap-y-6 px-5 pb-12 pt-24 sm:px-8 sm:pt-28 lg:pt-32">
+          <h1 data-testid="headline" data-md={HERO_SENTENCE} className="px-hero__h1 px-font text-[48px] leading-[1.02] text-[#ECE8DF] min-[400px]:text-[52px] sm:text-[84px] lg:text-[104px]">
+            <span className="sr-only">{HERO_SENTENCE}</span>
+            <span aria-hidden="true" className="block">
+              <span className="lp-hword" style={{ '--i': 0 }}><HeroWord /></span>
+              <span className="lp-hword px-gen block" style={{ '--i': 1 }} data-t="for AI agents." />
+            </span>
           </h1>
-          <div className="px-hero__fan lp-hfade" style={{ '--d': '300ms' }}>
-            <LaunchFan />
-          </div>
-          <div className="px-hero__rest">
-            <div className="lp-hfade max-w-[40rem]" style={{ '--d': '420ms' }}>
-              <HeroPrompt items={PROMPT_LINES} compact />
-            </div>
-            <p className="lp-hfade mt-5 sm:mt-7" style={{ '--d': '560ms' }}>
+          <div className="px-hero__lead lp-hfade" style={{ '--d': '200ms' }}>
+            <p data-testid="mission" data-md={MISSION.lead} className="max-w-[30ch] text-[19px] leading-[1.45] text-[#C9C5BC] sm:text-[22px]">
+              {HOME_MISSION}
+            </p>
+            <p className="mt-6">
               <Link to="/docs/setup" onPointerDown={haptic} data-testid="primary-cta" className="px-btn">
                 Get started <span aria-hidden="true">&gt;</span>
               </Link>
             </p>
+          </div>
+          <div className="px-hero__fan lp-hfade" style={{ '--d': '300ms' }}>
+            <h2 data-testid="cards-title" className="px-font text-center text-[22px] leading-tight text-[#ECE8DF] sm:text-[28px]">{CARDS_TITLE}</h2>
+            <LaunchFan />
+          </div>
+          <div className="px-hero__rest lp-hfade max-w-[40rem]" style={{ '--d': '420ms' }}>
+            <HeroPrompt items={PROMPT_LINES} compact />
           </div>
         </div>
       </section>

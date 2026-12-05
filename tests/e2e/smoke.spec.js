@@ -183,7 +183,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free compute for ambitious people.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Skills, tools and compute for AI agents.');
     await page.goto('/how-it-works');
     await expect(page.locator('#keys')).toBeVisible();
     await page.goto('/learn');
@@ -230,7 +230,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.getByTestId('pack-opening')).toBeVisible();
     await page.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     // The real h1 is painted under the overlay from the start.
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free compute for ambitious people.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Skills, tools and compute for AI agents.');
     const box = await page.locator('.px-pack').boundingBox();
     const y = box.y + box.height * 0.12;
     await page.mouse.move(box.x + 4, y);

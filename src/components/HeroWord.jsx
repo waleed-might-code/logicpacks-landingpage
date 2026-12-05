@@ -2,45 +2,46 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from '../lib/motion';
 
-// "Free [compute] for ambitious people." with the bracketed word rotating (Waleed 2026-12-05: "keep changing that compute
-// into stuff like ai skills, references, environments, tools"). Every word is free and live today and links to its page.
-// "references" is left out: no page on the site honestly answers "free references" yet. No GPUs (they are not free).
-// The h1's text and accessible name stay "Free compute for ambitious people." (SSR text and the link's aria-label are
-// "compute"; the swaps are presentational). The longest word's width is reserved, so nothing reflows.
+// Home h1 (Waleed 2026-12-05: "skills for AI agents, and skills keeps getting changed with stuff like tools, compute and
+// the other list we made"). Visible: "[Skills] for AI agents." with the first word rotating; every word is free and live
+// today and links to its page. Left out: "References" (no page honestly offers free references yet), GPUs (not free) and
+// courses (for people, not agents).
+// The real text of the h1 (crawlers, agents, screen readers) is HERO_SENTENCE; the visible line is aria-hidden and drawn
+// with CSS generated content, so it never doubles the h1's text. The longest word's width is reserved (no reflow).
+export const HERO_SENTENCE = 'Skills, tools and compute for AI agents.';
 export const HERO_WORDS = [
-  { word: 'compute', to: '/machines' },
-  { word: 'AI skills', to: '/packs' },
-  { word: 'environments', to: '/machines#images' },
-  { word: 'tools', to: '/install' },
-  { word: 'templates', to: '/templates' },
-  { word: 'courses', to: '/learn' },
+  { id: 'skills', word: 'Skills', to: '/packs' },
+  { id: 'tools', word: 'Tools', to: '/install' },
+  { id: 'compute', word: 'Compute', to: '/machines' },
+  { id: 'environments', word: 'Environments', to: '/machines#images' },
+  { id: 'keys', word: 'Keys', to: '/docs/keys' },
+  { id: 'templates', word: 'Templates', to: '/templates' },
 ];
 const LONGEST = HERO_WORDS.reduce((a, w) => (w.word.length > a.length ? w.word : a), '');
 const HOLD_MS = 2500;
 const SCRAMBLE_MS = 420;
-const GLYPHS = 'abcdefghkmnoprstuvwxz#%&*+=<>';
+const GLYPHS = 'ABCDEFGHKMNPRSTUVWXZ#%&*+=<>';
 
 export default function HeroWord() {
   const reduced = useReducedMotion();
   const [i, setI] = useState(0);
   const [text, setText] = useState(HERO_WORDS[0].word);
   const paused = useRef(false);
+  const el = useRef(null);
   useEffect(() => {
     if (reduced || typeof window === 'undefined') return undefined;
     let raf = 0;
     let timer = 0;
     let idx = 0;
+    const hero = el.current?.closest('.px-hero');
     const scramble = (from, to, done) => {
       const t0 = performance.now();
-      const len = Math.max(from.length, to.length);
+      const len = to.length;
       const step = (now) => {
         const p = Math.min(1, (now - t0) / SCRAMBLE_MS);
         const settled = Math.floor(p * len);
         let s = '';
-        for (let k = 0; k < len; k++) {
-          if (k < settled) s += to[k] ?? '';
-          else if (k < to.length) s += to[k] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        }
+        for (let k = 0; k < len; k++) s += k < settled ? to[k] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
         setText(p < 1 ? s : to);
         if (p < 1) raf = requestAnimationFrame(step);
         else done();
@@ -55,11 +56,13 @@ export default function HeroWord() {
       const from = HERO_WORDS[idx].word;
       idx = (idx + 1) % HERO_WORDS.length;
       setI(idx);
+      // Ties the word to the cards below (CSS only, transforms only: compute/environments lift the machine cards).
+      hero?.setAttribute('data-word', HERO_WORDS[idx].id);
       scramble(from, HERO_WORDS[idx].word, () => {
         timer = setTimeout(next, HOLD_MS);
       });
     };
-    // First swap only after the hero has painted and settled (keeps the h1 the LCP, untouched).
+    // First swap only after the hero has painted and settled.
     timer = setTimeout(next, HOLD_MS + 900);
     return () => {
       clearTimeout(timer);
@@ -67,23 +70,17 @@ export default function HeroWord() {
     };
   }, [reduced]);
   const cur = HERO_WORDS[reduced ? 0 : i];
-  const pause = () => { paused.current = true; };
-  const resume = () => { paused.current = false; };
   return (
     <Link
+      ref={el}
       to={cur.to}
-      aria-label="compute"
-      title={`Free ${cur.word}`}
+      tabIndex={-1}
       data-testid="hero-word"
-      data-to={cur.to}
-      className="px-rot"
+      data-w={reduced ? HERO_WORDS[0].word : text}
       data-longest={LONGEST}
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocus={pause}
-      onBlur={resume}
-    >
-      <span className="px-rot__w">{reduced ? HERO_WORDS[0].word : text}</span>
-    </Link>
+      className="px-rot"
+      onMouseEnter={() => { paused.current = true; }}
+      onMouseLeave={() => { paused.current = false; }}
+    />
   );
 }

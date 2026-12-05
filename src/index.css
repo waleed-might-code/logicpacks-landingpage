@@ -475,16 +475,23 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 }
 
 /* ---- Hero with launch cards (2026-12-05): phones stack h1, cards, prompt; desktop puts the cards on the right. ---- */
-.px-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h1' 'fan' 'rest'; }
+.px-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h1' 'lead' 'fan' 'rest'; }
 .px-fan__slot .px-card { --cw: inherit; width: 100%; }
-.px-hero__h1 { grid-area: h1; } .px-hero__fan { grid-area: fan; } .px-hero__rest { grid-area: rest; }
-@media (min-width: 1024px) { .px-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: 'h1 fan' 'rest fan'; align-items: start; } .px-hero__fan { margin-top: 1rem; } }
-/* Rotating hero word: the longest word's width is reserved by an invisible ::before in the same grid cell (no reflow). */
+.px-hero__h1 { grid-area: h1; } .px-hero__lead { grid-area: lead; } .px-hero__fan { grid-area: fan; } .px-hero__rest { grid-area: rest; }
+@media (min-width: 1024px) {
+  .px-hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: 'h1 h1' 'lead fan' 'rest fan'; align-items: start; }
+}
+/* Rotating hero word: drawn from data-w (CSS generated content, so the h1's text stays the full sentence); the longest
+   word is reserved by an invisible twin in the same grid cell, so nothing reflows. */
 .px-rot { display: inline-grid; color: var(--px-amber); text-decoration: none; }
 .px-rot::before { content: attr(data-longest); grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
-.px-rot__w { grid-area: 1 / 1; white-space: nowrap; }
-.px-rot:hover .px-rot__w, .px-rot:focus-visible .px-rot__w { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
-.px-rot:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }
+.px-rot::after { content: attr(data-w); grid-area: 1 / 1; white-space: nowrap; }
+.px-rot:hover::after { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
+.px-gen::before { content: attr(data-t); }
+/* Word -> cards: compute/environments lift the machine cards, tools the agent cards (transforms only, no layout). */
+.px-hero[data-word='compute'] .px-fan__slot:not([data-slot='gpu']):not([data-on='true']),
+.px-hero[data-word='environments'] .px-fan__slot:is([data-slot='terminal'], [data-slot='python'], [data-slot='jupyter'], [data-slot='cyber']):not([data-on='true']),
+.px-hero[data-word='tools'] .px-fan__slot:is([data-slot='opencode'], [data-slot='claude'], [data-slot='codex']):not([data-on='true']) { --lift: 12px; }
 ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .px-fan__btn { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 0; }
 .px-fan__btn:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }

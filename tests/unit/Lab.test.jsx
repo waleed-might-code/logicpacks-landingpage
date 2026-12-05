@@ -8,7 +8,7 @@ import * as agent from '../../src/agent';
 import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
 import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
 import { FREE_LINE, FRONT, LAUNCH_TOOLS } from '../../src/machines';
-import { HERO_WORDS } from '../../src/components/HeroWord';
+import { HERO_SENTENCE, HERO_WORDS } from '../../src/components/HeroWord';
 import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { PACKS, rank } from '../../src/packsData';
 import { FROM_US } from '../../src/fromUs';
@@ -27,8 +27,8 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
     // Visible h1 is the short form (Waleed 2026-12-05); the long headline rides along for /index.md in data-md.
-    expect(h1s[0]).toHaveTextContent('Free compute for ambitious people.');
-    expect(h1s[0]).toHaveAttribute('data-md', HERO.headline);
+    expect(h1s[0]).toHaveTextContent('Skills, tools and compute for AI agents.');
+    expect(h1s[0]).toHaveAttribute('data-md', HERO_SENTENCE);
     expect(h1s[0].className).not.toMatch(/sr-only/);
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
@@ -399,7 +399,7 @@ describe('/learn free course and the mission', () => {
 
   it('home keeps the hero and puts the initiative under it (Pack, Share, Build together), with Learn in the nav', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Free compute for ambitious people.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Skills, tools and compute for AI agents.');
     expect(screen.getByTestId('mission')).toHaveTextContent('Do more with your AI. Give it tools, skills and compute in one go.');
     expect(screen.getByText('An initiative to close the AI gap in emerging countries.')).toBeInTheDocument();
     expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
@@ -498,17 +498,22 @@ describe('/start', () => {
 });
 
 describe('Home rotating hero word', () => {
-  it('keeps the h1 as the sentence, links every word to a live page, and never offers GPUs', () => {
+  it('h1 text is the full sentence; the visible word rotates through free, live pages; cards keep the old line as title', () => {
     renderAt('/');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveTextContent('Free compute for ambitious people.');
-    expect(h1).toHaveAccessibleName('Free compute for ambitious people.');
+    expect(h1).toHaveTextContent(/^Skills, tools and compute for AI agents\.$/);
+    expect(h1).toHaveAccessibleName('Skills, tools and compute for AI agents.');
     const word = screen.getByTestId('hero-word');
-    expect(word).toHaveAttribute('href', '/machines');
-    expect(word).toHaveAttribute('data-longest', 'environments');
-    expect(HERO_WORDS.map((w) => w.word)).toEqual(['compute', 'AI skills', 'environments', 'tools', 'templates', 'courses']);
-    HERO_WORDS.forEach((w) => expect(w.to).toMatch(/^\/(machines|packs|install|templates|learn)(#images)?$/));
-    expect(HERO_WORDS.some((w) => /gpu/i.test(w.word + w.to))).toBe(false);
+    expect(word).toHaveAttribute('href', '/packs');
+    expect(word).toHaveAttribute('data-w', 'Skills');
+    expect(word).toHaveAttribute('data-longest', 'Environments');
+    expect(HERO_WORDS.map((w) => w.word)).toEqual(['Skills', 'Tools', 'Compute', 'Environments', 'Keys', 'Templates']);
+    HERO_WORDS.forEach((w) => expect(w.to).toMatch(/^\/(packs|install|machines|machines#images|docs\/keys|templates)$/));
+    expect(HERO_WORDS.some((w) => /gpu|course/i.test(w.word + w.to))).toBe(false);
+    expect(screen.getByTestId('cards-title')).toHaveTextContent('Free compute for ambitious people.');
+    // Order: headline -> what you get (mission line) -> try it (cards) -> prompt bar.
+    const order = ['headline', 'mission', 'cards-title', 'free-tier-line'].map((id) => screen.getByTestId(id));
+    for (let k = 1; k < order.length; k++) expect(order[k - 1].compareDocumentPosition(order[k]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 
