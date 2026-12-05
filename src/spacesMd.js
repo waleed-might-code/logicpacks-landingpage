@@ -1,3 +1,4 @@
+import { FROM_US, TEAM_LINE } from './fromUs';
 import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
@@ -351,6 +352,11 @@ Full detail: ${u('/security.md')}, ${u('/keys.md')}, ${u('/sharing.md')}.
 What the workspace app's setup installs and changes, what teammates see in a shared project and how to remove access: ${u('/workspace-safety.md')}.`;
 }
 
+// "From us, with love": the same repos as the home page section (src/fromUs.js).
+export function fromUsMarkdownList() {
+  return `${TEAM_LINE} Open source codebases we build and run with packs:\n\n${FROM_US.map((r) => `- [${r.name}](https://github.com/${r.repo}) (${r.repo}): ${r.what} Stack: ${r.stack}. As a pack: ${SITE_URL}/${r.repo}${r.demo ? `. Live demo: ${r.demo}` : ''}`).join('\n')}`;
+}
+
 export function llmsTxt(previewTop = '', forAssistants = '', pages = [], brands = '') {
   return `# LogicPacks
 
@@ -367,6 +373,10 @@ LogicPacks by ${COMPANY.name} (${COMPANY.form}), ${COMPANY.city}, ${COMPANY.coun
 ${brands}
 
 ${forAssistants}
+
+## From us, with love
+
+${fromUsMarkdownList()}
 
 ## Documentation
 
