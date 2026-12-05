@@ -71,12 +71,12 @@ export const DOWNLOADS = {
 };
 
 // One line in Terminal (macOS): downloads the signed, notarized app, checks its SHA-256,
-// installs it to /Applications with the lp helper and opens it (public/install.sh).
+// installs it to /Applications with the lp helper and opens it (public/download/install.sh).
 // On Linux the same line installs the lp helper only.
-export const INSTALL_COMMAND = `curl -fsSL ${SITE_URL}/install.sh | bash`;
+export const INSTALL_COMMAND = `curl -fsSL ${SITE_URL}/download/install.sh | bash`;
 // One line in PowerShell (Windows): the app, installed per user with no admin, plus lp.exe on the
-// PATH, both checked against their SHA-256 (public/install.ps1).
-export const INSTALL_COMMAND_WINDOWS = `irm ${SITE_URL}/install.ps1 | iex`;
+// PATH, both checked against their SHA-256 (public/download/install.ps1).
+export const INSTALL_COMMAND_WINDOWS = `irm ${SITE_URL}/download/install.ps1 | iex`;
 // Said next to the Windows command: the app is not code-signed yet.
 export const SMARTSCREEN_NOTE =
   'The app is not code-signed yet: if Windows SmartScreen asks, choose More info, then Run anyway.';

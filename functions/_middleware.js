@@ -29,6 +29,7 @@ const TWINS = {
   '/trust': '/trust.md',
   '/changelog': '/changelog.md',
   '/status': '/status.md',
+  '/start': '/start.md',
   '/for-everyone': '/for-everyone.md',
   '/download': '/download.md',
   '/privacy': '/privacy.md',
@@ -91,7 +92,22 @@ import { converterRoute } from './_converter.js';
 import { identityRoute } from './_identity.js';
 import { leaderboardRoute } from './_leaderboard.js';
 
+// One-line installer: `curl -fsSL logicpacks.io/install | sh` (and /start) gets the script; a browser asking for HTML
+// gets the page (/start: what it does, the checksum, how to undo; /install: the install guides). Same file as /install.sh and /lp.sh.
+async function installerRoute(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, '');
+  if (!['/install', '/start'].includes(path) || !['GET', 'HEAD'].includes(request.method)) return null;
+  const accept = request.headers.get('Accept') || '';
+  // browsers and agents asking for markdown get the pages (/install = install guides, /start = this installer's page)
+  if (accept.includes('text/html') || accept.includes('text/markdown')) return null;
+  const res = await env.ASSETS.fetch(new URL('/install.sh', url));
+  return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60', Vary: 'Accept', 'X-Content-Type-Options': 'nosniff' } });
+}
+
 export async function onRequest({ request, next, env }) {
+  const inst = await installerRoute(request, env);
+  if (inst) return inst;
   const id = await identityRoute(request, env); // /@handle profiles and /j/<LP-code> share links (before the converter: /j is ours)
   if (id) return id;
   const lb = await leaderboardRoute(request, env); // live /leaderboard.json and .md

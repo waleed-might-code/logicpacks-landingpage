@@ -6,8 +6,23 @@
   Cache-Control: public, max-age=300
 /install.ps1
   Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=60
+/start.ps1
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
 /install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
+/install.sh.sha256
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
+/install.ps1.sha256
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
+/download/install.sh
+  Cache-Control: public, max-age=300
+/download/install.ps1
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
 /helper.sh
   Content-Type: text/plain; charset=utf-8

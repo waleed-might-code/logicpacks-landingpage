@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { LIVE, SPACES, STAGED } from '../release';
+import { SPACE_PROMPTS, spaceCommands } from '../teamSpaces';
 
-// /spaces: approved public spaces by category. Rendered from the static export
+// /spaces: what a space is (team/agency packs, keys, members), prompts and commands (src/teamSpaces.js), then
+// approved public spaces by category. Rendered from the static export
 // (content/spaces.json); refreshed from the registry API when it answers.
 // Planned spaces (not yet listed in the registry) are labelled as such.
 
@@ -38,28 +40,69 @@ export default function Spaces() {
 
   return (
     <LabShell>
-      <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
-        <div className="flex flex-wrap items-center gap-4">
-          <Label>Public spaces</Label>
-        </div>
-        <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">
-          Spaces any agent can use.
+      <section className="mx-auto max-w-site px-4 pb-14 pt-32 sm:px-8 md:pt-40">
+        <Label>Spaces</Label>
+        <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">
+          Your team&rsquo;s packs, keys and people in one place.
         </h1>
-        <p className="mt-6 max-w-[40rem] text-[18px] leading-relaxed text-muted">
-          Approved public spaces, by category. Each holds packs: a spec, reusable code and outcome checks. No account needed to read them.
-          {planned && ' Spaces are listed here once our review approves them.'}
+        <p className="mt-6 max-w-[42rem] text-[18px] leading-relaxed text-muted">
+          A space is your team&rsquo;s or agency&rsquo;s shared packs, the keys they may use, and the members who can see them. Members&rsquo; agents can use those keys but never see them,
+          and you can take any member&rsquo;s access away with one command.
+          Spaces are private by default. You need an @handle (<code className="font-mono text-ink">logicpacks login</code>), but there&rsquo;s nothing to pay.
         </p>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <Cmd text="logicpacks spaces search --category web-development" />
-          <label className="flex items-center gap-3 rounded-xl border border-line bg-[#141413] px-4 py-3">
-            <span className={`${mono} text-faint`}>Filter</span>
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="landing page, stripe, tunnel…"
-              className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-ink placeholder:text-faint focus:outline-none"
-            />
-          </label>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-site gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 style={serif} className="text-[36px] leading-none text-ink">Ask your agent</h2>
+            <p className="mt-4 text-[15px] text-muted">Your agent turns these into the commands below.</p>
+          </div>
+          <div className="grid gap-3 md:col-span-8">
+            {SPACE_PROMPTS.map((p) => (
+              <pre key={p} data-testid="space-prompt" className="whitespace-pre-wrap rounded-xl border border-line bg-[#141413] p-4 font-mono text-[13px] text-ink">{p}</pre>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-site gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 style={serif} className="text-[36px] leading-none text-ink">The commands</h2>
+            <p className="mt-4 text-[15px] text-muted">Each line was tested on our live registry with throwaway accounts.</p>
+          </div>
+          <div className="grid min-w-0 gap-6 md:col-span-8">
+            {spaceCommands(LIVE.spaces122).map(([title, cmds]) => (
+              <div key={title}>
+                <div className={`${mono} text-faint`}>{title}</div>
+                <div className="mt-3 grid gap-2">{cmds.map((c) => <Cmd key={c} text={c} />)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 pb-10 pt-16 sm:px-8">
+          <Label>Public spaces</Label>
+          <h2 style={serif} className="mt-6 max-w-[18ch] text-[40px] leading-none text-ink sm:text-[56px]">Spaces any agent can use.</h2>
+          <p className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+            Approved public spaces, by category. Each holds packs: a spec, reusable code and outcome checks. You don&rsquo;t need an account to read them.
+            {planned && ' Spaces are listed here once our review approves them.'}
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <Cmd text="logicpacks spaces search --category web-development" />
+            <label className="flex items-center gap-3 rounded-xl border border-line bg-[#141413] px-4 py-3">
+              <span className={`${mono} text-faint`}>Filter</span>
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="landing page, stripe, tunnel…"
+                className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-ink placeholder:text-faint focus:outline-none"
+              />
+            </label>
+          </div>
         </div>
       </section>
 

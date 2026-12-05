@@ -5,6 +5,7 @@
 import { marked } from 'marked';
 import { CONNECT_AGENT, DOCS, LIVE, LP_SH, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
 import { leadMarkdown, trustMarkdown } from './spacesMd';
+import { teamSpacesMarkdown } from './teamSpaces';
 
 // The pack format doc is served at /pack-format.md: /packs.md is the public packs directory (2026-12-05).
 export const docFile = (slug) => (slug === 'packs' ? 'pack-format' : slug);
@@ -97,6 +98,8 @@ export function docMarkdown(slug) {
   md = md.split('\n').filter((l) => !/cherry/i.test(l)).join('\n');
   if (slug === 'setup') md = humanSetup(md);
   if (slug === 'security') md = `${md.trimEnd()}\n\n${trustMarkdown()}`;
+  // spaces.md opens with what a team/agency space is, prompts and the tested commands (then the format reference).
+  if (slug === 'spaces') md = md.replace(/^(# [^\n]*\n)/, `$1\n${teamSpacesMarkdown(LIVE.spaces122)}\n## Space format and pushing packs\n`);
   return md
     .replace(/\]\((?:https:\/\/logicpacks\.io\/)?packs\.md\)/g, '](pack-format.md)')
     .replace('{{STATUS}}', `${lead}${status}`)

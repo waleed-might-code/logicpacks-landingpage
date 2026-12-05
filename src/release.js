@@ -26,6 +26,9 @@ export const REAL_LIVE = {
   sharing: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): key shared to a 2nd handle over a quick tunnel; value never on the grantee machine
   revoke: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp revoke --from: immediate, upstream gets nothing
   windows: false, // lp.ps1 tested on Windows
+  startWindows: true, // verified 2026-12-05 on GitHub windows-latest (private CI mirror Tech-Realm/logicpacks-cli-ci run 47525055365): install.ps1 via iex in PowerShell 5.1, start flow with OpenCode free model ran the app on mocks, PowerShell 7 rerun idempotent
+  start: true, // verified 2026-12-05: /install with a repo arg on a clean macOS home and a clean Ubuntu 24.04 container: OpenCode free model ran the app on mocks
+  spaces122: false, // lp 1.0.22 space commands (space new/members/role/leave/remove, offboard, key give): passed on prod from the hand/starter CLI 2026-12-05; flip after 1.0.22 is on PyPI and re-checked
   // The registry checklist on /learn (Waleed's positioning, 2026-12-03).
   discovery: false, // open-source discovery: indexes MCP servers, Apify actors, Trigger.dev jobs, ...
   outcomeSearch: false, // natural-language search by outcome

@@ -24,8 +24,8 @@ describe('Landing', () => {
     expect(downloads.length).toBeGreaterThanOrEqual(2);
     downloads.forEach((link) => expect(link).toHaveAttribute('href', '/download'));
     expect(screen.getAllByRole('button', { name: 'Connect your agent' }).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/curl -fsSL https:\/\/logicpacks\.io\/install\.sh/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('irm https://logicpacks.io/install.ps1 | iex').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/curl -fsSL https:\/\/logicpacks\.io\/download\/install\.sh/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('irm https://logicpacks.io/download/install.ps1 | iex').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('link', { name: /Download for Windows/ })).toHaveAttribute('href', '/download#windows');
     expect(screen.getByRole('tab', { name: 'In LogicPacks' })).toHaveAttribute('aria-selected', 'true');
   });

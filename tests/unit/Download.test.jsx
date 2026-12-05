@@ -37,14 +37,14 @@ describe('Download page', () => {
     );
     expect(screen.getByText(sha)).toBeInTheDocument();
     expect(screen.getByText(/Version 1\.0\.0/)).toBeInTheDocument();
-    expect(screen.getByText('curl -fsSL https://logicpacks.io/install.sh | bash')).toBeInTheDocument();
+    expect(screen.getByText('curl -fsSL https://logicpacks.io/download/install.sh | bash')).toBeInTheDocument();
   });
 
   it('offers the Windows installer with its one-line PowerShell install and SHA-256', async () => {
     await renderDownload({});
     expect(screen.getByRole('heading', { name: 'LogicPacks for Windows' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Download \.exe/ })).toHaveAttribute('href', expect.stringMatching(/\/win\/LogicPacks-[\d.]+-x64\.exe/));
-    expect(screen.getByText('irm https://logicpacks.io/install.ps1 | iex')).toBeInTheDocument();
+    expect(screen.getByText('irm https://logicpacks.io/download/install.ps1 | iex')).toBeInTheDocument();
     expect(screen.getAllByText(/SmartScreen/).length).toBeGreaterThan(0);
     expect(screen.getByText('irm https://logicpacks.io/helper.ps1 | iex')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Node\.js|npm/);

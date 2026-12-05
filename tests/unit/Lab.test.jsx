@@ -254,7 +254,12 @@ describe('/how-it-works ecosystem and flywheel', () => {
 describe('/spaces', () => {
   it('lists approved spaces by category with their clone command, and filters; never lists planned ones', () => {
     renderAt('/spaces');
-    expect(screen.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Your team.s packs, keys and people in one place\./ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Spaces any agent can use.' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('space-prompt')).toHaveLength(3);
+    expect(screen.getByText('Use logicpacks.io to make a space for my agency and add Ahmed and Sara')).toBeInTheDocument();
+    // live-only: the 1.0.22 commands stay off the page until LIVE.spaces122 flips
+    if (!LIVE.spaces122) expect(document.body.textContent).not.toMatch(/space leave|space new|offboard/);
     if (SPACES.source !== 'registry') {
       expect(screen.queryAllByTestId('space-card')).toHaveLength(0);
       expect(document.body.textContent).not.toMatch(/Planned|[Cc]oming/);
@@ -455,5 +460,17 @@ describe('/learn course layout and progress (Waleed 2026-12-05: sidebar, modules
     expect(screen.getByTestId('course-complete').textContent).not.toMatch(/certificate/i);
     unmount();
     window.localStorage.clear();
+  });
+});
+
+describe('/start', () => {
+  it('shows the one-line installer, the free model, the checksum and undo; Windows only once verified', () => {
+    renderAt('/start');
+    expect(screen.getByRole('heading', { level: 1, name: 'Start on any repo with AI.' })).toBeInTheDocument();
+    expect(screen.getByText('curl -fsSL https://logicpacks.io/install | sh -s -- github.com/owner/repo')).toBeInTheDocument();
+    expect(screen.getByTestId('sha-sh').textContent).toMatch(/[0-9a-f]{64}/);
+    expect(document.body.textContent).toContain('opencode/big-pickle');
+    expect(document.body.textContent).toContain('logicpacks uninstall');
+    if (!LIVE.startWindows) expect(document.body.textContent).not.toContain('install.ps1 | iex');
   });
 });

@@ -28,6 +28,7 @@ import Trust from './pages/Trust';
 import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
 import Status from './pages/Status';
+import Start from './pages/Start';
 import Changelog from './pages/Changelog';
 import { PackPage, PacksIndex } from './pages/Packs';
 import { HERO } from './handover';
@@ -48,7 +49,7 @@ const TITLES = {
   '/leaderboard': 'Leaderboard: tokens spent building with AI · LogicPacks',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
-  '/spaces': 'Public spaces · LogicPacks',
+  '/spaces': 'Spaces for teams and agencies · LogicPacks',
   '/docs': 'Docs · LogicPacks',
   '/overview': 'LogicPacks workspace app',
   '/download': 'Download LogicPacks',
@@ -59,6 +60,7 @@ const TITLES = {
   '/deploy/terms': 'Terms for deploy · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
+  '/start': 'Start on any repo with AI · LogicPacks',
   '/changelog': 'Changelog · LogicPacks',
   '/for-everyone': 'What happens when you say it · LogicPacks',
   '/research': 'Research · LogicPacks by TechRealm',
@@ -99,6 +101,7 @@ export default function App() {
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
+  if (pathname === '/start') return <Start />;
   if (pathname === '/changelog') return <Changelog />;
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;
