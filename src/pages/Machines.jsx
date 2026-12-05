@@ -1,5 +1,6 @@
 import LabShell, { Cmd, Label, serif } from '../components/LabShell';
 import { MACHINES as M, MACHINE_TERMS } from '../machines';
+import { LIVE } from '../release';
 
 const row = 'grid gap-1 border-t border-line py-3 sm:grid-cols-[minmax(0,22rem)_1fr] sm:gap-6';
 
@@ -46,7 +47,7 @@ export default function Machines({ termsOnly = false }) {
               {M.credits.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
             </ul>
             <h2 style={serif} className="mt-16 text-[28px] text-ink">For agents</h2>
-            <Rows items={M.agents} />
+            {LIVE.machinesCli ? <Rows items={M.agents} /> : <p className="mt-3 max-w-[44rem] text-[15px] text-muted">{M.agentsSoon}</p>}
           </>
         )}
         <h2 id="terms" style={serif} className="mt-16 text-[28px] text-ink">Terms</h2>

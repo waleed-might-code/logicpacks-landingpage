@@ -45,10 +45,11 @@ export const MACHINES = {
   credits: [
     'Same credits as LogicPacks Deploy. A machine uses credits only while it runs; a stopped machine costs nothing.',
     'A machine stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
-    'A new key starts as a guest: 1 small machine, 20 hours a month, no public ports. Linking it to a LogicPacks account (logicpacks machine keys add) gives the free tier: 200 hours a month, 3 machines, public ports.',
+    'A new key starts as a guest: 1 small machine, 20 hours a month, no public ports. Linking it to a LogicPacks Deploy account (with lp 1.0.22) gives the free tier: 200 hours a month, 3 machines, public ports.',
     'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Machines unused for 14 days are archived automatically and come back with restore.',
     'At zero credits machines stop and are never deleted.',
   ],
+  agentsSoon: 'With lp 1.0.22 (next release): logicpacks machine up for agents and scripts, and the same as MCP tools. Until then everything works over ssh.',
   agents: [
     ['uvx logicpacks@latest machine up', 'agents and scripts: a machine, its ssh command and a VS Code config (--from python, --repo github.com/o/r, --json)'],
     ['machine_up · machine_ssh_info · machine_snapshot · machine_restore · machine_list', 'the same as MCP tools in logicpacks mcp'],

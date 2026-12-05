@@ -19,6 +19,7 @@ export const REAL_LIVE = {
   teamHandover: false, // agent-tooling/team-handover pack (repo invites via gh, per-person key usage, team progress): draft L0 spec only on 2026-12-04, not published; flip when it is pushed public and I verify it
   repoPacks: false, // lp repo packs (init --repo, up, repo check, guard, Action): built on hand/repo, flip when released + verified on prod
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
+  machinesCli: false, // logicpacks machine up / MCP machine_* tools (hand/machines): flip when lp 1.0.22 is on PyPI and verified; the ssh front door itself is live (verified 2026-12-05)
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
   registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
