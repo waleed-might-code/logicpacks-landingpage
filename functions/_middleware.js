@@ -82,8 +82,11 @@ async function withLiveCount(res) {
 }
 
 import { converterRoute } from './_converter.js';
+import { identityRoute } from './_identity.js';
 
 export async function onRequest({ request, next, env }) {
+  const id = await identityRoute(request, env); // /@handle profiles and /j/<LP-code> share links (before the converter: /j is ours)
+  if (id) return id;
   const cv = await converterRoute(request); // logicpacks.io/<owner>/<repo>: repo -> pack converter
   if (cv) return cv;
   const accept = request.headers.get('Accept') || '';
