@@ -15,7 +15,8 @@ import Spaces from './pages/Spaces';
 import Learn from './pages/Learn';
 import About from './pages/About';
 import Templates from './pages/Templates';
-import { CourseIndex, Lesson } from './pages/Course';
+import { CourseIndex, Lesson, TrackIndex } from './pages/Course';
+import { resolveLearn } from './tracks';
 import { BuildIndex, Goal } from './pages/Build';
 import { Guide, InstallIndex } from './pages/Install';
 import Leaderboard from './pages/Leaderboard';
@@ -81,7 +82,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && lessonBySlug(pathname.slice(7)) ? `${lessonBySlug(pathname.slice(7)).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && resolveLearn(pathname) ? `${(resolveLearn(pathname).lesson ?? resolveLearn(pathname).track).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -96,7 +97,11 @@ export default function App() {
   if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;
   if (pathname === '/learn' || pathname === '/learn/') return <CourseIndex />;
-  if (pathname.startsWith('/learn/')) return <Lesson slug={pathname.slice(7).replace(/\/$/, '')} />;
+  if (pathname.startsWith('/learn/')) {
+    const r = resolveLearn(pathname);
+    if (!r) return <NotFound />;
+    return r.lesson ? <Lesson slug={r.lesson.slug} track={r.track} /> : <TrackIndex track={r.track} />;
+  }
   if (pathname === '/build' || pathname === '/build/') return <BuildIndex />;
   if (pathname.startsWith('/build/')) return <Goal slug={pathname.slice(7).replace(/\/$/, '')} />;
   if (pathname === '/install' || pathname === '/install/') return <InstallIndex />;

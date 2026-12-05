@@ -514,5 +514,58 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
     expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);
     expect(within(line).getByRole('link', { name: 'Expect outages' })).toHaveAttribute('href', '/machines/terms');
+
+describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on machines you own)', () => {
+  it('tracks 2 and 3 stay off production until Machines are live; previews show them', async () => {
+    const { TRACKS, resolveLearn, visibleTracks } = await import('../../src/tracks');
+    const { MACHINES } = await import('../../src/courseMachines');
+    expect(TRACKS.map((t) => t.id)).toEqual(['agents', 'cyber', 'deploy']);
+    if (!MACHINES.live) {
+      expect(visibleTracks(false).map((t) => t.id)).toEqual(['agents']);
+      expect(resolveLearn('/learn/cyber', false)).toBeNull();
+      expect(resolveLearn('/learn/cyber/sql-injection-dvwa', false)).toBeNull();
+    }
+    expect(resolveLearn('/learn/cyber', true).track.id).toBe('cyber');
+    expect(resolveLearn('/learn/cyber/sql-injection-dvwa', true).lesson.slug).toBe('sql-injection-dvwa');
+    expect(resolveLearn('/learn/skills', false).lesson.slug).toBe('skills');
+  });
+
+  it('every cyber lab has a goal, why, steps, a cyber machine, a lab id and a Roman Urdu line; modules cover all lessons once', async () => {
+    const { trackById } = await import('../../src/tracks');
+    const t = trackById('cyber');
+    expect(t.lessons.length).toBeGreaterThanOrEqual(8);
+    expect(t.modules.flatMap((m) => m.lessons)).toEqual(t.lessons.map((l) => l.slug));
+    for (const l of t.lessons) {
+      expect(l.goal && l.why && l.urdu, l.slug).toBeTruthy();
+      expect(l.steps.length, l.slug).toBeGreaterThan(1);
+      expect(l.lab.image).toBe('cyber');
+      expect(JSON.stringify(l)).not.toMatch(/—|Pakistan/);
+    }
+    const d = trackById('deploy');
+    expect(d.modules.flatMap((m) => m.lessons)).toEqual(d.lessons.map((l) => l.slug));
+  });
+
+  it('a lab lesson renders the ethics line, the machine box, steps and Check my work', async () => {
+    const { trackById } = await import('../../src/tracks');
+    const { Lesson } = await import('../../src/pages/Course');
+    window.localStorage.clear();
+    render(<MemoryRouter><Lesson slug="sql-injection-dvwa" track={trackById('cyber')} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SQL injection on DVWA');
+    expect(screen.getByTestId('ethics')).toHaveTextContent('Only test systems you own or have written permission to test');
+    expect(screen.getByTestId('machine')).toHaveTextContent('image cyber');
+    expect(screen.getByTestId('check-work')).toBeInTheDocument();
+    expect(screen.getByTestId('try-it')).toHaveTextContent('sqlmap');
+    fireEvent.click(screen.getByTestId('complete'));
+    expect(JSON.parse(window.localStorage.getItem('lp.course.cyber.v1')).done).toEqual(['sql-injection-dvwa']);
+    window.localStorage.clear();
+  });
+
+  it('one progress code carries every track; old LP1 codes still restore the first track', async () => {
+    const { encodeAll, decodeAll } = await import('../../src/courseProgress');
+    const code = encodeAll({ agents: ['skills', 'mcp'], cyber: ['linux-and-your-machine'] });
+    expect(code).toMatch(/^LP2-A[0-9A-Z]+\.C[0-9A-Z]+$/);
+    expect(decodeAll(code)).toEqual({ agents: ['skills', 'mcp'], cyber: ['linux-and-your-machine'] });
+    expect(decodeAll('LP1-1')).toEqual({ agents: ['ai-coding-agents'] });
+    expect(decodeAll('LP2-X1')).toBeNull();
   });
 });

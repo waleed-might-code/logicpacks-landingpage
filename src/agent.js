@@ -15,6 +15,7 @@ import { BUNDLE_LINE, COURSE, LESSONS, MISSION, lessonPath } from './course';
 import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
 import { BOARD } from './leaderboard';
+import { trackLessonPath, visibleTracks } from './tracks';
 
 // The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
 // stay importable for reference, its safety page moves to /workspace-safety.md.
@@ -56,6 +57,11 @@ export const PAGES = [
   { path: '/build', md: '/build.md', title: 'What to build', og: 'learn', summary: `${BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')} Mapped to the UN Sustainable Development Goals: ${FOCUS.map((g) => `${g.n} ${g.name}`).join(', ')}.`, description: BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
   ...FOCUS.map((g) => ({ path: goalPath(g), md: `${goalPath(g)}.md`, title: `Goal ${g.n}: ${g.name}`, og: 'learn', summary: `What to build for UN SDG ${g.n} (${g.name}): ${g.ideas.map((x) => x.title).join('; ')}.`, description: `Project ideas for UN Sustainable Development Goal ${g.n}, ${g.name}: ${g.ideas.map((x) => x.title).join('; ')}.` })),
   { path: '/leaderboard', md: '/leaderboard.md', title: 'Leaderboard', og: 'learn', summary: `${BOARD.lead} ${BOARD.rankLine} Live JSON: /leaderboard.json.`, description: `${BOARD.lead}` },
+  // Tracks that need LogicPacks Machines: prerendered only when visible (live, or a staged preview).
+  ...visibleTracks().filter((t) => t.id !== 'agents').flatMap((t) => [
+    { path: t.path, md: `${t.path}.md`, title: t.title, og: 'learn', noindex: !t.live, summary: `Free course track: ${t.lead}`, description: `Free course track: ${t.lead}` },
+    ...t.lessons.map((l, i) => ({ path: trackLessonPath(t, l), md: `${trackLessonPath(t, l)}.md`, title: l.title, og: 'learn', noindex: !t.live, summary: `${t.title}, lab ${i + 1} of ${t.lessons.length}: ${l.goal}`, description: `${t.title}, lab ${i + 1}: ${l.goal}` })),
+  ]),
   { path: '/about', md: '/about.md', title: 'About', og: 'home', summary: `${MISSION.title}: ${MISSION.line}`, description: `${MISSION.title}: ${MISSION.lead} ${BUNDLE_LINE}`, social: `${MISSION.lead} ${BUNDLE_LINE}` },
   { path: '/templates', md: '/templates.md', title: 'Starter templates', og: 'learn', summary: 'Starter apps with a pack: full-stack, SaaS with Stripe/Supabase/OpenAI on mocks, landing page, portfolio, PWA and an AI chat app. Each runs with one command and no keys.', description: 'LogicPacks starter templates: small open-source apps that run with one command on built-in mocks, each with a pack, a design Super Skill, AGENTS.md and an Edit button.' },
   { path: '/how-it-works', md: '/how-it-works.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },

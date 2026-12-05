@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
-import { BUNDLE_LINE, COURSE, LESSONS, LESSON_MINUTES, MISSION, MODULES, lessonBySlug, lessonIndex, lessonPath, tokens } from '../course';
-import { decodeProgress, encodeProgress, nextLesson, useProgress } from '../courseProgress';
+import { BUNDLE_LINE, COURSE, LESSON_MINUTES, MISSION, tokens } from '../course';
+import { decodeAll, encodeAll, nextLesson, useProgress } from '../courseProgress';
+import { TRACKS, trackLessonPath, visibleTracks } from '../tracks';
+import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, newMachineCmd, sshCmd } from '../courseMachines';
 import { LessonFigures, LessonPoster, LessonVideo, TrackTrailer } from '../components/CourseMedia';
 import NotFound from './NotFound';
 
@@ -11,6 +13,8 @@ import NotFound from './NotFound';
 // Course layout (Waleed: "a sidebar and proper modules, Coursera kind of effect"): sidebar with modules and check
 // states, a progress bar, Mark as completed with auto-advance, arrow keys. Progress: src/courseProgress.js.
 // Everything interactive carries data-md-skip, so the markdown twins stay the lesson text only.
+// Tracks (src/tracks.js): /learn is the catalog plus Track 1; other tracks live at /learn/<track>[/<slug>], with
+// lab lessons (goal, why, steps, a machine, Check my work, an ethics line). Progress is per track.
 
 const linkCls = 'text-ink underline decoration-line underline-offset-4 hover:decoration-ink';
 
@@ -54,6 +58,8 @@ function Body({ lines }) {
 }
 
 const num = (i) => String(i + 1).padStart(2, '0');
+const idx = (track, slug) => track.lessons.findIndex((l) => l.slug === slug);
+const bySlug = (track, slug) => track.lessons.find((l) => l.slug === slug);
 
 function Check({ on, size = 18 }) {
   return (
@@ -77,29 +83,29 @@ function Ring({ value, total, size = 44 }) {
   );
 }
 
-function Sidebar({ current, done, onPick }) {
+function Sidebar({ track, current, done, onPick }) {
+  const others = visibleTracks().filter((t) => t.id !== track.id);
   return (
     <nav aria-label="Course" data-md-skip="true" className="text-[14px]">
       <Link to={COURSE.path} onClick={onPick} className={`${mono} block text-[10px] text-faint hover:text-ink`}>Free course</Link>
-      <p className="mt-2 text-[15px] text-ink">{COURSE.title}</p>
-      {MODULES.map((m) => {
+      <Link to={track.path} onClick={onPick} className="mt-2 block text-[15px] text-ink hover:underline hover:decoration-line hover:underline-offset-4">{track.id === 'agents' ? COURSE.title : track.title}</Link>
+      {track.modules.map((m) => {
         const n = m.lessons.filter((s) => done.includes(s)).length;
         return (
           <div key={m.n} className="mt-7">
-            <p className={`${mono} flex items-center justify-between text-[10px] text-faint`}>
+            <p className={`${mono} flex items-center justify-between gap-2 text-[10px] text-faint`}>
               <span>Module {m.n} · {m.title}</span>
               <span>{n}/{m.lessons.length}</span>
             </p>
             <ol className="mt-2 space-y-0.5">
               {m.lessons.map((slug) => {
-                const l = lessonBySlug(slug);
-                const i = lessonIndex(slug);
+                const l = bySlug(track, slug);
                 const here = slug === current;
                 const ok = done.includes(slug);
                 return (
                   <li key={slug}>
                     <Link
-                      to={lessonPath(l)}
+                      to={trackLessonPath(track, l)}
                       onClick={onPick}
                       aria-current={here ? 'page' : undefined}
                       data-testid="side-lesson"
@@ -107,9 +113,9 @@ function Sidebar({ current, done, onPick }) {
                     >
                       <span className="mt-[1px]"><Check on={ok} /></span>
                       <span className="min-w-0 flex-1 leading-snug">
-                        <span className="font-mono text-[11px] text-faint">{num(i)} </span>
+                        <span className="font-mono text-[11px] text-faint">{num(idx(track, slug))} </span>
                         {l.title}
-                        <span className="block font-mono text-[10px] text-faint">{LESSON_MINUTES} min{ok ? ' · done' : ''}</span>
+                        <span className="block font-mono text-[10px] text-faint">{l.lab ? 'lab' : `${LESSON_MINUTES} min`}{ok ? ' · done' : ''}</span>
                       </span>
                     </Link>
                   </li>
@@ -119,6 +125,14 @@ function Sidebar({ current, done, onPick }) {
           </div>
         );
       })}
+      {others.length > 0 && (
+        <div className="mt-8">
+          <p className={`${mono} text-[10px] text-faint`}>Other tracks</p>
+          {others.map((t) => (
+            <Link key={t.id} to={t.path} onClick={onPick} className="mt-2 block text-[13px] text-muted hover:text-ink">{t.title}</Link>
+          ))}
+        </div>
+      )}
       <Link to={`${COURSE.path}#sync`} onClick={onPick} className="mt-8 block text-[12px] text-faint underline decoration-line underline-offset-4 hover:text-ink">
         Save progress across devices
       </Link>
@@ -126,11 +140,11 @@ function Sidebar({ current, done, onPick }) {
   );
 }
 
-function ProgressLine({ done, ready }) {
-  const pct = (done.length / LESSONS.length) * 100;
+function ProgressLine({ track, done, ready }) {
+  const pct = (done.length / track.lessons.length) * 100;
   return (
     <>
-      <span data-testid="progress-text" className="font-mono text-[11px] text-muted">{ready ? `${done.length} of ${LESSONS.length} done` : `${LESSONS.length} lessons`}</span>
+      <span data-testid="progress-text" className="font-mono text-[11px] text-muted">{ready ? `${done.length} of ${track.lessons.length} done` : `${track.lessons.length} lessons`}</span>
       <span className="absolute inset-x-0 bottom-0 h-[2px] bg-line">
         <span className="lp-bar block h-full bg-ink" style={{ width: `${pct}%` }} />
       </span>
@@ -138,7 +152,7 @@ function ProgressLine({ done, ready }) {
   );
 }
 
-function CourseLayout({ current, progress, children }) {
+function CourseLayout({ track, current, progress, children }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const panel = useRef(null);
@@ -158,15 +172,15 @@ function CourseLayout({ current, progress, children }) {
             <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="course-drawer" className={`${mono} rounded-full border border-line px-3 py-1 text-[10px] text-muted hover:text-ink md:hidden`}>
               Lessons
             </button>
-            <Link to={COURSE.path} className="hidden text-[13px] text-muted hover:text-ink md:inline">{COURSE.title}</Link>
+            <Link to={track.path} className="hidden text-[13px] text-muted hover:text-ink md:inline">{track.id === 'agents' ? COURSE.title : track.title}</Link>
             <span className="ml-auto" />
-            <ProgressLine done={progress.done} ready={progress.ready} />
+            <ProgressLine track={track} done={progress.done} ready={progress.ready} />
           </div>
         </div>
         <div className="mx-auto max-w-site px-4 sm:px-8 md:grid md:grid-cols-[16.5rem_minmax(0,1fr)] md:gap-12">
           <aside className="hidden md:block">
             <div className="sticky top-[6.25rem] max-h-[calc(100vh-6.75rem)] overflow-y-auto pb-10 pr-1 pt-8">
-              <Sidebar current={current} done={progress.done} />
+              <Sidebar track={track} current={current} done={progress.done} />
             </div>
           </aside>
           <div className="min-w-0">{children}</div>
@@ -177,7 +191,7 @@ function CourseLayout({ current, progress, children }) {
           <button type="button" aria-label="Close lessons" onClick={() => setOpen(false)} className="lp-fade-in absolute inset-0 bg-black/60" />
           <div ref={panel} className="lp-drawer-in absolute inset-y-0 left-0 w-[86vw] max-w-[21rem] overflow-y-auto border-r border-line bg-[#0f0f0e] px-4 pb-10 pt-5">
             <button type="button" onClick={() => setOpen(false)} className={`${mono} mb-4 rounded-full border border-line px-3 py-1 text-[10px] text-muted hover:text-ink`}>Close</button>
-            <Sidebar current={current} done={progress.done} onPick={() => setOpen(false)} />
+            <Sidebar track={track} current={current} done={progress.done} onPick={() => setOpen(false)} />
           </div>
         </div>
       )}
@@ -198,34 +212,40 @@ function CopyButton({ text, label = 'Copy' }) {
   );
 }
 
-const SHARE_LINE = `I finished the free LogicPacks course: ${LESSONS.length} short lessons on AI coding agents, skills, MCP, packs and shipping safely. https://logicpacks.io/learn`;
+const shareLine = (track) =>
+  track.id === 'agents'
+    ? `I finished the free LogicPacks course: ${track.lessons.length} short lessons on AI coding agents, skills, MCP, packs and shipping safely. https://logicpacks.io/learn`
+    : `I finished the free LogicPacks track "${track.title}": ${track.lessons.length} hands-on lessons. https://logicpacks.io${track.path}`;
 
 function SyncBox({ progress }) {
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState('');
-  const mine = encodeProgress(progress.done);
+  const mine = encodeAll(progress.all);
   const restore = (e) => {
     e.preventDefault();
-    const got = decodeProgress(code);
-    if (!got) return setMsg('That code does not look right. It starts with LP1-.');
-    const merged = [...new Set([...progress.done, ...got])];
-    progress.set(merged);
+    const got = decodeAll(code);
+    if (!got) return setMsg('That code does not look right. It starts with LP2- (or LP1-).');
+    let total = 0;
+    for (const [id, slugs] of Object.entries(got)) {
+      const merged = [...new Set([...(progress.all[id] ?? []), ...slugs])];
+      total += progress.set(merged, id).length;
+    }
     setCode('');
-    setMsg(`Restored. ${merged.length} of ${LESSONS.length} lessons done on this device.`);
+    setMsg(`Restored. ${total} lessons done on this device.`);
   };
   return (
     <section id="sync" data-md-skip="true" aria-labelledby="sync-title" className="scroll-mt-28 rounded-2xl border border-line p-5 sm:p-6">
       <h2 id="sync-title" className="text-[18px] text-ink">Save progress across devices</h2>
       <p className="mt-2 max-w-[40rem] text-[14px] leading-relaxed text-muted">
-        Your progress is saved in this browser, with no account. To carry it to another device, copy your progress code and paste it there. It only lists the lessons you finished; nothing is sent to us.
+        Your progress is saved in this browser, with no account. To carry it to another device, copy your progress code and paste it there. It covers every track and only lists the lessons you finished; nothing is sent to us.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <code data-testid="progress-code" className="rounded-lg border border-line bg-[#141413] px-3 py-2 font-mono text-[14px] text-ink">{progress.ready ? mine : 'LP1-0'}</code>
+        <code data-testid="progress-code" className="rounded-lg border border-line bg-[#141413] px-3 py-2 font-mono text-[14px] text-ink">{progress.ready ? mine : 'LP2-0'}</code>
         <CopyButton text={mine} label="Copy code" />
       </div>
       <form onSubmit={restore} className="mt-4 flex flex-wrap items-center gap-3">
         <label htmlFor="progress-code-in" className="sr-only">Progress code from another device</label>
-        <input id="progress-code-in" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Paste a code, e.g. LP1-F" autoComplete="off" spellCheck="false" className="w-full max-w-[16rem] rounded-lg border border-line bg-[#141413] px-3 py-2 font-mono text-[14px] text-ink placeholder:text-faint focus:border-muted focus:outline-none" />
+        <input id="progress-code-in" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Paste a code, e.g. LP2-AF" autoComplete="off" spellCheck="false" className="w-full max-w-[16rem] rounded-lg border border-line bg-[#141413] px-3 py-2 font-mono text-[14px] text-ink placeholder:text-faint focus:border-muted focus:outline-none" />
         <button type="submit" className="rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-[#0f0f0e] hover:bg-white">Restore</button>
       </form>
       <p aria-live="polite" className="mt-2 min-h-[18px] text-[13px] text-muted">{msg}</p>
@@ -233,13 +253,111 @@ function SyncBox({ progress }) {
   );
 }
 
-export function CourseIndex() {
-  const progress = useProgress();
+function ResumeOrDone({ track, progress }) {
   const { done, ready } = progress;
-  const resume = nextLesson(done);
-  const complete = ready && done.length === LESSONS.length;
+  const resume = nextLesson(track, done);
+  if (ready && done.length === track.lessons.length) {
+    const line = shareLine(track);
+    return (
+      <div data-testid="course-complete" className="w-full max-w-[40rem] rounded-2xl border border-ink/40 p-5">
+        <p className="text-[20px] text-ink">{track.id === 'agents' ? 'Course complete' : 'Track complete'} 🎉</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-muted">You finished all {track.lessons.length} lessons. Share it if you like:</p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <p className="min-w-0 flex-1 text-[14px] text-ink">{line}</p>
+          <CopyButton text={line} />
+        </div>
+      </div>
+    );
+  }
   return (
-    <CourseLayout current={null} progress={progress}>
+    <>
+      <Link data-testid="continue" to={trackLessonPath(track, resume ?? track.lessons[0])} className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-[#0f0f0e] transition-colors hover:bg-white">
+        {ready && done.length ? 'Continue where you left off' : track.id === 'agents' ? 'Start the course' : 'Start the track'} <span aria-hidden="true" className="ml-2">→</span>
+      </Link>
+      {ready && done.length > 0 && resume && <span className="text-[13px] text-muted">Next up: {num(idx(track, resume.slug))} {resume.title}</span>}
+    </>
+  );
+}
+
+function Modules({ track, done }) {
+  const cols = track.modules.length >= 3 ? 'lg:grid-cols-3' : track.modules.length === 2 ? 'lg:grid-cols-2' : '';
+  return (
+    <section data-testid="lessons" className={`grid gap-4 pb-12 ${cols}`}>
+      {track.modules.map((m) => {
+        const n = m.lessons.filter((s) => done.includes(s)).length;
+        return (
+          <div key={m.n} data-testid="module" className="flex flex-col rounded-2xl border border-line bg-[#121211] p-5">
+            <div className="flex items-center gap-4">
+              <span data-md-skip="true" className="relative inline-flex">
+                <Ring value={n} total={m.lessons.length} />
+                <span className="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-ink">{n}/{m.lessons.length}</span>
+              </span>
+              <h2 className="leading-tight">
+                <span className={`${mono} block text-[10px] text-faint`}>Module {m.n}</span>
+                <span className="text-[18px] text-ink">{m.title}</span>
+              </h2>
+            </div>
+            <ol start={idx(track, m.lessons[0]) + 1} className="mt-4 divide-y divide-line border-t border-line">
+              {m.lessons.map((slug) => {
+                const l = bySlug(track, slug);
+                return (
+                  <li key={slug}>
+                    <Link to={trackLessonPath(track, l)} className="group flex gap-3 py-3">
+                      <span data-md-skip="true" className="mt-0.5"><Check on={done.includes(slug)} /></span>
+                      <LessonPoster slug={slug} track={track.id} className="mt-0.5 hidden w-32 shrink-0 rounded-md sm:block" />
+                      <span className="min-w-0">
+                        <span className="block text-[15px] leading-snug text-ink group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+                          <span className="font-mono text-[11px] text-faint">{num(idx(track, slug))} </span>{l.title}
+                        </span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-muted">{tokens(l.lead).map((p) => p.v).join('')}</span>
+                        <span className={`${mono} mt-1 block text-[10px] text-faint`}>{l.lab ? `Lab · ${l.lab.image} machine` : `${LESSON_MINUTES} min`}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+// The catalog of tracks (only visible tracks; production shows Track 1 alone until Machines are live).
+function Catalog({ all, ready }) {
+  const tracks = visibleTracks();
+  if (tracks.length < 2) return null;
+  return (
+    <section aria-labelledby="tracks-title" className="pb-12">
+      <h2 id="tracks-title" className={`${mono} text-[10px] text-faint`}>Tracks</h2>
+      <ul data-testid="tracks" className="mt-3 grid gap-4 lg:grid-cols-3">
+        {tracks.map((t, i) => {
+          const n = (all[t.id] ?? []).length;
+          return (
+            <li key={t.id}>
+              <Link to={t.path} className="group flex h-full flex-col rounded-2xl border border-line bg-[#121211] p-5 transition-colors hover:border-muted">
+                <span className={`${mono} text-[10px] text-faint`}>Track {i + 1}{t.live ? '' : ' · preview'}</span>
+                <span className="mt-2 text-[18px] leading-snug text-ink">{t.title}</span>
+                <span className="mt-2 flex-1 text-[13px] leading-relaxed text-muted">{t.lead}</span>
+                <span data-md-skip="true" className="mt-4 flex items-center gap-3">
+                  <Ring value={ready ? n : 0} total={t.lessons.length} size={30} />
+                  <span className="font-mono text-[11px] text-muted">{ready ? `${n} of ${t.lessons.length} done` : `${t.lessons.length} lessons`}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export function CourseIndex() {
+  const track = TRACKS[0];
+  const progress = useProgress(track.id);
+  return (
+    <CourseLayout track={track} current={null} progress={progress}>
       <section className="lp-lesson-in pb-10 pt-10 md:pt-14">
         <Label>Free course</Label>
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[64px]">{`${COURSE.title}.`}</h1>
@@ -247,65 +365,12 @@ export function CourseIndex() {
         <p data-testid="course-free" className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-muted">{COURSE.free}</p>
         <p data-testid="course-templates" className="mt-2 max-w-[40rem] text-[15px] leading-relaxed text-muted">Want a real app to practice on? <a href="/templates" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Start from a template</a>: each one runs with one command, no keys.</p>
         <div data-md-skip="true" className="mt-7 flex flex-wrap items-center gap-3">
-          {complete ? (
-            <div data-testid="course-complete" className="w-full max-w-[40rem] rounded-2xl border border-ink/40 p-5">
-              <p className="text-[20px] text-ink">Course complete 🎉</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">You finished all {LESSONS.length} lessons. Share it if you like:</p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <p className="min-w-0 flex-1 text-[14px] text-ink">{SHARE_LINE}</p>
-                <CopyButton text={SHARE_LINE} />
-              </div>
-            </div>
-          ) : (
-            <>
-              <Link data-testid="continue" to={lessonPath(resume ?? LESSONS[0])} className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-[#0f0f0e] transition-colors hover:bg-white">
-                {ready && done.length ? 'Continue where you left off' : 'Start the course'} <span aria-hidden="true" className="ml-2">→</span>
-              </Link>
-              {ready && done.length > 0 && resume && <span className="text-[13px] text-muted">Next up: {num(lessonIndex(resume.slug))} {resume.title}</span>}
-            </>
-          )}
+          <ResumeOrDone track={track} progress={progress} />
         </div>
-        <TrackTrailer track="agents" />
+        <TrackTrailer track={track.id} />
       </section>
-      <section data-testid="lessons" className="grid gap-4 pb-12 lg:grid-cols-3">
-        {MODULES.map((m) => {
-          const n = m.lessons.filter((s) => done.includes(s)).length;
-          return (
-            <div key={m.n} data-testid="module" className="flex flex-col rounded-2xl border border-line bg-[#121211] p-5">
-              <div className="flex items-center gap-4">
-                <span data-md-skip="true" className="relative inline-flex">
-                  <Ring value={n} total={m.lessons.length} />
-                  <span className="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-ink">{n}/{m.lessons.length}</span>
-                </span>
-                <h2 className="leading-tight">
-                  <span className={`${mono} block text-[10px] text-faint`}>Module {m.n}</span>
-                  <span className="text-[18px] text-ink">{m.title}</span>
-                </h2>
-              </div>
-              <ol start={lessonIndex(m.lessons[0]) + 1} className="mt-4 divide-y divide-line border-t border-line">
-                {m.lessons.map((slug) => {
-                  const l = lessonBySlug(slug);
-                  return (
-                    <li key={slug}>
-                      <Link to={lessonPath(l)} className="group flex gap-3 py-3">
-                        <span data-md-skip="true" className="mt-0.5"><Check on={done.includes(slug)} /></span>
-                        <LessonPoster slug={slug} track="agents" className="mt-0.5 hidden w-24 shrink-0 rounded-md sm:block" />
-                        <span className="min-w-0">
-                          <span className="block text-[15px] leading-snug text-ink group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
-                            <span className="font-mono text-[11px] text-faint">{num(lessonIndex(slug))} </span>{l.title}
-                          </span>
-                          <span className="mt-1 block text-[13px] leading-relaxed text-muted">{tokens(l.lead).map((p) => p.v).join('')}</span>
-                          <span className={`${mono} mt-1 block text-[10px] text-faint`}>{LESSON_MINUTES} min</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          );
-        })}
-      </section>
+      <Catalog all={progress.all} ready={progress.ready} />
+      <Modules track={track} done={progress.done} />
       <div className="pb-12"><SyncBox progress={progress} /></div>
       <section className="pb-24">
         <div className="max-w-[40rem] border-l border-muted pl-4">
@@ -325,20 +390,87 @@ export function CourseIndex() {
   );
 }
 
-export function Lesson({ slug }) {
-  const i = lessonIndex(slug);
-  if (i < 0) return <NotFound />;
-  const l = LESSONS[i];
-  const prev = LESSONS[i - 1];
-  const next = LESSONS[i + 1];
-  return <LessonBody key={slug} i={i} l={l} prev={prev} next={next} />;
+export function TrackIndex({ track }) {
+  const progress = useProgress(track.id);
+  return (
+    <CourseLayout track={track} current={null} progress={progress}>
+      <section className="lp-lesson-in pb-10 pt-10 md:pt-14">
+        <Label>
+          <Link to={COURSE.path} className="hover:text-ink">Free course</Link> · Track {TRACKS.indexOf(track) + 1}
+        </Label>
+        <h1 style={serif} className="mt-8 max-w-[20ch] text-[40px] leading-[1.02] text-ink sm:text-[60px]">{`${track.title}.`}</h1>
+        <p className="mt-6 max-w-[40rem] text-[18px] leading-relaxed text-ink">{track.lead}</p>
+        <p className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-muted">Free. Each lab runs on a LogicPacks machine that is yours: it keeps your files between sessions.</p>
+        {track.id === 'cyber' && <p data-testid="ethics" className="mt-4 max-w-[40rem] border-l border-muted pl-4 text-[14px] leading-relaxed text-ink">{ETHICS}</p>}
+        <div data-md-skip="true" className="mt-7 flex flex-wrap items-center gap-3">
+          <ResumeOrDone track={track} progress={progress} />
+        </div>
+        <TrackTrailer track={track.id} />
+      </section>
+      <Modules track={track} done={progress.done} />
+      <div className="pb-24"><SyncBox progress={progress} /></div>
+    </CourseLayout>
+  );
 }
 
-function LessonBody({ i, l, prev, next }) {
-  const progress = useProgress();
+// The machine for a lab: the embedded terminal once it can be iframed, otherwise the exact commands to open it.
+function MachineBox({ lab }) {
+  return (
+    <section data-testid="machine" aria-labelledby="machine-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-[#0b0b0a]">
+      <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3">
+        <span aria-hidden="true" className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /><span className="h-2.5 w-2.5 rounded-full bg-[#3a3a38]" /></span>
+        <h2 id="machine-title" className="font-mono text-[12px] text-muted">Your machine · image {lab.image} · lab {lab.id}</h2>
+      </div>
+      {MACHINES.embedLive ? (
+        <iframe title={`Your ${lab.image} machine`} src={embedUrl(lab.image, lab.id)} className="block h-[420px] w-full bg-black" allow="clipboard-read; clipboard-write" />
+      ) : (
+        <div className="p-4 sm:p-5">
+          {!MACHINES.live && <p data-testid="machines-soon" className="text-[14px] text-ink">Machines are launching soon.</p>}
+          <p className="mt-2 text-[14px] leading-relaxed text-muted">First time, make your {lab.image} machine from any terminal (Mac, Linux, Windows 10+ all have ssh):</p>
+          <div className="mt-3" data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted">After that, go back into the same machine; your files are still there:</p>
+          <div className="mt-3" data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
+          {MACHINES.launcherLive && <p className="mt-3 text-[14px] text-muted">In the browser: <a href={launchUrl(lab.image, lab.id)} className={linkCls}>{launchUrl(lab.image, lab.id).replace('https://', '')}</a></p>}
+          <p className="mt-3 text-[13px] text-faint">How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link></p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function CheckWork({ lab }) {
+  const [shown, setShown] = useState(false);
+  const cmd = labCheckCmd(lab.id);
+  return (
+    <section aria-labelledby="check-title" className="mt-8 rounded-2xl border border-line p-5">
+      <h2 id="check-title" className="text-[18px] text-ink">Check my work</h2>
+      <p className="mt-2 text-[14px] leading-relaxed text-muted">Run this in your machine. It checks the lab and says pass or what is missing.</p>
+      <div className="mt-3" data-cmd={cmd}><Cmd text={cmd} /></div>
+      <div data-md-skip="true" className="mt-3">
+        <button type="button" data-testid="check-work" onClick={() => { navigator.clipboard?.writeText(cmd).catch(() => {}); setShown(true); }} className="rounded-full border border-line px-4 py-2 text-[13px] text-ink hover:border-muted">
+          Check my work
+        </button>
+        <p aria-live="polite" className="mt-2 min-h-[18px] text-[13px] text-muted">{shown ? 'Copied. Paste it into your machine; when it passes, mark this lesson as completed.' : ''}</p>
+      </div>
+    </section>
+  );
+}
+
+export function Lesson({ slug, track = TRACKS[0] }) {
+  const i = idx(track, slug);
+  if (i < 0) return <NotFound />;
+  return <LessonBody key={`${track.id}/${slug}`} track={track} i={i} />;
+}
+
+function LessonBody({ track, i }) {
+  const l = track.lessons[i];
+  const prev = track.lessons[i - 1];
+  const next = track.lessons[i + 1];
+  const progress = useProgress(track.id);
   const navigate = useNavigate();
   const ok = progress.isDone(l.slug);
   const timer = useRef(null);
+  const path = (x) => trackLessonPath(track, x);
   useEffect(() => () => clearTimeout(timer.current), []);
   // Arrow keys move between lessons (not while typing or with a modifier held).
   useEffect(() => {
@@ -346,8 +478,8 @@ function LessonBody({ i, l, prev, next }) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
       const t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === 'ArrowLeft' && prev) navigate(lessonPath(prev));
-      else if (e.key === 'ArrowRight') navigate(next ? lessonPath(next) : COURSE.path);
+      if (e.key === 'ArrowLeft' && prev) navigate(path(prev));
+      else if (e.key === 'ArrowRight') navigate(next ? path(next) : track.path);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -355,50 +487,89 @@ function LessonBody({ i, l, prev, next }) {
   const mark = () => {
     const on = progress.toggle(l.slug);
     clearTimeout(timer.current);
-    if (on) timer.current = setTimeout(() => navigate(next ? lessonPath(next) : COURSE.path), 700);
+    if (on) timer.current = setTimeout(() => navigate(next ? path(next) : track.path), 700);
   };
+  const back = track.id === 'agents' ? COURSE.path : track.path;
   return (
-    <CourseLayout current={l.slug} progress={progress}>
+    <CourseLayout track={track} current={l.slug} progress={progress}>
       <article className="lp-lesson-in max-w-[46rem] pb-24 pt-10 md:pt-14">
-        <Label n={String(i + 1).padStart(2, '0')}>
-          <Link to={COURSE.path} className="hover:text-ink">Free course</Link> · Lesson {i + 1} of {LESSONS.length} · 5 min
+        <Label n={num(i)}>
+          <Link to={back} className="hover:text-ink">{track.id === 'agents' ? 'Free course' : track.title}</Link> · Lesson {i + 1} of {track.lessons.length} · {l.lab ? 'lab' : `${LESSON_MINUTES} min`}
         </Label>
         <h1 style={serif} className="mt-8 text-[36px] leading-[1.05] text-ink sm:text-[52px]">{l.title}</h1>
         <p className="mt-6 text-[19px] leading-relaxed text-ink"><Inline text={l.lead} /></p>
         <p data-testid="urdu" lang="ur-Latn" className="mt-4 border-l border-line pl-4 text-[15px] italic leading-relaxed text-muted">
           <span className="not-italic text-faint">Roman Urdu: </span>{l.urdu}
         </p>
-        <LessonVideo slug={l.slug} track="agents" />
-        {l.sections.map(([h, lines], k) => (
-          <section key={h} className="mt-12">
-            <h2 className="text-[22px] text-ink">{h}</h2>
-            <Body lines={lines} />
-            <LessonFigures slug={l.slug} track="agents" after={k} />
-          </section>
-        ))}
-        <section data-testid="try-it" aria-labelledby="try-it" className="mt-14 rounded-2xl border border-line bg-[#141413]/60 p-5 sm:p-6">
-          <h2 id="try-it" className="text-[20px] text-ink">Try it</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={l.tryIt.intro} /></p>
-          <div className="mt-4 space-y-2">
-            {l.tryIt.cmds.map((c) => (
-              <div key={c} data-cmd={c}>
-                <Cmd text={c} />
+        <LessonVideo slug={l.slug} track={track.id} />
+        {l.lab ? (
+          <>
+            {track.id === 'cyber' && <p data-testid="ethics" className="mt-6 rounded-xl border border-line px-4 py-3 text-[14px] leading-relaxed text-ink"><span className="font-medium">Rules: </span>{ETHICS}</p>}
+            <section className="mt-10">
+              <h2 className="text-[22px] text-ink">Goal</h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted"><Inline text={l.goal} /></p>
+            </section>
+            <section className="mt-10">
+              <h2 className="text-[22px] text-ink">Why it matters</h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted"><Inline text={l.why} /></p>
+            </section>
+            <MachineBox lab={l.lab} />
+            <section data-testid="try-it" aria-labelledby="steps-title" className="mt-12">
+              <h2 id="steps-title" className="text-[22px] text-ink">Step by step</h2>
+              <ol className="mt-4 space-y-6">
+                {l.steps.map(([text, cmds], k) => (
+                  <li key={k} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
+                    <span aria-hidden="true" className="font-mono text-[12px] leading-7 text-faint">{num(k)}</span>
+                    <div className="min-w-0">
+                      <p className="text-[16px] leading-relaxed text-muted"><Inline text={text} /></p>
+                      {cmds.length > 0 && (
+                        <div className="mt-3 space-y-2">
+                          {cmds.map((c) => <div key={c} data-cmd={c}><Cmd text={c} /></div>)}
+                        </div>
+                      )}
+                      <LessonFigures slug={l.slug} track={track.id} after={k} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <CheckWork lab={l.lab} />
+            <LessonFigures slug={l.slug} track={track.id} after="try" />
+          </>
+        ) : (
+          <>
+            {l.sections.map(([h, lines], k) => (
+              <section key={h} className="mt-12">
+                <h2 className="text-[22px] text-ink">{h}</h2>
+                <Body lines={lines} />
+                <LessonFigures slug={l.slug} track={track.id} after={k} />
+              </section>
+            ))}
+            <section data-testid="try-it" aria-labelledby="try-it" className="mt-14 rounded-2xl border border-line bg-[#141413]/60 p-5 sm:p-6">
+              <h2 id="try-it" className="text-[20px] text-ink">Try it</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={l.tryIt.intro} /></p>
+              <div className="mt-4 space-y-2">
+                {l.tryIt.cmds.map((c) => (
+                  <div key={c} data-cmd={c}>
+                    <Cmd text={c} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          {l.tryIt.after && <p className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={l.tryIt.after} /></p>}
-        </section>
-        <LessonFigures slug={l.slug} track="agents" after="try" />
-        {l.more && (
-          <p className="mt-8 text-[15px] text-muted">
-            More:{' '}
-            {l.more.map(([t, href], k) => (
-              <span key={href}>
-                {k > 0 && ' · '}
-                <Link to={href} className={linkCls}>{t}</Link>
-              </span>
-            ))}
-          </p>
+              {l.tryIt.after && <p className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={l.tryIt.after} /></p>}
+            </section>
+            <LessonFigures slug={l.slug} track={track.id} after="try" />
+            {l.more && (
+              <p className="mt-8 text-[15px] text-muted">
+                More:{' '}
+                {l.more.map(([t, href], k) => (
+                  <span key={href}>
+                    {k > 0 && ' · '}
+                    <Link to={href} className={linkCls}>{t}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </>
         )}
         <div data-md-skip="true" className="mt-14 flex flex-col items-start gap-3 border-t border-line pt-8 sm:flex-row sm:items-center">
           <button
@@ -415,23 +586,23 @@ function LessonBody({ i, l, prev, next }) {
         </div>
         <nav aria-label="Lessons" className="mt-8 grid gap-3 sm:grid-cols-2">
           {prev ? (
-            <Link to={lessonPath(prev)} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink">
+            <Link to={path(prev)} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink">
               <span className={`${mono} block text-[10px] text-faint`}>Previous<span className="sr-only">: </span></span>
               {prev.title}
             </Link>
           ) : (
-            <Link to={COURSE.path} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink">
+            <Link to={back} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink">
               <span className={`${mono} block text-[10px] text-faint`}>Course<span className="sr-only">: </span></span>
               All lessons
             </Link>
           )}
           {next ? (
-            <Link to={lessonPath(next)} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink sm:text-right">
+            <Link to={path(next)} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink sm:text-right">
               <span className={`${mono} block text-[10px] text-faint`}>Next<span className="sr-only">: </span></span>
               {next.title}
             </Link>
           ) : (
-            <Link to={COURSE.path} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink sm:text-right">
+            <Link to={back} className="rounded-2xl border border-line px-4 py-3 text-[14px] text-muted transition-colors hover:border-muted hover:text-ink sm:text-right">
               <span className={`${mono} block text-[10px] text-faint`}>Done<span className="sr-only">: </span></span>
               Back to all lessons
             </Link>

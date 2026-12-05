@@ -238,5 +238,32 @@ if (!base.includes('localhost')) {
     console.log(`${good ? 'ok  ' : 'FAIL'} Accept: text/markdown on ${path} -> ${r.headers.get('content-type')}`);
   }
 }
+// Course tracks that need LogicPacks Machines (src/tracks.js): on staged previews (any pages.dev branch but live-*)
+// they must be complete and readable; anywhere else they must not exist until Machines are live.
+const stagedPreview = /\.pages\.dev$/.test(new URL(base).host) && !/^live-/.test(new URL(base).host) || process.env.CHECK_STAGED === '1';
+if (stagedPreview) {
+  for (const [path, type, needles] of [
+    ['/learn', 'text/html', ['Cybersecurity hands-on', 'Build &amp; deploy with your machine']],
+    ['/learn/cyber', 'text/html', ['Cybersecurity hands-on.', 'Only test systems you own or have written permission to test', '/learn/cyber/sql-injection-dvwa']],
+    ['/learn/cyber.md', 'text/markdown', ['Cybersecurity hands-on', 'Only test systems you own']],
+    ['/learn/cyber/sql-injection-dvwa', 'text/html', ['SQL injection on DVWA', 'Check my work', 'Roman Urdu', 'Only test systems you own']],
+    ['/learn/cyber/sql-injection-dvwa.md', 'text/markdown', ['# SQL injection on DVWA', '## Goal', '## Step by step', 'sqlmap -u', 'lab check cyber-04', 'Only test systems you own']],
+    ['/learn/deploy/deploy-it.md', 'text/markdown', ['logicpacks deploy', 'lab check deploy-03']],
+  ]) {
+    const res = await fetch(base + path);
+    const body = (await res.text()).replace(/&#x27;/g, "'");
+    const missing = needles.filter((n) => !body.includes(n));
+    const ok = res.ok && !missing.length && ((res.headers.get('content-type') || '').includes(type) || base.includes('localhost'));
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} (staged track) ${res.status}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
+  }
+} else if (!base.includes('localhost')) {
+  for (const path of ['/learn/cyber', '/learn/cyber/sql-injection-dvwa', '/learn/deploy']) {
+    const res = await fetch(base + path);
+    const ok = res.status === 404;
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} -> ${res.status} (track not live: must not be published)`);
+  }
+}
 console.log(failed ? `${failed} failed` : 'all passed');
 process.exit(failed ? 1 : 0);

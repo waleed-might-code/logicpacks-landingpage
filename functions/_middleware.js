@@ -155,7 +155,7 @@ export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   // Course lessons (/learn/<slug>) have their twin next to them (/learn/<slug>.md).
-  const twin = TWINS[path] ?? (/^\/(learn|build|install)\/[a-z0-9-]+$/.test(path) ? `${path}.md` : undefined);
+  const twin = TWINS[path] ?? (/^\/(learn|build|install)\/[a-z0-9-]+$/.test(path) || /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path) ? `${path}.md` : undefined);
   if (!twin) return next();
   let md = await env.ASSETS.fetch(new URL(twin, url));
   if (!md.ok) return next();
