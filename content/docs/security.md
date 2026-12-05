@@ -7,9 +7,21 @@
 - The real key sits in an encrypted vault on your machine; the vault’s master key is in your OS keychain. LogicPacks servers never receive it.
 - A guest’s agent only ever gets a sealed placeholder, never the key.
 - When the guest’s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.
-- So calls made with a guest’s key are made from your machine, and access pauses while your machine is offline. You can revoke a grant at once.
+- So calls made with a guest’s key are made from your machine, and access pauses while your machine is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours. You can revoke a grant at once.
+- Your machine writes one line per guest call to `~/.logicpacks/keyd.log` (key, guest, host, status). A call log you can browse per person is on the roadmap.
 - The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.
 - For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-…243) so you can tell keys apart.
+
+## Try it safely
+
+Test it before you hand a real key to anyone.
+
+1. **Use a spare key with a spending limit.** Create a new key at your provider just for this, with a low hard cap set in the provider's dashboard. LogicPacks limits requests per minute; it does not cap spend.
+2. **Store it with one allowed host and a rate.** `lp key add TEST_KEY --hosts api.openai.com --rate 10` (the value is read from a hidden prompt).
+3. **Share it for a short time.** `lp share TEST_KEY @teammate --ttl 1d`, then `lp host up` on your machine. Use a second account of your own if you have no teammate yet.
+4. **Check the key stays hidden.** On the guest side, ask the agent to print its environment and the request headers: it should see only `lp_sealed_…`. A call to a host you did not allow should not get the key.
+5. **Check usage matches.** Compare the provider's usage page with the guest calls your machine logged (one line per call in `~/.logicpacks/keyd.log`: key, guest, host, status).
+6. **Revoke and confirm.** `lp revoke TEST_KEY --from teammate`; the next call from the guest fails. Then delete the spare key at the provider.
 
 ## The details
 

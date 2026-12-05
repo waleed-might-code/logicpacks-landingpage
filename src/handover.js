@@ -193,6 +193,13 @@ export const ROADMAP = [
 export const FOR_NOT = {
   for: 'For handing a codebase to a developer or their agent: the code, the keys they can use but not see, the environment, logs and playbooks.',
   not: 'Not for hosting, launching or selling an app. Use Vercel, Netlify or TestFlight for that.',
+  // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
+  // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
+  // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
+  contributor: 'Adding a contributor? Give them the code the usual way (GitHub or GitLab access, pull requests you review). LogicPacks covers what GitHub does not: API keys their agent can use but never see, per person, with expiry and instant revoke, plus the environment, rules and playbooks.',
+  vsProvider: 'A separate key from your provider with its own spending cap is a good start, but the contributor still holds the raw value, and it can end up in a chat, a commit or an agent log. Through LogicPacks they never hold it. Best: create the capped key, then share it through LogicPacks.',
+  // keyd + `lp host up` run on any macOS or Linux machine (core 3ccc259: keyd.serve, tunnel.start_quick_tunnel).
+  offline: 'Guest calls are made from your machine, so access pauses while it is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours.',
 };
 // lp scan (lp/scan.py) walks every file, .env files included, and lp push, lp pack lint and the pre-commit hook refuse
 // secret-looking values; the registry scans again. (Checked against core efad560.)

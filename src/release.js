@@ -98,7 +98,7 @@ export const SKILL_MCP_PACK = [
 export const YOUR_WAY = {
   line: 'None of these platforms teaches an agent your preferences.',
   packs: 'Packs: what to do. Verified steps, code and checks for one outcome.',
-  ledger: 'Your ledger: how YOU want it done. How you work, your technical level, your style, your budget, your approval rules.',
+  ledger: 'Your ledger: how YOU want it done. How you work, your technical level, your style, your spending preferences, your approval rules.',
   how: 'Every agent reads your preferences first, and can propose what it learns; nothing is added until you confirm. Confirmed preferences can become skills for Claude Code, Codex and OpenCode.',
   privacy: 'Private by default. Share it selectively with your team.',
   cmd: 'logicpacks me',
