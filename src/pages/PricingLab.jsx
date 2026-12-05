@@ -60,7 +60,7 @@ export default function PricingLab() {
             </a>
           </div>
         </div>
-        <p data-testid="compute-price" className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8">{GPU_GRANTS_LIVE ? <>Compute: your own machines are free. {GPU_LINE} <Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-ink">Live GPU prices</Link>.</> : <>Compute: your own machines are free. Optional rented GPUs: provider's price, with a daily spend cap.</>}</p>
+        <p data-testid="compute-price" className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8">{GPU_GRANTS_LIVE ? <>Compute: your own machines are free. {GPU_LINE} Optional rented GPUs: provider's price, with a spend cap. <Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-ink">Live GPU prices</Link>.</> : <>Compute: your own machines are free. Optional rented GPUs: provider's price, with a daily spend cap.</>}</p>
         <p className="mx-auto max-w-site px-4 pb-16 text-[13px] text-faint sm:px-8">
           The workspace app (earlier product) keeps its own plans: <Link to="/overview" className="underline decoration-line underline-offset-4 hover:text-muted">overview</Link>.
         </p>

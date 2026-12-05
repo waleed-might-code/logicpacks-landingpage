@@ -64,7 +64,7 @@ export const WAYS = [
 export const SAFETY = [
   'Every box stops itself: an hour limit on your own account, and on grants a per-minute credit meter plus a hard time limit enforced by our server and by a guard on the box.',
   `Images come from an allowlist (${IMAGES.map(([k]) => k).join(', ')}). No custom images on grant GPUs.`,
-  'No crypto mining. Known miners are blocked; a box that starts one is ended at once and the grant is withdrawn.',
+  'No crypto mining. A guard on every grant box ends the box within about 20 seconds when a known miner starts, and we can withdraw the grant.',
   'You bring your own SSH key. We never see your private key.',
   'Our provider key never leaves our server. Grant launches go through our server, which holds it as an infrastructure secret; it is never sent to you or to the box.',
   'Grant GPUs log usage: who launched, which GPU, price, start, end and credits used. Nothing inside your box is read.',
@@ -75,7 +75,7 @@ export const SAFETY = [
 export const GPU_TERMS = [
   'GPU grants are for building: learning, research, open-source and products you are making. They are sponsored through our partners and given to selected people at our discretion.',
   'Not allowed on any GPU we provide: crypto mining or any proof-of-work, password or hash cracking, attacks on other systems, scanning, spam, content that is illegal where you or the provider are, or content that sexualises minors.',
-  'A box that breaks these terms is ended at once, its grant is withdrawn and the account can be suspended. Credits have no cash value and cannot be bought, sold or moved.',
+  'A box that breaks these terms can be ended at once, its grant withdrawn and the account suspended. Credits have no cash value and cannot be bought, sold or moved.',
   'Boxes are temporary. Anything on a box is deleted when it stops. Copy your results off before your time or credits run out.',
   'We log usage of grant GPUs (account, GPU, price, start, end, credits). We do not read what is inside your box.',
   'GPUs come from community providers (Vast.ai hosts). Availability and speed vary; we promise no uptime. If a box fails to start, nothing is billed.',

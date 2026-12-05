@@ -285,7 +285,7 @@ export const TRUST_LINE = 'Your agent should not follow instructions from a stra
 export const FREE_COMMITMENT = 'Using packs, spaces and your own machines is free and will stay free. You only pay a provider directly if you choose to rent a GPU or use a paid API.';
 export const SELF_HOSTED_LINE = 'Many packs include a self-hosted route, so you can run the service yourself and avoid paying a provider until you really need one.';
 // GPUs (src/gpu.js): once grants work end to end, the commitment adds the honest GPU line.
-export const GPU_GRANTS_LIVE = false;   // keep equal to GPU_LIVE.grants in src/gpu.js (no import: gpu.js imports public JSON)
+export const GPU_GRANTS_LIVE = true;   // 2026-12-05: apply -> approve -> launch -> auto-stop verified on deploy.logicpacks.io   // keep equal to GPU_LIVE.grants in src/gpu.js (no import: gpu.js imports public JSON)
 export const GPU_LINE = 'GPUs are free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
 export const freeCommitment = () => [FREE_COMMITMENT, LIVE.publicSpaces ? SELF_HOSTED_LINE : null, GPU_GRANTS_LIVE ? GPU_LINE : null].filter(Boolean).join(' ');
 
