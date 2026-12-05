@@ -179,6 +179,17 @@ def tokens(today):
                     'total_with_cache_reads': s['total_with_cache_reads'], 'total_without_cache_reads': s['total_without_cache_reads'],
                     'turns': s['turns'], 'duplicates_of_other_machines': len(d['entries']) - len(rows)})
     combined = summarize(all_rows)
+    # Live counter on the home page (Waleed 2026-12-05: "make the numbers always moving"): the page shows
+    # total + rate_per_sec x (now - measured_at). rate = average tokens per second (same definition as the total,
+    # cache reads included) over the 7 most recent FULL UTC days, i.e. today-7 .. today-1. Never extrapolated by us here.
+    per_day = Counter()
+    for day, _kind, i, o, cw, cr in all_rows:
+        if day:
+            per_day[day] += i + o + cw + cr
+    win = [str(today - dt.timedelta(days=k)) for k in range(7, 0, -1)]
+    combined['measured_at'] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+    combined['rate_window'] = {'from': win[0], 'to': win[-1], 'days': 7, 'tokens': sum(per_day[d] for d in win)}
+    combined['rate_per_sec'] = round(combined['rate_window']['tokens'] / (7 * 86400), 3)
     return {'source': 'Claude Code and Codex session logs (usage fields only) on our machines',
             'scope': "Tokens processed by our team's AI coding agents (Claude Code + Codex) across our machines. Not tokens served to users.",
             'since': combined['first_day'], 'to': str(today), 'machines': per, 'not_reached': skipped,
@@ -200,7 +211,7 @@ def main():
     json.dump(out, open(OUT, 'w'), indent=1)
     open(OUT, 'a').write('\n')
     print(json.dumps({'cloudflare': out['cloudflare'] and out['cloudflare']['totals'],
-                      'tokens': out['tokens'] and {k: out['tokens']['combined'][k] for k in ('total_with_cache_reads', 'total_without_cache_reads')}}, indent=1))
+                      'tokens': out['tokens'] and {k: out['tokens']['combined'].get(k) for k in ('total_with_cache_reads', 'total_without_cache_reads', 'measured_at', 'rate_per_sec', 'rate_window')}}, indent=1))
 
 
 if __name__ == '__main__':

@@ -6,6 +6,7 @@ import PackOpening from '../components/PackOpening';
 import Initiative from '../components/Initiative';
 import { Requests, Tokens } from '../components/Numbers';
 import FromUs from '../components/FromUs';
+import HeroWord from '../components/HeroWord';
 import LaunchFan from '../components/LaunchFan';
 import { haptic } from '../lib/motion';
 import { HERO, PITCH, PROMPT_LINES } from '../handover';
@@ -48,7 +49,7 @@ export default function Lab() {
           <h1 data-testid="headline" data-md={HERO.headline} className="px-hero__h1 px-font text-[42px] leading-[1.04] text-[#ECE8DF] min-[400px]:text-[46px] sm:text-[68px] lg:text-[76px]">
             {HERO_SHORT.split(' ').map((w, i, all) => (
               <span key={i}>
-                <span className="lp-hword" style={{ '--i': i }}>{w}</span>
+                <span className="lp-hword" style={{ '--i': i }}>{w === 'compute' ? <HeroWord /> : w}</span>
                 {i < all.length - 1 ? ' ' : ''}
               </span>
             ))}

@@ -267,12 +267,15 @@ test.describe('LogicPacks landing: smoke', () => {
     const full = (await page.getByTestId('stat-tokens').locator('.sr-only').textContent()).trim();
     expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
     await page.locator('#numbers').scrollIntoViewIfNeeded();
-    // The last tile lands on the last digit of the total.
-    const last = page.locator('.px-flap__d').last().locator('> span');
-    await expect.poll(async () => last.evaluate((e) => e.style.transform), { timeout: 4000 }).toBe(`translateY(${-Number(full.at(-1)) * 1.08}em)`);
+    // After the roll-up the tiles tick at the real 7-day rate: never below the measured total, and moving.
+    const tiles = () => page.locator('.px-flap__d > span').evaluateAll((els) => els.map((e) => Math.round(-parseFloat(e.style.transform.match(/-?[\d.]+/)[0]) / 1.08)).join(''));
+    await expect(page.getByTestId('stat-tokens')).toHaveAttribute('data-live', 'true', { timeout: 5000 });
+    const a = Number(await tiles());
+    expect(a).toBeGreaterThanOrEqual(Number(full.replace(/,/g, '')));
+    await expect.poll(async () => Number(await tiles()), { timeout: 3000 }).toBeGreaterThan(a);
     await page.locator('#requests').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true');
-    await expect(page.getByTestId('stat-requests').locator('p').first()).toHaveText(/^\d+k$/, { timeout: 4000 });
+    await expect(page.getByTestId('stat-requests').locator('.sr-only').first()).toHaveText(/^\d+k$/);
     // No horizontal scroll.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

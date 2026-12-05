@@ -257,3 +257,37 @@ export function PackCard({ card, i, className = '', style }) {
     </div>
   );
 }
+
+// Pixel digits for the number tiles (Waleed 2026-12-05: the Pixelify "5" read as an "S" in "53,226,..."). A plain 5x7 set:
+// 5 has a flat top bar and an open left side, 0 is slashed (never an O), 2 has a round top (never a Z), 8 is closed
+// on both sides (never a B).
+const DIGIT_ROWS = {
+  0: ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+  1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+  2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
+  3: ['#####', '...#.', '..#..', '...#.', '....#', '#...#', '.###.'],
+  4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+  6: ['..##.', '.#...', '#....', '####.', '#...#', '#...#', '.###.'],
+  7: ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+  8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
+  9: ['.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..'],
+};
+const DIGIT_RECTS = Object.fromEntries(Object.entries(DIGIT_ROWS).map(([d, rows]) => [d, rects(rows.map((r) => r.replace(/#/g, 'c')))]));
+
+export function PixelDigit({ d }) {
+  return (
+    <svg viewBox="0 0 5 7" className="px-digit" shapeRendering="crispEdges" aria-hidden="true">
+      {DIGIT_RECTS[d].map(([x, y, w]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height="1" />)}
+    </svg>
+  );
+}
+
+// A short figure such as "317k": digits drawn with PixelDigit, anything else as pixel-font text.
+export function PixelNumber({ text }) {
+  return (
+    <span className="px-num" aria-hidden="true">
+      {[...text].map((ch, i) => (/\d/.test(ch) ? <PixelDigit key={i} d={ch} /> : <span key={i} className="px-num__ch">{ch}</span>))}
+    </span>
+  );
+}

@@ -8,6 +8,7 @@ import * as agent from '../../src/agent';
 import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
 import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
 import { FREE_LINE, FRONT, LAUNCH_TOOLS } from '../../src/machines';
+import { HERO_WORDS } from '../../src/components/HeroWord';
 import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { PACKS, rank } from '../../src/packsData';
 import { FROM_US } from '../../src/fromUs';
@@ -53,10 +54,18 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
     expect(screen.getByTestId('stat-tokens').querySelector('.sr-only')).toHaveTextContent(full);
     expect(screen.getByTestId('stat-tokens')).toHaveTextContent(/tokens built with AI\*$/);
-    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d').length).toBe(String(Math.floor(n.tokens.value)).length);
+    // Tiles reserve the widest value the 7-day extrapolation can reach, so the ticker never adds a tile (no layout shift).
+    const maxDigits = String(Math.floor(n.tokens.value + (n.tokens.ratePerSec || 0) * 7 * 86400)).length;
+    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d').length).toBe(maxDigits);
+    // Waleed 2026-12-05 "make the numbers always moving": an honest live estimate from real data.
+    expect(n.tokens.ratePerSec).toBeGreaterThan(0);
+    expect(Date.parse(n.tokens.measuredAt)).not.toBeNaN();
+    // The pixel 5 must not read as an S: tile digits are our own 5x7 set, never the Pixelify glyphs.
+    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d svg.px-digit').length).toBe(maxDigits * 10);
     expect(fmtShort(n.tokens.value)).toBe(`${Math.floor(n.tokens.value / 1e8) / 10}B`);
-    expect(screen.getByTestId('stat-requests')).toHaveTextContent(`${fmtShort(n.requests.value)}requests, last 30 days`);
-    expect(screen.getByRole('link', { name: /^Footnote: incl\. cache reads; Claude Code \+ Codex logs; since / })).toHaveAttribute('href', '/index.md#numbers');
+    expect(screen.getByTestId('stat-requests').querySelector('.sr-only')).toHaveTextContent(fmtShort(n.requests.value));
+    expect(screen.getByTestId('stat-requests')).toHaveTextContent(/requests, last 30 days/);
+    expect(screen.getByRole('link', { name: /^Footnote: Measured total as of \d{1,2} [A-Z][a-z]{2} \d{4}, ticking at our average rate over the last 7 days; an estimate between measurements\. incl\. cache reads; Claude Code \+ Codex logs; since / })).toHaveAttribute('href', '/index.md#numbers');
     expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute('href', '/index.md#numbers');
     const bars = screen.getByTestId('requests-bars').querySelectorAll('rect');
     expect(bars).toHaveLength(n.requests.daily.length);
@@ -485,6 +494,21 @@ describe('/start', () => {
     expect(document.body.textContent).toContain('opencode/big-pickle');
     expect(document.body.textContent).toContain('logicpacks uninstall');
     if (!LIVE.startWindows) expect(document.body.textContent).not.toContain('install.ps1 | iex');
+  });
+});
+
+describe('Home rotating hero word', () => {
+  it('keeps the h1 as the sentence, links every word to a live page, and never offers GPUs', () => {
+    renderAt('/');
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Free compute for ambitious people.');
+    expect(h1).toHaveAccessibleName('Free compute for ambitious people.');
+    const word = screen.getByTestId('hero-word');
+    expect(word).toHaveAttribute('href', '/machines');
+    expect(word).toHaveAttribute('data-longest', 'environments');
+    expect(HERO_WORDS.map((w) => w.word)).toEqual(['compute', 'AI skills', 'environments', 'tools', 'templates', 'courses']);
+    HERO_WORDS.forEach((w) => expect(w.to).toMatch(/^\/(machines|packs|install|templates|learn)(#images)?$/));
+    expect(HERO_WORDS.some((w) => /gpu/i.test(w.word + w.to))).toBe(false);
   });
 });
 

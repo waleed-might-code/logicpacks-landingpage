@@ -209,11 +209,11 @@
   "machines": [
    {
     "machine": "lead developer's Mac",
-    "claude_code": 47310199131,
+    "claude_code": 48154549032,
     "codex": 5800854564,
-    "total_with_cache_reads": 53111053695,
-    "total_without_cache_reads": 1609194189,
-    "turns": 279071,
+    "total_with_cache_reads": 53955403596,
+    "total_without_cache_reads": 1633769304,
+    "turns": 283113,
     "duplicates_of_other_machines": 0
    },
    {
@@ -249,13 +249,13 @@
    "Homelab T7500"
   ],
   "claude_code": {
-   "input": 7015350,
-   "output": 145668918,
-   "cache_write": 1222561106,
-   "cache_read": 46049635290,
-   "turns": 234282,
-   "total_with_cache_reads": 47424880664,
-   "total_without_cache_reads": 1375245374,
+   "input": 7024579,
+   "output": 148672643,
+   "cache_write": 1244123267,
+   "cache_read": 46869410076,
+   "turns": 238324,
+   "total_with_cache_reads": 48269230565,
+   "total_without_cache_reads": 1399820489,
    "first_day": "2026-04-26",
    "by_month": {
     "2026-04": {
@@ -287,8 +287,8 @@
      "without_cache_reads": 723735463
     },
     "2026-12": {
-     "with_cache_reads": 3164081205,
-     "without_cache_reads": 88765362
+     "with_cache_reads": 4008431106,
+     "without_cache_reads": 113340477
     }
    }
   },
@@ -337,13 +337,13 @@
    }
   },
   "combined": {
-   "input": 229308927,
-   "output": 164877117,
-   "cache_write": 1222561106,
-   "cache_read": 51609467738,
-   "turns": 283505,
-   "total_with_cache_reads": 53226214888,
-   "total_without_cache_reads": 1616747150,
+   "input": 229318156,
+   "output": 167880842,
+   "cache_write": 1244123267,
+   "cache_read": 52429242524,
+   "turns": 287547,
+   "total_with_cache_reads": 54070564789,
+   "total_without_cache_reads": 1641322265,
    "first_day": "2026-04-26",
    "by_month": {
     "2026-04": {
@@ -379,10 +379,18 @@
      "without_cache_reads": 765314541
     },
     "2026-12": {
-     "with_cache_reads": 3996685335,
-     "without_cache_reads": 115748372
+     "with_cache_reads": 4841035236,
+     "without_cache_reads": 140323487
     }
-   }
+   },
+   "measured_at": "2026-12-05T17:52:49Z",
+   "rate_window": {
+    "from": "2026-11-28",
+    "to": "2026-12-04",
+    "days": 7,
+    "tokens": 6247511082
+   },
+   "rate_per_sec": 10329.879
   }
  }
 }

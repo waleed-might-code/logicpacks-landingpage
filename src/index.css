@@ -434,6 +434,10 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 .px-flap__d { position: relative; display: inline-block; width: 0.66em; height: 1.08em; overflow: hidden; margin: 0 0.02em; background: linear-gradient(180deg, var(--px-raised) 0 49.5%, #0b0d10 49.5% 50.5%, var(--px-surface) 50.5%); clip-path: var(--px-corners); }
 .px-flap__d > span { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; transition: transform 0.18s steps(2, jump-none); }
 .px-flap__d > span > b { height: 1.08em; display: grid; place-items: center; font-weight: 600; }
+.px-digit { display: block; width: 0.5em; height: 0.7em; fill: currentColor; }
+.px-num { display: inline-flex; align-items: flex-end; gap: 0.08em; }
+.px-num .px-digit { width: 0.57em; height: 0.8em; }
+.px-num__ch { font-family: var(--px-font); line-height: 0.8; }
 .px-flap__d[data-lead='true'] { color: var(--px-faint); }
 .px-flap__g { display: inline-flex; white-space: nowrap; }
 @media (max-width: 639px) { .px-flap { font-size: 16.5vw; } }
@@ -475,6 +479,12 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 .px-fan__slot .px-card { --cw: inherit; width: 100%; }
 .px-hero__h1 { grid-area: h1; } .px-hero__fan { grid-area: fan; } .px-hero__rest { grid-area: rest; }
 @media (min-width: 1024px) { .px-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: 'h1 fan' 'rest fan'; align-items: start; } .px-hero__fan { margin-top: 1rem; } }
+/* Rotating hero word: the longest word's width is reserved by an invisible ::before in the same grid cell (no reflow). */
+.px-rot { display: inline-grid; color: var(--px-amber); text-decoration: none; }
+.px-rot::before { content: attr(data-longest); grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+.px-rot__w { grid-area: 1 / 1; white-space: nowrap; }
+.px-rot:hover .px-rot__w, .px-rot:focus-visible .px-rot__w { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.px-rot:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }
 ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .px-fan__btn { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 0; }
 .px-fan__btn:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }

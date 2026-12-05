@@ -38,7 +38,7 @@ export default function Machines({ termsOnly = false }) {
             <h2 style={serif} className="mt-16 text-[28px] text-ink">Commands, over ssh</h2>
             <p className="mt-3 max-w-[44rem] text-[15px] text-muted">Type them after <code className="font-mono text-[13px] text-ink">ssh -p 2200 m.logicpacks.io</code>. Anything else runs in your machine.</p>
             <Rows items={M.commands} />
-            <h2 style={serif} className="mt-16 text-[28px] text-ink">Ready-made images</h2>
+            <h2 id="images" style={serif} className="mt-16 scroll-mt-24 text-[28px] text-ink">Ready-made images</h2>
             <p className="mt-3 max-w-[44rem] text-[15px] text-muted">Start from one with <code className="font-mono text-[13px] text-ink">new --from python</code>. They clone instantly; your own snapshots work the same way.</p>
             <Rows items={M.images} />
             <h2 style={serif} className="mt-16 text-[28px] text-ink">Sizes and credits</h2>

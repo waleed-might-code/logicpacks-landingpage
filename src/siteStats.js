@@ -90,6 +90,8 @@ export function homeNumbers(stats = SITE_STATS) {
       value: tokTotal,
       label: 'tokens built with AI',
       caveat: `incl. cache reads; Claude Code + Codex logs; since ${monthYear(tk.since)}`,
+      measuredAt: tk.combined.measured_at ?? null,
+      ratePerSec: tk.combined.rate_per_sec ?? 0,
     };
   }
   if (cf?.totals?.requests > 0) {
