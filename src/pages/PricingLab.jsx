@@ -7,7 +7,7 @@ import { freeCommitment } from '../release';
 // Compute prices appear only once the compute layer ships (LIVE.compute).
 
 // Pricing model (Waleed 2026-12-05, via coordinator). Self-host is free. Managed ($2/month per owner) is NOT live yet:
-// always-on key host + LLM work run by us; show "Launching soon", no checkout or payment links until confirmed.
+// always-on key host + LLM work run by us. Hidden from pricing until live (coordinator 2026-12-05); listed on /docs/roadmap.
 // True today: summaries for public repos converted at logicpacks.io/<owner>/<repo> run on our side.
 export const SELF_HOST = [
   'The URL swap: logicpacks.io/<owner>/<repo> for any public repo',
@@ -33,14 +33,14 @@ export default function PricingLab() {
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
         <Label>Pricing</Label>
-        <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Self-host free. Managed for $2.</h1>
+        <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Self-host free. Enterprise, talk to us.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
           Everything runs on your machine, free. An LLM key of your own is needed only for optional LLM steps such as summaries. No account needed for the people you send a pack to. Paid APIs run on your own keys and cost what the provider charges.
         </p>
         <p data-testid="free-commitment" className="mt-4 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{freeCommitment()}</p>
       </section>
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-site gap-px px-4 py-16 sm:px-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-site gap-px px-4 py-16 sm:px-8 md:grid-cols-2">
           <div data-testid="plan-free" className="rounded-2xl border border-muted bg-[#141413] p-6 md:rounded-r-none">
             <div className={`${mono} text-ink`}>Self-host</div>
             <div style={serif} className="mt-4 text-[48px] leading-none text-ink">$0</div>
@@ -50,17 +50,6 @@ export default function PricingLab() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-          </div>
-          <div data-testid="plan-managed" className="rounded-2xl border border-line p-6 md:rounded-none md:border-l-0">
-            <div className={`${mono} text-muted`}>Managed · {MANAGED.status}</div>
-            <div style={serif} className="mt-4 text-[48px] leading-none text-ink">{MANAGED.price}</div>
-            <p className="mt-2 text-[14px] text-muted">{MANAGED.per}</p>
-            <ul className="mt-4 space-y-2.5 text-[15px] text-ink">
-              {MANAGED.points.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[14px] leading-relaxed text-muted">{MANAGED.today}</p>
           </div>
           <div data-testid="plan-enterprise" className="rounded-2xl border border-line p-6 md:rounded-l-none md:border-l-0">
             <div className={`${mono} text-muted`}>Enterprise</div>

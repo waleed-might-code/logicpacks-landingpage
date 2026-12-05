@@ -1,7 +1,7 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
 import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
-const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
+const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
 import { FULL, PACKS } from './packsData';
 // Agent-readable pages for LogicPacks Spaces 1.0: /index.md brief, /about.md, /why.md,
@@ -144,9 +144,9 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and LogicPacks keys are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
     `- **Your code and packs:** you keep the rights to what you publish; LogicPacks gets the right to host, review, list and share it (${u('/terms')}). You decide who a private pack is shared with.`,
     `- **Who runs this:** ${OPERATOR_SENTENCE} ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
-    `- **Cost:** ${freeCommitment()} Self-host, free: everything runs on your machine, including public packs, private packs shared with people you choose (up to 8 MB per pack upload), the URL swap, local mocks and per-person keys; no account needed for the people you send a pack to; an LLM key of your own is needed only for optional LLM steps such as summaries. Today we never store your keys. Managed, launching soon and opt-in: $2 per month per owner, we would run an always-on key host that holds keys only as ciphertext, and the LLM work for you; unlimited guests, fair-use conversions; not live yet, no checkout. Today, summaries for public repos converted at logicpacks.io/<owner>/<repo> already run on our side. Rented GPUs, optional: provider's price. Enterprise (org-wide governance, private registries): talk to us (${u('/pricing.md')}).`,
+    `- **Cost:** ${freeCommitment()} Self-host, free: everything runs on your machine, including public packs, private packs shared with people you choose (up to 8 MB per pack upload), the URL swap, local mocks and per-person keys; no account needed for the people you send a pack to; an LLM key of your own is needed only for optional LLM steps such as summaries. Today we never store your keys. Today, summaries for public repos converted at logicpacks.io/<owner>/<repo> already run on our side. Rented GPUs, optional: provider's price. Enterprise (org-wide governance, private registries): talk to us (${u('/pricing.md')}).`,
     `- **Setup:** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. The commands: macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
-    `- **Keys:** ${KEYS.title} ${KEYS.sub} (${KEYS.subNote}.) ${KEYS.owner} ${KEYS.live} ${KEYS.coming}`,
+    `- **Keys:** ${KEYS.title} ${KEYS.sub} ${KEYS.owner} ${KEYS.live}`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts, and scrubs it back out of the response (raw, URL-encoded and base64 forms), so an API that echoes the key does not hand it to the agent. The server stores only its name; the hint it keeps is \`…***\`, never characters of the key.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
     `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; pack format ${u('/pack-format.md')}; public packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
@@ -215,7 +215,7 @@ ${PACK_DEF}
 
 ## ${WHY_NOT.title}
 
-${WHY_NOT.rows.map((r) => `- **${r.k}.** ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming: not live yet)'}${r.note ? ` (${r.note})` : ''}`).join('\n')}
+${WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `- **${r.k}.** ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming: not live yet)'}${r.note ? ` (${r.note})` : ''}`).join('\n')}
 
 ${WHY_NOT.honest}
 
@@ -236,10 +236,6 @@ ${WHY_NOT.honest}
 - **Has anyone outside tested it?** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}
 - **Is it open source?** ${OPEN.text}
 - **Can I check what holds my keys?** Yes. ${OPEN.cliLine}
-
-## Roadmap (not built yet)
-
-${ROADMAP.map((x) => `- ${x}`).join('\n')}
 
 ## ${PROBLEM.title}
 

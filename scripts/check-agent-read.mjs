@@ -33,12 +33,12 @@ const CHECKS = [
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
-  ['/pricing', 'text/html', ['Self-host free. Managed for $2.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
+  ['/pricing', 'text/html', ['Self-host free. Enterprise, talk to us.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
   ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
-  ['/pricing.md', 'text/markdown', ['Self-host free. Managed for $2.', 'Optional rented GPUs', ...OPERATOR]],
+  ['/pricing.md', 'text/markdown', ['Self-host free. Enterprise, talk to us.', 'Optional rented GPUs', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
@@ -154,7 +154,7 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
 if (!base.includes('localhost')) {
   const res = await fetch(base + '/pricing', { headers: { Accept: 'text/markdown' } });
   const body = await res.text();
-  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Self-host free. Managed for $2.');
+  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Self-host free. Enterprise, talk to us.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
   for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide']]) {

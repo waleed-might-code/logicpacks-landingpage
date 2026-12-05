@@ -32,7 +32,7 @@ export const HERO = {
 export const WHY_NOT = {
   title: 'Why not just ask your agent?',
   rows: [
-    { k: 'Keys', text: 'Your agent can only paste raw keys into a file or chat, and the dev keeps them forever. A pack gives each dev their own key through your overlay: the real key never leaves your machine, with endpoint rules, a call log, and revoke.', status: 'live', note: 'Endpoint rules and the call log: Coming' },
+    { k: 'Keys', text: 'Your agent can only paste raw keys into a file or chat, and the dev keeps them forever. A pack gives each dev their own key through your overlay: the real key never leaves your machine; it works only on the hosts you allow, expires, and you can revoke it.', status: 'live' },
     { k: 'Taking access back', text: "An agent can't un-share anything. With LogicPacks, one revoke stops a teammate's key or pack access at once.", status: 'live' },
     { k: 'Seeing what happened', text: "A pack logs which keys the dev's agent used, when, and for what.", status: 'coming' },
     { k: 'Any agent, same rules', text: 'The dev may use Cursor or Codex starting cold. A pack loads the same way into any agent, and the "don\u2019t touch the payment flow" lines arrive as guardrails, not a doc it may skim.', status: 'beta' },
@@ -200,7 +200,7 @@ export const CASE = {
   ],
 };
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
-export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
+export const SECURITY_PROOF_MORE = 'Report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
 // owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
 // Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared
@@ -248,7 +248,7 @@ export const FOR_NOT = {
   // Invite contributor (coordinator 2026-12-05): web /<owner>/<repo>/invite, access links and MCP tools live; CLI invite,
   // offboard and access verify need 1.0.22; spend caps on invite keys come in 1.0.22 (rate limit only until then).
   // c12: the "needs 1.0.22, which is coming" clause read as "main features not out"; lead with what is live today.
-  invite: 'Add a contributor in one step, live today: open logicpacks.io/<owner>/<repo>/invite or use the MCP tool invite_contributor. It invites them on GitHub with your own login, gives them the pack and the keys they need inside your rules, and sends them a link their agent checks and confirms. We never store your keys or your GitHub token. Their keys expire, work only on the hosts you allow and are rate-limited; per-key spend caps are not there yet, so for metered APIs use a key with a spending limit set at the provider. To remove someone today: lp revoke <KEY> --from <them>. The same as single CLI commands (logicpacks invite, logicpacks offboard) arrives in the next CLI release, 1.0.22.',
+  invite: 'Add a contributor in one step, live today: open logicpacks.io/<owner>/<repo>/invite or use the MCP tool invite_contributor. It invites them on GitHub with your own login, gives them the pack and the keys they need inside your rules, and sends them a link their agent checks and confirms. We never store your keys or your GitHub token. Their keys expire, work only on the hosts you allow and are rate-limited; per-key spend caps are not there yet, so for metered APIs use a key with a spending limit set at the provider. To remove someone: lp revoke <KEY> --from <them>, and remove them on GitHub.',
   // keyd + `lp host up` run on any macOS or Linux machine (core 3ccc259: keyd.serve, tunnel.start_quick_tunnel).
   offline: 'Guest calls are made from your machine, so access pauses while it is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours.',
 };
@@ -284,8 +284,8 @@ export const OPEN = {
 export const KEYS = {
   // Waleed 2026-12-05 (approved): replaces "Not a secret manager. A key you control down to every endpoint."
   title: 'Share access, not keys.',
-  sub: 'Every teammate gets their own key, every call is logged, and you change the rules by asking your agent.',
-  subNote: 'Call log and rules by asking your agent: Coming',
+  // Live-only rule (coordinator 2026-12-05 after c12): no "coming" on the home page, brief, llms.txt, FAQ or pricing.
+  sub: 'Every teammate gets their own key that their agent can use but never see.',
   // True today: the key policy lives only on the owner's machine; a guest's agent has no way to edit it.
   owner: "Only the owner's agent can change the rules, never a guest's.",
   live: 'Live today: a key per person that their agent can use but never see, with an expiry and instant revoke, limited to the hosts you allow and rate-limited. The real key never leaves your machine.',

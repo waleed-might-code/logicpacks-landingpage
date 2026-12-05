@@ -220,6 +220,7 @@ export const DOCS = [
   { slug: 'machines', title: 'Machines', summary: 'logicpacks machine: a fresh, checked machine per task (Chrome, dev, media, Android, Blender GPU, ComfyUI), spend caps, keys and isolation.' },
   { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
   { slug: 'security', title: 'Security', summary: 'What leaves your machine and what never does, the threat model, and what is not covered.' },
+  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet, each with what works today.' },
 ];
 
 // Spaces as the registry lists them. content/spaces.json is the static export
