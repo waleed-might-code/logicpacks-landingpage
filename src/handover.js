@@ -86,6 +86,9 @@ export const DIGEST = {
 // The converter (logicpacks.io/github.com/<owner>/<repo>) is being built by another agent. Flip `live` only after
 // the coordinator says it is live and it has been checked from the site; until then nothing links to it.
 export const CONVERTER = { live: false, label: 'Beta', soon: 'Coming this week', docs: '/docs/packs' };
+// The URL swap line under the hero bar (branch hero-runnable): github.com/<owner>/<repo> -> logicpacks.io/<owner>/<repo>.
+export const SWAP = { example: 'acme/orders', from: 'github.com', to: 'logicpacks.io' };
+export const swapUrl = (input) => String(input || '').trim().replace(/^(https?:\/\/)?(www\.)?github\.com\/?/i, '').replace(/^\/+|\/+$/g, '').replace(/\.git$/, '');
 
 export const HOW = [
   ['Swap the URL', 'Change github.com to logicpacks.io/github.com in any repository link.', 'logicpacks.io/github.com/<owner>/<repo>'],

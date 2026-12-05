@@ -4,6 +4,7 @@ import HeroPrompt from '../components/HeroPrompt';
 import Flood from '../components/Flood';
 import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
+import UrlSwap from '../components/UrlSwap';
 import { Link } from 'react-router-dom';
 import { CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
@@ -20,6 +21,7 @@ export default function Lab() {
         <div className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 pt-28 sm:px-8">
           <h1 className="sr-only">{`LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}`}</h1>
           <HeroPrompt items={PROMPT_LINES} />
+          <UrlSwap />
           {/* The agent wedge (Waleed 2026-12-05): the category line is the one small line under the bar. */}
           <p data-testid="category" className="mt-7 text-center font-display text-[18px] italic text-[#ECE8DF] sm:text-[21px]" style={{ fontVariationSettings: '"opsz" 24' }}>
             {HERO.category}
