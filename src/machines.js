@@ -25,6 +25,7 @@ export const MACHINES = {
     ['archive [machine] · restore <machine>', 'compress a machine to archive storage and bring it back'],
     ['stop · start · rm <machine> · size <size>', 'stopped machines cost nothing; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
+    ['web · jupyter · code', 'a one-time sign-in link to your machines in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, OpenCode, T3 Code, snapshots and files'],
     ['keys · keys add', 'add another computer\'s ssh key to your account'],
     ['ssh -p 2200 <machine>@m.logicpacks.io', 'straight into a named machine'],
   ],
@@ -35,7 +36,7 @@ export const MACHINES = {
     ['fullstack', 'python + Node 22, SQLite, a Postgres client and a local Redis'],
     ['data', 'python + DuckDB, Polars, PyArrow and a local Postgres server'],
     ['ai', 'python + PyTorch (CPU), transformers, Ollama with qwen2.5:0.5b, Claude Code and Codex (bring your own login), OpenCode'],
-    ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, john, hashcat, tshark, radare2, mitmproxy, pwntools, SecLists, practice targets (Juice Shop, DVWA) on the machine itself. Web and DNS only outbound.'],
+    ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, john, hashcat, tshark, radare2, mitmproxy, pwntools, Metasploit (msfconsole), SecLists. Practice targets on the machine itself after `lab start`: http://dvwa.lab (DVWA, editable in ~/lab/dvwa), http://juice.lab:3000 (Juice Shop), target.lab; practice hashes and a report template in ~/lab. Web and DNS only outbound.'],
   ],
   sizes: [
     ['small', '0.5 vCPU, 512 MB RAM, 10 GB disk', '1 credit an hour'],
