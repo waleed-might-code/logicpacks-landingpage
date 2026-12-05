@@ -23,6 +23,7 @@ import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
 import DeployTerms from './pages/DeployTerms';
+import Gpu, { GpuStatus, GpuTerms } from './pages/Gpu';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
 import ForEveryone from './pages/ForEveryone';
@@ -58,6 +59,9 @@ const TITLES = {
   '/terms': 'Terms · LogicPacks by TechRealm',
   '/pricing': 'Pricing · LogicPacks',
   '/deploy/terms': 'Terms for deploy · LogicPacks',
+  '/gpu': 'GPUs for builders: live prices and grants · LogicPacks',
+  '/gpu/status': 'GPU grant status · LogicPacks',
+  '/gpu/terms': 'Terms for GPUs · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
@@ -98,6 +102,9 @@ export default function App() {
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/deploy/terms') return <DeployTerms />;
+  if (pathname === '/gpu' || pathname === '/gpu/') return <Gpu />;
+  if (pathname === '/gpu/status') return <GpuStatus />;
+  if (pathname === '/gpu/terms') return <GpuTerms />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;

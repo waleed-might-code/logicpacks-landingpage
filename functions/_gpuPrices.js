@@ -1,0 +1,65 @@
+// Live hourly GPU prices from Vast.ai's public offer search (no key needed). Used by functions/api/gpu-prices.js
+// (Cloudflare edge, cached ~20 min, so visitors never trigger provider calls) and by scripts/sync-gpu-prices.mjs
+// (the build-time snapshot the prerendered /gpu page and /gpu.md show). Provider prices as-is, no markup.
+export const MODELS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX 5090', 'RTX A5000', 'RTX A6000', 'L40S', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H200'];
+export const GRANT_GPUS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
+export const DISK_GB = 20;
+export const REFRESH_SECONDS = 1200;
+export const FILTER = `on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. ${DISK_GB} GB disk; provider price as-is, no markup`;
+const BASE = 'https://console.vast.ai/api/v0/bundles/';
+
+const median = (a) => {
+  const s = [...a].sort((x, y) => x - y);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const r3 = (x) => Math.round(x * 1000) / 1000;
+
+export function query(gpu) {
+  return {
+    verified: { eq: true }, external: { eq: false }, rentable: { eq: true }, rented: { eq: false }, num_gpus: { eq: 1 },
+    reliability2: { gte: 0.98 }, gpu_name: { eq: gpu }, type: 'on-demand', order: [['dph_total', 'asc']],
+    allocated_storage: DISK_GB, limit: 500,
+  };
+}
+
+export function summarize(gpu, offers) {
+  const p = offers.map((o) => Number(o.dph_total)).filter((x) => x > 0);
+  if (!p.length) return { gpu, available: 0, grant_ok: GRANT_GPUS.includes(gpu) };
+  return {
+    gpu,
+    vram_gb: Math.round(median(offers.map((o) => Number(o.gpu_ram || 0) / 1024))),
+    available: p.length,
+    lowest_usd_h: r3(Math.min(...p)),
+    median_usd_h: r3(median(p)),
+    grant_ok: GRANT_GPUS.includes(gpu),
+  };
+}
+
+export async function fetchPrices(fetchImpl = fetch) {
+  const rows = await Promise.all(MODELS.map(async (gpu) => {
+    try {
+      const r = await fetchImpl(`${BASE}?q=${encodeURIComponent(JSON.stringify(query(gpu)))}`, {
+        headers: { Accept: 'application/json', 'User-Agent': 'logicpacks-gpu-prices/1' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!r.ok) return null;
+      const d = await r.json();
+      return summarize(gpu, d.offers || []);
+    } catch {
+      return null;
+    }
+  }));
+  const models = rows.filter(Boolean);
+  const now = new Date();
+  return {
+    updated: Math.floor(now.getTime() / 1000),
+    updated_iso: now.toISOString().replace(/\.\d+Z$/, 'Z'),
+    source: 'Vast.ai public offers (community GPU providers)',
+    currency: 'USD',
+    filter: FILTER,
+    refresh_seconds: REFRESH_SECONDS,
+    complete: models.length === MODELS.length,
+    models,
+  };
+}

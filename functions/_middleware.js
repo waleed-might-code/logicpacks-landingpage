@@ -13,6 +13,8 @@ const TWINS = {
   '/spaces': '/spaces-list.md',
   '/docs': '/docs.md',
   '/deploy/terms': '/deploy/terms.md',
+  '/gpu': '/gpu.md',
+  '/gpu/terms': '/gpu/terms.md',
   '/docs/setup': '/setup.md',
   '/docs/spaces': '/spaces.md',
   '/docs/packs': '/pack-format.md',

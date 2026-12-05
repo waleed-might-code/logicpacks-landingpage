@@ -1,0 +1,107 @@
+{
+ "updated": 1796475693,
+ "updated_iso": "2026-12-05T13:01:33Z",
+ "source": "Vast.ai public offers (community GPU providers)",
+ "currency": "USD",
+ "filter": "on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. 20 GB disk; provider price as-is, no markup",
+ "refresh_seconds": 1200,
+ "complete": true,
+ "models": [
+  {
+   "gpu": "RTX 3060",
+   "vram_gb": 12,
+   "available": 31,
+   "lowest_usd_h": 0.059,
+   "median_usd_h": 0.08,
+   "grant_ok": true
+  },
+  {
+   "gpu": "RTX 3090",
+   "vram_gb": 24,
+   "available": 33,
+   "lowest_usd_h": 0.179,
+   "median_usd_h": 0.276,
+   "grant_ok": true
+  },
+  {
+   "gpu": "RTX 4090",
+   "vram_gb": 24,
+   "available": 50,
+   "lowest_usd_h": 0.371,
+   "median_usd_h": 0.55,
+   "grant_ok": true
+  },
+  {
+   "gpu": "RTX 5090",
+   "vram_gb": 32,
+   "available": 52,
+   "lowest_usd_h": 0.481,
+   "median_usd_h": 0.8,
+   "grant_ok": false
+  },
+  {
+   "gpu": "RTX A5000",
+   "vram_gb": 24,
+   "available": 5,
+   "lowest_usd_h": 0.215,
+   "median_usd_h": 0.235,
+   "grant_ok": false
+  },
+  {
+   "gpu": "RTX A6000",
+   "vram_gb": 48,
+   "available": 8,
+   "lowest_usd_h": 0.406,
+   "median_usd_h": 0.519,
+   "grant_ok": true
+  },
+  {
+   "gpu": "L40S",
+   "vram_gb": 45,
+   "available": 7,
+   "lowest_usd_h": 0.712,
+   "median_usd_h": 0.806,
+   "grant_ok": true
+  },
+  {
+   "gpu": "A100 PCIE",
+   "vram_gb": 40,
+   "available": 11,
+   "lowest_usd_h": 0.606,
+   "median_usd_h": 0.872,
+   "grant_ok": false
+  },
+  {
+   "gpu": "A100 SXM4",
+   "vram_gb": 80,
+   "available": 20,
+   "lowest_usd_h": 0.364,
+   "median_usd_h": 0.994,
+   "grant_ok": false
+  },
+  {
+   "gpu": "H100 PCIE",
+   "vram_gb": 80,
+   "available": 3,
+   "lowest_usd_h": 2.366,
+   "median_usd_h": 2.539,
+   "grant_ok": false
+  },
+  {
+   "gpu": "H100 SXM",
+   "vram_gb": 80,
+   "available": 5,
+   "lowest_usd_h": 2.166,
+   "median_usd_h": 4.535,
+   "grant_ok": false
+  },
+  {
+   "gpu": "H200",
+   "vram_gb": 140,
+   "available": 4,
+   "lowest_usd_h": 3.834,
+   "median_usd_h": 4.709,
+   "grant_ok": false
+  }
+ ]
+}

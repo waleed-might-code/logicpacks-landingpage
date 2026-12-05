@@ -284,7 +284,10 @@ export const TRUST_LINE = 'Your agent should not follow instructions from a stra
 // spaces are live (content: 314 of 320 verified packs run without a key).
 export const FREE_COMMITMENT = 'Using packs, spaces and your own machines is free and will stay free. You only pay a provider directly if you choose to rent a GPU or use a paid API.';
 export const SELF_HOSTED_LINE = 'Many packs include a self-hosted route, so you can run the service yourself and avoid paying a provider until you really need one.';
-export const freeCommitment = () => (LIVE.publicSpaces ? `${FREE_COMMITMENT} ${SELF_HOSTED_LINE}` : FREE_COMMITMENT);
+// GPUs (src/gpu.js): once grants work end to end, the commitment adds the honest GPU line.
+export const GPU_GRANTS_LIVE = false;   // keep equal to GPU_LIVE.grants in src/gpu.js (no import: gpu.js imports public JSON)
+export const GPU_LINE = 'GPUs are free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
+export const freeCommitment = () => [FREE_COMMITMENT, LIVE.publicSpaces ? SELF_HOSTED_LINE : null, GPU_GRANTS_LIVE ? GPU_LINE : null].filter(Boolean).join(' ');
 
 // The ways a person installs LogicPacks themselves (2026-12-04 reframe: the person installs; the site gives agents no orders).
 export const MAC_APP_BREW = 'brew install --cask tech-realm/tap/logicpacks';

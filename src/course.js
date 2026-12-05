@@ -1,3 +1,4 @@
+import { GPU_GRANTS_LIVE, GPU_LINE } from './release';
 // The mission (Waleed 2026-12-05) and the free course at /learn. One source for the pages, their markdown twins,
 // /about.md, /index.md and llms.txt.
 // Rules: the mission sits UNDER the product (the hero never changes for it). No region in the mission (Waleed
@@ -339,6 +340,7 @@ export const LESSONS = [
         '- **Agents:** Gemini CLI has a free tier with a Google account; GitHub Copilot has a free plan; OpenCode and Gemini CLI are open source.',
         '- **Local models:** tools like Ollama run open models on your own computer at no cost beyond your hardware.',
         '- **Hosting:** Vercel, Netlify and Cloudflare Pages have free plans (lesson 10).',
+        ...(GPU_GRANTS_LIVE ? [`- **GPUs:** ${GPU_LINE} Live hourly prices: [logicpacks.io/gpu](/gpu).`] : []),
       ]],
       ['Students', [
         'The GitHub Student Developer Pack ([education.github.com/pack](https://education.github.com/pack)) gives verified students free access to GitHub Copilot and offers from other developer tools. Check the current list there.',
@@ -356,7 +358,7 @@ export const LESSONS = [
       cmds: ['ollama run llama3.2'],
       after: 'Then open your provider dashboards and set a spending limit today, before you need it.',
     },
-    more: [['LogicPacks pricing', '/pricing']],
+    more: [['LogicPacks pricing', '/pricing'], ...(GPU_GRANTS_LIVE ? [['GPU prices and grants', '/gpu']] : [])],
   },
 ];
 

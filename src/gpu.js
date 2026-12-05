@@ -1,0 +1,94 @@
+// /gpu: live GPU prices, the three honest ways to get a GPU, the grant form and the GPU terms.
+// Waleed 2026-12-05: community-served GPUs, prices from Vast shown hourly; grants (up to about 1 hour) for selected people,
+// reviewed in under 24 hours as a target; pay your provider directly with your own account; or no GPU (Deploy).
+// Truth rules: no "free GPUs for everyone", no markup claims, no paid "we bill you" option (payments are a separate project).
+import snapshot from '../public/gpu-prices.json';
+import { GPU_GRANTS_LIVE } from './release';
+
+export const PRICES_SNAPSHOT = snapshot;
+export const PRICES_URL = '/api/gpu-prices';
+export const GPU_API = 'https://deploy.logicpacks.io/v1/gpu';
+
+// What is verified live. Flip each only after it works end to end from production URLs.
+//   prices: the edge price feed (no account, no key)
+//   grants: the web form + status page against deploy.logicpacks.io (deployd gpu.py on the node)
+//   cli:    `logicpacks gpu ...` is in the released logicpacks on PyPI
+//   deploy: /deploy is live (link it then)
+export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: false, deploy: false };
+
+export const CREDIT_UNIT = '1 GPU credit = $0.01 of provider cost';
+export const DEFAULT_CREDITS = 60;
+export const GRANT_GPUS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
+export const MAX_USD_H = 0.8;
+export const IMAGES = [
+  ['pytorch', 'PyTorch 2.5.1, CUDA 12.4, cuDNN 9'],
+  ['cuda', 'CUDA 12.4 + cuDNN runtime, Ubuntu 22.04'],
+  ['comfyui', 'ComfyUI on PyTorch (UI over an SSH tunnel)'],
+  ['ollama', 'Ollama on CUDA (API over an SSH tunnel)'],
+];
+
+export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
+
+export const GPU_PAGE = {
+  title: 'GPUs for builders',
+  lead: 'Rent a community GPU by the hour from your own provider account, or apply for a GPU grant for your idea. We sponsor grants through our partners for selected people.',
+  sourceLine: 'Prices from community GPU providers (Vast.ai)',
+  payLine: 'Pay your provider directly (bring your own account) or apply for a grant.',
+  noMarkup: 'These are the provider\'s own prices, shown as they are. We add nothing.',
+};
+
+export const WAYS = [
+  {
+    id: 'byo',
+    n: '01',
+    title: 'Bring your own provider account',
+    body: 'Rent on your own Vast.ai account. Your key stays in your local LogicPacks vault and is never sent to us. You set a spend cap and an hour limit, the box stops itself at the limit, and you pay Vast directly.',
+    cmds: ['logicpacks key add VAST_API_KEY --provider vast --hosts console.vast.ai', 'logicpacks machine config allow_rent true', 'logicpacks gpu launch --gpu 4090 --hours 1 --max-spend 1'],
+  },
+  {
+    id: 'grant',
+    n: '02',
+    title: 'Apply for a GPU grant',
+    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is about 1 hour of a mid-range GPU at today's prices). The GPU runs on our sponsor account through our server, uses credits per started minute, and stops at zero or at your time limit.`,
+    cmds: ['logicpacks gpu grant apply --idea "..." --github https://github.com/<you>', 'logicpacks gpu grant status', 'logicpacks gpu launch --grant <id> --gpu 3090 --hours 1'],
+  },
+  {
+    id: 'cpu',
+    n: '03',
+    title: 'No GPU needed',
+    body: 'Most web apps and APIs do not need a GPU. LogicPacks Deploy runs backends on bare-metal CPUs, free for students.',
+    cmds: [],
+  },
+];
+
+export const SAFETY = [
+  'Every box stops itself: an hour limit on your own account, and on grants a per-minute credit meter plus a hard time limit enforced by our server and by a guard on the box.',
+  `Images come from an allowlist (${IMAGES.map(([k]) => k).join(', ')}). No custom images on grant GPUs.`,
+  'No crypto mining. Known miners are blocked; a box that starts one is ended at once and the grant is withdrawn.',
+  'You bring your own SSH key. We never see your private key.',
+  'Our provider key never leaves our server. Grant launches go through our server, which holds it as an infrastructure secret; it is never sent to you or to the box.',
+  'Grant GPUs log usage: who launched, which GPU, price, start, end and credits used. Nothing inside your box is read.',
+  'Daily caps: the total grant spend per day has a hard ceiling. When it is reached, new launches wait until 00:00 UTC.',
+  'We do not email or message applicants. Your status is on the status page and in the CLI.',
+];
+
+export const GPU_TERMS = [
+  'GPU grants are for building: learning, research, open-source and products you are making. They are sponsored through our partners and given to selected people at our discretion.',
+  'Not allowed on any GPU we provide: crypto mining or any proof-of-work, password or hash cracking, attacks on other systems, scanning, spam, content that is illegal where you or the provider are, or content that sexualises minors.',
+  'A box that breaks these terms is ended at once, its grant is withdrawn and the account can be suspended. Credits have no cash value and cannot be bought, sold or moved.',
+  'Boxes are temporary. Anything on a box is deleted when it stops. Copy your results off before your time or credits run out.',
+  'We log usage of grant GPUs (account, GPU, price, start, end, credits). We do not read what is inside your box.',
+  'GPUs come from community providers (Vast.ai hosts). Availability and speed vary; we promise no uptime. If a box fails to start, nothing is billed.',
+  'With your own provider account, you are the provider\'s customer: their terms and prices apply, and you pay them directly. Your key stays on your machine.',
+  'We aim to review grant applications within 24 hours. That is a target, not a guarantee.',
+];
+
+export const FAQ = [
+  ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
+  ['What is a GPU credit?', `${CREDIT_UNIT}. A box at $0.30 an hour uses 0.5 credits per minute. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
+  ['Can I pay LogicPacks for GPU time?', 'Not now. Pay your provider directly with your own account, or apply for a grant.'],
+  ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, on offers up to $${MAX_USD_H.toFixed(2)} an hour from verified hosts with reliability of at least 98%.`],
+];
+
+export const fmtUsd = (x) => (x == null ? '-' : `$${Number(x).toFixed(2)}`);
+export const minutesFor = (credits, usdH) => (usdH ? Math.floor(credits / ((usdH * 100) / 60)) : 0);

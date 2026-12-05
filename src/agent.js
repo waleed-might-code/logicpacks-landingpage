@@ -9,6 +9,7 @@ import { whyMarkdown } from './why';
 import { compareMarkdown } from './compare';
 
 import * as spacesMd from './spacesMd';
+import { GPU_GRANTS_LIVE, GPU_LINE } from './release';
 import { DOCS, LIVE } from './release';
 import { BUNDLE_LINE, COURSE, LESSONS, MISSION, lessonPath } from './course';
 import { BUILD, FOCUS, goalPath } from './build';
@@ -67,6 +68,8 @@ export const PAGES = [
   { path: '/status', md: '/status.md', title: 'Status', og: 'docs', summary: 'Live checks of the registry, the remote MCP connector, release downloads and PyPI.', description: 'LogicPacks status: live checks of the registry, the remote MCP connector, release downloads and the PyPI package.' },
   { path: '/trust', md: '/trust.md', title: 'Why trust it', og: 'trust', summary: 'TechRealm takes responsibility: verified listing, signed packs and releases, permissions, a public setup file, disclosure and revocation. What is true today.', description: 'Why trust LogicPacks: only packs verified by LogicPacks are listed, signed packs and releases, permissions your agent asks about first, a public setup file, disclosure and revocation.' },
   { path: '/deploy/terms', md: '/deploy/terms.md', title: 'Terms for deploy', og: 'docs', noindex: true, summary: 'The terms for LogicPacks Deploy: what is not allowed, suspension, your data, what we store, the waitlist and early access.', description: 'Terms for LogicPacks Deploy: acceptable use, suspension, your responsibility for your app and data, what we store, the waitlist and early access.' },
+  { path: '/gpu', md: '/gpu.md', title: 'GPUs for builders', og: 'pricing', noindex: true, summary: 'Live hourly GPU prices from community GPU providers (Vast.ai), and three ways to get a GPU: your own provider account, a GPU grant (up to 1 hour), or no GPU. JSON at /gpu.json.', description: 'Live hourly GPU prices from community GPU providers (Vast.ai). Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.' },
+  { path: '/gpu/terms', md: '/gpu/terms.md', title: 'Terms for GPUs', og: 'docs', noindex: true, summary: 'Acceptable use for GPUs we provide (no mining), temporary boxes, usage logs, review target.', description: 'Terms for LogicPacks GPU grants and launches: acceptable use, no mining, temporary boxes, usage logs, community providers.' },
   { path: '/pricing', md: '/pricing.md', title: 'Pricing', og: 'pricing', summary: 'Self-host: free, on your machine. Enterprise: talk to us.', description: 'LogicPacks is free to access: no subscription, no credits, no sign-up. Packs run on your own machines; rented GPUs are optional at the provider price.' },
   { path: '/download', md: '/download.md', title: 'Download the workspace app (earlier product)', noindex: true, summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
   { path: '/privacy', md: '/privacy.md', title: 'Privacy', summary: 'What we store, what we never store, the cloud sandbox and deletion.', description: 'LogicPacks by TechRealm privacy policy: what we store, what we never store, the cloud sandbox and deletion. Operated by Al Jash Trading, Abu Dhabi.' },
@@ -314,7 +317,7 @@ export const FAQ = [
   ['How do I use LogicPacks?', `Tell the agent you already use "use logicpacks.io to <task>". It reads ${SITE_URL}/setup.md, installs the small lp CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`],
   ['Do I need an account, an API key or credits?', 'No. There is no registration, no LogicPacks API key, no credits and no subscription. An @handle is only needed to push, share or review packs.'],
   ['How is a pack different from a skill or an MCP server?', 'A skill gives an agent know-how, an MCP server gives it tools and compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.'],
-  ['What does it cost?', 'LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys at the provider price; rented GPUs are optional.'],
+  ['What does it cost?', `LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys at the provider price; rented GPUs are optional.${GPU_GRANTS_LIVE ? ` ${GPU_LINE}` : ''}`],
   ['Is LogicPacks a collaboration workspace?', 'No. LogicPacks is not a shared workspace or IDE for teams; that describes an earlier, separate product (the LogicPacks workspace app).'],
   ['Which agents does it work with?', 'Any agent that can run shell commands or speak MCP. Pack Mode is live in Claude Code, Codex and OpenCode, supported in Cursor and Gemini CLI, and a remote connector serves any MCP client: public tools need no account, private tools sign in with OAuth.'],
 ];

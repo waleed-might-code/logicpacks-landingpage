@@ -1,0 +1,268 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
+import {
+  CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
+  SAFETY, WAYS, fmtUsd, minutesFor,
+} from '../gpu';
+
+const browser = () => typeof window !== 'undefined' && typeof fetch !== 'undefined' && !navigator.userAgent.includes('jsdom');
+const fmtTime = (iso) => (iso ? iso.replace('T', ' ').replace(/:\d\dZ$/, ' UTC') : '-');
+
+export function usePrices() {
+  const [data, setData] = useState(PRICES_SNAPSHOT);
+  useEffect(() => {
+    if (!browser()) return undefined;
+    let alive = true;
+    fetch(PRICES_URL).then((r) => r.json()).then((d) => alive && d?.models?.some((m) => m.available) && setData(d)).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return data;
+}
+
+export function PriceTable({ data }) {
+  const rows = data?.models ?? [];
+  return (
+    <div>
+      <p data-testid="gpu-source" className="text-[14px] text-muted">
+        {GPU_PAGE.sourceLine}, updated <time dateTime={data?.updated_iso}>{fmtTime(data?.updated_iso)}</time>. {GPU_PAGE.noMarkup}
+      </p>
+      <div className="mt-6 overflow-x-auto">
+        <table data-testid="gpu-prices" data-md-table="" className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+          <thead>
+            <tr className={`${mono} text-[10px] text-faint`}>
+              <th className="border-b border-line py-3 pr-4 font-normal">GPU</th>
+              <th className="border-b border-line py-3 pr-4 font-normal">VRAM</th>
+              <th className="border-b border-line py-3 pr-4 text-right font-normal">Lowest / hour</th>
+              <th className="border-b border-line py-3 pr-4 text-right font-normal">Median / hour</th>
+              <th className="border-b border-line py-3 pr-4 text-right font-normal">Available</th>
+              <th className="border-b border-line py-3 font-normal">Grant</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.gpu} className="text-ink">
+                <td className="border-b border-line py-3 pr-4">{r.gpu}</td>
+                <td className="border-b border-line py-3 pr-4 text-muted">{r.vram_gb ? `${r.vram_gb} GB` : '-'}</td>
+                <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.lowest_usd_h) : '-'}</td>
+                <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.median_usd_h) : '-'}</td>
+                <td className="border-b border-line py-3 pr-4 text-right tabular-nums text-muted">{r.available || 'none now'}</td>
+                <td className="border-b border-line py-3 text-muted">{r.grant_ok ? 'Yes' : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-[12px] text-faint">{data?.filter}. Refreshed about every {Math.round((data?.refresh_seconds || 1200) / 60)} minutes. JSON: <a href="/gpu.json" className="underline decoration-line underline-offset-4 hover:text-muted">/gpu.json</a>.</p>
+    </div>
+  );
+}
+
+function GrantForm() {
+  const [state, setState] = useState({ busy: false, err: null, done: null });
+  if (!GPU_LIVE.grants) {
+    return <p data-testid="grant-form-soon" className="text-[14px] text-muted">The web form opens here once grant reviews start. The same application works from the CLI and MCP in the next logicpacks release.</p>;
+  }
+  const submit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setState({ busy: true, err: null, done: null });
+    try {
+      const r = await fetch(`${GPU_API}/grants`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')) }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+      setState({ busy: false, err: null, done: d });
+    } catch (err) {
+      setState({ busy: false, err: String(err.message || err), done: null });
+    }
+  };
+  if (state.done) {
+    const url = `/gpu/status?id=${state.done.id}`;
+    return (
+      <div data-testid="grant-done" className="rounded-2xl border border-line p-6">
+        <p className="text-[16px] text-ink">Application received. We aim to review within 24 hours.</p>
+        <p className="mt-3 text-[14px] text-muted">Keep this link: it is how you check your status and claim the grant. We do not email you.</p>
+        <p className="mt-3 break-all"><Link to={url} className="text-ink underline decoration-line underline-offset-4">{`logicpacks.io${url}`}</Link></p>
+      </div>
+    );
+  }
+  const field = 'mt-2 w-full rounded-xl border border-line bg-[#141413] px-4 py-3 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none';
+  return (
+    <form data-testid="grant-form" onSubmit={submit} className="space-y-5">
+      <label className="block text-[14px] text-muted">Your project idea (what you will build, and why a GPU)
+        <textarea name="idea" required minLength={30} maxLength={2000} rows={5} className={field} placeholder="A speech model for crop advice in Urdu, fine-tuned on open data..." />
+      </label>
+      <label className="block text-[14px] text-muted">GitHub link (your profile or the repo)
+        <input name="github" required type="url" pattern="https://github\.com/.+" className={field} placeholder="https://github.com/you/project" />
+      </label>
+      <div className="grid gap-5 sm:grid-cols-3">
+        <label className="block text-[14px] text-muted">GPU
+          <select name="gpu" className={field} defaultValue="any">
+            <option value="any">Any</option>
+            {GRANT_GPUS.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </label>
+        <label className="block text-[14px] text-muted">How long
+          <select name="minutes" className={field} defaultValue="60">
+            {[15, 30, 45, 60].map((m) => <option key={m} value={m}>{m === 60 ? '1 hour' : `${m} minutes`}</option>)}
+          </select>
+        </label>
+        <label className="block text-[14px] text-muted">UN SDG (optional)
+          <select name="sdg" className={field} defaultValue="">
+            <option value="">None</option>
+            {Array.from({ length: 17 }, (_, i) => <option key={i + 1} value={String(i + 1)}>{`Goal ${i + 1}`}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, link and a hash of your IP address.</p>
+      {state.err && <p role="alert" className="text-[14px] text-ink">Could not apply: {state.err}</p>}
+      <button type="submit" disabled={state.busy} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">
+        {state.busy ? 'Sending' : 'Apply for a GPU grant'}
+      </button>
+    </form>
+  );
+}
+
+export default function Gpu() {
+  const data = usePrices();
+  const mid = (data?.models ?? []).find((m) => m.gpu === 'RTX 4090' && m.median_usd_h);
+  return (
+    <LabShell>
+      <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
+        <Label>GPU</Label>
+        <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">{GPU_PAGE.title}</h1>
+        <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">{GPU_PAGE.lead}</p>
+        <p data-testid="gpu-pay-line" className="mt-4 max-w-[42rem] border-l border-muted pl-4 text-[16px] text-ink">{GPU_PAGE.payLine}</p>
+      </section>
+
+      <section id="prices" className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
+          <Label n="01">Hourly prices</Label>
+          <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">What a GPU costs right now</h2>
+          <div className="mt-8"><PriceTable data={data} /></div>
+        </div>
+      </section>
+
+      <section id="ways" className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
+          <Label n="02">Three ways</Label>
+          <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">Three ways to get a GPU</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {WAYS.map((w) => (
+              <div key={w.id} data-testid={`way-${w.id}`} className="flex flex-col rounded-2xl border border-line p-6">
+                <div className={`${mono} text-faint`}>{w.n}</div>
+                <h3 className="mt-3 text-[20px] text-ink">{w.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">{w.body}</p>
+                {w.id === 'grant' && mid && <p className="mt-3 text-[13px] text-faint">{`Today: ${DEFAULT_CREDITS} credits = about ${minutesFor(DEFAULT_CREDITS, mid.median_usd_h)} minutes on an RTX 4090 at the median price.`}</p>}
+                {w.id === 'cpu' && <p className="mt-3 text-[13px] text-faint">{GPU_LIVE.deploy ? <Link to="/deploy" className="underline decoration-line underline-offset-4 hover:text-muted">LogicPacks Deploy</Link> : 'LogicPacks Deploy arrives in the next logicpacks release.'}</p>}
+                {w.cmds.length > 0 && (
+                  <div className="mt-5 space-y-2">
+                    {w.cmds.map((c) => <Cmd key={c} text={c} />)}
+                    {!GPU_LIVE.cli && <p className="text-[12px] text-faint">The gpu commands ship in the next logicpacks release.</p>}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="apply" className="border-t border-line">
+        <div className="mx-auto grid max-w-site gap-10 px-4 py-16 sm:px-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Label n="03">Grant</Label>
+            <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">Apply for a GPU grant</h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-muted">Up to 1 hour by default. We aim to review within 24 hours. {CREDIT_UNIT}.</p>
+          </div>
+          <div className="md:col-span-8 md:pt-10"><GrantForm /></div>
+        </div>
+      </section>
+
+      <section id="safety" className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
+          <Label n="04">Safety</Label>
+          <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">How boxes stay safe and stop on time</h2>
+          <ul data-testid="gpu-safety" className="mt-8 grid max-w-[60rem] gap-3 text-[15px] leading-relaxed text-muted md:grid-cols-2">
+            {SAFETY.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
+          </ul>
+          <p className="mt-6 text-[14px] text-muted">Images: {IMAGES.map(([k, v]) => `${k} (${v})`).join('; ')}. Terms: <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-ink">GPU terms</Link>.</p>
+        </div>
+      </section>
+
+      <section id="questions" className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
+          <Label n="05">Questions</Label>
+          <dl className="mt-8 max-w-[48rem] divide-y divide-line border-y border-line">
+            {FAQ.map(([q, a]) => (
+              <div key={q} className="py-5">
+                <dt className="text-[16px] text-ink">{q}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-muted">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </LabShell>
+  );
+}
+
+export function GpuTerms() {
+  return (
+    <LabShell>
+      <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
+        <Label>GPU</Label>
+        <h1 style={serif} className="mt-8 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[64px]">Terms for GPUs</h1>
+        <ul data-testid="gpu-terms" className="mt-8 max-w-[44rem] space-y-3 text-[15px] leading-relaxed text-muted">
+          {GPU_TERMS.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
+        </ul>
+        <p className="mt-6 text-[13px] text-faint">These add to the general <a href="/terms" className="underline decoration-line underline-offset-4 hover:text-muted">terms</a>. Prices and the grant form: <Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-muted">/gpu</Link>.</p>
+      </section>
+    </LabShell>
+  );
+}
+
+export function GpuStatus() {
+  const [s, setS] = useState({ loading: true });
+  const id = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('id') : null;
+  useEffect(() => {
+    if (!browser() || !id) { setS({ loading: false }); return undefined; }
+    let alive = true;
+    const load = () => fetch(`${GPU_API}/grants/${encodeURIComponent(id)}`).then(async (r) => {
+      const d = await r.json();
+      if (alive) setS(r.ok ? { loading: false, g: d } : { loading: false, err: d.error || `HTTP ${r.status}` });
+    }).catch((e) => alive && setS({ loading: false, err: String(e) }));
+    load();
+    const t = setInterval(load, 60000);
+    return () => { alive = false; clearInterval(t); };
+  }, [id]);
+  const g = s.g;
+  return (
+    <LabShell>
+      <section className="mx-auto max-w-site px-4 pb-24 pt-32 sm:px-8 md:pt-40">
+        <Label>GPU grant</Label>
+        <h1 style={serif} className="mt-8 text-[44px] leading-none text-ink sm:text-[64px]">
+          {g ? { pending: 'Under review.', approved: 'Approved.', rejected: 'Not this time.' }[g.status] || g.status : 'Grant status.'}
+        </h1>
+        <div data-testid="grant-status" className="mt-8 max-w-[44rem] space-y-3 text-[15px] leading-relaxed text-muted">
+          {!id && <p>Open the status link you got when you applied (it ends in ?id=gg_...), or run <code className="text-ink">logicpacks gpu grant status</code>.</p>}
+          {s.loading && id && <p>Checking.</p>}
+          {s.err && <p>{s.err}</p>}
+          {g && (
+            <>
+              {g.status === 'pending' && <p>We aim to review within 24 hours. This page checks again every minute. We do not email you.</p>}
+              {g.status === 'approved' && <p>{`${g.credits} GPU credits (${CREDIT_UNIT}).`}{g.balance != null ? ` Balance now: ${g.balance} credits.` : ''}</p>}
+              {g.note && <p>Note from the reviewer: {g.note}</p>}
+              {g.next && <Cmd text={g.next.replace(/^(claim it|launch): /, '').replace(/ \(.*\)$/, '')} />}
+              <p className="text-[13px] text-faint">{`Grant ${g.id} · asked for ${g.minutes} min on ${g.gpu === 'any' ? 'any GPU' : g.gpu} · applied ${new Date(g.created * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`}</p>
+            </>
+          )}
+        </div>
+        <p className="mt-10 text-[13px] text-faint"><Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-muted">GPU prices and grants</Link></p>
+      </section>
+    </LabShell>
+  );
+}

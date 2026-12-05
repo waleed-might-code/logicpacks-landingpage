@@ -8,6 +8,7 @@ import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
+import { gpuLlmsSection } from './gpuMd';
 import { FULL, PACKS } from './packsData';
 // Agent-readable pages for LogicPacks Spaces 1.0: /index.md brief, /about.md, /why.md,
 // /compare.md, /safety.md and /llms.txt. Every statement about a release part reads its
@@ -415,7 +416,7 @@ ${FOCUS.map((g) => `- [Goal ${g.n}: ${g.name}](${goalPath(g)}.md): ${g.ideas.map
 
 ${BOARD.lead} ${BOARD.rankLine} Live: [/leaderboard.md](/leaderboard.md), [/leaderboard.json](/leaderboard.json). ${PUSH_LIVE ? 'Push your own totals with `logicpacks stats push` (preview first) or the `push_stats` MCP tool.' : PUSH_NOT_YET}
 
-## Documentation
+${gpuLlmsSection()}## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 - [Public spaces](/spaces.json): approved public spaces by category (JSON). Human page: [/spaces](/spaces).
@@ -429,7 +430,7 @@ ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 
 ## Pages
 
-${pages.filter((p) => !p.path?.startsWith('/deploy') && !/^\/(learn|build|install)\//.test(p.path || '')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${pages.filter((p) => !p.path?.startsWith('/deploy') && !/^\/(learn|build|install)\//.test(p.path || '') && !p.path?.startsWith('/gpu')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## Workspace app (earlier product)
 

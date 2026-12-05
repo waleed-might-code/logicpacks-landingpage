@@ -38,6 +38,18 @@ try {
     replacement: (_c, node) => `\n\n${agent.AGENT_PROMPT_INTRO}\n\n\`\`\`text\n${node.querySelector('code').textContent}\n\`\`\`\n\n`,
   });
   // Course commands (/learn/<slug>): a fenced shell block, without the "$" prompt and the Copy button.
+  // Tables marked data-md-table become GitHub-style markdown tables in the twin.
+  td.addRule('md-table', {
+    filter: (node) => node.nodeName === 'TABLE' && node.getAttribute && node.getAttribute('data-md-table') != null,
+    replacement: (_c, node) => {
+      const kids = (el) => Array.from(el.childNodes || []).filter((c) => c.nodeType === 1);
+      const walk = (el, out = []) => { for (const c of kids(el)) { if (c.nodeName === 'TR') out.push(c); else walk(c, out); } return out; };
+      const rows = walk(node).map((tr) => kids(tr).filter((c) => c.nodeName === 'TH' || c.nodeName === 'TD').map((c) => c.textContent.trim().replace(/\|/g, '\\|')));
+      if (!rows.length) return '';
+      const head = `| ${rows[0].join(' | ')} |\n| ${rows[0].map(() => '---').join(' | ')} |`;
+      return `\n\n${head}\n${rows.slice(1).map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n`;
+    },
+  });
   td.addRule('course-cmd', {
     filter: (node) => node.getAttribute && node.getAttribute('data-cmd') != null,
     replacement: (_c, node) => `\n\n\`\`\`sh\n${node.getAttribute('data-cmd')}\n\`\`\`\n\n`,
