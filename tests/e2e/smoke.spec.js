@@ -118,7 +118,7 @@ test.describe('LogicPacks landing: smoke', () => {
     ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
-    ['/pricing', '/pricing.md', 'Free to access.'],
+    ['/pricing', '/pricing.md', 'Self-host free. Managed for $2.'],
     ['/protocol', '/protocol.md', 'Pack Protocol'],
   ]) {
     test(`${path} reads without JavaScript and has a markdown twin`, async ({ request, browser }) => {
