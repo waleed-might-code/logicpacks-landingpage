@@ -1,28 +1,93 @@
 {
   "lessons": {
-    "ai-coding-agents": {
-      "figures": [
-        {
-          "after": 0,
-          "kind": "svg",
-          "src": "fig-loop.svg",
-          "width": 800,
-          "height": 500,
-          "alt": "Diagram: a coding agent works in a loop. Read the files, make a plan, edit, run the app or the tests, check the result, then repeat until the task is done.",
-          "caption": "The loop every coding agent runs: read, plan, edit, run, check, and again until the task is done."
-        }
-      ]
-    },
     "ade-vs-ide": {
+      "video": {
+        "title": "What is an ADE, and how is it different from an IDE?",
+        "duration": 96.63,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 3777849,
+        "transcript": [
+          "An IDE is where you write code. An ADE is where you hand tasks to agents, and review what they did.",
+          "An integrated development environment, like VS Code, JetBrains or Xcode, puts an editor, a terminal, a debugger and git in one window. It assumes a person types every line.",
+          "An agentic development environment assumes agents do most of the typing. The centre of the screen is the task list and the changes, the diffs, not the file you are editing.",
+          "Run several agents at once, each on its own copy of the code: a git branch or a worktree. That way they do not collide. Then review each change before it lands. Approve it, ask for fixes, or throw it away.",
+          "Here it is with plain git. One command gives the agent its own copy, on a new branch. The agent does one small task there. It shows the edit, and asks first. We approve, and it runs the tests. Then you read the diff against main, and decide: keep it, or throw it away.",
+          "LogicPacks is not an ADE or an IDE. It works with whichever one you use. The label matters less than the habit. One task. One agent. One isolated copy. One review. Try it: give an agent its own worktree and one small task, then review the diff."
+        ]
+      },
       "figures": [
         {
-          "after": 1,
           "kind": "svg",
           "src": "fig-copies.svg",
+          "after": 1,
           "width": 800,
           "height": 470,
           "alt": "Diagram: three agents each work on their own branch off main (agent/login, agent/dark-mode, agent/tests). One change is approved and merged into main, one is sent back for fixes, one is discarded.",
           "caption": "Each agent gets its own copy (a git branch or worktree). You review each change: approve, ask for fixes, or discard."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-worktree.mp4",
+          "webm": "fig-worktree.webm",
+          "poster": "fig-worktree.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 25.39,
+          "alt": "Screen recording of a real terminal session: git worktree add creates a separate copy on a new branch, Claude Code adds one endpoint there and asks before editing, then git diff main shows the single added line for review.",
+          "caption": "A real session (waiting sped up): a worktree for the agent, one small task, then the diff against main to review."
+        }
+      ]
+    },
+    "ai-coding-agents": {
+      "video": {
+        "title": "What is an AI coding agent?",
+        "duration": 107.36,
+        "width": 1280,
+        "height": 720,
+        "poster": "poster.webp",
+        "card": "card.webp",
+        "webm": "lesson.webm",
+        "mp4": "lesson.mp4",
+        "vtt": "lesson.vtt",
+        "bytes": 4436054,
+        "transcript": [
+          "A chat assistant answers. A coding agent acts. In a chat app, you paste code in and copy answers out. You do the work in between.",
+          "A coding agent works inside your project folder. You give it a task in plain words, and it does the work itself. Claude Code, Codex, Cursor, Gemini CLI and others differ in price and style. The idea is the same.",
+          "It works in a loop. Read the files. Make a plan. Edit. Run the app or the tests. Look at the result. Then fix, and repeat, until the job is done.",
+          "Here is a real one. We ask Claude Code to explain a small project, without changing any files. It searches the folder and reads four files by itself. Then it answers: what the project does, and how to run it.",
+          "Now a task that changes code: add a health check. Before it edits a file, it stops and asks. A good agent asks before anything risky, so you stay in charge. Then it runs the tests, and checks its own work.",
+          "Agents are good at boilerplate, reading unfamiliar code, wiring up an API from its docs, and writing tests. They are bad at knowing what you actually want, remembering last week's decisions, and noticing when \"it runs\" is not the same as \"it is right\".",
+          "So: a chat assistant answers. A coding agent acts. And you check the work. Try it. Install one agent, and ask it to explain a project without changing any files."
+        ]
+      },
+      "figures": [
+        {
+          "kind": "svg",
+          "src": "fig-loop.svg",
+          "after": 0,
+          "width": 800,
+          "height": 500,
+          "alt": "Diagram: a coding agent works in a loop. Read the files, make a plan, edit, run the app or the tests, check the result, then repeat until the task is done.",
+          "caption": "The loop every coding agent runs: read, plan, edit, run, check, and again until the task is done."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-real.mp4",
+          "webm": "fig-real.webm",
+          "poster": "fig-real.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 16.27,
+          "alt": "Screen recording of a real terminal session: Claude Code is asked to explain a small project without changing any files. It searches the folder, reads four files, then answers with what the project does and how to run it.",
+          "caption": "A real session (Claude Code, waiting sped up): asked to explain a project, the agent reads the files itself, then answers."
         }
       ]
     }

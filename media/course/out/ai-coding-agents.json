@@ -1,0 +1,46 @@
+{
+  "slug": "ai-coding-agents",
+  "file": "lesson",
+  "title": "What is an AI coding agent?",
+  "duration": 107.36,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "A chat assistant answers. A coding agent acts. In a chat app, you paste code in and copy answers out. You do the work in between.",
+    "A coding agent works inside your project folder. You give it a task in plain words, and it does the work itself. Claude Code, Codex, Cursor, Gemini CLI and others differ in price and style. The idea is the same.",
+    "It works in a loop. Read the files. Make a plan. Edit. Run the app or the tests. Look at the result. Then fix, and repeat, until the job is done.",
+    "Here is a real one. We ask Claude Code to explain a small project, without changing any files. It searches the folder and reads four files by itself. Then it answers: what the project does, and how to run it.",
+    "Now a task that changes code: add a health check. Before it edits a file, it stops and asks. A good agent asks before anything risky, so you stay in charge. Then it runs the tests, and checks its own work.",
+    "Agents are good at boilerplate, reading unfamiliar code, wiring up an API from its docs, and writing tests. They are bad at knowing what you actually want, remembering last week's decisions, and noticing when \"it runs\" is not the same as \"it is right\".",
+    "So: a chat assistant answers. A coding agent acts. And you check the work. Try it. Install one agent, and ask it to explain a project without changing any files."
+  ],
+  "files": {
+    "card.webp": 8260,
+    "fig-real.mp4": 262995,
+    "fig-real.webm": 282273,
+    "fig-real.webp": 31348,
+    "lesson.mp4": 4436054,
+    "lesson.vtt": 3016,
+    "lesson.webm": 2756357,
+    "poster.webp": 18294
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-real.mp4",
+      "webm": "fig-real.webm",
+      "poster": "fig-real.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 16.27,
+      "alt": "Screen recording of a real terminal session: Claude Code is asked to explain a small project without changing any files. It searches the folder, reads four files, then answers with what the project does and how to run it.",
+      "caption": "A real session (Claude Code, waiting sped up): asked to explain a project, the agent reads the files itself, then answers."
+    }
+  ],
+  "recordings": [
+    "explain",
+    "ask"
+  ],
+  "built": "2026-12-05"
+}

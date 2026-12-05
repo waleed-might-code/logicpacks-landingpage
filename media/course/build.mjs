@@ -57,6 +57,7 @@ for (const sc of spec.scenes) {
   let t = sc.lead ?? LEAD;
   sc.T = [];
   for (const l of lines.filter((x) => x.scene === sc.id)) {
+    t = Math.max(t, sc.at?.[l.i] ?? 0); // `at`: earliest start per line, to sit a line on a moment of a recording
     l.local = t; sc.T.push(r2(t)); t += l.dur + (sc.gap ?? GAP);
   }
   sc.D = r2(Math.max(t - (sc.gap ?? GAP) + (sc.tail ?? TAIL), sc.min || 0));
@@ -261,20 +262,21 @@ if (!flag('--only-encode')) {
 // ---------- 8. encode for the web: 720p WebM (VP9) + MP4 (H.264), poster, card ----------
 const name = spec.file || 'lesson';
 const o = (f) => path.join(outDir, f);
+const size = (f) => fs.statSync(o(f)).size;
+const webp = (src, at, w, h, q, out) => { const png = out + '.png'; sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(at), '-i', src, '-frames:v', '1', '-vf', `scale=${w}:${h}:flags=lanczos`, png]); sh('cwebp', ['-quiet', '-q', String(q), png, '-o', out]); fs.rmSync(png); };
 sh('ffmpeg', ['-v', 'error', '-y', '-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', '90', '-c:a', 'aac', '-b:a', '64k', '-ac', '1', '-movflags', '+faststart', o(`${name}.mp4`)]);
 sh('ffmpeg', ['-v', 'error', '-y', '-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2', '-g', '90', '-c:a', 'libopus', '-b:a', '40k', '-ac', '1', o(`${name}.webm`)]);
 const pAt = spec.posterAt ?? 2.5;
-sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(pAt), '-i', master, '-frames:v', '1', '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libwebp', '-quality', '78', o(`${name === 'lesson' ? 'poster' : name + '-poster'}.webp`)]);
-sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(pAt), '-i', master, '-frames:v', '1', '-vf', 'scale=640:360:flags=lanczos', '-c:v', 'libwebp', '-quality', '72', o(`${name === 'lesson' ? 'card' : name + '-card'}.webp`)]);
+webp(master, pAt, 1280, 720, 78, o(`${name === 'lesson' ? 'poster' : name + '-poster'}.webp`));
+webp(master, pAt, 640, 360, 72, o(`${name === 'lesson' ? 'card' : name + '-card'}.webp`));
 fs.writeFileSync(o(`${name}.vtt`), vtt);
-const size = (f) => fs.statSync(o(f)).size;
 // Inline looping clips cut from the same real recordings (silent, 960x540): spec.figClips = [{ name, clip, after, alt, caption }].
 const figClips = [];
 for (const fc of spec.figClips || []) {
   const src = path.join(proj, 'assets/rec', `${fc.clip}.mp4`);
   sh('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p', '-g', '60', '-movflags', '+faststart', o(`${fc.name}.mp4`)]);
   sh('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:540:flags=lanczos', '-an', '-c:v', 'libvpx-vp9', '-crf', '42', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2', '-g', '60', o(`${fc.name}.webm`)]);
-  sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(fc.posterAt ?? clipDur[fc.clip] - 0.2), '-i', src, '-frames:v', '1', '-vf', 'scale=960:540:flags=lanczos', '-c:v', 'libwebp', '-quality', '75', o(`${fc.name}.webp`)]);
+  webp(src, fc.posterAt ?? clipDur[fc.clip] - 0.2, 960, 540, 75, o(`${fc.name}.webp`));
   figClips.push({ after: fc.after, kind: 'clip', mp4: `${fc.name}.mp4`, webm: `${fc.name}.webm`, poster: `${fc.name}.webp`, width: 960, height: 540, seconds: clipDur[fc.clip], alt: fc.alt, caption: fc.caption });
 }
 const meta = {

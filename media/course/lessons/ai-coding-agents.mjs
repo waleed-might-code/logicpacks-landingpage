@@ -13,9 +13,10 @@ export default ({ C, sprite }) => {
   return {
     slug: 'ai-coding-agents', title: 'What is an AI coding agent?', kicker, posterAt: 4.2,
     clips: {
-      explain: { src: 'rec/a-explain.mp4', cuts: [[8.7, 13.0, 1], [13.0, 39.4, 5.5], [39.4, 46, 1]] },
-      ask: { src: 'rec/b-worktree.mp4', cuts: [[13.9, 18.2, 1.3], [18.2, 23.7, 2], [23.7, 29.2, 1], [52.9, 58.5, 1]] },
+      explain: { src: 'rec/a-explain.mp4', cuts: [[8.6, 13.4, 1], [13.4, 19.2, 1.1], [19.2, 25.4, 1]] },
+      ask: { src: 'rec/b-worktree.mp4', cuts: [[14.6, 18.3, 1.2], [18.3, 22.9, 1.5], [22.9, 28.6, 1], [52.9, 58.9, 1]] },
     },
+    figClips: [{ name: 'fig-real', clip: 'explain', after: 'try', alt: 'Screen recording of a real terminal session: Claude Code is asked to explain a small project without changing any files. It searches the folder, reads four files, then answers with what the project does and how to run it.', caption: 'A real session (Claude Code, waiting sped up): asked to explain a project, the agent reads the files itself, then answers.' }],
     scenes: [
       {
         id: 's1', label: '01 / 07',
@@ -94,7 +95,7 @@ bg('.c4',T[6]+0.3,'${C.raised}'); color('.c4',T[6]+0.3,'${C.text}');
 tl.to(q('.donew'),{opacity:1,duration:0.3},t); bump('.mid',t);`,
       },
       {
-        id: 's4', label: '04 / 07', tail: 1.6,
+        id: 's4', label: '04 / 07', tail: 2.6,
         vo: ['Here is a real one. We ask Claude Code to explain a small project, without changing any files.', 'It searches the folder and reads four files by itself.', 'Then it answers: what the project does, and how to run it.'],
         html: `
 <div class="win w" style="left:240px;top:150px;width:1440px;height:742px"><div class="bar"><b>REC</b> &nbsp;real session · Claude Code in a terminal · waiting sped up</div>
@@ -102,7 +103,7 @@ tl.to(q('.donew'),{opacity:1,duration:0.3},t); bump('.mid',t);`,
         js: `inn('.w',0.05,{y:20});`,
       },
       {
-        id: 's5', label: '05 / 07', min: 18.4,
+        id: 's5', label: '05 / 07', min: 19.1,
         vo: ['Now a task that changes code: add a health check.', 'Before it edits a file, it stops and asks. A good agent asks before anything risky, so you stay in charge.', 'Then it runs the tests, and checks its own work.'],
         html: `
 <div class="win w" style="left:240px;top:150px;width:1440px;height:742px"><div class="bar"><b>REC</b> &nbsp;real session · it asks before it edits</div>
@@ -122,8 +123,8 @@ tl.to(q('.donew'),{opacity:1,duration:0.3},t); bump('.mid',t);`,
   ${bad.map((t, i) => `<div class="abs bi b${i} t34" style="left:60px;top:${170 + i * 100}px;display:flex;gap:24px;align-items:center">${sprite('cross', 5)}<span>${t}</span></div>`).join('')}
 </div>`,
         js: `
-inn('.g',T[0],{}); [0.9,1.9,3.3,5.6].forEach((o,i)=>inn('.g'+i,T[0]+o,{y:0,x:-20}));
-inn('.b',T[1],{}); [0.9,3.0,5.2].forEach((o,i)=>inn('.b'+i,T[1]+o,{y:0,x:-20}));`,
+inn('.g',T[0],{}); [1.4,2.8,4.6,7.0].forEach((o,i)=>inn('.g'+i,T[0]+o,{y:0,x:-20}));
+inn('.b',T[1],{}); [1.1,3.0,5.5].forEach((o,i)=>inn('.b'+i,T[1]+o,{y:0,x:-20}));`,
       },
       {
         id: 's7', label: '07 / 07',

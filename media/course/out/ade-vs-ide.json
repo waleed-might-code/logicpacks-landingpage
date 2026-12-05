@@ -1,0 +1,44 @@
+{
+  "slug": "ade-vs-ide",
+  "file": "lesson",
+  "title": "What is an ADE, and how is it different from an IDE?",
+  "duration": 96.63,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "An IDE is where you write code. An ADE is where you hand tasks to agents, and review what they did.",
+    "An integrated development environment, like VS Code, JetBrains or Xcode, puts an editor, a terminal, a debugger and git in one window. It assumes a person types every line.",
+    "An agentic development environment assumes agents do most of the typing. The centre of the screen is the task list and the changes, the diffs, not the file you are editing.",
+    "Run several agents at once, each on its own copy of the code: a git branch or a worktree. That way they do not collide. Then review each change before it lands. Approve it, ask for fixes, or throw it away.",
+    "Here it is with plain git. One command gives the agent its own copy, on a new branch. The agent does one small task there. It shows the edit, and asks first. We approve, and it runs the tests. Then you read the diff against main, and decide: keep it, or throw it away.",
+    "LogicPacks is not an ADE or an IDE. It works with whichever one you use. The label matters less than the habit. One task. One agent. One isolated copy. One review. Try it: give an agent its own worktree and one small task, then review the diff."
+  ],
+  "files": {
+    "card.webp": 8572,
+    "fig-worktree.mp4": 492142,
+    "fig-worktree.webm": 497090,
+    "fig-worktree.webp": 35818,
+    "lesson.mp4": 3777849,
+    "lesson.vtt": 2456,
+    "lesson.webm": 2314864,
+    "poster.webp": 17746
+  },
+  "figClips": [
+    {
+      "after": "try",
+      "kind": "clip",
+      "mp4": "fig-worktree.mp4",
+      "webm": "fig-worktree.webm",
+      "poster": "fig-worktree.webp",
+      "width": 960,
+      "height": 540,
+      "seconds": 25.39,
+      "alt": "Screen recording of a real terminal session: git worktree add creates a separate copy on a new branch, Claude Code adds one endpoint there and asks before editing, then git diff main shows the single added line for review.",
+      "caption": "A real session (waiting sped up): a worktree for the agent, one small task, then the diff against main to review."
+    }
+  ],
+  "recordings": [
+    "wt"
+  ],
+  "built": "2026-12-05"
+}

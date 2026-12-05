@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.900
+An IDE is where you write code.
+
+2
+00:00:03.070 --> 00:00:05.160
+An ADE is where you hand tasks
+
+3
+00:00:05.160 --> 00:00:07.810
+to agents, and review what they did.
+
+4
+00:00:08.660 --> 00:00:11.640
+An integrated development environment,
+
+5
+00:00:11.640 --> 00:00:14.230
+like VS Code, JetBrains or Xcode,
+
+6
+00:00:14.230 --> 00:00:16.350
+puts an editor, a terminal,
+
+7
+00:00:16.350 --> 00:00:19.090
+a debugger and git in one window.
+
+8
+00:00:19.260 --> 00:00:21.990
+It assumes a person types every line.
+
+9
+00:00:22.840 --> 00:00:25.810
+An agentic development environment assumes
+
+10
+00:00:25.810 --> 00:00:28.000
+agents do most of the typing.
+
+11
+00:00:28.170 --> 00:00:30.170
+The centre of the screen is the
+
+12
+00:00:30.170 --> 00:00:31.850
+task list and the changes,
+
+13
+00:00:31.850 --> 00:00:34.570
+the diffs, not the file you are editing.
+
+14
+00:00:35.420 --> 00:00:37.340
+Run several agents at once,
+
+15
+00:00:37.340 --> 00:00:39.260
+each on its own copy of the
+
+16
+00:00:39.260 --> 00:00:41.610
+code: a git branch or a worktree.
+
+17
+00:00:41.610 --> 00:00:43.830
+That way they do not collide.
+
+18
+00:00:44.000 --> 00:00:46.780
+Then review each change before it lands.
+
+19
+00:00:46.780 --> 00:00:48.590
+Approve it, ask for fixes,
+
+20
+00:00:48.590 --> 00:00:49.930
+or throw it away.
+
+21
+00:00:50.780 --> 00:00:52.570
+Here it is with plain git.
+
+22
+00:00:52.570 --> 00:00:54.980
+One command gives the agent its own
+
+23
+00:00:54.980 --> 00:00:56.650
+copy, on a new branch.
+
+24
+00:00:56.820 --> 00:00:59.250
+The agent does one small task there.
+
+25
+00:00:59.250 --> 00:01:01.700
+It shows the edit, and asks first.
+
+26
+00:01:02.930 --> 00:01:05.280
+We approve, and it runs the tests.
+
+27
+00:01:08.230 --> 00:01:10.410
+Then you read the diff against main,
+
+28
+00:01:10.410 --> 00:01:12.860
+and decide: keep it, or throw it away.
+
+29
+00:01:17.480 --> 00:01:20.480
+LogicPacks is not an ADE or an IDE.
+
+30
+00:01:20.480 --> 00:01:23.710
+It works with whichever one you use.
+
+31
+00:01:23.880 --> 00:01:26.890
+The label matters less than the habit.
+
+32
+00:01:26.890 --> 00:01:27.600
+One task.
+
+33
+00:01:27.600 --> 00:01:28.390
+One agent.
+
+34
+00:01:28.390 --> 00:01:29.810
+One isolated copy.
+
+35
+00:01:29.810 --> 00:01:30.840
+One review.
+
+36
+00:01:31.010 --> 00:01:32.890
+Try it: give an agent its own
+
+37
+00:01:32.890 --> 00:01:34.720
+worktree and one small task,
+
+38
+00:01:34.720 --> 00:01:36.230
+then review the diff.
