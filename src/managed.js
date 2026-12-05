@@ -21,7 +21,8 @@ export const MANAGED_PAGE = {
     ]],
     ['Who could access it', [
       'Guests: never. They get a placeholder; the value is swapped in on our side and scrubbed out of responses.',
-      'Other LogicPacks users: no. A key is only decrypted for a ticket the registry signed for a grant you made, and it is decrypted in your own injector process, not in a process shared with other owners.',
+      'Other owners: no. Owners are isolated from each other by the sealer itself: it runs as its own system user, and before it derives any data key it checks that the request carries a ticket the registry signed for a guest of THAT owner, for THAT key, still valid. A fault or bug in one owner\'s injector cannot unseal another owner\'s keys. (Our release tests try exactly that and expect a refusal.)',
+      'The one shared part is the public router: if someone took it over, they could misuse tickets passing through it while those are valid (15 minutes at most). That is covered by the honest limit above.',
       'Someone holding a disk image, a backup or the logs: no, they get ciphertext and the host key is not on disk.',
       'Root on the running server (TechRealm operators, or an attacker who takes it over): yes, from memory during calls. See the honest limit above.',
       'After a server restart the host key stays locked until an operator unseals it; until then managed calls fail closed (503), they never fall back to anything weaker.',
