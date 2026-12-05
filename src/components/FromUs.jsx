@@ -23,12 +23,12 @@ function Visual({ r }) {
     io.observe(v);
     return () => io.disconnect();
   }, [motion]);
-  const poster = `/from-us/${r.slug}.webp`;
+  const poster = `/shots/from-us/${r.slug}.webp`;
   const cls = 'aspect-[16/10] w-full rounded-[14px] border border-[#2A2D35] bg-[#0E0F13] object-cover';
   return motion ? (
     <video ref={ref} data-testid="from-us-video" className={cls} width="640" height="400" muted loop playsInline preload="none" poster={poster} aria-label={r.alt}>
-      <source src={`/from-us/${r.slug}.webm`} type="video/webm" />
-      <source src={`/from-us/${r.slug}.mp4`} type="video/mp4" />
+      <source src={`/shots/from-us/${r.slug}.webm`} type="video/webm" />
+      <source src={`/shots/from-us/${r.slug}.mp4`} type="video/mp4" />
     </video>
   ) : (
     <img src={poster} alt={r.alt} width="640" height="400" loading="lazy" decoding="async" className={cls} />
