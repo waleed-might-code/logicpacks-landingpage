@@ -199,6 +199,7 @@ export default function PackOpening() {
     window.addEventListener('pointercancel', onUp);
     window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('keydown', onKey);
+    el.dataset.ready = 'true';
     return () => {
       clearTimeout(idleT);
       cancelAnimationFrame(raf);

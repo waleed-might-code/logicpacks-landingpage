@@ -206,6 +206,7 @@ test.describe('LogicPacks landing: smoke', () => {
   test('home: prompt bar types and pauses on hover, copy gives a full prompt; the flood on /how-it-works loads X embeds lazily', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
+    await page.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     await page.keyboard.press('Escape');
     await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
     const bar = page.getByTestId('prompt-bar');
@@ -227,6 +228,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-open', '1');
     await expect(page.getByTestId('pack-opening')).toBeVisible();
+    await page.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     // The real h1 is painted under the overlay from the start.
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let someone work on your app without giving them your keys.');
     const box = await page.locator('.px-pack').boundingBox();
@@ -245,6 +247,7 @@ test.describe('LogicPacks landing: smoke', () => {
     const p1 = await c1.newPage();
     await p1.goto('/');
     await expect(p1.locator('html')).toHaveAttribute('data-open', '1');
+    await p1.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     await p1.keyboard.press('Escape');
     await expect(p1.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
     await c1.close();
@@ -258,6 +261,7 @@ test.describe('LogicPacks landing: smoke', () => {
 
   test('home numbers: the token total in full digits rolls up, requests count up and the bars grow in view', async ({ page }) => {
     await page.goto('/');
+    await page.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     await page.keyboard.press('Escape');
     await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
     const full = (await page.getByTestId('stat-tokens').locator('.sr-only').textContent()).trim();
