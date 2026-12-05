@@ -4,7 +4,7 @@ import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { BUNDLE_LINE, COURSE, LESSON_MINUTES, MISSION, tokens } from '../course';
 import { decodeAll, encodeAll, nextLesson, useProgress } from '../courseProgress';
 import { TRACKS, trackLessonPath, visibleTracks } from '../tracks';
-import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, machineName, newMachineCmd, sshCmd, webSignInCmd } from '../courseMachines';
+import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, machineName, newMachineCmd, sshCmd } from '../courseMachines';
 import { FRONT } from '../machines';
 import { LessonFigures, LessonPoster, LessonVideo, TrackTrailer } from '../components/CourseMedia';
 import NotFound from './NotFound';
@@ -432,23 +432,17 @@ function MachineBox({ lab }) {
               <button type="button" data-testid="open-machine" onClick={() => setOpen(true)} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-[#0f0f0e] hover:bg-white">
                 Open my machine here
               </button>
-              <p className="text-[13px] leading-relaxed text-faint">A terminal on your own {lab.image} machine, right in this page. It keeps your files between lessons.</p>
+              <p className="max-w-[40rem] text-[13px] leading-relaxed text-faint">A terminal on your own {lab.image} machine, right in this page, with this lab set up. No account needed: Start gives you a free guest machine ({machineName(lab.image)}) that keeps your files between lessons. Already use LogicPacks over ssh? Press I have an account.</p>
             </div>
           )}
         </div>
       )}
       <div className="p-4 sm:p-5">
         {!MACHINES.live && <p data-testid="machines-soon" className="mb-3 text-[14px] text-ink">This track is a preview.</p>}
-        <p className="text-[14px] leading-relaxed text-muted">First time: make your course machine from any terminal (Mac, Linux and Windows 10+ all have ssh). Your ssh key is your login; a new key picks a handle and accepts the terms first.</p>
+        <p className="text-[14px] leading-relaxed text-muted">{MACHINES.embedLive ? 'Prefer your own terminal? ' : ''}Make the course machine from any terminal (Mac, Linux and Windows 10+ all have ssh). Your ssh key is your login; a new key picks a handle and accepts the terms first.</p>
         <div className="mt-3" data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">After that, come back to the same machine any time. Your files are still there:</p>
         <div className="mt-3" data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
-        {MACHINES.embedLive && (
-          <>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">To use the terminal in this page, sign this browser in once: run this and open the link it prints.</p>
-            <div className="mt-3" data-cmd={webSignInCmd}><Cmd text={webSignInCmd} /></div>
-          </>
-        )}
         <p className="mt-3 text-[13px] leading-relaxed text-faint">
           {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
           A guest key gets one machine: if you already use it for something else, <code className="font-mono text-[12px] text-muted">rm</code> that one or link a free account (3 machines). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
