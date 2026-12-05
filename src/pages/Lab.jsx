@@ -1,127 +1,87 @@
+import { Link } from 'react-router-dom';
 import { MinimalShell } from '../components/LabShell';
 import HeroField from '../components/HeroField';
 import HeroPrompt from '../components/HeroPrompt';
-import Flood from '../components/Flood';
-import ConverterLoop from '../components/ConverterLoop';
+import Splash from '../components/Splash';
+import Initiative from '../components/Initiative';
+import Numbers from '../components/Numbers';
 import FromUs from '../components/FromUs';
-import UrlSwap from '../components/UrlSwap';
-import { byTheNumbers } from '../siteStats';
-import { Link } from 'react-router-dom';
-import { COURSE, MISSION } from '../course';
-import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, PITCH, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
+import { haptic } from '../lib/motion';
+import { HERO, PITCH, PROMPT_LINES } from '../handover';
 
-// logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
-// Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
-// /why.md, /compare.md, /keys.md, /protocol, /packs and the docs carry the details.
-// "By the numbers" (Waleed 2026-12-05): real figures from public/site-stats.json (scripts/update-stats.py); nothing without data.
-function ByTheNumbers() {
-  const b = byTheNumbers();
-  if (!b) return null;
-  return (
-    <div data-testid="by-the-numbers" className="mx-auto mt-6 max-w-[46rem]">
-      <ul className="grid gap-3 text-center sm:grid-cols-3">
-        {b.items.map((i) => (
-          <li key={i.id} className="rounded-[14px] border border-[#2A2D35] px-3 py-3">
-            <div className="font-display text-[22px] text-[#ECE8DF] sm:text-[26px]">{i.value}</div>
-            <div className="mt-1 text-[13px] leading-snug text-[#8C8A85]">{i.label}</div>
-            <div className="mt-1 text-[12px] text-[#6E6C68]">{i.note}</div>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-center text-[12px] text-[#6E6C68]">{b.source}</p>
-    </div>
-  );
-}
+// logicpacks.io home, motion-first (Waleed 2026-12-05: "serious redesign ... highly motion, like a mobile app with
+// splash screens ... remove 90% of the text ... make it visual and talk about the initiative").
+// Screens: splash (pack tears open) -> hero (headline, prompt, one button) -> initiative -> numbers -> from us -> more.
+// The full story is NOT lost: /index.md and /llms.txt carry the whole pitch (the "LogicPacks in brief" block), and the
+// "For AI agents & details" block below renders PITCH from src/handover.js. Case, not-for, the converter loop and the
+// flood moved to /how-it-works and /thesis.
+const MORE = [
+  ['/how-it-works', 'How it works'],
+  ['/docs/security', 'Keys and security'],
+  ['/pricing', 'Pricing'],
+  ['/learn', 'Free course'],
+  ['/about', 'About'],
+  ['/packs', 'Packs'],
+  ['/spaces', 'Spaces'],
+  ['/docs', 'Docs'],
+  ['/deploy/terms', 'Deploy terms'],
+  ['/thesis', 'Thesis'],
+  ['/protocol', 'Protocol'],
+  ['/trust', 'Trust'],
+];
+
+const words = HERO.headline.split(' ');
 
 export default function Lab() {
   return (
     <MinimalShell>
-      <section className="relative isolate flex min-h-[100svh] items-center">
+      <Splash />
+      <section className="lp-snap relative isolate flex min-h-[100svh] items-center">
         <HeroField />
         <div aria-hidden="true" className="lp-grain pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(18,20,25,0.1),rgba(18,20,25,0.78)_72%,#121419)]" />
-        <div className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 pt-28 sm:px-8">
-          <h1 className="sr-only">{`LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}`}</h1>
-          <HeroPrompt items={PROMPT_LINES} />
-          <UrlSwap />
-          {/* The agent wedge (Waleed 2026-12-05): the category line is the one small line under the bar. */}
-          <p data-testid="category" className="mt-7 text-center font-display text-[18px] italic text-[#ECE8DF] sm:text-[21px]" style={{ fontVariationSettings: '"opsz" 24' }}>
-            {HERO.category}
+        <div className="relative mx-auto w-full max-w-[64rem] px-5 pb-16 pt-24 sm:px-8">
+          <h1 data-testid="headline" className="text-center font-display text-[40px] leading-[1.02] tracking-[-0.025em] text-[#ECE8DF] sm:text-[64px] lg:text-[80px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
+            {words.map((w, i) => (
+              <span key={i}>
+                <span className="lp-hword" style={{ '--i': i }}>{w}</span>
+                {i < words.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+          </h1>
+          <div className="lp-hfade mx-auto mt-10 max-w-[46rem] sm:mt-12" style={{ '--d': '420ms' }}>
+            <HeroPrompt items={PROMPT_LINES} compact />
+          </div>
+          <p className="lp-hfade mt-8 text-center" style={{ '--d': '560ms' }}>
+            <Link
+              to="/docs/setup"
+              onPointerDown={haptic}
+              data-testid="primary-cta"
+              className="lp-press inline-flex items-center gap-2 rounded-full bg-[#efb548] px-7 py-3.5 text-[16px] font-medium text-[#121419] shadow-[0_10px_40px_-12px_rgba(239,181,72,0.6)] hover:bg-[#f5c56a]"
+            >
+              Get started <span aria-hidden="true">&rarr;</span>
+            </Link>
           </p>
-          <p data-testid="subline" className="mx-auto mt-3 max-w-[46rem] text-center text-[15px] leading-relaxed text-[#C9C5BC] sm:text-[17px]">{HERO.subline}</p>
-          <p data-testid="when-to-use" className="mx-auto mt-4 max-w-[46rem] border-l-2 border-[#ECE8DF]/50 pl-4 text-left text-[15px] leading-relaxed text-[#ECE8DF] sm:text-[17px]"><span className="font-medium">When to use LogicPacks: </span>{WHEN_TO_USE}</p>
-          <p data-testid="proof" className="mx-auto mt-3 max-w-[44rem] text-center text-[14px] leading-relaxed text-[#8C8A85] sm:text-[15px]">{PROOF} {SECURITY_PROOF}</p>
-          <p data-testid="trust-line" className="mt-2 text-center text-[14px] text-[#8C8A85] sm:text-[15px]">
-            <Link to="/docs/security" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">{TRUST_LINE}</Link>
-          </p>
-          <ByTheNumbers />
         </div>
       </section>
 
-      <section id="case" aria-labelledby="case-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-16 sm:px-8 sm:pb-24">
-        <h2 id="case-title" className="max-w-[24ch] font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-[#ECE8DF] sm:text-[42px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
-          {CASE.title}
-        </h2>
-        <ol data-testid="case" className="mt-8 grid gap-4 md:grid-cols-3">
-          {CASE.options.map(([t, d], i) => (
-            <li key={t} className={`rounded-[18px] border p-5 ${i === 2 ? 'border-[#ECE8DF]/40' : 'border-[#2A2D35]'}`}>
-              <div className="text-[15px] font-medium text-[#ECE8DF]">{t}</div>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#8C8A85]">{d}</p>
+      <Initiative />
+      <Numbers />
+      <FromUs />
+
+      <section id="more" aria-labelledby="more-title" className="lp-snap relative mx-auto w-full max-w-[72rem] px-5 pb-14 pt-20 sm:px-8">
+        <h2 id="more-title" className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#8C8A85]">More</h2>
+        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:grid-cols-4">
+          {MORE.map(([to, label]) => (
+            <li key={to}>
+              <Link to={to} className="text-[#C9C5BC] hover:text-[#ECE8DF]">{label}</Link>
             </li>
-          ))}
-        </ol>
-        <ul data-testid="not-for" className="mt-8 space-y-1.5 text-[14px] text-[#8C8A85] sm:text-[15px]">
-          {NOT_FOR.map((t) => (
-            <li key={t}>{t}</li>
           ))}
         </ul>
-        <p data-testid="history" className="mt-6 text-[13px] text-[#6E6C68]">{HISTORY}</p>
-      </section>
-
-      <section id="how" aria-labelledby="how-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 sm:px-8 sm:pb-28">
-        <h2 id="how-title" className="font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[#ECE8DF] sm:text-[54px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
-          How the developer gets started: from a GitHub link to a pack.
-        </h2>
-        <div className="mt-10 overflow-hidden rounded-[22px] border border-[#2A2D35]"><ConverterLoop /></div>
-        <p className="mt-4 text-[14px] text-[#8C8A85]">
-          {CONVERTER.live ? <>Try it: <a href="/Tech-Realm/pack-protocol" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">logicpacks.io/Tech-Realm/pack-protocol</a>. With your agent: <code className="font-mono text-[13px] text-[#ECE8DF]">{AGENT_ADD}</code>. </> : 'The converter is being tested; this shows how it will work. '}
-          <a href="/docs/packs" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Read the pack format</a>
-        </p>
-      </section>
-
-      <section id="flood" aria-labelledby="flood-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-24 pt-8 sm:px-8 sm:pb-32">
-        <h2 id="flood-title" className="max-w-[18ch] font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[#ECE8DF] sm:text-[54px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
-          {FLOOD_INTRO.title}
-        </h2>
-        <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-[#8C8A85]">{FLOOD_INTRO.text}</p>
-        <div className="mt-10"><Flood /></div>
-      </section>
-      <FromUs />
-      {/* The mission (Waleed 2026-12-05) sits under the product, never in place of it. */}
-      <section id="mission" aria-labelledby="mission-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 pt-8 sm:px-8 sm:pb-28">
-        <h2 id="mission-title" className="max-w-[20ch] font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[#ECE8DF] sm:text-[54px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
-          {MISSION.title}
-        </h2>
-        <p data-testid="mission" className="mt-5 max-w-[40rem] text-[19px] leading-relaxed text-[#ECE8DF]">{MISSION.lead}</p>
-        <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#8C8A85]">{MISSION.initiative}</p>
-        <ol data-testid="mission-steps" className="mt-8 grid max-w-[60rem] gap-4 md:grid-cols-3">
-          {MISSION.steps.map(([t, d], i) => (
-            <li key={t} className="rounded-[18px] border border-[#2A2D35] p-5">
-              <div className="text-[15px] font-medium text-[#ECE8DF]">{`${i + 1}. ${t}`}</div>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#8C8A85]">{d}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-5 max-w-[40rem] text-[14px] leading-relaxed text-[#8C8A85]">{MISSION.free}</p>
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-          <Link to={COURSE.path} data-testid="mission-learn" className="text-[#ECE8DF] underline decoration-[#3A3E48] underline-offset-4 hover:decoration-[#ECE8DF]">Take the free course</Link>
-          <Link to="/about" className="text-[#8C8A85] underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">About LogicPacks</Link>
-        </p>
-      </section>
-      <section className="relative mx-auto w-full max-w-[72rem] px-4 pb-16 sm:px-8">
-        <details data-testid="for-agents" className="rounded-[14px] border border-[#2A2D35] px-5 py-4 text-[14px] text-[#8C8A85]">
-          <summary className="cursor-pointer text-[#ECE8DF]">For AI agents &amp; details</summary>
-          <dl className="mt-4 space-y-3 leading-relaxed">
+        {/* Kept on the home page, collapsed: PITCH changes flow through it (owned by the agent-copy work). */}
+        <details data-testid="for-agents" className="mt-10 text-[14px] text-[#8C8A85]">
+          <summary className="cursor-pointer text-[13px] text-[#8C8A85] hover:text-[#ECE8DF]">For AI agents &amp; details</summary>
+          <dl className="mt-4 max-w-[52rem] space-y-3 leading-relaxed">
             {PITCH.map(([k, v]) => (
               <div key={k}>
                 <dt className="font-medium text-[#ECE8DF]">{k}</dt>

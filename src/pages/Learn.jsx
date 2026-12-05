@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, Section, mono, serif } from '../components/LabShell';
 import TrustList from '../components/TrustList';
+import ConverterLoop from '../components/ConverterLoop';
+import Flood from '../components/Flood';
+import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HISTORY, NOT_FOR } from '../handover';
 import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, formatVerified, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, YOUR_WAY, imageLive } from '../release';
@@ -64,6 +67,39 @@ export default function Learn() {
           Packs, the registry and the CLI are free. Paid APIs run on your own keys and cost what the provider charges. <Link to="/pricing" className="underline decoration-line underline-offset-4 hover:text-ink">Pricing</Link>
         </p>
         <p data-testid="byo" className="mt-6 max-w-[40rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink">{COMPUTE.byo}</p>
+      </section>
+
+      {/* Moved here from the home page in the 2026-12-05 motion redesign: the two-week case, who it is not for, and
+          how the developer gets started (the converter loop). */}
+      <Section id="handover" n={next()} label="Handover" title="Two weeks, three options.">
+        <p className="mb-8 max-w-[40rem] text-[18px] leading-relaxed text-ink">{CASE.title}</p>
+        <ol data-testid="case" className="grid gap-4 md:grid-cols-3">
+          {CASE.options.map(([t, d], i) => (
+            <li key={t} className={`rounded-[18px] border p-5 ${i === 2 ? 'border-ink/40' : 'border-line'}`}>
+              <div className="text-[15px] font-medium text-ink">{t}</div>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <ul data-testid="not-for" className="mt-8 space-y-1.5 text-[15px] text-muted">
+          {NOT_FOR.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+        <h3 className="mt-14 text-[22px] text-ink">How the developer gets started: from a GitHub link to a pack.</h3>
+        <div className="mt-6 overflow-hidden rounded-[22px] border border-line"><ConverterLoop /></div>
+        <p className="mt-4 text-[14px] text-muted">
+          {CONVERTER.live ? <>Try it: <a href="/Tech-Realm/pack-protocol" className="underline decoration-line underline-offset-4 hover:text-ink">logicpacks.io/Tech-Realm/pack-protocol</a>. With your agent: <code className="font-mono text-[13px] text-ink">{AGENT_ADD}</code>. </> : null}
+          <a href="/docs/packs" className="underline decoration-line underline-offset-4 hover:text-ink">Read the pack format</a>
+        </p>
+        <p data-testid="history" className="mt-6 text-[13px] text-faint">{HISTORY}</p>
+      </Section>
+
+      {/* The maintainers' posts, moved here from the home page in the 2026-12-05 motion redesign. */}
+      <section id="flood" aria-labelledby="flood-title" className="border-t border-line">
+        <div className="mx-auto max-w-site px-4 py-20 sm:px-8 md:py-28">
+          <h2 id="flood-title" style={serif} className="max-w-[18ch] text-[40px] leading-[1.02] text-ink sm:text-[52px]">{FLOOD_INTRO.title}</h2>
+          <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-muted">{FLOOD_INTRO.text}</p>
+          <div className="mt-10"><Flood /></div>
+        </div>
       </section>
 
       <Section id="onboarding" n={next()} label="No onboarding" title="One sentence. No sign-up.">

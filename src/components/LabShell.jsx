@@ -1,5 +1,5 @@
 import Email from './Email';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { COMPANY, LINKS } from '../site';
@@ -76,12 +76,20 @@ const NAV_MIN = [
 ];
 
 export function MinimalShell({ children }) {
+  // Sticky minimal nav (home, 2026-12-05 motion redesign): clear over the hero, glass once the page scrolls.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   return (
-    <div className="min-h-[100svh] overflow-x-clip bg-[#121419] text-ink">
+    <div className="lp-home min-h-[100svh] overflow-x-clip bg-[#121419] text-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-page">
         Skip to content
       </a>
-      <header className="absolute inset-x-0 top-0 z-40">
+      <header className="lp-topbar fixed inset-x-0 top-0 z-40" data-scrolled={scrolled ? 'true' : 'false'}>
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-site items-center gap-5 px-5 sm:gap-8 sm:px-8">
           <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
             <Logo />

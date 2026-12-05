@@ -67,3 +67,34 @@ export function byTheNumbersMarkdown(stats = SITE_STATS) {
   if (ms.length) lines.push(`- Tokens per machine, incl. cache reads (without): ${ms.map((x) => `${x.machine} ${fmtCount(x.total_with_cache_reads)} (${fmtCount(x.total_without_cache_reads)})`).join('; ')}.${tk.not_reached?.length ? ` Not counted (offline when measured): ${tk.not_reached.join(', ')}.` : ''}`);
   return `${lines.join('\n')}\n\nSource: ${b.source}`;
 }
+
+// Home "Numbers" section (Waleed 2026-12-05 motion redesign): two enlarged figures that count up, plus the daily
+// requests series for the bar chart. Same data and the same round-down rule; no app count, no domain list.
+// 53_226_214_888 -> "53.2B", 317_190 -> "317k" (whole thousands at this size), 830_000_000 -> "830M".
+export function fmtShort(n, { kDecimals = false } = {}) {
+  if (!Number.isFinite(n) || n < 0) return null;
+  if (n < 1e3) return String(Math.floor(n));
+  if (n < 1e6) return kDecimals && n < 1e5 ? `${down(n, 1e3)}k` : `${Math.floor(n / 1e3)}k`;
+  if (n < 1e9) return n < 1e8 ? `${down(n, 1e6)}M` : `${Math.floor(n / 1e6)}M`;
+  return `${down(n, 1e9)}B`;
+}
+
+export function homeNumbers(stats = SITE_STATS) {
+  if (!stats) return null;
+  const tk = stats.tokens;
+  const cf = stats.cloudflare;
+  const out = { source: '/index.md#numbers' };
+  const tokTotal = tk?.combined?.total_with_cache_reads;
+  if (tokTotal > 0) {
+    out.tokens = {
+      value: tokTotal,
+      label: 'tokens built with AI',
+      caveat: `incl. cache reads; Claude Code + Codex logs; since ${monthYear(tk.since)}`,
+    };
+  }
+  if (cf?.totals?.requests > 0) {
+    const daily = (cf.daily ?? []).filter((d) => Number.isFinite(d.requests));
+    out.requests = { value: cf.totals.requests, label: `requests, last ${cf.window?.days ?? 30} days`, daily, from: cf.window?.from, to: cf.window?.to };
+  }
+  return out.tokens || out.requests ? out : null;
+}

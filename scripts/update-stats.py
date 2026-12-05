@@ -71,7 +71,8 @@ class CF:
 Q_ZONE = '''query($z:String!,$s:Date!,$e:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:400,filter:{date_geq:$s,date_leq:$e}){dimensions{date} sum{requests bytes pageViews} uniq{uniques}}}}}'''
 Q_HOST = '''query($z:String!,$s:Time!,$e:Time!,$h:[String!]){viewer{zones(filter:{zoneTag:$z}){
  t: httpRequestsAdaptiveGroups(limit:10,filter:{datetime_geq:$s,datetime_lt:$e,requestSource:"eyeball",clientRequestHTTPHost_in:$h}){count sum{visits edgeResponseBytes}}
- c: httpRequestsAdaptiveGroups(limit:300,filter:{datetime_geq:$s,datetime_lt:$e,requestSource:"eyeball",clientRequestHTTPHost_in:$h},orderBy:[count_DESC]){count dimensions{clientCountryName}}}}}'''
+ c: httpRequestsAdaptiveGroups(limit:300,filter:{datetime_geq:$s,datetime_lt:$e,requestSource:"eyeball",clientRequestHTTPHost_in:$h},orderBy:[count_DESC]){count dimensions{clientCountryName}}
+ d: httpRequestsAdaptiveGroups(limit:40,filter:{datetime_geq:$s,datetime_lt:$e,requestSource:"eyeball",clientRequestHTTPHost_in:$h},orderBy:[date_ASC]){count dimensions{date}}}}}'''
 
 
 def cloudflare(today, private):
@@ -99,9 +100,12 @@ def cloudflare(today, private):
     t0 = dt.datetime.combine(s30, dt.time(), dt.timezone.utc)
     t1 = dt.datetime.combine(today, dt.time(), dt.timezone.utc)
     apps = []
+    daily = Counter()  # requests per UTC day, summed across the same app hosts as the totals (feeds the home bar chart)
     for a in APPS:
         v = cf.gql(Q_HOST, {'z': zid[a['zone']], 's': t0.isoformat().replace('+00:00', 'Z'), 'e': t1.isoformat().replace('+00:00', 'Z'), 'h': a['hosts']})['zones'][0]
         t = v['t'][0] if v['t'] else {'count': 0, 'sum': {'visits': 0, 'edgeResponseBytes': 0}}
+        for r in v.get('d') or []:
+            daily[r['dimensions']['date']] += r['count']
         countries = [c for c in v['c'] if c['dimensions']['clientCountryName'] not in ('', 'XX', 'T1')]
         apps.append({k: a[k] for k in ('id', 'name', 'repo') if k in a} | {
             'hosts': a['hosts'], 'requests': t['count'], 'visits': t['sum']['visits'], 'bytes': t['sum']['edgeResponseBytes'],
@@ -111,6 +115,7 @@ def cloudflare(today, private):
             'window': {'from': str(s30), 'to': str(end), 'days': 30},
             'note': 'Cloudflare samples these counts (estimates); requests include bots and crawlers; visits are Cloudflare visits.',
             'apps': apps,
+            'daily': [{'date': str(s30 + dt.timedelta(days=i)), 'requests': daily.get(str(s30 + dt.timedelta(days=i)), 0)} for i in range(30)],
             'totals': {'apps': len(apps), 'requests': sum(a['requests'] for a in apps), 'visits': sum(a['visits'] for a in apps),
                        'bytes': sum(a['bytes'] for a in apps)}}
 

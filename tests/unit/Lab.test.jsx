@@ -8,6 +8,8 @@ import * as agent from '../../src/agent';
 import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
 import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
 import { PACKS, rank } from '../../src/packsData';
+import { FROM_US } from '../../src/fromUs';
+import { fmtShort, homeNumbers } from '../../src/siteStats';
 
 const renderAt = (path) =>
   render(
@@ -16,30 +18,56 @@ const renderAt = (path) =>
     </MemoryRouter>,
   );
 
-describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
-  it('is only the prompt bar, the category line, the proof and trust lines, and the flood; no status badges', () => {
+describe('Home (2026-12-05 motion redesign: splash, hero, initiative, numbers, from us, more)', () => {
+  it('the hero is the real headline, the prompt bar and one button; the details moved off the page', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('let someone work on your app without giving them your keys');
-    expect(screen.getByTestId('subline')).toHaveTextContent('mocks from minute one');
-    expect(screen.getByTestId('when-to-use')).toHaveTextContent('short-term freelancer');
+    const h1s = screen.getAllByRole('heading', { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent(HERO.headline);
+    expect(h1s[0].className).not.toMatch(/sr-only/);
+    expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
+    expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
+    expect(screen.getByTestId('splash')).toHaveAttribute('aria-hidden', 'true');
+    // Kept, collapsed: the PITCH block for agents.
     expect(screen.getByTestId('for-agents').tagName).toBe('DETAILS');
     expect(screen.getByTestId('for-agents')).toHaveTextContent('We never store your keys.');
-    expect(screen.getByTestId('case')).toHaveTextContent('Give them your real keys');
-    expect(screen.getByTestId('not-for')).toHaveTextContent("You don't need us; use GitHub.");
-    expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
-    expect(screen.getByTestId('category')).toHaveTextContent(HERO.category);
-    expect(screen.getByTestId('proof')).toHaveTextContent(PROOF);
-    expect(screen.getByTestId('trust-line')).toHaveTextContent(TRUST_LINE);
-    expect(screen.getByTestId('trust-line').querySelector('a').getAttribute('href')).toBe('/docs/security');
-    for (const id of ['why-not', 'keys', 'problem', 'belief', 'pack', 'packs', 'today', 'open']) expect(container.querySelector(`#${id}`), id).toBeNull();
+    // Moved to /how-it-works (and still in /index.md): the case, not-for, subline, proof, the converter loop, the flood.
+    for (const id of ['subline', 'when-to-use', 'case', 'not-for', 'proof', 'trust-line', 'category', 'flood', 'by-the-numbers']) expect(screen.queryByTestId(id), id).toBeNull();
+    for (const id of ['why-not', 'keys', 'problem', 'belief', 'pack', 'packs', 'today', 'open', 'how', 'case', 'flood']) expect(container.querySelector(`#${id}`), id).toBeNull();
     expect(container.querySelector('main').textContent).not.toMatch(/\bComing\b|\bBeta\b/);
-    expect(container.textContent).not.toMatch(/\u2014|human-reviewed/);
+    expect(container.textContent).not.toMatch(/\u2014|human-reviewed|of our apps measured/);
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
     for (const l of ['Packs', 'Docs', 'Download']) expect(nav.getByRole('link', { name: l })).toBeInTheDocument();
   });
 
-  it('the flood: headshots from each person\'s own GitHub avatar, X embeds, exact quotes, source links and the disclaimer', () => {
+  it('numbers: big rounded-down figures, a footnote for the token caveat, a daily requests bar chart and one Source link', () => {
+    const { container } = renderAt('/');
+    const n = homeNumbers();
+    expect(screen.getByTestId('stat-tokens')).toHaveTextContent(`${fmtShort(n.tokens.value)}tokens built with AI*`);
+    expect(fmtShort(n.tokens.value)).toBe(`${Math.floor(n.tokens.value / 1e8) / 10}B`);
+    expect(screen.getByTestId('stat-requests')).toHaveTextContent(`${fmtShort(n.requests.value)}requests, last 30 days`);
+    expect(screen.getByRole('link', { name: /^Footnote: incl\. cache reads; Claude Code \+ Codex logs; since / })).toHaveAttribute('href', '/index.md#numbers');
+    expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute('href', '/index.md#numbers');
+    const bars = screen.getByTestId('requests-bars').querySelectorAll('rect');
+    expect(bars).toHaveLength(n.requests.daily.length);
+    expect(n.requests.daily.reduce((a, d) => a + d.requests, 0)).toBe(n.requests.value);
+    expect(container.querySelector('#numbers').textContent).not.toMatch(/apps measured|techrealm\.online|Cloudflare analytics/);
+  });
+
+  it('from us is a carousel of the real visuals with names only', () => {
     renderAt('/');
+    const rail = screen.getByTestId('from-us-rail');
+    const cards = within(rail).getAllByRole('listitem');
+    expect(cards).toHaveLength(FROM_US.length);
+    FROM_US.forEach((r, i) => {
+      expect(cards[i]).toHaveTextContent(r.name);
+      expect(cards[i].textContent).not.toContain(r.what);
+      expect(cards[i].querySelector(`[src^="/shots/from-us/${r.slug}"], [poster^="/shots/from-us/${r.slug}"]`)).not.toBeNull();
+    });
+  });
+
+  it('the flood (now on /how-it-works): headshots from each person\'s own GitHub avatar, X embeds, exact quotes, source links and the disclaimer', () => {
+    renderAt('/how-it-works');
     const items = within(screen.getByTestId('flood')).getAllByRole('listitem');
     expect(items).toHaveLength(FLOOD.length);
     FLOOD.forEach((f, i) => {
@@ -118,7 +146,7 @@ describe('/how-it-works', () => {
     for (const t of [LP_SH, '…***', 'run its checks and share it with @ahmed', 'fix and re-verify them']) expect(container.textContent).toContain(t);
     if (!LIVE.windows) expect(container.textContent).not.toContain(LP_PS1);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
-    expect(container.textContent).not.toMatch(/[Cc]oming|in this release|Spaces 1\.0/);
+    expect(container.textContent).not.toMatch(/\b[Cc]oming\b|in this release|Spaces 1\.0/);
     expect(within(document.querySelector('#use')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
   });
 });
@@ -310,10 +338,10 @@ describe('why trust it', () => {
     for (const t of TRUST) expect(list).toHaveTextContent(LIVE[t.flag] ? t.title : t.nowTitle ?? t.title);
     expect(list.textContent).not.toMatch(/[Cc]oming|Today/);
   });
-  it('home links to /trust in the footer and the key line to the plain-words security page', () => {
+  it('home links to /trust in the footer and to the plain-words security page under More', () => {
     renderAt('/');
     expect(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'Trust' })).toHaveAttribute('href', '/trust');
-    expect(screen.getByRole('link', { name: TRUST_LINE })).toHaveAttribute('href', '/docs/security');
+    expect(screen.getByRole('link', { name: 'Keys and security' })).toHaveAttribute('href', '/docs/security');
   });
 });
 
@@ -345,12 +373,16 @@ describe('/learn free course and the mission', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Not found.' })).toBeInTheDocument();
   });
 
-  it('home keeps the hero and puts the mission under the product, with Learn in the nav', () => {
+  it('home keeps the hero and puts the initiative under it (Pack, Share, Build together), with Learn in the nav', () => {
     const { container } = renderAt('/');
-    expect(screen.getByTestId('category')).toHaveTextContent('Let someone work on your app without giving them your keys.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Let someone work on your app without giving them your keys.');
     expect(screen.getByTestId('mission')).toHaveTextContent('We pack logic, tools, skills and compute into a format AI understands');
+    expect(screen.getByText('An initiative to close the AI gap in emerging countries.')).toBeInTheDocument();
+    expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
-    expect(ids.indexOf('mission')).toBeGreaterThan(ids.indexOf('how'));
+    expect(ids.indexOf('mission')).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf('mission')).toBeLessThan(ids.indexOf('numbers'));
+    expect(ids.indexOf('numbers')).toBeLessThan(ids.indexOf('from-us'));
     expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent('Learn');
     expect(screen.getByRole('navigation', { name: 'Footer' })).toHaveTextContent('Learn');
     expect(container.textContent).not.toMatch(/Pakistan/);

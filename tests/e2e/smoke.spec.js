@@ -183,7 +183,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('let someone work on your app without giving them your keys');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let someone work on your app without giving them your keys.');
     await page.goto('/how-it-works');
     await expect(page.locator('#keys')).toBeVisible();
     await page.goto('/learn');
@@ -201,7 +201,7 @@ test.describe('LogicPacks landing: smoke', () => {
     expect(errors).toEqual([]);
   });
 
-  test('home: prompt bar types and pauses on hover, copy gives a full prompt, the flood loads X embeds lazily', async ({ page, context }) => {
+  test('home: prompt bar types and pauses on hover, copy gives a full prompt; the flood on /how-it-works loads X embeds lazily', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
     const bar = page.getByTestId('prompt-bar');
@@ -213,9 +213,37 @@ test.describe('LogicPacks landing: smoke', () => {
     await bar.getByRole('button', { name: /Copy this example/ }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toMatch(/^Use logicpacks\.io to .+\. Read https:\/\/logicpacks\.io\/setup\.md first\.$/);
+    await page.goto('/how-it-works');
     expect(await page.locator('script[src*="platform.twitter.com"]').count()).toBe(0);
     await page.locator('#flood').scrollIntoViewIfNeeded();
     await expect.poll(() => page.locator('script[src*="platform.twitter.com"]').count()).toBeGreaterThan(0);
+  });
+
+  test('home splash: the pack tears open once per session, skips on click, never under reduced motion', async ({ page, browser }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-splash', '');
+    await expect(page.getByTestId('splash')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let someone work on your app without giving them your keys.');
+    await page.mouse.click(10, 300);
+    await expect(page.locator('html')).not.toHaveAttribute('data-splash', /.*/, { timeout: 3000 });
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveAttribute('data-splash', /.*/);
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const p2 = await ctx.newPage();
+    await p2.goto('/');
+    await expect(p2.locator('html')).not.toHaveAttribute('data-splash', /.*/);
+    await expect(p2.getByTestId('splash')).toBeHidden();
+    await ctx.close();
+  });
+
+  test('home numbers count up to the rounded-down totals and the bars grow in view', async ({ page }) => {
+    await page.goto('/');
+    await page.mouse.click(10, 300);
+    const tokens = page.getByTestId('stat-tokens').locator('p').first();
+    await page.locator('#numbers').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true');
+    await expect(tokens).toHaveText(/^\d+(\.\d)?B$/, { timeout: 4000 });
+    await expect(page.getByTestId('stat-requests').locator('p').first()).toHaveText(/^\d+k$/);
   });
 
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {

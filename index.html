@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Home splash gate: first load of "/" in this tab session, motion allowed. Sets <html data-splash> before paint. -->
+  <script>try{if(location.pathname==='/'&&!sessionStorage.getItem('lp-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider/i.test(navigator.userAgent)){document.documentElement.setAttribute('data-splash','');sessionStorage.setItem('lp-splash','1')}}catch(e){}</script>
   <title>LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents</title>
   <meta name="description" content="The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up." />
   <meta name="theme-color" content="#181818" />
