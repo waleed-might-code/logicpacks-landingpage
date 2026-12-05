@@ -1,0 +1,7 @@
+{
+  "name": "notes-api",
+  "version": "0.1.0",
+  "description": "A tiny notes API used in the LogicPacks course",
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

@@ -1,0 +1,24 @@
+{
+  "ai-coding-agents": [
+    {
+      "after": 0,
+      "kind": "svg",
+      "src": "fig-loop.svg",
+      "width": 800,
+      "height": 500,
+      "alt": "Diagram: a coding agent works in a loop. Read the files, make a plan, edit, run the app or the tests, check the result, then repeat until the task is done.",
+      "caption": "The loop every coding agent runs: read, plan, edit, run, check, and again until the task is done."
+    }
+  ],
+  "ade-vs-ide": [
+    {
+      "after": 1,
+      "kind": "svg",
+      "src": "fig-copies.svg",
+      "width": 800,
+      "height": 470,
+      "alt": "Diagram: three agents each work on their own branch off main (agent/login, agent/dark-mode, agent/tests). One change is approved and merged into main, one is sent back for fixes, one is discarded.",
+      "caption": "Each agent gets its own copy (a git branch or worktree). You review each change: approve, ask for fixes, or discard."
+    }
+  ]
+}
