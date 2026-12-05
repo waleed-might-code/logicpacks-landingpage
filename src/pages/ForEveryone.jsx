@@ -8,7 +8,7 @@ export const STEPS = [
   ['A small skill tells your agent how', 'Setup puts a short instruction file (a skill called logicpacks) on your own computer. It tells your agent to read how you like things done, check your notes and look for a verified pack before improvising. You can read, edit or delete it; this website does not instruct your agent.'],
   ['You ask as usual', 'You ask your agent for a task, for example: "make a checkout link for my Shopify store". You can also name it: "use logicpacks.io to …".'],
   ['You say yes first', 'The first time a pack someone else wrote runs, LogicPacks itself stops and asks you: a dialog on your Mac (or your terminal) shows what the pack does and which keys it uses. Nothing runs until you say yes, and a new version asks again.'],
-  ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder. Nothing starts at login: keyd, the small helper that keeps keys hidden, starts only when needed.'],
+  ['It does the job', 'The pack runs on your own computer (or your own server). If it needs an API key, you add it once; it stays encrypted on your machine and the agent only sees a placeholder. Nothing starts at login: LogicPacks keys, the small helper that keeps keys hidden, starts only when needed.'],
   ['It proves it', 'The agent reports done only when the pack\'s checks pass, so you get an outcome, not just an answer.'],
 ];
 export const STAYS_LOCAL = [

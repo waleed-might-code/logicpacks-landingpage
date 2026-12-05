@@ -126,9 +126,9 @@ lp machine down $id
 ## Keys
 
 Machines never get key values. `lp machine exec <id> --keys GITHUB_TOKEN,OPENAI_API_KEY -- <cmd>` gives the command
-`lp_sealed_*` placeholders plus an HTTPS proxy that reaches **your** keyd through the ssh connection (`ssh -R`); keyd swaps the
+`lp_sealed_*` placeholders plus an HTTPS proxy that reaches **your** LogicPacks keys through the ssh connection (`ssh -R`); LogicPacks keys swaps the
 real value in on the way out (same policy: allowed hosts, packs, rate). When the command ends, the session closes.
-The Vast account key itself comes from the vault (`lp key add VAST_API_KEY --hosts console.vast.ai`) through keyd; it is never printed.
+The Vast account key itself comes from the vault (`lp key add VAST_API_KEY --hosts console.vast.ai`) through LogicPacks keys; it is never printed.
 
 ## Isolation
 

@@ -5,7 +5,7 @@ const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
   ['/', 'text/html', ["Your agent can explain your code. It can't hand over the keys.", 'Works on my machine. Now it works on theirs.', 'Use logicpacks.io to', 'Why not just ask your agent?', 'No secrets and no access to share? A doc from your agent is enough.', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Sane handovers for agents and humans.', 'pipx install logicpacks', 'logicpacks mcp install claude --apply', 'AI slop. But it works. Keep it that way.', ...OPERATOR], ['human-reviewed', 'Outcomes over outputs']],
-  ['/index.md', 'text/markdown', ['LogicPacks: deterministic sharing for agentic codebases.', "# Your agent can explain your code. It can't hand over the keys.", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', 'sk-…243', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['LogicPacks: deterministic sharing for agentic codebases.', 'Share access, not keys.', "Only the owner's agent can change the rules", "# Your agent can explain your code. It can't hand over the keys.", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', 'sk-…243', ...OPERATOR]],
   ['/packs', 'text/html', ['Packs', 'logicpacks pack use', 'Trending (24h)', ...OPERATOR]],
   ['/packs.md', 'text/markdown', ['# LogicPacks public packs', 'logicpacks pack use <space>/<pack>', '| Pack |']],
   ['/packs.json', 'application/json', ['"packs"', '"install"', '"usage"']],
@@ -25,7 +25,7 @@ const CHECKS = [
   ['/setup.md', 'text/markdown', ['# LogicPacks setup guide', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'lp spaces search', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --', 'Packs, keys and sharing', 'workspace-setup.md', ...OPERATOR]],
   ['/spaces.md', 'text/markdown', ['# Spaces', 'public-approved', 'space.yaml', 'AGENTS.md', ...OPERATOR]],
   ['/pack-format.md', 'text/markdown', ['# Packs', 'pack.yaml', 'outcome/checks.yaml', 'lp pack check', ...OPERATOR]],
-  ['/keys.md', 'text/markdown', ['# Keys', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
+  ['/keys.md', 'text/markdown', ['# Keys', 'The local key service', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
   ['/sharing.md', 'text/markdown', ['# Sharing', 'Nothing is shared until the other person accepts', 'lp share', ...OPERATOR]],
   ['/security.md', 'text/markdown', ['# Security', 'never in a command line', ...OPERATOR]],
   ['/lp.sh', 'text/plain', ['logicpacks.io/lp.sh']],

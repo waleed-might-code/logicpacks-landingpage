@@ -116,7 +116,7 @@ Every command takes `--json`. Never put key values in notes: they are refused; w
 | "run the workflow X" | `lp workflow run <space>/<pack> [--with name=value]` |
 | "add my OpenAI key" | ask the user to run `lp key add OPENAI_API_KEY --provider openai` themselves (it reads the value from the prompt or stdin) |
 | "which keys can I use?" | `lp keys` (`--json`): names, masked hints, where they work. Never the values. |
-| "call the API with my key" | `lp run --keys OPENAI_API_KEY -- <command>` (the command sees a placeholder; keyd puts the real key on the wire) |
+| "call the API with my key" | `lp run --keys OPENAI_API_KEY -- <command>` (the command sees a placeholder; LogicPacks keys puts the real key on the wire) |
 | "let @haroon use my key" | `lp share OPENAI_API_KEY @haroon --ttl 7d`, then `lp host up` on this machine |
 | "remove / kill that key" | `lp key kill <NAME>` (deletes it and revokes every grant) |
 | "review pack X" | `lp review <space>/<pack>@<version> --verdict approve\|reject\|needs-work --notes "<what you checked and saw>"` |
@@ -152,7 +152,7 @@ Then:
 
 ```sh
 lp login                 # pick your @handle (asks, with a suggestion); registers this machine's key
-lp doctor                # checks install, PATH (`lp` vs the printer), vault, keyd, registry, cloudflared
+lp doctor                # checks install, PATH (`lp` vs the printer), vault, key service, registry, cloudflared
 ```
 
 Without the script: `pipx install logicpacks` (or `uv tool install logicpacks`, `uvx logicpacks --help`): same tool, no
@@ -160,8 +160,8 @@ shell rc edits; update with `pipx upgrade logicpacks`.
 
 **What gets installed, exactly:** `~/.logicpacks/bin/lp` and `logicpacks` (the program, plus a private Python only if you have
 none), one PATH line in your shell rc file (marked `# LogicPacks`), and your data in `~/.logicpacks` (vault, identity, notes).
-Nothing starts at login: the key service (keyd) starts when a run needs keys and stops after 15 idle minutes
-(`logicpacks keyd install --at-login` only if you host keys for others). `logicpacks mcp install <agent> --apply` adds one MCP
+Nothing starts at login: the key service (LogicPacks keys) starts when a run needs keys and stops after 15 idle minutes
+(it can run from login if you host keys for others). `logicpacks mcp install <agent> --apply` adds one MCP
 entry and the small `logicpacks` skill to that agent. Remove everything: `logicpacks uninstall` (keeps your vault and notes;
 `--purge` deletes them too).
 

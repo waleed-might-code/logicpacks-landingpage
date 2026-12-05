@@ -67,11 +67,11 @@ Add \`${MCP_CONNECTOR}\` as a custom connector (Claude.ai: Settings > Connectors
 
 ## What protects you
 
-- Key values never reach an agent. lp gives it placeholders (\`lp_sealed_...\`); keyd, on 127.0.0.1, swaps in the real value only for the hosts you allowed.
+- Key values never reach an agent. lp gives it placeholders (\`lp_sealed_...\`); LogicPacks keys, on 127.0.0.1, swaps in the real value only for the hosts you allowed.
 - The first run of a pack someone else wrote needs your yes, enforced by lp: on a Mac, a click in a system dialog (no setting turns it into a prompt an agent could type into); on Linux or over ssh, typing RUN in your terminal. Your OKs are signed with a key from your vault. No flag skips it, each new version asks again, and with nobody to ask lp refuses. To allow a pack ahead of time, run \`logicpacks pack allow <space/pack>\` in your own terminal. Limits: [/trust](https://logicpacks.io/trust).
 - Your agent can propose preferences, skills and reviews; lp refuses to let an agent confirm them. Human reviews need your passkey.
 - \`lp push\` and the registry refuse anything that looks like a secret.
-- Nothing starts at login. keyd starts when a command needs it and stops after 15 idle minutes.
+- Nothing starts at login. LogicPacks keys starts when a command needs it and stops after 15 idle minutes.
 
 ## Command reference
 

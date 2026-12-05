@@ -81,8 +81,8 @@ rubric:                        # optional; read by the agent/person, not execute
   - The hero fills the viewport on 390px and 1440px.
 ```
 
-Checks get `LP_PACK_DIR` and `LP_PACK` in their env. When the pack needs keys and keyd is set up, `lp pack check` runs them like
-`lp run` does: key NAMES hold `lp_sealed_*` placeholders and HTTPS goes through keyd (see keys.md).
+Checks get `LP_PACK_DIR` and `LP_PACK` in their env. When the pack needs keys and LogicPacks keys is set up, `lp pack check` runs them like
+`lp run` does: key NAMES hold `lp_sealed_*` placeholders and HTTPS goes through LogicPacks keys (see keys.md).
 
 `refs/refs.yaml`:
 

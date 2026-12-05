@@ -38,7 +38,8 @@ describe('Home (handover thesis, 2026-12-05)', () => {
     for (const id of ['problem', 'belief', 'flood', 'pack', 'how', 'packs', 'today']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
     expect(screen.getByTestId('pack-def')).toHaveTextContent(PACK_DEF);
     expect(screen.getByTestId('closing')).toHaveTextContent(CLOSING);
-    expect(container.querySelector('#keys')).toHaveTextContent('Not a secret manager.');
+    expect(container.querySelector('#keys')).toHaveTextContent('Share access, not keys.');
+    expect(screen.getByTestId('keys-owner')).toHaveTextContent("Only the owner's agent can change the rules, never a guest's.");
     expect(screen.getByTestId('keys-live')).toHaveTextContent('never leaves your machine');
     expect(container.querySelector('#open')).toHaveTextContent('Open source. Open protocol.');
     if (!OPEN.cliOpen) expect(screen.getByTestId('open-text')).toHaveTextContent('source is not public yet');

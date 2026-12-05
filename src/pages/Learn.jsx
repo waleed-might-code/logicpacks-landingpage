@@ -335,7 +335,7 @@ export default function Learn() {
         </p>
         <div data-testid="keys-flow" className="mt-8 grid gap-3 font-mono text-[12px] sm:grid-cols-3">
           <div className="rounded-xl border border-line bg-[#141413] p-4 text-muted">agent sees<div className="mt-2 break-all text-ink">lp_sealed_7f3a</div></div>
-          <div className="rounded-xl border border-muted bg-[#1a1a19] p-4 text-muted">keyd · 127.0.0.1<div className="mt-2 text-ink">swap → value</div></div>
+          <div className="rounded-xl border border-muted bg-[#1a1a19] p-4 text-muted">LogicPacks keys · 127.0.0.1<div className="mt-2 text-ink">swap → value</div></div>
           <div className="rounded-xl border border-line bg-[#141413] p-4 text-muted">server stores<div className="mt-2 text-ink">sk-…243</div></div>
         </div>
       </Section>
@@ -379,7 +379,7 @@ export default function Learn() {
             </div>
             <Cmd text={`${PIPX}   # or: ${UVX}`} />
           </div>
-          {LIVE.openSourceCli && <p className="text-[14px] text-muted">The CLI and keyd are open source.</p>}
+          {LIVE.openSourceCli && <p className="text-[14px] text-muted">The CLI and LogicPacks keys are open source.</p>}
         </div>
       </Section>
 

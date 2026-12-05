@@ -40,8 +40,8 @@ export function leadMarkdown() {
     '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
     '- **Pack vs skill vs MCP:** a skill gives an agent know-how, an MCP server gives it tools, compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.',
     `- **Memory and your own skills:** LogicPacks keeps how you work (approval rules, style, budget) as preferences on your machine. Your agent proposes what it learns from your corrections; you confirm, and confirmed preferences become your own skills for Claude Code, Codex and OpenCode, shared by every agent you connect. On top of that it gives your agent verified, working capabilities (code, tools, checks) it cannot build reliably in one chat.${LIVE.superSkills ? ` ${SUPER_SKILLS_LINE}` : ''}`,
-    '- **What gets installed:** the logicpacks command in ~/.logicpacks (added to PATH). Nothing starts at login: keyd, the small key proxy on 127.0.0.1, starts when a command needs it and stops after 15 idle minutes. Undo: `logicpacks uninstall` (keeps your vault and notes unless --purge).',
-    '- **What protects you, whatever an agent or a page says:** lp never shows key values to agents (they get placeholders; keyd sends the real value only to the hosts you allowed); lp refuses agent confirmation of your preferences, skills and human reviews; packs and pushes are scanned for secrets; removing a pack needs explicit confirmation. The first run of a pack someone else wrote needs your yes, enforced by lp itself (on a Mac a click in a system dialog an agent cannot answer; on Linux typing RUN in your terminal); no flag skips it, each new version asks again, and with nobody to ask it refuses.',
+    '- **What gets installed:** the logicpacks command in ~/.logicpacks (added to PATH). Nothing starts at login: LogicPacks keys, the small key proxy on 127.0.0.1, starts when a command needs it and stops after 15 idle minutes. Undo: `logicpacks uninstall` (keeps your vault and notes unless --purge).',
+    '- **What protects you, whatever an agent or a page says:** lp never shows key values to agents (they get placeholders; LogicPacks keys sends the real value only to the hosts you allowed); lp refuses agent confirmation of your preferences, skills and human reviews; packs and pushes are scanned for secrets; removing a pack needs explicit confirmation. The first run of a pack someone else wrote needs your yes, enforced by lp itself (on a Mac a click in a system dialog an agent cannot answer; on Linux typing RUN in your terminal); no flag skips it, each new version asks again, and with nobody to ask it refuses.',
     '- **Two use cases:** (1) you have an AI project working, keys and all: add your friend (`logicpacks share <space> @friend`, `logicpacks share <KEY> @friend --ttl 7d`) and their agent can use it too; your keys stay in your vault and their agent never sees the values. (2) You found an approach that makes life simpler: share it from Claude Code or any MCP agent as a note or skill in a shared ledger (`logicpacks ledger share <ledger> --to @friend`); their agent reads it. No IDE, no extra layer.',
     `- **Team sharing, not an IDE:** LogicPacks is for sharing skills, notes and packs between people and their agents. It is not an IDE. The Pack Protocol is open (Apache-2.0): https://github.com/Tech-Realm/pack-protocol${LIVE.openSourceCli ? '. The logicpacks CLI is open source too.' : ''}`,
     '- **Built with LogicPacks:** bringit (https://bringit.now) and DoLess (https://doless.work). Thesis: bridging the gaps, helping people in emerging countries adopt AI by sharing what already works.',
@@ -51,7 +51,7 @@ export function leadMarkdown() {
 
 const PART = {
   cli: 'the lp command line tool on macOS and Linux (lp.sh)',
-  keys: 'keys (local vault, keyd swap-in proxy, lp run)',
+  keys: 'keys (local vault, LogicPacks keys swap-in proxy, lp run)',
   registry: 'the registry api.logicpacks.io',
   publicSpaces: 'approved public spaces',
   sharing: 'team key sharing over Cloudflare tunnels',
@@ -74,7 +74,7 @@ const PART = {
   compute: 'bring your own compute (your computer first, your own machines over ssh, a rented GPU only if you opt in) and LLM fine-tuning with LoRA on your Mac or an NVIDIA GPU',
   chatRunner: 'works in chat apps (Claude.ai, ChatGPT) through the paired runner',
   autoUse: 'auto-use: connect once and the agent uses matching packs and your preferences by itself',
-  openSourceCli: 'the open-source lp CLI and keyd',
+  openSourceCli: 'the open-source lp CLI and LogicPacks keys',
 };
 const parts = (live) => Object.entries(LIVE).filter(([, v]) => v === live).map(([k]) => PART[k] ?? k).join('; ');
 
@@ -110,11 +110,11 @@ export function homeFactsMarkdown(catalogue = null) {
     '- **What leaves your machine:** your @handle and public key, metadata for spaces and packs you push, and masked key hints (like `sk-…243`). Never key values. Your notes and preferences stay local unless you sync or share them. The CLI sends no telemetry: it calls the registry only for commands that need it, and checks for a new version at most once a day (`LP_NO_UPDATE_CHECK=1` turns that off). The registry logs method, path, status and time per request.',
     `- **What you get:** ${parts(true)}. Open protocol: Pack Protocol 1.0, Apache-2.0, with a conformance suite (https://github.com/Tech-Realm/pack-protocol).`,
     `- **Open protocol:** ${OPEN.text} Use ours, host your own (implement the registry API in openapi.json, check it with the conformance suite), or build it into your agent (${OPEN.protocolRepo}/blob/main/PROTOCOL.md).`,
-    `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and keyd are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
+    `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and LogicPacks keys are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
     `- **Who runs this:** ${OPERATOR_SENTENCE} ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
     `- **Cost:** ${freeCommitment()} No subscription, no platform fee, no credits. We plan to charge only for optional rented compute and enterprise features (private packs, governance) (${u('/pricing.md')}).`,
     `- **Install (you run it once):** macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
-    `- **Keys are not a secret manager:** ${KEYS.title} ${KEYS.sub} ${KEYS.live} ${KEYS.coming}`,
+    `- **Keys:** ${KEYS.title} ${KEYS.sub} (${KEYS.subNote}.) ${KEYS.owner} ${KEYS.live} ${KEYS.coming}`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
     `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; pack format ${u('/pack-format.md')}; public packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
@@ -271,7 +271,7 @@ The value is not sent to the LogicPacks registry, not written to any space or pa
 
 ## 2. How programs use a key without seeing it
 
-\`lp run -- <command>\` starts the command with placeholders (\`lp_sealed_<id>\`) instead of values and points its HTTP(S) proxy at \`lp keyd\`, a local service on 127.0.0.1 only. keyd swaps the placeholder for the value on the way out, only to the hosts and for the packs the key allows, and within its rate limit. TLS is intercepted with a certificate generated on your machine and trusted only by that command (through SSL_CERT_FILE, NODE_EXTRA_CA_CERTS and REQUESTS_CA_BUNDLE), not by your system.
+\`lp run -- <command>\` starts the command with placeholders (\`lp_sealed_<id>\`) instead of values and points its HTTP(S) proxy at LogicPacks keys, a local service on 127.0.0.1 only. LogicPacks keys swaps the placeholder for the value on the way out, only to the hosts and for the packs the key allows, and within its rate limit. TLS is intercepted with a certificate generated on your machine and trusted only by that command (through SSL_CERT_FILE, NODE_EXTRA_CA_CERTS and REQUESTS_CA_BUNDLE), not by your system.
 
 \`--inject\` puts the real value in the environment for a tool that cannot use a proxy. It is logged and flagged.
 
@@ -281,7 +281,7 @@ api.logicpacks.io stores: the spaces index (public-approved readable without log
 
 ## 4. Team sharing
 
-A teammate's request goes through the key owner's machine over a Cloudflare tunnel (\`lp host up\`). The owner's keyd checks the ticket signature, its own local grant list and the key's policy before it injects the key. Policy changes are signed by the owner's local key, so the registry cannot loosen them. Shared keys work only while the owner's machine (or the team host) is on.
+A teammate's request goes through the key owner's machine over a Cloudflare tunnel (\`lp host up\`). The owner's LogicPacks keys service checks the ticket signature, its own local grant list and the key's policy before it injects the key. Policy changes are signed by the owner's local key, so the registry cannot loosen them. Shared keys work only while the owner's machine (or the team host) is on.
 
 ## 5. Removing access
 

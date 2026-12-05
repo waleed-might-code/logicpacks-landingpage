@@ -166,7 +166,7 @@ export const OPEN = {
   title: 'Open source. Open protocol. We hope every agent speaks it one day.',
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
   cliOpen: false,
-  text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The logicpacks CLI and keyd are free to use; their source is not public yet.',
+  text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The logicpacks CLI and LogicPacks keys are free to use; their source is not public yet.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
     { title: 'Host your own', text: 'Run a registry of your own: implement the registry API in openapi.json and check it with the conformance suite.', href: 'https://github.com/Tech-Realm/pack-protocol#readme', cta: 'Registry API and conformance' },
@@ -181,10 +181,14 @@ export const OPEN = {
 //   not built: per-endpoint allow/deny (path/method), blocking specific queries, a per-dev call log you can view
 //         (keyd writes local host-level log lines only), rules managed by asking your agent.
 export const KEYS = {
-  title: 'Not a secret manager. A key you control down to every endpoint.',
-  sub: 'Give each developer their own key to Stripe, OpenAI or any API. Allow or block specific calls and see everything their agent does, just by asking your agent.',
-  live: 'Live today: a key per developer that their agent can use but never see, limited to the hosts you allow, with a rate limit, an expiry and instant revoke. The real key never leaves your machine.',
-  coming: 'Coming: endpoint rules, blocking specific queries, the per-developer call log and managing all of it by asking your agent.',
+  // Waleed 2026-12-05 (approved): replaces "Not a secret manager. A key you control down to every endpoint."
+  title: 'Share access, not keys.',
+  sub: 'Every teammate gets their own key, every call is logged, and you change the rules by asking your agent.',
+  subNote: 'Call log and rules by asking your agent: Coming',
+  // True today: the key policy lives only on the owner's machine; a guest's agent has no way to edit it.
+  owner: "Only the owner's agent can change the rules, never a guest's.",
+  live: 'Live today: a key per person that their agent can use but never see, with an expiry and instant revoke, limited to the hosts you allow and rate-limited. The real key never leaves your machine.',
+  coming: 'Coming: the call log you can view, endpoint rules, blocking specific queries, and changing the rules by asking your agent.',
   flow: ["Dev's agent", 'LogicPacks key', 'Your overlay', 'Stripe'],
   overlay: ['rules', 'log'],
   chips: [['refunds', 'blocked'], ['charges', 'read only']],

@@ -165,7 +165,11 @@ export default function Lab() {
       <WorksWith />
 
       <Block id="keys" n="01" label="Keys" title={KEYS.title}>
-        <p className="max-w-[42rem] text-[17px] leading-relaxed text-muted">{KEYS.sub}</p>
+        <p className="max-w-[42rem] text-[17px] leading-relaxed text-muted">
+          {KEYS.sub}
+          <span className="ml-2 whitespace-nowrap rounded-full border border-line px-2 py-0.5 align-middle font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{KEYS.subNote}</span>
+        </p>
+        <p data-testid="keys-owner" className="mt-4 max-w-[42rem] text-[16px] font-medium text-ink">{KEYS.owner}</p>
         <div data-testid="keys-flow" className="mt-8 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
           {KEYS.flow.map((step, i) => (
             <div key={step} className="flex flex-col items-center gap-2 sm:flex-row sm:flex-1">

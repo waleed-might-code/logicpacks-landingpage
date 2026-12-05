@@ -3,7 +3,7 @@
 `logicpacks` is the same program as `lp`. Configs use it because `lp` is also the printer command on macOS and Linux.
 
 `lp mcp` is an MCP server. Any MCP client (Claude Code, Codex, OpenCode, Cursor, Gemini CLI) can then find, run, check,
-push and share packs. Keys stay in keyd: the model sees key NAMES, masked hints and `lp_sealed_*` placeholders, never values.
+push and share packs. Keys stay on your machine with LogicPacks keys: the model sees key NAMES, masked hints and `lp_sealed_*` placeholders, never values.
 
 ## Add it to your client
 
