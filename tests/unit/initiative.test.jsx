@@ -94,7 +94,7 @@ describe('/leaderboard', () => {
     ]);
     expect(md).toContain('No entries in this view yet.');
     expect(md).toContain('| 1 | @ann | 1.20k | 9.00k | reported | 2 |');
-    expect(md).toContain('Reference (not ranked)');
+    expect(md).toContain('Reference, not ranked here (self-reported)');
     expect(md).toContain('cannot be made fully cheat-proof');
   });
 

@@ -75,14 +75,14 @@ export function boardMarkdown(boards, base = 'https://logicpacks.io') {
   for (const b of boards) {
     const label = `${PERIODS.find((p) => p[0] === b.period)?.[1] ?? b.period}, ${b.by === 'project' ? 'projects' : 'people'}, ${VIEWS.find((v) => v[0] === b.view)?.[1] ?? b.view}`;
     out.push(`## ${label}`, '', `Days ${b.since} to ${b.to} (UTC).`, '');
-    for (const r of b.reference || []) out.push(`Reference (not ranked): **${r.display || r.handle}**, ${fmtTokens(r.tokens)} tokens without cache reads (${fmtTokens(r.tokens_with_cache)} with). ${r.label}.`, '');
+    if (b.view === 'default') for (const r of b.reference || []) out.push(`Reference, not ranked here (self-reported): ${r.label}. ${fmtTokens(r.tokens)} tokens without cache reads (${fmtTokens(r.tokens_with_cache)} with).`, '');
     if (!b.rows?.length) {
       out.push('No entries in this view yet.', '');
       continue;
     }
     out.push('| # | Who | Tokens (no cache reads) | With cache reads | Tier | Days |', '|---|---|---|---|---|---|');
     for (const r of b.rows.slice(0, 50)) {
-      const who = b.by === 'project' ? `${r.project?.name || r.project?.slug} (@${r.handle}${r.project?.sdg ? `, SDG ${r.project.sdg}` : ''})` : `@${r.handle}${r.github ? ` (github: ${r.github})` : ''}`;
+      const who = b.by === 'project' ? `${r.project?.name || r.project?.slug} (@${r.handle}${r.project?.sdg ? `, SDG ${r.project.sdg}` : ''})` : r.official ? `${r.display || r.handle} (official team, self-reported)` : `@${r.handle}${r.github ? ` (github: ${r.github})` : ''}`;
       out.push(`| ${r.rank} | ${who} | ${fmtTokens(r.tokens)} | ${fmtTokens(r.tokens_with_cache)} | ${r.badge} | ${r.days} |`);
     }
     out.push('');

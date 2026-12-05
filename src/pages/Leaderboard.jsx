@@ -60,12 +60,12 @@ function Board() {
         <Tabs label="Period" items={PERIODS} value={period} onChange={setPeriod} />
         <Tabs label="Group by" items={BYS} value={by} onChange={setBy} />
       </div>
-      {data?.reference?.length > 0 && (
+      {view === 'default' && data?.reference?.length > 0 && (
         <ul data-testid="lb-reference" className="mt-6 space-y-2">
           {data.reference.map((r) => (
             <li key={r.handle} className="rounded-xl border border-line bg-[#141413]/60 px-4 py-3 text-[14px] text-muted">
-              <span className={`${mono} mr-2 text-[10px] text-faint`}>Reference, not ranked</span>
-              <span className="text-ink">{r.display || r.handle}</span>: {fmtTokens(r.tokens)} tokens without cache reads ({fmtTokens(r.tokens_with_cache)} with). {r.label}.
+              <span className={`${mono} mr-2 text-[10px] text-faint`}>Reference, not ranked here</span>
+              <span className="text-ink">{r.display || r.handle}</span>: {fmtTokens(r.tokens)} tokens without cache reads ({fmtTokens(r.tokens_with_cache)} with). Our own agents' logs, self-reported, de-duplicated across our machines; ranked on the Reported tab.
             </li>
           ))}
         </ul>
@@ -101,7 +101,8 @@ function Board() {
                       </>
                     ) : (
                       <>
-                        <span className="text-ink">@{r.handle}</span>
+                        <span className="text-ink">{r.official ? r.display || r.handle : `@${r.handle}`}</span>
+                        {r.official && <span className={`${mono} ml-2 text-[9px] text-faint`}>Official team · self-reported</span>}
                         {r.github && <span className="block text-[12px] text-muted">GitHub: {r.github}</span>}
                         {r.projects?.length > 0 && (
                           <span className="block text-[12px] text-muted">
