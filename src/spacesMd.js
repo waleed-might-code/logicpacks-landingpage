@@ -1,4 +1,4 @@
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, EARLY_USERS, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -36,7 +36,9 @@ export function leadMarkdown() {
     '',
     ...(CONVERTER.live ? [`- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>) to read it as a pack, or have your agent run \`${AGENT_ADD}\`. Keys you don't have get a local, stateful mock with demo data.`] : []),
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share} ${FOR_NOT.contributorLead}`,
+    `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
     `- **Used by us:** ${PROOF}`,
+    `- **Early users:** ${EARLY_USERS}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
@@ -105,11 +107,13 @@ export function homeFactsMarkdown(catalogue = null) {
     '## LogicPacks in brief',
     '',
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
+    `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
     `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key.`,
     `- **Then keys:** when they need the real service, give them a per-person key their agent can use but never see. ${KEYS_NEVER}`,
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
     `- **Used by us:** ${PROOF}`,
+    `- **Early users:** ${EARLY_USERS}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
@@ -211,13 +215,14 @@ ${WHY_NOT.honest}
 
 - **What is it for?** ${FOR_NOT.for}
 - **What is it not for?** ${FOR_NOT.not}
+- **Does it work with private repos?** Yes. ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}
 - **I want to add a contributor. Do I still need GitHub?** Yes. ${FOR_NOT.contributor}
 - **Why not just give them their own capped key from the provider?** ${FOR_NOT.vsProvider}
 - **What if my machine is off?** ${FOR_NOT.offline}
 - **Do you see my keys?** No. ${KEYS_NEVER} ${TRUST_PLAIN[1]} Details: ${SITE_URL}/security.md.
 - **What about keys hardcoded in the repo?** ${SCAN_TIP}
 - **Does it work for vibe-coded apps?** ${VIBE()}
-- **Who uses it?** ${PROOF}
+- **Who uses it?** ${PROOF} ${EARLY_USERS}
 - **Has anyone outside tested it?** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}
 - **Is it open source?** ${OPEN.text}
 - **Can I check what holds my keys?** Yes. ${OPEN.cliLine}

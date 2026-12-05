@@ -174,6 +174,9 @@ export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.
 export const PROOF = 'Since February 2026, TechRealm, our AI development arm, has handed 400+ repos and over 50 million lines of code between people and agents with packs, across our own companies.';
 // Waleed 2026-12-05 (via coordinator): a PRIVATE disclosure program exists and independent researchers have tested it.
 // No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
+// Early users (Waleed 2026-12-05, via coordinator): named with permission. Several work with us; say so. No quotes, ratings
+// or photos; Haroon is first name only; never the owner's name.
+export const EARLY_USERS = 'Tried by early users, including developers who work with us: Huzaifa Shafi, Shoaib Shoukat, Haroon and Faizan Arif.';
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
 export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
@@ -208,8 +211,13 @@ export const FOR_NOT = {
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
   // Coordinator 2026-12-05: converter + add --clone + local stateful mocks confirmed live, no account, clean machine.
-  share: 'Want people to USE your app? Host it (Vercel, Netlify, TestFlight). Want someone to WORK on it? Send them logicpacks.io/<you>/<repo>.',
-  contributorLead: 'For a contributor: GitHub gives them the code; send them logicpacks.io/<you>/<repo> and their agent can run it today on local mocks, before you share any live key.',
+  share: 'Want people to USE your app? Host it (Vercel, Netlify, TestFlight). Want someone to WORK on it? Send them logicpacks.io/<you>/<repo> (a private repo works too, through their own GitHub access).',
+  // Coordinator 2026-12-05: private repos confirmed in lp 1.0.20 (add --clone with the user's own GitHub access, local
+  // analysis + mocks; logicpacks.io/o/r for a private repo = 404 page with the command; owner: logicpacks repo share,
+  // names-only + E2E-encrypted files, by @handle or single-use code; server keeps repo name + key NAMES only).
+  privateRepos: 'Works with private repos: it runs locally with your own GitHub access. We never see your code unless you choose to share it, end-to-end encrypted.',
+  privateHow: 'Anyone with access to the repo runs `uvx logicpacks@latest add github.com/<owner>/<repo> --clone` (analysis and mocks run on their machine). To hand it over yourself, `logicpacks repo share` sends it by @handle or a single-use code, files end-to-end encrypted; our server keeps only the repo name and the key names, never values.',
+  contributorLead: 'For a contributor: GitHub gives them access to the code, public or private; their agent runs `uvx logicpacks@latest add github.com/<you>/<repo> --clone` and can run the app today on local mocks, before you share any live key.',
   contributor: 'Adding a contributor to a vibe-coded app: GitHub (or GitLab) gives them the code and your pull-request reviews. LogicPacks gives their agent the rest, which GitHub does not carry: the keys it can use but never see, one per person with expiry and instant revoke, plus the environment, rules and playbooks. Use the two together. Give them dev or test keys where you can (a staging Supabase project, Stripe test mode) and share those through LogicPacks too, so even those never sit in their .env or their agent\'s context.',
   // True (2026-12-05): Supabase service-role keys, Stripe secret keys and WhatsApp Cloud API tokens have no spending cap
   // and are sent as HTTP headers, which keyd swaps. Database URLs (non-HTTP) are NOT proxied, so they are not named.
