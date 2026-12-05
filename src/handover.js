@@ -176,7 +176,7 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 // No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
 // Early users: ON HOLD (Waleed 2026-12-05). Do not publish names until the coordinator says so.
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
-export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io.';
+export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
 // owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
 // Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared
@@ -215,7 +215,7 @@ export const FOR_NOT = {
   // names-only + E2E-encrypted files, by @handle or single-use code; server keeps repo name + key NAMES only).
   privateRepos: 'Works with private repos: it runs locally with your own GitHub access. We never see your code unless you choose to share it, end-to-end encrypted.',
   privateHow: 'Anyone with access to the repo runs `uvx logicpacks@latest add github.com/<owner>/<repo> --clone` (analysis and mocks run on their machine). To hand it over yourself, `logicpacks repo share` sends it by @handle or a single-use code, files end-to-end encrypted; our server keeps only the repo name and the key names, never values.',
-  contributorLead: 'For a contributor: GitHub gives them access to the code, public or private; their agent runs `uvx logicpacks@latest add github.com/<you>/<repo> --clone` and can run the app today on local mocks, before you share any live key.',
+  contributorLead: 'For a contributor: GitHub gives them the code, public or private; LogicPacks gives them a working setup. Their agent runs `uvx logicpacks@latest add github.com/<you>/<repo> --clone` and can run the app today on local mocks, before you share any live key.',
   contributor: 'Adding a contributor to a vibe-coded app: GitHub (or GitLab) gives them the code and your pull-request reviews. LogicPacks gives their agent the rest, which GitHub does not carry: the keys it can use but never see, one per person with expiry and instant revoke, plus the environment, rules and playbooks. Use the two together. Give them dev or test keys where you can (a staging Supabase project, Stripe test mode) and share those through LogicPacks too, so even those never sit in their .env or their agent\'s context.',
   // True (2026-12-05): Supabase service-role keys, Stripe secret keys and WhatsApp Cloud API tokens have no spending cap
   // and are sent as HTTP headers, which keyd swaps. Database URLs (non-HTTP) are NOT proxied, so they are not named.
