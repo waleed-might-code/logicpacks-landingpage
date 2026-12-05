@@ -5,7 +5,7 @@ const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
   ['/', 'text/html', ["Your agent can explain your code. It can't hand over the keys.", 'Works on my machine. Now it works on theirs.', 'Use logicpacks.io to', 'Why not just ask your agent?', 'No secrets and no access to share? A doc from your agent is enough.', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Sane handovers for agents and humans.', 'pipx install logicpacks', 'logicpacks mcp install claude --apply', 'AI slop. But it works. Keep it that way.', ...OPERATOR], ['human-reviewed', 'Outcomes over outputs']],
-  ['/index.md', 'text/markdown', ["# Your agent can explain your code. It can't hand over the keys.", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', 'sk-…243', ...OPERATOR]],
+  ['/index.md', 'text/markdown', ['LogicPacks: deterministic sharing for agentic codebases.', "# Your agent can explain your code. It can't hand over the keys.", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', 'sk-…243', ...OPERATOR]],
   ['/packs', 'text/html', ['Packs', 'logicpacks pack use', 'Trending (24h)', ...OPERATOR]],
   ['/packs.md', 'text/markdown', ['# LogicPacks public packs', 'logicpacks pack use <space>/<pack>', '| Pack |']],
   ['/packs.json', 'application/json', ['"packs"', '"install"', '"usage"']],
@@ -99,7 +99,7 @@ if (!base.includes('localhost')) {
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.
 for (const [path, needles] of [
-  ['/', ['<title>LogicPacks: sane handovers for agents and humans</title>', 'name="description" content="Your agent can explain your code.', 'property="og:description" content="Your slop works.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/', ['<title>LogicPacks: deterministic sharing for agentic codebases</title>', 'name="description" content="Deterministic sharing for agentic codebases.', 'property="og:description" content="Deterministic sharing for agentic codebases. Your slop works.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
   ['/learn', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
   ['/download', ['content="noindex']],

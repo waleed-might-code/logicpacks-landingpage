@@ -5,6 +5,9 @@
 export const HERO = {
   headline: "Your agent can explain your code. It can't hand over the keys.",
   subline: 'LogicPacks gives the next dev\u2019s agent keys it can use but never see, access you can revoke, and guardrails every agent follows.',
+  // Category line (Waleed 2026-12-05): <title>, first line of the twins, meta/OG lead, a short line under the hero.
+  category: 'Deterministic sharing for agentic codebases.',
+  categoryLine: 'Same environment, same rules, same access, every time, whichever agent opens it.',
   // Was the headline until the 2026-12-05 afternoon; now a section heading and the <title> suffix.
   tagline: 'Sane handovers for agents and humans.',
   // Eyebrow directly above the headline (Waleed 2026-12-05).

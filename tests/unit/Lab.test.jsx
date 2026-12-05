@@ -22,6 +22,7 @@ describe('Home (handover thesis, 2026-12-05)', () => {
     expect(screen.getByTestId('kicker')).toHaveTextContent(HERO.kicker);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(HERO.headline);
     expect(screen.getByTestId('subline')).toHaveTextContent(HERO.subline);
+    expect(screen.getByTestId('category')).toHaveTextContent(`${HERO.category} ${HERO.categoryLine}`);
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('install')).toHaveTextContent('pipx install logicpacks');
     expect(screen.getByTestId('connect')).toHaveTextContent('logicpacks mcp install claude --apply');

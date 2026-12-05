@@ -131,6 +131,7 @@ export default function Lab() {
           {layout === 'above' ? <Headline /> : null}
           <div className={layout === 'above' ? 'mt-10' : 'mt-8'}><PromptBar items={PROMPT_LINES} /></div>
           {layout === 'below' ? <Headline below /> : null}
+          <p data-testid="category" className="mx-auto mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted"><span className="text-ink">{HERO.category}</span> {HERO.categoryLine}</p>
           <div className="mt-10 flex flex-col items-center gap-4">
             <Install />
             <div data-testid="connect" className="flex max-w-[34rem] flex-col items-center gap-1 text-[13px] text-faint">

@@ -20,16 +20,16 @@ const allComing = !LIVE.cli;
 // Who runs it (Waleed, 2026-11-01). Never a subsidiary; never the owner's name, email or mobile.
 export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the software team. Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994, the legal entity that hosts and is responsible for the service.';
 
-export const DEFINITION = `${HERO.headline} ${HERO.subline}`;
+export const DEFINITION = `${HERO.category} ${HERO.headline} ${HERO.subline}`;
 
-export const SPACES_DESCRIPTION = `${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
+export const SPACES_DESCRIPTION = `${HERO.category} ${HERO.categoryLine} ${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
 // pack differs from a skill or MCP server, and that the old collaborative-workspace description is out of date.
 export function leadMarkdown() {
   return [
-    `**${HERO.headline}** ${HERO.subline} ${HERO.tagline}`,
+    `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.categoryLine} ${HERO.headline} ${HERO.subline}`,
     '',
     `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
@@ -123,7 +123,7 @@ export function homeFactsMarkdown(catalogue = null) {
 }
 
 export function aboutMarkdown(previewTop = '', forAssistants = '', whoExtra = '') {
-  return `# About LogicPacks: ${HERO.headline}
+  return `# About LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1).replace(/\.$/, '')}
 
 ${previewTop}${leadMarkdown()}
 Neutral facts about LogicPacks, with links to the source pages. Updated 2026-12-04.

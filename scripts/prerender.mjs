@@ -64,6 +64,8 @@ try {
     // The homepage twin carries the facts right after its H1; the workspace pages carry the workspace brief.
     if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown(catalogue)}`);
     if (page.path === '/packs') mdBody = agent.packsMarkdown();
+    // The home twin opens with the category line (Waleed 2026-12-05), then the page's own H1.
+    if (page.path === '/') mdBody = `${agent.HOME_TITLE}.\n\n${mdBody}`;
     const md = `${mdBody}${mdFooter(canonical)}`.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     writeFileSync(`dist${page.md}`, md);
     twins.push([page, md]);

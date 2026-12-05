@@ -29,7 +29,7 @@ import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
-  '/': `LogicPacks: ${HERO.tagline.replace(/\.$/, '').toLowerCase()}`,
+  '/': `LogicPacks: ${HERO.category.replace(/\.$/, '').toLowerCase()}`,
   '/packs': 'Packs · LogicPacks',
   '/learn': 'How LogicPacks works',
   '/protocol': 'Pack Protocol · LogicPacks',

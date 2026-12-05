@@ -23,7 +23,7 @@ canvas{position:absolute;inset:0}.w{position:absolute;left:84px;right:84px;top:9
 h1{font:380 ${title.length > 40 ? 64 : 78}px/1.04 F;letter-spacing:-.02em;margin-top:34px;max-width:${title.length > 40 ? 20 : 15}ch}
 p{font:400 26px/1.35 G;color:#a3a3a1;margin-top:26px;max-width:30ch}
 .f{position:absolute;left:84px;bottom:56px;font:500 18px M;color:#6f6f6d;letter-spacing:.06em}
-</style></head><body><canvas id=c width=1200 height=630></canvas><div class=w><div class=k>LogicPacks · sane handovers for agents and humans</div><h1>${title}</h1><p>${sub}</p></div>
+</style></head><body><canvas id=c width=1200 height=630></canvas><div class=w><div class=k>LogicPacks · deterministic sharing for agentic codebases</div><h1>${title}</h1><p>${sub}</p></div>
 <div class=f>logicpacks.io · use logicpacks.io to …</div>
 <script>const c=document.getElementById('c').getContext('2d');const W=[[.11,1.6,0,.34],[.08,2.3,1.7,.58],[.14,1.1,3.1,.8]];
 for(let y=9;y<630;y+=18)for(let x=9;x<1200;x+=18){const u=x/1200;let g=0;for(const[a,k,p,yy]of W){const ly=(yy+a*Math.sin(u*6.283*k+p+2))*630;const d=Math.abs(y-ly)/29;g=Math.max(g,Math.exp(-d*d))}
