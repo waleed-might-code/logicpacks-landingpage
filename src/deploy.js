@@ -28,7 +28,7 @@ export const MORE = [
   ['logicpacks deploy stop | delete', 'stop a backend or remove a preview / the whole app'],
 ];
 
-export const AGENT_PROMPT = `Deploy this repo with LogicPacks Deploy (https://logicpacks.io/deploy.md). Install the CLI with \`pip install -U logicpacks\` if needed. Run \`logicpacks deploy login cloudflare --link-only\`, show me the link and wait until I say I copied the token, then run \`logicpacks deploy login cloudflare --from-clipboard\` (never print the token). If there is a backend, ask for my email, show me https://logicpacks.io/deploy#terms, and after I agree run \`logicpacks deploy login logicpacks --email <mine> --accept-terms\`. Then run \`logicpacks deploy\` and give me the URLs. Finally set up push-to-deploy with \`logicpacks deploy ci --set-secrets\` and commit the workflow.`;
+export const AGENT_PROMPT = `Deploy this repo with LogicPacks Deploy (https://logicpacks.io/deploy.md). Install the CLI with \`pip install -U logicpacks\` if needed. Run \`logicpacks deploy login cloudflare --link-only\`, show me the link and wait until I say I copied the token, then run \`logicpacks deploy login cloudflare --from-clipboard\` (never print the token). If there is a backend, ask for my email, show me https://logicpacks.io/deploy/terms, and after I agree run \`logicpacks deploy login logicpacks --email <mine> --accept-terms\`. Then run \`logicpacks deploy\` and give me the URLs. Finally set up push-to-deploy with \`logicpacks deploy ci --set-secrets\` and commit the workflow.`;
 
 export const HOW_IT_RUNS = [
   "Frontends are built on your machine (or in your GitHub Action) and uploaded to Cloudflare Pages in your own account with wrangler. We never see your Cloudflare token.",
