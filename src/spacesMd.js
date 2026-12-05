@@ -1,4 +1,4 @@
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -35,11 +35,12 @@ export function leadMarkdown() {
     `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.categoryLine} ${HERO.headline} ${HERO.subline}`,
     '',
     ...(CONVERTER.live ? [`- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>) to read it as a pack, or have your agent run \`${AGENT_ADD}\`. Keys you don't have get a local, stateful mock with demo data.`] : []),
+    `- **Sharing a vibe-coded app:** ${FOR_NOT.share} ${FOR_NOT.contributorLead}`,
     `- **Used by us:** ${PROOF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
-    `- **Adding a contributor:** ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
+    `- **Adding a contributor:** ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
     `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
@@ -103,12 +104,16 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
+    `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
+    `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key.`,
+    `- **Then keys:** when they need the real service, give them a per-person key their agent can use but never see. ${KEYS_NEVER}`,
+    `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
     `- **Used by us:** ${PROOF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
-    `- **Keys:** ${KEYS_NEVER} Plain words: ${SITE_URL}/security.md.`,
+    `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
-    `- **Adding a contributor:** ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
+    `- **Adding a contributor:** ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
     `- **Why now:** ${PROBLEM.points.map(([t, d]) => `${t}: ${d}`).join(' ')} ${BELIEF.title} ${BELIEF.text}`,
     `- **The flood (public posts, quoted word for word, checked ${FLOOD[0] ? '2026-12-05' : ''}):** ${FLOOD.map((f) => `${f.author} (${f.date}, ${f.url})`).join('; ')}. Quotes: ${SITE_URL}/flood.md.`,

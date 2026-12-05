@@ -207,6 +207,9 @@ export const FOR_NOT = {
   // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
+  // Coordinator 2026-12-05: converter + add --clone + local stateful mocks confirmed live, no account, clean machine.
+  share: 'Want people to USE your app? Host it (Vercel, Netlify, TestFlight). Want someone to WORK on it? Send them logicpacks.io/<you>/<repo> (public repos today).',
+  contributorLead: 'For a contributor: GitHub gives them the code; send them logicpacks.io/<you>/<repo> and their agent can run it today on local mocks, before you share any live key.',
   contributor: 'Adding a contributor to a vibe-coded app: GitHub (or GitLab) gives them the code and your pull-request reviews. LogicPacks gives their agent the rest, which GitHub does not carry: the keys it can use but never see, one per person with expiry and instant revoke, plus the environment, rules and playbooks. Use the two together. Give them dev or test keys where you can (a staging Supabase project, Stripe test mode) and share those through LogicPacks too, so even those never sit in their .env or their agent\'s context.',
   // True (2026-12-05): Supabase service-role keys, Stripe secret keys and WhatsApp Cloud API tokens have no spending cap
   // and are sent as HTTP headers, which keyd swaps. Database URLs (non-HTTP) are NOT proxied, so they are not named.
