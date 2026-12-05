@@ -162,8 +162,9 @@ export const PROMPT_EXAMPLES = [
   { text: "show me what Ahmed's agent has been doing to my app", works: false, at: '1.0.22', how: 'call log' },
   { text: "make sure Ahmed can't destroy my app", works: false, at: '1.0.22', how: 'endpoint rules + GitHub branch protection via invite' },
   { text: 'deploy it', works: false, at: '1.0.22', how: 'logicpacks deploy' },
-  // Dropped for now: "show how many backend calls my app got this week". deploy.logicpacks.io/v1/status (checked
-  // 2026-12-05) exposes credits and backends, not request counts. Add it only once a real command returns them.
+  // Deploy agent 2026-12-05: `logicpacks deploy stats [app] --week` (hand/deploy c902593; MCP deploy_stats; owner-only,
+  // signed-in deploy account). Sample: "cr-a: 15 backend calls in the last 7 days (2xx 5, 3xx 0, 4xx 10, 5xx 0) ...".
+  { text: 'show how many backend calls my app got this week', works: false, at: '1.0.22', how: 'logicpacks deploy stats --week' },
 ];
 // The lines the bar rotates through. Since the 2026-12-05 review ("agents verify the claims"): verified flows only.
 // The other direction line (orders-API-only keys) needs a feature that is not built yet; flip `works` once it is verified
