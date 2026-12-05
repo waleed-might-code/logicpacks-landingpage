@@ -19,7 +19,7 @@ mkdirSync(frames, { recursive: true });
 mkdirSync(out, { recursive: true });
 
 const FPS = 30;
-const POSTER_T = 3.35; // the swapped URL on the repo page: tells the story without motion
+const POSTER_T = 6.9; // the real converter page, scrolled to "Run it locally with your agent"
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 });
 await page.goto(`file://${path.join(here, 'converter-demo.html')}`);

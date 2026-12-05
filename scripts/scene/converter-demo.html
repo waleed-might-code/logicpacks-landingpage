@@ -42,7 +42,7 @@
   /* logicpacks screen */
   .lp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #121419; }
   .lp .brand { font-weight: 600; font-size: 15px; letter-spacing: -.01em; color: #ECE8DF; }
-  .lp .name { font-family: Fraunces; font-variation-settings: 'opsz' 144; font-weight: 360; font-size: 44px; letter-spacing: -.02em; }
+  .lp .name { font-family: Fraunces; font-variation-settings: 'opsz' 144; font-weight: 360; font-size: 38px; letter-spacing: -.02em; }
   .lp .status { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #8C8A85; }
   .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #2A2D35; border-top-color: #F0B44C; }
   .track { width: 280px; height: 3px; border-radius: 3px; background: #23262d; overflow: hidden; position: relative; }
@@ -64,35 +64,39 @@
     </div>
     <div class="page" id="repo">
       <div class="repo">
-        <h1><b>acme /</b> orders</h1>
+        <h1><b>Tech-Realm /</b> pack-protocol</h1>
         <div class="tabs"><span>Code</span><span>Issues</span><span>Pull requests</span><span>Actions</span></div>
         <div class="files">
-          <div><span>main</span><em>42 commits</em></div>
-          <div><span>src/</span><em>add refunds endpoint</em></div>
-          <div><span>migrations/</span><em>orders table</em></div>
-          <div><span>.env.example</span><em>STRIPE_KEY, DATABASE_URL</em></div>
-          <div><span>package.json</span><em>bump deps</em></div>
-          <div><span>README.md</span><em>setup notes</em></div>
+          <div><span>main</span><em>Apache-2.0</em></div>
+          <div><span>conformance/</span><em>conformance suite</em></div>
+          <div><span>examples/</span><em>valid and invalid packs</em></div>
+          <div><span>schemas/</span><em>JSON Schemas</em></div>
+          <div><span>PROTOCOL.md</span><em>the spec</em></div>
+          <div><span>openapi.json</span><em>registry API</em></div>
         </div>
-        <p class="readme">Order service for the shop. Needs Stripe and a Postgres database to run.</p>
+        <p class="readme">Pack Protocol 1.0: the open format behind LogicPacks.</p>
       </div>
     </div>
     <div class="page lp" id="lp" style="opacity:0">
       <div class="brand">LogicPacks</div>
-      <div class="name">acme/orders</div>
+      <div class="name">Tech-Realm/pack-protocol</div>
       <div id="lp-result">
         <div class="status"><div class="spin" id="spin"></div><span>Building pack&hellip;</span></div>
       </div>
       <div class="track"><i id="shimmer"></i></div>
+    </div>
+    <!-- The real converter page for this repo (logicpacks.io/Tech-Realm/pack-protocol, captured 2026-12-05 by shot.mjs). -->
+    <div class="page" id="real" style="opacity:0; overflow:hidden; background:#0b0b0b">
+      <img id="realimg" src="result.png" style="width:838px; display:block" alt="" />
     </div>
   </div>
   <div class="key" id="key">Enter &#9166;</div>
   <svg class="cursor" id="cursor" viewBox="0 0 22 22"><path d="M3 2l14 8-6 1.6L8 18z" fill="#ECE8DF" stroke="#121419" stroke-width="1.2" stroke-linejoin="round"/></svg>
 </div>
 <script>
-  const RESULT_READY = false; // flip when #lp-result shows the converter's real output
-  const DURATION = 7.2; // seconds; the last ~1.6 s hold the end frame
-  const HOST = 'github.com', NEW = 'logicpacks.io', PATH = '/acme/orders';
+  const RESULT_READY = true; // the converter is live: end on its real page (#real)
+  const DURATION = 8.4; // seconds; the last ~1.6 s hold the end frame
+  const HOST = 'github.com', NEW = 'logicpacks.io', PATH = '/Tech-Realm/pack-protocol';
   const $ = (id) => document.getElementById(id);
   const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
   const seg = (t, a, b) => ease((t - a) / (b - a));
@@ -137,6 +141,12 @@
     // loading state: spinner and shimmer keep moving
     $('spin').style.transform = `rotate(${t * 360}deg)`;
     $('shimmer').style.left = `${(((t * 0.75) % 1) * 370) - 90}px`;
+    if (RESULT_READY) {
+      // short "building" beat, then the real page fades in and scrolls to "Run it locally with your agent"
+      const rv = seg(t, 4.9, 5.3);
+      $('real').style.opacity = String(rv);
+      $('realimg').style.transform = `translateY(${-lerp(0, 300, seg(t, 5.6, 6.8))}px)`;
+    }
   };
   window.DURATION = DURATION;
   render(0);

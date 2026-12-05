@@ -1,4 +1,4 @@
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -34,6 +34,7 @@ export function leadMarkdown() {
   return [
     `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.categoryLine} ${HERO.headline} ${HERO.subline}`,
     '',
+    ...(CONVERTER.live ? [`- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>) to read it as a pack, or have your agent run \`${AGENT_ADD}\`. Keys you don't have get a local, stateful mock with demo data.`] : []),
     `- **Used by us:** ${PROOF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
@@ -120,7 +121,7 @@ export function homeFactsMarkdown(catalogue = null) {
     '- **Who does the typing:** after setup, your agent runs the `logicpacks` commands for you, on your machine, following a built-in skill you can read and delete. The first run of a pack someone else wrote stops for your yes, asked by lp itself (a dialog on your Mac or your terminal), showing what the pack does and which keys it uses; your agent cannot answer it for you. Key values never reach the agent: lp hands it placeholders.',
     `- **Remembering how you work:** ${LIVE.preferences ? '`logicpacks me` keeps your preferences (approval rules, don\'ts, technical level, writing style, spending preferences such as free-first, tools) in a private ledger on your machine. Agents read it at the start of every session and can propose what they learn; nothing is added until you confirm. Confirmed preferences can become skills for Claude Code, Codex and OpenCode (`logicpacks skill`), which you can edit or delete. After setup you do not have to say "use logicpacks.io": a small built-in skill tells your agent to check LogicPacks first.' : `a private ledger: markdown notes you and your agents read and write (\`logicpacks note add\`, \`logicpacks note search\`); it stays on your machine unless you sync it or invite someone (${u('/ledgers.md')}).`}`,
     '- **How a pack becomes public:** a space is listed publicly only after a secret scan and lint. Each pack shows only the level its automated checks earned (L1 or L2 today), with evidence; no pack is called human-checked without an L3 approval. L2 means its checks passed 3 runs in a row; L3 means a person who did not write it approved it with a passkey (agent reviews are refused).',
-    '- **What leaves your machine:** your @handle and public key, metadata for spaces and packs you push, and masked key hints (like `sk-…243`). Never key values. Your notes and preferences stay local unless you sync or share them. The CLI sends no telemetry: it calls the registry only for commands that need it, and checks for a new version at most once a day (`LP_NO_UPDATE_CHECK=1` turns that off). The registry logs method, path, status and time per request.',
+    '- **What leaves your machine:** your @handle and public key, metadata for spaces and packs you push, and key hints that are only `…***` (no characters of the key). Never key values. Your notes and preferences stay local unless you sync or share them. The CLI sends no telemetry: it calls the registry only for commands that need it, and checks for a new version at most once a day (`LP_NO_UPDATE_CHECK=1` turns that off). The registry logs method, path, status and time per request.',
     `- **What you get:** ${parts(true)}. Open protocol: Pack Protocol 1.0, Apache-2.0, with a conformance suite (https://github.com/Tech-Realm/pack-protocol).`,
     `- **Open protocol:** ${OPEN.text} Use ours, host your own (implement the registry API in openapi.json, check it with the conformance suite), or build it into your agent (${OPEN.protocolRepo}/blob/main/PROTOCOL.md).`,
     `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and LogicPacks keys are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
@@ -152,7 +153,7 @@ ${PACK_DEF} Packs are guardrails for agentic programming. A secondary line we al
 
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after scan and lint), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
-- **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, masked hint (\`sk-…243\`), provider, owner, host, created, grants, revoked.
+- **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, a hint that is only \`…***\`, provider, owner, host, created, grants, revoked.
 - **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+, standard library only) for macOS and Linux${LIVE.windows ? ' and Windows' : ''}. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
 
 ## What it includes
@@ -309,7 +310,7 @@ The value is not sent to the LogicPacks registry, not written to any space or pa
 
 ## 3. What the server stores
 
-api.logicpacks.io stores: the spaces index (public-approved readable without login; private and team by membership), categories, the pack index, key metadata (name, masked hint such as \`sk-…243\`, provider, owner, host id, created, grants, revoked) and signed run tickets (ed25519, 15 minutes at most). It rejects any request body that matches common secret patterns.
+api.logicpacks.io stores: the spaces index (public-approved readable without login; private and team by membership), categories, the pack index, key metadata (name, hint that is only \`…***\`, provider, owner, host id, created, grants, revoked) and signed run tickets (ed25519, 15 minutes at most). It rejects any request body that matches common secret patterns.
 
 ## 4. Team sharing
 

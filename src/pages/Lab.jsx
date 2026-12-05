@@ -6,7 +6,7 @@ import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
 import UrlSwap from '../components/UrlSwap';
 import { Link } from 'react-router-dom';
-import { CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
+import { AGENT_ADD, CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
 // Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
@@ -39,7 +39,7 @@ export default function Lab() {
         </h2>
         <div className="mt-10 overflow-hidden rounded-[22px] border border-[#2A2D35]"><ConverterLoop /></div>
         <p className="mt-4 text-[14px] text-[#8C8A85]">
-          {CONVERTER.live ? null : 'The converter is being tested; this shows how it will work. '}
+          {CONVERTER.live ? <>Try it: <a href="/Tech-Realm/pack-protocol" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">logicpacks.io/Tech-Realm/pack-protocol</a>. With your agent: <code className="font-mono text-[13px] text-[#ECE8DF]">{AGENT_ADD}</code>. </> : 'The converter is being tested; this shows how it will work. '}
           <a href="/docs/packs" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Read the pack format</a>
         </p>
       </section>

@@ -75,7 +75,7 @@ export function Privacy() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Your @handle and the public key of each machine you sign in from.</li>
           <li>Metadata for the spaces and packs you push, and the pack files you push (scanned for secrets first).</li>
-          <li>Invites, grants and masked key details: name, a hint like sk-…243, provider, owner and host.</li>
+          <li>Invites, grants and masked key details: name, a hint that is only …*** (no characters of the key), provider, owner and host.</li>
           <li>Request logs with method, path, status and time only, kept for a short time to run the service.</li>
           <li>Usage counts: one hashed address per pack per day, never the address itself.</li>
         </ul>

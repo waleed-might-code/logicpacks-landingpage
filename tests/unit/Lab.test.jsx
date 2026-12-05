@@ -108,7 +108,7 @@ describe('/learn', () => {
     const { container } = renderAt('/learn');
     for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
     expect(container.querySelector('#status')).toBeNull();
-    for (const t of [LP_SH, 'sk-…243', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
+    for (const t of [LP_SH, '…***', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
     if (!LIVE.windows) expect(container.textContent).not.toContain(LP_PS1);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
     expect(container.textContent).not.toMatch(/[Cc]oming|in this release|Spaces 1\.0/);

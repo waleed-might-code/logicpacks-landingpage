@@ -79,23 +79,27 @@ export const DIGEST = {
   rows: [
     { name: 'GitIngest', url: 'https://gitingest.com', swap: 'github.com → gitingest.com', own: 'Turn any Git repository into a simple text digest of its codebase.', gives: 'One text digest of the repository' },
     { name: 'GitReverse', url: 'https://gitreverse.com', swap: 'github.com → gitreverse.com', own: 'Reverse engineer any codebase or website into a prompt.', gives: 'A prompt that describes how to rebuild it' },
-    { name: 'LogicPacks pack', url: null, swap: 'github.com → logicpacks.io/github.com', own: null, gives: 'A digest and the purpose, plus keys (enter, mock or hand over), private files, environments, playbooks, access control and an install line' },
+    { name: 'LogicPacks pack', url: null, swap: 'github.com → logicpacks.io', own: null, gives: 'A digest and the purpose, plus keys (enter, mock or hand over), private files, environments, playbooks, access control and an install line' },
   ],
 };
 
-// The converter (logicpacks.io/github.com/<owner>/<repo>) is being built by another agent. Flip `live` only after
+// The converter (logicpacks.io/<owner>/<repo>), built by another agent. Flip `live` only after
 // the coordinator says it is live and it has been checked from the site; until then nothing links to it.
-export const CONVERTER = { live: false, label: 'Beta', soon: 'Coming this week', docs: '/docs/packs' };
+// Live since 2026-12-05 (coordinator GO: logicpacks.io/<owner>/<repo> on production, lp 1.0.17 on PyPI, recipient flow
+// add --clone + local stateful mocks + run verified on a clean home).
+export const CONVERTER = { live: true, label: 'live', soon: 'Coming this week', docs: '/docs/packs' };
+export const MOCKS_LIVE = true;
+// The command a recipient's agent runs (the converter page's own instructions use @latest).
+export const AGENT_ADD = 'uvx logicpacks@latest add github.com/<owner>/<repo> --clone';
 // The URL swap line under the hero bar (branch hero-runnable): github.com/<owner>/<repo> -> logicpacks.io/<owner>/<repo>.
 export const SWAP = { example: 'acme/orders', from: 'github.com', to: 'logicpacks.io' };
 export const swapUrl = (input) => String(input || '').trim().replace(/^(https?:\/\/)?(www\.)?github\.com\/?/i, '').replace(/^\/+|\/+$/g, '').replace(/\.git$/, '');
 
 export const HOW = [
-  ['Swap the URL', 'Change github.com to logicpacks.io/github.com in any repository link.', 'logicpacks.io/github.com/<owner>/<repo>'],
-  ['Keys and dependencies are found', 'The converter reads the code and lists the keys, environments and dependencies it needs.', null],
-  ['Decide on each key', 'Enter it, mock it, or hand it over to your agent with a signing link. Keys stay use-only.', null],
-  ['Publish or share', 'Make the pack public, or share it privately with a pack code.', null],
-  ['Add it to your repo', 'The pack lives next to the code, so the next agent or developer starts from it.', null],
+  ['Swap the URL', 'Change github.com to logicpacks.io in any public repository link. No account needed.', 'logicpacks.io/<owner>/<repo>'],
+  ['Read the pack', 'The page shows the repo\u2019s purpose, commands, dependencies, key names and its design, deploy, CI/CD and security playbooks.', null],
+  ['Clone it with your agent', 'Your agent runs one command to clone the repo with the pack wired in.', 'uvx logicpacks@latest add github.com/<owner>/<repo> --clone'],
+  ['Run it without the keys', 'Keys you don\u2019t have get a local, stateful mock with demo data. Real keys, when shared, stay on the owner\u2019s machine.', null],
 ];
 
 // What already works today (lp 1.0.x, verified on the site's own URLs: see src/release.js REAL_LIVE).
@@ -175,7 +179,7 @@ export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are c
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
 // owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
 // Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared
-// key's name, placeholder, hosts, rules and a masked hint (scan.mask: a few leading and trailing characters), never the
+// key's name, placeholder, hosts and rules, and since core e3ed404 the hint is '…***' (no key characters), never the
 // value; tickets carry no value; a teammate's call is relayed over the owner's own tunnel to the owner's machine; the
 // remote MCP server has no key tools. The hint is disclosed on /security.
 export const TRUST_LINE = 'We never store your keys. Your real key never leaves your machine: calls made with a guest\u2019s key are made from your machine, so access pauses when your machine is offline.';
@@ -186,7 +190,7 @@ export const TRUST_PLAIN = [
   'When the guest\u2019s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.',
   'So calls made with a guest\u2019s key are made from your machine, and access pauses while your machine is offline. You can revoke a grant at once.',
   'The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.',
-  'For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-\u2026243) so you can tell keys apart.',
+  'For a key you share, the registry keeps only its name and its rules. Its hint is just \u201c\u2026***\u201d: no characters of the key ever reach the registry.',
 ];
 // Honest status for /keys, /security and /why (not shown on the home page).
 export const ROADMAP = [
@@ -195,7 +199,6 @@ export const ROADMAP = [
   'A call log you can view per person (today: local log lines on your machine).',
   'Changing the rules by asking your agent.',
   'A spend cap per key (today: a rate limit per key, shared by its guests).',
-  'The github.com to logicpacks.io converter, with mock endpoints and demo data.',
 ];
 export const FOR_NOT = {
   for: 'For handing a codebase to a developer or their agent: the code, the keys they can use but not see, the environment, logs and playbooks.',

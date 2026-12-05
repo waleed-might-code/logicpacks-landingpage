@@ -10,7 +10,7 @@
 - So calls made with a guest’s key are made from your machine, and access pauses while your machine is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours. You can revoke a grant at once.
 - Your machine writes one line per guest call to `~/.logicpacks/keyd.log` (key, guest, host, status). A call log you can browse per person is on the roadmap.
 - The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.
-- For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-…243) so you can tell keys apart.
+- For a key you share, the registry keeps only its name and its rules. Its hint is just “…***”: no characters of the key ever reach the registry.
 
 ## Independent testing
 

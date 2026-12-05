@@ -12,7 +12,7 @@ export const STEPS = [
   ['It proves it', 'The agent reports done only when the pack\'s checks pass, so you get an outcome, not just an answer.'],
 ];
 export const STAYS_LOCAL = [
-  'Your API keys: encrypted in ~/.logicpacks on your machine. Our server only stores a masked hint like sk-…243.',
+  'Your API keys: encrypted in ~/.logicpacks on your machine. Our server only stores its name, never any characters of the key.',
   'Your ledger (notes for you and your agents): on your machine unless you choose to sync or share it.',
   'The work itself: packs run on your computer or machines you choose.',
 ];
