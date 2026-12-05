@@ -43,7 +43,7 @@ import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
-  '/': `LogicPacks: ${HERO.category.replace(/\.$/, '').toLowerCase()}`,
+  '/': `LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1).replace(/\.$/, '')}`,
   '/packs': 'Packs · LogicPacks',
   '/learn': 'Free course: learn to build with AI agents · LogicPacks',
   '/how-it-works': 'How LogicPacks works',

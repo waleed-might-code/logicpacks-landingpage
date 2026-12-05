@@ -61,6 +61,14 @@ export function byTheNumbersMarkdown(stats = SITE_STATS) {
   if (!b) return '';
   const cf = stats.cloudflare;
   const lines = b.items.map((i) => `- ${i.value} ${i.label} (${i.note}).`);
+  // The home counter ticks from the measured total at the 7-day average rate; the markdown keeps the measured number
+  // and its date (home-page agent, 2026-12-05).
+  const cm = stats.tokens?.combined;
+  if (cm?.measured_at && cm?.rate_per_sec > 0) {
+    const d = new Date(cm.measured_at);
+    const day = `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}`;
+    lines.push(`- Token counter on the home page: Measured total as of ${day}, ticking at our average rate over the last 7 days; it is an estimate between measurements. Measured total: ${fmtCount(cm.total_with_cache_reads)} tokens incl. cache reads (${cm.measured_at}).`);
+  }
   if (cf?.apps?.length) lines.push(`- Per app, last 30 days: ${cf.apps.map((a) => `${a.name} ${fmtCount(a.requests)} requests, ${fmtCount(a.visits)} visits, ${a.countries} countries`).join('; ')}.`);
   const tk = stats.tokens;
   const ms = (tk?.machines ?? []).filter((x) => x.total_with_cache_reads > 0);

@@ -8,7 +8,9 @@ export const HERO = {
   subline: 'Their agent runs your app on mocks from minute one. When they need live Stripe, Supabase or OpenAI, each person gets their own key: expiring, rate-limited and revocable. Your real key never leaves your machine.',
   previousHeadline: "Your agent can explain your code. It can't hand over the keys.",
   // Category line (Waleed 2026-12-05): <title>, first line of the twins, meta/OG lead, a short line under the hero.
-  category: 'Let someone work on your app without giving them your keys.',
+  // Waleed 2026-12-05 (settled): the site leads with skills, tools and compute; the keys product block follows intact.
+  category: 'Skills, tools and compute for AI agents.',
+  keysCategory: 'Let someone work on your app without giving them your keys.',
   previousCategory: 'Deterministic sharing for agentic codebases.',
   categoryLine: 'Same environment, same rules, same access, every time, whichever agent opens it.',
   // Was the headline until the 2026-12-05 afternoon; now a section heading and the <title> suffix.
@@ -318,8 +320,21 @@ export const VIBE = () =>
 
 // The pitch block (Waleed 2026-12-05): the same words in /index.md, llms.txt, the JSON-LD FAQ and the visible
 // "For AI agents & details" <details> at the bottom of the home page. No hidden text anywhere.
-export const PITCH = [
-  ['What it is', `${HERO.headline} ${HERO.subline}`],
+// The lead (Waleed 2026-12-05). Free facts from /machines and /machines/terms as of 2026-12-05: a new ssh key is a
+// guest with 1 small machine (0.5 vCPU, 512 MB, 10 GB), 20 hours a month, no public ports, 3 GB storage; the larger
+// free tier needs lp 1.0.22 (not claimed). No GPU is free: GPUs are rented by the hour at the provider's price.
+export const LEAD = {
+  h1: 'Skills, tools and compute for AI agents.',
+  what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. An initiative to close the AI gap in emerging countries.',
+  free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free: rent one by the hour at the provider's price.",
+};
+export const PITCH_LEAD = [
+  ['What LogicPacks is', `${LEAD.h1} ${LEAD.what}`],
+  ['What is free', LEAD.free],
+];
+// The keys product block (unchanged; B/C/D/E answers are built on it), with its own heading.
+export const PITCH_KEYS = [
+  ['In short', `${HERO.headline} ${HERO.subline}`],
   ['When to use LogicPacks', WHEN_TO_USE],
   ['Used by us', `${PROOF} ${SECURITY_PROOF}`],
   ['Your keys', TRUST_LINE],
@@ -327,6 +342,7 @@ export const PITCH = [
   ['Who it is not for', NOT_FOR.join(' ')],
   ['History', HISTORY],
 ];
+export const PITCH = [...PITCH_LEAD, ...PITCH_KEYS];
 
 // "Things you can ask your agent" in /index.md: the live lines only, with the command behind each.
 export const ASK_AGENT = PROMPT_EXAMPLES.filter((e) => e.works);
