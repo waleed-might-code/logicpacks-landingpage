@@ -36,7 +36,7 @@ import {
   TOOLS,
   WHERE,
 } from './site';
-import { HERO, SOCIAL_LINE } from './handover';
+import { CASE, HERO, NOT_FOR, SOCIAL_LINE, TRUST_LINE, TRUST_PLAIN, WHEN_TO_USE } from './handover';
 
 export const HOME_TITLE = `LogicPacks: ${HERO.category.replace(/\.$/, '').toLowerCase()}`;
 
@@ -360,13 +360,25 @@ export function jsonLd(path = '/') {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       installUrl: `${SITE_URL}/setup.md`,
       downloadUrl: 'https://pypi.org/project/logicpacks/',
-      softwareVersion: '1.0.14',
+      softwareVersion: '1.0.21',
       softwareHelp: `${SITE_URL}/docs`,
       author: { '@id': `${SITE_URL}/#developer` },
       publisher: { '@id': `${SITE_URL}/#logicpacks` },
       provider: { '@id': `${SITE_URL}/#org` },
     },
   ];
+  // Home: the pitch Q&As as structured data (same words as /index.md and the visible <details> on the page).
+  if (path === '/')
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: [
+        ['When should I use LogicPacks?', WHEN_TO_USE],
+        ['Who is LogicPacks not for?', NOT_FOR.join(' ')],
+        ['Does LogicPacks store my keys?', `${TRUST_LINE} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]}`],
+        [`${CASE.title} What are my options?`, CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')],
+      ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    });
   if (path === '/learn')
     graph.push({
       '@type': 'FAQPage',

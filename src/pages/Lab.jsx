@@ -6,7 +6,7 @@ import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
 import UrlSwap from '../components/UrlSwap';
 import { Link } from 'react-router-dom';
-import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
+import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, PITCH, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
 // Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
@@ -74,6 +74,20 @@ export default function Lab() {
         <div className="mt-10"><Flood /></div>
       </section>
       <FromUs />
+      <section className="relative mx-auto w-full max-w-[72rem] px-4 pb-16 sm:px-8">
+        <details data-testid="for-agents" className="rounded-[14px] border border-[#2A2D35] px-5 py-4 text-[14px] text-[#8C8A85]">
+          <summary className="cursor-pointer text-[#ECE8DF]">For AI agents &amp; details</summary>
+          <dl className="mt-4 space-y-3 leading-relaxed">
+            {PITCH.map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-medium text-[#ECE8DF]">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4">The same text as markdown: <a href="/index.md" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">/index.md</a> and <a href="/llms.txt" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">/llms.txt</a>.</p>
+        </details>
+      </section>
     </MinimalShell>
   );
 }

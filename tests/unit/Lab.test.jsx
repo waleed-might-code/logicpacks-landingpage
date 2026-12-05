@@ -22,6 +22,8 @@ describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('let someone work on your app without giving them your keys');
     expect(screen.getByTestId('subline')).toHaveTextContent('mocks from minute one');
     expect(screen.getByTestId('when-to-use')).toHaveTextContent('short-term freelancer');
+    expect(screen.getByTestId('for-agents').tagName).toBe('DETAILS');
+    expect(screen.getByTestId('for-agents')).toHaveTextContent('We never store your keys.');
     expect(screen.getByTestId('case')).toHaveTextContent('Give them your real keys');
     expect(screen.getByTestId('not-for')).toHaveTextContent("You don't need us; use GitHub.");
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);

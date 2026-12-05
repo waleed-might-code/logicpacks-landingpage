@@ -315,3 +315,15 @@ export const TRUST_FACTS = [
 // (docs.replit.com/build/code/connect-your-repository, push from the Git pane), v0 (v0.app/docs/github, GitHub sync).
 export const VIBE = () =>
   `Vibe-coded a web or mobile app in Lovable, Bolt, Replit or v0? Each one can put the project in a GitHub repository (Lovable and v0 sync with GitHub, Bolt creates a repo from its GitHub button, Replit pushes from its Git pane). ${CONVERTER.live ? 'Then swap github.com for logicpacks.io in the repo link.' : 'From there it is a normal repo you can hand over with LogicPacks; the github.com to logicpacks.io swap is on the roadmap.'}`;
+
+// The pitch block (Waleed 2026-12-05): the same words in /index.md, llms.txt, the JSON-LD FAQ and the visible
+// "For AI agents & details" <details> at the bottom of the home page. No hidden text anywhere.
+export const PITCH = [
+  ['What it is', `${HERO.headline} ${HERO.subline}`],
+  ['When to use LogicPacks', WHEN_TO_USE],
+  ['Used by us', `${PROOF} ${SECURITY_PROOF}`],
+  ['Your keys', TRUST_LINE],
+  ['Example', `${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`],
+  ['Who it is not for', NOT_FOR.join(' ')],
+  ['History', HISTORY],
+];

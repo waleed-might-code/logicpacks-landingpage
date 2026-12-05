@@ -122,7 +122,7 @@ try {
       .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogAlt}" />`)
       .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${ogImage}" />`)
       .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-      .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />\n  <link rel="alternate" type="text/markdown" href="${SITE_URL}${md}" title="${mdTitle} (markdown)" />`)
+      .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />\n  <link rel="alternate" type="text/markdown" href="${SITE_URL}${md}" title="${mdTitle} (markdown)" />${path === '/' ? '\n  <link rel="llms-txt" href="/llms.txt" />' : ''}`)
       .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`)
       .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
       .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${social}" />`)

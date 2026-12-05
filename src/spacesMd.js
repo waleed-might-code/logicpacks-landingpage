@@ -1,5 +1,5 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -33,16 +33,12 @@ export const PACKS_COUNT_LINE = `Public packs: ${PACKS.packs.length} starter pac
 
 export function leadMarkdown() {
   return [
-    `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.subline}`,
+    `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}**`,
     '',
-    `- **When to use LogicPacks:** ${WHEN_TO_USE}`,
-    `- **Who it is not for:** ${NOT_FOR.join(' ')}`,
-    `- **Example:** ${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`,
+    ...PITCH.map(([k, v]) => `- **${k}:** ${v}`),
     ...(CONVERTER.live ? [`- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>) to read it as a pack, or have your agent run \`${AGENT_ADD}\`. Keys you don't have get a local, stateful mock with demo data.`] : []),
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share} ${FOR_NOT.contributorLead}`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
-    `- **Used by us:** ${PROOF}`,
-    `- **History:** ${HISTORY}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
@@ -110,10 +106,7 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
-    `- **When to use LogicPacks:** ${WHEN_TO_USE}`,
-    `- **What it is:** ${HERO.headline} ${HERO.subline}`,
-    `- **Who it is not for:** ${NOT_FOR.join(' ')}`,
-    `- **Example:** ${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`,
+    ...PITCH.map(([k, v]) => `- **${k}:** ${v}`),
     `- **Adding a contributor:** ${FOR_NOT.invite} ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
@@ -121,8 +114,6 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Then keys:** when they need the real service, give them a per-person key their agent can use but never see. ${KEYS_NEVER}`,
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What a pack is:** ${PACK_DEF}`,
-    `- **Used by us:** ${PROOF}`,
-    `- **History:** ${HISTORY}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
