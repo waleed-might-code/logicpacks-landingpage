@@ -4,6 +4,7 @@
 
 API keys live in a local encrypted vault. Agents and the programs they start never see a value: they get a placeholder
 (`lp_sealed_<20 hex>`) and the local key service (LogicPacks keys) swaps it for the real value only on HTTPS requests to the hosts that key allows.
+The CLI and LogicPacks keys are open source (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli.
 
 ## Add, list, remove
 

@@ -40,7 +40,7 @@ export const REAL_LIVE = {
   setupSigned: false, // setup.md signed and versioned in the public pack-protocol repo
   chatRunner: false, // works in chat apps (Claude.ai, ChatGPT) through the paired runner
   autoUse: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME): skill sync installs the built-in `logicpacks` skill into ~/.claude/skills and ~/.agents/skills (read preferences, search notes, find a pack before improvising, ask before a first run)
-  openSourceCli: false, // the lp CLI and keyd published as open source
+  openSourceCli: true, // the lp CLI and keyd published as open source
   preferences: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME, throwaway handle deleted): me init/learn (proposed until the user confirms; agents refused), skill draft; MCP get_preferences, learn_preference, propose_skill in the zipapp
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
   compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)

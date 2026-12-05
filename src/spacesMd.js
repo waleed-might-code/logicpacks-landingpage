@@ -111,7 +111,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
     `- **Used by us:** ${PROOF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
-    `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} Plain words: ${SITE_URL}/security.md.`,
+    `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
     `- **Adding a contributor:** ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
@@ -220,6 +220,7 @@ ${WHY_NOT.honest}
 - **Who uses it?** ${PROOF}
 - **Has anyone outside tested it?** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}
 - **Is it open source?** ${OPEN.text}
+- **Can I check what holds my keys?** Yes. ${OPEN.cliLine}
 
 ## Roadmap (not built yet)
 

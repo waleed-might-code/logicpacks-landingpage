@@ -224,13 +224,15 @@ export const promptFor = (text) => `${PROMPT_LEAD} ${text}. Read https://logicpa
 
 // Open protocol (Waleed 2026-12-05). Checked 2026-12-05: github.com/Tech-Realm/pack-protocol is public, Apache-2.0
 // (PROTOCOL.md 1.0, JSON Schemas, openapi.json for the registry API, conformance suite, reference reader). The lp CLI,
-// keyd and the registry server live in a private repo and ship on PyPI as "Proprietary, free to use": not open source yet.
-// Flip `cliOpen` only when that repo is public with a licence. Name no third party as a future adopter.
+// keyd: open source since 2026-12-05 (coordinator confirmed): github.com/Tech-Realm/logicpacks-cli, Apache-2.0, logicpacks
+// 1.0.18 on PyPI links to it. The hosted registry, MCP server and converter service stay closed. Name no third party as a future adopter.
 export const OPEN = {
   title: 'Open source. Open protocol. We hope every agent speaks it one day.',
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
-  cliOpen: false,
-  text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The logicpacks CLI and LogicPacks keys are free to use; their source is not public yet.',
+  cliOpen: true,
+  cliRepo: 'https://github.com/Tech-Realm/logicpacks-cli',
+  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli.',
+  text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The lp CLI and LogicPacks keys, the parts that hold your keys, are open source too (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
     { title: 'Host your own', text: 'Run a registry of your own: implement the registry API in openapi.json and check it with the conformance suite.', href: 'https://github.com/Tech-Realm/pack-protocol#readme', cta: 'Registry API and conformance' },
@@ -270,7 +272,7 @@ export const TRUST_FACTS = [
   ['What we never keep', 'Key values and environment values. Not in the registry, a log, a ticket or a file we hold.'],
   ['Who can see shared code', 'Private by default. A private space or pack is visible only to the @handles you share it with, after they accept, and you can take it back at any time. Nothing is public until you publish it and it passes review.'],
   ['Reporting a problem', 'Write to security@logicpacks.io (also in /.well-known/security.txt). We confirm we got it, fix it, and tell you when it is done.'],
-  ['Audits', 'No third-party security audit yet. The code paths that handle keys are described in /security.md.'],
+  ['Audits', 'No published third-party audit report yet. Tested by independent security researchers through our private disclosure program. The CLI and the keys daemon that hold your keys are open source (Apache-2.0), so you can audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. The code paths that handle keys are described in /security.md.'],
 ];
 
 // Vibe-coded apps (2026-12-05 review). Each checked in its own docs on 2026-12-05: Lovable (docs.lovable.dev/integrations/github,
