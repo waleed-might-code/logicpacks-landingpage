@@ -23,7 +23,9 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     const { container } = renderAt('/');
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent(HERO.headline);
+    // Visible h1 is the short form (Waleed 2026-12-05); the long headline rides along for /index.md in data-md.
+    expect(h1s[0]).toHaveTextContent('Add a developer. Keep your keys.');
+    expect(h1s[0]).toHaveAttribute('data-md', HERO.headline);
     expect(h1s[0].className).not.toMatch(/sr-only/);
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
@@ -386,8 +388,8 @@ describe('/learn free course and the mission', () => {
 
   it('home keeps the hero and puts the initiative under it (Pack, Share, Build together), with Learn in the nav', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Let someone work on your app without giving them your keys.');
-    expect(screen.getByTestId('mission')).toHaveTextContent('We pack logic, tools, skills and compute into a format AI understands');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Add a developer. Keep your keys.');
+    expect(screen.getByTestId('mission')).toHaveTextContent('Logic, tools, skills and compute, packed for AI. Free for communities.');
     expect(screen.getByText('An initiative to close the AI gap in emerging countries.')).toBeInTheDocument();
     expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);

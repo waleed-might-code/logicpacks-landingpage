@@ -53,6 +53,8 @@ function BuildScene() {
   );
 }
 
+export const HOME_MISSION = 'Logic, tools, skills and compute, packed for AI. Free for communities.';
+
 const STEPS = [
   { t: 'Pack', d: 'Logic, skills, tools, compute', Scene: PackScene },
   { t: 'Share', d: 'Any agent can run it', Scene: ShareScene },
@@ -78,12 +80,12 @@ export default function Initiative() {
   return (
     <section id="mission" aria-labelledby="mission-title" className="lp-snap relative flex min-h-[100svh] items-center">
       <div ref={ref} className="mx-auto w-full max-w-[72rem] px-5 py-24 sm:px-8">
-        <h2 id="mission-title" className="px-kicker">{MISSION.title}</h2>
-        <p data-testid="mission" className="lp-in px-font mt-6 max-w-[30ch] text-[28px] leading-[1.15] text-[#ECE8DF] sm:text-[44px]" data-in={inView ? 'true' : 'false'}>
-          {MISSION.lead}
-        </p>
-        <p className="lp-in mt-5 font-mono text-[15px] text-[#efb548] sm:text-[17px]" data-in={inView ? 'true' : 'false'} style={{ '--d': '150ms' }}>
-          <span aria-hidden="true">$ </span>{MISSION.initiative}
+        {/* Home punch lines (Waleed 2026-12-05: the long mission sentence "is too big"). The full sentence stays in
+            MISSION.lead for /about, /index.md and llms.txt. */}
+        <h2 id="mission-title" className="sr-only">{MISSION.title}</h2>
+        <p className="px-kicker">{MISSION.initiative}</p>
+        <p data-testid="mission" data-md={MISSION.lead} className="lp-in px-font mt-6 max-w-[24ch] text-[30px] leading-[1.12] text-[#ECE8DF] sm:text-[48px]" data-in={inView ? 'true' : 'false'}>
+          {HOME_MISSION}
         </p>
         <ol data-testid="mission-steps" className="mt-14 grid gap-12 sm:grid-cols-3 sm:gap-6">
           {STEPS.map((s, i) => <Step key={s.t} s={s} i={i} />)}

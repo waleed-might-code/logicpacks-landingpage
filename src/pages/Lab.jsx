@@ -32,7 +32,10 @@ const MORE = [
   ['/trust', 'Trust'],
 ];
 
-const words = HERO.headline.split(' ');
+// Visible h1, home only (Waleed 2026-12-05: the long headline "is too big", simplify). Each sentence on its own line.
+// The long HERO.headline stays the agent-readable headline: /index.md gets it through data-md (scripts/prerender.mjs),
+// and <title>, meta description, JSON-LD, llms.txt and PITCH are unchanged.
+export const HERO_SHORT = ['Add a developer.', 'Keep your keys.'];
 
 function Fan() {
   const n = PACK_CARDS.length;
@@ -56,11 +59,16 @@ export default function Lab() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(11,13,16,0.15),rgba(11,13,16,0.82)_72%,#0b0d10)]" />
         <div className="relative mx-auto grid w-full max-w-[76rem] items-start gap-8 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 lg:pt-[max(8rem,calc(50svh-17rem))]">
           <div>
-            <h1 data-testid="headline" className="px-font text-[30px] leading-[1.08] text-[#ECE8DF] min-[400px]:text-[33px] sm:text-[56px] lg:text-[64px]">
-              {words.map((w, i) => (
-                <span key={i}>
-                  <span className="lp-hword" style={{ '--i': i }}>{w}</span>
-                  {i < words.length - 1 ? ' ' : ''}
+            <h1 data-testid="headline" data-md={HERO.headline} className="px-font text-[44px] leading-[1.04] text-[#ECE8DF] min-[400px]:text-[48px] sm:text-[72px] lg:text-[84px]">
+              {HERO_SHORT.map((line, li) => (
+                <span key={line} className="block">
+                  {line.split(' ').map((w, wi, all) => (
+                    <span key={wi}>
+                      <span className="lp-hword" style={{ '--i': li * 3 + wi }}>{w}</span>
+                      {wi < all.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
+                  {li < HERO_SHORT.length - 1 ? ' ' : ''}
                 </span>
               ))}
             </h1>

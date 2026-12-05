@@ -55,6 +55,8 @@ try {
     replacement: (_c, node) => `\n\n\`\`\`sh\n${node.getAttribute('data-cmd')}\n\`\`\`\n\n`,
   });
   // Course chrome (sidebar, progress, Mark as completed, progress code): interactive only, never in the twins.
+  // A heading whose visible text is a short form (home h1, 2026-12-05) carries the agent-readable text in data-md.
+  td.addRule('md-text', { filter: (node) => /^(H[1-6]|P)$/.test(node.nodeName) && node.getAttribute && node.getAttribute('data-md'), replacement: (_c, node) => `\n\n${node.nodeName === 'P' ? '' : `${'#'.repeat(Number(node.nodeName[1]))} `}${node.getAttribute('data-md')}\n\n` });
   td.addRule('md-skip', { filter: (node) => node.getAttribute && node.getAttribute('data-md-skip') === 'true', replacement: () => '' });
   // /build starter prompts: a fenced text block the reader pastes into their own agent (not an instruction to a reading agent).
   td.addRule('starter-prompt', {
