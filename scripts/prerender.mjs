@@ -82,7 +82,10 @@ try {
     const title = page.path === '/' ? agent.HOME_TITLE : `${page.title} · LogicPacks`;
     const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path, social: page.social });
     mkdirSync(`dist/${file}`.replace(/\/[^/]+$/, ''), { recursive: true });
-    writeFileSync(`dist/${file}`, html);
+    // Home (v2 pixel theme) paints its h1 in Pixelify Sans and its prompt in Geist Mono and uses no Fraunces:
+    // preload what it paints instead of 67 KB of Fraunces competing with the LCP text on phones.
+    const out = page.path === '/' ? html.replace('<link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />') : html;
+    writeFileSync(`dist/${file}`, out);
 
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
     let mdBody = toMd(main).replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
