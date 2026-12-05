@@ -33,7 +33,7 @@ const CHECKS = [
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
-  ['/pricing', 'text/html', ['Self-host free. Managed for $2.', 'Your own machines are free.', 'Talk to us', 'own keys', ...OPERATOR]],
+  ['/pricing', 'text/html', ['Self-host free. Managed for $2.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
