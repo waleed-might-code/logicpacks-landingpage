@@ -34,7 +34,7 @@ export const MANAGED_PAGE = {
     ['Deletion', [
       'lp keys managed off KEY: the key goes back to your machine and its ciphertext is deleted on our side at once. lp keys managed status shows what is left.',
       'Managed ciphertext is not copied into our backups, so the deleted copy is the only copy.',
-      'Turning managed off for every key, or revoking a guest, takes effect on the next call. Guests\' tickets for a revoked grant are refused.',
+      'Revoking a guest reaches the managed host when you revoke (lp pushes it), and the host also re-checks every grant with the registry at least every 15 seconds. Tickets for a revoked grant are refused.',
     ]],
     ['If something goes wrong', [
       'If we suspect the managed server is compromised, we stop it and throw away the host key, which makes every stored ciphertext useless. We post it on logicpacks.io/status and tell affected owners. You then rotate the key at the provider and seal it again, or keep it self-hosted.',
