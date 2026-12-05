@@ -322,11 +322,11 @@ export const VIBE = () =>
 // "For AI agents & details" <details> at the bottom of the home page. No hidden text anywhere.
 // The lead (Waleed 2026-12-05). Free facts from /machines and /machines/terms as of 2026-12-05: a new ssh key is a
 // guest with 1 small machine (0.5 vCPU, 512 MB, 10 GB), 20 hours a month, no public ports, 3 GB storage; the larger
-// free tier needs lp 1.0.22 (not claimed). No GPU is free: GPUs are rented by the hour at the provider's price.
+// free tier needs lp 1.0.22 (not claimed). GPU grants: web form at /gpu (live, checked 2026-12-05; the gpu CLI is 1.0.22).
 export const LEAD = {
   h1: 'Skills, tools and compute for AI agents.',
   what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. An initiative to close the AI gap in emerging countries.',
-  free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free: rent one by the hour at the provider's price.",
+  free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
 export const PITCH_LEAD = [
   ['What LogicPacks is', `${LEAD.h1} ${LEAD.what}`],
