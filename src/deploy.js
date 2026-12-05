@@ -6,8 +6,8 @@ export const DEPLOY_API = 'https://deploy.logicpacks.io';
 
 export const PLANS = [
   { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['On your own Cloudflare account (Pages)', 'Preview URL for every branch', 'Your own domain, DNS set for you', "Cloudflare's free-plan limits apply"] },
-  { id: 'hobby', name: 'Hobby backend', price: 'Free', per: 'early access', points: ['1 backend + 2 branch previews', '0.25 vCPU · 256 MB RAM · 256 MB /data', 'Sleeps after 30 min idle, wakes on the next request'] },
-  { id: 'student', name: 'Student', price: 'Free', per: 'with a university email', points: ['3 backends + 6 previews', '0.5 vCPU · 512 MB RAM · 1 GB /data', 'Sleeps when idle', 'Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand'] },
+  { id: 'hobby', name: 'Hobby backend', price: 'Free', per: 'early access', points: ['1 backend + 2 branch previews', '0.25 vCPU · 256 MB RAM · 256 MB /data', 'Sleeps after 10 min idle, wakes on the next request (about 3 s)'] },
+  { id: 'student', name: 'Student', price: 'Free', per: 'with a university email', points: ['3 backends + 6 previews', '0.5 vCPU · 512 MB RAM · 1 GB /data', 'Sleeps after 10 min idle, wakes on the next request', 'Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand'] },
   { id: 'starter', name: 'Starter', price: 'PKR 300', per: 'per month', points: ['3 always-on backends + 6 previews', '0.5 vCPU · 512 MB RAM · 1 GB /data each', 'Custom domains on backends'] },
   { id: 'pro', name: 'Pro', price: 'PKR 900', per: 'per month', points: ['10 always-on backends + 20 previews', '1 vCPU · 1 GB RAM · 5 GB /data each'] },
 ];
@@ -42,7 +42,7 @@ export const LIMITS = [
   'Home-hosted, not a data center. The servers run on solar and battery. A long load-shedding cut can pause backends; they shut down cleanly and start again by themselves when power returns.',
   'No uptime number is promised in early access. Do not host anything that must never go down, or payments.',
   '/data survives deploys but is not backed up. Keep anything important in a real database.',
-  'Hobby and Student backends sleep after 30 minutes without requests; the next request wakes them in a few seconds.',
+  'Hobby and Student backends sleep after 10 minutes without requests; the next request wakes them (about 3 s) and nothing is lost on disk, but anything kept only in memory is gone, and websockets are not supported.',
   'Python (FastAPI, Flask, anything with a Procfile) and Node (Express and friends) only. No Docker images, no websockets yet, request bodies up to 25 MB.',
   'Rate limits per app and per visitor; deploys are limited to 30 per hour.',
 ];
