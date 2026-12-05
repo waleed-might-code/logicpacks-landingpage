@@ -1,5 +1,5 @@
 #!/bin/sh
-# LogicPacks installer (macOS, Linux, WSL). No sudo, no account.
+# LogicPacks installer (macOS, Linux). No sudo, no account.
 #   curl -fsSL https://logicpacks.io/install | sh                                  install the logicpacks CLI
 #   curl -fsSL https://logicpacks.io/install | sh -s -- github.com/owner/repo      ...and start working on a repo with AI
 # (Same file as https://logicpacks.io/lp.sh and https://logicpacks.io/start.)
