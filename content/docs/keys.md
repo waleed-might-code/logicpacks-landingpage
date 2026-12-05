@@ -42,14 +42,14 @@ the service on a default port that is already taken, so a test home can't take o
 ## Letting a teammate use a key
 
 ```sh
-lp share OPENAI_API_KEY @haroon --ttl 7d   # an invite; @haroon runs: lp invite accept <id>
+lp share OPENAI_API_KEY @ahmed --ttl 7d   # an invite; @ahmed runs: lp invite accept <id>
 lp host up                                 # Cloudflare quick tunnel to your LogicPacks keys relay; keep this machine on
 ```
 
-@haroon then runs `lp run --keys OPENAI_API_KEY -- ...` like a local key. His LogicPacks keys service gets a signed ticket (valid 15 minutes at most)
+@ahmed then runs `lp run --keys OPENAI_API_KEY -- ...` like a local key. His LogicPacks keys service gets a signed ticket (valid 15 minutes at most)
 from the registry and sends the request through your tunnel; your LogicPacks keys service checks the ticket, the grant, the key's hosts, packs
 and rate, injects the value and forwards. The value never leaves your machine except to the allowed API host.
-`lp revoke OPENAI_API_KEY --from haroon` (or `lp unshare OPENAI_API_KEY @haroon`) stops it at once; `lp grants` lists grants;
+`lp revoke OPENAI_API_KEY --from ahmed` (or `lp unshare OPENAI_API_KEY @ahmed`) stops it at once; `lp grants` lists grants;
 `lp host down` closes the tunnel. Needs `cloudflared` (mac: `brew install cloudflared`; Windows: `winget install Cloudflare.cloudflared`).
 
 ## Roadmap (not built yet)

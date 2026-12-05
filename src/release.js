@@ -201,7 +201,7 @@ export const TELL_EXAMPLES = [
 
 // How people use it: plain sentences to their agent (the commands live in /docs).
 export const SAY = [
-  'push this as a pack, run its checks and share it with @haroon',
+  'push this as a pack, run its checks and share it with @ahmed',
   'find a verified pack that migrates WordPress and run it on a fresh server',
   "accept @waleed's invite and use his Stripe key without seeing it",
   'fork the Shopify checkout pack, add my store and publish it privately',

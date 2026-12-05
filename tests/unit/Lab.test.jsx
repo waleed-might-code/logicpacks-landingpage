@@ -57,7 +57,8 @@ describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
   it('only rotates prompt lines verified to work', () => {
     expect(PROMPT_LINES.length).toBeGreaterThanOrEqual(2);
     for (const l of PROMPT_LINES) expect(PROMPT_EXAMPLES.find((e) => e.text === l && e.works)).toBeTruthy();
-    expect(PROMPT_LINES).not.toContain('generate keys with access to only the orders API');
+    expect(PROMPT_LINES).not.toContain('add Ahmed to my app');
+    expect(JSON.stringify(PROMPT_EXAMPLES)).not.toMatch(/Haroon/i);
   });
 
   it('copy gives the full prompt', () => {
@@ -114,7 +115,7 @@ describe('/how-it-works', () => {
     const { container } = renderAt('/how-it-works');
     for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
     expect(container.querySelector('#status')).toBeNull();
-    for (const t of [LP_SH, '…***', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
+    for (const t of [LP_SH, '…***', 'run its checks and share it with @ahmed', 'fix and re-verify them']) expect(container.textContent).toContain(t);
     if (!LIVE.windows) expect(container.textContent).not.toContain(LP_PS1);
     expect(container.textContent).not.toMatch(/lp key kill|lp revoke|lp host up|lp share/);
     expect(container.textContent).not.toMatch(/[Cc]oming|in this release|Spaces 1\.0/);

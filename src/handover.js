@@ -149,22 +149,21 @@ export const WORKS_WITH = [
 // `works` must be true only for flows verified end to end through lp/MCP with test accounts (see the Cherry note
 // logicpacks-landing-v2.md, 2026-12-05). Unverified ones stay out of the bar.
 export const PROMPT_LEAD = 'Use logicpacks.io to';
+// Hero prompt set (Waleed 2026-12-05, via coordinator). "Ahmed" is the generic collaborator (no real names; the old named
+// lines were read as an instruction in c1). `works`: live now. `how`: the real command path behind each line.
+// `at: '1.0.22'` lines rotate only once the coordinator confirms them live (flip `works`). Keep 6-10 in rotation.
 export const PROMPT_EXAMPLES = [
-  { text: 'share this codebase with @haroon', works: false }, // spaces share by @handle work; an arbitrary codebase needs the converter
-  { text: 'share the calling pack with @haroon', works: true }, // 2026-12-05 test handles: share pack by @handle, accept
-  { text: "take back Haroon's access", works: true }, // 2026-12-05: lp revoke / unshare stop a grant at once
-  { text: 'give Haroon access to the WhatsApp integration', works: true }, // 2026-12-05 test handles: share pack + key --ttl 1d, use over tunnel, revoke
-  { text: 'mock the API keys so the new dev can run it', works: false },
-  { text: 'hand this repo over with keys, logs and playbooks', works: false },
-  { text: "make sure Sara doesn't mess up the forms", works: false },
-  { text: 'make sure no agentic slop touches the payment flow', works: false },
-  { text: 'show who used my packs this week', works: false },
-  // Landing-page lines Waleed asked to show now (2026-12-05, via the coordinator), whether or not the converter agent has
-  // reported them live yet: `direction: true` shows them; `works` still records verification.
-  { text: 'generate temporary keys for the new dev', works: true, direction: true }, // 2026-12-05: lp share KEY @dev --ttl 1d, used, revoked
-  { text: 'generate keys with access to only the orders API', works: false, direction: true },
-  // 2026-12-05: the two server-access lines were removed (product decision: everything runs locally; LogicPacks is not a
-  // sandbox or infra provider: no hosted sandboxes, no server access, no hosted runtimes).
+  { text: 'make me a 3D landing page', works: true, how: 'logicpacks pack use web-development-public/3d-website' },
+  { text: 'run this repo on mocks: github.com/<owner>/<repo>', works: true, how: 'uvx logicpacks@latest add github.com/<owner>/<repo> --clone (missing keys get local mocks)' },
+  { text: 'let Ahmed use my Stripe key without seeing it', works: true, how: 'lp key add STRIPE_KEY --hosts api.stripe.com; lp share STRIPE_KEY @ahmed --ttl 1d; lp host up' },
+  { text: "take back Ahmed's access", works: true, how: 'lp revoke STRIPE_KEY --from ahmed' },
+  { text: 'make me an ordering system with a working backend for my home restaurant, and deploy it', works: false, at: '1.0.22', how: 'pack + logicpacks deploy' },
+  { text: 'add Ahmed to my app', works: false, at: '1.0.22', how: 'logicpacks invite ahmed' },
+  { text: "show me what Ahmed's agent has been doing to my app", works: false, at: '1.0.22', how: 'call log' },
+  { text: "make sure Ahmed can't destroy my app", works: false, at: '1.0.22', how: 'endpoint rules + GitHub branch protection via invite' },
+  { text: 'deploy it', works: false, at: '1.0.22', how: 'logicpacks deploy' },
+  // Dropped for now: "show how many backend calls my app got this week". deploy.logicpacks.io/v1/status (checked
+  // 2026-12-05) exposes credits and backends, not request counts. Add it only once a real command returns them.
 ];
 // The lines the bar rotates through. Since the 2026-12-05 review ("agents verify the claims"): verified flows only.
 // The other direction line (orders-API-only keys) needs a feature that is not built yet; flip `works` once it is verified
@@ -294,7 +293,7 @@ export const KEYS = {
   overlay: ['rules', 'log'],
   chips: [['refunds', 'blocked'], ['charges', 'read only']],
   asks: [
-    { text: 'block refunds for Haroon', status: 'coming' },
+    { text: 'block refunds for Ahmed', status: 'coming' },
     { text: 'let the new dev read orders only', status: 'coming' },
     { text: "show what Sara's agent called today", status: 'coming' },
   ],
@@ -327,3 +326,6 @@ export const PITCH = [
   ['Who it is not for', NOT_FOR.join(' ')],
   ['History', HISTORY],
 ];
+
+// "Things you can ask your agent" in /index.md: the live lines only, with the command behind each.
+export const ASK_AGENT = PROMPT_EXAMPLES.filter((e) => e.works);
