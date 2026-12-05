@@ -155,9 +155,13 @@ export function aboutMarkdown(previewTop = '', forAssistants = '', whoExtra = ''
 ${previewTop}${leadMarkdown()}
 ## ${MISSION.title}
 
-${MISSION.lead} ${MISSION.body.join(' ')}
+${MISSION.lead} ${MISSION.initiative}
 
-Today a pack runs on your own computer, a server of yours or a GPU you rent; skills, code and your own AI agent are all you need to start. Learn for free: ${u(COURSE.path)} (${LESSONS.length} short lessons, no account).
+${MISSION.steps.map(([t, d], i) => `${i + 1}. **${t}:** ${d}`).join('\n')}
+
+${MISSION.free}
+
+Today a pack runs on your own computer or a server of yours; skills, code and your own AI agent are all you need to start. Learn for free: ${u(COURSE.path)} (${LESSONS.length} short lessons, no account).
 
 Neutral facts about LogicPacks, with links to the source pages. Updated 2026-12-04.
 

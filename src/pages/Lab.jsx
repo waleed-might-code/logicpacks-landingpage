@@ -103,7 +103,16 @@ export default function Lab() {
           {MISSION.title}
         </h2>
         <p data-testid="mission" className="mt-5 max-w-[40rem] text-[19px] leading-relaxed text-[#ECE8DF]">{MISSION.lead}</p>
-        <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#8C8A85]">{MISSION.body.join(' ')}</p>
+        <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#8C8A85]">{MISSION.initiative}</p>
+        <ol data-testid="mission-steps" className="mt-8 grid max-w-[60rem] gap-4 md:grid-cols-3">
+          {MISSION.steps.map(([t, d], i) => (
+            <li key={t} className="rounded-[18px] border border-[#2A2D35] p-5">
+              <div className="text-[15px] font-medium text-[#ECE8DF]">{`${i + 1}. ${t}`}</div>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#8C8A85]">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 max-w-[40rem] text-[14px] leading-relaxed text-[#8C8A85]">{MISSION.free}</p>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <Link to={COURSE.path} data-testid="mission-learn" className="text-[#ECE8DF] underline decoration-[#3A3E48] underline-offset-4 hover:decoration-[#ECE8DF]">Take the free course</Link>
           <Link to="/about" className="text-[#8C8A85] underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">About LogicPacks</Link>

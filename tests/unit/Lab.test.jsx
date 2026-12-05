@@ -347,7 +347,7 @@ describe('/learn free course and the mission', () => {
   it('home keeps the hero and puts the mission under the product, with Learn in the nav', () => {
     const { container } = renderAt('/');
     expect(screen.getByTestId('category')).toHaveTextContent('Let someone work on your app without giving them your keys.');
-    expect(screen.getByTestId('mission')).toHaveTextContent('An initiative to close the AI gap in emerging countries.');
+    expect(screen.getByTestId('mission')).toHaveTextContent('We pack logic, tools, skills and compute into a format AI understands');
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
     expect(ids.indexOf('mission')).toBeGreaterThan(ids.indexOf('how'));
     expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent('Learn');
@@ -357,21 +357,22 @@ describe('/learn free course and the mission', () => {
 
   it('/about has the mission, the product first and the course', () => {
     const { container } = renderAt('/about');
-    expect(screen.getByTestId('mission-title')).toHaveTextContent('Why we built LogicPacks');
-    expect(screen.getByTestId('mission')).toHaveTextContent('emerging countries');
+    expect(screen.getByTestId('mission-title')).toHaveTextContent("Why it's called LogicPacks");
+    expect(screen.getByTestId('mission-steps')).toHaveTextContent('Pack Protocol, Apache-2.0');
+    expect(screen.getByTestId('mission')).toHaveTextContent('We pack logic, tools, skills and compute');
     expect(container.textContent).toContain('Let someone work on your app without giving them your keys.');
     expect(container.textContent).not.toMatch(/Pakistan|\u2014/);
   });
 
   it('agent files carry the mission under the product block', async () => {
     const llms = agent.llmsTxt();
-    expect(llms.indexOf('Why we built LogicPacks:')).toBeGreaterThan(llms.indexOf('When to use LogicPacks'));
+    expect(llms.indexOf("Why it's called LogicPacks:")).toBeGreaterThan(llms.indexOf('When to use LogicPacks'));
     expect(llms).toContain('## Learn (free course)');
     expect(llms).toContain('(/learn/ai-coding-agents.md)');
     const about = agent.aboutMarkdown();
-    expect(about.indexOf('## Why we built LogicPacks')).toBeGreaterThan(about.indexOf('When to use LogicPacks'));
+    expect(about.indexOf("## Why it's called LogicPacks")).toBeGreaterThan(about.indexOf('When to use LogicPacks'));
     const brief = agent.homeFactsMarkdown();
-    expect(brief).toContain('**Why we built LogicPacks:** LogicPacks is an initiative to close the AI gap in emerging countries.');
+    expect(brief).toContain("**Why it's called LogicPacks:** We pack logic, tools, skills and compute");
     const { MISSION, LESSONS } = await import('../../src/course');
     expect(JSON.stringify([MISSION, LESSONS])).not.toMatch(/Pakistan/);
   });

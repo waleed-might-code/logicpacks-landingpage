@@ -63,16 +63,16 @@ const CHECKS = [
   ['/.well-known/security.txt', 'text/plain', ['Contact: mailto:security@logicpacks.io']],
   ['/how-it-works', 'text/html', ['TechRealm takes responsibility.']],
   // The free course and the mission (Waleed 2026-12-05): mission under the product, never in place of the hero.
-  ['/learn', 'text/html', ['Learn to build with AI agents.', 'No account needed.', '/learn/ai-coding-agents', '/learn/costs', 'Why we built LogicPacks', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
+  ['/learn', 'text/html', ['Learn to build with AI agents.', 'No account needed.', '/learn/ai-coding-agents', '/learn/costs', "Why it's called LogicPacks", 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
   ['/learn.md', 'text/markdown', ['Learn to build with AI agents.', 'What is an ADE', 'https://logicpacks.io/learn/mcp', ...OPERATOR]],
   ['/learn/ai-coding-agents', 'text/html', ['What is an AI coding agent?', 'Roman Urdu', 'Try it', 'npx @google/gemini-cli', 'type="text/markdown" href="https://logicpacks.io/learn/ai-coding-agents.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan', '\u2014']],
   ['/learn/mocks.md', 'text/markdown', ['# Mocks and demo data', '```sh\nuvx logicpacks@latest add github.com/waleedsworld/ai-seo-tool --clone\n```', ...OPERATOR]],
   ['/learn/put-it-live.md', 'text/markdown', ['logicpacks deploy', 'host anywhere'], ['Pakistan first', 'starting with Pakistan']],
-  ['/about', 'text/html', ['Why we built LogicPacks.', 'An initiative to close the AI gap in emerging countries.', 'Let someone work on your app without giving them your keys.', 'Start the course', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
-  ['/', 'text/html', ['Why we built LogicPacks', 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
-  ['/index.md', 'text/markdown', ['**Why we built LogicPacks:** LogicPacks is an initiative to close the AI gap in emerging countries.', 'https://logicpacks.io/learn']],
-  ['/llms.txt', 'text/plain', ['Why we built LogicPacks: LogicPacks is an initiative', '## Learn (free course)', '(/learn/ai-coding-agents.md)']],
-  ['/about.md', 'text/markdown', ['## Why we built LogicPacks', 'https://logicpacks.io/learn']],
+  ['/about', 'text/html', ["Why it's called LogicPacks.", 'An initiative to close the AI gap in emerging countries.', 'Let someone work on your app without giving them your keys.', 'Start the course', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
+  ['/', 'text/html', ["Why it's called LogicPacks", 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
+  ['/index.md', 'text/markdown', ["**Why it's called LogicPacks:** We pack logic, tools, skills and compute", 'https://logicpacks.io/learn']],
+  ['/llms.txt', 'text/plain', ["Why it's called LogicPacks: We pack logic", '## Learn (free course)', '(/learn/ai-coding-agents.md)']],
+  ['/about.md', 'text/markdown', ["## Why it's called LogicPacks", 'https://logicpacks.io/learn']],
   ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
   ['/pack-format.md', 'text/markdown', ['passkey']],
   ['/mcp.md', 'text/markdown', ['ledger_share']],
@@ -169,7 +169,7 @@ if (!base.includes('localhost')) {
   const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Self-host free. Enterprise, talk to us.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
-  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', '## Why we built LogicPacks']]) {
+  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', "## Why it's called LogicPacks"]]) {
     const r = await fetch(base + path, { headers: { Accept: 'text/markdown' } });
     const b = await r.text();
     const good = (r.headers.get('content-type') || '').includes('text/markdown') && b.includes(needle);

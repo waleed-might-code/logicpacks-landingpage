@@ -6,15 +6,25 @@
 // from that tool's own docs. No invented numbers, partners, students or testimonials.
 // Inline syntax in strings: `code` and [text](href). No em dashes.
 
+// Waleed 2026-12-05: the mission line that also explains the name. Truth caveat (coordinator): free today = packs,
+// the course, private sharing and self-hosting; compute is only "free to start" (no free GPUs); Deploy not claimed yet.
 export const MISSION = {
-  title: 'Why we built LogicPacks',
-  lead: 'An initiative to close the AI gap in emerging countries.',
-  body: [
-    'Packs bundle code, skills and compute so people can share, edit and build together.',
-    'We want people to have the right skills, AI and compute to build something great, share it, and get others to help develop it.',
+  title: "Why it's called LogicPacks",
+  lead: 'We pack logic, tools, skills and compute into a format AI understands, and give it to communities for free, so they can build genuinely cool things.',
+  initiative: 'An initiative to close the AI gap in emerging countries.',
+  steps: [
+    ['Pack', 'Your code, logic, skills, tools and setup in one open format (Pack Protocol, Apache-2.0).'],
+    ['Share', "Anyone's agent can read it and run it."],
+    ['Build together', 'Collaborators, remixes, and putting it live.'],
   ],
+  free: 'Free today: packs, the course, private sharing and self-hosting. Compute is free to start on your own machine.',
+  get body() {
+    return [this.initiative, this.free];
+  },
   // Under the product block in /index.md and llms.txt (one line).
-  line: 'LogicPacks is an initiative to close the AI gap in emerging countries. Packs bundle code, skills and compute so people can share, edit and build together.',
+  get line() {
+    return `${this.lead} ${this.initiative} ${this.free}`;
+  },
 };
 
 // The sub-line used on /about, /learn, footers and OG descriptions (never in place of the hero).

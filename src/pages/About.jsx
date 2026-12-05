@@ -24,9 +24,13 @@ export default function About() {
         <p className="mt-8 max-w-[40rem] text-[17px] leading-relaxed text-muted">{HERO.headline} {WHEN_TO_USE}</p>
         <h1 data-testid="mission-title" style={serif} className="mt-12 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">{`${MISSION.title}.`}</h1>
         <p data-testid="mission" className="mt-6 max-w-[40rem] text-[22px] leading-snug text-ink">{MISSION.lead}</p>
-        {MISSION.body.map((t) => (
-          <p key={t} className="mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">{t}</p>
-        ))}
+        <p className="mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">{MISSION.initiative}</p>
+        <ol data-testid="mission-steps" className="mt-6 max-w-[40rem] space-y-3 text-[16px] leading-relaxed text-muted">
+          {MISSION.steps.map(([t, d], i) => (
+            <li key={t} className="border-l border-line pl-4"><span className="text-ink">{`${i + 1}. ${t}: `}</span>{d}</li>
+          ))}
+        </ol>
+        <p className="mt-4 max-w-[40rem] text-[15px] leading-relaxed text-muted">{MISSION.free}</p>
       </section>
       <section className="mx-auto max-w-site px-4 pb-12 sm:px-8">
         <h2 className="text-[20px] text-ink">What works today</h2>

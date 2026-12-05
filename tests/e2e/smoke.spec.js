@@ -118,7 +118,7 @@ test.describe('LogicPacks landing: smoke', () => {
     ['/how-it-works', '/how-it-works.md', 'Give your agent capabilities, not just tools.'],
     ['/learn', '/learn.md', 'Learn to build with AI agents.'],
     ['/learn/mcp', '/learn/mcp.md', 'What is MCP, and how do agents use tools?'],
-    ['/about', '/about.md', 'Why we built LogicPacks'],
+    ['/about', '/about.md', "Why it's called LogicPacks"],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
     ['/pricing', '/pricing.md', 'Self-host free. Enterprise, talk to us.'],
