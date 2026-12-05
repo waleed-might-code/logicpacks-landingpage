@@ -29,6 +29,8 @@ export const SPRITES = {
   coin: ['..kkkk..', '.kaaaak.', 'kaadaaak', 'kaddddak'.replace('dddd', 'adda'), 'kaadaaak', 'kaadaaak'.replace('aada', 'adda'), '.kaaaak.', '..kkkk..'],
   rocket: ['....kk....', '...kcck...', '..kcssck..', '..kcssck..', '..kcccck..', '.kkcccckk.', 'krkcccckrk', 'kk.kaak.kk', '....aa....', '....a.....'],
 };
+// A lesson spec or figure can add its own sprite (same letters) without editing this file.
+export const addSprite = (name, rows) => { SPRITES[name] = rows; };
 function rects(rows) {
   const out = [];
   rows.forEach((row, y) => {

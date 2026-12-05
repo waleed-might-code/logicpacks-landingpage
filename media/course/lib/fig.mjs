@@ -1,6 +1,6 @@
 // Helpers for the inline lesson figures (animated SVG). Text >= 22 units in an 800-wide viewBox (readable at 360px).
-import { C, SPRITES, PALETTE } from './theme.mjs';
-export { C };
+import { C, SPRITES, PALETTE, addSprite } from './theme.mjs';
+export { C, addSprite };
 export const FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 
 // A sprite as a <g> at (x, y) with pixel size px.

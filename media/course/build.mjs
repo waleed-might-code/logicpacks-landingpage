@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { C, sprite, corners } from './lib/theme.mjs';
+import { C, sprite, corners, addSprite } from './lib/theme.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
@@ -28,7 +28,7 @@ const r2 = (n) => Math.round(n * 100) / 100;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const specMod = await import(pathToFileURL(path.join(HERE, 'lessons', `${slug}.mjs`)).href + `?t=${Date.now()}`);
-const spec = specMod.default({ C, sprite, corners, esc });
+const spec = specMod.default({ C, sprite, corners, esc, addSprite });
 const proj = path.join(WORK, 'hf', slug);
 const outDir = path.join(REPO, 'public/learn/media', spec.outDir || slug);
 fs.mkdirSync(path.join(proj, 'compositions'), { recursive: true });
