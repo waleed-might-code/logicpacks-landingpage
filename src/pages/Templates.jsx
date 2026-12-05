@@ -26,7 +26,8 @@ function StartButton({ t }) {
 }
 
 function Card({ t, i }) {
-  const [shown, setShown] = useState(false);
+  // The first row paints with the HTML (it holds the LCP image); later cards fade in after hydration.
+  const [shown, setShown] = useState(i < 3);
   useEffect(() => { const id = setTimeout(() => setShown(true), 60 + i * 70); return () => clearTimeout(id); }, [i]);
   return (
     <li
@@ -58,7 +59,7 @@ function Card({ t, i }) {
         </div>
         {/* Visual first on screen, text first in the DOM (and in the markdown twin). */}
         <div className="order-first border-b-2 border-[#2a2f38] bg-[#07090b]">
-          <img src={`/shots/templates/${t.slug}.webp`} alt={t.alt} width="960" height="600" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
+          <img src={`/shots/templates/${t.slug}.webp`} srcSet={`/shots/templates/${t.slug}-480.webp 480w, /shots/templates/${t.slug}.webp 960w`} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" alt={t.alt} width="960" height="600" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding={i === 0 ? 'sync' : 'async'} className="aspect-[16/10] w-full object-cover object-top" />
         </div>
       </div>
     </li>
