@@ -54,8 +54,8 @@ export default function HeroPrompt({ items, children, compact = false }) {
   // The caret is the typed span's own ::after (lp-tcaret), so no element jumps when a line wraps or empties (CLS ~0).
   const line = (body, caret, blink = false) => (
     <>
-      <span className="lp-attr font-sans font-[350] text-[#8C8A85]" data-t={`${PROMPT_LEAD}\u00a0`} />
-      <span className={`lp-attr font-display text-[#ECE8DF] ${caret ? 'lp-tcaret' : ''}`} data-blink={blink ? 'true' : 'false'} style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
+      <span className={`lp-attr ${compact ? 'font-mono text-[0.8em]' : 'font-sans font-[350]'} text-[#8C8A85]`} data-t={`${compact ? '$ ' : ''}${PROMPT_LEAD}\u00a0`} />
+      <span className={`lp-attr ${compact ? 'px-font' : 'font-display'} text-[#ECE8DF] ${caret ? 'lp-tcaret' : ''}`} data-blink={blink ? 'true' : 'false'} style={compact ? undefined : { fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
     </>
   );
 
@@ -67,9 +67,9 @@ export default function HeroPrompt({ items, children, compact = false }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="group relative w-full rounded-[30px] border border-[#2A2D35] bg-[#16181E]/80 shadow-[0_40px_140px_-60px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-[#F0B44C]/35 hover:shadow-[0_0_0_6px_rgba(240,180,76,0.06),0_40px_160px_-50px_rgba(240,180,76,0.22)] focus-within:border-[#F0B44C]/45 focus-within:shadow-[0_0_0_6px_rgba(240,180,76,0.08),0_40px_160px_-50px_rgba(240,180,76,0.26)]"
+      className={compact ? 'px-frame group relative w-full bg-[#2a2f38] p-[2px]' : 'group relative w-full rounded-[30px] border border-[#2A2D35] bg-[#16181E]/80 shadow-[0_40px_140px_-60px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-[#F0B44C]/35 hover:shadow-[0_0_0_6px_rgba(240,180,76,0.06),0_40px_160px_-50px_rgba(240,180,76,0.22)] focus-within:border-[#F0B44C]/45 focus-within:shadow-[0_0_0_6px_rgba(240,180,76,0.08),0_40px_160px_-50px_rgba(240,180,76,0.26)]'}
     >
-      <div className={compact ? 'px-5 pb-4 pt-5 sm:px-8 sm:pb-5 sm:pt-6' : 'px-6 pb-5 pt-6 sm:px-11 sm:pb-7 sm:pt-8'}>
+      <div className={compact ? 'px-frame bg-[#12151a] px-5 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-6' : 'px-6 pb-5 pt-6 sm:px-11 sm:pb-7 sm:pt-8'}>
         <figcaption id="example-caption" className={`text-[#8C8A85] ${compact ? 'mb-3 font-mono text-[11px] uppercase tracking-[0.16em]' : 'mb-4 text-[13px] sm:mb-6 sm:text-[14px]'}`}>{compact ? 'Ask your agent' : 'Example request, typed to your own agent'}</figcaption>
         {/* One grid cell holds an invisible copy of the longest line, so the box never changes height while typing. */}
         <p className={`grid text-left leading-[1.12] tracking-[-0.015em] ${compact ? 'text-[24px] sm:text-[32px] lg:text-[38px]' : 'text-[34px] sm:text-[52px] lg:text-[64px]'}`} aria-hidden="true">
@@ -103,7 +103,7 @@ export default function HeroPrompt({ items, children, compact = false }) {
               onClick={copy}
               onPointerDown={haptic}
               aria-label="Copy this example as a prompt for your agent"
-              className="lp-press rounded-full bg-[#ECE8DF] px-5 py-2.5 text-[15px] font-medium text-[#121419] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C]"
+              className={compact ? 'px-btn px-btn--ghost !py-2.5 !text-[14px]' : 'lp-press rounded-full bg-[#ECE8DF] px-5 py-2.5 text-[15px] font-medium text-[#121419] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C]'}
             >
               {copied ? 'Copied. Paste it into your agent' : 'Copy prompt'}
             </button>

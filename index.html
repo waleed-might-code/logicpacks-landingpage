@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Home splash gate: first load of "/" in this tab session, motion allowed. Sets <html data-splash> before paint. -->
-  <script>try{if(location.pathname==='/'&&!sessionStorage.getItem('lp-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider/i.test(navigator.userAgent)){document.documentElement.setAttribute('data-splash','');sessionStorage.setItem('lp-splash','1')}}catch(e){}</script>
+  <!-- Home pack-opening gate (2026-12-05): first load of "/" in this tab session, never for crawlers/agents.
+       Sets <html data-open="1"> (interactive) or "still" (reduced motion: a still frame, then a fade) before paint. -->
+  <script>try{if(location.pathname==='/'&&!sessionStorage.getItem('lp-open')&&!/bot|crawl|spider|slurp|agent|gpt|claude|perplexity|curl|wget|python|node-fetch/i.test(navigator.userAgent)){document.documentElement.setAttribute('data-open',matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'1');sessionStorage.setItem('lp-open','1')}}catch(e){}</script>
   <title>LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents</title>
   <meta name="description" content="The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up." />
   <meta name="theme-color" content="#181818" />
@@ -59,6 +60,7 @@
 
   <!-- Self-hosted type (SIL OFL 1.1, latin subsets; /fonts/LICENSE.txt): Fraunces display, Geist sans, Geist Mono. -->
   <link rel="alternate" type="text/markdown" href="/setup.md" title="Setup guide (markdown)" />
+  <link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
   <noscript><style>.lp-reveal,.lp-rise,.lp-word,.v2-box{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>

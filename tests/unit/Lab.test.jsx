@@ -18,7 +18,7 @@ const renderAt = (path) =>
     </MemoryRouter>,
   );
 
-describe('Home (2026-12-05 motion redesign: splash, hero, initiative, numbers, from us, more)', () => {
+describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numbers, from us, more)', () => {
   it('the hero is the real headline, the prompt bar and one button; the details moved off the page', () => {
     const { container } = renderAt('/');
     const h1s = screen.getAllByRole('heading', { level: 1 });
@@ -27,7 +27,8 @@ describe('Home (2026-12-05 motion redesign: splash, hero, initiative, numbers, f
     expect(h1s[0].className).not.toMatch(/sr-only/);
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
-    expect(screen.getByTestId('splash')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('pack-opening')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(6);
     // Kept, collapsed: the PITCH block for agents.
     expect(screen.getByTestId('for-agents').tagName).toBe('DETAILS');
     expect(screen.getByTestId('for-agents')).toHaveTextContent('We never store your keys.');
@@ -43,7 +44,12 @@ describe('Home (2026-12-05 motion redesign: splash, hero, initiative, numbers, f
   it('numbers: big rounded-down figures, a footnote for the token caveat, a daily requests bar chart and one Source link', () => {
     const { container } = renderAt('/');
     const n = homeNumbers();
-    expect(screen.getByTestId('stat-tokens')).toHaveTextContent(`${fmtShort(n.tokens.value)}tokens built with AI*`);
+    // Waleed 2026-12-05: the token total in full digits (rounded down, never padded), one section of its own.
+    const full = Math.floor(n.tokens.value).toLocaleString('en-US');
+    expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
+    expect(screen.getByTestId('stat-tokens').querySelector('.sr-only')).toHaveTextContent(full);
+    expect(screen.getByTestId('stat-tokens')).toHaveTextContent(/tokens built with AI\*$/);
+    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d').length).toBe(String(Math.floor(n.tokens.value)).length);
     expect(fmtShort(n.tokens.value)).toBe(`${Math.floor(n.tokens.value / 1e8) / 10}B`);
     expect(screen.getByTestId('stat-requests')).toHaveTextContent(`${fmtShort(n.requests.value)}requests, last 30 days`);
     expect(screen.getByRole('link', { name: /^Footnote: incl\. cache reads; Claude Code \+ Codex logs; since / })).toHaveAttribute('href', '/index.md#numbers');
