@@ -53,7 +53,7 @@ function BuildScene() {
   );
 }
 
-export const HOME_MISSION = 'Logic, tools, skills and compute, packed for AI. Free for communities.';
+export const HOME_MISSION = 'Do more with your AI. Give it tools, skills and compute in one go.';
 
 const STEPS = [
   { t: 'Pack', d: 'Logic, skills, tools, compute', Scene: PackScene },

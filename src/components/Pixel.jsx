@@ -1,3 +1,5 @@
+import { LAUNCH_TOOLS } from '../machines';
+
 // Pixel art for the home page (Waleed 2026-12-05: "developer friendly characters", the onecli.sh / pixel-game feel).
 // Every sprite is original: drawn here as rows of palette letters and rendered as crisp SVG rects, so it
 // server-renders, scales without blur and costs no image request. One letter = one pixel.
@@ -136,6 +138,59 @@ export const SPRITES = {
     '.kddddddddddk.',
     '.kkkkkkkkkkkk.',
   ],
+  terminal: [
+    'kkkkkkkkkkkkkkkk',
+    'kgggggggggggggak',
+    'kkkkkkkkkkkkkkkk',
+    'kllllllllllllllk',
+    'klmlllllllllllk.',
+    'kllmllllllllllk.',
+    'klmlllmmmmllllk.',
+    'kllllllllllllllk',
+    'kllllllllllllllk',
+    'kkkkkkkkkkkkkkkk',
+  ],
+  notebook: [
+    '.kkkkkkkkkkkk.',
+    'kccccccccccck.',
+    'kcaaacccccccck',
+    'kcccccccccccck',
+    'kcggggggggcck.',
+    'kcccccccccccck',
+    'kcsssccmmmmcck',
+    'kcsssccmmmmcck',
+    'kcsssccccccck.',
+    'kcccccccccccck',
+    '.kkkkkkkkkkkk.',
+  ],
+  shield: [
+    '..kkkkkkkkkk..',
+    '.kmmmmmmmmmmk.',
+    'kmmmmmkkmmmmmk',
+    'kmmmmkcckmmmmk',
+    'kmmmmkcckmmmmk',
+    'kmmmkkkkkkmmmk',
+    'kmmmkccccckmmk',
+    '.kmmkcckcckmk.',
+    '.kmmkccccckmk.',
+    '..kmmkkkkkmk..',
+    '...kmmmmmmk...',
+    '....kkkkkk....',
+  ],
+  snake: [
+    '...kkkkkk.....',
+    '..ksssssk.....',
+    '..kskssskk....',
+    '..ksssssssk...',
+    '...kkkksssk...',
+    '.kkkkkkksssk..',
+    'kaaaaaaaaaaak.',
+    'kaakkkkkkkaak.',
+    '.kaak.kaaaaak.',
+    '.kaaakaaaaak..',
+    '..kaaaaaak....',
+    '...kkkkkk.....',
+  ],
   block: [
     'kkkkkkkk',
     'kaaaaaak',
@@ -186,15 +241,8 @@ export function Sprite({ name, scale = 4, className = '', style, title }) {
   );
 }
 
-// The pieces that come out of a pack (decorative; the hero fan and the opening use the same list).
-export const PACK_CARDS = [
-  { id: 'code', name: 'Code', sub: 'repo + rules', sprite: 'code' },
-  { id: 'keys', name: 'Keys', sub: 'use, never see', sprite: 'key' },
-  { id: 'skills', name: 'Skills', sub: 'SKILL.md', sprite: 'scroll' },
-  { id: 'compute', name: 'Compute', sub: 'your machine', sprite: 'chip' },
-  { id: 'machine', name: 'Machine', sub: 'runs locally', sprite: 'server' },
-  { id: 'gpu', name: 'GPU', sub: 'bring or rent', sprite: 'gpu', rare: true },
-];
+// The cards that come out of the pack are the hero's launch cards (src/machines.js LAUNCH_TOOLS).
+export const PACK_CARDS = LAUNCH_TOOLS;
 
 export function PackCard({ card, i, className = '', style }) {
   return (

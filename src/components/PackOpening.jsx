@@ -31,7 +31,7 @@ function PackFace({ top = false }) {
       <div className="px-pack__emblem">
         <Sprite name="bot" scale={5} />
         <span className="px-pack__brand">LOGICPACKS</span>
-        <span className="px-pack__meta">6 cards · logic · tools · skills · compute</span>
+        <span className="px-pack__meta">{PACK_CARDS.length} tools · free machines</span>
       </div>
       <div className="px-pack__stitch" />
       <div className="px-pack__crimp px-pack__crimp--b" />

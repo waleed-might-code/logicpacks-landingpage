@@ -6,7 +6,7 @@ import PackOpening from '../components/PackOpening';
 import Initiative from '../components/Initiative';
 import { Requests, Tokens } from '../components/Numbers';
 import FromUs from '../components/FromUs';
-import { PACK_CARDS, PackCard } from '../components/Pixel';
+import LaunchFan from '../components/LaunchFan';
 import { haptic } from '../lib/motion';
 import { HERO, PITCH, PROMPT_LINES } from '../handover';
 
@@ -32,23 +32,10 @@ const MORE = [
   ['/trust', 'Trust'],
 ];
 
-// Visible h1, home only (Waleed 2026-12-05: the long headline "is too big", simplify). Each sentence on its own line.
-// The long HERO.headline stays the agent-readable headline: /index.md gets it through data-md (scripts/prerender.mjs),
-// and <title>, meta description, JSON-LD, llms.txt and PITCH are unchanged.
-export const HERO_SHORT = ['Add a developer.', 'Keep your keys.'];
-
-function Fan() {
-  const n = PACK_CARDS.length;
-  return (
-    <div className="px-fan" aria-hidden="true" data-md-skip="true">
-      {PACK_CARDS.map((c, i) => (
-        <div key={c.id} className="px-fan__slot" data-slot={c.id} style={{ '--o': i - (n - 1) / 2, '--i': i }}>
-          <PackCard card={c} i={i} />
-        </div>
-      ))}
-    </div>
-  );
-}
+// Visible h1, home only (Waleed 2026-12-05: "free compute for ambitious people"). The long HERO.headline stays the
+// agent-readable headline: /index.md gets it through data-md (scripts/prerender.mjs), and <title>, meta description,
+// JSON-LD, llms.txt and PITCH are unchanged.
+export const HERO_SHORT = 'Free compute for ambitious people.';
 
 export default function Lab() {
   return (
@@ -57,22 +44,20 @@ export default function Lab() {
       <section className="lp-snap relative isolate flex min-h-[100svh] items-start">
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(11,13,16,0.15),rgba(11,13,16,0.82)_72%,#0b0d10)]" />
-        <div className="relative mx-auto grid w-full max-w-[76rem] items-start gap-8 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 lg:pt-[max(8rem,calc(50svh-17rem))]">
-          <div>
-            <h1 data-testid="headline" data-md={HERO.headline} className="px-font text-[44px] leading-[1.04] text-[#ECE8DF] min-[400px]:text-[48px] sm:text-[72px] lg:text-[84px]">
-              {HERO_SHORT.map((line, li) => (
-                <span key={line} className="block">
-                  {line.split(' ').map((w, wi, all) => (
-                    <span key={wi}>
-                      <span className="lp-hword" style={{ '--i': li * 3 + wi }}>{w}</span>
-                      {wi < all.length - 1 ? ' ' : ''}
-                    </span>
-                  ))}
-                  {li < HERO_SHORT.length - 1 ? ' ' : ''}
-                </span>
-              ))}
-            </h1>
-            <div className="lp-hfade mt-6 max-w-[40rem] sm:mt-8" style={{ '--d': '420ms' }}>
+        <div className="px-hero relative mx-auto grid w-full max-w-[76rem] gap-x-8 gap-y-6 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pt-[max(8rem,calc(50svh-17rem))]">
+          <h1 data-testid="headline" data-md={HERO.headline} className="px-hero__h1 px-font text-[42px] leading-[1.04] text-[#ECE8DF] min-[400px]:text-[46px] sm:text-[68px] lg:text-[76px]">
+            {HERO_SHORT.split(' ').map((w, i, all) => (
+              <span key={i}>
+                <span className="lp-hword" style={{ '--i': i }}>{w}</span>
+                {i < all.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+          </h1>
+          <div className="px-hero__fan lp-hfade" style={{ '--d': '300ms' }}>
+            <LaunchFan />
+          </div>
+          <div className="px-hero__rest">
+            <div className="lp-hfade max-w-[40rem]" style={{ '--d': '420ms' }}>
               <HeroPrompt items={PROMPT_LINES} compact />
             </div>
             <p className="lp-hfade mt-5 sm:mt-7" style={{ '--d': '560ms' }}>
@@ -81,7 +66,6 @@ export default function Lab() {
               </Link>
             </p>
           </div>
-          <div className="lg:mt-24"><Fan /></div>
         </div>
       </section>
 

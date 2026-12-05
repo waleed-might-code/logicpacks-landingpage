@@ -7,6 +7,8 @@ import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
 import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
 import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
+import { FRONT, LAUNCH_TOOLS } from '../../src/machines';
+import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { PACKS, rank } from '../../src/packsData';
 import { FROM_US } from '../../src/fromUs';
 import { fmtShort, homeNumbers } from '../../src/siteStats';
@@ -24,13 +26,13 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
     // Visible h1 is the short form (Waleed 2026-12-05); the long headline rides along for /index.md in data-md.
-    expect(h1s[0]).toHaveTextContent('Add a developer. Keep your keys.');
+    expect(h1s[0]).toHaveTextContent('Free compute for ambitious people.');
     expect(h1s[0]).toHaveAttribute('data-md', HERO.headline);
     expect(h1s[0].className).not.toMatch(/sr-only/);
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('primary-cta')).toHaveAttribute('href', '/docs/setup');
     expect(screen.getByTestId('pack-opening')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(6);
+    expect(screen.getByTestId('pack-opening').querySelectorAll('[data-card]').length).toBe(LAUNCH_TOOLS.length);
     // Kept, collapsed: the PITCH block for agents.
     expect(screen.getByTestId('for-agents').tagName).toBe('DETAILS');
     expect(screen.getByTestId('for-agents')).toHaveTextContent('We never store your keys.');
@@ -388,8 +390,8 @@ describe('/learn free course and the mission', () => {
 
   it('home keeps the hero and puts the initiative under it (Pack, Share, Build together), with Learn in the nav', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Add a developer. Keep your keys.');
-    expect(screen.getByTestId('mission')).toHaveTextContent('Logic, tools, skills and compute, packed for AI. Free for communities.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Free compute for ambitious people.');
+    expect(screen.getByTestId('mission')).toHaveTextContent('Do more with your AI. Give it tools, skills and compute in one go.');
     expect(screen.getByText('An initiative to close the AI gap in emerging countries.')).toBeInTheDocument();
     expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
@@ -398,7 +400,10 @@ describe('/learn free course and the mission', () => {
     expect(ids.indexOf('numbers')).toBeLessThan(ids.indexOf('from-us'));
     expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent('Learn');
     expect(screen.getByRole('navigation', { name: 'Footer' })).toHaveTextContent('Learn');
-    expect(container.textContent).not.toMatch(/Pakistan/);
+    // The mission never names a country; the only mention is the honest hosting notice by the launch cards (2026-12-05).
+    const rest = container.cloneNode(true);
+    rest.querySelectorAll('[data-testid=free-tier-line]').forEach((e) => e.remove());
+    expect(rest.textContent).not.toMatch(/Pakistan/);
   });
 
   it('/about has the mission, the product first and the course', () => {
@@ -480,5 +485,34 @@ describe('/start', () => {
     expect(document.body.textContent).toContain('opencode/big-pickle');
     expect(document.body.textContent).toContain('logicpacks uninstall');
     if (!LIVE.startWindows) expect(document.body.textContent).not.toContain('install.ps1 | iex');
+  });
+});
+
+describe('Home launch cards (Waleed 2026-12-05: free compute, machines provisioned from the hero)', () => {
+  it('cards are buttons; picking one shows its command as text with Copy; a browser button only where flagged live', () => {
+    renderAt('/');
+    const launch = screen.getByTestId('launch');
+    const buttons = within(launch).getAllByRole('button', { expanded: false });
+    expect(buttons.length).toBe(LAUNCH_TOOLS.length);
+    for (const t of LAUNCH_TOOLS) {
+      if (t.cmd) expect(t.cmd.startsWith(FRONT.replace('ssh ', 'ssh -t '))).toBe(true);
+      expect(t.id).not.toMatch(/t3/i);
+    }
+    const tool = LAUNCH_TOOLS.find((t) => t.cmd);
+    fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${tool.name}:`) }));
+    expect(screen.getByTestId('launch-cmd')).toHaveTextContent(tool.cmd);
+    expect(within(launch).getByRole('button', { name: `Copy the ${tool.name} command` })).toBeInTheDocument();
+    expect(within(launch).queryAllByTestId('launch-open').length).toBe(tool.browserLive ? 1 : 0);
+    const gpu = LAUNCH_TOOLS.find((t) => t.id === 'gpu');
+    fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${gpu.name}:`) }));
+    expect(within(launch).getByRole('link', { name: /Get a GPU/ })).toHaveAttribute('href', '/gpu');
+  });
+
+  it('the honest free-tier line sits by the cards and uses the shared notice', () => {
+    renderAt('/');
+    const line = screen.getByTestId('free-tier-line');
+    expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
+    expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);
+    expect(within(line).getByRole('link', { name: 'Expect outages' })).toHaveAttribute('href', '/machines/terms');
   });
 });

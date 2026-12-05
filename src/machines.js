@@ -2,7 +2,30 @@
 // and the terms (/machines/terms). Numbers match deployd/machines.py on hand/machines (logicpacks-spaces).
 import { FREE_TIER_NOTICE, PAID_TIER_WAITLIST, PAID_TIER_NOTE } from './computeNotice';
 
-export const FRONT = 'ssh -p 2200 m.logicpacks.io';
+// The ssh front door. Change the port here only (2200 today; plain 22 once the second IPv4 lands).
+export const MACHINE_HOST = 'm.logicpacks.io';
+export const MACHINE_PORT_ARGS = '-p 2200';
+export const FRONT = `ssh ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
+// -t lets a first-time key answer the handle and terms prompt (Machines agent, 2026-12-05).
+const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
+
+// Launch cards on the home page (Waleed 2026-12-05: "can u have machines provisioned here, so commands to provision and
+// a link"). Live-only: each command was tested over ssh by the Machines agent on 2026-12-05.
+// Browser button: per-tool flag. Flip `browserLive` to true only when the Machines agent confirms that `browserUrl` gets a
+// SIGNED-OUT visitor into that tool end to end (guest sign-up in the browser is being built). Today the launcher at
+// /m works only after an ssh sign-in, so every flag is false and each card says how to get the browser link.
+// Held: T3 Code (no card). OpenCode: starts over ssh; a chat with its free model is not yet confirmed, so no model claim.
+const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in link.`;
+export const LAUNCH_TOOLS = [
+  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'gpu', name: 'GPU', sub: 'grant or bring your own', sprite: 'gpu', rare: true, href: '/gpu' },
+];
 
 export const MACHINES = {
   title: 'A Linux machine of your own, over plain ssh',
