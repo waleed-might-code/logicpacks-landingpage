@@ -18,6 +18,11 @@ export function fmtCount(n) {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthYear = (iso) => (iso ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : '');
 
+const machinesLine = (tk) => {
+  const m = (tk.machines ?? []).filter((x) => x.total_with_cache_reads > 0).map((x) => x.machine);
+  return m.length ? `${m.length} of our machines (${m.join(', ')})` : "our lead developer's Mac";
+};
+
 export function byTheNumbers(stats = SITE_STATS) {
   if (!stats) return null;
   const cf = stats.cloudflare;
@@ -28,7 +33,7 @@ export function byTheNumbers(stats = SITE_STATS) {
     items.push({
       id: 'tokens',
       value: fmtCount(tokTotal),
-      label: `tokens processed by our AI coding agents (Claude Code + Codex) since ${monthYear(tk.since)}`,
+      label: `tokens processed by our AI coding agents (Claude Code + Codex) across our machines since ${monthYear(tk.since)}`,
       note: `incl. cache reads; ${fmtCount(tk.combined.total_without_cache_reads)} without`,
     });
   }
@@ -39,7 +44,7 @@ export function byTheNumbers(stats = SITE_STATS) {
   if (!items.length) return null;
   const sources = [
     cf ? `Cloudflare analytics, last 30 days (${cf.window.from} to ${cf.window.to}; sampled, includes bots)` : null,
-    tk ? `Claude Code and Codex usage logs on our lead developer's Mac (${tk.since} to ${tk.to})` : null,
+    tk ? `Claude Code and Codex usage logs on ${machinesLine(tk)} (${tk.since} to ${tk.to})` : null,
   ].filter(Boolean);
   return { items, source: `${sources.join('; ')}. Updated ${stats.updated}.` };
 }
@@ -57,5 +62,8 @@ export function byTheNumbersMarkdown(stats = SITE_STATS) {
   const cf = stats.cloudflare;
   const lines = b.items.map((i) => `- ${i.value} ${i.label} (${i.note}).`);
   if (cf?.apps?.length) lines.push(`- Per app, last 30 days: ${cf.apps.map((a) => `${a.name} ${fmtCount(a.requests)} requests, ${fmtCount(a.visits)} visits, ${a.countries} countries`).join('; ')}.`);
+  const tk = stats.tokens;
+  const ms = (tk?.machines ?? []).filter((x) => x.total_with_cache_reads > 0);
+  if (ms.length) lines.push(`- Tokens per machine, incl. cache reads (without): ${ms.map((x) => `${x.machine} ${fmtCount(x.total_with_cache_reads)} (${fmtCount(x.total_without_cache_reads)})`).join('; ')}.${tk.not_reached?.length ? ` Not counted (offline when measured): ${tk.not_reached.join(', ')}.` : ''}`);
   return `${lines.join('\n')}\n\nSource: ${b.source}`;
 }

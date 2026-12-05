@@ -80,26 +80,81 @@
   }
  },
  "tokens": {
-  "source": "Claude Code and Codex session logs (usage fields only), this Mac only",
-  "scope": "Tokens processed by our team's AI agents (Claude Code + Codex) on Waleed's Mac. Not tokens served to users.",
-  "since": "2026-05-06",
+  "source": "Claude Code and Codex session logs (usage fields only) on our machines",
+  "scope": "Tokens processed by our team's AI coding agents (Claude Code + Codex) across our machines. Not tokens served to users.",
+  "since": "2026-04-26",
   "to": "2026-12-05",
+  "machines": [
+   {
+    "machine": "lead developer's Mac",
+    "claude_code": 47310199131,
+    "codex": 5800854564,
+    "total_with_cache_reads": 53111053695,
+    "total_without_cache_reads": 1609194189,
+    "turns": 279071,
+    "duplicates_of_other_machines": 0
+   },
+   {
+    "machine": "VPS",
+    "claude_code": 3216138,
+    "codex": 430203,
+    "total_with_cache_reads": 3646341,
+    "total_without_cache_reads": 311355,
+    "turns": 97,
+    "duplicates_of_other_machines": 0
+   },
+   {
+    "machine": "Homelab Pi",
+    "claude_code": 111465395,
+    "codex": 0,
+    "total_with_cache_reads": 111465395,
+    "total_without_cache_reads": 7222613,
+    "turns": 4332,
+    "duplicates_of_other_machines": 0
+   },
+   {
+    "machine": "Homelab T430",
+    "claude_code": 0,
+    "codex": 49457,
+    "total_with_cache_reads": 49457,
+    "total_without_cache_reads": 18993,
+    "turns": 5,
+    "duplicates_of_other_machines": 0
+   }
+  ],
+  "not_reached": [
+   "Homelab T3500",
+   "Homelab T7500"
+  ],
   "claude_code": {
-   "input": 7007173,
-   "output": 142902951,
-   "cache_write": 1217453056,
-   "cache_read": 45921039909,
-   "turns": 229728,
-   "total_with_cache_reads": 47288403089,
-   "total_without_cache_reads": 1367363180,
+   "input": 7015350,
+   "output": 145668918,
+   "cache_write": 1222561106,
+   "cache_read": 46049635290,
+   "turns": 234282,
+   "total_with_cache_reads": 47424880664,
+   "total_without_cache_reads": 1375245374,
+   "first_day": "2026-04-26",
    "by_month": {
+    "2026-04": {
+     "with_cache_reads": 16533,
+     "without_cache_reads": 5892
+    },
+    "2026-05": {
+     "with_cache_reads": 90249,
+     "without_cache_reads": 39418
+    },
+    "2026-07": {
+     "with_cache_reads": 111465395,
+     "without_cache_reads": 7222613
+    },
     "2026-08": {
      "with_cache_reads": 1538177099,
      "without_cache_reads": 14364579
     },
     "2026-09": {
-     "with_cache_reads": 1077209801,
-     "without_cache_reads": 23982078
+     "with_cache_reads": 1080319157,
+     "without_cache_reads": 24162496
     },
     "2026-10": {
      "with_cache_reads": 16576919232,
@@ -110,39 +165,40 @@
      "without_cache_reads": 723735463
     },
     "2026-12": {
-     "with_cache_reads": 3142285163,
-     "without_cache_reads": 88331509
+     "with_cache_reads": 3164081205,
+     "without_cache_reads": 88765362
     }
    }
   },
   "codex": {
-   "input": 222191875,
-   "output": 19205281,
+   "input": 222293577,
+   "output": 19208199,
    "cache_write": 0,
-   "cache_read": 5559457408,
-   "turns": 49205,
-   "total_with_cache_reads": 5800854564,
-   "total_without_cache_reads": 241397156,
+   "cache_read": 5559832448,
+   "turns": 49223,
+   "total_with_cache_reads": 5801334224,
+   "total_without_cache_reads": 241501776,
+   "first_day": "2026-05-06",
    "by_month": {
     "2026-05": {
-     "with_cache_reads": 562508694,
-     "without_cache_reads": 86661910
+     "with_cache_reads": 562528930,
+     "without_cache_reads": 86675618
     },
     "2026-06": {
      "with_cache_reads": 34858508,
      "without_cache_reads": 2108812
     },
     "2026-07": {
-     "with_cache_reads": 131737866,
-     "without_cache_reads": 12999690
+     "with_cache_reads": 131749494,
+     "without_cache_reads": 13008886
     },
     "2026-08": {
-     "with_cache_reads": 6007590,
-     "without_cache_reads": 440614
+     "with_cache_reads": 6405929,
+     "without_cache_reads": 503337
     },
     "2026-09": {
-     "with_cache_reads": 38190233,
-     "without_cache_reads": 1080601
+     "with_cache_reads": 38239690,
+     "without_cache_reads": 1099594
     },
     "2026-10": {
      "with_cache_reads": 3188442769,
@@ -159,33 +215,38 @@
    }
   },
   "combined": {
-   "input": 229199048,
-   "output": 162108232,
-   "cache_write": 1217453056,
-   "cache_read": 51480497317,
-   "turns": 278933,
-   "total_with_cache_reads": 53089257653,
-   "total_without_cache_reads": 1608760336,
+   "input": 229308927,
+   "output": 164877117,
+   "cache_write": 1222561106,
+   "cache_read": 51609467738,
+   "turns": 283505,
+   "total_with_cache_reads": 53226214888,
+   "total_without_cache_reads": 1616747150,
+   "first_day": "2026-04-26",
    "by_month": {
+    "2026-04": {
+     "with_cache_reads": 16533,
+     "without_cache_reads": 5892
+    },
     "2026-05": {
-     "with_cache_reads": 562508694,
-     "without_cache_reads": 86661910
+     "with_cache_reads": 562619179,
+     "without_cache_reads": 86715036
     },
     "2026-06": {
      "with_cache_reads": 34858508,
      "without_cache_reads": 2108812
     },
     "2026-07": {
-     "with_cache_reads": 131737866,
-     "without_cache_reads": 12999690
+     "with_cache_reads": 243214889,
+     "without_cache_reads": 20231499
     },
     "2026-08": {
-     "with_cache_reads": 1544184689,
-     "without_cache_reads": 14805193
+     "with_cache_reads": 1544583028,
+     "without_cache_reads": 14867916
     },
     "2026-09": {
-     "with_cache_reads": 1115400034,
-     "without_cache_reads": 25062679
+     "with_cache_reads": 1118558847,
+     "without_cache_reads": 25262090
     },
     "2026-10": {
      "with_cache_reads": 19765362001,
@@ -196,8 +257,8 @@
      "without_cache_reads": 765314541
     },
     "2026-12": {
-     "with_cache_reads": 3974889293,
-     "without_cache_reads": 115314519
+     "with_cache_reads": 3996685335,
+     "without_cache_reads": 115748372
     }
    }
   }

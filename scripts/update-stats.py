@@ -6,12 +6,13 @@ Usage (no token is stored anywhere; read-only API calls only):
   python3 scripts/update-stats.py            # falls back to this Mac's `wrangler login` OAuth token
   python3 scripts/update-stats.py --skip-tokens | --skip-cloudflare   # keep the other half from the current file
   python3 scripts/update-stats.py --private-report /tmp/x.json        # full zone ranking, NEVER commit it
+  LP_STATS_HOSTS="VPS=root@host,Homelab Pi=user@host" python3 scripts/update-stats.py   # add machines (ssh, read-only)
 
 Public rules (Waleed 2026-12-05): only our own apps on the allowlist below (no client sites, no Nabeel hosting stores,
 nothing bringit or sevenarts.media); numbers are never rounded up; token usage is "processed by our team's AI agents",
 read from usage fields only (no conversation content leaves the machine).
 """
-import argparse, datetime as dt, glob, json, os, re, subprocess, sys, urllib.error, urllib.request
+import argparse, datetime as dt, json, os, re, subprocess, sys, urllib.error, urllib.request
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -114,111 +115,70 @@ def cloudflare(today, private):
                        'bytes': sum(a['bytes'] for a in apps)}}
 
 
-# ---- tokens: usage numbers only, de-duplicated --------------------------------------------------------------
-def _month(ts):
-    return (ts or '')[:7] or 'unknown'
+# ---- tokens: usage numbers only, de-duplicated across machines ---------------------------------------------
+# Each machine runs scripts/agent-usage.py (locally, or over ssh for LP_STATS_HOSTS="Label=user@host,Label2=user@host2";
+# hosts stay out of the repo) and returns hashed turn keys with their numbers; a turn seen on two machines counts once,
+# credited to the first machine listed (this Mac first).
+USAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'agent-usage.py')
 
 
-def claude_usage(root):
-    seen, by_month, first = set(), defaultdict(Counter), None
-    for path in glob.glob(os.path.join(root, '**', '*.jsonl'), recursive=True):
-        with open(path, 'rb') as f:
-            for raw in f:
-                if b'"usage"' not in raw or b'"assistant"' not in raw:
-                    continue
-                try:
-                    d = json.loads(raw)
-                except ValueError:
-                    continue
-                m = d.get('message') if isinstance(d, dict) else None
-                u = m.get('usage') if isinstance(m, dict) else None
-                if not isinstance(u, dict):
-                    continue
-                key = m.get('id') or d.get('requestId') or d.get('uuid')
-                if key in seen:
-                    continue
-                seen.add(key)
-                c = by_month[_month(d.get('timestamp'))]
-                c['input'] += u.get('input_tokens') or 0
-                c['output'] += u.get('output_tokens') or 0
-                c['cache_write'] += u.get('cache_creation_input_tokens') or 0
-                c['cache_read'] += u.get('cache_read_input_tokens') or 0
-                c['messages'] += 1
-                ts = d.get('timestamp')
-                if ts and (first is None or ts < first):
-                    first = ts
-    return by_month, first
+def _decode(b64):
+    import base64, gzip
+    return json.loads(gzip.decompress(base64.b64decode(b64)))
 
 
-def _codex_lines(path):
-    if path.endswith('.zst'):
-        out = subprocess.run(['zstd', '-dcq', path], capture_output=True).stdout
-        return out.splitlines()
-    with open(path, 'rb') as f:
-        return f.readlines()
+def machine_usage(label, target):
+    src = open(USAGE, 'rb').read()
+    if target == 'local':
+        out = subprocess.run([sys.executable, USAGE], capture_output=True, check=True).stdout
+    else:
+        cmd = 'S=python3; [ "$(id -u)" = 0 ] || S="sudo -n python3"; nice -n 19 $S -'
+        r = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', target, cmd], input=src, capture_output=True)
+        if r.returncode != 0:
+            print(f'skip {label}: unreachable ({r.stderr.decode()[:120].strip()})', file=sys.stderr)
+            return None
+        out = r.stdout
+    return _decode(out)
 
 
-def codex_usage(roots):
-    seen, by_month, first = set(), defaultdict(Counter), None
-    files = [p for r in roots for p in glob.glob(os.path.join(r, '**', '*.jsonl*'), recursive=True)]
-    for path in files:
-        prev_total = None
-        for raw in _codex_lines(path):
-            if b'"token_count"' not in raw:
-                continue
-            try:
-                d = json.loads(raw)
-            except ValueError:
-                continue
-            p = d.get('payload')
-            if not (isinstance(p, dict) and p.get('type') == 'token_count' and p.get('info')):
-                continue
-            tot, last = p['info'].get('total_token_usage') or {}, p['info'].get('last_token_usage') or {}
-            if tot == prev_total:          # the same turn reported twice
-                continue
-            prev_total = tot
-            key = (d.get('timestamp'), tot.get('total_tokens'), last.get('total_tokens'))
-            if key in seen:                # a forked/resumed session that copied earlier events
-                continue
-            seen.add(key)
-            inp, cached = last.get('input_tokens') or 0, last.get('cached_input_tokens') or 0
-            c = by_month[_month(d.get('timestamp'))]
-            c['input'] += max(inp - cached, 0)      # Codex input_tokens includes the cached part
-            c['cache_read'] += cached
-            c['cache_write'] += last.get('cache_write_input_tokens') or 0
-            c['output'] += last.get('output_tokens') or 0  # reasoning tokens are part of output_tokens
-            c['messages'] += 1
-            ts = d.get('timestamp')
-            if ts and (first is None or ts < first):
-                first = ts
-    return by_month, first
-
-
-def summarize(by_month):
-    tot = Counter()
-    for c in by_month.values():
-        tot.update(c)
-    with_cache = tot['input'] + tot['output'] + tot['cache_write'] + tot['cache_read']
+def summarize(rows):
+    tot, by_month = Counter(), defaultdict(Counter)
+    for day, _kind, i, o, cw, cr in rows:
+        for c in (tot, by_month[day[:7] or 'unknown']):
+            c['input'] += i; c['output'] += o; c['cache_write'] += cw; c['cache_read'] += cr; c['turns'] += 1
+    w = lambda c: c['input'] + c['output'] + c['cache_write'] + c['cache_read']
+    days = sorted(r[0] for r in rows if r[0])
     return {'input': tot['input'], 'output': tot['output'], 'cache_write': tot['cache_write'], 'cache_read': tot['cache_read'],
-            'turns': tot['messages'], 'total_with_cache_reads': with_cache, 'total_without_cache_reads': with_cache - tot['cache_read'],
-            'by_month': {m: {'with_cache_reads': c['input'] + c['output'] + c['cache_write'] + c['cache_read'],
-                             'without_cache_reads': c['input'] + c['output'] + c['cache_write']} for m, c in sorted(by_month.items())}}
+            'turns': tot['turns'], 'total_with_cache_reads': w(tot), 'total_without_cache_reads': w(tot) - tot['cache_read'],
+            'first_day': days[0] if days else None,
+            'by_month': {m: {'with_cache_reads': w(c), 'without_cache_reads': w(c) - c['cache_read']} for m, c in sorted(by_month.items())}}
 
 
 def tokens(today):
-    home = os.path.expanduser('~')
-    cl, cf = claude_usage(os.path.join(home, '.claude', 'projects'))
-    cx, xf = codex_usage([os.path.join(home, '.codex', 'sessions'), os.path.join(home, '.codex', 'archived_sessions')])
-    claude, codex = summarize(cl), summarize(cx)
-    both = defaultdict(Counter)
-    for src in (cl, cx):
-        for m, c in src.items():
-            both[m].update(c)
-    combined = summarize(both)
-    first = min(x for x in (cf, xf) if x)
-    return {'source': 'Claude Code and Codex session logs (usage fields only), this Mac only',
-            'scope': "Tokens processed by our team's AI agents (Claude Code + Codex) on Waleed's Mac. Not tokens served to users.",
-            'since': first[:10], 'to': str(today), 'claude_code': claude, 'codex': codex, 'combined': combined}
+    machines = [("lead developer's Mac", 'local')]
+    for item in filter(None, os.environ.get('LP_STATS_HOSTS', '').split(',')):
+        label, _, target = item.partition('=')
+        machines.append((label.strip(), target.strip()))
+    seen, per, all_rows, skipped = set(), [], [], []
+    for label, target in machines:
+        d = machine_usage(label, target)
+        if d is None:
+            skipped.append(label)
+            continue
+        rows = [v for k, v in d['entries'].items() if k not in seen]
+        seen.update(d['entries'])
+        all_rows += rows
+        s = summarize(rows)
+        per.append({'machine': label, 'claude_code': summarize([r for r in rows if r[1] == 'c'])['total_with_cache_reads'],
+                    'codex': summarize([r for r in rows if r[1] == 'x'])['total_with_cache_reads'],
+                    'total_with_cache_reads': s['total_with_cache_reads'], 'total_without_cache_reads': s['total_without_cache_reads'],
+                    'turns': s['turns'], 'duplicates_of_other_machines': len(d['entries']) - len(rows)})
+    combined = summarize(all_rows)
+    return {'source': 'Claude Code and Codex session logs (usage fields only) on our machines',
+            'scope': "Tokens processed by our team's AI coding agents (Claude Code + Codex) across our machines. Not tokens served to users.",
+            'since': combined['first_day'], 'to': str(today), 'machines': per, 'not_reached': skipped,
+            'claude_code': summarize([r for r in all_rows if r[1] == 'c']), 'codex': summarize([r for r in all_rows if r[1] == 'x']),
+            'combined': combined}
 
 
 def main():
