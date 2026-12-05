@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { BUNDLE_LINE, COURSE, LESSONS, LESSON_MINUTES, MISSION, MODULES, lessonBySlug, lessonIndex, lessonPath, tokens } from '../course';
 import { decodeProgress, encodeProgress, nextLesson, useProgress } from '../courseProgress';
+import { LessonFigures, LessonPoster, LessonVideo, TrackTrailer } from '../components/CourseMedia';
 import NotFound from './NotFound';
 
 // /learn: the free course (Waleed 2026-12-05). Twelve short lessons in three modules, each a page with a markdown
@@ -264,6 +265,7 @@ export function CourseIndex() {
             </>
           )}
         </div>
+        <TrackTrailer track="agents" />
       </section>
       <section data-testid="lessons" className="grid gap-4 pb-12 lg:grid-cols-3">
         {MODULES.map((m) => {
@@ -287,6 +289,7 @@ export function CourseIndex() {
                     <li key={slug}>
                       <Link to={lessonPath(l)} className="group flex gap-3 py-3">
                         <span data-md-skip="true" className="mt-0.5"><Check on={done.includes(slug)} /></span>
+                        <LessonPoster slug={slug} track="agents" className="mt-0.5 hidden w-24 shrink-0 rounded-md sm:block" />
                         <span className="min-w-0">
                           <span className="block text-[15px] leading-snug text-ink group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
                             <span className="font-mono text-[11px] text-faint">{num(lessonIndex(slug))} </span>{l.title}
@@ -365,10 +368,12 @@ function LessonBody({ i, l, prev, next }) {
         <p data-testid="urdu" lang="ur-Latn" className="mt-4 border-l border-line pl-4 text-[15px] italic leading-relaxed text-muted">
           <span className="not-italic text-faint">Roman Urdu: </span>{l.urdu}
         </p>
-        {l.sections.map(([h, lines]) => (
+        <LessonVideo slug={l.slug} track="agents" />
+        {l.sections.map(([h, lines], k) => (
           <section key={h} className="mt-12">
             <h2 className="text-[22px] text-ink">{h}</h2>
             <Body lines={lines} />
+            <LessonFigures slug={l.slug} track="agents" after={k} />
           </section>
         ))}
         <section data-testid="try-it" aria-labelledby="try-it" className="mt-14 rounded-2xl border border-line bg-[#141413]/60 p-5 sm:p-6">
@@ -383,6 +388,7 @@ function LessonBody({ i, l, prev, next }) {
           </div>
           {l.tryIt.after && <p className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={l.tryIt.after} /></p>}
         </section>
+        <LessonFigures slug={l.slug} track="agents" after="try" />
         {l.more && (
           <p className="mt-8 text-[15px] text-muted">
             More:{' '}
