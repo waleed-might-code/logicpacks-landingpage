@@ -93,8 +93,6 @@ const CHECKS = [
   ['/workspace-setup.md', 'text/markdown', ['LogicPacks', 'helper.sh']],
   ['/download/install.ps1', 'text/plain', ['irm https://logicpacks.io/download/install.ps1 | iex', 'win/latest.json', 'SmartScreen']],
   ['/install.ps1', 'text/plain', ['irm https://logicpacks.io/install.ps1 | iex', 'lp/latest.json', 'LOGICPACKS_REPO']],
-  ['/install', 'text/plain', ['curl -fsSL https://logicpacks.io/install | sh', 'lp/latest.json', 'logicpacks mcp install']],
-  ['/start', 'text/plain', ['curl -fsSL https://logicpacks.io/install | sh', 'opencode/big-pickle']],
   ['/helper.ps1', 'text/plain', ['helper/latest.json', 'lp.exe']],
   ['/why.md', 'text/markdown', ['# Why LogicPacks', '## Why not just ask your agent?', '## Maintainers are already closing the door', '## A digest is not a handover', 'gitingest.com', 'https://logicpacks.io/compare.md', '## Workspace app (earlier product)', ...OPERATOR]],
   ['/compare.md', 'text/markdown', ['# LogicPacks compared', 'As of 2026-12-03', 'AGENTS.md', 'MCP servers', 'not a secret manager', 'When to pick something else', ...OPERATOR]],
@@ -201,6 +199,25 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
   const ok = res.ok && missing.length === 0 && typeOk;
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} ${res.status} ${ctype}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}${typeOk ? '' : ' (wrong type)'}`);
+}
+// /install and /start serve two things on purpose (Pages Function; only on Cloudflare): the installer script as
+// text/plain to curl and other non-HTML clients, and a page to browsers (Accept: text/html): /install the install
+// guides, /start the installer page with its SHA-256 and how to undo it.
+if (!base.includes('localhost')) {
+  for (const [path, script, page] of [
+    ['/install', ['curl -fsSL https://logicpacks.io/install | sh', 'lp/latest.json', 'logicpacks mcp install'], ['<title>Install guides · LogicPacks</title>', 'Install the tools.']],
+    ['/start', ['curl -fsSL https://logicpacks.io/install | sh', 'opencode/big-pickle'], ['<title>Start on any repo with AI · LogicPacks</title>', 'SHA-256']],
+  ]) {
+    for (const [accept, type, needles] of [['*/*', 'text/plain', script], ['text/html,application/xhtml+xml', 'text/html', page]]) {
+      const res = await fetch(base + path, { headers: { Accept: accept, 'User-Agent': accept === '*/*' ? 'curl/8.0' : 'Mozilla/5.0 agent-read-check' } });
+      const body = (await res.text()).replace(/&#x27;/g, "'");
+      const ctype = res.headers.get('content-type') || '';
+      const missing = needles.filter((n) => !body.includes(n));
+      const ok = res.ok && ctype.includes(type) && missing.length === 0;
+      if (!ok) failed++;
+      console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} (${type === 'text/html' ? 'browser' : 'curl'}) ${res.status} ${ctype}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
+    }
+  }
 }
 // Content negotiation (Pages Function; only on Cloudflare).
 if (!base.includes('localhost')) {

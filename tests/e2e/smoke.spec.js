@@ -191,7 +191,9 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveURL(/\/learn\/ade-vs-ide$/);
     await expect(page.getByTestId('try-it')).toBeVisible();
     await page.goto('/spaces');
-    await expect(page.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeVisible();
+    // /spaces h1 changed with the home redesign; "Spaces any agent can use." is now the section h2.
+    await expect(page.getByRole('heading', { level: 1, name: /packs, keys and people in one place/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Spaces any agent can use.' })).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
     await expect(page).toHaveURL(/\/docs$/);
     await page.getByRole('link', { name: /^keys\.md/ }).click();
