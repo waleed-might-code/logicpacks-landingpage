@@ -21,3 +21,7 @@
 /lp.ps1
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=60
+/badge/edit.svg
+  Content-Type: image/svg+xml
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *

@@ -49,11 +49,11 @@ export async function converterRoute(request) {
   const md = repoRaw.endsWith('.md');
   const repo = repoRaw.replace(/\.(git|md)$/, '');
   if (!OWNER.test(owner) || !REPO.test(repo)) return null;
-  // only /<o>/<r>, /<o>/<r>.md, GitHub's /tree/<branch> form, the contributor invite page (/invite, /invite.md) and access
-  // links (/access/lpx_<token>[.md|.json]); deeper paths stay with the site
+  // only /<o>/<r>, /<o>/<r>.md, GitHub's /tree/<branch> form, the contributor invite page (/invite, /invite.md), the
+  // "Edit this app" remix page (/edit, /edit.md) and access links (/access/lpx_<token>[.md|.json]); deeper paths stay with the site
   if (more.length && md) return null;
   if (more.length && more[0] !== 'tree') {
-    const invitePage = more.length === 1 && (more[0] === 'invite' || more[0] === 'invite.md');
+    const invitePage = more.length === 1 && ['invite', 'invite.md', 'edit', 'edit.md'].includes(more[0]);
     const accessLink = more.length === 2 && more[0] === 'access' && /^lpx_[A-Za-z0-9_-]{32,64}(\.(md|json))?$/.test(more[1]);
     if (!invitePage && !accessLink) return null;
   }

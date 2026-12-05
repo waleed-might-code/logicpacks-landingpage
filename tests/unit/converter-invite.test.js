@@ -15,6 +15,9 @@ describe('converter route: invite + access links', () => {
   it.each([
     ['/o/r/invite', 'https://convert.logicpacks.io/github.com/o/r/invite'],
     ['/o/r/invite.md', 'https://convert.logicpacks.io/github.com/o/r/invite.md'],
+    ['/o/r/edit', 'https://convert.logicpacks.io/github.com/o/r/edit'],
+    ['/o/r/edit.md', 'https://convert.logicpacks.io/github.com/o/r/edit.md'],
+    ['/github.com/docs/r/edit', 'https://convert.logicpacks.io/github.com/docs/r/edit'],
     [`/o/r/access/${T}`, `https://convert.logicpacks.io/github.com/o/r/access/${T}`],
     [`/o/r/access/${T}.json`, `https://convert.logicpacks.io/github.com/o/r/access/${T}.json`],
     [`/o/r/access/${T}.md`, `https://convert.logicpacks.io/github.com/o/r/access/${T}.md`],
@@ -23,7 +26,7 @@ describe('converter route: invite + access links', () => {
     expect(r).not.toBeNull();
     expect(target).toBe(want);
   });
-  it.each(['/o/r/access/nottoken', '/o/r/access', '/o/r/invite/x', '/o/r/blob/main/x', '/docs/r/invite'])('%s stays with the site', async (p) => {
+  it.each(['/o/r/access/nottoken', '/o/r/access', '/o/r/invite/x', '/o/r/edit/x', '/docs/r/edit', '/o/r/blob/main/x', '/docs/r/invite'])('%s stays with the site', async (p) => {
     const { r } = await route(p);
     expect(r).toBeNull();
   });
