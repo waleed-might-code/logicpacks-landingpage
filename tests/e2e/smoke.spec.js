@@ -280,6 +280,29 @@ test.describe('LogicPacks landing: smoke', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
+  test('home pop-up terminal: nothing loads before a click; dialog with command, full-tab link, Escape back to the card', async ({ page }) => {
+    const tr = [];
+    page.on('request', (r) => { if (/machines\.techrealm\.online/.test(r.url())) tr.push(r.url()); });
+    await page.addInitScript(() => { sessionStorage.setItem('lp-open', '1'); localStorage.setItem('lp-popup-preview', '1'); });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    expect(tr).toEqual([]);
+    const card = page.locator('[data-slot=terminal] button');
+    await card.click({ position: { x: 12, y: 40 } });
+    const dlg = page.getByRole('dialog', { name: 'Terminal' });
+    await expect(dlg).toBeVisible();
+    await expect(dlg.getByTestId('term-fulltab')).toHaveAttribute('href', 'https://logicpacks.io/m?run=terminal');
+    await expect.poll(() => tr.some((u) => u.endsWith('/embed.js'))).toBe(true);
+    const box = await dlg.boundingBox();
+    const vp = page.viewportSize();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(vp.height + 1);
+    await page.getByRole('button', { name: 'Close the terminal' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(dlg).toHaveCount(0);
+    await expect(card).toBeFocused();
+  });
+
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const errors = [];

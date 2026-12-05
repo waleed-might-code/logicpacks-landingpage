@@ -492,6 +492,22 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 .px-hero[data-word='compute'] .px-fan__slot:not([data-slot='gpu']):not([data-on='true']),
 .px-hero[data-word='environments'] .px-fan__slot:is([data-slot='terminal'], [data-slot='python'], [data-slot='jupyter'], [data-slot='cyber']):not([data-on='true']),
 .px-hero[data-word='tools'] .px-fan__slot:is([data-slot='opencode'], [data-slot='claude'], [data-slot='codex']):not([data-on='true']) { --lift: 12px; }
+/* Pop-up terminal: large on desktop, full screen on phones. */
+.px-term { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; }
+.px-term__scrim { position: absolute; inset: 0; background: rgba(5, 6, 8, 0.78); }
+.px-term__box { position: relative; display: flex; flex-direction: column; width: min(1120px, 94vw); height: min(820px, 88svh); background: #12151a; padding: 12px; gap: 8px; }
+.px-term__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.px-term__head > p { margin-right: auto; }
+.px-term__cmd { flex: 1 1 320px; min-width: 0; white-space: nowrap; overflow-x: auto; }
+.px-term__status { min-height: 1.4em; font: 12px/1.4 var(--font-mono, ui-monospace, monospace); color: #9a978f; }
+.px-term__frame { flex: 1; min-height: 0; }
+.px-term__frame lp-machine { display: block; height: 100%; }
+.px-term__frame lp-machine iframe { height: 100% !important; }
+@media (max-width: 639px) {
+  .px-term__box { width: 100vw; height: 100svh; padding: 8px; }
+  .px-term__head > p { width: auto; }
+  .px-term__cmd { order: 5; flex-basis: 100%; font-size: 12px; }
+}
 ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .px-fan__btn { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 0; }
 .px-fan__btn:focus-visible { outline: 2px solid var(--px-amber); outline-offset: 4px; }

@@ -517,6 +517,32 @@ describe('Home rotating hero word', () => {
   });
 });
 
+describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser right there as a pop up")', () => {
+  afterEach(() => localStorage.removeItem('lp-popup-preview'));
+  it('is gated per tool, loads nothing before a click, keeps the command, closes back to the card', async () => {
+    // Gate: only tools the Machines agent confirmed; today none, so cards keep the command panel.
+    LAUNCH_TOOLS.filter((t) => t.run).forEach((t) => expect(typeof t.popupLive).toBe('boolean'));
+    expect(LAUNCH_TOOLS.find((t) => t.id === 'gpu').run).toBeUndefined();
+    localStorage.setItem('lp-popup-preview', '1');
+    renderAt('/');
+    expect(document.querySelector('script[src*="machines.techrealm.online"]')).toBeNull();
+    expect(document.querySelector('lp-machine, iframe')).toBeNull();
+    const card = screen.getByRole('button', { name: /^OpenCode:/ });
+    fireEvent.click(card);
+    const dlg = await screen.findByRole('dialog', { name: 'OpenCode' });
+    expect(within(dlg).getByTestId('term-cmd')).toHaveTextContent(LAUNCH_TOOLS.find((t) => t.id === 'opencode').cmd);
+    expect(within(dlg).getByRole('button', { name: 'Copy the OpenCode command' })).toBeInTheDocument();
+    expect(within(dlg).getByTestId('term-fulltab')).toHaveAttribute('href', 'https://logicpacks.io/m?run=opencode');
+    expect(document.querySelector('script[src="https://machines.techrealm.online/embed.js"]')).not.toBeNull();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(card);
+    // GPU never opens a terminal.
+    fireEvent.click(screen.getByRole('button', { name: /^GPU:/ }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
 describe('Home launch cards (Waleed 2026-12-05: free compute, machines provisioned from the hero)', () => {
   it('cards are buttons; picking one shows its command as text with Copy; a browser button only where flagged live', () => {
     renderAt('/');

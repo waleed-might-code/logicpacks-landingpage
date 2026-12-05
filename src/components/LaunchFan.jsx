@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FREE_LINE, LAUNCH_TOOLS } from '../machines';
 import { FREE_TIER_NOTICE } from '../computeNotice';
@@ -10,17 +10,35 @@ import { PackCard } from './Pixel';
 // buttons; the chosen one lifts and the panel below shows its command (real text, Copy). The panel keeps a fixed
 // height, so picking a card never moves the page. A browser button appears only for a tool whose link works with no
 // ssh step first (LAUNCH_TOOLS[].browserLive); none does yet, so each card says how to get the browser link.
+// The pop-up is a separate chunk, fetched on the first card that opens one (nothing loads with the page).
+const TerminalPopup = lazy(() => import('./TerminalPopup'));
+// A tool opens the pop-up only when the Machines agent has confirmed it (popupLive). For testing against the real embed,
+// localStorage lp-popup-preview=1 opens it for every tool on this browser only.
+const popupOn = (t) => !!t?.run && (t.popupLive || (typeof localStorage !== 'undefined' && localStorage.getItem('lp-popup-preview') === '1'));
 const NOTICE_LINE = `${FREE_TIER_NOTICE.split('. ')[0]}.`;
 
 export default function LaunchFan() {
   const [active, setActive] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [term, setTerm] = useState(null);
+  const lastCard = useRef(null);
   const n = LAUNCH_TOOLS.length;
+  const closeTerm = useCallback(() => {
+    setTerm(null);
+    lastCard.current?.focus();
+  }, []);
   const tool = LAUNCH_TOOLS.find((t) => t.id === active);
 
-  const pick = (id) => {
+  const pick = (id, btn) => {
     haptic();
     setCopied(false);
+    const t = LAUNCH_TOOLS.find((x) => x.id === id);
+    if (popupOn(t)) {
+      lastCard.current = btn;
+      setActive(id);
+      setTerm(t);
+      return;
+    }
     setActive((a) => (a === id ? null : id));
   };
   const copy = async () => {
@@ -44,7 +62,8 @@ export default function LaunchFan() {
               aria-expanded={active === c.id}
               aria-controls="launch-panel"
               aria-label={`${c.name}: ${c.sub}`}
-              onClick={() => pick(c.id)}
+              onClick={(e) => pick(c.id, e.currentTarget)}
+              aria-haspopup={c.popupLive ? 'dialog' : undefined}
             >
               <PackCard card={c} i={i} />
             </button>
@@ -80,6 +99,11 @@ export default function LaunchFan() {
           </div>
         )}
       </div>
+      {term ? (
+        <Suspense fallback={null}>
+          <TerminalPopup tool={term} onClose={closeTerm} />
+        </Suspense>
+      ) : null}
       <p className="mt-2 font-mono text-[11px] leading-snug text-[#8C8A85]" data-testid="free-tier-line" title={FREE_TIER_NOTICE}>
         <span className="text-[#C9C5BC]">{FREE_LINE}</span> {NOTICE_LINE}{' '}
         <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Expect outages</Link>

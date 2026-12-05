@@ -21,14 +21,20 @@ const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in 
 // after that ships and is verified.
 export const GUEST_FREE = { hours: 20, size: 'small' };
 export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux machine, ${GUEST_FREE.hours} hours a month, no card, no sign-up form.`;
+// Pop-up terminal (Waleed 2026-12-05: "when u click it opens terminal in browser right there as a pop up"). It uses the
+// Machines agent's embed (<lp-machine run=… source="home"> from EMBED_SCRIPT; the embed draws the terms, the outage note
+// and the Start button itself). Flip `popupLive` per tool only when the Machines agent confirms that tool works for a
+// SIGNED-OUT visitor through the embed; until then that card keeps the command panel.
+export const EMBED_SCRIPT = 'https://machines.techrealm.online/embed.js';
+export const fullTabUrl = (run) => `https://logicpacks.io/m?run=${run}`;
 export const LAUNCH_TOOLS = [
-  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
-  { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: 'https://logicpacks.io/m', browserLive: false },
+  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'opencode', popupLive: false },
+  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'claude', popupLive: false },
+  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'codex', popupLive: false },
+  { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'terminal', popupLive: false },
+  { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'python', popupLive: false },
+  { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'jupyter', popupLive: false },
+  { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: 'https://logicpacks.io/m', browserLive: false, run: 'cyber', popupLive: false },
   { id: 'gpu', name: 'GPU', sub: 'grant or bring your own', sprite: 'gpu', rare: true, href: '/gpu' },
 ];
 
