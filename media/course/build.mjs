@@ -266,7 +266,8 @@ const size = (f) => fs.statSync(o(f)).size;
 const webp = (src, at, w, h, q, out) => { const png = out + '.png'; sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(at), '-i', src, '-frames:v', '1', '-vf', `scale=${w}:${h}:flags=lanczos`, png]); sh('cwebp', ['-quiet', '-q', String(q), png, '-o', out]); fs.rmSync(png); };
 sh('ffmpeg', ['-v', 'error', '-y', '-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', '90', '-c:a', 'aac', '-b:a', '64k', '-ac', '1', '-movflags', '+faststart', o(`${name}.mp4`)]);
 sh('ffmpeg', ['-v', 'error', '-y', '-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2', '-g', '90', '-c:a', 'libopus', '-b:a', '40k', '-ac', '1', o(`${name}.webm`)]);
-const pAt = spec.posterAt ?? 2.5;
+// Poster: the last frame of the first scene (its picture is complete and no caption is on screen).
+const pAt = spec.posterAt ?? r2(spec.scenes[0].start + spec.scenes[0].D - 0.06);
 webp(master, pAt, 1280, 720, 78, o(`${name === 'lesson' ? 'poster' : name + '-poster'}.webp`));
 webp(master, pAt, 640, 360, 72, o(`${name === 'lesson' ? 'card' : name + '-card'}.webp`));
 fs.writeFileSync(o(`${name}.vtt`), vtt);

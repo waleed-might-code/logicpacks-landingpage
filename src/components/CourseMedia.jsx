@@ -10,9 +10,11 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
 
 function PlayBadge({ seconds }) {
   return (
-    <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 bg-[#0b0d10]/90 px-3 py-2 font-mono text-[12px] uppercase tracking-[0.12em] text-[#ece8df] sm:bottom-4 sm:left-4">
-      <span className="inline-block h-0 w-0 border-y-[6px] border-l-[10px] border-y-transparent border-l-[#efb548]" />
-      Play · {durationText(seconds)}
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <span className="flex items-center gap-3 bg-[#efb548] px-4 py-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-[#0b0d10] shadow-[inset_0_-4px_0_#a8742a,inset_0_3px_0_rgba(255,255,255,0.35)] transition-transform group-hover:scale-105 sm:px-5 sm:py-3 sm:text-[13px]">
+        <span className="inline-block h-0 w-0 border-y-[7px] border-l-[11px] border-y-transparent border-l-[#0b0d10]" />
+        Play · {durationText(seconds)}
+      </span>
     </span>
   );
 }

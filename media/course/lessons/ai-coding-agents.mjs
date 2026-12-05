@@ -11,7 +11,7 @@ export default ({ C, sprite }) => {
   const good = ['boilerplate', 'reading unfamiliar code', 'wiring up an API from its docs', 'writing tests'];
   const bad = ['knowing what you actually want', 'remembering last week\'s decisions', 'telling "it runs" from "it is right"'];
   return {
-    slug: 'ai-coding-agents', title: 'What is an AI coding agent?', kicker, posterAt: 4.2,
+    slug: 'ai-coding-agents', title: 'What is an AI coding agent?', kicker,
     clips: {
       explain: { src: 'rec/a-explain.mp4', cuts: [[8.6, 13.4, 1], [13.4, 19.2, 1.1], [19.2, 25.4, 1]] },
       ask: { src: 'rec/b-worktree.mp4', cuts: [[14.6, 18.3, 1.2], [18.3, 22.9, 1.5], [22.9, 28.6, 1], [52.9, 58.9, 1]] },

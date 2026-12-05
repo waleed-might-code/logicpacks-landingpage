@@ -1,6 +1,6 @@
 {
- "updated": 1796484276,
- "updated_iso": "2026-12-05T15:24:36Z",
+ "updated": 1796484551,
+ "updated_iso": "2026-12-05T15:29:11Z",
  "source": "Vast.ai public offers (community GPU providers)",
  "currency": "USD",
  "filter": "on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. 20 GB disk; provider price as-is, no markup",
@@ -10,33 +10,33 @@
   {
    "gpu": "RTX 3060",
    "vram_gb": 12,
-   "available": 30,
+   "available": 29,
    "lowest_usd_h": 0.063,
-   "median_usd_h": 0.087,
+   "median_usd_h": 0.085,
    "grant_ok": true
   },
   {
    "gpu": "RTX 3090",
    "vram_gb": 24,
-   "available": 31,
+   "available": 32,
    "lowest_usd_h": 0.171,
-   "median_usd_h": 0.267,
+   "median_usd_h": 0.251,
    "grant_ok": true
   },
   {
    "gpu": "RTX 4090",
    "vram_gb": 24,
-   "available": 59,
+   "available": 55,
    "lowest_usd_h": 0.371,
-   "median_usd_h": 0.527,
+   "median_usd_h": 0.514,
    "grant_ok": true
   },
   {
    "gpu": "RTX 5090",
    "vram_gb": 32,
-   "available": 53,
+   "available": 50,
    "lowest_usd_h": 0.497,
-   "median_usd_h": 0.804,
+   "median_usd_h": 0.826,
    "grant_ok": false
   },
   {
@@ -58,17 +58,17 @@
   {
    "gpu": "L40S",
    "vram_gb": 45,
-   "available": 8,
-   "lowest_usd_h": 0.604,
-   "median_usd_h": 0.785,
+   "available": 7,
+   "lowest_usd_h": 0.606,
+   "median_usd_h": 0.805,
    "grant_ok": true
   },
   {
    "gpu": "A100 PCIE",
    "vram_gb": 40,
    "available": 12,
-   "lowest_usd_h": 0.606,
-   "median_usd_h": 0.841,
+   "lowest_usd_h": 0.35,
+   "median_usd_h": 0.765,
    "grant_ok": false
   },
   {
@@ -92,7 +92,7 @@
    "vram_gb": 80,
    "available": 4,
    "lowest_usd_h": 1.739,
-   "median_usd_h": 2.945,
+   "median_usd_h": 2.912,
    "grant_ok": false
   },
   {

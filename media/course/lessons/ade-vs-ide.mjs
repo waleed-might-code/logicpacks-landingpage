@@ -8,7 +8,7 @@ export default ({ C, sprite }) => {
   const code = (x, y, cls) => [320, 460, 380, 520, 260, 420].map((w, i) => bar(x + (i % 3 === 1 ? 40 : 0), y + i * 44, w, i === 4 ? C.amber : C.line, `${cls} ${cls}${i}`)).join('');
   const branches = [['agent/login', 470], ['agent/dark-mode', 610], ['agent/tests', 750]];
   return {
-    slug: 'ade-vs-ide', title: 'What is an ADE, and how is it different from an IDE?', kicker, posterAt: 7.5,
+    slug: 'ade-vs-ide', title: 'What is an ADE, and how is it different from an IDE?', kicker,
     clips: {
       wt: { src: 'rec/b-worktree.mp4', cuts: [[0.3, 8.2, 1.6], [14.6, 18.3, 2], [18.3, 22.9, 2], [22.9, 26.6, 1], [53.0, 57.6, 1], [0.8, 11.2, 1.3, 'rec/c-review.mp4']] },
     },
