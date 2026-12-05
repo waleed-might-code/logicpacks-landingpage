@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicPacks Deploy terms (early access)</title>
+<meta name="description" content="Terms for LogicPacks Deploy early access: acceptable use, outbound limits, no uptime promise, home-hosted on solar, data not backed up, suspension, contact.">
+<link rel="canonical" href="https://logicpacks.io/deploy/terms">
+<link rel="alternate" type="text/markdown" href="https://logicpacks.io/deploy/terms.md">
+<style>body{background:#0f0f0e;color:#d8d6cf;font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:44rem;margin:0 auto;padding:4rem 1.25rem 6rem}
+h1{color:#f3f1ea;font:400 2.4rem/1.1 Georgia,serif;margin:0 0 1rem}h2{color:#f3f1ea;font-size:1.05rem;margin:2.2rem 0 .4rem}
+a{color:#f3f1ea}code{font-size:.9em;background:#1c1c1a;padding:.1em .35em;border-radius:4px}li{margin:.35rem 0}
+.top{font-size:.85rem;margin-bottom:2.5rem}.top a{color:#9a978f;text-decoration:none}</style></head>
+<body><div class="top"><a href="/">LogicPacks</a></div>
+<h1>LogicPacks Deploy terms (early access)</h1>
+<p>Last updated 2026-12-05. These terms add to the general LogicPacks terms (<a href="https://logicpacks.io/terms">https://logicpacks.io/terms</a>).</p>
+<h2>What it is</h2>
+<p>LogicPacks Deploy is in early access, open in Pakistan first. Frontends deploy to your own Cloudflare account. Backends run on LogicPacks servers in Lahore. Outside Pakistan you can join a waitlist.</p>
+<h2>Acceptable use</h2>
+<ul>
+<li>No crypto mining, spam or bulk email, phishing, malware, open proxies, VPNs or Tor relays, port scanning, attacks on other systems (including DDoS), or anything illegal in Pakistan.</li>
+<li>Outbound traffic from each backend is limited: about 10 Mbit/s, a cap on new connections per second, and mail (ports 25, 465, 587, 2525), IRC and known mining-pool ports are blocked.</li>
+<li>Each plan has a daily outbound volume (Hobby 2 GB, Student 5 GB, Starter 20 GB, Pro 50 GB). An app that goes over it is suspended automatically until we look at it.</li>
+</ul>
+<h2>No uptime promise</h2>
+<ul>
+<li>Backends are home-hosted, not in a data center. The servers run on solar and battery. A long load-shedding cut can pause backends; they shut down cleanly and start again by themselves when power returns.</li>
+<li>No uptime number is promised in early access. Do not host anything that must never go down, or payments.</li>
+<li>Hobby and Student backends sleep after 30 minutes without requests and wake on the next one.</li>
+</ul>
+<h2>Your data</h2>
+<ul>
+<li>/data survives deploys but is not backed up. Keep anything important in a real database.</li>
+<li>Env values you set with <code>logicpacks deploy env set</code> are your app&#x27;s runtime secrets: they are stored on the server that runs your app and passed to it as environment variables.</li>
+<li>We store your email, handle, plan, deploy logs, the env values you set and per-app traffic totals. We never receive your Cloudflare token: it stays on your machine (or in your own GitHub secrets).</li>
+<li>Waitlist: we store your email only and send nothing until deploy opens in your country.</li>
+</ul>
+<h2>Suspension</h2>
+<p>We can stop or suspend any app or account at any time to protect the service or others. Every deployment has an operator kill switch. We tell you why when we can.</p>
+<h2>Prices</h2>
+<p>Early access pricing. No card and no checkout: paid plans are switched on by hand after you ask. Features, limits and prices can change during early access.</p>
+<h2>Contact</h2>
+<p><a href="mailto:hello@logicpacks.io">hello@logicpacks.io</a> · WhatsApp +1 713 632 2262 · LogicPacks by TechRealm, Al Jash Trading, Office 5, Bani Yas West 4, Bani Yas, Abu Dhabi, UAE.</p>
+</body></html>
