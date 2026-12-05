@@ -45,6 +45,7 @@ export default function TerminalPopup({ tool, onClose }) {
   const [state, setState] = useState('loading');
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
+  const [note, setNote] = useState('');
   const dialog = useRef(null);
   const host = useRef(null);
   const machine = useRef(null);
@@ -57,7 +58,7 @@ export default function TerminalPopup({ tool, onClose }) {
       const d = e.detail || {};
       if (!d.state) return;
       setState(d.state);
-      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your machine…' : ''));
+      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your machine…' : d.step === 'slow' ? 'Still starting: a first start can take about a minute…' : ''));
     };
     loadEmbed()
       .then(() => {
@@ -86,6 +87,14 @@ export default function TerminalPopup({ tool, onClose }) {
       machine.current = null;
     };
   }, [tool.run]);
+
+  // Some tools paint nothing for a while after the machine connects (OpenCode's first start): say so for 40 s.
+  useEffect(() => {
+    if (state !== 'connected' || !tool.startNote) return undefined;
+    setNote(tool.startNote);
+    const t = setTimeout(() => setNote(''), 40000);
+    return () => clearTimeout(t);
+  }, [state, tool.startNote]);
 
   // Escape closes, focus stays inside while open, and the page behind does not scroll.
   useEffect(() => {
@@ -127,7 +136,7 @@ export default function TerminalPopup({ tool, onClose }) {
       /* the command is selectable text */
     }
   };
-  const status = message || STATUS[state] || '';
+  const status = (state === 'connected' && note) || message || STATUS[state] || '';
   const showSsh = state === 'full' || state === 'error' || state === 'limit' || state === 'no-credits';
 
   // Portal to <body>: the hero's entrance transforms would otherwise trap a fixed box inside the cards column.

@@ -73,7 +73,7 @@ export default function LaunchFan() {
       <div id="launch-panel" className="px-launch__panel px-frame" role="region" aria-live="polite" aria-label="How to start it">
         {!tool ? (
           <p className="px-launch__hint">
-            <span className="px-font text-[#ECE8DF]">Pick a card:</span> one command, a free machine.
+            <span className="px-font text-[#ECE8DF]">Pick a card:</span> a free machine opens right here.
           </p>
         ) : tool.href ? (
           <div>

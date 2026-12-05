@@ -13,8 +13,7 @@ const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
 // a link"). Live-only: each command was tested over ssh by the Machines agent on 2026-12-05.
 // Browser button: per-tool flag. Flip `browserLive` to true only when the Machines agent confirms that `browserUrl` gets a
 // SIGNED-OUT visitor into that tool end to end. Confirmed 2026-12-05 (fresh browser, guest Start in the tab): terminal,
-// cyber, claude, codex, jupyter. Held: python (just changed to a Python prompt, re-test pending), opencode (opens on its
-// project home, not yet straight into a chat).
+// cyber, claude, codex, jupyter, python. Held: opencode (its full tab changed to the terminal app; signed-out re-test pending).
 // Held: T3 Code (no card). OpenCode: starts over ssh; a chat with its free model is not yet confirmed, so no model claim.
 const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in link.`;
 // What "free" means for a visitor who clicks a card (live limits from deployd PLANS, Machines agent 2026-12-05): a guest key
@@ -25,17 +24,19 @@ export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux machine, ${GUEST_FREE
 // Pop-up terminal (Waleed 2026-12-05: "when u click it opens terminal in browser right there as a pop up"). It uses the
 // Machines agent's embed (<lp-machine run=… source="home"> from EMBED_SCRIPT; the embed draws the terms, the outage note
 // and the Start button itself). Flip `popupLive` per tool only when the Machines agent confirms that tool works for a
-// SIGNED-OUT visitor through the embed; until then that card keeps the command panel.
+// SIGNED-OUT visitor through the embed; until then that card keeps the command panel. Confirmed 2026-12-05 (fresh guest,
+// Start, connected, returning reload): terminal, cyber, python (IPython), opencode (terminal app; a chat turn answered
+// with no login), claude and codex (their sign-in screens). Held: jupyter (first start ~70 s; fix not re-tested).
 export const EMBED_SCRIPT = 'https://machines.techrealm.online/embed.js';
 export const fullTabUrl = (run) => `https://logicpacks.io/m?run=${run}`;
 export const LAUNCH_TOOLS = [
-  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('opencode'), browserLive: false, run: 'opencode', popupLive: false },
-  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('claude'), browserLive: true, run: 'claude', popupLive: false },
-  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('codex'), browserLive: true, run: 'codex', popupLive: false },
-  { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: 'Or Open in browser: press Start there, no ssh needed.', browserUrl: fullTabUrl('terminal'), browserLive: true, run: 'terminal', popupLive: false },
-  { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('python'), browserLive: false, run: 'python', popupLive: false },
+  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('opencode'), browserLive: false, run: 'opencode', popupLive: true, startNote: 'OpenCode is starting (the first time takes about 30 s)…' },
+  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('claude'), browserLive: true, run: 'claude', popupLive: true },
+  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('codex'), browserLive: true, run: 'codex', popupLive: true },
+  { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: 'Or Open in browser: press Start there, no ssh needed.', browserUrl: fullTabUrl('terminal'), browserLive: true, run: 'terminal', popupLive: true },
+  { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('python'), browserLive: true, run: 'python', popupLive: true },
   { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: fullTabUrl('jupyter'), browserLive: true, run: 'jupyter', popupLive: false },
-  { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: fullTabUrl('cyber'), browserLive: true, run: 'cyber', popupLive: false },
+  { id: 'cyber', name: 'Cyber lab', sub: 'DVWA, Juice Shop, nmap', sprite: 'shield', cmd: `${FRONT_T} new cyber`, next: 'Then run lab start for practice targets. Learning and authorised testing only.', browserUrl: fullTabUrl('cyber'), browserLive: true, run: 'cyber', popupLive: true },
   { id: 'gpu', name: 'GPU', sub: 'grant or bring your own', sprite: 'gpu', rare: true, href: '/gpu' },
 ];
 

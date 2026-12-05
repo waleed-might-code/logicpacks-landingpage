@@ -554,6 +554,22 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
   });
 });
 
+describe('Home pop-up live per tool (Machines agent confirmations, 2026-12-05)', () => {
+  it('confirmed tools open the pop-up; held tools keep the command panel; GPU never opens one', async () => {
+    expect(LAUNCH_TOOLS.filter((t) => t.popupLive).map((t) => t.id).sort()).toEqual(['claude', 'codex', 'cyber', 'opencode', 'python', 'terminal']);
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: /^Jupyter:/ }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByTestId('launch-cmd')).toHaveTextContent('jupyter');
+    const term = screen.getByRole('button', { name: /^Terminal:/ });
+    expect(term).toHaveAttribute('aria-haspopup', 'dialog');
+    fireEvent.click(term);
+    expect(await screen.findByRole('dialog', { name: 'Terminal' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Close the terminal' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
 describe('Home launch cards (Waleed 2026-12-05: free compute, machines provisioned from the hero)', () => {
   it('cards are buttons; picking one shows its command as text with Copy; a browser button only where flagged live', () => {
     renderAt('/');
