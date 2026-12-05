@@ -30,7 +30,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const specMod = await import(pathToFileURL(path.join(HERE, 'lessons', `${slug}.mjs`)).href + `?t=${Date.now()}`);
 const spec = specMod.default({ C, sprite, corners, esc, addSprite });
 const proj = path.join(WORK, 'hf', slug);
-const outDir = path.join(REPO, 'public/learn/media', spec.outDir || slug);
+const outDir = path.join(REPO, 'public/learn/media', spec.outDir || slug.replace('__', '/'));
 fs.mkdirSync(path.join(proj, 'compositions'), { recursive: true });
 fs.mkdirSync(path.join(proj, 'assets/rec'), { recursive: true });
 fs.mkdirSync(path.join(WORK, 'tts'), { recursive: true });
@@ -289,7 +289,7 @@ for (const fc of spec.figClips || []) {
   figClips.push({ after: fc.after, kind: 'clip', mp4: `${fc.name}.mp4`, webm: `${fc.name}.webm`, poster: `${fc.name}.webp`, width: 960, height: 540, seconds: clipDur[fc.clip], alt: fc.alt, caption: fc.caption });
 }
 const meta = {
-  slug: spec.slug || slug, track: spec.track, file: name, title: spec.title, duration: TOTAL, width: 1280, height: 720, transcript,
+  slug: spec.slug || slug.replace('__', '/'), track: spec.track, file: name, title: spec.title, duration: TOTAL, width: 1280, height: 720, transcript,
   files: Object.fromEntries(fs.readdirSync(outDir).filter((f) => name === 'lesson' ? !f.endsWith('.svg') : f.startsWith(name)).map((f) => [f, size(f)])),
   figClips, recordings: Object.keys(spec.clips || {}), built: new Date().toISOString().slice(0, 10),
 };

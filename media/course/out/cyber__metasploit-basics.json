@@ -1,0 +1,25 @@
+{
+  "slug": "cyber/metasploit-basics",
+  "file": "lesson",
+  "title": "Metasploit basics against the lab target",
+  "duration": 69.57,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Metasploit is the standard framework for testing known vulnerabilities. Think of it as a big, organised toolbox.",
+    "Inside are thousands of small modules. Scanners look at a target and report what they see. Exploits use one known weakness. Payloads are what runs after an exploit works. And a database remembers every host and service you find.",
+    "Every module works the same way. Search for it. Set its options, like which target and which port. Run it. Then read the result. Learn that loop once, and you can use any module.",
+    "Start with scanners, long before any exploit. A scanner can fingerprint a web server: which software it runs, and which version. The version tells you which known weaknesses could apply. That is what you record.",
+    "So: search, set, run, read. Scanners first. In the lab, you will fingerprint the web servers on the practice target, and record the results. Only point it at the practice lab, or at systems you are allowed to test."
+  ],
+  "files": {
+    "card.webp": 7098,
+    "lesson.mp4": 2895667,
+    "lesson.vtt": 2068,
+    "lesson.webm": 1560006,
+    "poster.webp": 15450
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

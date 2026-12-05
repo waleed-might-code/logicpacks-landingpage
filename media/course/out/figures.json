@@ -43,6 +43,160 @@
       "caption": "Most of the learning is free. Watch the two meters that cost money, model use and paid APIs, and put a spending limit on each."
     }
   ],
+  "cyber/ai-agent-in-security-work": [
+    {
+      "kind": "svg",
+      "src": "fig-scope.svg",
+      "after": 0,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: a scope file lists what is in scope (the practice lab), what is off limits (everything else) and what needs asking first (anything intrusive). The agent proposes a step, and you approve it or say no.",
+      "caption": "Give the agent a written scope, approve anything intrusive yourself, and check its claims."
+    }
+  ],
+  "cyber/defending-patch-it": [
+    {
+      "kind": "svg",
+      "src": "fig-prepared.svg",
+      "after": 0,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: on the left, user input is glued into the query text, so the database sees one string and the input can change the query. On the right, a prepared statement sends the query with a placeholder and the input separately, so the input stays data.",
+      "caption": "Injection comes from gluing input into the query. A prepared statement sends the value separately."
+    }
+  ],
+  "cyber/linux-and-your-machine": [
+    {
+      "kind": "svg",
+      "src": "fig-tree.svg",
+      "after": 0,
+      "width": 800,
+      "height": 440,
+      "alt": "Diagram: the Linux folder tree. Everything hangs under the root. Your own files live in home, settings in etc, logs in var and scratch files in tmp.",
+      "caption": "Linux keeps everything in one tree that starts at the root. Your own files live in home."
+    }
+  ],
+  "cyber/metasploit-basics": [
+    {
+      "kind": "svg",
+      "src": "fig-loop.svg",
+      "after": 0,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: every Metasploit module follows the same four steps: search for the module, set its options such as target and port, run it, and read the result.",
+      "caption": "Every module works the same way: search, set options, run, read."
+    }
+  ],
+  "cyber/networking-and-nmap": [
+    {
+      "kind": "svg",
+      "src": "fig-doors.svg",
+      "after": 0,
+      "width": 800,
+      "height": 460,
+      "alt": "Diagram: a scanner knocks on the ports of a host and gets one of three answers. Open: a service answered. Closed: nothing is there. Filtered: a firewall dropped the knock.",
+      "caption": "A port scan is knocking on doors: each port answers open, closed or filtered. Only scan what you own or are allowed to test."
+    }
+  ],
+  "cyber/password-hashes": [
+    {
+      "kind": "svg",
+      "src": "fig-crack.svg",
+      "after": 0,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: a cracking tool takes each word from a wordlist, hashes it, and compares the result with a leaked hash. When a guess matches, the password is found.",
+      "caption": "Cracking is guessing: hash each word from a list and compare it with the leaked hash."
+    }
+  ],
+  "cyber/sql-injection-dvwa": [
+    {
+      "kind": "svg",
+      "src": "fig-sqli.svg",
+      "after": 0,
+      "width": 800,
+      "height": 470,
+      "alt": "Diagram: two ways to build a database query. Glued into the query, input with a quote is read as SQL and every row comes back. With a prepared statement the query shape is fixed and the input is sent separately, so it can only be data.",
+      "caption": "SQL injection is input being read as code. A prepared statement fixes the query shape, so input can only ever be data."
+    }
+  ],
+  "cyber/web-basics-and-proxy": [
+    {
+      "kind": "svg",
+      "src": "fig-proxy.svg",
+      "after": 0,
+      "width": 800,
+      "height": 440,
+      "alt": "Diagram: an intercepting proxy on your machine sits between your browser and the server. Each request stops at the proxy, where you can read it, pause it, change it and send it again.",
+      "caption": "Every request stops at the proxy first, so anything the browser sends can be read and changed. The server has to check it all."
+    }
+  ],
+  "cyber/writing-a-report": [
+    {
+      "kind": "svg",
+      "src": "fig-report.svg",
+      "after": 0,
+      "width": 800,
+      "height": 480,
+      "alt": "Diagram: the six parts of a security report: title, severity, summary, steps to reproduce, impact, and fix.",
+      "caption": "Six short parts. The steps to reproduce are what gets a bug fixed."
+    }
+  ],
+  "cyber/xss-and-auth-juice-shop": [
+    {
+      "kind": "svg",
+      "src": "fig-xss.svg",
+      "after": 0,
+      "width": 800,
+      "height": 450,
+      "alt": "Diagram: cross-site scripting. Text from a user that is really a script is put into a page without being cleaned, and the browser runs it as the site's own code. The fix is to encode user text before it goes into a page.",
+      "caption": "XSS: user text that is really a script lands in a page uncleaned, and the browser runs it. Encoding user text stops it."
+    }
+  ],
+  "deploy/build-an-api": [
+    {
+      "kind": "svg",
+      "src": "fig-routes.svg",
+      "after": 0,
+      "width": 800,
+      "height": 440,
+      "alt": "Diagram: a small API with two routes. /health answers { \"ok\": true } to say the app is alive, and /hello answers { \"hello\": \"you\" } to greet whoever asks. The app listens on the port in $PORT, which the host sets.",
+      "caption": "A small API: two routes that answer in JSON, listening on the port the host gives it."
+    }
+  ],
+  "deploy/deploy-it": [
+    {
+      "kind": "svg",
+      "src": "fig-deploy.svg",
+      "after": 0,
+      "width": 800,
+      "height": 460,
+      "alt": "Diagram: a host needs three things: your code, a start line that listens on $PORT, and keys set on the app. The result is a public URL. Keys never go in the code.",
+      "caption": "A deploy is your code, a start line and keys set on the app. The result is a public URL."
+    }
+  ],
+  "deploy/start-a-python-machine": [
+    {
+      "kind": "svg",
+      "src": "fig-same-setup.svg",
+      "after": 0,
+      "width": 800,
+      "height": 440,
+      "alt": "Diagram: your machine, where you build, and the live host, where the app runs, use the same Python and the same tools, so what works on your machine works when you deploy.",
+      "caption": "Build on the same kind of system the app will run on, so what works there works when you deploy."
+    }
+  ],
+  "deploy/watch-stats": [
+    {
+      "kind": "svg",
+      "src": "fig-stats.svg",
+      "after": 0,
+      "width": 800,
+      "height": 460,
+      "alt": "Diagram with example values: status codes sort answers into 2xx (it worked), 4xx (the caller made a mistake) and 5xx (the app broke, fix first). A row of bars shows requests from fastest to slowest, with p50 marking the typical request and p95 the slow tail.",
+      "caption": "Status codes tell you what failed and whose side it was on; p50 and p95 tell you how long answers take."
+    }
+  ],
   "mcp": [
     {
       "kind": "svg",

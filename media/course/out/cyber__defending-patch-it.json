@@ -1,0 +1,25 @@
+{
+  "slug": "cyber/defending-patch-it",
+  "file": "lesson",
+  "title": "Defending: patch the bug you found",
+  "duration": 67.15,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Finding a bug is half the job. Knowing the fix makes your reports better, and your own code safer.",
+    "Why does SQL injection happen? The app builds its database query by gluing the user's input into the query text. The database receives one string, and cannot tell which part is your query and which part is their input. So input can change what the query does.",
+    "The fix is a prepared statement. The app sends the shape of the query first, with a placeholder where the value goes. Then it sends the value separately. The database treats it as data, and never as part of the query.",
+    "A fix is not done until you prove it. Run the same attack again: it should fail. Run the scanner again: it should find nothing. And check the page still works for a normal user.",
+    "So: keep input out of the query, then prove the fix. In the lab, you will fix the injection in the training app's source, and show that the scanner no longer finds it."
+  ],
+  "files": {
+    "card.webp": 5282,
+    "lesson.mp4": 2763564,
+    "lesson.vtt": 1975,
+    "lesson.webm": 1525053,
+    "poster.webp": 11020
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.970
+An AI agent runs commands fast,
+
+2
+00:00:02.970 --> 00:00:04.420
+and confidently.
+
+3
+00:00:04.590 --> 00:00:06.850
+In security work, that is a risk,
+
+4
+00:00:06.850 --> 00:00:09.310
+unless the scope is explicit and you
+
+5
+00:00:09.310 --> 00:00:11.310
+approve anything intrusive.
+
+6
+00:00:12.160 --> 00:00:14.440
+Start with what an agent is good at.
+
+7
+00:00:14.610 --> 00:00:16.790
+Summarising long scan output.
+
+8
+00:00:16.960 --> 00:00:19.980
+Explaining a finding you do not understand
+
+9
+00:00:19.980 --> 00:00:20.420
+yet.
+
+10
+00:00:20.590 --> 00:00:22.340
+Keeping your notes in order,
+
+11
+00:00:22.340 --> 00:00:24.000
+and drafting the report.
+
+12
+00:00:24.170 --> 00:00:26.490
+All of that is reading and writing.
+
+13
+00:00:26.490 --> 00:00:28.500
+None of it touches a target.
+
+14
+00:00:29.350 --> 00:00:31.220
+Before it does anything else,
+
+15
+00:00:31.220 --> 00:00:32.720
+give it a scope file.
+
+16
+00:00:32.890 --> 00:00:35.020
+It says, in writing, what is in
+
+17
+00:00:35.020 --> 00:00:37.160
+scope: only the practice lab.
+
+18
+00:00:37.330 --> 00:00:39.760
+What is off limits: everything else.
+
+19
+00:00:39.930 --> 00:00:41.960
+And what it must ask you first:
+
+20
+00:00:41.960 --> 00:00:43.350
+anything intrusive.
+
+21
+00:00:43.520 --> 00:00:46.480
+The agent reads this file before every task.
+
+22
+00:00:47.330 --> 00:00:49.340
+Then keep yourself in the loop.
+
+23
+00:00:49.510 --> 00:00:51.280
+The agent proposes a step.
+
+24
+00:00:51.280 --> 00:00:52.100
+You read it.
+
+25
+00:00:52.100 --> 00:00:54.310
+You approve it, or you say no.
+
+26
+00:00:54.480 --> 00:00:56.700
+And check its claims against the raw
+
+27
+00:00:56.700 --> 00:00:58.850
+output, because an agent can invent
+
+28
+00:00:58.850 --> 00:01:00.730
+a finding that is not there.
+
+29
+00:01:01.580 --> 00:01:04.080
+So: explicit scope, and you approve.
+
+30
+00:01:04.250 --> 00:01:05.970
+In the lab, you will run an
+
+31
+00:01:05.970 --> 00:01:08.410
+agent inside your machine with a scope
+
+32
+00:01:08.410 --> 00:01:10.450
+file it must follow, and have it
+
+33
+00:01:10.450 --> 00:01:11.950
+summarise your scans.
+
+34
+00:01:12.120 --> 00:01:14.470
+Only ever inside the practice lab,
+
+35
+00:01:14.470 --> 00:01:17.050
+or systems you are allowed to test.

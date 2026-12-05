@@ -1,0 +1,25 @@
+{
+  "slug": "deploy/start-a-python-machine",
+  "file": "lesson",
+  "title": "Start a Python machine",
+  "duration": 62.79,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "This track takes you from an empty machine to a live API you can watch. Four short labs. It starts with a machine that is yours.",
+    "It works on my laptop. That is the oldest excuse in software. Every laptop is set up differently. A different Python version, or one missing tool, and code that ran for you fails somewhere else.",
+    "A Python machine has the basics ready. Python, to run your code. pip, to install packages. And git, to track every change. It is yours to keep: your files and tools are still there next time.",
+    "You build on the same kind of system your app will run on. So what works on your machine will work when you deploy. No surprises on launch day.",
+    "So: one machine, the same setup every time. In the lab, start your Python machine and check that its tools answer. Next, you build a small API on it."
+  ],
+  "files": {
+    "card.webp": 7628,
+    "lesson.mp4": 2450760,
+    "lesson.vtt": 1658,
+    "lesson.webm": 1390777,
+    "poster.webp": 16366
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

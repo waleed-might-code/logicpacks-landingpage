@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.410
+Building something is half of it.
+
+2
+00:00:02.410 --> 00:00:04.590
+The other half is putting it live.
+
+3
+00:00:05.440 --> 00:00:07.560
+Four short labs: a machine,
+
+4
+00:00:07.560 --> 00:00:10.600
+a small API, a deploy, and the stats.
+
+5
+00:00:11.450 --> 00:00:13.450
+You finish with a public URL,
+
+6
+00:00:13.450 --> 00:00:15.460
+and your keys set on the app,
+
+7
+00:00:15.460 --> 00:00:16.850
+never in the code.
+
+8
+00:00:17.700 --> 00:00:19.200
+Then you read the numbers,
+
+9
+00:00:19.200 --> 00:00:20.530
+and fix what they show.
+
+10
+00:00:20.530 --> 00:00:21.780
+Start with lab one.

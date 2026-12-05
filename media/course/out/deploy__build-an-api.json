@@ -1,0 +1,25 @@
+{
+  "slug": "deploy/build-an-api",
+  "file": "lesson",
+  "title": "Build a small API",
+  "duration": 61.87,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Most apps start as a small API. An API is a program that waits for requests, and answers them.",
+    "A route is one address the API answers. Ours has two. /health says the app is alive. And /hello greets whoever asks, by name. The answers come back as JSON: plain text that any program can read.",
+    "We build it with FastAPI, a Python framework. You write a small function. The framework turns it into a route. Your agent can write it with you. You read it, and you run it.",
+    "One more idea: the port. A port is the door your app listens on. A host picks the door, and tells your app through a variable called PORT. So read it from there. Never hard-code the number.",
+    "So: a small API, two routes, listening on the port it is given. In the lab, build it on your machine, run it, and call both routes."
+  ],
+  "files": {
+    "card.webp": 6900,
+    "lesson.mp4": 2477863,
+    "lesson.vtt": 1702,
+    "lesson.webm": 1362806,
+    "poster.webp": 14876
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "cyber/linux-and-your-machine",
+  "file": "lesson",
+  "title": "Linux and your own machine",
+  "duration": 64.55,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Every security tool runs on Linux. So the first skill is finding your way around it, on a machine that is yours.",
+    "Linux keeps everything in one tree of folders. It starts at the root. Your own files live in your home folder. Settings live in etc, logs in var, and scratch files in tmp.",
+    "You work in a terminal. You type a short command, and the machine answers in text. Three questions get you started: where am I, what is here, and who am I?",
+    "Every file has an owner, and rules for who may read it, change it, or run it. One user, called root, can do anything. Use it only when you must.",
+    "A throwaway sandbox forgets everything when it closes. A machine you own remembers. Your notes, wordlists and reports build up as you learn.",
+    "So: know the tree, and keep your notes. In the lab, you start your machine, look around, and leave a note that is still there next time."
+  ],
+  "files": {
+    "card.webp": 9662,
+    "lesson.mp4": 2659749,
+    "lesson.vtt": 1882,
+    "lesson.webm": 1477240,
+    "poster.webp": 20368
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

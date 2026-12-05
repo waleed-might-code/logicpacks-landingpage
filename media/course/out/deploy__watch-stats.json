@@ -1,0 +1,25 @@
+{
+  "slug": "deploy/watch-stats",
+  "file": "lesson",
+  "title": "Watch your app: logs and stats",
+  "duration": 65.73,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Your API is live. Now watch it. Nobody tells you when a live app breaks. The numbers do. Three numbers tell you what to fix next: calls, status codes, and latency.",
+    "Every request leaves one line in the log. When it came, which path was called, what the answer was, and how long it took. Count the lines per day, and you know how much your app is used.",
+    "Status codes sort the answers. Two hundreds: it worked. Four hundreds: the caller asked for something wrong. Five hundreds: your app broke. Fix those first.",
+    "Latency is how long an answer takes. p50 is the typical request: half are faster than this. p95 is the slow tail: the wait your unluckiest users get. When the tail is slow, look at the slowest path first.",
+    "So: calls, codes and latency. They tell you what to fix next. In the lab, read a week of them for your own app. Then pick one thing to fix."
+  ],
+  "files": {
+    "card.webp": 8268,
+    "lesson.mp4": 2445460,
+    "lesson.vtt": 1939,
+    "lesson.webm": 1388880,
+    "poster.webp": 17432
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "cyber",
+  "track": "cyber",
+  "file": "trailer",
+  "title": "Cybersecurity hands-on: track trailer",
+  "duration": 21.89,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "You learn security by doing it, on a machine you own.",
+    "Ten labs: find what is there, break the practice targets, then report and fix what you found.",
+    "The targets are built to be attacked, and they stay inside the lab.",
+    "Find it. Report it. Fix it. Start with lab one."
+  ],
+  "files": {
+    "trailer-card.webp": 5930,
+    "trailer-poster.webp": 12750,
+    "trailer.mp4": 975755,
+    "trailer.vtt": 636,
+    "trailer.webm": 585368
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

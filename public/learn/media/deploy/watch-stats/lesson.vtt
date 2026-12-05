@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.920
+Your API is live.
+
+2
+00:00:01.920 --> 00:00:03.200
+Now watch it.
+
+3
+00:00:03.370 --> 00:00:05.980
+Nobody tells you when a live app breaks.
+
+4
+00:00:05.980 --> 00:00:07.110
+The numbers do.
+
+5
+00:00:07.280 --> 00:00:09.580
+Three numbers tell you what to fix
+
+6
+00:00:09.580 --> 00:00:11.350
+next: calls, status codes,
+
+7
+00:00:11.350 --> 00:00:12.310
+and latency.
+
+8
+00:00:13.160 --> 00:00:15.980
+Every request leaves one line in the log.
+
+9
+00:00:16.150 --> 00:00:18.290
+When it came, which path was called,
+
+10
+00:00:18.290 --> 00:00:20.260
+what the answer was, and how long
+
+11
+00:00:20.260 --> 00:00:20.880
+it took.
+
+12
+00:00:21.050 --> 00:00:22.580
+Count the lines per day,
+
+13
+00:00:22.580 --> 00:00:24.490
+and you know how much your app
+
+14
+00:00:24.490 --> 00:00:25.150
+is used.
+
+15
+00:00:26.000 --> 00:00:28.180
+Status codes sort the answers.
+
+16
+00:00:28.350 --> 00:00:30.100
+Two hundreds: it worked.
+
+17
+00:00:30.270 --> 00:00:32.540
+Four hundreds: the caller asked for
+
+18
+00:00:32.540 --> 00:00:33.720
+something wrong.
+
+19
+00:00:33.890 --> 00:00:35.910
+Five hundreds: your app broke.
+
+20
+00:00:35.910 --> 00:00:37.140
+Fix those first.
+
+21
+00:00:37.990 --> 00:00:40.640
+Latency is how long an answer takes.
+
+22
+00:00:40.810 --> 00:00:42.840
+p50 is the typical request:
+
+23
+00:00:42.840 --> 00:00:44.950
+half are faster than this.
+
+24
+00:00:45.120 --> 00:00:47.690
+p95 is the slow tail: the wait
+
+25
+00:00:47.690 --> 00:00:50.070
+your unluckiest users get.
+
+26
+00:00:50.240 --> 00:00:52.080
+When the tail is slow, look at
+
+27
+00:00:52.080 --> 00:00:53.650
+the slowest path first.
+
+28
+00:00:54.500 --> 00:00:56.510
+So: calls, codes and latency.
+
+29
+00:00:56.510 --> 00:00:58.810
+They tell you what to fix next.
+
+30
+00:00:58.980 --> 00:01:00.550
+In the lab, read a week of
+
+31
+00:01:00.550 --> 00:01:02.030
+them for your own app.
+
+32
+00:01:02.200 --> 00:01:04.080
+Then pick one thing to fix.

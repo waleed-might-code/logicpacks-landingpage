@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.760
+Metasploit is the standard framework
+
+2
+00:00:02.760 --> 00:00:05.100
+for testing known vulnerabilities.
+
+3
+00:00:05.270 --> 00:00:08.050
+Think of it as a big, organised toolbox.
+
+4
+00:00:08.900 --> 00:00:11.840
+Inside are thousands of small modules.
+
+5
+00:00:12.010 --> 00:00:14.240
+Scanners look at a target and report
+
+6
+00:00:14.240 --> 00:00:15.260
+what they see.
+
+7
+00:00:15.430 --> 00:00:17.690
+Exploits use one known weakness.
+
+8
+00:00:17.860 --> 00:00:20.320
+Payloads are what runs after an exploit
+
+9
+00:00:20.320 --> 00:00:20.850
+works.
+
+10
+00:00:21.020 --> 00:00:23.430
+And a database remembers every host
+
+11
+00:00:23.430 --> 00:00:25.030
+and service you find.
+
+12
+00:00:25.880 --> 00:00:28.380
+Every module works the same way.
+
+13
+00:00:28.550 --> 00:00:29.490
+Search for it.
+
+14
+00:00:29.490 --> 00:00:32.060
+Set its options, like which target and
+
+15
+00:00:32.060 --> 00:00:32.800
+which port.
+
+16
+00:00:32.800 --> 00:00:33.270
+Run it.
+
+17
+00:00:33.270 --> 00:00:34.840
+Then read the result.
+
+18
+00:00:35.010 --> 00:00:37.090
+Learn that loop once, and you can
+
+19
+00:00:37.090 --> 00:00:38.190
+use any module.
+
+20
+00:00:39.040 --> 00:00:42.200
+Start with scanners, long before any exploit.
+
+21
+00:00:42.370 --> 00:00:44.790
+A scanner can fingerprint a web server:
+
+22
+00:00:44.790 --> 00:00:46.220
+which software it runs,
+
+23
+00:00:46.220 --> 00:00:47.490
+and which version.
+
+24
+00:00:47.660 --> 00:00:50.310
+The version tells you which known weaknesses
+
+25
+00:00:50.310 --> 00:00:51.180
+could apply.
+
+26
+00:00:51.350 --> 00:00:53.010
+That is what you record.
+
+27
+00:00:53.860 --> 00:00:55.830
+So: search, set, run, read.
+
+28
+00:00:55.830 --> 00:00:57.080
+Scanners first.
+
+29
+00:00:57.250 --> 00:00:59.420
+In the lab, you will fingerprint the
+
+30
+00:00:59.420 --> 00:01:01.520
+web servers on the practice target,
+
+31
+00:01:01.520 --> 00:01:03.060
+and record the results.
+
+32
+00:01:03.230 --> 00:01:05.370
+Only point it at the practice lab,
+
+33
+00:01:05.370 --> 00:01:07.920
+or at systems you are allowed to test.

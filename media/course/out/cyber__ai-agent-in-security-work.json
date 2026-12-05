@@ -1,0 +1,25 @@
+{
+  "slug": "cyber/ai-agent-in-security-work",
+  "file": "lesson",
+  "title": "Using an AI agent safely in security work",
+  "duration": 78.7,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "An AI agent runs commands fast, and confidently. In security work, that is a risk, unless the scope is explicit and you approve anything intrusive.",
+    "Start with what an agent is good at. Summarising long scan output. Explaining a finding you do not understand yet. Keeping your notes in order, and drafting the report. All of that is reading and writing. None of it touches a target.",
+    "Before it does anything else, give it a scope file. It says, in writing, what is in scope: only the practice lab. What is off limits: everything else. And what it must ask you first: anything intrusive. The agent reads this file before every task.",
+    "Then keep yourself in the loop. The agent proposes a step. You read it. You approve it, or you say no. And check its claims against the raw output, because an agent can invent a finding that is not there.",
+    "So: explicit scope, and you approve. In the lab, you will run an agent inside your machine with a scope file it must follow, and have it summarise your scans. Only ever inside the practice lab, or systems you are allowed to test."
+  ],
+  "files": {
+    "card.webp": 7084,
+    "lesson.mp4": 3113208,
+    "lesson.vtt": 2253,
+    "lesson.webm": 1761184,
+    "poster.webp": 14968
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

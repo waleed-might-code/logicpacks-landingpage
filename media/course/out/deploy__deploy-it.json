@@ -1,0 +1,25 @@
+{
+  "slug": "deploy/deploy-it",
+  "file": "lesson",
+  "title": "Deploy it",
+  "duration": 64.94,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Your API runs on your machine. So far, only you can reach it. Deploying puts it where anyone can. Shipping is where learning turns into something people can use.",
+    "A host needs three things from you. Your code. The way to start it, on the port the host gives it. And the keys and settings the app needs to run. The host builds it, starts it, and keeps it running.",
+    "Keys never go in the code. Code gets copied, shared and pushed. Set each key on the app, at the host. Only the running app reads it there. And if a key ever leaks, you change it in one place.",
+    "The result is a public URL. Anyone you give it to can call your API: from a browser, an app, or an agent. Change the code, deploy again, and the URL stays the same.",
+    "So: code, a start line, and keys set on the app. That is a deploy. In the lab, deploy your API, and call it on its public URL."
+  ],
+  "files": {
+    "card.webp": 7190,
+    "lesson.mp4": 2595899,
+    "lesson.vtt": 1898,
+    "lesson.webm": 1430234,
+    "poster.webp": 14732
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

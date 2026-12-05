@@ -1,0 +1,26 @@
+{
+  "slug": "cyber/networking-and-nmap",
+  "file": "lesson",
+  "title": "Networking basics and nmap against the lab",
+  "duration": 74.36,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "You cannot defend, or test, what you have not found. So every real assessment starts with recon: mapping what is there.",
+    "Every machine on a network has an address. Think of it as a building. Ports are its numbered doors. Behind an open door, a service is listening: a web server, a remote login, a database.",
+    "A port scanner, like nmap, knocks on each door and notes the answer. Open: a service answered. Closed: nothing is there. Filtered: a firewall dropped the knock.",
+    "Recon goes in two steps. First, find which hosts on the network are alive. Then pick one, and list its open ports, and which service and version sits behind each. Old versions are where known bugs live.",
+    "One rule before anything else. Scanning is knocking on someone's doors. Only scan systems you own, or have written permission to test. The practice lab is yours to scan.",
+    "So: find it first, then test it. In the lab, you map the practice network: every live host, then the open ports and services on the target."
+  ],
+  "files": {
+    "card.webp": 6606,
+    "lesson.mp4": 2867624,
+    "lesson.vtt": 2067,
+    "lesson.webm": 1570243,
+    "poster.webp": 15004
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

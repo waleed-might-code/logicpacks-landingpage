@@ -1,0 +1,26 @@
+{
+  "slug": "cyber/xss-and-auth-juice-shop",
+  "file": "lesson",
+  "title": "XSS and broken login on Juice Shop",
+  "duration": 85.17,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Two classic web bugs: XSS, and broken login. One steals sessions. The other hands over accounts.",
+    "Cross-site scripting, or XSS, happens when a page takes text from a user and puts it into the page without cleaning it. The browser cannot tell it from the site's own code. So it runs it.",
+    "A script running in someone's page can read their session, and act as them. In DOM XSS, the unsafe step is in the page's own JavaScript, so nothing even has to reach the server.",
+    "Broken login is lesson four again. If the login form glues your email into a SQL query, injected SQL can cut off the password check. The database returns the first user, often the admin. You are in, without a password.",
+    "The fixes. For XSS: encode anything a user typed before it goes into a page, and add a content security policy. For login: prepared statements, rate limits, and a second factor.",
+    "So: never trust input. Not in the page, and not in the query. In the lab, on the training app Juice Shop, you solve two challenges: a DOM XSS, and logging in as the admin. Only on training apps, or systems you are allowed to test."
+  ],
+  "files": {
+    "card.webp": 8686,
+    "lesson.mp4": 3539299,
+    "lesson.vtt": 2381,
+    "lesson.webm": 1980611,
+    "poster.webp": 18564
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

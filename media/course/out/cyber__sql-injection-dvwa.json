@@ -1,0 +1,26 @@
+{
+  "slug": "cyber/sql-injection-dvwa",
+  "file": "lesson",
+  "title": "SQL injection on DVWA, by hand and with sqlmap",
+  "duration": 85.63,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "SQL injection is still one of the most common serious web bugs. It happens when something a user typed is read as code.",
+    "Many apps build a database query by gluing your input into a sentence of SQL. Type a normal ID, and the database gets a normal question. One row comes back.",
+    "But if the input contains a quote, the data part ends early. Whatever follows is read as SQL, not as data. Now the user is writing part of the query. And the database answers: every row, not just one.",
+    "In the lab, you do it by hand first, to see exactly what breaks, and why. Then a tool like sqlmap repeats the same idea automatically. Understanding first. Tools second.",
+    "The fix is a prepared statement. The shape of the query is fixed first. Your input is sent separately, and can only ever be data. Also check input, and give the app's database user as little access as it needs.",
+    "So: input is data. Never let it become code. In the lab, on the training app DVWA, set to its easiest level, you pull out the users table by hand, then with sqlmap. Only on training apps, or systems you are allowed to test."
+  ],
+  "files": {
+    "card.webp": 7984,
+    "lesson.mp4": 3531491,
+    "lesson.vtt": 2373,
+    "lesson.webm": 1997456,
+    "poster.webp": 17830
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

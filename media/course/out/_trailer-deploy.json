@@ -1,0 +1,25 @@
+{
+  "slug": "deploy",
+  "track": "deploy",
+  "file": "trailer",
+  "title": "Build and deploy with your machine: track trailer",
+  "duration": 23.23,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Building something is half of it. The other half is putting it live.",
+    "Four short labs: a machine, a small API, a deploy, and the stats.",
+    "You finish with a public URL, and your keys set on the app, never in the code.",
+    "Then you read the numbers, and fix what they show. Start with lab one."
+  ],
+  "files": {
+    "trailer-card.webp": 5518,
+    "trailer-poster.webp": 11820,
+    "trailer.mp4": 988714,
+    "trailer.vtt": 623,
+    "trailer.webm": 535933
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "cyber/web-basics-and-proxy",
+  "file": "lesson",
+  "title": "Web app basics and an intercepting proxy",
+  "duration": 76.02,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Every click in a web app is a request. Most real bugs live in how the app handles those requests. A proxy lets you read them.",
+    "When you click, your browser sends a request: a method, a path, and some headers. The server sends back a response: a status code, headers, and the page.",
+    "After you log in, the server hands your browser a session cookie. The browser sends it back with every request. To the server, whoever holds that cookie is you. That is why attackers want it.",
+    "An intercepting proxy, like ZAP or Burp, sits between your browser and the server. Every request stops there first. You can read it, pause it, change it, and send it again.",
+    "The lesson for builders: anything the browser sends can be changed. Hidden fields. Prices. Account numbers. A check that only runs in the page can be skipped. So the server must check everything itself.",
+    "So: read the request, then question it. In the lab, you read a raw exchange, find the session cookie, and send a request through the proxy. Only intercept traffic to apps you own, or are allowed to test."
+  ],
+  "files": {
+    "card.webp": 8198,
+    "lesson.mp4": 3099299,
+    "lesson.vtt": 2240,
+    "lesson.webm": 1791816,
+    "poster.webp": 17688
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

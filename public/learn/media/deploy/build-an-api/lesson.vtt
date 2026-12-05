@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.270
+Most apps start as a small API.
+
+2
+00:00:03.440 --> 00:00:05.570
+An API is a program that waits
+
+3
+00:00:05.570 --> 00:00:07.920
+for requests, and answers them.
+
+4
+00:00:08.770 --> 00:00:11.890
+A route is one address the API answers.
+
+5
+00:00:12.060 --> 00:00:13.100
+Ours has two.
+
+6
+00:00:13.100 --> 00:00:15.660
+/health says the app is alive.
+
+7
+00:00:15.830 --> 00:00:18.320
+And /hello greets whoever asks,
+
+8
+00:00:18.320 --> 00:00:19.120
+by name.
+
+9
+00:00:19.290 --> 00:00:21.390
+The answers come back as JSON:
+
+10
+00:00:21.390 --> 00:00:24.130
+plain text that any program can read.
+
+11
+00:00:24.980 --> 00:00:26.820
+We build it with FastAPI,
+
+12
+00:00:26.820 --> 00:00:28.370
+a Python framework.
+
+13
+00:00:28.540 --> 00:00:30.150
+You write a small function.
+
+14
+00:00:30.150 --> 00:00:32.450
+The framework turns it into a route.
+
+15
+00:00:32.620 --> 00:00:34.530
+Your agent can write it with you.
+
+16
+00:00:34.530 --> 00:00:36.310
+You read it, and you run it.
+
+17
+00:00:37.160 --> 00:00:39.400
+One more idea: the port.
+
+18
+00:00:39.570 --> 00:00:41.340
+A port is the door your app
+
+19
+00:00:41.340 --> 00:00:42.220
+listens on.
+
+20
+00:00:42.390 --> 00:00:44.330
+A host picks the door, and tells
+
+21
+00:00:44.330 --> 00:00:46.910
+your app through a variable called PORT.
+
+22
+00:00:47.080 --> 00:00:48.460
+So read it from there.
+
+23
+00:00:48.460 --> 00:00:50.300
+Never hard-code the number.
+
+24
+00:00:51.150 --> 00:00:53.190
+So: a small API, two routes,
+
+25
+00:00:53.190 --> 00:00:55.820
+listening on the port it is given.
+
+26
+00:00:55.990 --> 00:00:57.720
+In the lab, build it on your
+
+27
+00:00:57.720 --> 00:01:00.220
+machine, run it, and call both routes.

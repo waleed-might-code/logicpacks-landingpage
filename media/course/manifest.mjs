@@ -19,7 +19,7 @@ for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.json') && x !== '
     poster: n === 'lesson' ? 'poster.webp' : `${n}-poster.webp`, card: n === 'lesson' ? 'card.webp' : `${n}-card.webp`,
     webm: `${n}.webm`, mp4: `${n}.mp4`, vtt: `${n}.vtt`, bytes: m.files[`${n}.mp4`], transcript: m.transcript,
   };
-  if (m.track) data.tracks[m.track] = { trailer: video };
+  if (m.track && m.file !== 'lesson') data.tracks[m.track] = { trailer: video };
   else data.lessons[m.slug] = { video, figures: [...(figs[m.slug] || []), ...(m.figClips || [])].sort((a, b) => order(a) - order(b)) };
 }
 for (const [slug, list] of Object.entries(figs)) if (!data.lessons[slug]) data.lessons[slug] = { figures: list };

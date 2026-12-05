@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.960
+Clients and bug bounty programs pay
+
+2
+00:00:02.960 --> 00:00:05.490
+for clear reports, not for scans.
+
+3
+00:00:05.660 --> 00:00:08.110
+A finding only counts when someone can
+
+4
+00:00:08.110 --> 00:00:09.940
+understand it, and fix it.
+
+5
+00:00:10.790 --> 00:00:13.270
+A good report has six short parts.
+
+6
+00:00:13.440 --> 00:00:15.400
+A title that names the bug and
+
+7
+00:00:15.400 --> 00:00:16.340
+where it is.
+
+8
+00:00:16.510 --> 00:00:17.340
+A severity.
+
+9
+00:00:17.340 --> 00:00:19.300
+A one paragraph summary.
+
+10
+00:00:19.470 --> 00:00:21.070
+Steps to reproduce it.
+
+11
+00:00:21.240 --> 00:00:23.330
+The impact, in plain words.
+
+12
+00:00:23.500 --> 00:00:25.000
+And how to fix it.
+
+13
+00:00:25.850 --> 00:00:27.410
+The steps matter most.
+
+14
+00:00:27.580 --> 00:00:29.790
+A vague report says: the site can
+
+15
+00:00:29.790 --> 00:00:30.610
+be hacked.
+
+16
+00:00:30.780 --> 00:00:32.650
+A useful one says which page,
+
+17
+00:00:32.650 --> 00:00:34.390
+which field, what you sent,
+
+18
+00:00:34.390 --> 00:00:35.770
+and what came back.
+
+19
+00:00:35.940 --> 00:00:37.940
+If the developer can repeat it in
+
+20
+00:00:37.940 --> 00:00:39.780
+five minutes, it gets fixed.
+
+21
+00:00:40.630 --> 00:00:42.490
+Then say why it matters.
+
+22
+00:00:42.660 --> 00:00:45.180
+Impact is what an attacker could do:
+
+23
+00:00:45.180 --> 00:00:46.790
+read every user record,
+
+24
+00:00:46.790 --> 00:00:48.760
+or log in as someone else.
+
+25
+00:00:48.930 --> 00:00:50.800
+Rate the severity honestly.
+
+26
+00:00:50.800 --> 00:00:53.090
+Overstating it costs you trust.
+
+27
+00:00:53.260 --> 00:00:55.410
+And name the fix, so the developer
+
+28
+00:00:55.410 --> 00:00:56.890
+knows where to start.
+
+29
+00:00:57.740 --> 00:01:00.570
+So: a finding nobody can reproduce does
+
+30
+00:01:00.570 --> 00:01:01.730
+not get fixed.
+
+31
+00:01:01.900 --> 00:01:03.710
+In the lab, you will write a
+
+32
+00:01:03.710 --> 00:01:06.160
+short report for the SQL injection you
+
+33
+00:01:06.160 --> 00:01:07.660
+found in lesson four.

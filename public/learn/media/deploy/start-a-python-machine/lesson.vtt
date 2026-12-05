@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.900
+This track takes you from an empty
+
+2
+00:00:02.900 --> 00:00:05.630
+machine to a live API you can watch.
+
+3
+00:00:05.800 --> 00:00:06.910
+Four short labs.
+
+4
+00:00:06.910 --> 00:00:09.750
+It starts with a machine that is yours.
+
+5
+00:00:10.600 --> 00:00:12.160
+It works on my laptop.
+
+6
+00:00:12.160 --> 00:00:15.020
+That is the oldest excuse in software.
+
+7
+00:00:15.190 --> 00:00:17.770
+Every laptop is set up differently.
+
+8
+00:00:17.940 --> 00:00:19.720
+A different Python version,
+
+9
+00:00:19.720 --> 00:00:21.950
+or one missing tool, and code that
+
+10
+00:00:21.950 --> 00:00:24.280
+ran for you fails somewhere else.
+
+11
+00:00:25.130 --> 00:00:27.970
+A Python machine has the basics ready.
+
+12
+00:00:28.140 --> 00:00:29.990
+Python, to run your code.
+
+13
+00:00:30.160 --> 00:00:32.040
+pip, to install packages.
+
+14
+00:00:32.210 --> 00:00:34.350
+And git, to track every change.
+
+15
+00:00:34.520 --> 00:00:36.570
+It is yours to keep: your files
+
+16
+00:00:36.570 --> 00:00:39.100
+and tools are still there next time.
+
+17
+00:00:39.950 --> 00:00:41.750
+You build on the same kind of
+
+18
+00:00:41.750 --> 00:00:43.640
+system your app will run on.
+
+19
+00:00:43.810 --> 00:00:45.740
+So what works on your machine will
+
+20
+00:00:45.740 --> 00:00:47.080
+work when you deploy.
+
+21
+00:00:47.250 --> 00:00:49.470
+No surprises on launch day.
+
+22
+00:00:50.320 --> 00:00:53.730
+So: one machine, the same setup every time.
+
+23
+00:00:53.900 --> 00:00:56.120
+In the lab, start your Python machine
+
+24
+00:00:56.120 --> 00:00:58.190
+and check that its tools answer.
+
+25
+00:00:58.360 --> 00:01:01.140
+Next, you build a small API on it.

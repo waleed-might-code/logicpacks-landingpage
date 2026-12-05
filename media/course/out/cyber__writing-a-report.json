@@ -1,0 +1,25 @@
+{
+  "slug": "cyber/writing-a-report",
+  "file": "lesson",
+  "title": "Writing a security report",
+  "duration": 69.31,
+  "width": 1280,
+  "height": 720,
+  "transcript": [
+    "Clients and bug bounty programs pay for clear reports, not for scans. A finding only counts when someone can understand it, and fix it.",
+    "A good report has six short parts. A title that names the bug and where it is. A severity. A one paragraph summary. Steps to reproduce it. The impact, in plain words. And how to fix it.",
+    "The steps matter most. A vague report says: the site can be hacked. A useful one says which page, which field, what you sent, and what came back. If the developer can repeat it in five minutes, it gets fixed.",
+    "Then say why it matters. Impact is what an attacker could do: read every user record, or log in as someone else. Rate the severity honestly. Overstating it costs you trust. And name the fix, so the developer knows where to start.",
+    "So: a finding nobody can reproduce does not get fixed. In the lab, you will write a short report for the SQL injection you found in lesson four."
+  ],
+  "files": {
+    "card.webp": 7020,
+    "lesson.mp4": 2811707,
+    "lesson.vtt": 2026,
+    "lesson.webm": 1582181,
+    "poster.webp": 14610
+  },
+  "figClips": [],
+  "recordings": [],
+  "built": "2026-12-05"
+}

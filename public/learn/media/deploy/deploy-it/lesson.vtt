@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.760
+Your API runs on your machine.
+
+2
+00:00:02.760 --> 00:00:05.230
+So far, only you can reach it.
+
+3
+00:00:05.400 --> 00:00:07.790
+Deploying puts it where anyone can.
+
+4
+00:00:07.960 --> 00:00:10.120
+Shipping is where learning turns into
+
+5
+00:00:10.120 --> 00:00:11.740
+something people can use.
+
+6
+00:00:12.590 --> 00:00:14.790
+A host needs three things from you.
+
+7
+00:00:14.960 --> 00:00:16.110
+Your code.
+
+8
+00:00:16.280 --> 00:00:17.890
+The way to start it, on the
+
+9
+00:00:17.890 --> 00:00:19.420
+port the host gives it.
+
+10
+00:00:19.590 --> 00:00:21.610
+And the keys and settings the app
+
+11
+00:00:21.610 --> 00:00:22.550
+needs to run.
+
+12
+00:00:22.720 --> 00:00:24.510
+The host builds it, starts it,
+
+13
+00:00:24.510 --> 00:00:25.900
+and keeps it running.
+
+14
+00:00:26.750 --> 00:00:28.670
+Keys never go in the code.
+
+15
+00:00:28.840 --> 00:00:31.190
+Code gets copied, shared and pushed.
+
+16
+00:00:31.360 --> 00:00:32.830
+Set each key on the app,
+
+17
+00:00:32.830 --> 00:00:33.570
+at the host.
+
+18
+00:00:33.570 --> 00:00:35.920
+Only the running app reads it there.
+
+19
+00:00:36.090 --> 00:00:37.690
+And if a key ever leaks,
+
+20
+00:00:37.690 --> 00:00:39.640
+you change it in one place.
+
+21
+00:00:40.490 --> 00:00:42.750
+The result is a public URL.
+
+22
+00:00:42.920 --> 00:00:45.140
+Anyone you give it to can call
+
+23
+00:00:45.140 --> 00:00:46.990
+your API: from a browser,
+
+24
+00:00:46.990 --> 00:00:48.620
+an app, or an agent.
+
+25
+00:00:48.790 --> 00:00:51.020
+Change the code, deploy again,
+
+26
+00:00:51.020 --> 00:00:53.180
+and the URL stays the same.
+
+27
+00:00:54.030 --> 00:00:55.550
+So: code, a start line,
+
+28
+00:00:55.550 --> 00:00:57.130
+and keys set on the app.
+
+29
+00:00:57.130 --> 00:00:58.400
+That is a deploy.
+
+30
+00:00:58.570 --> 00:01:00.780
+In the lab, deploy your API,
+
+31
+00:01:00.780 --> 00:01:03.290
+and call it on its public URL.
