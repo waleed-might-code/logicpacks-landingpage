@@ -3,10 +3,13 @@
 
 // Hero, decided by Waleed via the coordinator (2026-12-05). He may still swap it: change it here only.
 export const HERO = {
-  headline: "Your agent can explain your code. It can't hand over the keys.",
-  subline: 'LogicPacks gives the next dev\u2019s agent keys it can use but never see, access you can revoke, and guardrails every agent follows.',
+  // Repositioning (Waleed 2026-12-05 evening). "capped, logged" waits for the 1.0.22 confirmation: say only what is live.
+  headline: 'Let someone work on your app without giving them your keys.',
+  subline: 'Their agent runs your app on mocks from minute one. When they need live Stripe, Supabase or OpenAI, each person gets their own key: expiring, rate-limited and revocable. Your real key never leaves your machine.',
+  previousHeadline: "Your agent can explain your code. It can't hand over the keys.",
   // Category line (Waleed 2026-12-05): <title>, first line of the twins, meta/OG lead, a short line under the hero.
-  category: 'Deterministic sharing for agentic codebases.',
+  category: 'Let someone work on your app without giving them your keys.',
+  previousCategory: 'Deterministic sharing for agentic codebases.',
   categoryLine: 'Same environment, same rules, same access, every time, whichever agent opens it.',
   // Was the headline until the 2026-12-05 afternoon; now a section heading and the <title> suffix.
   tagline: 'Sane handovers for agents and humans.',
@@ -179,6 +182,23 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 // Age facts (GitHub API, checked 2026-12-05): landing repo created 2026-02-27 (public), Tech-Realm/logicpacks 2026-11-01
 // (public, MIT), Tech-Realm/logicpacks-cli 2026-12-05 (open-source export of the CLI).
 export const HISTORY = 'LogicPacks started in February 2026 (site repo: https://github.com/waleed-might-code/logicpacks-landingpage), the first app shipped in November 2026 (https://github.com/Tech-Realm/logicpacks), and the CLI was open-sourced on 5 December 2026 (https://github.com/Tech-Realm/logicpacks-cli).';
+// Waleed's line, verbatim (2026-12-05).
+export const WHEN_TO_USE = "Use it when someone you don't want to hand your secrets to, like a short-term freelancer, needs to run your project with their AI agent on your paid API keys without ever seeing those keys.";
+// Who it is NOT for, up front (Waleed 2026-12-05 repositioning).
+export const NOT_FOR = [
+  "No paid APIs or secrets in your app? You don't need us; use GitHub.",
+  'Want people to use your app? Host it on Vercel or Cloudflare.',
+  'Use LogicPacks with GitHub: GitHub gives access to the code, LogicPacks gives safe access to your live services.',
+];
+// The concrete case first. Options 1 and 2 are generic facts; option 3 says only what is live (no cap, no viewable log yet).
+export const CASE = {
+  title: 'A vibe-coded app on Stripe, Supabase and OpenAI. You add a developer for two weeks.',
+  options: [
+    ['Give them your real keys', "You can't take them back without rotating them everywhere, there is no cap on what they spend, and no record of what their agent called."],
+    ['Give them nothing', "They can't run anything that touches Stripe, Supabase or OpenAI, so they guess."],
+    ['LogicPacks', 'Their agent runs the app on local mocks from minute one. When they need the live services, each gets a per-person key their agent can use but never see, limited to the hosts you allow, rate-limited, expiring, and revocable at once. Your real keys stay on your machine. After two weeks, revoke: nothing to rotate.'],
+  ],
+};
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
 export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the

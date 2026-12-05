@@ -1,5 +1,5 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -21,9 +21,9 @@ const allComing = !LIVE.cli;
 // Who runs it (Waleed, 2026-11-01). Never a subsidiary; never the owner's name, email or mobile.
 export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the software team. Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994, the legal entity that hosts and is responsible for the service.';
 
-export const DEFINITION = `${HERO.category} ${HERO.headline} ${HERO.subline}`;
+export const DEFINITION = `${HERO.headline} ${HERO.subline}`;
 
-export const SPACES_DESCRIPTION = `${HERO.category} ${HERO.categoryLine} ${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
+export const SPACES_DESCRIPTION = `${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
@@ -33,8 +33,11 @@ export const PACKS_COUNT_LINE = `Public packs: ${PACKS.packs.length} starter pac
 
 export function leadMarkdown() {
   return [
-    `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.categoryLine} ${HERO.headline} ${HERO.subline}`,
+    `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.subline}`,
     '',
+    `- **When to use LogicPacks:** ${WHEN_TO_USE}`,
+    `- **Who it is not for:** ${NOT_FOR.join(' ')}`,
+    `- **Example:** ${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`,
     ...(CONVERTER.live ? [`- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>) to read it as a pack, or have your agent run \`${AGENT_ADD}\`. Keys you don't have get a local, stateful mock with demo data.`] : []),
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share} ${FOR_NOT.contributorLead}`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
@@ -107,12 +110,16 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
+    `- **When to use LogicPacks:** ${WHEN_TO_USE}`,
+    `- **What it is:** ${HERO.headline} ${HERO.subline}`,
+    `- **Who it is not for:** ${NOT_FOR.join(' ')}`,
+    `- **Example:** ${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`,
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
     `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key.`,
     `- **Then keys:** when they need the real service, give them a per-person key their agent can use but never see. ${KEYS_NEVER}`,
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
-    `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
+    `- **What a pack is:** ${PACK_DEF}`,
     `- **Used by us:** ${PROOF}`,
     `- **History:** ${HISTORY}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,

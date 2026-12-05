@@ -19,7 +19,11 @@ const renderAt = (path) =>
 describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
   it('is only the prompt bar, the category line, the proof and trust lines, and the flood; no status badges', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('deterministic sharing for agentic codebases');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('let someone work on your app without giving them your keys');
+    expect(screen.getByTestId('subline')).toHaveTextContent('mocks from minute one');
+    expect(screen.getByTestId('when-to-use')).toHaveTextContent('short-term freelancer');
+    expect(screen.getByTestId('case')).toHaveTextContent('Give them your real keys');
+    expect(screen.getByTestId('not-for')).toHaveTextContent("You don't need us; use GitHub.");
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
     expect(screen.getByTestId('category')).toHaveTextContent(HERO.category);
     expect(screen.getByTestId('proof')).toHaveTextContent(PROOF);

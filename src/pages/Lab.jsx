@@ -6,7 +6,7 @@ import ConverterLoop from '../components/ConverterLoop';
 import FromUs from '../components/FromUs';
 import UrlSwap from '../components/UrlSwap';
 import { Link } from 'react-router-dom';
-import { AGENT_ADD, CONVERTER, FLOOD_INTRO, HERO, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
+import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
 // Everything else moved off the home page but is still published: /index.md and /llms.txt carry the full story;
@@ -26,6 +26,8 @@ export default function Lab() {
           <p data-testid="category" className="mt-7 text-center font-display text-[18px] italic text-[#ECE8DF] sm:text-[21px]" style={{ fontVariationSettings: '"opsz" 24' }}>
             {HERO.category}
           </p>
+          <p data-testid="subline" className="mx-auto mt-3 max-w-[46rem] text-center text-[15px] leading-relaxed text-[#C9C5BC] sm:text-[17px]">{HERO.subline}</p>
+          <p data-testid="when-to-use" className="mx-auto mt-4 max-w-[46rem] border-l-2 border-[#ECE8DF]/50 pl-4 text-left text-[15px] leading-relaxed text-[#ECE8DF] sm:text-[17px]"><span className="font-medium">When to use LogicPacks: </span>{WHEN_TO_USE}</p>
           <p data-testid="proof" className="mx-auto mt-3 max-w-[44rem] text-center text-[14px] leading-relaxed text-[#8C8A85] sm:text-[15px]">{PROOF} {SECURITY_PROOF}</p>
           <p data-testid="trust-line" className="mt-2 text-center text-[14px] text-[#8C8A85] sm:text-[15px]">
             <Link to="/docs/security" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">{TRUST_LINE}</Link>
@@ -33,9 +35,29 @@ export default function Lab() {
         </div>
       </section>
 
+      <section id="case" aria-labelledby="case-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-16 sm:px-8 sm:pb-24">
+        <h2 id="case-title" className="max-w-[24ch] font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-[#ECE8DF] sm:text-[42px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
+          {CASE.title}
+        </h2>
+        <ol data-testid="case" className="mt-8 grid gap-4 md:grid-cols-3">
+          {CASE.options.map(([t, d], i) => (
+            <li key={t} className={`rounded-[18px] border p-5 ${i === 2 ? 'border-[#ECE8DF]/40' : 'border-[#2A2D35]'}`}>
+              <div className="text-[15px] font-medium text-[#ECE8DF]">{t}</div>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#8C8A85]">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <ul data-testid="not-for" className="mt-8 space-y-1.5 text-[14px] text-[#8C8A85] sm:text-[15px]">
+          {NOT_FOR.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <p data-testid="history" className="mt-6 text-[13px] text-[#6E6C68]">{HISTORY}</p>
+      </section>
+
       <section id="how" aria-labelledby="how-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 sm:px-8 sm:pb-28">
         <h2 id="how-title" className="font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[#ECE8DF] sm:text-[54px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
-          From a GitHub link to a pack.
+          How the developer gets started: from a GitHub link to a pack.
         </h2>
         <div className="mt-10 overflow-hidden rounded-[22px] border border-[#2A2D35]"><ConverterLoop /></div>
         <p className="mt-4 text-[14px] text-[#8C8A85]">
