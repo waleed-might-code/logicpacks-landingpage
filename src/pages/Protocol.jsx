@@ -12,7 +12,7 @@ const OPEN_PAID = [
   ['Registry', 'Public library'],
   ['Verification', 'Trusted standards'],
   ['GPU and sandboxes', 'Paid, on demand'],
-  ['Enterprise', 'Private packs and governance'],
+  ['Enterprise', 'Org-wide governance and private registries (private packs you share are free)'],
 ];
 
 const RELAY = ['Solved in Claude', 'Reused from ChatGPT', 'Improved in Gemini', 'Run by an open-source agent on a cheap model'];
