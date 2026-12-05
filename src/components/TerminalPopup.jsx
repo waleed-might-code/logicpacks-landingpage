@@ -65,6 +65,7 @@ export default function TerminalPopup({ tool, onClose }) {
         const el = document.createElement('lp-machine');
         el.setAttribute('run', tool.run);
         el.setAttribute('source', 'home');
+        el.setAttribute('chrome', 'min'); // our header already has Copy, full tab and Close
         el.addEventListener('lpm-state', onState);
         machine.current = el;
         host.current.replaceChildren(el);
