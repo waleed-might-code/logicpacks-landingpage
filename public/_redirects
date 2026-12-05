@@ -3,6 +3,10 @@
 /compare      /compare.md    302
 /safety       /safety.md     302
 /llms         /llms.txt      302
+/m            https://machines.techrealm.online/            302
+/m/           https://machines.techrealm.online/            302
+/m/embed      https://machines.techrealm.online/embed       302
+/m/embed.js   https://machines.techrealm.online/embed.js    302
 /demo/machine /  301
 /demo/packs   /  301
 /*    /index.html   200
