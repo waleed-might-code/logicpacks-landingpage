@@ -196,8 +196,10 @@ export const FOR_NOT = {
   // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
-  contributor: 'Adding a contributor? Give them the code the usual way (GitHub or GitLab access, pull requests you review). LogicPacks covers what GitHub does not: API keys their agent can use but never see, per person, with expiry and instant revoke, plus the environment, rules and playbooks.',
-  vsProvider: 'A separate key from your provider with its own spending cap is a good start, but the contributor still holds the raw value, and it can end up in a chat, a commit or an agent log. Through LogicPacks they never hold it. Best: create the capped key, then share it through LogicPacks.',
+  contributor: 'Adding a contributor to a vibe-coded app: GitHub (or GitLab) gives them the code and your pull-request reviews. LogicPacks gives their agent the rest, which GitHub does not carry: the keys it can use but never see, one per person with expiry and instant revoke, plus the environment, rules and playbooks. Use the two together.',
+  // True (2026-12-05): Supabase service-role keys, Stripe secret keys and WhatsApp Cloud API tokens have no spending cap
+  // and are sent as HTTP headers, which keyd swaps. Database URLs (non-HTTP) are NOT proxied, so they are not named.
+  vsProvider: 'Where your provider offers a separate key with its own spending cap (OpenAI or Anthropic projects, for example), create one: it limits cost. But the contributor still holds that raw value, and their agent can paste it into a chat, a commit or a log. Many keys a vibe-coded app runs on have no cap at all: a Supabase service-role key, a Stripe secret key, a WhatsApp Cloud API token. Whoever holds one has full access until you rotate it, and rotating means updating your own app too. Through LogicPacks the contributor never holds the value, and you cut off one person without rotating anything. Best: the capped key where one exists, shared through LogicPacks.',
   // keyd + `lp host up` run on any macOS or Linux machine (core 3ccc259: keyd.serve, tunnel.start_quick_tunnel).
   offline: 'Guest calls are made from your machine, so access pauses while it is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours.',
 };
