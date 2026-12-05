@@ -5,9 +5,6 @@ export default ({ C, sprite }) => {
   const row = (cls, top, t, sub) => `<div class="abs ${cls}" style="left:70px;top:${top}px;display:flex;gap:30px;align-items:center">${sprite('check', 7)}<span class="t40">${t} <span class="t34 muted">${sub}</span></span></div>`;
   return {
     title: 'Start a Python machine', kicker,
-    // Real first run of LogicPacks Machines, recorded by the Machines agent from the live ssh front door (throwaway handle).
-    clips: { firstrun: { src: 'recM/take-python.mp4', cuts: [[0, 24, 1]] } },
-    figClips: [{ name: 'fig-first-run', clip: 'firstrun', after: 'try', alt: 'Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, "Data and notebooks (Python, Jupyter, DuckDB)" and "No AI tool, a shell" are chosen, the machine my-python is ready in 13 seconds on the python image, and the shell prompt appears.', caption: 'A real first run: pick a handle, choose the Python option, and about 13 seconds later you are at a shell on a machine with Python ready.' }],
     scenes: [
       {
         id: 's1', label: '01 / 05',

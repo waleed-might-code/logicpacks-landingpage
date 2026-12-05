@@ -34,7 +34,7 @@
       "height": 540,
       "seconds": 22.8,
       "alt": "Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, \"Learn (the cybersecurity course machine)\" and \"No AI tool, a shell\" are chosen, the machine learn-cyber is ready in 13 seconds, and the shell prompt shows a lab folder.",
-      "caption": "A real first run: pick a handle, choose the cybersecurity course machine, and you land at a shell on your own machine with a lab folder."
+      "caption": "A real first run over plain ssh, with no command: pick a handle, choose the cybersecurity course machine, and you land at a shell with your lab folder. The command in this lesson makes the same machine without the menu."
     }
   ],
   "recordings": [

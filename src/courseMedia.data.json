@@ -241,7 +241,7 @@
           "height": 540,
           "seconds": 22.8,
           "alt": "Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, \"Learn (the cybersecurity course machine)\" and \"No AI tool, a shell\" are chosen, the machine learn-cyber is ready in 13 seconds, and the shell prompt shows a lab folder.",
-          "caption": "A real first run: pick a handle, choose the cybersecurity course machine, and you land at a shell on your own machine with a lab folder."
+          "caption": "A real first run over plain ssh, with no command: pick a handle, choose the cybersecurity course machine, and you land at a shell with your lab folder. The command in this lesson makes the same machine without the menu."
         }
       ]
     },
@@ -566,18 +566,6 @@
           "height": 440,
           "alt": "Diagram: your machine, where you build, and the live host, where the app runs, use the same Python and the same tools, so what works on your machine works when you deploy.",
           "caption": "Build on the same kind of system the app will run on, so what works there works when you deploy."
-        },
-        {
-          "after": "try",
-          "kind": "clip",
-          "mp4": "fig-first-run.mp4",
-          "webm": "fig-first-run.webm",
-          "poster": "fig-first-run.webp",
-          "width": 960,
-          "height": 540,
-          "seconds": 24,
-          "alt": "Screen recording of a real first run of LogicPacks Machines over ssh: a handle is picked, the terms are accepted, \"Data and notebooks (Python, Jupyter, DuckDB)\" and \"No AI tool, a shell\" are chosen, the machine my-python is ready in 13 seconds on the python image, and the shell prompt appears.",
-          "caption": "A real first run: pick a handle, choose the Python option, and about 13 seconds later you are at a shell on a machine with Python ready."
         }
       ]
     },
