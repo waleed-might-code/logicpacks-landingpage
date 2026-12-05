@@ -9,6 +9,7 @@ import FromUs from '../components/FromUs';
 import HeroWord, { HERO_SENTENCE } from '../components/HeroWord';
 import { HOME_MISSION } from '../components/Initiative';
 import LaunchFan from '../components/LaunchFan';
+import { SpriteSymbols } from '../components/Pixel';
 import { haptic } from '../lib/motion';
 import { PITCH, PROMPT_LINES } from '../handover';
 import { MISSION } from '../course';
@@ -42,6 +43,7 @@ export const CARDS_TITLE = 'Free compute for ambitious people.';
 export default function Lab() {
   return (
     <MinimalShell>
+      <SpriteSymbols>
       <PackOpening />
       <section className="lp-snap relative isolate flex min-h-[100svh] items-start">
         <HeroField />
@@ -113,6 +115,7 @@ export default function Lab() {
           <p className="mt-4">The same text as markdown: <a href="/index.md" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">/index.md</a> and <a href="/llms.txt" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">/llms.txt</a>.</p>
         </details>
       </section>
+      </SpriteSymbols>
     </MinimalShell>
   );
 }

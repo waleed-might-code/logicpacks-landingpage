@@ -91,7 +91,9 @@ try {
     // The h1 font (Pixelify Sans, 12 KB) is inlined after the stylesheet so the LCP text needs no extra request.
     const out = page.path === '/'
       ? html
-        .replace('<link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />')
+        // No text-font preloads on "/": Chrome holds the first paint for pending preloaded fonts, which on a slow phone cost
+        // ~0.25 s (4x CPU + 1.6 Mbps: first paint 1.0 s -> 0.76 s). Geist and Geist Mono swap in with no measured shift.
+        .replace(/\s*<link rel="preload" href="\/fonts\/(fraunces-opsz|geist|geist-mono)\.woff2"[^>]*>/g, '')
         .replace('<link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />\n', '')
         .replace("font-display:swap;src:url(/fonts/pixelify-sans.woff2) format('woff2')}</style>", `font-display:block;src:url(data:font/woff2;base64,${readFileSync('public/fonts/pixelify-sans.woff2').toString('base64')}) format('woff2')}</style>`)
       : html;

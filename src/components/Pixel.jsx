@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { LAUNCH_TOOLS } from '../machines';
 
 // Pixel art for the home page (Waleed 2026-12-05: "developer friendly characters", the onecli.sh / pixel-game feel).
@@ -217,7 +218,33 @@ function rects(rows) {
   return out;
 }
 
+// Pages that draw many sprites (the home page: pack, cards, scenes) render <SpriteDefs /> once inside <SpriteSymbols>;
+// each Sprite is then one <use>, not dozens of rects, which keeps the phone's first parse and paint (its LCP) cheap.
+const SymbolMode = createContext(false);
+export function SpriteSymbols({ children }) {
+  return (
+    <SymbolMode.Provider value>
+      <SpriteDefs />
+      {children}
+    </SymbolMode.Provider>
+  );
+}
+function SpriteDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      <defs>
+        {Object.entries(SPRITES).map(([name, rows]) => (
+          <symbol key={name} id={`sp-${name}`} viewBox={`0 0 ${Math.max(...rows.map((r) => r.length))} ${rows.length}`}>
+            {rects(rows).map(([x, y, rw, ch]) => <rect key={`${x}-${y}`} x={x} y={y} width={rw} height="1" fill={PALETTE[ch]} />)}
+          </symbol>
+        ))}
+      </defs>
+    </svg>
+  );
+}
+
 export function Sprite({ name, scale = 4, className = '', style, title }) {
+  const symbols = useContext(SymbolMode);
   const rows = SPRITES[name];
   if (!rows) return null;
   const w = Math.max(...rows.map((r) => r.length));
@@ -234,7 +261,7 @@ export function Sprite({ name, scale = 4, className = '', style, title }) {
       role={title ? 'img' : undefined}
       aria-label={title}
     >
-      {rects(rows).map(([x, y, rw, ch]) => (
+      {symbols ? <use href={`#sp-${name}`} /> : rects(rows).map(([x, y, rw, ch]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={rw} height="1" fill={PALETTE[ch]} />
       ))}
     </svg>
