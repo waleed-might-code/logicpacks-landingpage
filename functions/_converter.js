@@ -11,6 +11,8 @@ export const RESERVED = new Set([
   'trust', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security',
   // static folders and functions
   'api', 'assets', 'badge', 'bg', 'brands', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'windows', 'content',
+  // legacy URLs that 301 to site pages (src/agent.js OLD_REDIRECTS)
+  'pack', 'product',
   // kept free for later
   'login', 'signup', 'account', 'settings', 'admin', 'dashboard', 'search', 'explore', 'p', 'u', 'h', 'mock', 'convert',
   'github', 'github.com', 'gitlab.com', 'blog', 'help', 'support', 'contact', 'team', 'jobs', 'press', 'legal', 'static',
