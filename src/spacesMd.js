@@ -46,7 +46,7 @@ export function leadMarkdown() {
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
-    `- **Adding a contributor:** ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
+    `- **Adding a contributor:** ${FOR_NOT.invite} ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
     `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
@@ -114,6 +114,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **What it is:** ${HERO.headline} ${HERO.subline}`,
     `- **Who it is not for:** ${NOT_FOR.join(' ')}`,
     `- **Example:** ${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`,
+    `- **Adding a contributor:** ${FOR_NOT.invite} ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
     `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key.`,
@@ -125,7 +126,6 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
-    `- **Adding a contributor:** ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
     `- **Why now:** ${PROBLEM.points.map(([t, d]) => `${t}: ${d}`).join(' ')} ${BELIEF.title} ${BELIEF.text}`,
     `- **The flood (public posts, quoted word for word, checked ${FLOOD[0] ? '2026-12-05' : ''}):** ${FLOOD.map((f) => `${f.author} (${f.date}, ${f.url})`).join('; ')}. Quotes: ${SITE_URL}/flood.md.`,
@@ -224,6 +224,7 @@ ${WHY_NOT.honest}
 - **What is it for?** ${FOR_NOT.for}
 - **What is it not for?** ${FOR_NOT.not}
 - **Does it work with private repos?** Yes. ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}
+- **How do I add a contributor?** ${FOR_NOT.invite}
 - **I want to add a contributor. Do I still need GitHub?** Yes. ${FOR_NOT.contributor}
 - **Why not just give them their own capped key from the provider?** ${FOR_NOT.vsProvider}
 - **What if my machine is off?** ${FOR_NOT.offline}
