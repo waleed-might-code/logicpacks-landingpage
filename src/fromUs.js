@@ -6,7 +6,8 @@
 // each repo passed gitleaks + trufflehog on full history plus a grep for hosts, emails, phones and client names, has an
 // MIT/Apache LICENSE, converts on logicpacks.io/<owner>/<name>, and the apps with paid APIs ran with no keys on lp mocks.
 // Visuals are real captures from each repo (README GIFs/screenshots, the live converter page), re-encoded into
-// public/shots/from-us/ (under /shots, which the converter routing reserves)<slug>.{webp,mp4,webm}: webp poster 640x400, muted loop under 600 KB. No client names or real people.
+// public/shots/from-us/<slug>.{webp,mp4,webm} (under /shots: the converter routing reserves it, /from-us/* 404s as a
+// repo): webp poster 640x400, muted loop under 600 KB. No client names or real people.
 // TEAM_LINE is Waleed's own figure (private contributors across the pack ecosystem), not a GitHub count.
 // Each: { repo, name, what, stack, slug, video (has mp4/webm), demo (optional live URL), alt }
 export const TEAM_LINE = 'Built by a team of 15+ developers using packs.';
