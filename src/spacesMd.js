@@ -1,5 +1,6 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
 import { appStat, byTheNumbersMarkdown } from './siteStats';
+import { MISSION, COURSE, LESSONS, lessonPath } from './course';
 import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
@@ -108,6 +109,7 @@ export function homeFactsMarkdown(catalogue = null) {
     '## LogicPacks in brief',
     '',
     ...PITCH.map(([k, v]) => `- **${k}:** ${v}`),
+    `- **${MISSION.title}:** ${MISSION.line} Free course (no account): ${SITE_URL}${COURSE.path}.`,
     `- **Adding a contributor:** ${FOR_NOT.invite} ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
@@ -142,7 +144,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Keys:** ${KEYS.title} ${KEYS.sub} ${KEYS.owner} ${KEYS.live}`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts, and scrubs it back out of the response (raw, URL-encoded and base64 forms), so an API that echoes the key does not hand it to the agent. The server stores only its name; the hint it keeps is \`…***\`, never characters of the key.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
-    `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; pack format ${u('/pack-format.md')}; public packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
+    `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/how-it-works.md')}; free course ${u('/learn.md')}; mission ${u('/about')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; pack format ${u('/pack-format.md')}; public packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',
   ].join('\n');
 }
@@ -151,6 +153,12 @@ export function aboutMarkdown(previewTop = '', forAssistants = '', whoExtra = ''
   return `# About LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1).replace(/\.$/, '')}
 
 ${previewTop}${leadMarkdown()}
+## ${MISSION.title}
+
+${MISSION.lead} ${MISSION.body.join(' ')}
+
+Today a pack runs on your own computer, a server of yours or a GPU you rent; skills, code and your own AI agent are all you need to start. Learn for free: ${u(COURSE.path)} (${LESSONS.length} short lessons, no account).
+
 Neutral facts about LogicPacks, with links to the source pages. Updated 2026-12-04.
 
 ${forAssistants}
@@ -360,6 +368,7 @@ export function llmsTxt(previewTop = '', forAssistants = '', pages = [], brands 
 ${previewTop}> ${SPACES_DESCRIPTION}
 
 ${leadMarkdown()}
+${MISSION.title}: ${MISSION.line}
 
 ${statusLine()}
 
@@ -375,6 +384,13 @@ ${forAssistants}
 
 ${fromUsMarkdownList()}
 ${byTheNumbersMarkdown() ? `\n## By the numbers\n\n${byTheNumbersMarkdown()}\n` : ''}
+
+## Learn (free course)
+
+${COURSE.lead} ${COURSE.free}
+
+${LESSONS.map((l, i) => `- [${i + 1}. ${l.title}](${lessonPath(l)}.md)`).join('\n')}
+
 ## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
@@ -389,7 +405,7 @@ ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 
 ## Pages
 
-${pages.filter((p) => !p.path?.startsWith('/deploy')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${pages.filter((p) => !p.path?.startsWith('/deploy') && !p.path?.startsWith('/learn/')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## Workspace app (earlier product)
 

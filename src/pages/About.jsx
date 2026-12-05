@@ -1,0 +1,62 @@
+import { Link } from 'react-router-dom';
+import LabShell, { Label, serif } from '../components/LabShell';
+import { HERO, HISTORY, WHEN_TO_USE } from '../handover';
+import { COURSE, LESSONS, MISSION, lessonPath } from '../course';
+import { COMPANY } from '../site';
+import Email from '../components/Email';
+
+// /about (Waleed 2026-12-05): the mission, under the concrete product. The markdown twin is /about.md
+// (src/spacesMd.js aboutMarkdown), which carries the same mission section after the product facts.
+
+const linkCls = 'text-ink underline decoration-line underline-offset-4 hover:decoration-ink';
+
+export const ABOUT_TODAY = [
+  'Today, LogicPacks lets you hand an app to someone and their AI agent without handing over your keys: they run it on local mocks first, then get their own key their agent can use but never see.',
+  'A pack runs on your own computer, a server of yours or a GPU you rent. Skills, code and your own AI agent are all you need to start.',
+  'The Pack Protocol is open source (Apache-2.0), and so are the CLI and the keys daemon that hold your keys.',
+];
+
+export default function About() {
+  return (
+    <LabShell>
+      <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
+        <Label>About</Label>
+        <p className="mt-8 max-w-[40rem] text-[17px] leading-relaxed text-muted">{HERO.headline} {WHEN_TO_USE}</p>
+        <h1 data-testid="mission-title" style={serif} className="mt-12 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">{`${MISSION.title}.`}</h1>
+        <p data-testid="mission" className="mt-6 max-w-[40rem] text-[22px] leading-snug text-ink">{MISSION.lead}</p>
+        {MISSION.body.map((t) => (
+          <p key={t} className="mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">{t}</p>
+        ))}
+      </section>
+      <section className="mx-auto max-w-site px-4 pb-12 sm:px-8">
+        <h2 className="text-[20px] text-ink">What works today</h2>
+        <ul className="mt-4 max-w-[40rem] list-disc space-y-3 pl-5 text-[16px] leading-relaxed text-muted marker:text-faint">
+          {ABOUT_TODAY.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+      </section>
+      <section className="mx-auto max-w-site px-4 pb-12 sm:px-8">
+        <h2 className="text-[20px] text-ink">Learn for free</h2>
+        <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+          {COURSE.lead} {COURSE.free} <Link to={COURSE.path} className={linkCls}>Start the course</Link>
+        </p>
+        <ol className="mt-4 grid max-w-[48rem] gap-x-8 gap-y-1.5 text-[14px] text-muted sm:grid-cols-2">
+          {LESSONS.map((l, i) => (
+            <li key={l.slug}>
+              <span className="text-faint">{String(i + 1).padStart(2, '0')} </span>
+              <Link to={lessonPath(l)} className="hover:text-ink">{l.title}</Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="mx-auto max-w-site px-4 pb-24 sm:px-8">
+        <h2 className="text-[20px] text-ink">Who we are</h2>
+        <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+          Developed by TechRealm, our AI development arm. Operated by {COMPANY.name}, {COMPANY.city}, since {COMPANY.since}. {HISTORY}
+        </p>
+        <p className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+          Contact: <Email address="hello@logicpacks.io" className={linkCls} /> or <a href={COMPANY.whatsappUrl} className={linkCls}>WhatsApp</a>. Facts for AI agents: <a href="/about.md" className={linkCls}>/about.md</a>.
+        </p>
+      </section>
+    </LabShell>
+  );
+}

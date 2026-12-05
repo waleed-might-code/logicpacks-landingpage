@@ -4,6 +4,8 @@
 const TWINS = {
   '/': '/index.md',
   '/learn': '/learn.md',
+  '/how-it-works': '/how-it-works.md',
+  '/about': '/about.md',
   '/protocol': '/protocol.md',
   '/thesis': '/thesis.md',
   '/spaces': '/spaces-list.md',
@@ -126,7 +128,8 @@ export async function onRequest({ request, next, env }) {
   if (request.method !== 'GET' || !accept.includes('text/markdown')) return next();
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
-  const twin = TWINS[path];
+  // Course lessons (/learn/<slug>) have their twin next to them (/learn/<slug>.md).
+  const twin = TWINS[path] ?? (/^\/learn\/[a-z0-9-]+$/.test(path) ? `${path}.md` : undefined);
   if (!twin) return next();
   let md = await env.ASSETS.fetch(new URL(twin, url));
   if (!md.ok) return next();

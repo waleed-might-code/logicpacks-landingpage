@@ -14,8 +14,8 @@ const CHECKS = [
   ['/packs/3d-blender-animation-public/3d-printing.md', 'text/markdown', ['# 3d-printing', 'get_pack 3d-blender-animation-public/3d-printing']],
   ['/thesis', 'text/html', ['Bridging the gaps.', 'Built with LogicPacks', 'bringit', 'doless.work', 'An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Launch a startup.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
-  ['/learn', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', '…***', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR]],
-  ['/learn.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @haroon', ...OPERATOR]],
+  ['/how-it-works', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', '…***', 'run its checks and share it with @haroon', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/how-it-works.md"', ...OPERATOR]],
+  ['/how-it-works.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @haroon', ...OPERATOR]],
   ['/spaces', 'text/html', ['Spaces any agent can use.', 'web-development', 'logicpacks spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
@@ -61,7 +61,18 @@ const CHECKS = [
   ['/trust.md', 'text/markdown', ['Why trust it', 'security@logicpacks.io']],
   ['/security.md', 'text/markdown', ['## Why trust it']],
   ['/.well-known/security.txt', 'text/plain', ['Contact: mailto:security@logicpacks.io']],
-  ['/learn', 'text/html', ['TechRealm takes responsibility.']],
+  ['/how-it-works', 'text/html', ['TechRealm takes responsibility.']],
+  // The free course and the mission (Waleed 2026-12-05): mission under the product, never in place of the hero.
+  ['/learn', 'text/html', ['Learn to build with AI agents.', 'No account needed.', '/learn/ai-coding-agents', '/learn/costs', 'Why we built LogicPacks', 'type="text/markdown" href="https://logicpacks.io/learn.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
+  ['/learn.md', 'text/markdown', ['Learn to build with AI agents.', 'What is an ADE', 'https://logicpacks.io/learn/mcp', ...OPERATOR]],
+  ['/learn/ai-coding-agents', 'text/html', ['What is an AI coding agent?', 'Roman Urdu', 'Try it', 'npx @google/gemini-cli', 'type="text/markdown" href="https://logicpacks.io/learn/ai-coding-agents.md"', ...OPERATOR], ['Pakistan first', 'starting with Pakistan', '\u2014']],
+  ['/learn/mocks.md', 'text/markdown', ['# Mocks and demo data', '```sh\nuvx logicpacks@latest add github.com/waleedsworld/ai-seo-tool --clone\n```', ...OPERATOR]],
+  ['/learn/put-it-live.md', 'text/markdown', ['logicpacks deploy', 'host anywhere'], ['Pakistan first', 'starting with Pakistan']],
+  ['/about', 'text/html', ['Why we built LogicPacks.', 'An initiative to close the AI gap in emerging countries.', 'Let someone work on your app without giving them your keys.', 'Start the course', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
+  ['/', 'text/html', ['Why we built LogicPacks', 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
+  ['/index.md', 'text/markdown', ['**Why we built LogicPacks:** LogicPacks is an initiative to close the AI gap in emerging countries.', 'https://logicpacks.io/learn']],
+  ['/llms.txt', 'text/plain', ['Why we built LogicPacks: LogicPacks is an initiative', '## Learn (free course)', '(/learn/ai-coding-agents.md)']],
+  ['/about.md', 'text/markdown', ['## Why we built LogicPacks', 'https://logicpacks.io/learn']],
   ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
   ['/pack-format.md', 'text/markdown', ['passkey']],
   ['/mcp.md', 'text/markdown', ['ledger_share']],
@@ -80,7 +91,7 @@ const CHECKS = [
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
 if (!base.includes('localhost')) {
-  for (const [from, to] of [['/v2', '/'], ['/overview', '/learn'], ['/story', '/thesis'], ['/research', '/learn'], ['/new', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
+  for (const [from, to] of [['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
     const res = await fetch(base + from, { redirect: 'manual' });
     const loc = (res.headers.get('location') || '').replace(base, '');
     const ok = res.status === 301 && loc === to;
@@ -97,10 +108,11 @@ if (!base.includes('localhost')) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${f} -> ${res.status}`);
   }
 }
-// SEO: one title, description, OG image and JSON-LD per page; FAQPage on /learn; /download is noindex.
+// SEO: one title, description, OG image and JSON-LD per page; FAQPage on /how-it-works, Course on /learn; /download is noindex.
 for (const [path, needles] of [
-  ['/', ['<title>LogicPacks: let someone work on your app without giving them your keys</title>', 'name="description" content="Let someone work on your app without giving them your keys.', 'property="og:description" content="Let someone work on your app without giving them your keys. Your slop works.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
-  ['/learn', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
+  ['/', ['<title>LogicPacks: let someone work on your app without giving them your keys</title>', 'name="description" content="Let someone work on your app without giving them your keys.', 'property="og:description" content="Let someone work on your app without giving them your keys. Packs bundle code, skills and compute so people can share, edit and build together.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/how-it-works', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
+  ['/learn', ['og/learn.png', '"@type":"Course"', '"isAccessibleForFree":true', 'https://logicpacks.io/learn/costs']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
   ['/download', ['content="noindex']],
 ]) {
@@ -157,7 +169,7 @@ if (!base.includes('localhost')) {
   const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Self-host free. Enterprise, talk to us.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
-  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide']]) {
+  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', '## Why we built LogicPacks']]) {
     const r = await fetch(base + path, { headers: { Accept: 'text/markdown' } });
     const b = await r.text();
     const good = (r.headers.get('content-type') || '').includes('text/markdown') && b.includes(needle);

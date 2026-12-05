@@ -106,7 +106,7 @@ describe('Landing', () => {
   });
 
   it('keeps user-facing copy free of em dashes on every page', () => {
-    for (const path of ['/', '/learn', '/overview', '/spaces', '/docs', '/docs/setup', '/new', '/download']) {
+    for (const path of ['/', '/learn', '/learn/ade-vs-ide', '/about', '/how-it-works', '/overview', '/spaces', '/docs', '/docs/setup', '/new', '/download']) {
       const { container, unmount } = renderAt(path);
       expect(container.textContent, path).not.toMatch(/—/);
       expect(container.textContent, path).not.toMatch(/enterprise/i);

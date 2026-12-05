@@ -37,6 +37,11 @@ try {
     filter: (node) => node.getAttribute && node.getAttribute('data-agent-prompt') === 'true',
     replacement: (_c, node) => `\n\n${agent.AGENT_PROMPT_INTRO}\n\n\`\`\`text\n${node.querySelector('code').textContent}\n\`\`\`\n\n`,
   });
+  // Course commands (/learn/<slug>): a fenced shell block, without the "$" prompt and the Copy button.
+  td.addRule('course-cmd', {
+    filter: (node) => node.getAttribute && node.getAttribute('data-cmd') != null,
+    replacement: (_c, node) => `\n\n\`\`\`sh\n${node.getAttribute('data-cmd')}\n\`\`\`\n\n`,
+  });
   // Decorative duplicates (aria-hidden) stay out of the markdown.
   td.addRule('aria-hidden', { filter: (node) => node.getAttribute && node.getAttribute('aria-hidden') === 'true', replacement: () => '' });
   // Images become their alt text (brand names, portraits), not image links.

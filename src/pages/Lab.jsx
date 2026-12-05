@@ -7,6 +7,7 @@ import FromUs from '../components/FromUs';
 import UrlSwap from '../components/UrlSwap';
 import { byTheNumbers } from '../siteStats';
 import { Link } from 'react-router-dom';
+import { COURSE, MISSION } from '../course';
 import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HERO, HISTORY, NOT_FOR, PITCH, WHEN_TO_USE, PROMPT_LINES, PROOF, SECURITY_PROOF, TRUST_LINE } from '../handover';
 
 // logicpacks.io home (Waleed 2026-12-05 redesign: "remove all the fluff"): the prompt, then the maintainers' posts.
@@ -96,6 +97,18 @@ export default function Lab() {
         <div className="mt-10"><Flood /></div>
       </section>
       <FromUs />
+      {/* The mission (Waleed 2026-12-05) sits under the product, never in place of it. */}
+      <section id="mission" aria-labelledby="mission-title" className="relative mx-auto w-full max-w-[72rem] px-4 pb-20 pt-8 sm:px-8 sm:pb-28">
+        <h2 id="mission-title" className="max-w-[20ch] font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[#ECE8DF] sm:text-[54px]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>
+          {MISSION.title}
+        </h2>
+        <p data-testid="mission" className="mt-5 max-w-[40rem] text-[19px] leading-relaxed text-[#ECE8DF]">{MISSION.lead}</p>
+        <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#8C8A85]">{MISSION.body.join(' ')}</p>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <Link to={COURSE.path} data-testid="mission-learn" className="text-[#ECE8DF] underline decoration-[#3A3E48] underline-offset-4 hover:decoration-[#ECE8DF]">Take the free course</Link>
+          <Link to="/about" className="text-[#8C8A85] underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">About LogicPacks</Link>
+        </p>
+      </section>
       <section className="relative mx-auto w-full max-w-[72rem] px-4 pb-16 sm:px-8">
         <details data-testid="for-agents" className="rounded-[14px] border border-[#2A2D35] px-5 py-4 text-[14px] text-[#8C8A85]">
           <summary className="cursor-pointer text-[#ECE8DF]">For AI agents &amp; details</summary>

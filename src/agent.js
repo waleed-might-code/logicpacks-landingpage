@@ -10,6 +10,7 @@ import { compareMarkdown } from './compare';
 
 import * as spacesMd from './spacesMd';
 import { DOCS, LIVE } from './release';
+import { BUNDLE_LINE, COURSE, LESSONS, MISSION, lessonPath } from './course';
 
 // The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
 // stay importable for reference, its safety page moves to /workspace-safety.md.
@@ -42,9 +43,12 @@ export const HOME_TITLE = `LogicPacks: ${HERO.category.replace(/\.$/, '').toLowe
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: `${HERO.headline} ${HERO.subline}`, description: `${HERO.headline} ${HERO.subline}`, social: `${HERO.category} ${SOCIAL_LINE} ${HERO.headline}` },
+  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: `${HERO.headline} ${HERO.subline}`, description: `${HERO.headline} ${HERO.subline}`, social: `${HERO.headline} ${BUNDLE_LINE}` },
   { path: '/packs', md: '/packs.md', title: 'Packs', og: 'packs', summary: 'Every public pack: level, required key names, usage and a one-line install. JSON at /packs.json.', description: 'LogicPacks public packs: what each does, its level, the keys it needs (names only), real usage counts and a one-line install.' },
-  { path: '/learn', md: '/learn.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
+  { path: '/learn', md: '/learn.md', title: 'Free course: learn to build with AI agents', og: 'learn', summary: `${COURSE.lead} ${COURSE.free} Lessons: ${LESSONS.map((l) => l.title.replace(/\?$/, '')).join('; ')}.`, description: `${COURSE.lead} ${COURSE.free}`, social: `${COURSE.lead} ${BUNDLE_LINE}` },
+  ...LESSONS.map((l, i) => ({ path: lessonPath(l), md: `${lessonPath(l)}.md`, title: l.title, og: 'learn', summary: `Free course, lesson ${i + 1} of ${LESSONS.length}: ${l.lead.replace(/`/g, '')}`, description: `Free course, lesson ${i + 1}: ${l.lead.replace(/`/g, '')}` })),
+  { path: '/about', md: '/about.md', title: 'About', og: 'home', summary: `${MISSION.title}: ${MISSION.line}`, description: `${MISSION.title}: ${MISSION.lead} ${BUNDLE_LINE}`, social: `${MISSION.lead} ${BUNDLE_LINE}` },
+  { path: '/how-it-works', md: '/how-it-works.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
   { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', og: 'protocol', summary: 'Pack Protocol 1.0, an open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client.', description: 'Pack Protocol 1.0 (Apache-2.0): an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client: Claude Code, Codex, OpenCode, Cursor, Gemini CLI.' },
   { path: '/thesis', md: '/thesis.md', title: 'Thesis', og: 'thesis', summary: 'Why LogicPacks exists: an answer is not an outcome. The stack, the north star (verified outcomes), vision and mission.', description: 'An answer is not an outcome. Why AI agents need verified, reusable capabilities, and the north star: meaningful outcomes agents can reliably accomplish.' },
   { path: '/spaces', md: '/spaces-list.md', title: 'Public spaces', og: 'spaces', summary: 'Approved public spaces by category, with their packs.', description: 'LogicPacks public spaces by category: Git repositories of packs your agent can find and run, free, with no sign-up.' },
@@ -64,11 +68,11 @@ export const PAGES = [
 // (written to dist/_redirects by the prerender, ahead of the SPA fallback). No old URL returns 404.
 export const OLD_REDIRECTS = [
   ['/v2', '/'], ['/v2.md', '/index.md'],
-  ['/overview', '/learn'], ['/overview.md', '/learn.md'],
+  ['/overview', '/how-it-works'], ['/overview.md', '/how-it-works.md'],
   ['/story', '/thesis'], ['/story.md', '/thesis.md'],
-  ['/research', '/learn'], ['/research.md', '/learn.md'],
-  ['/new', '/learn'], ['/new.md', '/learn.md'], ['/whats-new', '/learn'], ['/releases', '/learn'],
-  ['/about', '/learn'], ['/cli', '/docs/setup'], ['/stack', '/learn'],
+  ['/research', '/how-it-works'], ['/research.md', '/how-it-works.md'],
+  ['/new', '/how-it-works'], ['/new.md', '/how-it-works.md'], ['/whats-new', '/how-it-works'], ['/releases', '/how-it-works'],
+  ['/cli', '/docs/setup'], ['/stack', '/how-it-works'],
   ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
   ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
   ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/roadmap', '/docs/roadmap'], ['/deploy', '/deploy/terms'], ['/everyone', '/for-everyone'],
@@ -295,7 +299,7 @@ ${PAGES.filter((p) => !p.path.startsWith('/deploy')).map((p) => `- [${p.title}](
 `;
 }
 
-// FAQ for /learn (FAQPage). Every answer must stay true; same facts as the page.
+// FAQ for /how-it-works (FAQPage). Every answer must stay true; same facts as the page.
 export const FAQ = [
   ['What is LogicPacks?', 'The shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.'],
   ['How do I use LogicPacks?', `Tell the agent you already use "use logicpacks.io to <task>". It reads ${SITE_URL}/setup.md, installs the small lp CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`],
@@ -381,8 +385,22 @@ export function jsonLd(path = '/') {
     });
   if (path === '/learn')
     graph.push({
+      '@type': 'Course',
+      '@id': `${SITE_URL}/learn#course`,
+      name: COURSE.title,
+      description: `${COURSE.lead} ${COURSE.free}`,
+      url: `${SITE_URL}/learn`,
+      isAccessibleForFree: true,
+      inLanguage: 'en',
+      provider: { '@id': `${SITE_URL}/#logicpacks` },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT1H' },
+      hasPart: LESSONS.map((l) => ({ '@type': 'LearningResource', name: l.title, url: `${SITE_URL}${lessonPath(l)}`, timeRequired: 'PT5M' })),
+    });
+  if (path === '/how-it-works')
+    graph.push({
       '@type': 'FAQPage',
-      '@id': `${SITE_URL}/learn#faq`,
+      '@id': `${SITE_URL}/how-it-works#faq`,
       mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     });
   return { '@context': 'https://schema.org', '@graph': graph };

@@ -6,7 +6,7 @@
 const CONVERTER = 'https://convert.logicpacks.io';
 export const RESERVED = new Set([
   // site routes (SPA + markdown twins)
-  'about', 'changelog', 'compare', 'demo', 'docs', 'download', 'flood', 'for-everyone', 'learn', 'llms', 'new', 'overview',
+  'about', 'changelog', 'compare', 'demo', 'docs', 'download', 'flood', 'for-everyone', 'how-it-works', 'learn', 'llms', 'new', 'overview',
   'packs', 'pricing', 'privacy', 'protocol', 'releases', 'research', 'safety', 'spaces', 'status', 'story', 'terms', 'thesis',
   'deploy', 'trust', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security',
   // static folders and functions

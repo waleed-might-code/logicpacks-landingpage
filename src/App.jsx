@@ -13,6 +13,9 @@ import V2 from './pages/V2';
 import Lab from './pages/Lab';
 import Spaces from './pages/Spaces';
 import Learn from './pages/Learn';
+import About from './pages/About';
+import { CourseIndex, Lesson } from './pages/Course';
+import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
 import DeployTerms from './pages/DeployTerms';
 import PricingLab from './pages/PricingLab';
@@ -25,14 +28,16 @@ import { PackPage, PacksIndex } from './pages/Packs';
 import { HERO } from './handover';
 
 // Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
-const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/about', '/releases', '/whats-new']);
+const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/releases', '/whats-new']);
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
   '/': `LogicPacks: ${HERO.category.replace(/\.$/, '').toLowerCase()}`,
   '/packs': 'Packs · LogicPacks',
-  '/learn': 'How LogicPacks works',
+  '/learn': 'Free course: learn to build with AI agents · LogicPacks',
+  '/how-it-works': 'How LogicPacks works',
+  '/about': 'About · LogicPacks',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
   '/spaces': 'Public spaces · LogicPacks',
@@ -57,7 +62,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/learn/') && lessonBySlug(pathname.slice(7)) ? `${lessonBySlug(pathname.slice(7)).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -71,7 +76,10 @@ export default function App() {
   if (pathname === '/') return <Lab />;
   if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;
-  if (pathname === '/learn') return <Learn />;
+  if (pathname === '/learn' || pathname === '/learn/') return <CourseIndex />;
+  if (pathname.startsWith('/learn/')) return <Lesson slug={pathname.slice(7).replace(/\/$/, '')} />;
+  if (pathname === '/how-it-works') return <Learn />;
+  if (pathname === '/about') return <About />;
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;
   if (pathname === '/deploy/terms') return <DeployTerms />;
@@ -105,7 +113,6 @@ export default function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/research" element={<Research />} />
           <Route path="/story" element={<Story />} />
-          <Route path="/about" element={<Navigate to="/story" replace />} />
           <Route path="/releases" element={<Navigate to="/new" replace />} />
           <Route path="/whats-new" element={<Navigate to="/new" replace />} />
           {/* The old marketplace routes are gone; send any deep link home. */}

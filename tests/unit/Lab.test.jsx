@@ -109,9 +109,9 @@ describe('/packs', () => {
   });
 });
 
-describe('/learn', () => {
+describe('/how-it-works', () => {
   it('covers packs, spaces, keys, sharing, revoke and install, and never says coming', () => {
-    const { container } = renderAt('/learn');
+    const { container } = renderAt('/how-it-works');
     for (const id of ['use', 'packs', 'spaces', 'keys', 'sharing', 'revoke', 'install']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
     expect(container.querySelector('#status')).toBeNull();
     for (const t of [LP_SH, '…***', 'run its checks and share it with @haroon', 'fix and re-verify them']) expect(container.textContent).toContain(t);
@@ -122,10 +122,10 @@ describe('/learn', () => {
   });
 });
 
-describe('/learn registry checklist and compute', () => {
+describe('/how-it-works registry checklist and compute', () => {
   it('lists only the live registry items and ready compute images', async () => {
     const { REGISTRY_CHECKLIST, LIVE: L, COMPUTE } = await import('../../src/release');
-    renderAt('/learn');
+    renderAt('/how-it-works');
     const live = REGISTRY_CHECKLIST.filter(([k]) => L[k]);
     const items = within(screen.getByTestId('checklist')).getAllByRole('listitem');
     expect(items).toHaveLength(live.length);
@@ -175,9 +175,9 @@ describe('/protocol', () => {
   });
 });
 
-describe('/learn no onboarding', () => {
+describe('/how-it-works no onboarding', () => {
   it('lists what users do not need and keeps the account caveat', () => {
-    renderAt('/learn');
+    renderAt('/how-it-works');
     const list = screen.getByTestId('no-onboarding');
     for (const t of ['No registration', 'No LogicPacks API key', 'No credits, no subscription', 'No separate app']) expect(list).toHaveTextContent(t);
     expect(list).toHaveTextContent('only for pushing, sharing or reviewing');
@@ -191,9 +191,9 @@ describe('/learn no onboarding', () => {
   });
 });
 
-describe('/learn free positioning', () => {
+describe('/how-it-works free positioning', () => {
   it('opens with capabilities, says access is free and what still costs money, and compares tool gateways', () => {
-    const { container } = renderAt('/learn');
+    const { container } = renderAt('/how-it-works');
     expect(screen.getByRole('heading', { level: 1, name: 'Give your agent capabilities, not just tools.' })).toBeInTheDocument();
     expect(container.textContent).toContain('Free to access. Open to everyone. Built for any agent.');
     expect(screen.getByTestId('cost-note')).toHaveTextContent('own keys');
@@ -204,17 +204,17 @@ describe('/learn free positioning', () => {
   });
 });
 
-describe('/learn verification levels', () => {
+describe('/how-it-works verification levels', () => {
   it('shows the five levels in one row and the evidence each pack carries', () => {
-    renderAt('/learn');
+    renderAt('/how-it-works');
     expect(within(screen.getByTestId('levels')).getAllByRole('listitem').map((l) => l.textContent)).toEqual(['L0Catalogued', 'L1Executed', 'L2Test-verified', 'L3Human-verified', 'L4Reproducible']);
     expect(within(screen.getByTestId('evidence')).getAllByRole('listitem')).toHaveLength(7);
   });
 });
 
-describe('/learn ecosystem and flywheel', () => {
+describe('/how-it-works ecosystem and flywheel', () => {
   it('has six ecosystem rows and the flywheel, showing human review only once it is live', () => {
-    renderAt('/learn');
+    renderAt('/how-it-works');
     expect(within(screen.getByTestId('ecosystem')).getByText('Proven ways of doing work')).toBeInTheDocument();
     const steps = within(screen.getByTestId('flywheel')).getAllByRole('listitem');
     expect(steps).toHaveLength(LIVE.review ? 6 : 5);
@@ -284,18 +284,18 @@ describe('verified outcomes', () => {
     expect(verifiedBySource({ public_spaces: 1, by_source: [{ source: 'apify', outcomes_verified: 5, listings: 400 }] })).toEqual([['Apify', 5]]);
   });
 
-  it('home hides the number until the stats file exists; /learn always defines it', () => {
+  it('home hides the number until the stats file exists; /how-it-works always defines it', () => {
     renderAt('/');
     if (verifiedCount(STATIC_STATS) == null) expect(screen.queryByTestId('verified')).toBeNull();
     else expect(screen.getByTestId('verified')).toHaveTextContent('verified outcomes');
-    renderAt('/learn');
+    renderAt('/how-it-works');
     expect(screen.getByTestId('verified-definition')).toHaveTextContent('3 of 3');
   });
 });
 
 describe('your agent, your way', () => {
   it('shows the section and the table row only once preferences are live', () => {
-    renderAt('/learn');
+    renderAt('/how-it-works');
     expect(!!screen.queryByTestId('your-way')).toBe(LIVE.preferences);
     expect(!!screen.queryByText('Knows your preferences')).toBe(LIVE.preferences);
   });
@@ -313,5 +313,66 @@ describe('why trust it', () => {
     renderAt('/');
     expect(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'Trust' })).toHaveAttribute('href', '/trust');
     expect(screen.getByRole('link', { name: TRUST_LINE })).toHaveAttribute('href', '/docs/security');
+  });
+});
+
+describe('/learn free course and the mission', () => {
+  it('lists twelve lessons, free with no account, each linked', async () => {
+    const { LESSONS } = await import('../../src/course');
+    renderAt('/learn');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Learn to build with AI agents');
+    expect(screen.getByTestId('course-free')).toHaveTextContent('No account needed');
+    const items = within(screen.getByTestId('lessons')).getAllByRole('link');
+    expect(items).toHaveLength(12);
+    expect(items[0]).toHaveAttribute('href', `/learn/${LESSONS[0].slug}`);
+  });
+
+  it('renders every lesson with a Roman Urdu line, a try-it step and no region, coming or em dash', async () => {
+    const { LESSONS } = await import('../../src/course');
+    for (const l of LESSONS) {
+      const { container, unmount } = renderAt(`/learn/${l.slug}`);
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(l.title);
+      expect(screen.getByTestId('urdu')).toHaveTextContent('Roman Urdu');
+      expect(container.querySelectorAll('[data-try-it] [data-cmd], [data-testid="try-it"] [data-cmd]').length).toBeGreaterThan(0);
+      expect(container.textContent, l.slug).not.toMatch(/\u2014|Pakistan|[Cc]oming soon/);
+      unmount();
+    }
+  });
+
+  it('unknown lesson is a not-found page', () => {
+    renderAt('/learn/no-such-lesson');
+    expect(screen.getByRole('heading', { level: 1, name: 'Not found.' })).toBeInTheDocument();
+  });
+
+  it('home keeps the hero and puts the mission under the product, with Learn in the nav', () => {
+    const { container } = renderAt('/');
+    expect(screen.getByTestId('category')).toHaveTextContent('Let someone work on your app without giving them your keys.');
+    expect(screen.getByTestId('mission')).toHaveTextContent('An initiative to close the AI gap in emerging countries.');
+    const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
+    expect(ids.indexOf('mission')).toBeGreaterThan(ids.indexOf('how'));
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent('Learn');
+    expect(screen.getByRole('navigation', { name: 'Footer' })).toHaveTextContent('Learn');
+    expect(container.textContent).not.toMatch(/Pakistan/);
+  });
+
+  it('/about has the mission, the product first and the course', () => {
+    const { container } = renderAt('/about');
+    expect(screen.getByTestId('mission-title')).toHaveTextContent('Why we built LogicPacks');
+    expect(screen.getByTestId('mission')).toHaveTextContent('emerging countries');
+    expect(container.textContent).toContain('Let someone work on your app without giving them your keys.');
+    expect(container.textContent).not.toMatch(/Pakistan|\u2014/);
+  });
+
+  it('agent files carry the mission under the product block', async () => {
+    const llms = agent.llmsTxt();
+    expect(llms.indexOf('Why we built LogicPacks:')).toBeGreaterThan(llms.indexOf('When to use LogicPacks'));
+    expect(llms).toContain('## Learn (free course)');
+    expect(llms).toContain('(/learn/ai-coding-agents.md)');
+    const about = agent.aboutMarkdown();
+    expect(about.indexOf('## Why we built LogicPacks')).toBeGreaterThan(about.indexOf('When to use LogicPacks'));
+    const brief = agent.homeFactsMarkdown();
+    expect(brief).toContain('**Why we built LogicPacks:** LogicPacks is an initiative to close the AI gap in emerging countries.');
+    const { MISSION, LESSONS } = await import('../../src/course');
+    expect(JSON.stringify([MISSION, LESSONS])).not.toMatch(/Pakistan/);
   });
 });

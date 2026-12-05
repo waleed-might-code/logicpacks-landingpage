@@ -115,7 +115,10 @@ test.describe('LogicPacks landing: smoke', () => {
 
   for (const [path, md, phrase] of [
     ['/', '/index.md', 'Use logicpacks.io to'],
-    ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
+    ['/how-it-works', '/how-it-works.md', 'Give your agent capabilities, not just tools.'],
+    ['/learn', '/learn.md', 'Learn to build with AI agents.'],
+    ['/learn/mcp', '/learn/mcp.md', 'What is MCP, and how do agents use tools?'],
+    ['/about', '/about.md', 'Why we built LogicPacks'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
     ['/pricing', '/pricing.md', 'Self-host free. Enterprise, talk to us.'],
@@ -157,7 +160,7 @@ test.describe('LogicPacks landing: smoke', () => {
 
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
-    const top = md.split('\n').slice(0, 40).join('\n');
+    const top = md.split('\n').slice(0, 60).join('\n');
     for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', '…***', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
@@ -180,9 +183,13 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('deterministic sharing for agentic codebases');
-    await page.goto('/learn');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('let someone work on your app without giving them your keys');
+    await page.goto('/how-it-works');
     await expect(page.locator('#keys')).toBeVisible();
+    await page.goto('/learn');
+    await page.getByRole('link', { name: /What is an ADE/ }).click();
+    await expect(page).toHaveURL(/\/learn\/ade-vs-ide$/);
+    await expect(page.getByTestId('try-it')).toBeVisible();
     await page.goto('/spaces');
     await expect(page.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
@@ -247,14 +254,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/thesis', '/protocol', '/learn', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

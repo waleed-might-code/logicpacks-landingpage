@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { COMPANY, LINKS } from '../site';
+import { BUNDLE_LINE } from '../course';
 
 // Shared chrome for the research-lab pages (/, /spaces, /docs): header, footer and
 // small pieces (labels, status chips, copy blocks) in the same type and greys.
@@ -59,7 +60,7 @@ export function Cmd({ text, prompt = '$' }) {
 
 const NAV = [
   ['/packs', 'Packs'],
-  ['/learn', 'Learn more'],
+  ['/learn', 'Learn'],
   ['/protocol', 'Protocol'],
   ['/docs', 'Docs'],
 ];
@@ -67,6 +68,7 @@ const NAV = [
 // The home page (Waleed 2026-12-05 redesign): logo, Packs, Docs, Download; footer with legal links and contact only.
 const NAV_MIN = [
   ['/packs', 'Packs'],
+  ['/learn', 'Learn'],
   ['/docs', 'Docs'],
   ['/download', 'Download'],
 ];
@@ -94,6 +96,8 @@ export function MinimalShell({ children }) {
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-7 text-[13px] text-[#8C8A85] sm:px-8">
           <p>&copy; LogicPacks, TechRealm, {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/learn" className="hover:text-ink">Learn</Link>
+            <Link to="/about" className="hover:text-ink">About</Link>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
             <Link to="/trust" className="hover:text-ink">Trust</Link>
@@ -120,7 +124,7 @@ export default function LabShell({ children, bare = false }) {
           </Link>
           {NAV.map(([to, label]) => (
             <Link key={to} to={to} aria-label={label} className={`whitespace-nowrap text-[13px] text-muted hover:text-ink sm:text-[14px]`}>
-              {label === 'Learn more' ? <>Learn<span className="hidden sm:inline"> more</span></> : label}
+              {label}
             </Link>
           ))}
         </nav>
@@ -128,8 +132,10 @@ export default function LabShell({ children, bare = false }) {
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>
       <footer className={bare ? '' : 'border-t border-line'}>
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
-          <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Share a codebase, not a mess.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
+          <p><span style={serif} className="mr-3 block text-[15px] italic text-muted sm:inline">{BUNDLE_LINE}</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
+            <Link to="/learn" className="hover:text-ink">Learn</Link>
+            <Link to="/about" className="hover:text-ink">About</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <Link to="/thesis" className="hover:text-ink">Thesis</Link>
             <Link to="/spaces" className="hover:text-ink">Spaces</Link>
