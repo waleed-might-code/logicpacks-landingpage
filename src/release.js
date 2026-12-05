@@ -133,7 +133,7 @@ export const MCP_CLIENTS = [
   { id: 'opencode', name: 'OpenCode', add: 'logicpacks mcp install opencode --apply', status: 'live' },
   { id: 'cursor', name: 'Cursor', add: 'logicpacks mcp install cursor --apply', status: 'supported' },
   { id: 'gemini', name: 'Gemini CLI', add: 'logicpacks mcp install gemini --apply', status: 'supported' },
-  { id: 'remote', name: 'Remote connector (any MCP client with OAuth)', add: 'https://mcp.logicpacks.io/mcp', status: 'live', note: 'Find, inspect and share packs; running stays local.' },
+  { id: 'remote', name: 'Remote connector (any MCP client; no account for public tools)', add: 'https://mcp.logicpacks.io/mcp', status: 'live', note: 'Find, inspect and share packs; running stays local.' },
   { id: 'apps', name: 'Claude.ai and ChatGPT', add: 'add https://mcp.logicpacks.io/mcp as a custom connector', status: 'beta' },
 ];
 export const MCP_STATUS = { live: 'Live', supported: 'Supported', beta: 'Beta', coming: 'Coming in this release' };

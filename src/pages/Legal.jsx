@@ -89,7 +89,7 @@ export function Privacy() {
       </Part>
       <Part title="The remote connector">
         <p>
-          If you connect an MCP client to mcp.logicpacks.io, it signs in with OAuth as your @handle. It can find, inspect and share packs; running
+          An MCP client can use the public tools of mcp.logicpacks.io (search and read public packs, convert a public repo) without an account. For private tools it signs in with OAuth as your @handle and can share packs; running
           stays on your machine.
         </p>
       </Part>

@@ -302,7 +302,7 @@ export const FAQ = [
   ['How is a pack different from a skill or an MCP server?', 'A skill gives an agent know-how, an MCP server gives it tools and compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.'],
   ['What does it cost?', 'LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys at the provider price; rented GPUs are optional.'],
   ['Is LogicPacks a collaboration workspace?', 'No. LogicPacks is not a shared workspace or IDE for teams; that describes an earlier, separate product (the LogicPacks workspace app).'],
-  ['Which agents does it work with?', 'Any agent that can run shell commands or speak MCP. Pack Mode is live in Claude Code, Codex and OpenCode, supported in Cursor and Gemini CLI, and a remote connector serves any MCP client with OAuth.'],
+  ['Which agents does it work with?', 'Any agent that can run shell commands or speak MCP. Pack Mode is live in Claude Code, Codex and OpenCode, supported in Cursor and Gemini CLI, and a remote connector serves any MCP client: public tools need no account, private tools sign in with OAuth.'],
 ];
 
 export function jsonLd(path = '/') {

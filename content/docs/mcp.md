@@ -57,12 +57,16 @@ Tools that aren't read-only say what they do in their description (for example "
   anything other than localhost without a token.
 - Remote connector: `https://mcp.logicpacks.io/mcp` (below).
 
-## Remote connector (ChatGPT, Claude.ai, any MCP client with OAuth)
+## Remote connector (ChatGPT, Claude.ai, any MCP client)
+
+No account needed for the public tools: `initialize` and `tools/list` are open, and `search_packs`, `get_pack` (public packs),
+`convert_repo` (same as logicpacks.io/<owner>/<repo>) and `handover_format` work without signing in. Private tools ask for
+OAuth when called.
 
 Add `https://mcp.logicpacks.io/mcp` as a custom connector (Claude.ai: Settings > Connectors > Add custom connector;
 ChatGPT: Settings > Connectors > Create, developer mode). The client discovers sign-in by itself:
 
-- `POST /mcp` without a token answers 401 with `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"`.
+- Sign-in is discovered through `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"`.
 - `/.well-known/oauth-protected-resource` (RFC 9728) names the authorization server; `/.well-known/oauth-authorization-server`
   (RFC 8414) lists `/authorize`, `/token`, `/register`, `/revoke`.
 - Dynamic client registration (RFC 7591), authorization code with PKCE S256 (required), `resource` binding (RFC 8707),
