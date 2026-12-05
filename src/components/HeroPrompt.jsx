@@ -1,0 +1,113 @@
+import { useEffect, useRef, useState } from 'react';
+import { PROMPT_LEAD, promptFor } from '../handover';
+
+// The home hero (Waleed 2026-12-05): one very large prompt, "Use logicpacks.io to ▍…", that types a line, holds it,
+// deletes it and types the next. It reads like an agent's input: the lead is plain, the typed ending is set in the
+// serif, the caret is a solid amber block. Pauses while hovered or focused. Under prefers-reduced-motion the whole
+// line shows at once and nothing moves; the dots below still switch lines.
+// SSR and no-JS read the first full line (n starts at its length).
+const TYPE_MIN = 34;
+const TYPE_JITTER = 52;
+const HOLD = 2300;
+const ERASE = 15;
+const GAP = 380;
+
+export default function HeroPrompt({ items, children }) {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(items[0]?.length ?? 0);
+  const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const phase = useRef('hold');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    setStill(!!mq?.matches);
+    const on = (e) => setStill(e.matches);
+    mq?.addEventListener?.('change', on);
+    return () => mq?.removeEventListener?.('change', on);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || items.length < 2 || still || paused) return undefined;
+    const full = items[i].length;
+    let t;
+    if (phase.current === 'hold') t = setTimeout(() => { phase.current = 'erase'; setN((x) => x - 1); }, HOLD);
+    else if (phase.current === 'erase') {
+      if (n > 0) t = setTimeout(() => setN((x) => x - 1), ERASE);
+      else t = setTimeout(() => { phase.current = 'type'; setI((x) => (x + 1) % items.length); }, GAP);
+    } else if (n < full) t = setTimeout(() => setN((x) => x + 1), TYPE_MIN + Math.random() * TYPE_JITTER);
+    else { phase.current = 'hold'; t = setTimeout(() => setN(full), 0); }
+    return () => clearTimeout(t);
+  }, [i, n, paused, still, items]);
+
+  const pick = (k) => { phase.current = 'hold'; setI(k); setN(items[k].length); };
+  const text = items[i] ?? '';
+  const shown = still ? text : text.slice(0, n);
+  const longest = items.reduce((a, b) => (b.length > a.length ? b : a), '');
+  const copy = () =>
+    navigator.clipboard?.writeText(promptFor(text)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }, () => {});
+
+  const line = (body, caret) => (
+    <>
+      <span className="font-sans font-[350] text-[#8C8A85]">{PROMPT_LEAD} </span>
+      <span className="font-display text-[#ECE8DF]" style={{ fontVariationSettings: '"opsz" 144', fontWeight: 360 }}>{body}</span>
+      {caret}
+    </>
+  );
+
+  return (
+    <div
+      data-testid="prompt-bar"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className="group relative w-full rounded-[30px] border border-[#2A2D35] bg-[#16181E]/80 shadow-[0_40px_140px_-60px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-[#F0B44C]/35 hover:shadow-[0_0_0_6px_rgba(240,180,76,0.06),0_40px_160px_-50px_rgba(240,180,76,0.22)] focus-within:border-[#F0B44C]/45 focus-within:shadow-[0_0_0_6px_rgba(240,180,76,0.08),0_40px_160px_-50px_rgba(240,180,76,0.26)]"
+    >
+      <div className="px-6 pb-5 pt-7 sm:px-11 sm:pb-7 sm:pt-11">
+        {/* One grid cell holds an invisible copy of the longest line, so the box never changes height while typing. */}
+        <p className="grid text-left text-[34px] leading-[1.12] tracking-[-0.015em] sm:text-[52px] lg:text-[64px]" aria-hidden="true">
+          <span className="invisible col-start-1 row-start-1">{line(longest, <span className="inline-block w-[0.5em]" />)}</span>
+          <span data-testid="prompt-text-row" className="col-start-1 row-start-1">
+            {line(
+              <span data-testid="prompt-text">{shown}</span>,
+              <span
+                className={`ml-[0.06em] inline-block h-[0.95em] w-[0.5em] translate-y-[0.14em] rounded-[3px] bg-[#F0B44C] ${still || paused ? '' : 'motion-safe:animate-[lp-caret_1.05s_steps(1)_infinite]'}`}
+              />,
+            )}
+          </span>
+        </p>
+        <p className="sr-only" aria-live="off">{`${PROMPT_LEAD} ${text}`}</p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-[#2A2D35] pt-5 sm:mt-10">
+          <div className="flex items-center gap-2" role="group" aria-label="Choose an example">
+            {items.map((it, k) => (
+              <button
+                key={it}
+                type="button"
+                onClick={() => pick(k)}
+                aria-label={`${PROMPT_LEAD} ${it}`}
+                aria-pressed={k === i}
+                className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C] ${k === i ? 'w-7 bg-[#ECE8DF]' : 'w-2.5 bg-[#3A3E48] hover:bg-[#8C8A85]'}`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-[14px] text-[#8C8A85] sm:inline">Paste it into Claude Code, Codex, Cursor or any agent</span>
+            <button
+              type="button"
+              onClick={copy}
+              aria-label="Copy this prompt for your agent"
+              className="rounded-full bg-[#ECE8DF] px-5 py-2.5 text-[15px] font-medium text-[#121419] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B44C]"
+            >
+              {copied ? 'Copied. Paste it into your agent' : 'Copy prompt'}
+            </button>
+          </div>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}

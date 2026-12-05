@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { FLOOD, FLOOD_CHECKED } from '../flood';
-import { mono } from './LabShell';
+import { FLOOD, FLOOD_CHECKED, FLOOD_DISCLAIMER } from '../flood';
 
-const KIND = { x: 'X', mastodon: 'Mastodon', bluesky: 'Bluesky', blog: 'Blog' };
+const KIND = { x: 'on X', mastodon: 'on Mastodon', bluesky: 'on Bluesky', blog: null };
 const fmt = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // X's official embed script, loaded once and only when the carousel comes near the viewport.
@@ -23,7 +22,7 @@ function useLazyWidgets(ref) {
           document.body.appendChild(s);
         }
       },
-      { rootMargin: '400px 0px' },
+      { rootMargin: '150px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -40,19 +39,30 @@ function XPost({ f }) {
   );
 }
 
+function Face({ f }) {
+  // Their own public GitHub avatar, served from /flood (source in src/flood.js). Decorative: the name is next to it.
+  return f.avatar ? (
+    <img src={f.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" className="h-10 w-10 shrink-0 rounded-full bg-[#2A2D35] object-cover ring-1 ring-[#2A2D35]" />
+  ) : null;
+}
+
 function QuoteCard({ f }) {
+  const where = f.title || KIND[f.kind];
   return (
-    <figure className="flex flex-col rounded-2xl border border-line bg-[#141413] p-5">
-      <p className={`${mono} text-[10px] text-faint`}>{KIND[f.kind]}{f.role ? ` · ${f.role}` : ''}</p>
-      <blockquote cite={f.url} className="mt-4 flex-1 text-[16px] leading-relaxed text-ink">&ldquo;{f.quote}&rdquo;</blockquote>
-      <figcaption className="mt-5 text-[13px] text-muted">
-        {f.author}
-        {f.handle ? <span className="text-faint"> {f.handle}</span> : null}
-        <br />
-        <a href={f.url} className="text-faint underline decoration-line underline-offset-2 hover:text-muted" rel="noopener">
-          {f.title ? `${f.title} · ` : ''}{fmt(f.date)}
-        </a>
+    <figure className="flex flex-col rounded-[22px] border border-[#2A2D35] bg-[#16181E] p-6">
+      <figcaption className="flex items-center gap-3">
+        <Face f={f} />
+        <span className="min-w-0 text-[14px] leading-tight">
+          <span className="block truncate text-[#ECE8DF]">{f.author}</span>
+          <span className="block truncate text-[#8C8A85]">{f.role || f.handle || where}</span>
+        </span>
       </figcaption>
+      <blockquote cite={f.url} className="mt-5 flex-1 font-display text-[19px] leading-[1.45] text-[#ECE8DF]" style={{ fontVariationSettings: '"opsz" 24' }}>
+        &ldquo;{f.quote}&rdquo;
+      </blockquote>
+      <a href={f.url} className="mt-6 text-[13px] text-[#8C8A85] underline decoration-[#2A2D35] underline-offset-4 hover:text-[#ECE8DF]" rel="noopener">
+        {where ? `${where}, ` : ''}{fmt(f.date)}
+      </a>
     </figure>
   );
 }
@@ -64,19 +74,19 @@ export default function Flood() {
   const step = (dir) => track.current?.scrollBy({ left: dir * Math.min(track.current.clientWidth * 0.9, 380), behavior: 'smooth' });
   return (
     <div ref={ref} data-testid="flood">
-      <div className="mb-4 flex justify-end gap-2">
-        <button type="button" aria-label="Previous posts" onClick={() => step(-1)} className="rounded-full border border-line px-3 py-1 text-[14px] text-muted hover:text-ink">&larr;</button>
-        <button type="button" aria-label="Next posts" onClick={() => step(1)} className="rounded-full border border-line px-3 py-1 text-[14px] text-muted hover:text-ink">&rarr;</button>
+      <div className="mb-5 flex justify-end gap-2">
+        <button type="button" aria-label="Previous posts" onClick={() => step(-1)} className="h-10 w-10 rounded-full border border-[#2A2D35] text-[15px] text-[#8C8A85] hover:border-[#8C8A85] hover:text-[#ECE8DF]">&larr;</button>
+        <button type="button" aria-label="Next posts" onClick={() => step(1)} className="h-10 w-10 rounded-full border border-[#2A2D35] text-[15px] text-[#8C8A85] hover:border-[#8C8A85] hover:text-[#ECE8DF]">&rarr;</button>
       </div>
       <ul ref={track} className="flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]" aria-label="Public posts from maintainers">
         {FLOOD.map((f) => (
-          <li key={f.id} data-kind={f.kind} className="w-[min(85vw,340px)] shrink-0 snap-start">
-            {f.kind === 'x' ? <XPost f={f} /> : <QuoteCard f={f} />}
+          <li key={f.id} data-kind={f.kind} className="w-[min(84vw,360px)] shrink-0 snap-start">
+            {f.kind === 'x' ? <div className="overflow-hidden rounded-[22px] [color-scheme:light] [&_.twitter-tweet]:!my-0"><XPost f={f} /></div> : <QuoteCard f={f} />}
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[12px] text-faint">
-        Quotes copied word for word from each linked post, checked {fmt(FLOOD_CHECKED)}. Sources: <a href="/flood.md" className="underline decoration-line underline-offset-2">flood.md</a>.
+      <p data-testid="flood-disclaimer" className="mt-4 max-w-[46rem] text-[13px] leading-relaxed text-[#8C8A85]">
+        {FLOOD_DISCLAIMER} Quotes copied word for word from each linked post, checked {fmt(FLOOD_CHECKED)}; headshots are their own public GitHub avatars. Sources: <a href="/flood.md" className="underline decoration-[#2A2D35] underline-offset-4 hover:text-[#ECE8DF]">flood.md</a>.
       </p>
     </div>
   );

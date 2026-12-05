@@ -140,7 +140,9 @@ export const WORKS_WITH = [
 // logicpacks-landing-v2.md, 2026-12-05). Unverified ones stay out of the bar.
 export const PROMPT_LEAD = 'Use logicpacks.io to';
 export const PROMPT_EXAMPLES = [
-  { text: 'share this codebase with @haroon', works: false },
+  { text: 'share this codebase with @haroon', works: false }, // spaces share by @handle work; an arbitrary codebase needs the converter
+  { text: 'share the calling pack with @haroon', works: true }, // 2026-12-05 test handles: share pack by @handle, accept
+  { text: "take back Haroon's access", works: true }, // 2026-12-05: lp revoke / unshare stop a grant at once
   { text: 'give Haroon access to the WhatsApp integration', works: true }, // 2026-12-05 test handles: share pack + key --ttl 1d, use over tunnel, revoke
   { text: 'mock the API keys so the new dev can run it', works: false },
   { text: 'hand this repo over with keys, logs and playbooks', works: false },
@@ -149,13 +151,49 @@ export const PROMPT_EXAMPLES = [
   { text: 'show who used my packs this week', works: false },
   // Landing-page lines Waleed asked to show now (2026-12-05, via the coordinator), whether or not the converter agent has
   // reported them live yet: `direction: true` shows them; `works` still records verification.
-  { text: 'generate temporary keys for the new dev', works: false, direction: true },
+  { text: 'generate temporary keys for the new dev', works: true, direction: true }, // 2026-12-05: lp share KEY @dev --ttl 1d, used, revoked
   { text: 'generate keys with access to only the orders API', works: false, direction: true },
   { text: 'give Haroon access to the VPS for a day', works: false, direction: true },
   { text: 'expose the sandbox for Haroon', works: false, direction: true },
 ];
-// The lines the bar rotates through: verified flows, plus the lines Waleed asked for directly.
-export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works || e.direction).map((e) => e.text);
+// The lines the bar rotates through. Since the 2026-12-05 review ("agents verify the claims"): verified flows only.
+// The other direction lines (orders-API-only keys, VPS for a day, expose the sandbox) need features that are not built
+// yet; flip `works` once they are verified with test accounts.
+export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.text);
+
+// Proof line (Waleed 2026-12-05). logicpacks.io registered 2026-02-27 (RDAP). TechRealm is the dev arm (Cherry note
+// logicpacks-v2-spec.md). Checked 2026-12-05: 424 repos owned by Majboor + 470 by waleedsworld (about 790 non-fork,
+// ~15 GB), consistent with 400+ repos and 50M+ lines. Never name clients.
+export const PROOF = 'Since February 2026, TechRealm, our AI development arm, has handed 400+ repos and over 50 million lines of code between people and agents with packs, across our own companies.';
+// Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
+// owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
+// Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared
+// key's name, placeholder, hosts, rules and a masked hint (scan.mask: a few leading and trailing characters), never the
+// value; tickets carry no value; a teammate's call is relayed over the owner's own tunnel to the owner's machine; the
+// remote MCP server has no key tools. The hint is disclosed on /security.
+export const TRUST_LINE = 'We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.';
+export const TRUST_PLAIN = [
+  "Your machine holds the real key, encrypted in a local vault. It never goes to LogicPacks, the registry or your teammate.",
+  "A teammate (or their agent) gets their own per-person key. Their calls go through your machine, which adds the real key and sends the request straight to the API.",
+  "You choose which hosts each key may reach and how long a grant lasts, and you can revoke it at once.",
+  "Protected: the key value. It is never shown to an agent, written to a log, a ticket, git or the registry. For a key you share, the registry keeps only its name, its rules and a masked hint (a few characters from each end, like sk-\u2026243) so you can tell keys apart.",
+  "Not protected: what the API itself allows that key to do on the allowed hosts, and anyone who already has your OS account. Your machine has to be on for a teammate's calls to work.",
+];
+// Honest status for /keys, /security and /why (not shown on the home page).
+export const ROADMAP = [
+  'Allow or block specific endpoints per person (today: per host).',
+  'Block specific queries.',
+  'A call log you can view per person (today: local log lines on your machine).',
+  'Changing the rules by asking your agent.',
+  'The github.com to logicpacks.io converter, with mock endpoints and demo data.',
+];
+export const FOR_NOT = {
+  for: 'For handing a codebase to a developer or their agent: the code, the keys they can use but not see, the environment, logs and playbooks.',
+  not: 'Not for hosting, launching or selling an app. Use Vercel, Netlify or TestFlight for that.',
+};
+// lp scan (lp/scan.py) walks every file, .env files included, and lp push, lp pack lint and the pre-commit hook refuse
+// secret-looking values; the registry scans again. (Checked against core efad560.)
+export const SCAN_TIP = 'lp scans every file, committed .env files included, for hardcoded keys before anything is pushed or published, and refuses to share them. The registry scans again on its side.';
 export const promptFor = (text) => `${PROMPT_LEAD} ${text}. Read https://logicpacks.io/setup.md first.`;
 
 // Open protocol (Waleed 2026-12-05). Checked 2026-12-05: github.com/Tech-Realm/pack-protocol is public, Apache-2.0
@@ -198,3 +236,19 @@ export const KEYS = {
     { text: "show what Sara's agent called today", status: 'coming' },
   ],
 };
+
+// Trust facts (2026-12-05 review): retention, who can see what, disclosure, audit. Sources: the privacy page (Legal.jsx),
+// the registry code at core efad560 (usage dedup uses a hashed address, no raw address kept for counting).
+export const TRUST_FACTS = [
+  ['What we keep', 'Your @handle and your machines\' public keys; the packs and spaces you push and their metadata; invites, grants and masked key details (name, rules, a short hint). We keep these until you delete them or ask us to delete your @handle. Request logs hold only method, path, status and time, for a short time to run the service. Usage counts store one hashed address per pack per day, never the address itself.'],
+  ['What we never keep', 'Key values and environment values. Not in the registry, a log, a ticket or a file we hold.'],
+  ['Who can see shared code', 'Private by default. A private space or pack is visible only to the @handles you share it with, after they accept, and you can take it back at any time. Nothing is public until you publish it and it passes review.'],
+  ['Reporting a problem', 'Write to security@logicpacks.io (also in /.well-known/security.txt). We confirm we got it, fix it, and tell you when it is done.'],
+  ['Audits', 'No third-party security audit yet. The code paths that handle keys are described in /security.md.'],
+];
+
+// Vibe-coded apps (2026-12-05 review). Each checked in its own docs on 2026-12-05: Lovable (docs.lovable.dev/integrations/github,
+// two-way GitHub sync), Bolt (support.bolt.new/integrations/git, GitHub button creates a repo), Replit
+// (docs.replit.com/build/code/connect-your-repository, push from the Git pane), v0 (v0.app/docs/github, GitHub sync).
+export const VIBE = () =>
+  `Built it in Lovable, Bolt, Replit or v0? Each one can put the project in a GitHub repository (Lovable and v0 sync with GitHub, Bolt creates a repo from its GitHub button, Replit pushes from its Git pane). ${CONVERTER.live ? 'Then swap github.com for logicpacks.io in the repo link.' : 'From there it is a normal repo you can hand over with LogicPacks; the github.com to logicpacks.io swap is on the roadmap.'}`;

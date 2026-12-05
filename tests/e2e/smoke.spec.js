@@ -114,7 +114,7 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 
   for (const [path, md, phrase] of [
-    ['/', '/index.md', 'Your agent can explain your code.'],
+    ['/', '/index.md', 'Use logicpacks.io to'],
     ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
@@ -180,7 +180,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText("Your agent can explain your code.");
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('deterministic sharing for agentic codebases');
     await page.goto('/learn');
     await expect(page.locator('#keys')).toBeVisible();
     await page.goto('/spaces');
@@ -203,12 +203,12 @@ test.describe('LogicPacks landing: smoke', () => {
     const a = await page.getByTestId('prompt-text').textContent();
     await page.waitForTimeout(1500);
     expect(await page.getByTestId('prompt-text').textContent()).toBe(a);
-    await bar.getByRole('button', { name: /Copy this as a prompt/ }).click();
+    await bar.getByRole('button', { name: /Copy this prompt/ }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toMatch(/^Use logicpacks\.io to .+\. Read https:\/\/logicpacks\.io\/setup\.md first\.$/);
     expect(await page.locator('script[src*="platform.twitter.com"]').count()).toBe(0);
     await page.locator('#flood').scrollIntoViewIfNeeded();
-    await expect(page.locator('script[src*="platform.twitter.com"]')).toHaveCount(1);
+    await expect.poll(() => page.locator('script[src*="platform.twitter.com"]').count()).toBeGreaterThan(0);
   });
 
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {

@@ -70,7 +70,7 @@ export const OLD_REDIRECTS = [
   ['/about', '/learn'], ['/cli', '/docs/setup'], ['/stack', '/learn'],
   ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
   ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
-  ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/trust'], ['/everyone', '/for-everyone'],
+  ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/everyone', '/for-everyone'],
 ];
 
 

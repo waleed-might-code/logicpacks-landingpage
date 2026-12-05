@@ -1,5 +1,17 @@
 # Security
 
+## In plain words
+
+**Your real keys never leave your machine. LogicPacks never sees them.**
+
+- Your machine holds the real key, encrypted in a local vault. It never goes to LogicPacks, the registry or your teammate.
+- A teammate (or their agent) gets their own per-person key. Their calls go through your machine, which adds the real key and sends the request straight to the API.
+- You choose which hosts each key may reach and how long a grant lasts, and you can revoke it at once.
+- Protected: the key value. It is never shown to an agent, written to a log, a ticket, git or the registry.
+- Not protected: what the API itself allows that key to do on the allowed hosts, and anyone who already has your OS account. Your machine has to be on for a teammate's calls to work.
+
+## The details
+
 What lp promises: a key VALUE is never in a command line, a log, the registry, a ticket, git, or a markdown file.
 
 - **Vault.** Values are encrypted on disk (`~/.logicpacks/vault.bin`: HKDF-SHA256 keys, HMAC-SHA256 keystream, encrypt-then-MAC).
@@ -20,3 +32,11 @@ What lp promises: a key VALUE is never in a command line, a log, the registry, a
   masked key metadata. Never values. Logs hold method, path, status and time only.
 - **Known limits.** `--inject` exposes real values to the child process (logged and flagged). A teammate's request content is
   visible to the owner's LogicPacks keys service while it is forwarded. Anyone with your OS account can use your keys through LogicPacks keys.
+
+## Roadmap (not built yet)
+
+- Allow or block specific endpoints per person (today: per host).
+- Block specific queries.
+- A call log you can view per person (today: local log lines on your machine).
+- Changing the rules by asking your agent.
+- The github.com to logicpacks.io converter, with mock endpoints and demo data.

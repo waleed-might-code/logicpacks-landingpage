@@ -5,8 +5,8 @@ import App from '../../src/App';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES, TRUST } from '../../src/release';
 import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
-import { CLOSING, OPEN, CONVERTER, HERO, PACK_DEF, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, WHY_NOT, WORKS_WITH } from '../../src/handover';
-import { FLOOD } from '../../src/flood';
+import { HERO, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, PROOF, TRUST_LINE, promptFor } from '../../src/handover';
+import { FLOOD, FLOOD_DISCLAIMER } from '../../src/flood';
 import { PACKS, rank } from '../../src/packsData';
 
 const renderAt = (path) =>
@@ -16,65 +16,48 @@ const renderAt = (path) =>
     </MemoryRouter>,
   );
 
-describe('Home (handover thesis, 2026-12-05)', () => {
-  it('leads with the eyebrow, headline, subline and the prompt bar, then why-not, works-with and every section', () => {
+describe('Home (2026-12-05 redesign: the prompt, the proof, the flood)', () => {
+  it('is only the prompt bar, the category line, the proof and trust lines, and the flood; no status badges', () => {
     const { container } = renderAt('/');
-    expect(screen.getByTestId('kicker')).toHaveTextContent(HERO.kicker);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(HERO.headline);
-    expect(screen.getByTestId('subline')).toHaveTextContent(HERO.subline);
-    expect(screen.getByTestId('category')).toHaveTextContent(`${HERO.category} ${HERO.categoryLine}`);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('deterministic sharing for agentic codebases');
     expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
-    expect(screen.getByTestId('install')).toHaveTextContent('pipx install logicpacks');
-    expect(screen.getByTestId('connect')).toHaveTextContent('logicpacks mcp install claude --apply');
-    const rows = within(screen.getByTestId('why-not')).getAllByRole('listitem');
-    expect(rows).toHaveLength(6);
-    WHY_NOT.rows.forEach((r, i) => {
-      expect(rows[i]).toHaveTextContent(r.text);
-      if (r.status === 'live') expect(rows[i].textContent.replace(r.note || '', '')).not.toMatch(/Beta|Coming/);
-      else expect(rows[i]).toHaveTextContent(r.status === 'beta' ? 'Beta' : 'Coming');
-    });
-    expect(screen.getByTestId('why-not-honest')).toHaveTextContent(WHY_NOT.honest);
-    for (const t of WORKS_WITH) expect(within(screen.getByTestId('works-with')).getByText(t.name)).toBeInTheDocument();
-    for (const id of ['problem', 'belief', 'flood', 'pack', 'how', 'packs', 'today']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
-    expect(screen.getByTestId('pack-def')).toHaveTextContent(PACK_DEF);
-    expect(screen.getByTestId('closing')).toHaveTextContent(CLOSING);
-    expect(container.querySelector('#keys')).toHaveTextContent('Share access, not keys.');
-    expect(screen.getByTestId('keys-owner')).toHaveTextContent("Only the owner's agent can change the rules, never a guest's.");
-    expect(screen.getByTestId('keys-live')).toHaveTextContent('never leaves your machine');
-    expect(container.querySelector('#open')).toHaveTextContent('Open source. Open protocol.');
-    if (!OPEN.cliOpen) expect(screen.getByTestId('open-text')).toHaveTextContent('source is not public yet');
+    expect(screen.getByTestId('category')).toHaveTextContent(HERO.category);
+    expect(screen.getByTestId('proof')).toHaveTextContent(PROOF);
+    expect(screen.getByTestId('trust-line')).toHaveTextContent(TRUST_LINE);
+    expect(screen.getByTestId('trust-line').querySelector('a').getAttribute('href')).toBe('/docs/security');
+    for (const id of ['why-not', 'keys', 'problem', 'belief', 'pack', 'how', 'packs', 'today', 'open']) expect(container.querySelector(`#${id}`), id).toBeNull();
+    expect(container.querySelector('main').textContent).not.toMatch(/\bComing\b|\bBeta\b/);
     expect(container.textContent).not.toMatch(/\u2014|human-reviewed/);
+    const nav = within(screen.getByRole('navigation', { name: 'Main' }));
+    for (const l of ['Packs', 'Docs', 'Download']) expect(nav.getByRole('link', { name: l })).toBeInTheDocument();
   });
 
-  it('marks the converter Beta and does not link it until it is live', () => {
-    renderAt('/');
-    const cta = screen.getByTestId('converter-cta');
-    if (CONVERTER.live) expect(cta.tagName).toBe('A');
-    else { expect(cta.tagName).not.toBe('A'); expect(cta).toHaveTextContent('Coming this week'); }
-  });
-
-  it('the flood: X posts use the official embed markup, the rest are quote cards with the exact quote and a source link', () => {
+  it('the flood: headshots from each person\'s own GitHub avatar, X embeds, exact quotes, source links and the disclaimer', () => {
     renderAt('/');
     const items = within(screen.getByTestId('flood')).getAllByRole('listitem');
     expect(items).toHaveLength(FLOOD.length);
-    expect(FLOOD.length).toBeGreaterThanOrEqual(8);
     FLOOD.forEach((f, i) => {
+      expect(f.avatar).toMatch(/^\/flood\/[a-z0-9-]+\.webp$/);
+      expect(f.avatarSource).toMatch(/^https:\/\/github\.com\/[A-Za-z0-9-]+\.png$/);
       expect(items[i].textContent).toContain(f.quote);
       expect(items[i].querySelector(`a[href="${f.url}"]`)).not.toBeNull();
       if (f.kind === 'x') expect(items[i].querySelector('blockquote.twitter-tweet')).not.toBeNull();
+      else expect(items[i].querySelector(`img[src="${f.avatar}"]`)).not.toBeNull();
     });
-    expect(document.querySelector('script[src*="platform.twitter.com"]')).toBeNull(); // only loaded when scrolled near
+    expect(screen.getByTestId('flood-disclaimer')).toHaveTextContent(FLOOD_DISCLAIMER);
+    expect(document.querySelector('script[src*="platform.twitter.com"]')).toBeNull();
   });
 
-  it('only rotates prompt lines that work or that Waleed asked for', () => {
-    for (const l of PROMPT_LINES) expect(PROMPT_EXAMPLES.find((e) => e.text === l && (e.works || e.direction))).toBeTruthy();
-    expect(PROMPT_LINES).not.toContain('show who used my packs this week');
-    expect(PROMPT_LINES).not.toContain('mock the API keys so the new dev can run it');
+  it('only rotates prompt lines verified to work', () => {
+    expect(PROMPT_LINES.length).toBeGreaterThanOrEqual(2);
+    for (const l of PROMPT_LINES) expect(PROMPT_EXAMPLES.find((e) => e.text === l && e.works)).toBeTruthy();
+    expect(PROMPT_LINES).not.toContain('generate keys with access to only the orders API');
   });
 
-  it('copies the install command', async () => {
+  it('copy gives the full prompt', () => {
     renderAt('/');
-    fireEvent.click(screen.getAllByRole('button', { name: 'Copy the install command' })[0]);
+    expect(screen.getByRole('button', { name: 'Copy this prompt for your agent' })).toBeInTheDocument();
+    expect(promptFor(PROMPT_LINES[0])).toBe(`${PROMPT_LEAD} ${PROMPT_LINES[0]}. Read https://logicpacks.io/setup.md first.`);
   });
 });
 
@@ -320,8 +303,9 @@ describe('why trust it', () => {
     for (const t of TRUST) expect(list).toHaveTextContent(LIVE[t.flag] ? t.title : t.nowTitle ?? t.title);
     expect(list.textContent).not.toMatch(/[Cc]oming|Today/);
   });
-  it('home links to /trust without claiming unshipped promises', () => {
+  it('home links to /trust in the footer and the key line to the plain-words security page', () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: 'Why trust it' })).toHaveAttribute('href', '/trust');
+    expect(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'Trust' })).toHaveAttribute('href', '/trust');
+    expect(screen.getByRole('link', { name: TRUST_LINE })).toHaveAttribute('href', '/docs/security');
   });
 });

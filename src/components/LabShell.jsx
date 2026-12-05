@@ -64,6 +64,49 @@ const NAV = [
   ['/docs', 'Docs'],
 ];
 
+// The home page (Waleed 2026-12-05 redesign): logo, Packs, Docs, Download; footer with legal links and contact only.
+const NAV_MIN = [
+  ['/packs', 'Packs'],
+  ['/docs', 'Docs'],
+  ['/download', 'Download'],
+];
+
+export function MinimalShell({ children }) {
+  return (
+    <div className="min-h-[100svh] overflow-x-clip bg-[#121419] text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-page">
+        Skip to content
+      </a>
+      <header className="absolute inset-x-0 top-0 z-40">
+        <nav aria-label="Main" className="mx-auto flex h-16 max-w-site items-center gap-5 px-5 sm:gap-8 sm:px-8">
+          <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
+            <Logo />
+          </Link>
+          {NAV_MIN.map(([to, label]) => (
+            <Link key={to} to={to} className="text-[14px] text-[#8C8A85] transition-colors hover:text-ink focus-visible:text-ink">
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="border-t border-[#2A2D35]">
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-7 text-[13px] text-[#8C8A85] sm:px-8">
+          <p>&copy; LogicPacks, TechRealm, {COMPANY.name}, {COMPANY.city}</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
+            <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
+            <Link to="/trust" className="hover:text-ink">Trust</Link>
+            <Email address="hello@logicpacks.io" className="hover:text-ink" />
+            <a href={COMPANY.whatsappUrl} className="hover:text-ink">WhatsApp</a>
+            <a href="/llms.txt" className="hover:text-ink">llms.txt</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
 export default function LabShell({ children, bare = false }) {
   return (
     <div className={`overflow-x-clip bg-[#0f0f0e] text-ink ${bare ? 'flex min-h-[100svh] flex-col' : 'min-h-screen'}`}>

@@ -1,7 +1,7 @@
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
-import { FLOOD } from './flood';
+import { FLOOD, FLOOD_DISCLAIMER } from './flood';
 import { FULL, PACKS } from './packsData';
 // Agent-readable pages for LogicPacks Spaces 1.0: /index.md brief, /about.md, /why.md,
 // /compare.md, /safety.md and /llms.txt. Every statement about a release part reads its
@@ -31,6 +31,9 @@ export function leadMarkdown() {
   return [
     `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}** ${HERO.categoryLine} ${HERO.headline} ${HERO.subline}`,
     '',
+    `- **Used by us:** ${PROOF}`,
+    `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
+    `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${VIBE()}`,
     `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
     `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
@@ -95,6 +98,9 @@ export function homeFactsMarkdown(catalogue = null) {
     '## LogicPacks in brief',
     '',
     `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
+    `- **Used by us:** ${PROOF}`,
+    `- **Keys:** ${KEYS_NEVER} Plain words: ${SITE_URL}/security.md.`,
+    `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${VIBE()}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
     `- **Why now:** ${PROBLEM.points.map(([t, d]) => `${t}: ${d}`).join(' ')} ${BELIEF.title} ${BELIEF.text}`,
     `- **The flood (public posts, quoted word for word, checked ${FLOOD[0] ? '2026-12-05' : ''}):** ${FLOOD.map((f) => `${f.author} (${f.date}, ${f.url})`).join('; ')}. Quotes: ${SITE_URL}/flood.md.`,
@@ -186,6 +192,20 @@ ${PACK_DEF}
 ${WHY_NOT.rows.map((r) => `- **${r.k}.** ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming: not live yet)'}${r.note ? ` (${r.note})` : ''}`).join('\n')}
 
 ${WHY_NOT.honest}
+
+## FAQ
+
+- **What is it for?** ${FOR_NOT.for}
+- **What is it not for?** ${FOR_NOT.not}
+- **Do you see my keys?** No. ${KEYS_NEVER} ${TRUST_PLAIN[1]} Details: ${SITE_URL}/security.md.
+- **What about keys hardcoded in the repo?** ${SCAN_TIP}
+- **Does it work for vibe-coded apps?** ${VIBE()}
+- **Who uses it?** ${PROOF}
+- **Is it open source?** ${OPEN.text}
+
+## Roadmap (not built yet)
+
+${ROADMAP.map((x) => `- ${x}`).join('\n')}
 
 ## ${PROBLEM.title}
 
@@ -353,9 +373,13 @@ ${pages.map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 export function trustMarkdown() {
   return `## Why trust it
 
+**${KEYS_NEVER}**
+
 ${TRUST_LINE}
 
 ${TRUST.map(trustItem).map((t, i) => `${i + 1}. **${t.title}:** ${t.text}`).join('\n')}
+
+${TRUST_FACTS.map(([t, d]) => `- **${t}.** ${d}`).join('\n')}
 
 Report a problem: ${SECURITY_CONTACT} (see https://logicpacks.io/.well-known/security.txt).
 `;
@@ -365,11 +389,11 @@ Report a problem: ${SECURITY_CONTACT} (see https://logicpacks.io/.well-known/sec
 export function floodMarkdown() {
   return `# The flood: maintainers on AI-generated contributions
 
-Public posts from open source maintainers about AI-generated pull requests, issues and bug reports. Each quote is copied word for word from the linked source and was checked on 2026-12-05 (scripts/verify-flood.mjs re-checks them).
+Public posts from open source maintainers about AI-generated pull requests, issues and bug reports. Each quote is copied word for word from the linked source and was checked on 2026-12-05 (scripts/verify-flood.mjs re-checks them). ${FLOOD_DISCLAIMER} Headshots on the site are each person's (or organisation's) own public GitHub avatar.
 
-| Date | Author | Where | Quote | Source |
-|---|---|---|---|---|
-${FLOOD.map((f) => `| ${f.date} | ${f.author}${f.handle ? ` (${f.handle})` : ''} | ${f.role || f.kind} | "${f.quote.replace(/\|/g, '\\|')}" | ${f.url} |`).join('\n')}
+| Date | Author | Where | Quote | Source | Headshot source |
+|---|---|---|---|---|---|
+${FLOOD.map((f) => `| ${f.date} | ${f.author}${f.handle ? ` (${f.handle})` : ''} | ${f.role || f.kind} | "${f.quote.replace(/\|/g, '\\|')}" | ${f.url} | ${f.avatarSource || ''} |`).join('\n')}
 `;
 }
 

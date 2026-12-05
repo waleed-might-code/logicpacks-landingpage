@@ -1,5 +1,7 @@
 # Keys
 
+**We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.**
+
 API keys live in a local encrypted vault. Agents and the programs they start never see a value: they get a placeholder
 (`lp_sealed_<20 hex>`) and the local key service (LogicPacks keys) swaps it for the real value only on HTTPS requests to the hosts that key allows.
 
@@ -48,3 +50,11 @@ from the registry and sends the request through your tunnel; your LogicPacks key
 and rate, injects the value and forwards. The value never leaves your machine except to the allowed API host.
 `lp revoke OPENAI_API_KEY --from haroon` (or `lp unshare OPENAI_API_KEY @haroon`) stops it at once; `lp grants` lists grants;
 `lp host down` closes the tunnel. Needs `cloudflared` (mac: `brew install cloudflared`; Windows: `winget install Cloudflare.cloudflared`).
+
+## Roadmap (not built yet)
+
+- Allow or block specific endpoints per person (today: per host).
+- Block specific queries.
+- A call log you can view per person (today: local log lines on your machine).
+- Changing the rules by asking your agent.
+- The github.com to logicpacks.io converter, with mock endpoints and demo data.

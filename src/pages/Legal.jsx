@@ -77,9 +77,11 @@ export function Privacy() {
           <li>Metadata for the spaces and packs you push, and the pack files you push (scanned for secrets first).</li>
           <li>Invites, grants and masked key details: name, a hint like sk-…243, provider, owner and host.</li>
           <li>Request logs with method, path, status and time only, kept for a short time to run the service.</li>
+          <li>Usage counts: one hashed address per pack per day, never the address itself.</li>
         </ul>
       </Part>
       <Part title="What we never store">
+        <p className="mb-3 text-ink">We never store your keys. Your real keys stay on your machine; LogicPacks servers never see them.</p>
         <p>
           Key values, never: not in the registry, a log, a ticket or a file we hold. We do not store or proxy your model logins; your agent runs on
           your own Claude Code, Codex or other subscription on your machine.
