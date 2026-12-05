@@ -17,7 +17,7 @@ import { FULL, PACKS } from './packsData';
 import { COMPANY, CURRENT_VERSION, DEVELOPER, DOWNLOADS, INSTALL_COMMAND, INSTALL_COMMAND_WINDOWS, OPEN_SOURCE, PRICING, SITE_URL } from './site';
 import { EVIDENCE, LEVELS, STATIC_STATS, VERIFIED_DEFINITION, verifiedBySource, verifiedCount } from './stats';
 import { CONNECT_AGENT, MAC_APP_BREW, MCP_CONNECTOR, SUPER_SKILLS_LINE, COMPUTE, REGISTRY_CHECKLIST, SECURITY_CONTACT, TRUST, TRUST_LINE, freeCommitment, trustItem } from './release';
-import { COMING, DOCS, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES, UVX } from './release';
+import { COMING, DOCS, LIVE, INSTALL_REPO_LINE, LP_PS1, LP_SH, PIPX, PYPI_URL, RELEASE_NAME, SPACES, TELL_AGENT, TELL_EXAMPLES, UVX } from './release';
 
 const u = (p) => `${SITE_URL}${p}`;
 const st = (k) => (LIVE[k] ? 'live' : COMING.toLowerCase());
@@ -54,7 +54,7 @@ export function leadMarkdown() {
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
     `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
     `- **${PACKS_COUNT_LINE}** Machine-readable: ${SITE_URL}/packs.json. Each has its level, required key names, usage and a one-line install (\`logicpacks pack use <space>/<pack>\`).`,
-    `- **Setup (once):** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. It runs \`${PIPX}\` (or \`${LP_SH}\`) on macOS or Linux, then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
+    `- **Setup (once):** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. It runs \`${LP_SH}\` on macOS or Linux (already have uv? \`${UVX} ...\` works too), then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
     `- **Then:** ask your agent for a task as usual, for example: "${TELL_EXAMPLES[0]}". A small built-in skill installed on your machine (a markdown file you can read, edit or delete) has it read your preferences, check your notes and look for a verified pack first. The pack runs on your computer and the job counts as done only when the pack's checks pass. This website sends your agent no instructions.`,
     '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
     '- **Pack vs skill vs MCP:** a skill gives an agent know-how, an MCP server gives it tools, compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.',
@@ -119,7 +119,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Adding a contributor:** ${FOR_NOT.invite} ${FOR_NOT.contributorLead} ${FOR_NOT.contributor} ${FOR_NOT.vsProvider} ${FOR_NOT.offline}`,
     `- **Any public repo, no account:** swap github.com for logicpacks.io in its link (${SITE_URL}/<owner>/<repo>, for example ${SITE_URL}/${SWAP.example}) and you get it as a pack. No account, no sign-up.`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
-    `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key.`,
+    `- **What the person you send it to gets:** it runs locally with their own agent: \`${AGENT_ADD}\`. Keys they don't have get stateful local mocks with demo data, so it runs before you share any live key. ${INSTALL_REPO_LINE}`,
     `- **Then keys:** when they need the real service, give them a per-person key their agent can use but never see. ${KEYS_NEVER}`,
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What a pack is:** ${PACK_DEF}`,
@@ -146,7 +146,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Your code and packs:** you keep the rights to what you publish; LogicPacks gets the right to host, review, list and share it (${u('/terms')}). You decide who a private pack is shared with.`,
     `- **Who runs this:** ${OPERATOR_SENTENCE} ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
     `- **Cost:** ${freeCommitment()} Self-host, free: everything runs on your machine, including public packs, private packs shared with people you choose (up to 8 MB per pack upload), the URL swap, local mocks and per-person keys; no account needed for the people you send a pack to; an LLM key of your own is needed only for optional LLM steps such as summaries. Today we never store your keys. Today, summaries for public repos converted at logicpacks.io/<owner>/<repo> already run on our side. Rented GPUs, optional: provider's price. Enterprise (org-wide governance, private registries): talk to us (${u('/pricing.md')}).`,
-    `- **Setup:** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. The commands: macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
+    `- **Setup:** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. The commands: macOS/Linux \`${LP_SH}\` (no sudo; it brings its own Python if needed; read the script, its SHA-256 and how to undo it at ${u('/start')}), or with uv already installed \`${UVX} ...\`, or \`${PIPX}\`. ${INSTALL_REPO_LINE}${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
     `- **Keys:** ${KEYS.title} ${KEYS.sub} ${KEYS.owner} ${KEYS.live}`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts, and scrubs it back out of the response (raw, URL-encoded and base64 forms), so an API that echoes the key does not hand it to the agent. The server stores only its name; the hint it keeps is \`…***\`, never characters of the key.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
@@ -190,7 +190,8 @@ ${statusTable()}
 
 ## Install
 
-- macOS and Linux: \`${LP_SH}\`, or \`${PIPX}\`${LIVE.macApp ? `\n- Mac app: \`${MAC_APP_BREW}\`` : ''}${LIVE.windows ? `\n- Windows (PowerShell): \`${LP_PS1}\`` : ''}
+- macOS and Linux: \`${LP_SH}\` (or \`${UVX} ...\` with uv, or \`${PIPX}\`)
+- ${INSTALL_REPO_LINE}${LIVE.macApp ? `\n- Mac app: \`${MAC_APP_BREW}\`` : ''}${LIVE.windows ? `\n- Windows (PowerShell): \`${LP_PS1}\`` : ''}
 
 ## Public spaces
 

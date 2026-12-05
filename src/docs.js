@@ -3,7 +3,7 @@
 // (scripts/sync-release.mjs), these are the interim docs written from the release
 // spec, and each carries the "coming in this release" banner while its part is not live.
 import { marked } from 'marked';
-import { CONNECT_AGENT, DOCS, LIVE, LP_SH, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
+import { CONNECT_AGENT, DOCS, INSTALL_REPO_LINE, LIVE, LP_SH, UVX, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
 import { leadMarkdown, trustMarkdown } from './spacesMd';
 import { teamSpacesMarkdown } from './teamSpaces';
 
@@ -35,12 +35,14 @@ You install LogicPacks yourself, once. No account, licence or API key is needed.
 ## Command line (macOS, Linux)
 
 \`\`\`sh
-${PIPX}
+${LP_SH}
 \`\`\`
 
-Or \`${LP_SH}\`, which checks the SHA-256 of the download and brings its own Python if needed. No sudo. Both install the \`logicpacks\` command (also \`lp\`; on macOS and Linux \`/usr/bin/lp\` is the printer command, so use \`logicpacks\` or \`~/.logicpacks/bin/lp\`).
+No sudo; it brings its own Python if needed. Read the script, its SHA-256 and how to undo it at https://logicpacks.io/start. Already have uv? \`${UVX} ...\` works too, or \`${PIPX}\`. All of these install the \`logicpacks\` command (also \`lp\`; on macOS and Linux \`/usr/bin/lp\` is the printer command, so use \`logicpacks\` or \`~/.logicpacks/bin/lp\`).
 
-Then connect the agent you use:
+${INSTALL_REPO_LINE}
+
+Or connect the agent you use yourself:
 
 \`\`\`sh
 ${CONNECT_AGENT}

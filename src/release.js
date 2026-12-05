@@ -184,12 +184,17 @@ export const anyLive = Object.values(LIVE).some(Boolean);
 
 export const SITE = 'https://logicpacks.io';
 export const API_URL = 'https://api.logicpacks.io';
-export const LP_SH = `curl -fsSL ${SITE}/lp.sh | sh`;
+// Primary install line (start-flow agent, 2026-12-05: /install live, macOS + Ubuntu/Debian/GitHub ubuntu PASS on lp 1.0.21).
+export const LP_SH = `curl -fsSL ${SITE}/install | sh`;
+// One line that installs lp, connects the coding agent you have (or installs OpenCode with its free model, no key),
+// and opens the repo on mocks. Needs git. Verified on clean macOS and Ubuntu 24.04 (2026-12-05).
+export const INSTALL_REPO = `curl -fsSL ${SITE}/install | sh -s -- github.com/<owner>/<repo>`;
+export const INSTALL_REPO_LINE = `Start from a repo in one line on macOS or Linux: \`curl -fsSL ${SITE}/install | sh -s -- github.com/<owner>/<repo>\`. It installs LogicPacks, connects the coding agent you have (Claude Code, Codex, Cursor or OpenCode; with none, it installs OpenCode with its free model, no account or key), opens the repo on local mocks and starts your agent. Needs git. What the script does, its SHA-256 and how to undo it: ${SITE}/start.`;
 export const LP_PS1 = `irm ${SITE}/lp.ps1 | iex`;
 // Alternative install from PyPI (logicpacks 1.0.5, verified 2026-12-04: uvx logicpacks --version -> lp 1.0.5). lp.sh stays primary.
 export const PYPI_URL = 'https://pypi.org/project/logicpacks/';
 export const PIPX = 'pipx install logicpacks';
-export const UVX = 'uvx logicpacks';
+export const UVX = 'uvx logicpacks@latest';
 
 // An example of what a user can type into their agent once LogicPacks is installed (the built-in skill does the rest).
 export const TELL_AGENT = 'use logicpacks.io to';
