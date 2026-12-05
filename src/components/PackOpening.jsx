@@ -51,6 +51,8 @@ export default function PackOpening() {
     const done = () => {
       if (finished) return;
       finished = true;
+      // The hero was revealed under the fading overlay: don't replay its entrance.
+      root.setAttribute('data-opened', '');
       root.removeAttribute('data-open');
       root.removeAttribute('data-open-stage');
     };

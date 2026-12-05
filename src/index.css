@@ -215,6 +215,7 @@ html:has(.lp-home) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 /* While the pack is open the hero waits; it plays the moment the overlay goes (removing data-open starts it). */
 html:not([data-open]) .lp-hword { animation: lp-hword 0.9s var(--lp-ease) both; animation-delay: calc(80ms + var(--i, 0) * 60ms); }
 html:not([data-open]) .lp-hfade { animation: lp-rise 0.9s var(--lp-ease) both; animation-delay: var(--d, 0ms); }
+html[data-opened] .lp-hword, html[data-opened] .lp-hfade { animation: none; }
 
 /* Reveal on scroll, without hiding anything from no-JS readers: only data-in="false" hides. */
 .lp-in { transition: opacity 0.8s var(--lp-ease), transform 0.9s var(--lp-ease); transition-delay: var(--d, 0ms); }
