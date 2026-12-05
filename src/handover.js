@@ -176,6 +176,9 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 // Waleed 2026-12-05 (via coordinator): a PRIVATE disclosure program exists and independent researchers have tested it.
 // No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
 // Early users: ON HOLD (Waleed 2026-12-05). Do not publish names until the coordinator says so.
+// Age facts (GitHub API, checked 2026-12-05): landing repo created 2026-02-27 (public), Tech-Realm/logicpacks 2026-11-01
+// (public, MIT), Tech-Realm/logicpacks-cli 2026-12-05 (open-source export of the CLI).
+export const HISTORY = 'LogicPacks started in February 2026 (site repo: https://github.com/waleed-might-code/logicpacks-landingpage), the first app shipped in November 2026 (https://github.com/Tech-Realm/logicpacks), and the CLI was open-sourced on 5 December 2026 (https://github.com/Tech-Realm/logicpacks-cli).';
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
 export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
@@ -238,7 +241,7 @@ export const OPEN = {
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
   cliOpen: true,
   cliRepo: 'https://github.com/Tech-Realm/logicpacks-cli',
-  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli.',
+  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v1.0.21), and CHANGELOG.md lists every release (at most one a day).',
   text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The lp CLI and LogicPacks keys, the parts that hold your keys, are open source too (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
