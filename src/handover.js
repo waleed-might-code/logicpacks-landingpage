@@ -237,7 +237,7 @@ export const OPEN = {
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
   cliOpen: true,
   cliRepo: 'https://github.com/Tech-Realm/logicpacks-cli',
-  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli.',
+  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v1.0.21), and CHANGELOG.md lists every release (at most one a day).',
   text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The lp CLI and LogicPacks keys, the parts that hold your keys, are open source too (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },

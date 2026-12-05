@@ -6,7 +6,7 @@
 
 - The real key sits in an encrypted vault on your machine; the vault’s master key is in your OS keychain. LogicPacks servers never receive it.
 - A guest’s agent only ever gets a sealed placeholder, never the key.
-- The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.
+- The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases come with notes and checksums on GitHub (https://github.com/Tech-Realm/logicpacks-cli/releases) and a CHANGELOG.md. The hosted registry, MCP server and converter service are not open source.
 - When the guest’s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.
 - So calls made with a guest’s key are made from your machine, and access pauses while your machine is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours. You can revoke a grant at once.
 - Your machine writes one line per guest call to `~/.logicpacks/keyd.log` (key, guest, host, status). A call log you can browse per person is on the roadmap.
