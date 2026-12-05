@@ -58,7 +58,7 @@ export default function TerminalPopup({ tool, onClose }) {
       const d = e.detail || {};
       if (!d.state) return;
       setState(d.state);
-      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your machine…' : d.step === 'slow' ? 'Still starting: a first start can take about a minute…' : ''));
+      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your machine…' : d.step === 'slow' ? 'Still starting: a first start can take about a minute…' : d.step === 'check' ? 'Checking this browser (a few seconds)…' : ''));
     };
     loadEmbed()
       .then(() => {
