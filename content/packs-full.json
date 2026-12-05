@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T09:36:46.665Z",
+ "generated": "2026-12-05T10:26:01.434Z",
  "source": "https://api.logicpacks.io/v1/packs",
  "spaces": 59,
  "packs": [
@@ -8988,7 +8988,7 @@
  ],
  "usage": {
   "since": "2026-12-05",
-  "generated": 1796463406,
+  "generated": 1796466361,
   "rules": "unique accounts or anonymised addresses per pack per day; public-approved packs only; counted when a pack is fetched by lp or the LogicPacks MCP connector",
   "packs": {
    "3d-blender-animation-public/3d-printing": {

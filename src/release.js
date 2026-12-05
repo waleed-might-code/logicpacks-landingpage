@@ -34,7 +34,7 @@ export const REAL_LIVE = {
   verification: false, // independent outcome verification (3 of 3 in a sandbox)
   access: true, // verified 2026-12-04: lp mcp from a fresh logicpacks.io install; Claude Code shows Connected; 12 tools over stdio
   handles: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp login --handle, share/invites/accept/reject/unshare
-  profiles: false, // logicpacks.io/@handle profile pages (not built on the site yet)
+  profiles: true, // verified 2026-12-05 on prod: tests/acceptance/identity.py --site https://logicpacks.io test 3 PASS (throwaway lpqa_id_* handles, deleted): /@handle HTML, markdown twin, .json, 404 for unknown, 301 after rename
   trustListing: false, // only packs tested by LogicPacks in our sandbox + approved by a TechRealm reviewer are listed ("Verified by LogicPacks")
   signedPacks: false, // every pack and release signed; CLI refuses tampered or unsigned (today: installer checks the release SHA-256 only)
   permissions: false, // permissions manifest (network, files, keys) enforced + agent asks before the first run
