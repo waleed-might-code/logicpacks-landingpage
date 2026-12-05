@@ -8,6 +8,7 @@ const TWINS = {
   '/thesis': '/thesis.md',
   '/spaces': '/spaces-list.md',
   '/docs': '/docs.md',
+  '/deploy/terms': '/deploy/terms.md',
   '/docs/setup': '/setup.md',
   '/docs/spaces': '/spaces.md',
   '/docs/packs': '/pack-format.md',
