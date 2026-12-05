@@ -2,6 +2,8 @@
 // no JavaScript) and check the content is really there.
 // Usage: node scripts/check-agent-read.mjs [base]   (default http://localhost:7131)
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
+// production (logicpacks.io or a main/live-* build) hides parts that are not live yet; staged previews show them
+const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_CHECK_PROD === '1';
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const CHECKS = [
   ['/', 'text/html', ['Use logicpacks.io to', 'Let someone work on your app without giving them your keys.', 'Since February 2026, TechRealm', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'tokens built with AI', 'requests, last 30 days', 'href="/index.md#numbers"', 'href="/how-it-works"', '<title>LogicPacks: let someone work on your app without giving them your keys</title>', 'name="description" content="Let someone work on your app without giving them your keys.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured']],
@@ -58,7 +60,8 @@ const CHECKS = [
   ['/changelog.md', 'text/markdown', ['1.0.9']],
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
-  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often'], ['uvx logicpacks@latest machine up']],
+  // the `machine up` CLI line is held on production until lp 1.0.22 (LIVE.machinesCli); staged previews show it on purpose
+  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often'], PROD ? ['uvx logicpacks@latest machine up'] : []],
   ['/machines-page.md', 'text/markdown', ['ssh -p 2200 m.logicpacks.io', 'Free tier runs on community hardware in Pakistan', 'logicpacks deploy waitlist --paid']],
   ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525']],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],
