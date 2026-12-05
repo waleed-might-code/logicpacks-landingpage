@@ -1,4 +1,4 @@
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, EARLY_USERS, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -38,7 +38,6 @@ export function leadMarkdown() {
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share} ${FOR_NOT.contributorLead}`,
     `- **Private repos:** ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}`,
     `- **Used by us:** ${PROOF}`,
-    `- **Early users:** ${EARLY_USERS}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Keys:** ${KEYS_NEVER} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]} Plain-words security: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
@@ -113,7 +112,6 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
     `- **Used by us:** ${PROOF}`,
-    `- **Early users:** ${EARLY_USERS}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
@@ -222,7 +220,7 @@ ${WHY_NOT.honest}
 - **Do you see my keys?** No. ${KEYS_NEVER} ${TRUST_PLAIN[1]} Details: ${SITE_URL}/security.md.
 - **What about keys hardcoded in the repo?** ${SCAN_TIP}
 - **Does it work for vibe-coded apps?** ${VIBE()}
-- **Who uses it?** ${PROOF} ${EARLY_USERS}
+- **Who uses it?** ${PROOF}
 - **Has anyone outside tested it?** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}
 - **Is it open source?** ${OPEN.text}
 - **Can I check what holds my keys?** Yes. ${OPEN.cliLine}

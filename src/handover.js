@@ -174,9 +174,7 @@ export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.
 export const PROOF = 'Since February 2026, TechRealm, our AI development arm, has handed 400+ repos and over 50 million lines of code between people and agents with packs, across our own companies.';
 // Waleed 2026-12-05 (via coordinator): a PRIVATE disclosure program exists and independent researchers have tested it.
 // No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
-// Early users (Waleed 2026-12-05, via coordinator): named with permission. Several work with us; say so. No quotes, ratings
-// or photos; Haroon is first name only; never the owner's name.
-export const EARLY_USERS = 'Tried by early users, including developers who work with us: Huzaifa Shafi, Shoaib Shoukat, Haroon and Faizan Arif.';
+// Early users: ON HOLD (Waleed 2026-12-05). Do not publish names until the coordinator says so.
 export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
 export const SECURITY_PROOF_MORE = 'Public HackerOne and Bugcrowd programs are coming. Until then, report issues to security@logicpacks.io.';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
