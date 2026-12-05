@@ -5,6 +5,9 @@ export default ({ C, sprite }) => {
   const row = (cls, top, t, sub) => `<div class="abs ${cls}" style="left:70px;top:${top}px;display:flex;gap:30px;align-items:center">${sprite('check', 7)}<span class="t40">${t} <span class="t34 muted">${sub}</span></span></div>`;
   return {
     title: 'Start a Python machine', kicker,
+    // Real run of the lesson's command against the live ssh front door, recorded by the Machines agent (throwaway handle).
+    clips: { firstrun: { src: 'recM/take-learn-python.mp4', cuts: [[0, 18, 1]] } },
+    figClips: [{ name: 'fig-first-run', clip: 'firstrun', after: 'try', alt: 'Screen recording of a real run of the command in this lesson over ssh: a handle is picked, the terms are accepted, the machine learn-python is created on the python image, and at its shell prompt python --version answers Python 3.12.3.', caption: 'A real run of the command in this lesson: pick a handle, accept the terms, and you are at a shell on learn-python, where Python answers.' }],
     scenes: [
       {
         id: 's1', label: '01 / 05',

@@ -566,6 +566,18 @@
           "height": 440,
           "alt": "Diagram: your machine, where you build, and the live host, where the app runs, use the same Python and the same tools, so what works on your machine works when you deploy.",
           "caption": "Build on the same kind of system the app will run on, so what works there works when you deploy."
+        },
+        {
+          "after": "try",
+          "kind": "clip",
+          "mp4": "fig-first-run.mp4",
+          "webm": "fig-first-run.webm",
+          "poster": "fig-first-run.webp",
+          "width": 960,
+          "height": 540,
+          "seconds": 18,
+          "alt": "Screen recording of a real run of the command in this lesson over ssh: a handle is picked, the terms are accepted, the machine learn-python is created on the python image, and at its shell prompt python --version answers Python 3.12.3.",
+          "caption": "A real run of the command in this lesson: pick a handle, accept the terms, and you are at a shell on learn-python, where Python answers."
         }
       ]
     },
