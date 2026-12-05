@@ -240,14 +240,15 @@ describe('Story, research and pricing', () => {
     expect(screen.getAllByTestId('security-check').some((r) => r.textContent.includes('Refused (401)'))).toBe(true);
   });
 
-  it('/pricing: free to access, compute pay as you go (coming until it ships), enterprise via WhatsApp', async () => {
-    const { LIVE } = await import('../../src/release');
+  it('/pricing: self-host free, managed $2 launching soon (no checkout), enterprise via WhatsApp', async () => {
     const { container } = renderAt('/pricing');
-    expect(screen.getByRole('heading', { level: 1, name: 'Free to access.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Self-host free. Managed for $2.' })).toBeInTheDocument();
     expect(screen.getByTestId('plan-free')).toHaveTextContent('$0');
-    expect(screen.getByTestId('plan-compute')).toHaveTextContent("Your own machines: free. Optional rented GPUs: provider's price.");
-    if (!LIVE.compute) expect(screen.getByTestId('plan-compute')).toHaveTextContent('Coming in this release');
+    expect(screen.getByTestId('plan-managed')).toHaveTextContent('Launching soon');
+    expect(screen.getByTestId('plan-managed')).toHaveTextContent('per month per owner');
+    expect(within(screen.getByTestId('plan-managed')).queryAllByRole('link')).toHaveLength(0);
+    expect(screen.getByTestId('compute-price')).toHaveTextContent("Optional rented GPUs: provider's price");
     expect(within(screen.getByTestId('plan-enterprise')).getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/17136322262');
-    expect(container.textContent).not.toMatch(/unlimited|\$99/i);
+    expect(container.textContent).not.toMatch(/\$99|checkout|buy now/i);
   });
 });
