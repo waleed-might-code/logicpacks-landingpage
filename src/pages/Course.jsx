@@ -439,22 +439,19 @@ function MachineBox({ lab }) {
       )}
       <div className="p-4 sm:p-5">
         {!MACHINES.live && <p data-testid="machines-soon" className="mb-3 text-[14px] text-ink">This track is a preview.</p>}
-        <p className="text-[14px] leading-relaxed text-muted">First time? Connect once from any terminal (Mac, Linux and Windows 10+ all have ssh). Your ssh key is your login:</p>
-        <div className="mt-3" data-cmd={FRONT}><Cmd text={FRONT} /></div>
+        <p className="text-[14px] leading-relaxed text-muted">First time: make your course machine from any terminal (Mac, Linux and Windows 10+ all have ssh). Your ssh key is your login; a new key picks a handle and accepts the terms first.</p>
+        <div className="mt-3" data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
+        <p className="mt-3 text-[14px] leading-relaxed text-muted">After that, come back to the same machine any time. Your files are still there:</p>
+        <div className="mt-3" data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
         {MACHINES.embedLive && (
           <>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">To use the terminal in this page, sign this browser in: run this and open the link it prints.</p>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">To use the terminal in this page, sign this browser in once: run this and open the link it prints.</p>
             <div className="mt-3" data-cmd={webSignInCmd}><Cmd text={webSignInCmd} /></div>
           </>
         )}
-        <p className="mt-3 text-[14px] leading-relaxed text-muted">Or work over ssh. Make the course machine once, then come back to it any time:</p>
-        <div className="mt-3 space-y-2">
-          <div data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
-          <div data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
-        </div>
         <p className="mt-3 text-[13px] leading-relaxed text-faint">
           {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
-          A guest key gets one machine, and your first connect makes one: to swap it for the course machine, run <code className="font-mono text-[12px] text-muted">ssh -p 2200 m.logicpacks.io ls</code>, then <code className="font-mono text-[12px] text-muted">rm</code> it (or link a free account for up to 3). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
+          A guest key gets one machine: if you already use it for something else, <code className="font-mono text-[12px] text-muted">rm</code> that one or link a free account (3 machines). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
         </p>
       </div>
     </section>

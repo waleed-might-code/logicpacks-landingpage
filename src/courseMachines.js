@@ -9,10 +9,10 @@
 import { FRONT } from './machines';
 
 export const MACHINES = {
-  live: false, // the course tracks may be published (embed + lab checks verified end to end in a real machine)
+  live: true, // the course tracks may be published (embed + lab checks verified end to end in a real machine)
   launcherLive: true, // logicpacks.io/m (machines.techrealm.online): sign in with `ssh -p 2200 m.logicpacks.io web`
   embedLive: true, // machines.techrealm.online/embed, allowed on logicpacks.io pages only (verified by the Machines agent)
-  labChecksLive: false, // public/labs/<id>/check.sh published and passing in a real cyber machine
+  labChecksLive: true, // public/labs/<id>/check.sh published and passing in a real cyber machine
   deployLive: false, // `logicpacks deploy` + `deploy stats` released (lp 1.0.22)
   host: 'm.logicpacks.io',
   launcher: 'https://logicpacks.io/m',
@@ -22,7 +22,7 @@ export const MACHINES = {
 // One machine per image for the course, the same one the embedded terminal opens (learn-<image>), so files carry
 // over between lessons and between the browser and ssh.
 export const machineName = (image) => `learn-${image}`;
-export const newMachineCmd = (image) => `${FRONT} new ${image} --name ${machineName(image)}`;
+export const newMachineCmd = (image) => `ssh -t -p 2200 ${MACHINES.host} new ${image} --name ${machineName(image)}`;
 export const sshCmd = (image) => `ssh -t -p 2200 ${machineName(image)}@${MACHINES.host}`;
 export const webSignInCmd = `${FRONT} web`;
 export const launchUrl = () => MACHINES.launcher;

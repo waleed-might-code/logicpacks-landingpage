@@ -258,7 +258,16 @@ if (stagedPreview) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} (staged track) ${res.status}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
   }
 } else if (!base.includes('localhost')) {
-  for (const path of ['/learn/cyber', '/learn/cyber/sql-injection-dvwa', '/learn/deploy']) {
+  // Track 2 is live (12-05: all 10 labs pass in a real cyber machine); Track 3 waits for lp 1.0.22.
+  for (const [path, needles] of [['/learn/cyber', ['Cybersecurity hands-on.', 'Only test systems you own']], ['/learn/cyber/sql-injection-dvwa.md', ['lab check cyber-04', 'learn-cyber']], ['/labs/cyber-04/check.sh', ['users.csv']]]) {
+    const res = await fetch(base + path);
+    const body = await res.text();
+    const missing = needles.filter((n) => !body.includes(n));
+    const ok = res.ok && !missing.length;
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} (live track) ${res.status}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}`);
+  }
+  for (const path of ['/learn/deploy', '/learn/deploy/deploy-it']) {
     const res = await fetch(base + path);
     const ok = res.status === 404;
     if (!ok) failed++;

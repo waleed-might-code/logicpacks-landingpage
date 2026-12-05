@@ -514,6 +514,8 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
     expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);
     expect(within(line).getByRole('link', { name: 'Expect outages' })).toHaveAttribute('href', '/machines/terms');
+  });
+});
 
 describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on machines you own)', () => {
   it('tracks 2 and 3 stay off production until Machines are live; previews show them', async () => {
@@ -528,6 +530,9 @@ describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on m
     expect(resolveLearn('/learn/cyber', true).track.id).toBe('cyber');
     expect(resolveLearn('/learn/cyber/sql-injection-dvwa', true).lesson.slug).toBe('sql-injection-dvwa');
     expect(resolveLearn('/learn/skills', false).lesson.slug).toBe('skills');
+    // 12-05: Track 2 live (all labs pass in a real cyber machine); Track 3 waits for logicpacks deploy (lp 1.0.22).
+    expect(visibleTracks(false).map((t) => t.id)).toEqual(MACHINES.deployLive ? ['agents', 'cyber', 'deploy'] : ['agents', 'cyber']);
+    if (!MACHINES.deployLive) expect(resolveLearn('/learn/deploy', false)).toBeNull();
   });
 
   it('every cyber lab has a goal, why, steps, a cyber machine, a lab id and a Roman Urdu line; modules cover all lessons once', async () => {
@@ -553,7 +558,7 @@ describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on m
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SQL injection on DVWA');
     expect(screen.getByTestId('ethics')).toHaveTextContent('Only test systems you own or have written permission to test');
     expect(screen.getByTestId('machine')).toHaveTextContent('learn-cyber');
-    expect(screen.getByTestId('machine')).toHaveTextContent('ssh -p 2200 m.logicpacks.io new cyber --name learn-cyber');
+    expect(screen.getByTestId('machine')).toHaveTextContent('ssh -t -p 2200 m.logicpacks.io new cyber --name learn-cyber');
     expect(screen.getByTestId('check-work')).toBeInTheDocument();
     expect(screen.getByTestId('try-it')).toHaveTextContent('sqlmap');
     fireEvent.click(screen.getByTestId('complete'));
