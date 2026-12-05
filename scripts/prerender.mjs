@@ -20,6 +20,8 @@ try {
   const { PAGES, DESCRIPTION, mdFooter } = agent;
 
   const shell = readFileSync('dist/index.html', 'utf8');
+  // Routes drawn only in Pixelify/Geist (no Fraunces anywhere on the page): no Fraunces preload.
+  const NO_SERIF = new Set(['/templates']);
   // The public catalogue count for the home brief, read live from the registry at build time (null if unreachable).
   let catalogue = null;
   try {
@@ -164,7 +166,9 @@ try {
       .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
       .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${social}" />`)
       .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ldFor(path));
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ldFor(path))
+      // Pixel-theme pages never use Fraunces: its 68 KB preload only competes with the CSS for first paint.
+      .replace(NO_SERIF.has(path) ? /\s*<link rel="preload" href="\/fonts\/fraunces-opsz\.woff2"[^>]*>/ : /$^/, '');
   }
 
   const about = `${agent.aboutMarkdown()}${mdFooter(`${SITE_URL}/about.md`)}`;
