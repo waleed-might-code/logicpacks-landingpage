@@ -2,7 +2,7 @@ import Email from './Email';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
-import { COMPANY, LINKS, OPEN_SOURCE } from '../site';
+import { COMPANY, LINKS } from '../site';
 
 // Shared chrome for the research-lab pages (/, /spaces, /docs): header, footer and
 // small pieces (labels, status chips, copy blocks) in the same type and greys.
@@ -58,10 +58,9 @@ export function Cmd({ text, prompt = '$' }) {
 }
 
 const NAV = [
-  ['/thesis', 'Thesis'],
-  ['/protocol', 'Protocol'],
+  ['/packs', 'Packs'],
   ['/learn', 'Learn more'],
-  ['/spaces', 'Spaces'],
+  ['/protocol', 'Protocol'],
   ['/docs', 'Docs'],
 ];
 
@@ -86,14 +85,15 @@ export default function LabShell({ children, bare = false }) {
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>
       <footer className={bare ? '' : 'border-t border-line'}>
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
-          <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Outcomes over outputs.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
+          <p><span style={serif} className="mr-3 text-[15px] italic text-muted">Share a codebase, not a mess.</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
+            <Link to="/thesis" className="hover:text-ink">Thesis</Link>
+            <Link to="/spaces" className="hover:text-ink">Spaces</Link>
             <a href="https://pypi.org/project/logicpacks/" className="hidden hover:text-ink sm:inline">PyPI</a>
             <a href="https://github.com/Tech-Realm/pack-protocol" className="hidden hover:text-ink sm:inline">Pack Protocol</a>
             <a href="/llms.txt" className="hover:text-ink">llms.txt</a>
             <Link to="/overview" className="hidden hover:text-ink sm:inline">Workspace app</Link>
-            <a href={OPEN_SOURCE.repo} className="hidden hover:text-ink sm:inline">Open source</a>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
             <Email address="hello@logicpacks.io" className="hover:text-ink" />

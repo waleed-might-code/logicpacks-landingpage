@@ -10,7 +10,9 @@ const TWINS = {
   '/docs': '/docs.md',
   '/docs/setup': '/setup.md',
   '/docs/spaces': '/spaces.md',
-  '/docs/packs': '/packs.md',
+  '/docs/packs': '/pack-format.md',
+  '/packs': '/packs.md',
+  '/flood': '/flood.md',
   '/docs/keys': '/keys.md',
   '/docs/sharing': '/sharing.md',
   '/docs/mcp': '/mcp.md',
@@ -88,9 +90,29 @@ export async function onRequest({ request, next, env }) {
   if (/\.(md|txt|json|ya?ml)$/i.test(home.pathname)) {
     if (/^\/(index\.md|llms-full\.txt)$/.test(home.pathname)) return withLiveCount(await next());
     const res = await next();
+    // Pack twins (/packs/<space>/<pack>.md) are not listed one by one in _headers: label them here.
+    if (res.status === 200 && home.pathname.startsWith('/packs/') && home.pathname.endsWith('.md') && !(res.headers.get('Content-Type') || '').includes('text/html')) {
+      const h = new Headers(res.headers);
+      h.set('Content-Type', 'text/markdown; charset=utf-8');
+      h.set('Access-Control-Allow-Origin', '*');
+      return new Response(res.body, { status: 200, headers: h });
+    }
     if (res.status === 200 && (res.headers.get('Content-Type') || '').includes('text/html'))
       return new Response(`Not found: ${home.pathname}\nIndex of agent docs: https://logicpacks.io/llms.txt\n`, { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
     return res;
+  }
+  // /packs/<space>/<pack>: prerendered per pack; one published after the last build gets the client-side shell.
+  const pk = home.pathname.replace(/\/+$/, '').match(/^\/packs\/([a-z0-9][a-z0-9._-]*)\/([a-z0-9][a-z0-9._-]*)$/i);
+  if (pk && request.method === 'GET') {
+    if (accept.includes('text/markdown')) {
+      const md = await env.ASSETS.fetch(new URL(`${pk[0]}.md`, home));
+      if (md.ok && !(md.headers.get('Content-Type') || '').includes('text/html'))
+        return new Response(md.body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=300', Vary: 'Accept' } });
+    }
+    const res = await next();
+    if (res.status !== 404) return res;
+    const shell = await env.ASSETS.fetch(new URL('/packs/_pack', home));
+    return new Response(shell.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' } });
   }
   if (request.method !== 'GET' || !accept.includes('text/markdown')) return next();
   const url = new URL(request.url);

@@ -20,6 +20,8 @@ import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
 import Status from './pages/Status';
 import Changelog from './pages/Changelog';
+import { PackPage, PacksIndex } from './pages/Packs';
+import { HERO } from './handover';
 
 // Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
 const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/about', '/releases', '/whats-new']);
@@ -27,7 +29,8 @@ import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
 const TITLES = {
-  '/': 'LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents',
+  '/': `LogicPacks: ${HERO.tagline.replace(/\.$/, '').toLowerCase()}`,
+  '/packs': 'Packs · LogicPacks',
   '/learn': 'How LogicPacks works',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
@@ -52,7 +55,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -64,6 +67,8 @@ export default function App() {
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
   if (pathname === '/') return <Lab />;
+  if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
+  if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;
   if (pathname === '/learn') return <Learn />;
   if (pathname === '/protocol') return <Protocol />;
   if (pathname === '/pricing') return <PricingLab />;

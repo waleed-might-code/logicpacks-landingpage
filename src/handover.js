@@ -1,0 +1,193 @@
+// The handover thesis (Waleed, 2026-12-05): packs are guardrails for agentic programming.
+// Every line on the home page, its markdown twin, llms.txt, about.md and why.md reads from here.
+
+// Hero, decided by Waleed via the coordinator (2026-12-05). He may still swap it: change it here only.
+export const HERO = {
+  headline: "Your agent can explain your code. It can't hand over the keys.",
+  subline: 'LogicPacks gives the next dev\u2019s agent keys it can use but never see, access you can revoke, and guardrails every agent follows.',
+  // Was the headline until the 2026-12-05 afternoon; now a section heading and the <title> suffix.
+  tagline: 'Sane handovers for agents and humans.',
+  // Eyebrow directly above the headline (Waleed 2026-12-05).
+  kicker: 'Works on my machine. Now it works on theirs.',
+  // Headline and subline 'above' or 'below' the prompt bar (Waleed: headline, subline, then the bar directly below).
+  layout: 'above',
+  // Options tested before the decision (kept for the record, not shown).
+  considered: [
+    'Sane handovers for agents and humans.',
+    "Handing over your slop? Don't let the next agent wreck it.",
+    'Packs are guardrails for agentic programming.',
+  ],
+};
+
+// "Why not just ask your agent?" (Waleed's wording, 2026-12-05). `status`: live | beta | coming, set from what was
+// verified on lp 1.0.15/MCP with test accounts. 2026-12-05 result: keys row live (use-only placeholders, --ttl 1d,
+// --hosts allow list, revoke); revoke-everything, usage logs, env/log/schema transfer and commit refresh not built; any-agent
+// loading works (MCP + built-in skill) but guardrail enforcement beyond first-run consent and read-only roles does not, so Beta (Cherry note logicpacks-landing-v2.md, 2026-12-05). Only live rows are claimed as working.
+export const WHY_NOT = {
+  title: 'Why not just ask your agent?',
+  rows: [
+    { k: 'Keys', text: 'Your agent can only paste raw keys into a file or chat, and the dev keeps them forever. A pack gives each dev their own key through your overlay: the real key never leaves your machine, with endpoint rules, a call log, and revoke.', status: 'live', note: 'Endpoint rules and the call log: Coming' },
+    { k: 'Taking access back', text: "An agent can't un-share anything. With a pack, one revoke stops every key, server login and private file.", status: 'coming' },
+    { k: 'Seeing what happened', text: "A pack logs which keys the dev's agent used, when, and for what.", status: 'coming' },
+    { k: 'Any agent, same rules', text: 'The dev may use Cursor or Codex starting cold. A pack loads the same way into any agent, and the "don\u2019t touch the payment flow" lines arrive as guardrails, not a doc it may skim.', status: 'beta' },
+    { k: "What's not in the repo", text: 'Env files, private scripts, logs and DB schema move with access control instead of a zip in a chat.', status: 'coming' },
+    { k: 'Stays current', text: 'A handover doc goes stale; a pack is tied to the commit and refreshes.', status: 'coming' },
+  ],
+  honest: 'No secrets and no access to share? A doc from your agent is enough.',
+};
+
+export const CLOSING = "It's AI slop. But it works. Keep it that way.";
+// Leads the social (OG/Twitter) description of the home page.
+export const SOCIAL_LINE = "Your slop works. Don't let the next agent break it.";
+
+// The pack definition, word for word everywhere on the site.
+export const PACK_DEF =
+  'A pack is everything the next agent or developer needs to take over a codebase safely: the core logic and purpose, use-only keys, environments, logs, and design/deploy/CI-CD/security playbooks.';
+
+// Kept as a secondary line (About, For AI assistants), not in the hero.
+export const SECONDARY_LINE = 'The shareable domain knowledge layer for AI agents.';
+
+export const PROBLEM = {
+  title: 'Nobody reads the code anymore.',
+  points: [
+    ['AI writes code faster than anyone reads it', 'As models get better, fewer people understand what their own code does. Soon nobody will.'],
+    ['AGENTS.md is not a handover', 'A rules file does not carry a large codebase. The next agent still has to read everything and guess.'],
+    ['A handover needs more than code', 'Keys, environments, logs and the core logic and purpose of the app, plus the design, deploy, CI/CD and security playbooks.'],
+    ['Without them, the next agent goes off the rails', 'It fills the gaps with guesses. The same handover gives different results every time.'],
+    ['Today this runs on trust between people', 'Handing over a codebase works when you know and trust the developer on the other side. That does not scale to agents.'],
+  ],
+};
+
+export const BELIEF = {
+  title: 'Most code will be open source.',
+  text: 'We believe most code should be open source in the AI age, and what is not will be soon. The hard part is no longer access to the code. It is handing it over with the access gates, the keys and the purpose intact, so the next agent keeps it consistent with the product.',
+};
+
+export const FLOOD_INTRO = {
+  title: 'Maintainers are already closing the door.',
+  text: 'Projects are flooded with AI-written pull requests, issues and bug reports from agents that never understood the code. Here is what maintainers have said in public.',
+};
+
+// Digest tools vs a pack. Both tools were opened and tried on 2026-12-05 (GitIngest home page and a repo digest;
+// GitReverse home page and the prompt it returns for octocat/Hello-World). `own` is quoted from each home page.
+export const DIGEST = {
+  line: 'A digest tells an agent what the code is. A pack also gives it the keys, the rules and the purpose to work on it safely.',
+  checked: '2026-12-05',
+  rows: [
+    { name: 'GitIngest', url: 'https://gitingest.com', swap: 'github.com → gitingest.com', own: 'Turn any Git repository into a simple text digest of its codebase.', gives: 'One text digest of the repository' },
+    { name: 'GitReverse', url: 'https://gitreverse.com', swap: 'github.com → gitreverse.com', own: 'Reverse engineer any codebase or website into a prompt.', gives: 'A prompt that describes how to rebuild it' },
+    { name: 'LogicPacks pack', url: null, swap: 'github.com → logicpacks.io/github.com', own: null, gives: 'A digest and the purpose, plus keys (enter, mock or hand over), private files, environments, playbooks, access control and an install line' },
+  ],
+};
+
+// The converter (logicpacks.io/github.com/<owner>/<repo>) is being built by another agent. Flip `live` only after
+// the coordinator says it is live and it has been checked from the site; until then nothing links to it.
+export const CONVERTER = { live: false, label: 'Beta', soon: 'Coming this week', docs: '/docs/packs' };
+
+export const HOW = [
+  ['Swap the URL', 'Change github.com to logicpacks.io/github.com in any repository link.', 'logicpacks.io/github.com/<owner>/<repo>'],
+  ['Keys and dependencies are found', 'The converter reads the code and lists the keys, environments and dependencies it needs.', null],
+  ['Decide on each key', 'Enter it, mock it, or hand it over to your agent with a signing link. Keys stay use-only.', null],
+  ['Publish or share', 'Make the pack public, or share it privately with a pack code.', null],
+  ['Add it to your repo', 'The pack lives next to the code, so the next agent or developer starts from it.', null],
+];
+
+// What already works today (lp 1.0.x, verified on the site's own URLs: see src/release.js REAL_LIVE).
+export const TODAY = [
+  ['Keys stay yours', 'Agents get placeholders. A local proxy swaps in the real value only for the hosts you allow.'],
+  ['Share by @handle', 'Give a teammate a pack or a key for a day. Revoke it at once.'],
+  ['Your yes before a first run', 'A pack someone else wrote asks you first, enforced by lp, not by the agent.'],
+  ['Works with your agent', 'Claude Code, Codex and OpenCode today; Cursor and Gemini CLI supported; Claude.ai and ChatGPT through the connector (Beta).'],
+];
+
+// "Works with": agentic IDEs and CLIs. Each product page was opened on 2026-12-05 and the name is spelled as its site
+// spells it. `mark` = simple-icons slug (CC0, v16.39.0) in src/components/BrandIcons.jsx; no mark = wordmark.
+// `tested` = connected end to end by us; `supported` = config verified, no full model run (src/release.js MCP_CLIENTS) (lp mcp install / the remote connector); the rest reach LogicPacks through MCP
+// or the logicpacks CLI in their terminal. Left out on purpose: Roo Code (its site is now Roomote), Continue (acquired
+// by Cursor), Windsurf (its site is now Devin Desktop).
+export const WORKS_WITH = [
+  { name: 'Claude Code', mark: 'claudecode', tested: true, url: 'https://www.anthropic.com/claude-code' },
+  { name: 'Codex', tested: true, url: 'https://openai.com/codex/' },
+  { name: 'OpenCode', mark: 'opencode', tested: true, url: 'https://opencode.ai' },
+  { name: 'Cursor', mark: 'cursor', supported: true, url: 'https://cursor.com' },
+  { name: 'Gemini CLI', mark: 'googlegemini', supported: true, url: 'https://github.com/google-gemini/gemini-cli' },
+  { name: 'GitHub Copilot', mark: 'githubcopilot', url: 'https://github.com/features/copilot' },
+  { name: 'Devin Desktop', url: 'https://windsurf.com' },
+  { name: 'Cline', mark: 'cline', url: 'https://cline.bot' },
+  { name: 'Kilo', url: 'https://kilocode.ai' },
+  { name: 'Zed', mark: 'zedindustries', url: 'https://zed.dev' },
+  { name: 'JetBrains Junie', mark: 'jetbrains', url: 'https://www.jetbrains.com/junie/' },
+  { name: 'Amp', url: 'https://ampcode.com' },
+  { name: 'Kiro', url: 'https://kiro.dev' },
+  { name: 'goose', url: 'https://goose-docs.ai' },
+  { name: 'Aider', url: 'https://aider.chat' },
+  { name: 'Warp', mark: 'warp', url: 'https://www.warp.dev' },
+  { name: 'TRAE', mark: 'trae', url: 'https://www.trae.ai' },
+  { name: 'Augment Code', url: 'https://www.augmentcode.com' },
+  { name: 'Factory', url: 'https://factory.ai' },
+  { name: 'Crush', url: 'https://github.com/charmbracelet/crush' },
+  { name: 'Qwen Code', mark: 'qwen', url: 'https://github.com/QwenLM/qwen-code' },
+  { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands' },
+  { name: 'Claude.ai', mark: 'claude', beta: true, url: 'https://claude.ai' },
+  { name: 'ChatGPT', beta: true, url: 'https://chatgpt.com' },
+];
+
+// The hero prompt bar (Waleed, 2026-12-05): "Use logicpacks.io to …" with the ending typed in, one at a time.
+// `works` must be true only for flows verified end to end through lp/MCP with test accounts (see the Cherry note
+// logicpacks-landing-v2.md, 2026-12-05). Unverified ones stay out of the bar.
+export const PROMPT_LEAD = 'Use logicpacks.io to';
+export const PROMPT_EXAMPLES = [
+  { text: 'share this codebase with @haroon', works: false },
+  { text: 'give Haroon access to the WhatsApp integration', works: true }, // 2026-12-05 test handles: share pack + key --ttl 1d, use over tunnel, revoke
+  { text: 'mock the API keys so the new dev can run it', works: false },
+  { text: 'hand this repo over with keys, logs and playbooks', works: false },
+  { text: "make sure Sara doesn't mess up the forms", works: false },
+  { text: 'make sure no agentic slop touches the payment flow', works: false },
+  { text: 'show who used my packs this week', works: false },
+  // Landing-page lines Waleed asked to show now (2026-12-05, via the coordinator), whether or not the converter agent has
+  // reported them live yet: `direction: true` shows them; `works` still records verification.
+  { text: 'generate temporary keys for the new dev', works: false, direction: true },
+  { text: 'generate keys with access to only the orders API', works: false, direction: true },
+  { text: 'give Haroon access to the VPS for a day', works: false, direction: true },
+  { text: 'expose the sandbox for Haroon', works: false, direction: true },
+];
+// The lines the bar rotates through: verified flows, plus the lines Waleed asked for directly.
+export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works || e.direction).map((e) => e.text);
+export const promptFor = (text) => `${PROMPT_LEAD} ${text}. Read https://logicpacks.io/setup.md first.`;
+
+// Open protocol (Waleed 2026-12-05). Checked 2026-12-05: github.com/Tech-Realm/pack-protocol is public, Apache-2.0
+// (PROTOCOL.md 1.0, JSON Schemas, openapi.json for the registry API, conformance suite, reference reader). The lp CLI,
+// keyd and the registry server live in a private repo and ship on PyPI as "Proprietary, free to use": not open source yet.
+// Flip `cliOpen` only when that repo is public with a licence. Name no third party as a future adopter.
+export const OPEN = {
+  title: 'Open source. Open protocol. We hope every agent speaks it one day.',
+  protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
+  cliOpen: false,
+  text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The logicpacks CLI and keyd are free to use; their source is not public yet.',
+  cards: [
+    { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
+    { title: 'Host your own', text: 'Run a registry of your own: implement the registry API in openapi.json and check it with the conformance suite.', href: 'https://github.com/Tech-Realm/pack-protocol#readme', cta: 'Registry API and conformance' },
+    { title: 'Build it into your agent', text: 'Read packs natively in your agent or IDE. The spec is short, and implementations are welcome.', href: 'https://github.com/Tech-Realm/pack-protocol/blob/main/PROTOCOL.md', cta: 'Read the spec' },
+  ],
+};
+
+// Keys (Waleed 2026-12-05): not a secret manager. keyd overlays the provider's API on the owner's machine; the real key
+// never leaves. Checked against lp/keyd.py at core efad560 (2026-12-05):
+//   live: a per-dev key (placeholder + signed grant per @handle), allowed hosts, per-pack limits, rate limit per minute,
+//         expiry (--ttl), instant revoke, the real value only ever on the owner's machine.
+//   not built: per-endpoint allow/deny (path/method), blocking specific queries, a per-dev call log you can view
+//         (keyd writes local host-level log lines only), rules managed by asking your agent.
+export const KEYS = {
+  title: 'Not a secret manager. A key you control down to every endpoint.',
+  sub: 'Give each developer their own key to Stripe, OpenAI or any API. Allow or block specific calls and see everything their agent does, just by asking your agent.',
+  live: 'Live today: a key per developer that their agent can use but never see, limited to the hosts you allow, with a rate limit, an expiry and instant revoke. The real key never leaves your machine.',
+  coming: 'Coming: endpoint rules, blocking specific queries, the per-developer call log and managing all of it by asking your agent.',
+  flow: ["Dev's agent", 'LogicPacks key', 'Your overlay', 'Stripe'],
+  overlay: ['rules', 'log'],
+  chips: [['refunds', 'blocked'], ['charges', 'read only']],
+  asks: [
+    { text: 'block refunds for Haroon', status: 'coming' },
+    { text: 'let the new dev read orders only', status: 'coming' },
+    { text: "show what Sara's agent called today", status: 'coming' },
+  ],
+};

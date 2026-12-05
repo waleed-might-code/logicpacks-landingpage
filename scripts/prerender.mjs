@@ -55,14 +55,15 @@ try {
     if (!body.includes('Al Jash Trading')) throw new Error(`${page.path} rendered without the operator`);
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
     const canonical = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
-    const title = page.path === '/' ? 'LogicPacks (logicpacks.io): the shareable domain knowledge layer for AI agents' : `${page.title} · LogicPacks`;
-    const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path });
+    const title = page.path === '/' ? agent.HOME_TITLE : `${page.title} · LogicPacks`;
+    const html = pageHtml(body, { canonical, title, md: page.md, mdTitle: page.title, description: page.description, og: page.og, noindex: page.noindex, path: page.path, social: page.social });
     writeFileSync(`dist/${file}`, html);
 
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
     let mdBody = toMd(main).replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     // The homepage twin carries the facts right after its H1; the workspace pages carry the workspace brief.
     if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown(catalogue)}`);
+    if (page.path === '/packs') mdBody = agent.packsMarkdown();
     const md = `${mdBody}${mdFooter(canonical)}`.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     writeFileSync(`dist${page.md}`, md);
     twins.push([page, md]);
@@ -75,19 +76,40 @@ try {
   for (const d of docs.DOCS) {
     const canonical = `${SITE_URL}/docs/${d.slug}`;
     const body = render(`/docs/${d.slug}`);
-    writeFileSync(`dist/docs/${d.slug}.html`, pageHtml(body, { canonical, title: `${d.title} · LogicPacks docs`, md: `/${d.slug}.md`, mdTitle: d.title, description: d.summary.replace(/"/g, '&quot;'), og: 'docs', path: `/docs/${d.slug}` }));
-    const md = `${docs.docMarkdown(d.slug).trim()}\n${mdFooter(`${SITE_URL}/${d.slug}.md`)}`;
-    writeFileSync(`dist/${d.slug}.md`, md);
+    writeFileSync(`dist/docs/${d.slug}.html`, pageHtml(body, { canonical, title: `${d.title} · LogicPacks docs`, md: `/${docs.docFile(d.slug)}.md`, mdTitle: d.title, description: d.summary.replace(/"/g, '&quot;'), og: 'docs', path: `/docs/${d.slug}` }));
+    const mdName = docs.docFile(d.slug);
+    const md = `${docs.docMarkdown(d.slug).trim()}\n${mdFooter(`${SITE_URL}/${mdName}.md`)}`;
+    writeFileSync(`dist/${mdName}.md`, md);
     docTwins.push([d, md]);
     console.log(`doc ${d.slug}: /${d.slug}.md (${md.length} B) + /docs/${d.slug}`);
   }
   copyFileSync('content/spaces.json', 'dist/spaces.json');
+
+  // /packs/<space>/<pack>: one prerendered page and markdown twin per public pack; /packs.json; /flood.md.
+  const packsMod = await vite.ssrLoadModule('/src/packsData.js');
+  const FULLDATA = JSON.parse(readFileSync('content/packs-full.json', 'utf8'));
+  for (const p of FULLDATA.packs) packsMod.FULL[p.id] = { spec: p.spec, files: p.files };
+  const PACKS = { ...packsMod.PACKS, packs: packsMod.PACKS.packs.map((p) => ({ ...p, ...packsMod.FULL[p.id] })) };
+  for (const p of PACKS.packs) {
+    const dir = `dist/packs/${p.space}`;
+    mkdirSync(dir, { recursive: true });
+    const canonical = `${SITE_URL}/packs/${p.id}`;
+    writeFileSync(`${dir}/${p.name}.html`, pageHtml(render(`/packs/${p.id}`), { canonical, title: `${p.name} · LogicPacks packs`, md: `/packs/${p.id}.md`, mdTitle: p.name, description: p.summary, og: 'packs', path: `/packs/${p.id}` }));
+    writeFileSync(`${dir}/${p.name}.md`, `${agent.packMarkdown(p)}${mdFooter(canonical)}`);
+    writeFileSync(`${dir}/${p.name}.json`, JSON.stringify({ id: p.id, spec: p.spec, files: p.files }));
+  }
+  // Packs published after this build (e.g. by the GitHub converter): functions/_middleware.js serves this shell.
+  writeFileSync('dist/packs/_pack.html', pageHtml(render('/packs/_'), { canonical: `${SITE_URL}/packs`, title: 'Pack · LogicPacks', md: '/packs.md', mdTitle: 'Packs', description: 'A LogicPacks pack.', og: 'spaces', noindex: true, path: '/packs' }));
+  writeFileSync('dist/packs.json', JSON.stringify({ ...PACKS, packs: PACKS.packs.map((p) => ({ ...p, install: `logicpacks pack use ${p.id}`, mcp: `get_pack ${p.id}`, url: `${SITE_URL}/packs/${p.id}` })) }));
+  writeFileSync('dist/flood.md', `${agent.floodMarkdown()}${mdFooter(`${SITE_URL}/flood.md`)}`);
+  console.log(`packs: ${PACKS.packs.length} pages + twins, packs.json, flood.md`);
   writeFileSync('dist/workspace-safety.md', `${agent.workspaceSafetyMarkdown()}${mdFooter(`${SITE_URL}/workspace-safety.md`)}`);
 
-  function pageHtml(body, { canonical, title, md, mdTitle, description, og = 'home', noindex = false, path = '/' }) {
+  function pageHtml(body, { canonical, title, md, mdTitle, description, og = 'home', noindex = false, path = '/', social }) {
     description = String(description).replace(/"/g, '&quot;');
+    social = String(social ?? description).replace(/"/g, '&quot;');
     const ogImage = `${SITE_URL}/og/${og}.png`;
-    const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. The shareable domain knowledge layer for AI agents.`;
+    const ogAlt = `LogicPacks: ${title.replace(/ · LogicPacks.*$/, '')}. ${agent.HOME_TITLE}.`;
     return shell
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
       .replace(/<!--email_off-->|<!--\/email_off-->/g, '')
@@ -100,9 +122,9 @@ try {
       .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />\n  <link rel="alternate" type="text/markdown" href="${SITE_URL}${md}" title="${mdTitle} (markdown)" />`)
       .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`)
       .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
-      .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
+      .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${social}" />`)
       .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
-      .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${social}" />`)
       .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ldFor(path));
   }
@@ -130,6 +152,8 @@ try {
     agent.llmsTxt(),
     about,
     why,
+    agent.floodMarkdown(),
+    agent.packsMarkdown(),
     compare,
     safety,
     ...docTwins.map(([d, md]) => `# Agent doc /${d.slug}.md\n\n${md}`),
@@ -145,7 +169,8 @@ try {
       `  <url>\n    <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}${p.md}" />\n  </url>`,
     ]),
     ...docs.DOCS.map((d) => `  <url>\n    <loc>${SITE_URL}/docs/${d.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/${d.slug}.md" />\n  </url>`),
-    ...['/about.md', '/why.md', '/compare.md', '/safety.md', '/llms.txt', '/llms-full.txt', '/AGENTS.md', '/spaces.json', ...docs.DOCS.map((d) => `/${d.slug}.md`)].map(
+    ...PACKS.packs.map((p) => `  <url>\n    <loc>${SITE_URL}/packs/${p.id}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/packs/${p.id}.md" />\n  </url>`),
+    ...['/about.md', '/why.md', '/compare.md', '/safety.md', '/flood.md', '/packs.json', '/llms.txt', '/llms-full.txt', '/AGENTS.md', '/spaces.json', ...docs.DOCS.map((d) => `/${docs.docFile(d.slug)}.md`)].map(
       (u) => `  <url>\n    <loc>${SITE_URL}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
     ),
   ];
@@ -154,7 +179,7 @@ try {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
   );
 
-  const mdFiles = ['/about.md', '/AGENTS.md', '/why.md', '/compare.md', '/safety.md', '/workspace-safety.md', ...docs.DOCS.map((d) => `/${d.slug}.md`), ...PAGES.map((p) => p.md)];
+  const mdFiles = ['/about.md', '/AGENTS.md', '/why.md', '/compare.md', '/safety.md', '/flood.md', '/workspace-safety.md', ...docs.DOCS.map((d) => `/${docs.docFile(d.slug)}.md`), ...PAGES.map((p) => p.md)];
   const canonicalOf = (f) => {
     const page = PAGES.find((p) => p.md === f);
     return page ? `${SITE_URL}${page.path === '/' ? '/' : page.path}` : `${SITE_URL}${f}`;

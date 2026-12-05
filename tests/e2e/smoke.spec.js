@@ -114,7 +114,7 @@ test.describe('LogicPacks landing: smoke', () => {
   }
 
   for (const [path, md, phrase] of [
-    ['/', '/index.md', 'The easiest way to hand over your AI project'],
+    ['/', '/index.md', 'Your agent can explain your code.'],
     ['/learn', '/learn.md', 'Give your agent capabilities, not just tools.'],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
@@ -157,7 +157,7 @@ test.describe('LogicPacks landing: smoke', () => {
 
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
-    const top = md.split('\n').slice(0, 26).join('\n');
+    const top = md.split('\n').slice(0, 40).join('\n');
     for (const text of ['## LogicPacks in brief', 'Detail pages', 'TechRealm', 'Al Jash Trading', 'CN-1030597', 'https://logicpacks.io/setup.md', 'lp.sh', 'sk-…243', 'https://logicpacks.io/keys.md', 'https://logicpacks.io/llms-full.txt']) {
       expect(top).toContain(text);
     }
@@ -180,11 +180,10 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The shareable domain knowledge layer for AI');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText("Your agent can explain your code.");
     await page.goto('/learn');
     await expect(page.locator('#keys')).toBeVisible();
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Spaces' }).click();
-    await expect(page).toHaveURL(/\/spaces$/);
+    await page.goto('/spaces');
     await expect(page.getByRole('heading', { level: 1, name: 'Spaces any agent can use.' })).toBeVisible();
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
     await expect(page).toHaveURL(/\/docs$/);
@@ -192,6 +191,42 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Keys' })).toBeVisible();
     await page.goto('/docs/setup');
     await expect(page.getByRole('heading', { level: 1, name: 'LogicPacks setup guide' })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('home: prompt bar types and pauses on hover, copy gives a full prompt, the flood loads X embeds lazily', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    const bar = page.getByTestId('prompt-bar');
+    await expect(bar).toContainText('Use logicpacks.io to');
+    await bar.hover();
+    const a = await page.getByTestId('prompt-text').textContent();
+    await page.waitForTimeout(1500);
+    expect(await page.getByTestId('prompt-text').textContent()).toBe(a);
+    await bar.getByRole('button', { name: /Copy this as a prompt/ }).click();
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    expect(clip).toMatch(/^Use logicpacks\.io to .+\. Read https:\/\/logicpacks\.io\/setup\.md first\.$/);
+    expect(await page.locator('script[src*="platform.twitter.com"]').count()).toBe(0);
+    await page.locator('#flood').scrollIntoViewIfNeeded();
+    await expect(page.locator('script[src*="platform.twitter.com"]')).toHaveCount(1);
+  });
+
+  test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto('/packs');
+    const n = await page.getByTestId('pack-row').count();
+    expect(n).toBeGreaterThan(200);
+    await page.getByRole('searchbox', { name: 'Search packs' }).fill('blender');
+    expect(await page.getByTestId('pack-row').count()).toBeLessThan(n);
+    await page.getByRole('tab', { name: /Trending/ }).click();
+    await expect(page.getByRole('tab', { name: /Trending/ })).toHaveAttribute('aria-selected', 'true');
+    await page.getByTestId('pack-row').first().getByRole('button').click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^logicpacks pack use \S+\/\S+$/);
+    await page.getByTestId('pack-row').first().getByRole('link').first().click();
+    await expect(page.getByTestId('pack-page')).toContainText('Playbooks included');
+    await expect(page.getByTestId('pack-spec')).toBeVisible();
     expect(errors).toEqual([]);
   });
 

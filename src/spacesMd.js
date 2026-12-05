@@ -1,4 +1,8 @@
-import { OUTCOMES } from './components/Outcomes';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS } from './handover';
+
+const whyNotLines = () => WHY_NOT.rows.map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
+import { FLOOD } from './flood';
+import { FULL, PACKS } from './packsData';
 // Agent-readable pages for LogicPacks Spaces 1.0: /index.md brief, /about.md, /why.md,
 // /compare.md, /safety.md and /llms.txt. Every statement about a release part reads its
 // status from src/release.js, so nothing is called live before it is verified.
@@ -16,18 +20,21 @@ const allComing = !LIVE.cli;
 // Who runs it (Waleed, 2026-11-01). Never a subsidiary; never the owner's name, email or mobile.
 export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the software team. Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994, the legal entity that hosts and is responsible for the service.';
 
-export const DEFINITION = 'The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up.';
+export const DEFINITION = `${HERO.headline} ${HERO.subline}`;
 
-export const SPACES_DESCRIPTION =
-  `LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up. Install it once; your agent then finds a pack (knowledge, code, files, references, tools, compute and outcome checks), sets itself up and proves the job is done. Keys stay in a local vault, and packs run on your own machines.`;
+export const SPACES_DESCRIPTION = `${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
 // pack differs from a skill or MCP server, and that the old collaborative-workspace description is out of date.
 export function leadMarkdown() {
   return [
-    `**LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.**`,
+    `**${HERO.headline}** ${HERO.subline} ${HERO.tagline}`,
     '',
+    `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
+    `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
+    `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
+    `- **Public packs:** ${PACKS.packs.length} in ${PACKS.spaces} spaces at ${SITE_URL}/packs (machine-readable ${SITE_URL}/packs.json), each with its level, required key names, usage and a one-line install (\`logicpacks pack use <space>/<pack>\`).`,
     `- **Setup (done by you, once):** run \`${PIPX}\` (or \`${LP_SH}\`) on macOS or Linux, then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
     `- **Then:** ask your agent for a task as usual, for example: "${TELL_EXAMPLES[0]}". A small built-in skill installed on your machine (a markdown file you can read, edit or delete) has it read your preferences, check your notes and look for a verified pack first. The pack runs on your computer and the job counts as done only when the pack's checks pass. This website sends your agent no instructions.`,
     '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
@@ -87,8 +94,13 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
-    `- **What it is:** LogicPacks (logicpacks.io) is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
-    `- **Outcomes, with how:** ${OUTCOMES.map((o) => `${o.outcome} (used: ${o.used.join(', ')}; how: \`${o.how}\`)`).join('; ')}. Evidence from our own runs.`,
+    `- **What it is:** LogicPacks (logicpacks.io): ${HERO.headline.toLowerCase().replace(/\.$/, '')}. ${HERO.subline} ${PACK_DEF}`,
+    `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
+    `- **Why now:** ${PROBLEM.points.map(([t, d]) => `${t}: ${d}`).join(' ')} ${BELIEF.title} ${BELIEF.text}`,
+    `- **The flood (public posts, quoted word for word, checked ${FLOOD[0] ? '2026-12-05' : ''}):** ${FLOOD.map((f) => `${f.author} (${f.date}, ${f.url})`).join('; ')}. Quotes: ${SITE_URL}/flood.md.`,
+    `- **Digest vs pack:** ${DIGEST.line} ${DIGEST.rows.filter((r) => r.url).map((r) => `${r.name} (${r.url}, ${r.swap}): "${r.own}"`).join('; ')} (checked ${DIGEST.checked}).`,
+    `- **From a GitHub link to a pack (${CONVERTER.live ? CONVERTER.label : `${CONVERTER.label}, not live yet: ${CONVERTER.soon.toLowerCase()}`}):** ${HOW.map(([t, d]) => `${t}: ${d}`).join(' ')}`,
+    `- **Public packs:** ${PACKS.packs.length} in ${PACKS.spaces} spaces: ${SITE_URL}/packs (JSON ${SITE_URL}/packs.json, markdown ${SITE_URL}/packs.md). Levels as the registry reports them (L1 executed, L2 checks passed 3 of 3 runs); usage is the registry's count of unique people per pack per day.`,
     '- **Use cases:** share a working AI project with a friend so their agent can use it (keys stay in your vault, never seen); share an approach that works for you, as a note or skill, straight from Claude Code or any MCP agent.',
     `- **What it does for you:** you install it once (${PIPX}, the Mac app, or the Claude.ai/ChatGPT connector). After that your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. The pack runs on your own computer and the job counts as done only when the checks pass. Free, no sign-up.`,
     `- **Packs:** your agent uses verified packs from public spaces or your own private ones.${catalogue != null ? ` Public catalogue: ${catalogue >= 1000 ? '1,000+' : catalogue.toLocaleString('en-US')} verified packs (live count: https://api.logicpacks.io/v1/stats).` : ''}`,
@@ -97,19 +109,21 @@ export function homeFactsMarkdown(catalogue = null) {
     '- **How a pack becomes public:** a space is listed publicly only after a secret scan and lint. Each pack shows only the level its automated checks earned (L1 or L2 today), with evidence; no pack is called human-checked without an L3 approval. L2 means its checks passed 3 runs in a row; L3 means a person who did not write it approved it with a passkey (agent reviews are refused).',
     '- **What leaves your machine:** your @handle and public key, metadata for spaces and packs you push, and masked key hints (like `sk-…243`). Never key values. Your notes and preferences stay local unless you sync or share them. The CLI sends no telemetry: it calls the registry only for commands that need it, and checks for a new version at most once a day (`LP_NO_UPDATE_CHECK=1` turns that off). The registry logs method, path, status and time per request.',
     `- **What you get:** ${parts(true)}. Open protocol: Pack Protocol 1.0, Apache-2.0, with a conformance suite (https://github.com/Tech-Realm/pack-protocol).`,
+    `- **Open protocol:** ${OPEN.text} Use ours, host your own (implement the registry API in openapi.json, check it with the conformance suite), or build it into your agent (${OPEN.protocolRepo}/blob/main/PROTOCOL.md).`,
     `- **Trust and legal:** why trust it ${u('/trust')}; security ${u('/security.md')}; report a problem to ${'security@logicpacks.io'} or privately on GitHub (${u('/.well-known/security.txt')}); terms ${u('/terms')}; privacy ${u('/privacy')}; licence: Pack Protocol is Apache-2.0${LIVE.openSourceCli ? ', and the lp CLI and keyd are open source' : ''}; for non-developers ${u('/for-everyone')}.`,
     `- **Who runs this:** ${OPERATOR_SENTENCE} ${COMPANY.licence}. Contact: hello@logicpacks.io; security: security@logicpacks.io.`,
     `- **Cost:** ${freeCommitment()} No subscription, no platform fee, no credits. We plan to charge only for optional rented compute and enterprise features (private packs, governance) (${u('/pricing.md')}).`,
     `- **Install (you run it once):** macOS/Linux \`${LP_SH}\` (it checks the release's SHA-256; you can read the script first at ${u('/lp.sh')}), or \`${PIPX}\` / \`${UVX}\`.${LIVE.windows ? ` Windows \`${LP_PS1}\`.` : ''} Python 3.9+, no account for public packs.`,
+    `- **Keys are not a secret manager:** ${KEYS.title} ${KEYS.sub} ${KEYS.live} ${KEYS.coming}`,
     `- **Keys (details):** add an API key once with \`logicpacks key add\`; it stays in an encrypted vault on your machine. Agents run commands through \`logicpacks run\`, which gives them a placeholder; a local proxy on 127.0.0.1 swaps in the real value on the way out, only to allowed hosts. The server stores only a masked hint like \`sk-…243\`.`,
     `- **Verified outcomes:** levels ${LEVELS.map(([l, t]) => `${l} ${t.toLowerCase()}`).join(', ')}. L2 means the pack's own checks (written by the pack author, in outcome/checks.yaml) passed on a recorded run. ${VERIFIED_DEFINITION}`,
-    `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
+    `- **Detail pages:** setup guide ${u('/setup.md')}; how it works ${u('/learn.md')}; protocol ${u('/protocol.md')}; thesis ${u('/thesis.md')}; pack format ${u('/pack-format.md')}; public packs ${u('/packs.md')}; keys ${u('/keys.md')}; ledgers ${u('/ledgers.md')}; changelog ${u('/changelog')}; status ${u('/status')}; spaces ${u('/spaces')} (JSON ${u('/spaces.json')}); company facts ${u('/about.md')}; everything in one file ${u('/llms-full.txt')}`,
     '',
   ].join('\n');
 }
 
 export function aboutMarkdown(previewTop = '', forAssistants = '', whoExtra = '') {
-  return `# About LogicPacks: plain facts
+  return `# About LogicPacks: ${HERO.headline}
 
 ${previewTop}${leadMarkdown()}
 Neutral facts about LogicPacks, with links to the source pages. Updated 2026-12-04.
@@ -118,7 +132,9 @@ ${forAssistants}
 
 ## What it is
 
-LogicPacks is the shareable domain knowledge layer for AI agents: share working skills, notes and packs with your team and their agents, free, with no sign-up. Its line: the domain knowledge layer for AI agents; an answer is not an outcome.
+${HERO.headline} ${HERO.subline}
+
+${PACK_DEF} Packs are guardrails for agentic programming. A secondary line we also use: ${SECONDARY_LINE}
 
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after scan and lint), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
@@ -161,31 +177,49 @@ WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.websit
 export function whyMarkdown() {
   return `# Why LogicPacks
 
-${allComing ? `> ${RELEASE_NAME} is ${COMING.toLowerCase()}. The points below describe the release being built; ${u('/about.md')} lists the status of each part.\n\n` : ''}Agents rarely fail for lack of intelligence. They fail on the detail of a domain, and on keys pasted into chats. LogicPacks fixes both. Side by side with other tools: ${u('/compare.md')}.
+${HERO.headline} ${HERO.subline}
 
-## Tested outcomes, not prompts
+${PACK_DEF}
 
-Every pack carries outcome checks (\`outcome/checks.yaml\`). The agent runs \`lp pack check\` and reports done only when they pass. A prompt says what to do; a pack also says how to tell it worked.
+## ${WHY_NOT.title}
 
-## Start from what worked
+${WHY_NOT.rows.map((r) => `- **${r.k}.** ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming: not live yet)'}${r.note ? ` (${r.note})` : ''}`).join('\n')}
 
-A pack keeps the spec (distilled from the conversation where a person explained the job, edge cases included) next to the code that did the work last time. The next agent, on any model, starts there instead of from a blank prompt.
+${WHY_NOT.honest}
 
-## Found by category
+## ${PROBLEM.title}
 
-Spaces are filed by category. An agent told "${TELL_AGENT} build a landing page" runs \`lp spaces search --category web-development\` and finds the approved public space, plus your own private and team spaces.
+${PROBLEM.points.map(([t, d]) => `- **${t}.** ${d}`).join('\n')}
 
-## Keys: add once, nobody sees them
+## ${BELIEF.title}
 
-\`lp key add\` stores a key in an encrypted local vault. \`lp run\` hands the command a placeholder; a proxy on 127.0.0.1 swaps in the value on the way out, only to the hosts you allow. The agent's context, logs and repositories never hold it. Our server stores only a masked hint (\`sk-…243\`). Details: ${u('/keys.md')}.
+${BELIEF.text}
 
-## Share with a team without handing out keys
+## Maintainers are already closing the door
 
-Teammates use your key through your machine (or a team host) over a Cloudflare tunnel, with short-lived signed tickets. \`lp revoke\` cuts one person off at once; \`lp key kill\` deletes the key and every grant. Details: ${u('/sharing.md')}.
+Public posts, quoted word for word (checked 2026-12-05):
 
-## Any agent, plain files
+${FLOOD.map((f) => `- ${f.author}${f.role ? ` (${f.role})` : ''}, ${f.date}: "${f.quote}" ${f.url}`).join('\n')}
 
-Spaces are Git repositories of markdown, YAML and code. Any agent with a shell can use them: no fine-tuning, no plugin per model.
+## A digest is not a handover
+
+${DIGEST.line}
+
+| Tool | URL swap | What the agent gets |
+|---|---|---|
+${DIGEST.rows.map((r) => `| ${r.url ? `[${r.name}](${r.url})` : r.name} | ${r.swap} | ${r.gives}${r.own ? ` (its site: "${r.own}")` : ''} |`).join('\n')}
+
+Checked ${DIGEST.checked}. The LogicPacks converter is ${CONVERTER.live ? `live (${CONVERTER.label})` : `${CONVERTER.label.toLowerCase()} and not live yet`}.
+
+## What works today
+
+- **Keys nobody sees.** \`logicpacks key add\` stores a key in an encrypted local vault. \`logicpacks run\` hands the program a placeholder; a proxy on 127.0.0.1 swaps in the value only for the hosts you allow. Details: ${u('/keys.md')}.
+- **Share by @handle, revoke at once.** Share a pack, a space or a key (\`--ttl 1d\`) with a teammate; their agent uses it, the key value never reaches their machine. Details: ${u('/sharing.md')}.
+- **Your yes before a first run.** A pack someone else wrote asks you first, enforced by lp itself.
+- **Checks that say when it is done.** Every pack carries \`outcome/checks.yaml\`; levels show how far each pack is proven.
+- **Public packs with real usage.** ${u('/packs')}.
+
+Side by side with other tools: ${u('/compare.md')}.
 
 ${workspaceSection()}`;
 }
@@ -211,17 +245,16 @@ LogicPacks works alongside these: a pack's spec can be read by any agent, and a 
 
 ## Keys
 
-| | Where the value lives | Does the running program see the value? | Team use |
-|---|---|---|---|
-| LogicPacks keys | local encrypted vault (OS key store holds the master key) | no: it gets a placeholder; a local proxy swaps it in on the way out to allowed hosts (\`--inject\` mode is the logged exception) | through the owner's machine over a tunnel, signed tickets, instant revoke |
-| \`.env\` files | a file in the project | yes | copy the file |
-| Secret managers with an env-injecting run command (for example 1Password CLI \`op run\`, Doppler \`doppler run\`) | the vendor's vault | yes: the value is put in the program's environment | shared vaults on the vendor's service |
-| Pasting a key into an agent chat | the chat transcript | yes, and so does the model provider | no |
+LogicPacks is not a secret manager. Its keys are an overlay on the provider's API that runs on the owner's machine; the real key never leaves it.
+
+- **Secret managers** store the real key and hand it out to the program or person that needs it.
+- **Provider restricted keys** (where a provider offers them) are coarse, and each provider does it its own way.
+- **LogicPacks** overlays any API: each developer gets their own key, which their agent can use but never see. Today: allowed hosts, per-pack limits, a rate limit, expiry and instant revoke. Coming: per-developer endpoint rules, blocking specific calls, a live call log, and managing all of it by asking your agent.
 
 ## When to pick something else
 
 - You only need one agent to follow house rules in one repository: an AGENTS.md file is enough.
-- Your team already runs a secret manager and the programs are trusted: its run command is simpler than a proxy.
+- Nobody else needs the key and the program is trusted: an environment variable is simpler than an overlay.
 - You need a tool, not knowledge: an MCP server.
 
 ${workspaceSection()}`;
@@ -325,5 +358,59 @@ ${TRUST_LINE}
 ${TRUST.map(trustItem).map((t, i) => `${i + 1}. **${t.title}:** ${t.text}`).join('\n')}
 
 Report a problem: ${SECURITY_CONTACT} (see https://logicpacks.io/.well-known/security.txt).
+`;
+}
+
+// /flood.md: the carousel's sources, word for word.
+export function floodMarkdown() {
+  return `# The flood: maintainers on AI-generated contributions
+
+Public posts from open source maintainers about AI-generated pull requests, issues and bug reports. Each quote is copied word for word from the linked source and was checked on 2026-12-05 (scripts/verify-flood.mjs re-checks them).
+
+| Date | Author | Where | Quote | Source |
+|---|---|---|---|---|
+${FLOOD.map((f) => `| ${f.date} | ${f.author}${f.handle ? ` (${f.handle})` : ''} | ${f.role || f.kind} | "${f.quote.replace(/\|/g, '\\|')}" | ${f.url} |`).join('\n')}
+`;
+}
+
+// /packs.md: every public pack in one table, plus how to install and how usage is counted.
+export function packsMarkdown() {
+  const usage = PACKS.usage;
+  const n = (id) => usage?.packs?.[id]?.total || 0;
+  return `# LogicPacks public packs
+
+${PACK_DEF}
+
+${PACKS.packs.length} public packs in ${PACKS.spaces} spaces (snapshot ${PACKS.generated.slice(0, 10)}; live list ${u('/packs')}, JSON ${u('/packs.json')}, registry ${'https://api.logicpacks.io/v1/packs'}).
+
+- **Install one:** \`logicpacks pack use <space>/<pack>\` (prints the spec, routes and the run command), or the MCP tool call \`get_pack <space>/<pack>\` through the LogicPacks connector.
+- **Level:** as the registry reports it. L1 executed; L2 its checks passed 3 of 3 runs. No public pack is L3 (human-verified) today.
+- **Uses:** ${usage?.rules || 'counted by the registry'}. ${usage?.since ? `Counting since ${usage.since}.` : 'No recorded use yet: every pack shows "new".'}
+
+| Pack | Space / repository | Level | Keys (names) | Uses | What it does |
+|---|---|---|---|---|---|
+${PACKS.packs.map((p) => `| [${p.name}](${u(`/packs/${p.id}`)}) | ${p.repo ? `[${p.repoName}](${p.repo})` : p.space} | ${p.level} | ${(p.env || []).join(', ') || 'none'} | ${n(p.id) || 'new'} | ${String(p.summary).replace(/\|/g, '\\|')} |`).join('\n')}
+`;
+}
+
+// /packs/<space>/<pack>.md: one pack.
+export function packMarkdown(p) {
+  p = { ...p, ...FULL[p.id] };
+  const us = PACKS.usage?.packs?.[p.id];
+  return `# ${p.name}
+
+${p.summary}
+
+- **Space:** ${p.space}${p.repo ? ` (${p.repo}/tree/main/${p.path})` : ''}
+- **Level:** ${p.level} (as the registry reports it)
+- **Keys it needs (names only):** ${(p.env || []).join(', ') || 'none'}
+- **Tools:** ${(p.tools || []).join(', ') || 'none'}
+- **Routes:** ${(p.routes || []).join(', ') || 'none'}; checks: ${p.checks ?? 'n/a'}
+- **Uses:** ${us?.total ? `${us.total} all time, ${us['24h']} in 24h, ${us['7d']} in 7 days` : 'new (no recorded use yet)'}
+- **Install:** \`logicpacks pack use ${p.id}\` or MCP \`get_pack ${p.id}\`
+${p.files ? `- **Files:** ${p.files.join(', ')}\n` : ''}
+## Purpose (spec/SPEC.md)
+
+${p.spec ? p.spec.replace(/^# .*\n+/, '') : p.summary}
 `;
 }

@@ -6,6 +6,9 @@ import { marked } from 'marked';
 import { CONNECT_AGENT, DOCS, LIVE, LP_SH, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
 import { leadMarkdown, trustMarkdown } from './spacesMd';
 
+// The pack format doc is served at /pack-format.md: /packs.md is the public packs directory (2026-12-05).
+export const docFile = (slug) => (slug === 'packs' ? 'pack-format' : slug);
+
 const raw = import.meta.glob('../content/docs/*.md', { query: '?raw', import: 'default', eager: true });
 const file = (name) => raw[`../content/docs/${name}.md`] ?? '';
 
@@ -95,6 +98,7 @@ export function docMarkdown(slug) {
   if (slug === 'setup') md = humanSetup(md);
   if (slug === 'security') md = `${md.trimEnd()}\n\n${trustMarkdown()}`;
   return md
+    .replace(/\]\((?:https:\/\/logicpacks\.io\/)?packs\.md\)/g, '](pack-format.md)')
     .replace('{{STATUS}}', `${lead}${status}`)
     .replace(/\n{3,}/g, '\n\n');
 }

@@ -5,6 +5,9 @@ import App from '../../src/App';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES, TRUST } from '../../src/release';
 import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
+import { CLOSING, OPEN, CONVERTER, HERO, PACK_DEF, PROMPT_EXAMPLES, PROMPT_LEAD, PROMPT_LINES, WHY_NOT, WORKS_WITH } from '../../src/handover';
+import { FLOOD } from '../../src/flood';
+import { PACKS, rank } from '../../src/packsData';
 
 const renderAt = (path) =>
   render(
@@ -13,24 +16,105 @@ const renderAt = (path) =>
     </MemoryRouter>,
   );
 
-describe('Home (Spaces 1.0)', () => {
-  it('is the headline, the second line, one copy box and Learn more; nothing else', () => {
+describe('Home (handover thesis, 2026-12-05)', () => {
+  it('leads with the eyebrow, headline, subline and the prompt bar, then why-not, works-with and every section', () => {
     const { container } = renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: /The shareable domain knowledge layer for AI/ })).toBeInTheDocument();
-    expect(screen.getByTestId('subline')).toHaveTextContent('The easiest way to hand over your AI project to a friend or co-founder.');
-    expect(screen.getByTestId('say')).toHaveTextContent('Give @sara my Stripe key for 1 day');
-    expect(screen.getByTestId('say-cmd')).toHaveTextContent('logicpacks share STRIPE_KEY @sara --ttl 1d');
-    expect(screen.getByTestId('problem')).toHaveTextContent('It still breaks.');
-    expect(screen.getByTestId('fix')).toHaveTextContent('Your keys stay yours.');
-    expect(within(screen.getByTestId('steps')).getAllByRole('listitem').map((l) => l.textContent)).toEqual([expect.stringContaining('Pack it'), expect.stringContaining('Share it'), expect.stringContaining('Their agent runs it')]);
-    expect(screen.getByTestId('outcomes')).toHaveTextContent('logicpacks machine up train-llm');
-    expect(screen.getByTestId('hero-field')).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/ledger|L2|registry|evidence hash/i);
+    expect(screen.getByTestId('kicker')).toHaveTextContent(HERO.kicker);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(HERO.headline);
+    expect(screen.getByTestId('subline')).toHaveTextContent(HERO.subline);
+    expect(screen.getByTestId('prompt-bar')).toHaveTextContent(`${PROMPT_LEAD} ${PROMPT_LINES[0]}`);
+    expect(screen.getByTestId('install')).toHaveTextContent('pipx install logicpacks');
+    expect(screen.getByTestId('connect')).toHaveTextContent('logicpacks mcp install claude --apply');
+    const rows = within(screen.getByTestId('why-not')).getAllByRole('listitem');
+    expect(rows).toHaveLength(6);
+    WHY_NOT.rows.forEach((r, i) => {
+      expect(rows[i]).toHaveTextContent(r.text);
+      if (r.status === 'live') expect(rows[i].textContent.replace(r.note || '', '')).not.toMatch(/Beta|Coming/);
+      else expect(rows[i]).toHaveTextContent(r.status === 'beta' ? 'Beta' : 'Coming');
+    });
+    expect(screen.getByTestId('why-not-honest')).toHaveTextContent(WHY_NOT.honest);
+    for (const t of WORKS_WITH) expect(within(screen.getByTestId('works-with')).getByText(t.name)).toBeInTheDocument();
+    for (const id of ['problem', 'belief', 'flood', 'pack', 'how', 'packs', 'today']) expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    expect(screen.getByTestId('pack-def')).toHaveTextContent(PACK_DEF);
+    expect(screen.getByTestId('closing')).toHaveTextContent(CLOSING);
+    expect(container.querySelector('#keys')).toHaveTextContent('Not a secret manager.');
+    expect(screen.getByTestId('keys-live')).toHaveTextContent('never leaves your machine');
+    expect(container.querySelector('#open')).toHaveTextContent('Open source. Open protocol.');
+    if (!OPEN.cliOpen) expect(screen.getByTestId('open-text')).toHaveTextContent('source is not public yet');
+    expect(container.textContent).not.toMatch(/\u2014|human-reviewed/);
+  });
+
+  it('marks the converter Beta and does not link it until it is live', () => {
+    renderAt('/');
+    const cta = screen.getByTestId('converter-cta');
+    if (CONVERTER.live) expect(cta.tagName).toBe('A');
+    else { expect(cta.tagName).not.toBe('A'); expect(cta).toHaveTextContent('Coming this week'); }
+  });
+
+  it('the flood: X posts use the official embed markup, the rest are quote cards with the exact quote and a source link', () => {
+    renderAt('/');
+    const items = within(screen.getByTestId('flood')).getAllByRole('listitem');
+    expect(items).toHaveLength(FLOOD.length);
+    expect(FLOOD.length).toBeGreaterThanOrEqual(8);
+    FLOOD.forEach((f, i) => {
+      expect(items[i].textContent).toContain(f.quote);
+      expect(items[i].querySelector(`a[href="${f.url}"]`)).not.toBeNull();
+      if (f.kind === 'x') expect(items[i].querySelector('blockquote.twitter-tweet')).not.toBeNull();
+    });
+    expect(document.querySelector('script[src*="platform.twitter.com"]')).toBeNull(); // only loaded when scrolled near
+  });
+
+  it('only rotates prompt lines that work or that Waleed asked for', () => {
+    for (const l of PROMPT_LINES) expect(PROMPT_EXAMPLES.find((e) => e.text === l && (e.works || e.direction))).toBeTruthy();
+    expect(PROMPT_LINES).not.toContain('show who used my packs this week');
+    expect(PROMPT_LINES).not.toContain('mock the API keys so the new dev can run it');
   });
 
   it('copies the install command', async () => {
     renderAt('/');
-    fireEvent.click(screen.getByRole('button', { name: 'Copy the install command' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Copy the install command' })[0]);
+  });
+});
+
+describe('/packs', () => {
+  it('lists every public pack with level, install line and "new" when there is no usage', () => {
+    renderAt('/packs');
+    const rows = screen.getAllByTestId('pack-row');
+    expect(rows).toHaveLength(PACKS.packs.length);
+    expect(rows[0]).toHaveTextContent(/logicpacks pack use [a-z0-9-]+\/[a-z0-9-]+/);
+    expect(rows[0]).toHaveTextContent(/L[12]/);
+    if (!Object.keys(PACKS.usage?.packs || {}).length) expect(rows[0]).toHaveTextContent('new');
+    for (const t of ['All time', 'Trending (24h)', 'Hot']) expect(screen.getByRole('tab', { name: new RegExp(t.replace(/[()]/g, '.')) })).toBeInTheDocument();
+  });
+
+  it('search and repo filter narrow the list', () => {
+    renderAt('/packs');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search packs' }), { target: { value: 'blender' } });
+    const n = screen.getAllByTestId('pack-row').length;
+    expect(n).toBeGreaterThan(0);
+    expect(n).toBeLessThan(PACKS.packs.length);
+    const repo = PACKS.packs[0].repoName;
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search packs' }), { target: { value: '' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by repository' }), { target: { value: repo } });
+    expect(screen.getAllByTestId('pack-row').length).toBe(PACKS.packs.filter((p) => p.repoName === repo).length);
+  });
+
+  it('ranks by real counts and never invents a number', () => {
+    const [a, b] = PACKS.packs;
+    const usage = { packs: { [b.id]: { total: 5, '24h': 1, '7d': 3, prev_7d: 1, daily: [] } } };
+    expect(rank([a, b], usage, { tab: 'all' })[0].id).toBe(b.id);
+    expect(rank([a, b], null, { tab: 'all' }).every((p) => p.u === null)).toBe(true);
+  });
+
+  it('a pack page shows install, key names, playbooks and usage', () => {
+    const p = PACKS.packs.find((x) => x.env?.length) || PACKS.packs[0];
+    renderAt(`/packs/${p.id}`);
+    const page = screen.getByTestId('pack-page');
+    expect(page).toHaveTextContent(`logicpacks pack use ${p.id}`);
+    expect(page).toHaveTextContent(`get_pack ${p.id}`);
+    for (const e of p.env) expect(page).toHaveTextContent(e);
+    expect(page).toHaveTextContent('Playbooks included');
+    expect(page).toHaveTextContent('Usage, last 8 weeks');
   });
 });
 
@@ -110,7 +194,7 @@ describe('/learn no onboarding', () => {
     expect(screen.getByTestId('others-fit').textContent).not.toMatch(/Treg|Tessl|worse|bad|expensive/i);
     expect(within(screen.getByTestId('pack-bundle')).getAllByRole('listitem')).toHaveLength(8);
     expect(within(screen.getByTestId('skill-mcp-pack')).getAllByRole('row')).toHaveLength(LIVE.preferences ? 14 : 13);
-    expect(screen.getByTestId('skill-mcp-pack')).toHaveTextContent('Core principle (L3 reviews)');
+    expect(screen.getByTestId('skill-mcp-pack')).toHaveTextContent('L3 only with a signed approval');
     expect(screen.getByTestId('example')).toHaveTextContent('splat-capture-to-web-viewer');
     expect(document.body.textContent).toContain("Don't give your agent another tool. Give it a whole capability.");
   });

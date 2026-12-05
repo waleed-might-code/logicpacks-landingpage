@@ -36,10 +36,14 @@ import {
   TOOLS,
   WHERE,
 } from './site';
+import { HERO, SOCIAL_LINE } from './handover';
+
+export const HOME_TITLE = `LogicPacks: ${HERO.tagline.replace(/\.$/, '').toLowerCase()}`;
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: 'The shareable domain knowledge layer for AI agents: tell your agent "use logicpacks.io to …"; verified, reusable outcomes, free, no sign-up.', description: 'The shareable domain knowledge layer for AI agents. Share working skills, notes and packs with your team and their agents; your keys stay in your vault. Free, no sign-up. Tell your agent "use logicpacks.io to …".' },
+  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: `${HERO.headline} ${HERO.subline}`, description: `${HERO.headline} ${HERO.subline}`, social: `${SOCIAL_LINE} ${HERO.headline} ${HERO.subline}` },
+  { path: '/packs', md: '/packs.md', title: 'Packs', og: 'packs', summary: 'Every public pack: level, required key names, usage and a one-line install. JSON at /packs.json.', description: 'LogicPacks public packs: what each does, its level, the keys it needs (names only), real usage counts and a one-line install.' },
   { path: '/learn', md: '/learn.md', title: 'How LogicPacks works', og: 'learn', summary: 'No onboarding, packs vs skills vs MCP, verified outcomes, spaces, keys, sharing, compute, install and the status of each part.', description: 'How LogicPacks works: no sign-up, packs that bundle knowledge, code, tools and compute with checks, verified outcomes (L0 to L4), keys nobody sees, your own machines.' },
   { path: '/protocol', md: '/protocol.md', title: 'Pack Protocol', og: 'protocol', summary: 'Pack Protocol 1.0, an open protocol for agent capabilities: Discover, Execute, Create, Share, Verify. Pack Mode for any MCP client.', description: 'Pack Protocol 1.0 (Apache-2.0): an open protocol for agent capabilities. Discover, Execute, Create, Share, Verify. Works with any MCP client: Claude Code, Codex, OpenCode, Cursor, Gemini CLI.' },
   { path: '/thesis', md: '/thesis.md', title: 'Thesis', og: 'thesis', summary: 'Why LogicPacks exists: an answer is not an outcome. The stack, the north star (verified outcomes), vision and mission.', description: 'An answer is not an outcome. Why AI agents need verified, reusable capabilities, and the north star: meaningful outcomes agents can reliably accomplish.' },
@@ -378,6 +382,9 @@ export const workspaceSafetyMarkdown = () => buildSafety(SERVER_SAFETY);
 // of the homepage, before any truncation. Absolute links, since fetchers drop relative ones.
 export const homeFactsMarkdown = spacesMd.homeFactsMarkdown;
 export const leadMarkdown = spacesMd.leadMarkdown;
+export const floodMarkdown = spacesMd.floodMarkdown;
+export const packsMarkdown = spacesMd.packsMarkdown;
+export const packMarkdown = spacesMd.packMarkdown;
 
 // The workspace app brief, at the top of /v2.md and /overview.md.
 export function workspaceFactsMarkdown() {
