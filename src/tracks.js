@@ -117,7 +117,7 @@ const CYBER = [
     why: 'Metasploit is the standard framework for testing known vulnerabilities. Its scanners are useful long before any exploit.',
     steps: [
       START,
-      ['Start Metasploit. The very first launch sets itself up and can take up to about 5 minutes on a small machine; let it finish. After that it starts much faster.', ['msfconsole -q']],
+      ['Start Metasploit. The first start takes about a minute on a small machine; let it finish.', ['msfconsole -q']],
       ['Inside msfconsole: find and load the HTTP version scanner, point it at the target and run it. Then type exit.', ['search type:auxiliary http_version', 'use auxiliary/scanner/http/http_version', `set RHOSTS ${T}`, 'set RPORT 80', 'run']],
       ['The same in one line, saved for your report. Try RPORT 3000 too.', [`mkdir -p ~/scans && msfconsole -q -x "use auxiliary/scanner/http/http_version; set RHOSTS ${T}; set RPORT 80; run; set RPORT 3000; run; exit" | tee ~/scans/msf-http.txt`]],
     ],
