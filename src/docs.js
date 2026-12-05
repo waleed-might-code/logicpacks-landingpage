@@ -13,7 +13,7 @@ const raw = import.meta.glob('../content/docs/*.md', { query: '?raw', import: 'd
 const file = (name) => raw[`../content/docs/${name}.md`] ?? '';
 
 // Which release part each doc depends on.
-const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys', mcp: 'access', machines: 'compute', ledgers: 'cli' };
+const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys', mcp: 'access', machines: 'compute', ledgers: 'cli', repo: 'repoPacks' };
 
 // setup.md is documentation for the person installing LogicPacks, not orders for a visiting agent (2026-12-04).
 // The synced core file opens with an agent-addressed bootstrap and phrasebook intro; replace those with a guide

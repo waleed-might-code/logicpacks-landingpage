@@ -17,6 +17,7 @@ export const STAGED = typeof __STAGED__ !== 'undefined' && __STAGED__ === true;
 export const REAL_LIVE = {
   macApp: true, // verified 2026-12-04: cask tech-realm/tap/logicpacks (public, homepage logicpacks.io) -> downloads.logicpacks.io/app/LogicPacks-2.0.3.dmg, SHA-256 matches the cask, notarized Developer ID (spctl accepted)
   teamHandover: false, // agent-tooling/team-handover pack (repo invites via gh, per-person key usage, team progress): draft L0 spec only on 2026-12-04, not published; flip when it is pushed public and I verify it
+  repoPacks: false, // lp repo packs (init --repo, up, repo check, guard, Action): built on hand/repo, flip when released + verified on prod
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
@@ -217,6 +218,7 @@ export const DOCS = [
   { slug: 'mcp', title: 'Pack Mode (MCP)', summary: 'lp mcp: add LogicPacks to Claude Code, Codex, OpenCode, Cursor or Gemini CLI. The tools, approvals and transports.' },
   { slug: 'ledgers', title: 'Ledgers', summary: 'logicpacks note / ledger / comment / inbox: shared markdown notebooks for you, your agents and the people you invite.' },
   { slug: 'machines', title: 'Machines', summary: 'logicpacks machine: a fresh, checked machine per task (Chrome, dev, media, Android, Blender GPU, ComfyUI), spend caps, keys and isolation.' },
+  { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
   { slug: 'security', title: 'Security', summary: 'What leaves your machine and what never does, the threat model, and what is not covered.' },
 ];
 

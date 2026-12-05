@@ -18,6 +18,7 @@ const TWINS = {
   '/docs/mcp': '/mcp.md',
   '/docs/machines': '/machines.md',
   '/docs/ledgers': '/ledgers.md',
+  '/docs/repo': '/repo.md',
   '/docs/security': '/security.md',
   '/pricing': '/pricing.md',
   '/trust': '/trust.md',
