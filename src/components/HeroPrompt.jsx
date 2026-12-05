@@ -54,7 +54,7 @@ export default function HeroPrompt({ items, children, compact = false }) {
   // The caret is the typed span's own ::after (lp-tcaret), so no element jumps when a line wraps or empties (CLS ~0).
   const line = (body, caret, blink = false) => (
     <>
-      <span className={`lp-attr ${compact ? 'font-mono text-[0.8em]' : 'font-sans font-[350]'} text-[#8C8A85]`} data-t={`${compact ? '$ ' : ''}${PROMPT_LEAD}\u00a0`} />
+      <span className={`lp-attr ${compact ? 'px-font text-[0.8em]' : 'font-sans font-[350]'} text-[#8C8A85]`} data-t={`${compact ? '$ ' : ''}${PROMPT_LEAD}\u00a0`} />
       <span className={`lp-attr ${compact ? 'px-font' : 'font-display'} text-[#ECE8DF] ${caret ? 'lp-tcaret' : ''}`} data-blink={blink ? 'true' : 'false'} style={compact ? undefined : { fontVariationSettings: '"opsz" 144', fontWeight: 360 }} data-t={body} />
     </>
   );

@@ -280,7 +280,7 @@ html[data-opened] .lp-hword, html[data-opened] .lp-hfade { animation: none; }
    Built from the NovaMotion library: Écrin (full template), Rig.dev nav, Browserbase + Dot footers, Annnimate
    Split Flap Board / Card Fan / Torn Paper Transition / Dithering / Dock Footer.
    =============================================================================================================== */
-@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/pixelify-sans.woff2) format('woff2'); }
+/* Pixelify Sans @font-face lives in index.html (inlined as a data URI on the home page by scripts/prerender.mjs). */
 :root {
   --px-bg: #0b0d10; --px-surface: #12151a; --px-raised: #1a1e25; --px-line: #2a2f38;
   --px-text: #ece8df; --px-muted: #9a978f; --px-faint: #5e636c;
@@ -293,6 +293,7 @@ html[data-opened] .lp-hword, html[data-opened] .lp-hfade { animation: none; }
   /* Cross-stitch checker (the "embroidery"), 2 px cells. */
   --px-stitch: repeating-conic-gradient(rgb(0 0 0 / 0.16) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
 }
+html.lp-fl .lp-home main { visibility: hidden; }
 .px-font { font-family: var(--px-font); letter-spacing: 0.01em; }
 .px-mono { font-family: var(--px-mono); }
 .px-sprite { image-rendering: pixelated; display: block; }

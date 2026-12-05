@@ -51,10 +51,10 @@ export default function Lab() {
   return (
     <MinimalShell>
       <PackOpening />
-      <section className="lp-snap relative isolate flex min-h-[100svh] items-center">
+      <section className="lp-snap relative isolate flex min-h-[100svh] items-start">
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(11,13,16,0.15),rgba(11,13,16,0.82)_72%,#0b0d10)]" />
-        <div className="relative mx-auto grid w-full max-w-[76rem] items-center gap-8 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+        <div className="relative mx-auto grid w-full max-w-[76rem] items-start gap-8 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 lg:pt-[max(8rem,calc(50svh-17rem))]">
           <div>
             <h1 data-testid="headline" className="px-font text-[30px] leading-[1.08] text-[#ECE8DF] min-[400px]:text-[33px] sm:text-[56px] lg:text-[64px]">
               {words.map((w, i) => (
@@ -73,7 +73,7 @@ export default function Lab() {
               </Link>
             </p>
           </div>
-          <Fan />
+          <div className="lg:mt-24"><Fan /></div>
         </div>
       </section>
 

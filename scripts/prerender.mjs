@@ -89,7 +89,7 @@ try {
       ? html
         .replace('<link rel="preload" href="/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />')
         .replace('<link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />\n', '')
-        .replace('</head>', `<style>@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/woff2;base64,${readFileSync('public/fonts/pixelify-sans.woff2').toString('base64')}) format('woff2')}</style>\n</head>`)
+        .replace("font-display:swap;src:url(/fonts/pixelify-sans.woff2) format('woff2')}</style>", `font-display:block;src:url(data:font/woff2;base64,${readFileSync('public/fonts/pixelify-sans.woff2').toString('base64')}) format('woff2')}</style>`)
       : html;
     writeFileSync(`dist/${file}`, out);
 
