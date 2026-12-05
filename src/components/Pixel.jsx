@@ -275,10 +275,26 @@ const DIGIT_ROWS = {
 };
 const DIGIT_RECTS = Object.fromEntries(Object.entries(DIGIT_ROWS).map(([d, rows]) => [d, rects(rows.map((r) => r.replace(/#/g, 'c')))]));
 
+// Drawn once per page (PixelDigitDefs), then referenced: a tile column of 0-9 costs 10 <use> nodes, not ~90 rects,
+// which keeps the phone's first render (and so its LCP) cheap.
+export function PixelDigitDefs() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+      <defs>
+        {Object.entries(DIGIT_RECTS).map(([d, rs]) => (
+          <symbol key={d} id={`pxd-${d}`} viewBox="0 0 5 7">
+            {rs.map(([x, y, w]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height="1" />)}
+          </symbol>
+        ))}
+      </defs>
+    </svg>
+  );
+}
+
 export function PixelDigit({ d }) {
   return (
     <svg viewBox="0 0 5 7" className="px-digit" shapeRendering="crispEdges" aria-hidden="true">
-      {DIGIT_RECTS[d].map(([x, y, w]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height="1" />)}
+      <use href={`#pxd-${d}`} />
     </svg>
   );
 }

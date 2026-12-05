@@ -216,6 +216,8 @@ html:has(.lp-home) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 html:not([data-open]) .lp-hword { animation: lp-hword 0.9s var(--lp-ease) both; animation-delay: calc(80ms + var(--i, 0) * 60ms); }
 html:not([data-open]) .lp-hfade { animation: lp-rise 0.9s var(--lp-ease) both; animation-delay: var(--d, 0ms); }
 html[data-opened] .lp-hword, html[data-opened] .lp-hfade { animation: none; }
+/* Phones: the cards block (with the free line, often the LCP text there) starts its rise at once. */
+@media (max-width: 1023px) { html:not([data-open]) .px-hero__fan.lp-hfade { animation-delay: 0ms; } }
 
 /* Reveal on scroll, without hiding anything from no-JS readers: only data-in="false" hides. */
 .lp-in { transition: opacity 0.8s var(--lp-ease), transform 0.9s var(--lp-ease); transition-delay: var(--d, 0ms); }

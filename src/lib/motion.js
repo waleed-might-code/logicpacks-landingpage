@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // Small motion hooks for the landing. Everything respects prefers-reduced-motion.
 
@@ -19,9 +19,16 @@ export function useReducedMotion() {
 
 // True once (or while, with once=false) the element is on screen. Without
 // IntersectionObserver (jsdom, old browsers) it is simply true.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export function useInView({ once = true, rootMargin = '0px 0px -80px 0px' } = {}) {
   const ref = useRef(null);
-  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
+  // Starts true on server and client alike (the home page hydrates its prerendered HTML, so the first client render must
+  // match it); before the first paint it drops to false where IntersectionObserver exists, and the observer brings it back.
+  const [inView, setInView] = useState(true);
+  useIsoLayoutEffect(() => {
+    if (typeof IntersectionObserver !== 'undefined') setInView(false);
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -46,14 +53,16 @@ export function useCountUp(target, inView, { duration = 1500 } = {}) {
   const [v, setV] = useState(target);
   const armed = useRef(false);
   const reduced = useReducedMotion();
+  const ran = useRef(false);
   useEffect(() => {
-    if (reduced || typeof IntersectionObserver === 'undefined' || typeof requestAnimationFrame === 'undefined') return;
+    // Arms once, the first time the element is known to be off-screen (that can be right after hydration).
+    if (ran.current || reduced || typeof IntersectionObserver === 'undefined' || typeof requestAnimationFrame === 'undefined') return;
     if (!inView) {
+      ran.current = true;
       armed.current = true;
       setV(0);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [inView, reduced]);
   useEffect(() => {
     if (!inView || !armed.current || reduced) return undefined;
     armed.current = false;

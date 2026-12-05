@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 import { fmtShort, homeNumbers } from '../siteStats';
 import { useCountUp, useInView, useReducedMotion } from '../lib/motion';
-import { PixelDigit, PixelNumber } from './Pixel';
+import { PixelDigit, PixelDigitDefs, PixelNumber } from './Pixel';
 
 // Home numbers (Waleed 2026-12-05). Real data only (public/site-stats.json from scripts/update-stats.py), never rounded up.
 // 1. Tokens: "53.2B: have this with the zeros, a large number in one section." Every digit, on split-flap tiles (NovaMotion:
@@ -83,6 +83,7 @@ export function Tokens() {
   return (
     <section id="numbers" ref={ref} aria-labelledby="tokens-title" className="lp-snap relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-24">
       <div className="mx-auto w-full max-w-[90rem] px-3 sm:px-8">
+        <PixelDigitDefs />
         <h2 id="tokens-title" className="px-kicker text-center">By the numbers</h2>
         <div className="mt-10" data-testid="stat-tokens" data-live={live != null ? 'true' : 'false'}>
           <span className="sr-only">{exact} </span>

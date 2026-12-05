@@ -54,7 +54,7 @@ export default function Lab() {
               <span className="lp-hword px-gen block" style={{ '--i': 1 }} data-t="for AI agents." />
             </span>
           </h1>
-          <div className="px-hero__lead lp-hfade" style={{ '--d': '200ms' }}>
+          <div className="px-hero__lead">
             <p data-testid="mission" data-md={MISSION.lead} className="max-w-[30ch] text-[19px] leading-[1.45] text-[#C9C5BC] sm:text-[22px]">
               {HOME_MISSION}
             </p>
