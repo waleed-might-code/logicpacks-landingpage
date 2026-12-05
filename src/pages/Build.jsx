@@ -3,6 +3,7 @@ import LabShell, { Copy, Label, mono, serif } from '../components/LabShell';
 import { Inline } from './Course';
 import { BUILD, FOCUS, REALITIES, SDGS, goalBySlug, goalPath } from '../build';
 import NotFound from './NotFound';
+import { PUSH_LIVE } from '../leaderboard';
 
 // /build: what to build, mapped to the UN Sustainable Development Goals (data in src/build.js).
 // Each focus goal is a page + markdown twin (/build/<slug>.md, written by scripts/prerender.mjs from this render).
@@ -43,7 +44,7 @@ export function BuildIndex() {
       </section>
       <section className="mx-auto max-w-site px-4 pb-24 sm:px-8">
         <div className="max-w-[42rem] border-l border-muted pl-4 text-[15px] leading-relaxed text-muted">
-          New to this? Set up your computer with the <Link to="/install" className={linkCls}>install guides</Link> and take the free <Link to="/learn" className={linkCls}>course</Link>. Building one of these? Name the project and its goal on the <Link to="/leaderboard" className={linkCls}>leaderboard</Link>: <code className="rounded bg-[#1a1a19] px-1.5 py-0.5 font-mono text-[0.9em] text-ink">logicpacks stats project add "name" --sdg N</code>.
+          New to this? Set up your computer with the <Link to="/install" className={linkCls}>install guides</Link> and take the free <Link to="/learn" className={linkCls}>course</Link>. {PUSH_LIVE ? <>Building one of these? Name the project and its goal on the <Link to="/leaderboard" className={linkCls}>leaderboard</Link>: <code className="rounded bg-[#1a1a19] px-1.5 py-0.5 font-mono text-[0.9em] text-ink">logicpacks stats project add "name" --sdg N</code>.</> : <>See what people spend building on the <Link to="/leaderboard" className={linkCls}>leaderboard</Link>.</>}
         </div>
         <p className="mt-6 text-[13px] text-faint">Ideas and tools checked on {BUILD.checked}. Free tiers change: check each provider's pricing page before you rely on it.</p>
       </section>
@@ -119,7 +120,7 @@ export function Goal({ slug }) {
         </nav>
         {g.ideas.map((x, k) => <Idea key={x.slug} idea={x} n={k + 1} />)}
         <p className="mt-14 text-[15px] leading-relaxed text-muted">
-          Building one? Tag it with goal {g.n} on the <Link to="/leaderboard" className={linkCls}>leaderboard</Link>: <code className="rounded bg-[#1a1a19] px-1.5 py-0.5 font-mono text-[0.9em] text-ink">{`logicpacks stats project add "name" --sdg ${g.n}`}</code>. New to agents? Start with the <Link to="/install" className={linkCls}>install guides</Link>.
+          {PUSH_LIVE && <>Building one? Tag it with goal {g.n} on the <Link to="/leaderboard" className={linkCls}>leaderboard</Link>: <code className="rounded bg-[#1a1a19] px-1.5 py-0.5 font-mono text-[0.9em] text-ink">{`logicpacks stats project add "name" --sdg ${g.n}`}</code>. </>}New to agents? Start with the <Link to="/install" className={linkCls}>install guides</Link>.
         </p>
         <nav aria-label="Goals" className="mt-10 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
           {prev ? (

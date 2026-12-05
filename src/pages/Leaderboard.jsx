@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { Inline } from './Course';
-import { API, BOARD, BYS, HONEST, JOIN, PERIODS, SENT, TEAM_NOTE, TIERS, VIEWS, fmtTokens } from '../leaderboard';
+import { API, BOARD, BYS, HONEST, JOIN, PERIODS, PUSH_LIVE, PUSH_NOT_YET, SENT, TEAM_NOTE, TIERS, VIEWS, fmtTokens } from '../leaderboard';
 
 // /leaderboard: live from the registry (/api/leaderboard proxies https://api.logicpacks.io/v1/leaderboard).
 // The prerendered HTML carries the rules and the anti-cheat section; rows load in the browser. Copy in src/leaderboard.js.
@@ -148,11 +148,14 @@ export default function Leaderboard() {
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h2 className="text-[22px] text-ink">Join</h2>
+            {!PUSH_LIVE && <p data-testid="push-not-yet" className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={PUSH_NOT_YET} /></p>}
+            {PUSH_LIVE && <>
             <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={JOIN.intro} /></p>
             <div className="mt-4 space-y-2">{JOIN.cmds.map((c) => <div key={c} data-cmd={c}><Cmd text={c} /></div>)}</div>
             <p className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={JOIN.after} /></p>
             <div className="mt-4 space-y-2">{JOIN.link.map((c) => <div key={c} data-cmd={c}><Cmd text={c} /></div>)}</div>
             <p className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={JOIN.linkAfter} /></p>
+            </>}
           </div>
           <div>
             <h2 className="text-[22px] text-ink">What a push sends</h2>

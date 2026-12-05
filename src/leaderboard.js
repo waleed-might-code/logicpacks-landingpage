@@ -6,6 +6,12 @@
 
 export const API = 'https://api.logicpacks.io';
 
+// Live-only: `logicpacks stats` / the push_stats MCP tool ship in the next CLI release (branch hand/leaderboard).
+// Flip to true once that release is on PyPI (uvx logicpacks@latest stats --help works); until then no page tells
+// anyone to run them. The board and the registry checks are live either way.
+export const PUSH_LIVE = false;
+export const PUSH_NOT_YET = 'Pushing your own totals needs the `logicpacks stats` command, which is not in a public release yet. Until it is, the board holds only our own team\'s entry.';
+
 export const BOARD = {
   title: 'Leaderboard: tokens spent building with AI',
   lead: 'How many tokens people spend with AI coding agents to build things that fix problems around them. Pushed from local agent logs by the people themselves, opt-in, with a preview of exactly what is sent.',
@@ -90,7 +96,8 @@ export function boardMarkdown(boards, base = 'https://logicpacks.io') {
   out.push(`## Trust tiers`, '', ...TIERS.map(([t, d]) => `- **${t}:** ${d}`), '');
   out.push(`## ${HONEST.title}`, '', HONEST.lead, '', ...HONEST.checks.map((c) => `- ${c}`), '', TEAM_NOTE, '');
   out.push('## What a push sends', '', ...SENT.map((s) => `- ${s}`), '');
-  out.push('## Join', '', strip(JOIN.intro).replace('[Install](/install/python-uv)', `[Install](${base}/install/python-uv)`), '', '```sh', ...JOIN.cmds, '```', '', JOIN.after, '', '```sh', ...JOIN.link, '```', '');
+  if (!PUSH_LIVE) out.push('## Join', '', PUSH_NOT_YET, '');
+  else out.push('## Join', '', strip(JOIN.intro).replace('[Install](/install/python-uv)', `[Install](${base}/install/python-uv)`), '', '```sh', ...JOIN.cmds, '```', '', JOIN.after, '', '```sh', ...JOIN.link, '```', '');
   out.push(`JSON: ${base}/leaderboard.json?period=week|month|all&by=person|project&view=default|reported. Audit log: ${API}/v1/leaderboard/audit.`, '');
   return out.join('\n').replace(/\]\(\//g, `](${base}/`);
 }
