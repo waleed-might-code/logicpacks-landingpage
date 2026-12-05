@@ -454,7 +454,7 @@ function MachineBox({ lab }) {
         </div>
         <p className="mt-3 text-[13px] leading-relaxed text-faint">
           {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
-          A guest key gets one machine; if you already have one, delete it or link a free account. How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
+          A guest key gets one machine, and your first connect makes one: to swap it for the course machine, run <code className="font-mono text-[12px] text-muted">ssh -p 2200 m.logicpacks.io ls</code>, then <code className="font-mono text-[12px] text-muted">rm</code> it (or link a free account for up to 3). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
         </p>
       </div>
     </section>
