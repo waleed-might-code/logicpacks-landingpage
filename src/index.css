@@ -469,3 +469,11 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 @media (prefers-reduced-motion: reduce) {
   .px-fan__slot, .px-fan__slot .px-card__holo, .px-pack__chev, .px-open__hint, .px-scene *, .px-flap__d > span { animation: none !important; transition: none !important; }
 }
+
+/* Pixelify Sans ships fi/fl/ff ligatures that draw a broken glyph ("first" renders as "Arst"; found 2026-12-05 by the
+   course-media build, confirmed in Chrome on logicpacks.io). Ligatures off everywhere the pixel theme can reach. Kept
+   last: the `font:` shorthand used by .px-btn, .px-card__name, .px-flap etc. resets font-variant-ligatures. */
+.lp-home, .lp-home *, .px-font, .px-font *, [class*='px-'], [class*='px-'] * {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0;
+}

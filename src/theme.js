@@ -11,6 +11,8 @@ export const THEME = {
     mono: "'Geist Mono' (public/fonts/geist-mono.woff2, OFL)",
     sans: "'Geist' (public/fonts/geist.woff2, OFL)",
   },
+  // Pixelify Sans' fi/fl/ff ligatures draw a wrong glyph ("first" -> "Arst"): always turn them off.
+  ligatures: "font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0",
   pixel: 4, // one art pixel in CSS px; sprites and stepped corners sit on this grid
   radius: 'none: stepped pixel corners, 2 art pixels deep (--px-corners clip-path)',
   motifs: ['[ KICKER ] labels in mono, amber brackets', '2px dashed "stitch" inner border', '4px cross-stitch checker texture (--px-stitch)', 'dither bands between sections (.px-dither)', '$ prompt glyph and amber block caret', 'pixel sprites: bot, key, code, scroll, chip, server, gpu, box, block (src/components/Pixel.jsx)'],
