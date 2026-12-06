@@ -8,7 +8,7 @@ export const RESERVED = new Set([
   // site routes (SPA + markdown twins)
   'about', 'changelog', 'compare', 'demo', 'docs', 'download', 'flood', 'for-everyone', 'how-it-works', 'learn', 'llms', 'new', 'overview',
   'packs', 'pricing', 'privacy', 'protocol', 'releases', 'research', 'safety', 'spaces', 'status', 'story', 'terms', 'thesis',
-  'deploy', 'gpu', 'start', 'templates', 'trust', 'build', 'install', 'leaderboard', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security', 'how-we-host', 'hosting', 'infrastructure', 'grants', 'reviewers', 'funding', 'numbers',
+  'deploy', 'gpu', 'start', 'templates', 'trust', 'build', 'install', 'leaderboard', 'whats-new', 'why', 'why-logicpacks', 'v2', 'setup', 'keys', 'sharing', 'mcp', 'machines', 'ledgers', 'security', 'how-we-host', 'hosting', 'infrastructure', 'grants', 'reviewers', 'review', 'funding', 'numbers',
   // static folders and functions
   'api', 'assets', 'labs', 'badge', 'bg', 'brands', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'windows', 'content',
   // legacy URLs that 301 to site pages (src/agent.js OLD_REDIRECTS)

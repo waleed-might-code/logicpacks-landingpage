@@ -79,7 +79,7 @@ const TITLES = {
   '/how-we-host': 'How we host: our own hardware in Pakistan, with the data · LogicPacks',
   '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
-  '/reviewers': 'Review packs with us · LogicPacks',
+  '/reviewers': 'Review with us · LogicPacks',
   '/funding': 'Who pays for LogicPacks · LogicPacks',
   '/numbers': 'Numbers · LogicPacks',
   '/packs/contribute': 'Write one of the first 30 packs · LogicPacks',
