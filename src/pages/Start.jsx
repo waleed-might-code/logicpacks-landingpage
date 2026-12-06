@@ -1,5 +1,5 @@
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
-import { LIVE } from '../release';
+import { ANY_OS_ADD, LIVE } from '../release';
 import SUMS from '../installSums.json';
 
 // /start (also /install in a browser): the one-line installer. curl gets the script itself (functions/_middleware.js);
@@ -35,6 +35,12 @@ export default function Start() {
           One line installs LogicPacks and an AI agent if you don’t have one. Then it opens the agent in the repo, running on local mocks.
           You don’t need an account or an API key, and nothing runs with sudo.
         </p>
+        {LIVE.windows && (
+          <p data-testid="any-os" className="mt-4 max-w-[42rem] border-l border-muted pl-4 text-[16px] leading-relaxed text-ink [overflow-wrap:anywhere]">
+            LogicPacks runs on macOS, Linux and Windows. No terminal needed: ask your agent in any agent IDE’s chat (Claude Code, Cursor, Codex, VS Code) to run{' '}
+            <code className="font-mono text-[14px]">{ANY_OS_ADD}</code> and it does the rest.
+          </p>
+        )}
         <div className="mt-10 grid max-w-[52rem] gap-3">
           <div className={`${mono} text-faint`}>macOS · Linux</div>
           <Cmd text={START.line} />

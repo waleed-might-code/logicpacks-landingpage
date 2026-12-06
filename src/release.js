@@ -26,7 +26,7 @@ export const REAL_LIVE = {
   publicSpaces: false, // public-approved spaces listed in the registry
   sharing: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): key shared to a 2nd handle over a quick tunnel; value never on the grantee machine
   revoke: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): lp revoke --from: immediate, upstream gets nothing
-  windows: false, // lp.ps1 tested on Windows
+  windows: true, // lp 1.0.23 on PyPI; Windows smoke passed on the released version (release agent, 2026-12-06)
   startWindows: true, // verified 2026-12-05 on GitHub windows-latest (private CI mirror Tech-Realm/logicpacks-cli-ci run 47525055365): install.ps1 via iex in PowerShell 5.1, start flow with OpenCode free model ran the app on mocks, PowerShell 7 rerun idempotent
   start: true, // verified 2026-12-05: /install with a repo arg on a clean macOS home and a clean Ubuntu 24.04 container: OpenCode free model ran the app on mocks
   spaces122: true, // lp 1.0.22 on PyPI, verified by the release agent 2026-12-06. lp 1.0.22 space commands (space new/members/role/leave/remove, offboard, key give): passed on prod from the hand/starter CLI 2026-12-05; flip after 1.0.22 is on PyPI and re-checked
@@ -192,6 +192,9 @@ export const LP_SH = `curl -fsSL ${SITE}/install | sh`;
 export const INSTALL_REPO = `curl -fsSL ${SITE}/install | sh -s -- github.com/<owner>/<repo>`;
 export const INSTALL_REPO_LINE = `Start from a repo in one line on macOS or Linux: \`curl -fsSL ${SITE}/install | sh -s -- github.com/<owner>/<repo>\`. It installs LogicPacks, connects the coding agent you have (Claude Code, Codex, Cursor or OpenCode; with none, it installs OpenCode with its free model, no account or key), opens the repo on local mocks and starts your agent. Needs git. What the script does, its SHA-256 and how to undo it: ${SITE}/start.`;
 export const LP_PS1 = `irm ${SITE}/lp.ps1 | iex`;
+// lp 1.0.23 release notes (2026-12-06): every OS, no terminal needed.
+export const ANY_OS_ADD = 'uvx logicpacks@latest add github.com/<owner>/<repo> --clone';
+export const ANY_OS_LINE = `LogicPacks runs on macOS, Linux and Windows. No terminal needed: ask your agent in any agent IDE's chat (Claude Code, Cursor, Codex, VS Code) to run \`${ANY_OS_ADD}\` and it does the rest.`;
 // Alternative install from PyPI (logicpacks 1.0.5, verified 2026-12-04: uvx logicpacks --version -> lp 1.0.5). lp.sh stays primary.
 export const PYPI_URL = 'https://pypi.org/project/logicpacks/';
 export const PIPX = 'pipx install logicpacks';

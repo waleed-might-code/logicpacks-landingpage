@@ -7,7 +7,7 @@ import { AGENT_ADD, CASE, CONVERTER, FLOOD_INTRO, HISTORY, NOT_FOR } from '../ha
 import { EVIDENCE, LEVELS, VERIFIED_DEFINITION, formatVerified, verifiedBySource, verifiedCount } from '../stats';
 import useStats from '../components/useStats';
 import { COMPUTE, EXAMPLE, NO_ONBOARDING, OTHERS_FIT, PACK_BUNDLE, PACK_DEFINITION, REGISTRY_CHECKLIST, SAY, SKILL_MCP_PACK, YOUR_WAY, imageLive } from '../release';
-import { LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, SPACES, UVX, VISIBILITY } from '../release';
+import { ANY_OS_ADD, LIVE, LP_PS1, LP_SH, PIPX, PYPI_URL, SPACES, UVX, VISIBILITY } from '../release';
 
 // /learn: how LogicPacks works, one or two lines per part. Production shows only what is live
 // (src/release.js LIVE); a part that is not live is simply not mentioned. Section numbers count what is shown.
@@ -407,6 +407,13 @@ export default function Learn() {
             <div>
               <div className={`${mono} mb-2 text-faint`}>Windows</div>
               <Cmd text={LP_PS1} prompt="PS>" />
+            </div>
+          )}
+          {LIVE.windows && (
+            <div data-testid="any-os">
+              <div className={`${mono} mb-2 text-faint`}>No terminal: ask your agent</div>
+              <p className="mb-2 text-[15px] leading-relaxed text-muted">LogicPacks runs on macOS, Linux and Windows. No terminal needed: ask your agent in any agent IDE’s chat (Claude Code, Cursor, Codex, VS Code) to run this and it does the rest.</p>
+              <Cmd text={ANY_OS_ADD} />
             </div>
           )}
           <div data-testid="pypi">
