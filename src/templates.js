@@ -11,6 +11,13 @@ export const TEMPLATES_LEAD = 'Apps that already work. Click Live demo to try on
 
 export const TEMPLATES = [
   {
+    repo: 'Tech-Realm/starter-saas', slug: 'starter-saas', name: 'SaaS app', kind: 'SaaS · complete product',
+    what: 'A complete SaaS you can sign up to: a virtual sizing app. Enter your measurements, pick a garment and a brand, and get a recommended size with fit notes for each body area and a drawing. Accounts, password reset, saved history, Free and Pro plans with a test checkout, settings, delete account and an admin view. The sizing runs on its own backend: no third-party API.',
+    stack: 'React, Vite, FastAPI, SQLite', keys: [], run: './dev.sh',
+    demo: 'https://sizing.demo.logicpacks.io/', demoNote: 'Create an account and use it. Brands and size charts are made up. Demo data resets every 24 hours.',
+    alt: 'A sizing result in a light tailoring style: your size M with high confidence, a figure with fit bands for shoulders, chest, waist and length, and fit notes for each area.',
+  },
+  {
     repo: 'Tech-Realm/starter-fullstack', slug: 'starter-fullstack', name: 'Full-stack app', kind: 'Full stack',
     what: 'The minimal one: React and Vite in front, FastAPI and SQLite behind, with real accounts (sign up, log in, password reset, delete account) and a task board per user. The README walks one request from the button to the database row.',
     stack: 'React, Vite, FastAPI, SQLite', keys: [], run: './dev.sh',
@@ -18,10 +25,11 @@ export const TEMPLATES = [
     alt: 'A light task board, signed in: three tasks with filters for all, open and done, under a banner saying demo data resets every 24 hours.',
   },
   {
-    repo: 'Tech-Realm/starter-saas', slug: 'starter-saas', name: 'SaaS app', kind: 'SaaS · keys story',
-    what: 'Sign up, an AI tagline writer with a free limit, and an upgrade to Pro through checkout. Stripe, Supabase and OpenAI each run on a built-in mock until you add a key.',
-    stack: 'React, Vite, Node (Express)', keys: [['STRIPE_SECRET_KEY'], ['SUPABASE_URL'], ['SUPABASE_ANON_KEY'], ['OPENAI_API_KEY']], run: './dev.sh',
-    alt: 'A dark SaaS dashboard: an AI tagline writer, a Free plan card with Upgrade to Pro, and Stripe, Supabase and OpenAI marked as mock.',
+    repo: 'Tech-Realm/starter-ai-chat', slug: 'starter-ai-chat', name: 'AI chat app', kind: 'AI app',
+    what: 'A complete chat app: accounts, a conversation list with search, streaming replies with stop and regenerate, markdown and code, system prompts, text file attachments, share links, a daily usage limit and export. Three engines: a scripted demo assistant, a small model that runs in your browser, or your own key for any OpenAI-compatible endpoint when you run it yourself.',
+    stack: 'React, Vite, FastAPI, SQLite', keys: [['OPENAI_API_KEY']], run: './dev.sh',
+    demo: 'https://chat.demo.logicpacks.io/', demoNote: 'The demo answers from a script (labelled as one) or from a model that runs on your device after a download of about 300 MB. Own keys and public share links are off in the demo. Demo data resets every 24 hours.',
+    alt: 'A calm chat app: a conversation list on the left and an answer with a heading, a list and a highlighted code block on the right.',
   },
   {
     repo: 'Tech-Realm/starter-landing', slug: 'starter-landing', name: 'Landing page', kind: 'Landing page',
@@ -38,10 +46,11 @@ export const TEMPLATES = [
     alt: 'A light SaaS landing page: the headline Know what to prep before the doors open, above a product mock with a prep list and a supplier order draft.',
   },
   {
-    repo: 'Tech-Realm/starter-portfolio', slug: 'starter-portfolio', name: 'Portfolio', kind: 'Portfolio page',
-    what: 'A personal portfolio for a fictional designer: dot-field hero, project grid, about and contact. Swap in your own work.',
+    repo: 'Tech-Realm/starter-portfolio', slug: 'starter-portfolio', name: 'Portfolio', kind: 'Portfolio site',
+    what: 'A portfolio for a fictional designer: staged hero, a work list with a preview that follows the cursor, a filterable project grid, case-study pages with result numbers, about, light and dark themes and a contact form. One data file drives every page.',
     stack: 'HTML, CSS, vanilla JS', keys: [], run: './dev.sh',
-    alt: 'A dark portfolio: Six projects, 2019 to 2026, with filter chips and a grid of project cards.',
+    demo: 'https://portfolio.demo.logicpacks.io/', demoNote: 'Static site. The contact form shows what it would send and sends nothing.',
+    alt: 'A light portfolio: the huge headline Calm interfaces for difficult, dense work, with a fan of three drawn project covers in blue, yellow and black.',
   },
   {
     repo: 'Tech-Realm/starter-pwa', slug: 'starter-pwa', name: 'Mobile app (PWA)', kind: 'Installable app',
@@ -57,13 +66,15 @@ export const TEMPLATES = [
     demo: 'https://book.demo.logicpacks.io/', demoNote: 'Static site. The checkout is a test: no payment, nothing is sent.',
     alt: 'A deep teal book site: the title The Salt Ledger, a pre-order button and a countdown, next to a tilted book cover with wave lines and one gold dot.',
   },
-  {
-    repo: 'Tech-Realm/starter-ai-chat', slug: 'starter-ai-chat', name: 'AI chat app', kind: 'AI app',
-    what: 'A streaming chat app with saved conversations and zero dependencies. OpenAI is mocked until you add a key, and any OpenAI-compatible endpoint works.',
-    stack: 'Node 18+, no dependencies', keys: [['OPENAI_API_KEY']], run: 'npm run dev',
-    alt: 'A dark chat app with a chat list, a code answer and a mock mode badge.',
-  },
 ];
+
+// "Run in LogicPacks" (Waleed 2026-12-06): opens a browser machine with the repo cloned and the visitor's agent prompted to
+// deploy it, then make changes, commits and PRs. The launcher is built by the Machines agent; the button stays hidden until
+// it is confirmed end to end. Flip RUN_IN_LP_LIVE to true then (nothing else changes).
+export const RUN_IN_LP_LIVE = false;
+export const RUN_AGENTS = [['opencode', 'OpenCode (free, no login)'], ['claude', 'Claude Code'], ['codex', 'Codex'], ['gemini', 'Gemini CLI']];
+export const runInLpUrl = (t, agent = 'opencode', task = 'deploy') =>
+  `https://logicpacks.io/m?run=agent&repo=github.com/${t.repo}&agent=${agent}&task=${task}`;
 
 export const startPrompt = (t) =>
   `Start a new project from github.com/${t.repo}. Read https://logicpacks.io/${t.repo}/edit.md and follow it: fork it to my GitHub with my own gh login, set it up on local mocks, and run it. Use only my own keys. Then help me make it mine.`;

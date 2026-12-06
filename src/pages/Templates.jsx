@@ -3,7 +3,7 @@ import { MinimalShell, Copy } from '../components/LabShell';
 import HeroField from '../components/HeroField';
 import { Sprite } from '../components/Pixel';
 import { haptic } from '../lib/motion';
-import { TEMPLATES, TEMPLATES_LEAD, TEMPLATES_TITLE, startPrompt } from '../templates';
+import { TEMPLATES, TEMPLATES_LEAD, TEMPLATES_TITLE, startPrompt, RUN_IN_LP_LIVE, RUN_AGENTS, runInLpUrl } from '../templates';
 
 // /templates: starter apps with a pack, in the home v2 pixel theme (--px-* tokens in src/index.css).
 // The markdown twin (/templates.md) is the prerendered page.
@@ -22,6 +22,20 @@ function StartButton({ t }) {
     >
       {done ? 'Copied: paste it to your agent' : 'Give this to your agent'}
     </button>
+  );
+}
+
+// Hidden until RUN_IN_LP_LIVE (src/templates.js). A link plus a small agent picker; OpenCode is the default (no login).
+function RunInLp({ t }) {
+  const [agent, setAgent] = useState(RUN_AGENTS[0][0]);
+  return (
+    <span data-testid="template-run" data-md-skip="true" className="flex flex-wrap items-center gap-2">
+      <a href={runInLpUrl(t, agent)} className="px-btn px-btn--ghost">Run in LogicPacks</a>
+      <label className="sr-only" htmlFor={`run-agent-${t.slug}`}>Agent</label>
+      <select id={`run-agent-${t.slug}`} value={agent} onChange={(e) => setAgent(e.target.value)} className="h-11 border-2 border-[#2a2f38] bg-[#07090b] px-2 font-mono text-[12px] text-[#ece8df]">
+        {RUN_AGENTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select>
+    </span>
   );
 }
 
@@ -53,6 +67,7 @@ function Card({ t, i }) {
           {t.demo && <p className="mt-3 text-[13px] leading-relaxed text-[#9a978f]"><span className="text-[#7fd08a]">Live demo, no keys.</span> {t.demoNote}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             {t.demo && <a href={t.demo} target="_blank" rel="noopener" data-testid="template-demo" className="px-btn px-btn--ghost">Live demo</a>}
+            {RUN_IN_LP_LIVE && <RunInLp t={t} />}
             <StartButton t={t} />
             <a href={`/${t.repo}/edit`} className={link}>Start from this</a>{' '}
             <a href={`/${t.repo}`} className={link}>As a pack</a>{' '}
