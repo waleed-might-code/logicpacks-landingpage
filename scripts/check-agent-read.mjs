@@ -7,6 +7,9 @@ const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_C
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 // Waleed 2026-12-06: our compute is "our own hardware" / "our cluster", never home-hosted / homelab / in a home; only "Pakistan".
 const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', 'Lahore', 'Karachi', 'Islamabad', 'data centre', 'data center'];
+// Never on /grants or its twin (Waleed 2026-12-06): a reseller's name, the hosting place, or hosting-location words.
+// (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
+const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar', 'comfybox'];
 const CHECKS = [
   ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'Since February 2026, TechRealm', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'tokens built with AI', 'requests, last 30 days', 'href="/index.md#numbers"', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
@@ -76,6 +79,12 @@ const CHECKS = [
   ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'our own hardware in Pakistan'], NOT_HOME],
   ['/deploy/terms', 'text/html', ['No uptime promise', 'our own hardware in Pakistan'], NOT_HOME],
   ['/machines', 'text/html', ['our own hardware in Pakistan'], NOT_HOME],
+  // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
+  ['/grants', 'text/html', ['Free compute for everyone. Instant.', '20 hours a month', 'href="/gpu#apply"', 'By request: contact us. It may take longer.', 'doless.work', '70mm', 'Kling', 'Wan 2.2', 'FLUX.2', '/grants/media/70mm-film.webp', 'Grants by Aljash Trading / DSM Ventures.', 'type="text/markdown" href="https://logicpacks.io/grants.md"', ...OPERATOR], GRANTS_FORBIDDEN],
+  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small machine, 20 hours a month', 'Coming soon', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Aljash Trading / DSM Ventures.'], GRANTS_FORBIDDEN],
+  ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
+  ['/grants/media/wan22.webm', 'video/webm', []],
+  ['/grants/media/flux2.webp', 'image/webp', []],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],
   ['/for-everyone', 'text/html', ['What happens, step by step.', 'How to undo it', 'Al Jash Trading']],
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],

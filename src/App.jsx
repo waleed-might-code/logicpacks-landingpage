@@ -28,6 +28,7 @@ import DeployTerms from './pages/DeployTerms';
 import Gpu, { GpuStatus, GpuTerms } from './pages/Gpu';
 import Machines from './pages/Machines';
 import HowWeHost from './pages/HowWeHost';
+import Grants from './pages/Grants';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
 import ForEveryone from './pages/ForEveryone';
@@ -71,6 +72,7 @@ const TITLES = {
   '/machines': 'Machines: a Linux machine over plain ssh · LogicPacks',
   '/machines/terms': 'Terms for machines · LogicPacks',
   '/how-we-host': 'How we host: our own hardware in Pakistan, with the data · LogicPacks',
+  '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
@@ -123,6 +125,7 @@ export default function App() {
   if (pathname === '/machines') return <Machines />;
   if (pathname === '/machines/terms') return <Machines termsOnly />;
   if (pathname === '/how-we-host') return <HowWeHost />;
+  if (pathname === '/grants') return <Grants />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;

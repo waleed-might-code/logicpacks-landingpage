@@ -64,6 +64,7 @@ export function Cmd({ text, prompt = '$' }) {
 const NAV = [
   ['/packs', 'Packs'],
   ['/learn', 'Learn'],
+  ['/grants', 'Grants'],
   ['/install', 'Install'],
   ['/protocol', 'Protocol'],
   ['/docs', 'Docs'],
@@ -73,6 +74,7 @@ const NAV = [
 const NAV_MIN = [
   ['/packs', 'Packs'],
   ['/learn', 'Learn'],
+  ['/grants', 'Grants'],
   ['/install', 'Install'],
   ['/docs', 'Docs'],
   ['/download', 'Download'],
@@ -101,7 +103,7 @@ export function MinimalShell({ children }) {
             <span className="px-font text-[17px] text-[#ECE8DF]">LogicPacks</span>
           </Link>
           {NAV_MIN.map(([to, label]) => (
-            <Link key={to} to={to} className={`px-nav__l ${to === '/install' || to === '/learn' || to === '/download' ? 'hidden sm:inline' : ''}`}>
+            <Link key={to} to={to} className={`px-nav__l ${to === '/install' || to === '/learn' || to === '/download' || to === '/grants' ? 'hidden sm:inline' : ''}`}>
               {label}
             </Link>
           ))}
@@ -120,6 +122,7 @@ export function MinimalShell({ children }) {
               <Link to="/install" className="hover:text-ink">Install</Link>
               <Link to="/build" className="hover:text-ink">Build</Link>
               <Link to="/leaderboard" className="hover:text-ink">Leaderboard</Link>
+              <Link to="/grants" className="hover:text-ink">Grants</Link>
               <Link to="/about" className="hover:text-ink">About</Link>
               <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
               <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
@@ -162,6 +165,7 @@ export default function LabShell({ children, bare = false }) {
             <Link to="/install" className="hover:text-ink">Install</Link>
             <Link to="/build" className="hover:text-ink">Build</Link>
             <Link to="/leaderboard" className="hover:text-ink">Leaderboard</Link>
+            <Link to="/grants" className="hover:text-ink">Grants</Link>
             <Link to="/about" className="hover:text-ink">About</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <Link to="/thesis" className="hover:text-ink">Thesis</Link>

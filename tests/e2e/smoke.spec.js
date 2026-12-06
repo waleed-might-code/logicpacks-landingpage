@@ -373,6 +373,38 @@ test.describe('LogicPacks landing: smoke', () => {
     await ctx.close();
   });
 
+  test('/grants: live compute first, program cards, lazy media, the form (mocked API) on a phone with no overflow', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    let posted = null;
+    await page.route('https://deploy.logicpacks.io/v1/waitlist', async (route) => {
+      posted = JSON.parse(route.request().postData());
+      await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' });
+    });
+    const media = [];
+    page.on('request', (r) => { if (/\/grants\/media\/.+\.(webm|mp4)$/.test(r.url())) media.push(r.url()); });
+    await page.goto('/grants');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free compute for everyone. Instant.');
+    await expect(page.getByTestId('program-compute').getByTestId('badge-live')).toBeVisible();
+    await expect(page.getByTestId('program-ads')).toContainText('Coming soon');
+    // No video bytes before the visitor gets near the clips; on a phone without Wi-Fi they wait for a tap.
+    expect(media).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.getByTestId('ask-media').tap();
+    await expect(page.getByTestId('grant-program')).toHaveValue('media');
+    await page.getByTestId('grant-email').fill('qa@example.com');
+    await page.getByTestId('grant-note').fill('Short films for a school');
+    await page.getByTestId('grant-submit').tap();
+    await expect(page.getByTestId('grant-done')).toBeVisible();
+    expect(posted).toEqual({ email: 'qa@example.com', source: 'grant-media', note: 'Short films for a school' });
+    expect(errors.filter((e) => /#418|#423|#425|Hydration/i.test(e))).toEqual([]);
+    expect((await page.request.get('/grants.md')).status()).toBe(200);
+    await ctx.close();
+  });
+
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const errors = [];
