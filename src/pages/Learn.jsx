@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import LabShell, { Cmd, Label, Section, mono, serif } from '../components/LabShell';
+import LabShell, { Cmd, Label, More, Section, mono, serif } from '../components/LabShell';
 import TrustList from '../components/TrustList';
 import ConverterLoop from '../components/ConverterLoop';
 import Flood from '../components/Flood';
@@ -94,11 +94,11 @@ export default function Learn() {
       </Section>
 
       {/* The maintainers' posts, moved here from the home page in the 2026-12-05 motion redesign. */}
-      <section id="flood" aria-labelledby="flood-title" className="border-t border-line">
+      <section id="flood" data-sublabel="From the maintainers" aria-labelledby="flood-title" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto max-w-site px-4 py-20 sm:px-8 md:py-28">
-          <h2 id="flood-title" style={serif} className="max-w-[18ch] text-[40px] leading-[1.02] text-ink sm:text-[52px]">{FLOOD_INTRO.title}</h2>
+          <h2 id="flood-title" style={serif} className="max-w-[18ch] text-[30px] sm:text-[40px] leading-[1.02] text-ink sm:text-[52px]">{FLOOD_INTRO.title}</h2>
           <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-muted">{FLOOD_INTRO.text}</p>
-          <div className="mt-10"><Flood /></div>
+          <More className="mt-10"><Flood /></More>
         </div>
       </section>
 
@@ -132,7 +132,7 @@ export default function Learn() {
       </Section>
 
       <Section id="gateways" n={next()} label="Compared" title="Tool gateways vs LogicPacks.">
-        <div data-testid="gateways" className="overflow-x-auto rounded-2xl border border-line">
+        <div data-testid="gateways" className="lp-stack overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[30rem] text-left text-[14px] sm:text-[15px]">
             <thead className={`${mono} bg-[#141413] text-faint`}>
               <tr>
@@ -145,8 +145,8 @@ export default function Learn() {
               {GATEWAYS.map(([k, a, b]) => (
                 <tr key={k} className="border-t border-line">
                   <th scope="row" className={`${mono} p-4 font-normal text-faint`}>{k}</th>
-                  <td className="border-l border-line p-4 text-muted">{a}</td>
-                  <td className="border-l border-line p-4 text-ink">{b}</td>
+                  <td data-label="Tool gateways" className="border-l border-line p-4 text-muted">{a}</td>
+                  <td data-label="LogicPacks" className="border-l border-line p-4 text-ink">{b}</td>
                 </tr>
               ))}
             </tbody>
@@ -243,7 +243,7 @@ export default function Learn() {
         </dl>
 
         <h3 style={serif} className="mt-16 text-[28px] text-ink sm:text-[34px]">Skill vs MCP vs Pack</h3>
-        <div data-testid="skill-mcp-pack" className="mt-6 overflow-x-auto rounded-2xl border border-line">
+        <div data-testid="skill-mcp-pack" className="lp-stack mt-6 overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[36rem] text-left text-[14px]">
             <thead className={`${mono} bg-[#141413] text-faint`}>
               <tr>
@@ -257,9 +257,9 @@ export default function Learn() {
               {SKILL_MCP_PACK.filter(([, , , , part]) => !part || LIVE[part]).map(([k, a, b, c]) => (
                 <tr key={k} className="border-t border-line">
                   <th scope="row" className="p-3.5 font-normal text-muted">{k}</th>
-                  <td className="border-l border-line p-3.5 text-muted">{a}</td>
-                  <td className="border-l border-line p-3.5 text-muted">{b}</td>
-                  <td className="border-l border-line p-3.5 text-ink">{c}</td>
+                  <td data-label="Skill" className="border-l border-line p-3.5 text-muted">{a}</td>
+                  <td data-label="MCP server" className="border-l border-line p-3.5 text-muted">{b}</td>
+                  <td data-label="Pack" className="border-l border-line p-3.5 text-ink">{c}</td>
                 </tr>
               ))}
             </tbody>

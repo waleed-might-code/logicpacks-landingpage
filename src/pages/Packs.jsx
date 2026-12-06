@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { marked } from 'marked';
-import LabShell, { mono, serif } from '../components/LabShell';
+import LabShell, { More, mono, serif } from '../components/LabShell';
 import { FULL, PACKS, LEVEL_TEXT, TABS, fmtCount, installCmd, mcpCmd, rank, usageOf, weekly } from '../packsData';
 
 // /packs: a plain directory in the style of skills.sh. One row per public pack; usage is the registry's real count.
@@ -48,7 +48,7 @@ function CopyCmd({ text, label }) {
         e.preventDefault();
         navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1400); }, () => {});
       }}
-      className="shrink-0 rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted hover:text-ink"
+      className="lp-copy shrink-0 rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted hover:text-ink"
     >
       {done ? 'Copied' : 'Copy'}
     </button>
@@ -69,6 +69,7 @@ export function PacksIndex({ initialTab = 'all' }) {
   const [tab, setTab] = useState(initialTab);
   const [q, setQ] = useState('');
   const [repo, setRepo] = useState('');
+  const [all, setAll] = useState(false); // phones show the top 20 until asked (the full list stays in the HTML)
   const repos = useMemo(() => [...new Set(packs.map((p) => p.repoName))].sort(), [packs]);
   const rows = rank(packs, usage, { tab, q, repo });
   const key = (TABS.find((t) => t.id === tab) || TABS[0]).key;
@@ -76,36 +77,38 @@ export function PacksIndex({ initialTab = 'all' }) {
   return (
     <LabShell>
       <section className="mx-auto w-full max-w-[64rem] px-4 pb-24 pt-28 sm:px-8">
-        <h1 style={serif} className="text-[44px] leading-none text-ink sm:text-[64px]">Packs</h1>
-        <p className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+        <h1 style={serif} className="text-[40px] leading-none text-ink sm:text-[64px]">Packs</h1>
+        <p className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-muted sm:mt-4 sm:text-[16px]">
           Everything the next agent or developer needs to work on a codebase safely. {packs.length} public packs in {new Set(packs.map((p) => p.space)).size} spaces, free. Install one with a single command:
         </p>
         <code className="mt-4 inline-block rounded-xl border border-line bg-[#141413] px-4 py-2 font-mono text-[14px] text-ink">$ logicpacks pack use &lt;space/pack&gt;</code>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="lp-packs-bar mt-8 sm:mt-10">
+        <div className="flex items-center gap-2 sm:gap-3">
           <input
             type="search"
             aria-label="Search packs"
             placeholder="Search packs..."
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="min-w-0 flex-1 rounded-xl border border-line bg-[#141413] px-4 py-2 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-line bg-[#141413] px-4 py-2 text-[15px] text-ink placeholder:text-faint focus:border-muted min-h-[44px] focus:outline-none"
           />
-          <select aria-label="Filter by repository" value={repo} onChange={(e) => setRepo(e.target.value)} className="rounded-xl border border-line bg-[#141413] px-3 py-2 text-[14px] text-muted sm:max-w-[18rem]">
+          <select aria-label="Filter by repository" value={repo} onChange={(e) => setRepo(e.target.value)} className="max-w-[8.5rem] rounded-xl border border-line bg-[#141413] px-3 py-2 text-[14px] text-muted sm:max-w-[18rem]">
             <option value="">All repositories</option>
             {repos.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
         </div>
 
-        <div role="tablist" aria-label="Sort" className="mt-6 flex gap-5 border-b border-line text-[14px]">
+        <div role="tablist" aria-label="Sort" className="mt-4 flex gap-5 border-b border-line text-[14px] sm:mt-6">
           {TABS.map((t) => (
             <button key={t.id} role="tab" type="button" aria-selected={tab === t.id} title={t.note} onClick={() => setTab(t.id)} className={`-mb-px border-b-2 pb-2 ${tab === t.id ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
               {t.label}{t.id === 'all' && totalUses ? ` (${fmtCount(totalUses)})` : ''}
             </button>
           ))}
         </div>
+        </div>
 
-        <ol data-testid="packs-list" className="divide-y divide-line">
+        <ol data-testid="packs-list" className="lp-packs divide-y divide-line" data-all={all || q || repo ? 'true' : 'false'}>
           <li aria-hidden="true" className="hidden grid-cols-[2.5rem_1fr_4rem_5rem_4.5rem] gap-3 py-2 text-[11px] text-faint sm:grid">
             <span>#</span><span>Pack</span><span>Level</span><span>8W</span><span className="text-right">Uses</span>
           </li>
@@ -119,7 +122,7 @@ export function PacksIndex({ initialTab = 'all' }) {
                 </div>
                 <p className="mt-0.5 truncate text-[13px] text-muted" title={p.summary}>{p.summary}</p>
                 <div className="mt-1 flex items-center gap-2">
-                  <code className="truncate font-mono text-[11px] text-faint">{installCmd(p.id)}</code>
+                  <code className="lp-packs__cmd truncate font-mono text-[11px] text-faint">{installCmd(p.id)}</code>
                   <CopyCmd text={installCmd(p.id)} label={`Copy the install command for ${p.name}`} />
                 </div>
               </div>
@@ -130,6 +133,9 @@ export function PacksIndex({ initialTab = 'all' }) {
           ))}
         </ol>
         {!rows.length ? <p className="py-10 text-center text-muted">No pack matches.</p> : null}
+        {rows.length > 20 && !(all || q || repo) ? (
+          <button type="button" className="lp-packs__all" onClick={() => setAll(true)}>Show all {rows.length} packs</button>
+        ) : null}
         <p className="mt-8 text-[12px] leading-relaxed text-faint">
           Levels are what the registry reports: L1 executed, L2 its checks passed 3 of 3 runs. Uses: {usage?.rules || 'counted by the registry'}{usage?.since ? `, since ${usage.since}` : ''}. &ldquo;new&rdquo; means no recorded use yet. Machine-readable: <a href="/packs.json" className="underline decoration-line underline-offset-2">packs.json</a>, <a href="/packs.md" className="underline decoration-line underline-offset-2">packs.md</a>.
         </p>
@@ -228,7 +234,7 @@ export function PackPage({ id }) {
         </Section>
 
         <Section title="Purpose (from spec/SPEC.md)">
-          {p.spec ? <div data-testid="pack-spec" className="lp-prose text-[15px] leading-relaxed text-muted" dangerouslySetInnerHTML={{ __html: specHtml(p.spec) }} /> : <p className="text-[14px] text-muted">{p.summary}</p>}
+          {p.spec ? <More><div data-testid="pack-spec" className="lp-prose text-[15px] leading-relaxed text-muted" dangerouslySetInnerHTML={{ __html: specHtml(p.spec) }} /></More> : <p className="text-[14px] text-muted">{p.summary}</p>}
         </Section>
       </article>
     </LabShell>

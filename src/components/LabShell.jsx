@@ -1,5 +1,5 @@
 import Email from './Email';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { Sprite } from './Pixel';
@@ -152,6 +152,7 @@ export default function LabShell({ children, bare = false }) {
         </nav>
       </header>
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>
+      {bare ? null : <PhoneSubnav />}
       <footer className={bare ? '' : 'border-t border-line'}>
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
           <p><span style={serif} className="mr-3 block text-[15px] italic text-muted sm:inline">{BUNDLE_LINE}</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
@@ -182,19 +183,76 @@ export default function LabShell({ children, bare = false }) {
   );
 }
 
+// Phones (Waleed 2026-12-06: "many pages are too text heavy for mobile"): a long section body shows its first lines and
+// a "Show more" button; the full text stays in the HTML (agents, search, the md twins). Desktop is unchanged.
+export function More({ children, className = '' }) {
+  const [open, setOpen] = useState(false);
+  const [short, setShort] = useState(false);
+  const body = useRef(null);
+  useEffect(() => {
+    const el = body.current;
+    if (el && el.scrollHeight <= el.clientHeight + 24) setShort(true);
+  }, []);
+  return (
+    <div className={`lp-more ${className}`} data-open={open ? 'true' : 'false'} data-short={short ? 'true' : 'false'} onFocusCapture={() => setOpen(true)}>
+      <div ref={body} className="lp-more__body">{children}</div>
+      <button type="button" className="lp-more__btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Show less' : 'Show more'}
+      </button>
+    </div>
+  );
+}
+
 export function Section({ id, n, label, title, aside, children }) {
   return (
-    <section id={id} className="scroll-mt-14 border-t border-line">
-      <div className="mx-auto grid max-w-site gap-10 px-4 py-20 sm:px-8 md:grid-cols-12 md:py-28">
+    <section id={id} data-sublabel={label} className="lp-sec scroll-mt-28 border-t border-line">
+      <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:px-8 sm:py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-4">
           <Label n={n}>{label}</Label>
-          <h2 style={serif} className="mt-6 text-[40px] leading-[1.02] text-ink sm:text-[52px]">
+          <h2 style={serif} className="mt-4 text-[30px] leading-[1.05] text-ink sm:mt-6 sm:text-[52px]">
             {title}
           </h2>
           {aside && <div className="mt-6">{aside}</div>}
         </div>
-        <div className="min-w-0 md:col-span-8 md:pt-10">{children}</div>
+        <div className="min-w-0 md:col-span-8 md:pt-10"><More>{children}</More></div>
       </div>
     </section>
+  );
+}
+
+// Phones: a short sticky row of section chips for long pages (built from the page's sections after load; it is fixed,
+// so it never moves the page).
+export function PhoneSubnav() {
+  const [items, setItems] = useState([]);
+  const [show, setShow] = useState(false);
+  const [cur, setCur] = useState('');
+  const strip = useRef(null);
+  useEffect(() => {
+    const secs = [...document.querySelectorAll('main section[id][data-sublabel]')];
+    if (secs.length < 4) return undefined;
+    setItems(secs.map((s) => [s.id, s.dataset.sublabel]));
+    const on = () => {
+      setShow(window.scrollY > 420);
+      let c = '';
+      for (const s of secs) if (s.getBoundingClientRect().top < 140) c = s.id;
+      setCur(c);
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  useEffect(() => {
+    const a = strip.current?.querySelector('[aria-current="true"]');
+    if (a && strip.current.scrollTo) strip.current.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+  }, [cur]);
+  if (!items.length) return null;
+  return (
+    <nav aria-label="Sections" className="lp-subnav" data-show={show ? 'true' : 'false'}>
+      <div ref={strip} className="lp-chips">
+        {items.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="lp-chip" aria-current={cur === id ? 'true' : undefined}>{label}</a>
+        ))}
+      </div>
+    </nav>
   );
 }

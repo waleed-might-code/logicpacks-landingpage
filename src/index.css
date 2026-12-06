@@ -563,3 +563,37 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0;
 }
+
+/* ---- Phone layouts for the text-heavy pages (Waleed 2026-12-06: "many pages are too text heavy for mobile").
+   Everything collapsed here stays in the HTML; desktop is unchanged. ---- */
+.lp-more__btn, .lp-subnav { display: none; }
+.lp-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lp-chips::-webkit-scrollbar { display: none; }
+.lp-chip { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2a2a28; background: #141413; color: #a8a7a0; font-size: 13px; white-space: nowrap; }
+.lp-chip[aria-current='true'], .lp-chip[aria-current='page'] { border-color: #efb548; color: #ECE8DF; background: #1f1a10; }
+@media (max-width: 639px) {
+  .lp-more[data-open='false']:not([data-short='true']) .lp-more__body { max-height: 15rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .lp-more:not([data-short='true']) .lp-more__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 10px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+  .lp-more__btn::after { content: ' +'; color: #efb548; white-space: pre; }
+  .lp-more[data-open='true'] .lp-more__btn::after { content: ' -'; }
+  .lp-subnav { display: block; position: fixed; inset: 56px 0 auto 0; z-index: 35; padding: 8px 12px; background: rgb(15 15 14 / 0.92); border-bottom: 1px solid #2a2a28; backdrop-filter: blur(8px); transform: translateY(-120%); transition: transform 0.25s ease; }
+  .lp-subnav[data-show='true'] { transform: none; }
+  /* Tables become stacked cards: each row a card, each cell labelled by its column. */
+  .lp-stack { overflow: visible !important; border: 0 !important; }
+  .lp-stack table { min-width: 0 !important; }
+  .lp-stack thead { display: none; }
+  .lp-stack tr { display: block; margin-bottom: 10px; border: 1px solid #2a2a28; border-radius: 14px; background: #121211; padding: 12px 14px; }
+  .lp-stack th[scope='row'] { display: block; padding: 0 0 6px !important; color: #ECE8DF; }
+  .lp-stack td { display: block; border: 0 !important; padding: 4px 0 !important; }
+  .lp-stack td[data-label]::before { content: attr(data-label); display: block; font: 500 10px/1.6 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: #6f6e68; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-subnav { transition: none; } }
+.lp-packs__all { display: none; }
+@media (max-width: 639px) {
+  /* /packs: search, filter and sort stay at hand while scrolling; the top 20, then "Show all"; copy buttons are 44 px. */
+  .lp-packs-bar { position: sticky; top: 56px; z-index: 30; margin-inline: -16px; padding: 10px 16px 0; background: rgb(15 15 14 / 0.95); backdrop-filter: blur(8px); }
+  .lp-packs[data-all='false'] > li:nth-of-type(n + 22) { display: none; }
+  .lp-packs__cmd { display: none; }
+  .lp-copy { min-height: 40px; padding-inline: 18px; }
+  .lp-packs__all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+}
