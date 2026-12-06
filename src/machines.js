@@ -57,7 +57,7 @@ export const MACHINES = {
     ['new [image|snapshot] [--size small|medium|large] [--name N]', 'a new machine'],
     ['new github.com/owner/repo', 'a new machine with the repo cloned (logicpacks add --clone)'],
     ['ls · credits · images · whoami · help', 'your machines, credits and images'],
-    ['snapshot [name] · snapshots · restore <snapshot>', 'instant snapshots (copy-on-write); the last 3 automatic ones on session end are kept too'],
+    ['snapshot [name] · snapshots · restore <snapshot> · snapshots rm <name>', 'instant snapshots (copy-on-write); the last 3 automatic ones on session end are kept too. new --from <snapshot> starts another machine from one. In the browser: the Snapshots tab of each machine'],
     ['archive [machine] · restore <machine>', 'compress a machine to archive storage and bring it back'],
     ['stop · start · rm <machine> · size <size>', 'stopped machines cost nothing; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
