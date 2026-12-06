@@ -118,7 +118,7 @@ export default function FreeRisksMeme({ className = '' }) {
       shapeRendering="crispEdges"
       role="img"
       aria-label={label}
-      className={`h-auto w-full border border-line ${wide ? 'hidden sm:block' : 'block sm:hidden'}`}
+      className={`h-auto w-full border border-line ${wide ? 'block' : 'hidden'}`}
       style={{ imageRendering: 'pixelated', background: C.k }}
     >
       {PANELS.map((panel, i) => (
@@ -127,7 +127,7 @@ export default function FreeRisksMeme({ className = '' }) {
     </svg>
   );
   return (
-    <figure data-testid="free-risks-meme" data-md-skip className={`max-w-[360px] sm:max-w-[720px] ${className}`}>
+    <figure data-testid="free-risks-meme" data-md-skip className={`w-full max-w-[720px] ${className}`}>
       {svg(true)}
       {svg(false)}
       <figcaption className="mt-2 text-[13px] text-faint">Free compute comes with free risks: expect outages, snapshot often.</figcaption>
