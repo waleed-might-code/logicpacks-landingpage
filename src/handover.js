@@ -192,7 +192,7 @@ export const WHEN_TO_USE = "Use it when someone you don't want to hand your secr
 // cloudflare-public/tunnel-quick (7/7, no account, temporary link) are public; Cloudflare Pages is the wrangler step in
 // lesson 10 and in game-dev-web-public/itch-and-own-host-deploy (no standalone public pack yet: cloudflare/pages-deploy
 // and cloudflare/tunnel-named are still private). `logicpacks deploy` and our own hosting need lp 1.0.22: not claimed.
-export const SHIP = 'Put it online for people anywhere: your agent can publish your site under your own free accounts, on GitHub Pages (pack github-ops/github-pages) or Cloudflare Pages, or give it a temporary public link straight from your computer with a Cloudflare quick tunnel, no account needed (pack cloudflare/tunnel-quick). You do not need to know what GitHub or Cloudflare are first: the agent does the setup, and you only sign up for the free account when it asks.';
+export const SHIP = 'Put it online for people anywhere: your agent can publish your site under your own free accounts, on GitHub Pages (pack github-ops/github-pages) or Cloudflare Pages, or give it a temporary public link straight from your computer with a Cloudflare quick tunnel, no account needed (pack cloudflare/tunnel-quick). You do not need to know what GitHub or Cloudflare are first: the agent does the setup, and you only sign up for the free account when it asks. The course explains both in plain words (logicpacks.io/learn/github-and-cloudflare).';
 export const SHARE_ACCESS = 'Share access without learning the plumbing: you never have to learn what GitHub or an API key is to let someone work on your code. Your agent handles it with LogicPacks: the repo invite (logicpacks.io/<owner>/<repo>/invite), a key per person that their agent can use but never see, and taking the keys back with one command.';
 export const NOT_A = 'What it is not: a code editor or an AI model provider. It works with the editor, agent and models you already use.';
 export const NOT_FOR = [SHIP, SHARE_ACCESS, NOT_A];
@@ -335,15 +335,15 @@ export const LEAD = {
 };
 // Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
 // as live on 2026-12-06: guest = 1 small machine, 20 hours a month, no public ports; web/jupyter/code sign-in link;
-// images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 12 lessons +
+// images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 14 lessons +
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
   ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with OpenCode and its free model, Python, Jupyter and a cybersecurity lab image. A guest gets 1 small machine, 20 hours a month, no public ports, and it runs on community hardware, so expect outages.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
-  // licence lets others do (lesson 9), not yet how to choose one for your own code.
-  ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and what a licence lets others do with your code (logicpacks.io/learn/remix).'],
-  ['Learners', 'The free course at logicpacks.io/learn: twelve short lessons on building with AI agents, plus a hands-on cybersecurity track of ten labs on a machine of your own.'],
+  // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
+  ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],
+  ['Learners', 'The free course at logicpacks.io/learn: fourteen short lessons on building with AI agents, plus a hands-on cybersecurity track of ten labs on a machine of your own.'],
   ['People starting an app', 'Templates at logicpacks.io/templates: small apps that run with one command on built-in mocks, no keys needed.'],
   ['People adding a developer to an app with paid keys', "Each person gets their own key that their agent can use but never see, limited to the hosts you allow, rate-limited, expiring and revocable. Your real key never leaves your machine."],
   ['Teams and maintainers handing a codebase to an agent', 'A pack carries the purpose, rules, setup and playbooks, so the next agent or developer starts the same way every time.'],
