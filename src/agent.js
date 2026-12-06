@@ -14,7 +14,10 @@ import { DOCS, LIVE } from './release';
 import { BUNDLE_LINE, COURSE, LESSONS, MISSION, lessonPath } from './course';
 import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
-import { BOARD } from './leaderboard';
+import { BOARD, BOARD_PUBLIC } from './leaderboard';
+import { TEAM } from './team';
+// The latest CLI on PyPI (checked 2026-12-06: logicpacks 1.0.23).
+export const LP_VERSION = '1.0.23';
 import { trackLessonPath, visibleTracks } from './tracks';
 
 // The Spaces pages for agents (src/spacesMd.js); the workspace app's own why/compare
@@ -56,7 +59,7 @@ export const PAGES = [
   ...GUIDES.map((g) => ({ path: guidePath(g), md: `${guidePath(g)}.md`, title: g.h1, og: 'learn', summary: `Install guide: ${g.what.replace(/`|\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}`, description: `${g.h1}, step by step for Windows, macOS and Linux: ${g.what.replace(/`|\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}` })),
   { path: '/build', md: '/build.md', title: 'What to build', og: 'learn', summary: `${BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')} Mapped to the UN Sustainable Development Goals: ${FOCUS.map((g) => `${g.n} ${g.name}`).join(', ')}.`, description: BUILD.lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
   ...FOCUS.map((g) => ({ path: goalPath(g), md: `${goalPath(g)}.md`, title: `Goal ${g.n}: ${g.name}`, og: 'learn', summary: `What to build for UN SDG ${g.n} (${g.name}): ${g.ideas.map((x) => x.title).join('; ')}.`, description: `Project ideas for UN Sustainable Development Goal ${g.n}, ${g.name}: ${g.ideas.map((x) => x.title).join('; ')}.` })),
-  { path: '/leaderboard', md: '/leaderboard.md', title: 'Leaderboard', og: 'learn', summary: `${BOARD.lead} ${BOARD.rankLine} Live JSON: /leaderboard.json.`, description: `${BOARD.lead}` },
+  ...(BOARD_PUBLIC ? [{ path: '/leaderboard', md: '/leaderboard.md', title: 'Leaderboard', og: 'learn', summary: `${BOARD.lead} ${BOARD.rankLine} Live JSON: /leaderboard.json.`, description: `${BOARD.lead}` }] : []),
   // Tracks that need LogicPacks Machines: prerendered only when visible (live, or a staged preview).
   ...visibleTracks().filter((t) => t.id !== 'agents').flatMap((t) => [
     { path: t.path, md: `${t.path}.md`, title: t.title, og: 'learn', noindex: !t.live, summary: `Free course track: ${t.lead}`, description: `Free course track: ${t.lead}` },
@@ -101,6 +104,7 @@ export const OLD_REDIRECTS = [
   ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
   ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
   ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/roadmap', '/docs/roadmap'], ['/everyone', '/for-everyone'],
+  ...(BOARD_PUBLIC ? [] : [['/leaderboard', '/build#share'], ['/leaderboard.md', '/build.md'], ['/leaderboard.json', '/build.md']]),
   ['/hosting', '/how-we-host'], ['/hosting.md', '/how-we-host.md'], ['/infrastructure', '/how-we-host'], ['/infrastructure.md', '/how-we-host.md'],
 ];
 
@@ -390,13 +394,19 @@ export function jsonLd(path = '/') {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       installUrl: `${SITE_URL}/setup.md`,
       downloadUrl: 'https://pypi.org/project/logicpacks/',
-      softwareVersion: '1.0.21',
+      softwareVersion: LP_VERSION,
       softwareHelp: `${SITE_URL}/docs`,
       author: { '@id': `${SITE_URL}/#developer` },
       publisher: { '@id': `${SITE_URL}/#logicpacks` },
       provider: { '@id': `${SITE_URL}/#org` },
     },
   ];
+  // /about: the people accountable for LogicPacks and who funds it (Waleed 2026-12-06). No invented job titles.
+  if (path === '/about') {
+    graph.find((n) => n['@id'] === `${SITE_URL}/#logicpacks`).funder = [{ '@id': `${SITE_URL}/#org` }, { '@type': 'Organization', name: 'DSM Ventures' }, { '@id': `${SITE_URL}/#developer` }];
+    for (const p of TEAM)
+      graph.push({ '@type': 'Person', '@id': `${SITE_URL}/about#${p.slug}`, name: p.name, ...(p.role ? { jobTitle: p.role } : {}), ...(p.photo ? { image: `${SITE_URL}/team/${p.slug}.webp` } : {}), worksFor: { '@id': `${SITE_URL}/#logicpacks` } });
+  }
   // Home: the pitch Q&As as structured data (same words as /index.md and the visible <details> on the page).
   if (path === '/')
     graph.push({

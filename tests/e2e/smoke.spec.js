@@ -259,26 +259,15 @@ test.describe('LogicPacks landing: smoke', () => {
     await ctx.close();
   });
 
-  test('home numbers: the token total in full digits rolls up, requests count up and the bars grow in view', async ({ page }) => {
+  test('home "used by us": one honest line and the command, no token counter or requests chart (2026-12-06)', async ({ page }) => {
     await page.goto('/');
     await page.locator('[data-testid=pack-opening][data-ready=true]').waitFor({ state: 'attached' });
     await page.keyboard.press('Escape');
-    await expect(page.locator('html')).not.toHaveAttribute('data-open', /.*/, { timeout: 1500 });
-    const full = (await page.getByTestId('stat-tokens').locator('.sr-only').textContent()).trim();
-    expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
-    await page.locator('#numbers').scrollIntoViewIfNeeded();
-    // After the roll-up the tiles tick at the real 7-day rate: never below the measured total, and moving.
-    const tiles = () => page.locator('.px-flap__d > span').evaluateAll((els) => els.map((e) => Math.round(-parseFloat(e.style.transform.match(/-?[\d.]+/)[0]) / 1.08)).join(''));
-    await expect(page.getByTestId('stat-tokens')).toHaveAttribute('data-live', 'true', { timeout: 10000 });
-    const a = Number(await tiles());
-    expect(a).toBeGreaterThanOrEqual(Number(full.replace(/,/g, '')));
-    await expect.poll(async () => Number(await tiles()), { timeout: 3000 }).toBeGreaterThan(a);
-    await page.locator('#requests').scrollIntoViewIfNeeded();
-    // The section is content-visibility:auto (it lays out as it nears the viewport): bring the bars themselves in.
-    await page.getByTestId('requests-bars').scrollIntoViewIfNeeded();
-    await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true', { timeout: 8000 });
-    await expect(page.getByTestId('stat-requests').locator('.sr-only').first()).toHaveText(/^\d+k$/);
-    // No horizontal scroll.
+    await page.locator('#traction').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('traction')).toContainText('internally since April 2026');
+    await expect(page.locator('#traction code')).toContainText('uvx logicpacks@latest add github.com/<owner>/<repo> --clone');
+    await expect(page.getByTestId('stat-tokens')).toHaveCount(0);
+    await expect(page.locator('a[href="/leaderboard"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
@@ -389,7 +378,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.waitForLoadState('networkidle');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free compute for everyone. Instant.');
     await expect(page.getByTestId('program-compute').getByTestId('badge-live')).toBeVisible();
-    await expect(page.getByTestId('program-ads')).toContainText('Coming soon');
+    await expect(page.getByTestId('program-ads')).toContainText('By request, limited');
     // No video bytes before the visitor gets near the clips; on a phone without Wi-Fi they wait for a tap.
     expect(media).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -441,14 +430,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page).toHaveTitle('Download LogicPacks');
   });
 
-  for (const path of ['/build', '/build/clean-energy', '/install', '/install/git', '/leaderboard', '/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
+  for (const path of ['/build', '/build/clean-energy', '/install', '/install/git', '/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {
     test(`${path} loads directly (SPA fallback)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
 
-  for (const path of ['/', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/leaderboard', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

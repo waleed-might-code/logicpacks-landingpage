@@ -174,10 +174,11 @@ export const PROMPT_EXAMPLES = [
 // hand/skills, acceptance tests/acceptance/skills.py 1-5 green) and it is verified from a logicpacks.io/lp.sh install.
 export const PROMPT_LINES = PROMPT_EXAMPLES.filter((e) => e.works).map((e) => e.text);
 
-// Proof line (Waleed 2026-12-05). logicpacks.io registered 2026-02-27 (RDAP). TechRealm is the dev arm (Cherry note
-// logicpacks-v2-spec.md). Checked 2026-12-05: 424 repos owned by Majboor + 470 by waleedsworld (about 790 non-fork,
-// ~15 GB), consistent with 400+ repos and 50M+ lines. Never name clients.
-export const PROOF = 'Since February 2026, TechRealm, our AI development arm, has handed 400+ repos and over 50 million lines of code between people and agents with packs, across our own companies.';
+// Traction line (Waleed 2026-12-06, after an outside review): no self-reported headline numbers as proof (the token counter
+// and "400+ repos" are gone). Internal use is dated from our agents' token logs, which start 2026-04-26.
+export const TRACTION = "We've used LogicPacks internally since April 2026 across our own projects. Try it on your own repo now.";
+export const TRY_CMD = AGENT_ADD;
+export const PROOF = `${TRACTION} \`${TRY_CMD}\``;
 // Waleed 2026-12-05 (via coordinator): a PRIVATE disclosure program exists and independent researchers have tested it.
 // No public HackerOne/Bugcrowd pages yet (checked 2026-12-05: 404). Never name researchers; never link programs that do not exist.
 // Early users: ON HOLD (Waleed 2026-12-05). Do not publish names until the coordinator says so.
@@ -208,8 +209,10 @@ export const CASE = {
     ['LogicPacks', 'Their agent runs the app on local mocks from minute one. When they need the live services, each gets a per-person key their agent can use but never see, limited to the hosts you allow, rate-limited, expiring, and revocable at once. Your real keys stay on your machine. After two weeks, revoke: nothing to rotate.'],
   ],
 };
-export const SECURITY_PROOF = 'Tested by independent security researchers through our private disclosure program.';
-export const SECURITY_PROOF_MORE = 'Report issues to security@logicpacks.io. The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md). No third-party audit report has been published.';
+// Coordinator 2026-12-06: no claim of outside testing the site cannot show. True today: a private disclosure program,
+// the security.txt contact, and no third-party audit yet.
+export const SECURITY_PROOF = 'We run a private disclosure program: report a vulnerability to security@logicpacks.io (also in /.well-known/security.txt). No third-party audit yet.';
+export const SECURITY_PROOF_MORE = 'The code that holds your keys is open source (https://github.com/Tech-Realm/logicpacks-cli) with a security policy (https://github.com/Tech-Realm/logicpacks-cli/blob/main/SECURITY.md).';
 // Trust line (2026-12-05 review): true because values stay in the owner's local vault; a guest's request is relayed to the
 // owner's machine, which injects the value; the registry only issues signed tickets and never sees a value.
 // Waleed 2026-12-05: "We never store your keys." Verified against core efad560: the registry's /v1/keys keeps a shared
@@ -223,16 +226,16 @@ export const TRUST_PLAIN = [
   'A guest\u2019s agent only ever gets a sealed placeholder, never the key.',
   'When the guest\u2019s agent calls the API, their lp sends the request, with a ticket signed by the registry, through a tunnel to your machine. Your machine checks the ticket, the grant, the allowed hosts and the rate limit, adds the key, calls the provider and scrubs the key out of the response.',
   'So calls made with a guest\u2019s key are made from your machine, and access pauses while your machine is offline. You can revoke a grant at once.',
-  'The rate limit is per key and shared by all its guests. There is no spend cap yet: pair LogicPacks with a provider-side key that has its own spending limit.',
+  'Each key can carry a spend cap and a request quota per person, per day or month (`lp keys cap KEY @who --usd 5`), and rules per API endpoint for each person (`lp overlay rule add KEY --deny refunds --for @dev`). Your machine keeps a call log per person (`lp calls --who @dev`): names only, never values.',
   'For a key you share, the registry keeps only its name and its rules. Its hint is just \u201c\u2026***\u201d: no characters of the key ever reach the registry.',
 ];
 // Honest status for /keys, /security and /why (not shown on the home page).
+// lp 1.0.22 shipped endpoint rules, query/body conditions, the per-person call log, agent-set rules (MCP overlay_rule_add)
+// and spend caps (checked in logicpacks-spaces 39865df: lp/overlay/policy.py, engine.py, calllog.py, lp/caps.py).
 export const ROADMAP = [
-  'Allow or block specific endpoints per person (today: per host).',
-  'Block specific queries.',
-  'A call log you can view per person (today: local log lines on your machine).',
-  'Changing the rules by asking your agent.',
-  'A spend cap per key (today: a rate limit per key, shared by its guests).',
+  'An always-on managed key host, so guests keep working when your machine is off (today: your own machine or your own server, `lp keys host install user@host`).',
+  'A published third-party security audit (today: open source code and our private disclosure program).',
+  'Public bug bounty programs (today: report issues to security@logicpacks.io).',
 ];
 export const FOR_NOT = {
   // 2026-12-06: no longer the definition (an AI answer still framed LogicPacks as handoffs only); one use among several.
@@ -258,7 +261,7 @@ export const FOR_NOT = {
   // Invite contributor (coordinator 2026-12-05): web /<owner>/<repo>/invite, access links and MCP tools live; CLI invite,
   // offboard and access verify need 1.0.22; spend caps on invite keys come in 1.0.22 (rate limit only until then).
   // c12: the "needs 1.0.22, which is coming" clause read as "main features not out"; lead with what is live today.
-  invite: 'Add a contributor in one step, live today: open logicpacks.io/<owner>/<repo>/invite or use the MCP tool invite_contributor. It invites them on GitHub with your own login, gives them the pack and the keys they need inside your rules, and sends them a link their agent checks and confirms. We never store your keys or your GitHub token. Their keys expire, work only on the hosts you allow and are rate-limited; per-key spend caps are not there yet, so for metered APIs use a key with a spending limit set at the provider. To remove someone: lp revoke <KEY> --from <them>, and remove them on GitHub.',
+  invite: 'Add a contributor in one step, live today: open logicpacks.io/<owner>/<repo>/invite or use the MCP tool invite_contributor. It invites them on GitHub with your own login, gives them the pack and the keys they need inside your rules, and sends them a link their agent checks and confirms. We never store your keys or your GitHub token. Their keys expire, work only on the hosts you allow, are rate-limited and can carry a spend cap and endpoint rules per person. To remove someone: lp revoke <KEY> --from <them>, and remove them on GitHub.',
   // keyd + `lp host up` run on any macOS or Linux machine (core 3ccc259: keyd.serve, tunnel.start_quick_tunnel).
   offline: 'Guest calls are made from your machine, so access pauses while it is offline. For a contributor in another time zone, run the key host on an always-on Mac or Linux machine of yours.',
 };
@@ -276,7 +279,7 @@ export const OPEN = {
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
   cliOpen: true,
   cliRepo: 'https://github.com/Tech-Realm/logicpacks-cli',
-  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v1.0.21), and CHANGELOG.md lists every release (at most one a day). The repo is new because it is the open-source export of 5 December 2026; LogicPacks started in February 2026 and its first app shipped in November 2026.',
+  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v1.0.23), and CHANGELOG.md lists every release. Releases come at most daily, except fixes for broken installs or security. The repo is new because it is the open-source export of 5 December 2026; LogicPacks started in February 2026 and its first app shipped in November 2026.',
   text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The lp CLI and LogicPacks keys, the parts that hold your keys, are open source too (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
@@ -298,26 +301,31 @@ export const KEYS = {
   sub: 'Every teammate gets their own key that their agent can use but never see.',
   // True today: the key policy lives only on the owner's machine; a guest's agent has no way to edit it.
   owner: "Only the owner's agent can change the rules, never a guest's.",
-  live: 'Live today: a key per person that their agent can use but never see, with an expiry and instant revoke, limited to the hosts you allow and rate-limited. The real key never leaves your machine.',
-  coming: 'Coming: the call log you can view, endpoint rules, blocking specific queries, and changing the rules by asking your agent.',
+  live: 'Live today: a key per person that their agent can use but never see, with an expiry and instant revoke, limited to the hosts you allow, rate-limited, with a spend cap, rules per API endpoint and a call log per person. Your agent can set the rules from plain words. The real key never leaves your machine.',
+  coming: '',
   flow: ["Dev's agent", 'LogicPacks key', 'Your overlay', 'Stripe'],
   overlay: ['rules', 'log'],
   chips: [['refunds', 'blocked'], ['charges', 'read only']],
   asks: [
-    { text: 'block refunds for Ahmed', status: 'coming' },
-    { text: 'let the new dev read orders only', status: 'coming' },
-    { text: "show what Sara's agent called today", status: 'coming' },
+    { text: 'block refunds for Ahmed', status: 'live' },
+    { text: 'let the new dev read orders only', status: 'live' },
+    { text: "show what Sara's agent called today", status: 'live' },
   ],
 };
 
 // Trust facts (2026-12-05 review): retention, who can see what, disclosure, audit. Sources: the privacy page (Legal.jsx),
 // the registry code at core efad560 (usage dedup uses a hashed address, no raw address kept for counting).
+// Post-quantum key exchange (X25519 + ML-KEM-768 hybrid) is on logicpacks-spaces branch hand/pq for 1.0.24. Do NOT claim it
+// until that release is on PyPI and verified: flip PQ_LIVE then.
+export const PQ_LIVE = false;
+export const PQ_LINE = 'Sharing a key or a pack with a person uses hybrid post-quantum key exchange: X25519 plus ML-KEM-768 (FIPS 203), combined with HKDF, from the `cryptography` library.';
 export const TRUST_FACTS = [
+  ['Encryption', `Your vault uses AES-256-GCM; sharing with a person uses X25519 + HKDF-SHA256; identity and signatures use Ed25519. All from the standard open-source \`cryptography\` library, with no cipher code of our own.${PQ_LIVE ? ` ${PQ_LINE}` : ''}`],
   ['What we keep', 'Your @handle and your machines\' public keys; the packs and spaces you push and their metadata; invites, grants and masked key details (name, rules, a short hint). We keep these until you delete them or ask us to delete your @handle. Request logs hold only method, path, status and time, for a short time to run the service. Usage counts store one hashed address per pack per day, never the address itself.'],
   ['What we never keep', 'Key values and environment values. Not in the registry, a log, a ticket or a file we hold.'],
   ['Who can see shared code', 'Private by default. A private space or pack is visible only to the @handles you share it with, after they accept, and you can take it back at any time. Nothing is public until you publish it and it passes review.'],
-  ['Reporting a problem', 'Write to security@logicpacks.io (also in /.well-known/security.txt). We confirm we got it, fix it, and tell you when it is done.'],
-  ['Audits', 'No published third-party audit report yet. Tested by independent security researchers through our private disclosure program. The CLI and the keys daemon that hold your keys are open source (Apache-2.0), so you can audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. The code paths that handle keys are described in /security.md.'],
+  ['Report a vulnerability', 'Write to security@logicpacks.io (also in /.well-known/security.txt), or privately on GitHub: https://github.com/Tech-Realm/logicpacks-cli/security/advisories/new. We confirm we got it, fix it, and tell you when it is done.'],
+  ['Audits', 'No third-party audit yet. We run a private disclosure program (security@logicpacks.io); public bug bounty programs are not set up. The CLI and the keys daemon that hold your keys are open source (Apache-2.0), so you can audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. The code paths that handle keys are described in /security.md.'],
 ];
 
 // Vibe-coded apps (2026-12-05 review). Each checked in its own docs on 2026-12-05: Lovable (docs.lovable.dev/integrations/github,

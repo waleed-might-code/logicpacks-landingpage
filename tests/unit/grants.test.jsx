@@ -19,7 +19,10 @@ describe('/grants', () => {
     for (const p of PROGRAMS) expect(screen.getByTestId(`program-${p.id}`)).toHaveTextContent(p.title);
     expect(PROGRAMS.filter((p) => p.status === 'live').map((p) => p.id)).toEqual(['compute']);
     expect(screen.getByTestId('program-agents')).toHaveTextContent(BY_REQUEST);
-    expect(screen.getByTestId('program-ads')).toHaveTextContent('Coming soon');
+    // Waleed 2026-12-06: ads is by request (limited) like agentic and media; nothing "coming soon".
+    expect(screen.getByTestId('program-ads')).toHaveTextContent(BY_REQUEST);
+    expect(PROGRAMS.map((p) => p.status).every((s) => s === 'live' || s === 'request')).toBe(true);
+    expect(document.body.textContent).not.toMatch(/coming soon/i);
     expect(screen.getByTestId('grants-by')).toHaveTextContent(GRANTS_BY);
   });
 

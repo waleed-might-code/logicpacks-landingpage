@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { FUNDING } from '../team';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
 import { GPU_GRANTS_LIVE, GPU_LINE, freeCommitment } from '../release';
@@ -61,9 +62,7 @@ export default function PricingLab() {
           </div>
         </div>
         <p data-testid="compute-price" className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8">{GPU_GRANTS_LIVE ? <>Compute: your own machines are free. {GPU_LINE} Optional rented GPUs: provider's price, with a spend cap. <Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-ink">Live GPU prices</Link>.</> : <>Compute: your own machines are free. Optional rented GPUs: provider's price, with a daily spend cap.</>}</p>
-        <p className="mx-auto max-w-site px-4 pb-16 text-[13px] text-faint sm:px-8">
-          The workspace app (earlier product) keeps its own plans: <Link to="/overview" className="underline decoration-line underline-offset-4 hover:text-muted">overview</Link>.
-        </p>
+        <p data-testid="funding" className="mx-auto max-w-site px-4 pb-16 text-[14px] text-muted sm:px-8">Who pays for the free tier: {FUNDING.replace(' They pay for the free tier.', '')}. <Link to="/about#team" className="underline decoration-line underline-offset-4 hover:text-ink">Who we are</Link>.</p>
       </section>
     </LabShell>
   );

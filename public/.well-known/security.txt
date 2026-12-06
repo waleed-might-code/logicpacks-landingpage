@@ -1,6 +1,7 @@
 Contact: mailto:security@logicpacks.io
+Contact: https://github.com/Tech-Realm/logicpacks-cli/security/advisories/new
 Contact: https://github.com/Tech-Realm/pack-protocol/security/advisories/new
 Expires: 2027-12-04T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://logicpacks.io/.well-known/security.txt
-Policy: https://logicpacks.io/security
+Policy: https://logicpacks.io/docs/security

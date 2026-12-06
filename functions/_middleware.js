@@ -97,6 +97,7 @@ async function withLiveCount(res) {
 import { converterRoute } from './_converter.js';
 import { identityRoute } from './_identity.js';
 import { leaderboardRoute } from './_leaderboard.js';
+import { BOARD_PUBLIC } from '../src/leaderboard.js';
 
 // One-line installer: `curl -fsSL logicpacks.io/install | sh` (and /start) gets the script; a browser asking for HTML
 // gets the page (/start: what it does, the checksum, how to undo; /install: the install guides). Same file as /install.sh and /lp.sh.
@@ -116,7 +117,7 @@ export async function onRequest({ request, next, env }) {
   if (inst) return inst;
   const id = await identityRoute(request, env); // /@handle profiles and /j/<LP-code> share links (before the converter: /j is ours)
   if (id) return id;
-  const lb = await leaderboardRoute(request, env); // live /leaderboard.json and .md
+  const lb = BOARD_PUBLIC ? await leaderboardRoute(request, env) : null; // live /leaderboard.json and .md (off: no public ranking)
   if (lb) return lb;
   const cv = await converterRoute(request); // logicpacks.io/<owner>/<repo>: repo -> pack converter
   if (cv) return cv;

@@ -20,6 +20,7 @@ import { resolveLearn } from './tracks';
 import { BuildIndex, Goal } from './pages/Build';
 import { Guide, InstallIndex } from './pages/Install';
 import Leaderboard from './pages/Leaderboard';
+import { BOARD_PUBLIC } from './leaderboard';
 import { goalBySlug } from './build';
 import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
@@ -112,7 +113,7 @@ export default function App() {
   if (pathname.startsWith('/build/')) return <Goal slug={pathname.slice(7).replace(/\/$/, '')} />;
   if (pathname === '/install' || pathname === '/install/') return <InstallIndex />;
   if (pathname.startsWith('/install/')) return <Guide slug={pathname.slice(9).replace(/\/$/, '')} />;
-  if (pathname === '/leaderboard' || pathname === '/leaderboard/') return <Leaderboard />;
+  if (BOARD_PUBLIC && (pathname === '/leaderboard' || pathname === '/leaderboard/')) return <Leaderboard />;
   if (pathname === '/how-it-works') return <Learn />;
   if (pathname === '/about') return <About />;
   if (pathname === '/templates') return <Templates />;

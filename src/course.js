@@ -208,7 +208,7 @@ const ALL = [
         '- **Expire and revoke:** access ends by itself, or at once when you say so.',
       ]],
       ['How LogicPacks does it', [
-        'Your key sits in an encrypted vault on your machine. A teammate\'s calls go through your machine, which adds the key and scrubs it from the response, so access pauses while your machine is offline. There is no spend cap per key yet, so for metered APIs also set a spending limit at the provider.',
+        'Your key sits in an encrypted vault on your machine. A teammate\'s calls go through your machine, which adds the key and scrubs it from the response, so access pauses while your machine is offline. You can cap what each person spends (logicpacks keys cap), but the cap is an estimate, so for metered APIs also set a spending limit at the provider.',
       ]],
     ],
     tryIt: {

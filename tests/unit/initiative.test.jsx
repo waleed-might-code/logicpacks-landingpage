@@ -4,9 +4,9 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
 import { BUILD, FOCUS, REALITIES, SDGS } from '../../src/build';
 import { GUIDES, INSTALL } from '../../src/install';
-import { HONEST, TIERS, boardMarkdown, fmtTokens } from '../../src/leaderboard';
+import { BOARD_PUBLIC, HONEST, TIERS, boardMarkdown, fmtTokens } from '../../src/leaderboard';
 import { LESSONS } from '../../src/course';
-import { PAGES, llmsTxt } from '../../src/agent';
+import { OLD_REDIRECTS, PAGES, llmsTxt } from '../../src/agent';
 import { RESERVED } from '../../functions/_converter.js';
 
 const renderAt = (path) =>
@@ -98,25 +98,27 @@ describe('/leaderboard', () => {
     expect(md).toContain('cannot be made fully cheat-proof');
   });
 
-  it('loads rows from /api/leaderboard and shows the empty default view honestly', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ rows: [], reference: [], count: 0, since: '2026-11-29', to: '2026-12-05' }) })));
-    renderAt('/leaderboard');
-    await waitFor(() => expect(screen.getByTestId('lb-status')).toHaveTextContent('No Linked or Verified entries yet'));
-    expect(fetch).toHaveBeenCalledWith('/api/leaderboard?period=week&by=person&view=default');
-    expect(screen.getByTestId('lb-honest')).toHaveTextContent('Self-reported numbers cannot be made fully cheat-proof');
-    // lp 1.0.22 is on PyPI (2026-12-06): the page tells people how to push, and the "not yet" note is gone.
-    expect(screen.queryByTestId('push-not-yet')).toBeNull();
+  it('is hidden for now: /leaderboard 301s to the "Share your AI-for-good" section on /build (Waleed 2026-12-06)', () => {
+    expect(BOARD_PUBLIC).toBe(false);
+    expect(OLD_REDIRECTS).toContainEqual(['/leaderboard', '/build#share']);
+    renderAt('/build');
+    expect(screen.getByTestId('share')).toHaveTextContent('Share your AI-for-good');
+    expect(screen.getByTestId('share')).toHaveTextContent('#LogicPacks');
+    expect(screen.getByTestId('share')).toHaveTextContent('uvx logicpacks@latest stats push');
+    expect(screen.getByTestId('share')).toHaveTextContent('No public ranking');
   });
 });
 
 describe('wiring', () => {
   it('puts every new page in PAGES (so it gets a twin and a sitemap entry) and in llms.txt', () => {
     const paths = PAGES.map((p) => p.path);
-    for (const p of ['/build', '/install', '/leaderboard', '/install/git', `/build/${FOCUS[0].slug}`]) expect(paths).toContain(p);
+    for (const p of ['/build', '/install', '/install/git', `/build/${FOCUS[0].slug}`]) expect(paths).toContain(p);
     const l = llmsTxt();
     expect(l).toContain('## Install guides');
     expect(l).toContain('## What to build (UN Sustainable Development Goals)');
-    expect(l).toContain('## Leaderboard');
+    expect(l).not.toContain('## Leaderboard');
+    expect(l).toContain('## Share your AI-for-good');
+    expect(PAGES.map((p) => p.path)).not.toContain('/leaderboard');
   });
 
   it('keeps /build, /install and /leaderboard away from the repo converter', () => {

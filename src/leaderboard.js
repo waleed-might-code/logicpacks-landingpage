@@ -10,6 +10,20 @@ export const API = 'https://api.logicpacks.io';
 // Flip to true once that release is on PyPI (uvx logicpacks@latest stats --help works); until then no page tells
 // anyone to run them. The board and the registry checks are live either way.
 export const PUSH_LIVE = true; // lp 1.0.22 on PyPI (verified by the release agent, 2026-12-06)
+// Waleed 2026-12-06 (after an outside review): no public ranking for now. /leaderboard 301s to /build#share, its nav and
+// footer links and the home counter are gone, and /leaderboard.md|.json are not served. PUSH_LIVE stays: people can still
+// contribute their usage. Flip BOARD_PUBLIC to bring the page back.
+export const BOARD_PUBLIC = false;
+export const SHARE = {
+  title: 'Share your AI-for-good',
+  post: 'Built something with AI that helps people around you? Post it on social with #LogicPacks so others can find it and learn from it.',
+  push: 'Using AI for good? Add your token usage to the shared count. `stats push` shows exactly what it sends and asks first. No public ranking.',
+  cmds: ['uvx logicpacks@latest login --handle <your-name>', 'uvx logicpacks@latest stats push'],
+};
+export function shareMarkdown() {
+  const push = PUSH_LIVE ? ['', SHARE.push, '', '```sh', ...SHARE.cmds, '```'] : [];
+  return [`## ${SHARE.title}`, '', SHARE.post, ...push, ''].join('\n');
+}
 export const PUSH_NOT_YET = 'Pushing your own totals needs the `logicpacks stats` command, which is not in a public release yet. Until it is, the board holds only our own team\'s entry.';
 
 export const BOARD = {

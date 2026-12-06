@@ -11,7 +11,7 @@ const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home
 // (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
 const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar', 'comfybox'];
 const CHECKS = [
-  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'Since February 2026, TechRealm', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'tokens built with AI', 'requests, last 30 days', 'href="/index.md#numbers"', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured']],
+  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
   ['/how-it-works', 'text/html', ['Public posts, quoted as published. These people are not affiliated with LogicPacks.', '/flood/mitchellh.webp', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Give them your real keys', 'How the developer gets started']],
   ['/index.md', 'text/markdown', ['LogicPacks: skills, tools and compute for AI agents.', '### Let someone work on your app without giving them your keys.', 'GPUs are never free by default', 'Share access, not keys.', "Only the owner's agent can change the rules", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', '…***', ...OPERATOR]],
@@ -57,7 +57,7 @@ const CHECKS = [
   ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask tech-realm/tap/logicpacks', 'logicpacks pack allow', 'typing RUN', 'What protects you', 'Command reference'], ['majboor/tap', 'cherry', 'lp.ps1', 'You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
   ['/llms.txt', 'text/plain', ['Setup (once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
-  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'Since February 2026, TechRealm', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'tokens built with AI', 'requests, last 30 days', 'href="/index.md#numbers"', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured']],
+  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
   ['/how-it-works', 'text/html', ['Public posts, quoted as published. These people are not affiliated with LogicPacks.', '/flood/mitchellh.webp', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Give them your real keys', 'How the developer gets started']],
   ['/changelog', 'text/html', ['Changelog.', '1.0.14']],
@@ -80,8 +80,8 @@ const CHECKS = [
   ['/deploy/terms', 'text/html', ['No uptime promise', 'our own hardware in Pakistan'], NOT_HOME],
   ['/machines', 'text/html', ['our own hardware in Pakistan'], NOT_HOME],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
-  ['/grants', 'text/html', ['Free compute for everyone. Instant.', '20 hours a month', 'href="/gpu#apply"', 'By request: contact us. It may take longer.', 'doless.work', '70mm', 'Kling', 'Wan 2.2', 'FLUX.2', '/grants/media/70mm-film.webp', 'Grants by Aljash Trading / DSM Ventures.', 'type="text/markdown" href="https://logicpacks.io/grants.md"', ...OPERATOR], GRANTS_FORBIDDEN],
-  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small machine, 20 hours a month', 'Coming soon', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Aljash Trading / DSM Ventures.'], GRANTS_FORBIDDEN],
+  ['/grants', 'text/html', ['Free compute for everyone. Instant.', '20 hours a month', 'href="/gpu#apply"', 'By request, limited: a few grants for a few people.', 'doless.work', '70mm', 'Kling', 'Wan 2.2', 'FLUX.2', '/grants/media/70mm-film.webp', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm', 'type="text/markdown" href="https://logicpacks.io/grants.md"', ...OPERATOR], GRANTS_FORBIDDEN],
+  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small machine, 20 hours a month', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   ['/grants/media/wan22.webm', 'video/webm', []],
   ['/grants/media/flux2.webp', 'image/webp', []],
@@ -126,11 +126,26 @@ const CHECKS = [
   ['/templates', 'text/html', ['Start from a template.', 'Tech-Realm/starter-saas', 'type="text/markdown" href="https://logicpacks.io/templates.md"', ...OPERATOR]],
   ['/templates.md', 'text/markdown', ['Start from a template', 'github.com/Tech-Realm/starter-fullstack', '/edit', ...OPERATOR]],
   ['/llms.txt', 'text/plain', ['## Starter templates', 'Tech-Realm/starter-landing']],
+  // Trust pass (Waleed 2026-12-06, after an outside review): team + funding + contact, security copy = lp 1.0.23, no headline
+  // self-reported numbers, leaderboard hidden behind a 301 to /build#share.
+  ['/about', 'text/html', ['Huzaifa Shafi', 'Ahad Ather', 'Waleed Ajmal', 'Haroon Ajmal', 'Funded by Al Jash Trading (AJT) / DSM Ventures, with TechRealm', 'hello@logicpacks.io', '"@type":"Person"', '"funder"'], ['jobTitle', 'Aljash']],
+  ['/about.md', 'text/markdown', ['## Team', '## Funding', 'Funded by Al Jash Trading (AJT)', 'cryptography'], ['standard library only']],
+  ['/llms.txt', 'text/plain', ['Funded by Al Jash Trading (AJT)', '## Share your AI-for-good', 'stats push'], ['## Leaderboard', '400+ repos', 'By the numbers']],
+  ['/index.md', 'text/markdown', ['internally since April 2026'], ['400+ repos', '## By the numbers', 'Tested by independent']],
+  ['/pricing', 'text/html', ['Al Jash Trading (AJT) / DSM Ventures']],
+  ['/grants', 'text/html', ['Grants by Al Jash Trading (AJT) / DSM Ventures'], ['Aljash']],
+  ['/build', 'text/html', ['Share your AI-for-good', '#LogicPacks', 'id="share"', 'No public ranking'], ['href="/leaderboard"']],
+  ['/security.md', 'text/markdown', ['AES-256-GCM', 'X25519', 'Ed25519', '`cryptography`', 'lp keys cap', 'lp overlay rule add', 'lp calls --who', '## Report a vulnerability', 'No third-party security audit yet'], ['keystream', 'no spend cap', 'There is no spend cap', 'keyd.log', 'Tested by independent', 'ML-KEM']],
+  ['/keys.md', 'text/markdown', ['lp keys cap', 'lp calls --who', 'overlay_rule_add'], ['Roadmap (not built yet)']],
+  ['/roadmap.md', 'text/markdown', ['third-party security audit'], ['spend cap per key', 'call log you can view', 'Windows support']],
+  ['/trust', 'text/html', ['Report a vulnerability', 'No third-party audit yet', 'AES-256-GCM'], ['Tested by independent', 'ML-KEM']],
+  ['/safety.md', 'text/markdown', ['AES-256-GCM', 'spend cap', 'No third-party audit yet']],
+  ['/.well-known/security.txt', 'text/plain', ['Policy: https://logicpacks.io/docs/security', 'logicpacks-cli/security/advisories/new']],
 ];
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
 if (!base.includes('localhost')) {
-  for (const [from, to] of [['/hosting', '/how-we-host'], ['/infrastructure', '/how-we-host'], ['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
+  for (const [from, to] of [['/hosting', '/how-we-host'], ['/infrastructure', '/how-we-host'], ['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md'], ['/leaderboard', '/build#share'], ['/leaderboard.md', '/build.md']]) {
     const res = await fetch(base + from, { redirect: 'manual' });
     const loc = (res.headers.get('location') || '').replace(base, '');
     const ok = res.status === 301 && loc === to;

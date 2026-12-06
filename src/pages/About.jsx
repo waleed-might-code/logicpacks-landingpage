@@ -4,6 +4,8 @@ import { CODEBASE_ACCESS, HERO, HISTORY, LEAD, WHEN_TO_USE, WHO_FOR, WHO_NOT } f
 import { COURSE, LESSONS, MISSION, lessonPath } from '../course';
 import { COMPANY } from '../site';
 import Email from '../components/Email';
+import TeamAvatar from '../components/TeamAvatar';
+import { CONTACT_EMAIL, FUNDING, TEAM } from '../team';
 
 // /about (Waleed 2026-12-05): the mission, under the concrete product. The markdown twin is /about.md
 // (src/spacesMd.js aboutMarkdown), which carries the same mission section after the product facts.
@@ -61,7 +63,20 @@ export default function About() {
         </ol>
       </section>
       <section className="mx-auto max-w-site px-4 pb-24 sm:px-8">
-        <h2 className="text-[20px] text-ink">Who we are</h2>
+        <h2 id="team" className="text-[20px] text-ink">Who we are</h2>
+        <ul data-testid="team" className="mt-6 grid max-w-[48rem] grid-cols-2 gap-6 sm:grid-cols-4">
+          {TEAM.map((p) => (
+            <li key={p.slug} id={p.slug}>
+              <TeamAvatar person={p} />
+              <p className="mt-3 text-[16px] text-ink">{p.name}</p>
+              {p.role ? <p className="text-[14px] text-muted">{p.role}</p> : null}
+            </li>
+          ))}
+        </ul>
+        <p data-testid="accountable" className="mt-6 max-w-[40rem] text-[16px] leading-relaxed text-muted">
+          The people above answer for LogicPacks. Write to <Email address={CONTACT_EMAIL} className={linkCls} />; security reports to <Email address="security@logicpacks.io" className={linkCls} />.
+        </p>
+        <p data-testid="funding" className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-ink">{FUNDING}</p>
         <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-muted">
           Developed by TechRealm, our AI development arm. Operated by {COMPANY.name}, {COMPANY.city}, since {COMPANY.since}. {HISTORY}
         </p>

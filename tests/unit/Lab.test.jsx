@@ -47,31 +47,14 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     for (const l of ['Packs', 'Docs', 'Download']) expect(nav.getByRole('link', { name: l })).toBeInTheDocument();
   });
 
-  it('numbers: big rounded-down figures, a footnote for the token caveat, a daily requests bar chart and one Source link', () => {
+  it('no self-reported headline numbers: one honest "used by us" line and the command (Waleed 2026-12-06)', () => {
     const { container } = renderAt('/');
-    const n = homeNumbers();
-    // Waleed 2026-12-05: the token total in full digits (rounded down, never padded), one section of its own.
-    const full = Math.floor(n.tokens.value).toLocaleString('en-US');
-    expect(full).toMatch(/^\d{1,3}(,\d{3})+$/);
-    expect(screen.getByTestId('stat-tokens').querySelector('.sr-only')).toHaveTextContent(full);
-    expect(screen.getByTestId('stat-tokens')).toHaveTextContent(/tokens built with AI\*$/);
-    // Tiles reserve the widest value the 7-day extrapolation can reach, so the ticker never adds a tile (no layout shift).
-    const maxDigits = String(Math.floor(n.tokens.value + (n.tokens.ratePerSec || 0) * 7 * 86400)).length;
-    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d').length).toBe(maxDigits);
-    // Waleed 2026-12-05 "make the numbers always moving": an honest live estimate from real data.
-    expect(n.tokens.ratePerSec).toBeGreaterThan(0);
-    expect(Date.parse(n.tokens.measuredAt)).not.toBeNaN();
-    // The pixel 5 must not read as an S: tile digits are our own 5x7 set, never the Pixelify glyphs.
-    expect(screen.getByTestId('stat-tokens').querySelectorAll('.px-flap__d svg.px-digit').length).toBe(maxDigits * 10);
-    expect(fmtShort(n.tokens.value)).toBe(`${Math.floor(n.tokens.value / 1e8) / 10}B`);
-    expect(screen.getByTestId('stat-requests').querySelector('.sr-only')).toHaveTextContent(fmtShort(n.requests.value));
-    expect(screen.getByTestId('stat-requests')).toHaveTextContent(/requests, last 30 days/);
-    expect(screen.getByRole('link', { name: /^Footnote: Measured total as of \d{1,2} [A-Z][a-z]{2} \d{4}, ticking at our average rate over the last 7 days; an estimate between measurements\. incl\. cache reads; Claude Code \+ Codex logs; since / })).toHaveAttribute('href', '/index.md#numbers');
-    expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute('href', '/index.md#numbers');
-    const bars = screen.getByTestId('requests-bars').querySelectorAll('rect');
-    expect(bars).toHaveLength(n.requests.daily.length);
-    expect(n.requests.daily.reduce((a, d) => a + d.requests, 0)).toBe(n.requests.value);
-    expect(container.querySelector('#numbers').textContent).not.toMatch(/apps measured|techrealm\.online|Cloudflare analytics/);
+    expect(screen.queryByTestId('stat-tokens')).toBeNull();
+    expect(screen.queryByTestId('stat-requests')).toBeNull();
+    expect(container.querySelector('#numbers')).toBeNull();
+    expect(screen.getByTestId('traction')).toHaveTextContent("We've used LogicPacks internally since April 2026 across our own projects. Try it on your own repo now.");
+    expect(container.querySelector('#traction').textContent).toContain('uvx logicpacks@latest add github.com/<owner>/<repo> --clone');
+    expect(container.textContent).not.toMatch(/400\+ repos|tokens built with AI|Leaderboard/);
   });
 
   it('from us is a carousel of the real visuals with names only', () => {
@@ -442,8 +425,8 @@ describe('/learn free course and the mission', () => {
     expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
     expect(ids.indexOf('mission')).toBeGreaterThanOrEqual(0);
-    expect(ids.indexOf('mission')).toBeLessThan(ids.indexOf('numbers'));
-    expect(ids.indexOf('numbers')).toBeLessThan(ids.indexOf('from-us'));
+    expect(ids.indexOf('mission')).toBeLessThan(ids.indexOf('traction'));
+    expect(ids.indexOf('traction')).toBeLessThan(ids.indexOf('from-us'));
     expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent('Learn');
     expect(screen.getByRole('navigation', { name: 'Footer' })).toHaveTextContent('Learn');
     // The mission never names a country; the only mention is the honest hosting notice by the launch cards (2026-12-05).

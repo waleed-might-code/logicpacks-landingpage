@@ -1,9 +1,10 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
-import { appStat, byTheNumbersMarkdown } from './siteStats';
+import { appStat } from './siteStats';
+import { CONTACT_EMAIL, FUNDING, TEAM, teamMarkdown } from './team';
 import { MISSION, COURSE, LESSONS, lessonPath } from './course';
 import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
-import { BOARD, PUSH_LIVE, PUSH_NOT_YET } from './leaderboard';
+import { shareMarkdown } from './leaderboard';
 import { templatesMarkdownList } from './templates';
 import { CODEBASE_ACCESS, BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, PITCH_LEAD, PITCH_KEYS, LEAD, WHO_FOR, WHO_NOT, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
@@ -142,7 +143,6 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **Sharing a vibe-coded app:** ${FOR_NOT.share}`,
     `- **What a pack is:** ${PACK_DEF}`,
     `- **Security testing:** ${SECURITY_PROOF} ${SECURITY_PROOF_MORE}`,
-    ...(byTheNumbersMarkdown() ? [`- **By the numbers:** ${byTheNumbersMarkdown().replace(/^- /gm, '').replace(/\n+/g, ' ')}`] : []),
     `- **Where the key lives:** ${TRUST_PLAIN[0]} ${TRUST_PLAIN[2]} ${TRUST_PLAIN[3]} ${OPEN.cliLine} Plain words: ${SITE_URL}/security.md.`,
     `- **What it is for:** ${FOR_NOT.for} ${FOR_NOT.not} ${FOR_NOT.code} ${VIBE()}`,
     `- **${WHY_NOT.title}** ${whyNotLines()} ${WHY_NOT.honest}`,
@@ -200,7 +200,7 @@ ${PACK_DEF} Packs are guardrails for agentic programming. A secondary line we al
 - **Space:** a Git repository for one domain, with a category, a visibility (private by default, team, or public-approved after scan and lint), members, packs, and an env manifest that lists key NAMES only.
 - **Pack:** a folder in a space for one job an agent can finish and prove: \`pack.yaml\`, \`spec/SPEC.md\` (goal, steps, edge cases), \`spec/source.md\` (the redacted conversation it came from), \`code/\`, \`outcome/checks.yaml\` (what done means), \`refs/\` (links with a rights note).
 - **Key:** a secret value. It lives only in a local vault on the owner's machine (or a team host). The server stores metadata only: name, a hint that is only \`…***\`, provider, owner, host, created, grants, revoked.
-- **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+, standard library only) for macOS and Linux${LIVE.windows ? ' and Windows' : ''}. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
+- **lp** (also installed as **logicpacks**): one command line tool (Python 3.9+; its only dependency is the widely used \`cryptography\` library, which provides all of its encryption) for macOS and Linux${LIVE.windows ? ' and Windows' : ''}. macOS and Linux ship a printer command \`/usr/bin/lp\`; if \`lp --version\` does not print \`lp 1.x\`, use \`logicpacks\` (same tool, same subcommands). Commands: \`lp spaces search\`, \`lp space clone|init|publish\`, \`lp pack find|use|check\`, \`lp key add|ls|kill\`, \`lp keys --json\`, \`lp run\`, \`lp share\`, \`lp revoke\`, \`lp grants\`, \`lp host up\`, \`lp login\`, \`lp scan\`, \`lp doctor\`.
 
 ## What it includes
 
@@ -223,6 +223,7 @@ Browse: ${u('/spaces')}. Machine-readable: ${u('/spaces.json')}.
 
 ${docsList()}
 
+${teamMarkdown()}
 ## Who builds it
 
 ${OPERATOR_SENTENCE} Address: ${COMPANY.address}. ${COMPANY.licence}. Company website: ${COMPANY.website}. Governing law: Abu Dhabi and UAE federal law; see ${u('/terms.md')}.
@@ -233,7 +234,7 @@ ${workspaceSection()}
 
 ## Contact
 
-WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.website}.`;
+Email ${CONTACT_EMAIL} (security: security@logicpacks.io). WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.website}.`;
 }
 
 export function whyMarkdown() {
@@ -348,13 +349,13 @@ export function safetyMarkdown() {
 
 ${allComing ? `> ${RELEASE_NAME} is ${COMING.toLowerCase()}: this page describes how the release is built to behave. ${u('/about.md')} lists the status of each part.\n\n` : ''}## 1. Key values never leave your machine
 
-A key you add with \`lp key add\` is stored in an encrypted vault file on your machine. The vault's master key is kept in the operating system's key store: the macOS keychain, Windows DPAPI, or Linux libsecret (where none exists, a file readable only by you, with a warning). The value is typed at a prompt or piped on stdin, never passed on the command line.
+A key you add with \`lp key add\` is stored in an encrypted vault file on your machine (AES-256-GCM from the standard open-source \`cryptography\` library). The vault's master key is kept in the operating system's key store: the macOS keychain, Windows Credential Manager, or Linux libsecret (where none exists, a file readable only by you, with a warning). The value is typed at a prompt or piped on stdin, never passed on the command line.
 
 The value is not sent to the LogicPacks registry, not written to any space or pack, not put in logs and not put in run tickets.
 
 ## 2. How programs use a key without seeing it
 
-\`lp run -- <command>\` starts the command with placeholders (\`lp_sealed_<id>\`) instead of values and points its HTTP(S) proxy at LogicPacks keys, a local service on 127.0.0.1 only. LogicPacks keys swaps the placeholder for the value on the way out, only to the hosts and for the packs the key allows, and within its rate limit. TLS is intercepted with a certificate generated on your machine and trusted only by that command (through SSL_CERT_FILE, NODE_EXTRA_CA_CERTS and REQUESTS_CA_BUNDLE), not by your system.
+\`lp run -- <command>\` starts the command with placeholders (\`lp_sealed_<id>\`) instead of values and points its HTTP(S) proxy at LogicPacks keys, a local service on 127.0.0.1 only. LogicPacks keys swaps the placeholder for the value on the way out, only to the hosts and for the packs the key allows, within its rate limit, its spend cap and the endpoint rules you set per person, and writes each call to a call log on your machine (names only, never values). TLS is intercepted with a certificate generated on your machine and trusted only by that command (through SSL_CERT_FILE, NODE_EXTRA_CA_CERTS and REQUESTS_CA_BUNDLE), not by your system.
 
 \`--inject\` puts the real value in the environment for a tool that cannot use a proxy. It is logged and flagged.
 
@@ -381,6 +382,8 @@ Spaces are private by default. A space is listed publicly only after a secret sc
 - A program run with \`lp run\` can misuse a key against the hosts it is allowed to reach. Allow as few hosts and packs per key as you can.
 - \`--inject\` mode exposes the value to that program.
 - A compromised machine exposes the vault on it.
+- Spend caps are estimates from provider prices: keep a spending limit at the provider too.
+- No third-party audit yet. Report a vulnerability to security@logicpacks.io (see /.well-known/security.txt).
 
 Full detail: ${u('/security.md')}, ${u('/keys.md')}, ${u('/sharing.md')}.
 
@@ -402,6 +405,8 @@ ${previewTop}> ${SPACES_DESCRIPTION}
 ${leadMarkdown()}
 ${MISSION.title}: ${MISSION.line}
 
+${FUNDING} Team: ${TEAM.map((p) => p.name).join(', ')} ([/about](/about.md#team)). Contact: ${CONTACT_EMAIL}.
+
 ${statusLine()}
 
 How it works: a person installs LogicPacks once ([setup guide](/setup.md)). After that, a request like "${TELL_EXAMPLES[0]}" makes their agent find a space by category, use a pack, run it with \`lp run\` so keys stay hidden, and report done when \`lp pack check\` passes.
@@ -415,7 +420,7 @@ ${forAssistants}
 ## From us, with love
 
 ${fromUsMarkdownList()}
-${byTheNumbersMarkdown() ? `\n## By the numbers\n\n${byTheNumbersMarkdown()}\n` : ''}
+
 
 ## Starter templates
 
@@ -441,10 +446,7 @@ ${BUILD.lead.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')} Index: [/build.md](/buil
 
 ${FOCUS.map((g) => `- [Goal ${g.n}: ${g.name}](${goalPath(g)}.md): ${g.ideas.map((x) => x.title).join('; ')}`).join('\n')}
 
-## Leaderboard
-
-${BOARD.lead} ${BOARD.rankLine} Live: [/leaderboard.md](/leaderboard.md), [/leaderboard.json](/leaderboard.json). ${PUSH_LIVE ? 'Push your own totals with `logicpacks stats push` (preview first) or the `push_stats` MCP tool.' : PUSH_NOT_YET}
-
+${shareMarkdown()}
 ${gpuLlmsSection()}## Documentation
 
 ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}

@@ -4,7 +4,7 @@ import HeroField from '../components/HeroField';
 import HeroPrompt from '../components/HeroPrompt';
 import PackOpening from '../components/PackOpening';
 import Initiative from '../components/Initiative';
-import { Requests, Tokens } from '../components/Numbers';
+import Traction from '../components/Traction';
 import FromUs from '../components/FromUs';
 import HeroWord, { HERO_SENTENCE } from '../components/HeroWord';
 import { HOME_MISSION } from '../components/Initiative';
@@ -19,7 +19,7 @@ import { MISSION } from '../course';
 // pixel/developer look). Page skeleton = NovaMotion full template "Écrin" (ln-dev7 landing pages: an opening scene
 // where a box opens and releases its contents, then the hero, the promises, the figures, a showcase, the footer).
 // Screens: pack opening -> hero (headline, prompt, one button, the cards that came out of the pack) -> initiative ->
-// tokens -> requests -> from us -> more. The full story stays in /index.md and /llms.txt; the "For AI agents &
+// used by us (one honest line + the command; the token counter and requests chart were removed 2026-12-06) -> from us -> more. The full story stays in /index.md and /llms.txt; the "For AI agents &
 // details" block below renders PITCH from src/handover.js.
 const MORE = [
   ['/how-it-works', 'How it works'],
@@ -81,8 +81,7 @@ export default function Lab() {
         <Initiative />
       </div>
       <div className="px-dither px-dither--up" style={{ '--c': '#12151a' }} aria-hidden="true" />
-      <Tokens />
-      <Requests />
+      <Traction />
       <FromUs />
 
       <section id="more" aria-labelledby="more-title" className="lp-snap relative mx-auto w-full max-w-[72rem] px-5 pb-16 pt-20 sm:px-8">

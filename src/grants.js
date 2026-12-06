@@ -1,3 +1,4 @@
+import { FUNDERS } from './team';
 // /grants (Waleed 2026-12-06): free compute now, the other grant programs by request. Single source for the page and its
 // markdown twin. Rules: only compute is live; no invented numbers, users or partners; no place names, no hosting-location
 // words; short copy. Numbers come from src/machines.js (GUEST_FREE) and src/gpu.js (the grant form on /gpu).
@@ -34,9 +35,10 @@ export const LIVE_NOW = [
   },
 ];
 
-export const BY_REQUEST = 'By request: contact us. It may take longer. We aim to accept more people and give more grants soon.';
+export const BY_REQUEST = 'By request, limited: a few grants for a few people. Contact us; it may take longer.';
 
-// One card per program. `source` is the waitlist tag; `live` only for compute.
+// One card per program. `source` is the waitlist tag; `live` only for compute. Waleed 2026-12-06 (cut list): only live or
+// by-request programs (agentic, media and ads go to a few people by request: "limited"); no "coming soon" lines.
 export const PROGRAMS = [
   {
     id: 'compute',
@@ -77,7 +79,7 @@ export const PROGRAMS = [
     title: 'Ads grants',
     sub: 'Google, Meta and more',
     sprite: 'key',
-    status: 'soon',
+    status: 'request',
     body: 'Ad credits for your launch.',
   },
 ];
@@ -133,7 +135,8 @@ export const FORM = {
   stored: 'We store your email and your project line only. Nothing is sent to you until we answer.',
 };
 
-export const GRANTS_BY = 'Grants by Aljash Trading / DSM Ventures.';
+// Coordinator 2026-12-06: one spelling everywhere (src/team.js FUNDERS).
+export const GRANTS_BY = `Grants by ${FUNDERS}.`;
 
 export const GRANT_OPTIONS = PROGRAMS.map((p) => [p.id, p.status === 'soon' ? `${p.title} (coming soon)` : p.title]);
 export const sourceFor = (id) => (PROGRAMS.find((p) => p.id === id) || PROGRAMS[0]).source;

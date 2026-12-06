@@ -52,10 +52,15 @@ and rate, injects the value and forwards. The value never leaves your machine ex
 `lp revoke OPENAI_API_KEY --from ahmed` (or `lp unshare OPENAI_API_KEY @ahmed`) stops it at once; `lp grants` lists grants;
 `lp host down` closes the tunnel. Needs `cloudflared` (mac: `brew install cloudflared`; Windows: `winget install Cloudflare.cloudflared`).
 
-## Roadmap (not built yet)
+## Rules, caps and the call log
 
-- Allow or block specific endpoints per person (today: per host).
-- Block specific queries.
-- A call log you can view per person (today: local log lines on your machine).
-- Changing the rules by asking your agent.
-- The github.com to logicpacks.io converter, with mock endpoints and demo data.
+```sh
+lp overlay rule add OPENAI_API_KEY --deny refunds --for @ahmed      # rules per API endpoint, per person
+lp overlay explain "read-only orders for ahmed" --apply             # or in plain words
+lp keys cap OPENAI_API_KEY @ahmed --usd 5                           # spend cap per day (--month, --requests)
+lp calls --who @ahmed --today                                       # the call log: names only, never values
+```
+
+Rules and caps are signed by your machine; a file that does not verify refuses every call with that key. Your agent can set
+them through the MCP tools (`overlay_rule_add`, `set_cap`). Dollar caps are estimates from provider prices: keep a spending
+limit at the provider too.
