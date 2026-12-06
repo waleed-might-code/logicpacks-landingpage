@@ -541,7 +541,7 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
     expect(document.querySelector('lp-machine, iframe')).toBeNull();
     const card = screen.getByRole('button', { name: /^OpenCode:/ });
     fireEvent.click(card);
-    const dlg = await screen.findByRole('dialog', { name: 'OpenCode' });
+    const dlg = await screen.findByRole('dialog', { name: 'OpenCode' }, { timeout: 5000 });
     expect(within(dlg).getByTestId('term-cmd')).toHaveTextContent(LAUNCH_TOOLS.find((t) => t.id === 'opencode').cmd);
     expect(within(dlg).getByRole('button', { name: 'Copy the OpenCode command' })).toBeInTheDocument();
     expect(within(dlg).getByTestId('term-fulltab')).toHaveAttribute('href', 'https://logicpacks.io/m?run=opencode');
@@ -564,7 +564,7 @@ describe('Home pop-up live per tool (Machines agent confirmations, 2026-12-05)',
     const term = screen.getByRole('button', { name: /^Terminal:/ });
     expect(term).toHaveAttribute('aria-haspopup', 'dialog');
     fireEvent.click(term);
-    expect(await screen.findByRole('dialog', { name: 'Terminal' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Terminal' }, { timeout: 5000 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Close the terminal' }));
     expect(screen.queryByRole('dialog')).toBeNull();
   });

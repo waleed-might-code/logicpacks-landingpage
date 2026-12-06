@@ -330,7 +330,7 @@ export function PixelDigit({ d }) {
 export function PixelNumber({ text }) {
   return (
     <span className="px-num" aria-hidden="true">
-      {[...text].map((ch, i) => (/\d/.test(ch) ? <PixelDigit key={i} d={ch} /> : <span key={i} className="px-num__ch">{ch}</span>))}
+      {[...String(text ?? "")].map((ch, i) => (/\d/.test(ch) ? <PixelDigit key={i} d={ch} /> : <span key={i} className="px-num__ch">{ch}</span>))}
     </span>
   );
 }

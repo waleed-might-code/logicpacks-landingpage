@@ -109,11 +109,11 @@ export function MinimalShell({ children }) {
       <main id="main">{children}</main>
       <footer className="relative">
         <div className="px-dither px-dither--up" style={{ '--c': '#12151a' }} aria-hidden="true" />
-        <div className="bg-[#12151a]">
+        <div className="px-wordmark-wrap bg-[#12151a]">
           <div aria-hidden="true" className="px-wordmark pt-6">LOGICPACKS</div>
-          <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[#2a2f38] px-5 py-7 font-mono text-[12px] text-[#8C8A85] sm:px-8">
-            <p>&copy; LogicPacks, TechRealm, {COMPANY.name}, {COMPANY.city}</p>
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="lp-foot mx-auto max-w-site border-t border-[#2a2f38] px-5 py-7 font-mono text-[12px] text-[#8C8A85] sm:px-8">
+            <p>&copy; LogicPacks, TechRealm, {COMPANY.name}, {COMPANY.city}<span className="mt-2 block sm:ml-4 sm:mt-0 sm:inline"><Email address="hello@logicpacks.io" className="hover:text-ink" /></span></p>
+            <nav aria-label="Footer" className="lp-foot__links">
               <Link to="/learn" className="hover:text-ink">Learn</Link>
               <Link to="/install" className="hover:text-ink">Install</Link>
               <Link to="/build" className="hover:text-ink">Build</Link>
@@ -122,7 +122,6 @@ export function MinimalShell({ children }) {
               <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
               <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
               <Link to="/trust" className="hover:text-ink">Trust</Link>
-              <Email address="hello@logicpacks.io" className="hover:text-ink" />
               <a href={COMPANY.whatsappUrl} className="hover:text-ink">WhatsApp</a>
               <a href="/llms.txt" className="hover:text-ink">llms.txt</a>
             </nav>

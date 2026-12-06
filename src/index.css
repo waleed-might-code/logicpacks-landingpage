@@ -470,7 +470,10 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 .px-nav .px-btn { padding: 10px 14px; font-size: 14px; }
 
 /* ---- Footer: giant cut-off wordmark (Browserbase / Dot) ---- */
-.px-wordmark { font: 700 min(15.5vw, 240px)/0.8 var(--px-font); letter-spacing: -0.01em; color: #262b35; white-space: nowrap; overflow: hidden; height: 0.62em; text-align: center; user-select: none; }
+/* Footer wordmark: the whole word at every width (Waleed 2026-12-06: "the logicpacks is being cut in the footer"). Sized
+   from its own container (cqw), so a narrow window or a side panel never crops it; the word is 5.69 em wide. */
+.px-wordmark-wrap { container-type: inline-size; }
+.px-wordmark { font: 700 min(16.6vw, 240px)/1 var(--px-font); font-size: min(16.6cqw, 240px); letter-spacing: -0.01em; color: #262b35; white-space: nowrap; overflow: visible; text-align: center; user-select: none; padding-bottom: 0.22em; }
 
 @media (prefers-reduced-motion: reduce) {
   .px-fan__slot, .px-fan__slot .px-card__holo, .px-pack__chev, .px-open__hint, .px-scene *, .px-flap__d > span { animation: none !important; transition: none !important; }
@@ -508,9 +511,14 @@ html[data-open='still'] .px-open__hint, html[data-open='still'] .px-open__skip {
 @media (max-width: 639px) {
   .px-term { place-items: start center; }
   .px-term__box { width: 100vw; height: var(--vvh, 100svh); margin-top: var(--vvt, 0px); padding: 8px; }
-  .px-term__head > p { width: auto; }
-  .px-term__cmd { order: 5; flex-basis: 100%; font-size: 12px; }
+  /* One row: title, Copy, Full tab, Close; the command on its own row, wrapped so none of it is cut off. */
+  .px-term__head { flex-wrap: wrap; row-gap: 6px; column-gap: 6px; }
+  .px-term__head > p { width: auto; min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+  .px-term__head > .px-btn { flex: 0 0 auto; padding-inline: 10px !important; }
+  .px-term__head > .px-term__cmd { order: 5; flex: 1 1 100%; font-size: 12px; white-space: normal; overflow-wrap: anywhere; word-break: break-all; overflow: visible; }
 }
+.px-term__short { display: none; }
+@media (max-width: 479px) { .px-term__long { display: none; } .px-term__short { display: inline; } }
 /* Home: the sections below the hero are not laid out or painted until they near the viewport (a slow phone spent
    ~0.45 s on them before its first paint). Each keeps a full-screen placeholder size, so the page height is stable. */
 .lp-home #mission, .lp-home #numbers, .lp-home #requests, .lp-home #from-us, .lp-home #more { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
@@ -611,4 +619,13 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
     bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); width: auto; height: auto; overflow: visible; clip: auto; z-index: 30;
     padding: 8px 10px; font: 500 12px/1.2 var(--px-mono); letter-spacing: 0; text-transform: none; color: var(--px-text); background: var(--px-raised); border: 2px solid var(--px-amber);
   }
+}
+/* Footer row: the copyright line, then the links in even columns (no lone link on its own line); one row on wide screens. */
+.lp-foot { display: grid; gap: 14px; }
+.lp-foot__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+@media (min-width: 640px) { .lp-foot__links { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.lp-foot__links > * { min-height: 28px; display: flex; align-items: center; }
+@media (min-width: 1200px) {
+  .lp-foot { grid-template-columns: auto 1fr; align-items: center; gap: 24px; }
+  .lp-foot__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; }
 }

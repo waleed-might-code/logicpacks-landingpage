@@ -159,7 +159,7 @@ export function Requests() {
         <div data-testid="stat-requests">
           <p className="leading-[0.9] text-[#ECE8DF] text-[clamp(84px,20vw,200px)]">
             <span className="sr-only">{fmtShort(nums.requests.value)}</span>
-            <span className="inline-block min-w-[4.2ch]"><PixelNumber text={fmtShort(Math.floor(req))} /></span>
+            <span className="inline-block min-w-[4.2ch]"><PixelNumber text={fmtShort(Math.floor(req)) ?? "0"} /></span>
           </p>
           <p className="mt-4 text-[18px] text-[#C9C5BC] sm:text-[22px]"><span className="px-font">{nums.requests.label}</span></p>
         </div>
