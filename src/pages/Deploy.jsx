@@ -36,6 +36,14 @@ function Waitlist({ source = 'site', label = 'Join the waitlist', testid = 'wait
   );
 }
 
+function GeoPane({ on, children }) {
+  return (
+    <div style={{ gridArea: '1 / 1' }} className={on ? '' : 'invisible'} aria-hidden={on ? undefined : 'true'} inert={on ? undefined : ''}>
+      {children}
+    </div>
+  );
+}
+
 function List({ items }) {
   return (
     <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-muted">
@@ -48,8 +56,7 @@ function List({ items }) {
 
 export default function Deploy() {
   const geo = useGeo();
-  const open = geo?.deploy;
-  const elsewhere = geo && !geo.deploy;
+  const view = !geo ? 'unknown' : geo.deploy ? 'open' : 'elsewhere';
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
@@ -58,25 +65,25 @@ export default function Deploy() {
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">
           LogicPacks Deploy puts your frontend on your own Cloudflare account and runs your backend API on our own hardware. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Backends run on free monthly compute credits, more for students.
         </p>
-        <div data-testid="geo" className="mt-8 max-w-[42rem] rounded-2xl border border-line p-6">
-          {!geo && <p className="text-[15px] text-muted">Open in Pakistan first. Elsewhere: coming soon, with a waitlist.</p>}
-          {open && (
-            <>
-              <div className={`${mono} text-ink`}>Open in Pakistan</div>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                {geo.capacity === 'open'
-                  ? 'You can deploy frontends and backends now.'
-                  : 'Frontends deploy now. Backend slots open in batches during early access: sign up now and your account is ready when a slot opens.'}
-              </p>
-            </>
-          )}
-          {elsewhere && (
-            <>
-              <div className={`${mono} text-ink`}>Coming soon{geo.country ? ` in your country (${geo.country})` : ''}</div>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">Deploy opens in Pakistan first. Leave your email and we will tell you when it opens where you are. We store your email only and send nothing before then.</p>
-              <Waitlist />
-            </>
-          )}
+        {/* All three views share one grid cell, so the box is as tall as the tallest from the first paint and the
+            country answer (after hydration) swaps the view without moving the page. Inactive views are hidden and inert. */}
+        <div data-testid="geo" data-view={view} className="mt-8 grid max-w-[42rem] rounded-2xl border border-line p-6">
+          <GeoPane on={view === 'unknown'}>
+            <p className="text-[15px] text-muted">Open in Pakistan first. Elsewhere: coming soon, with a waitlist.</p>
+          </GeoPane>
+          <GeoPane on={view === 'open'}>
+            <div className={`${mono} text-ink`}>Open in Pakistan</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              {geo?.capacity === 'open'
+                ? 'You can deploy frontends and backends now.'
+                : 'Frontends deploy now. Backend slots open in batches during early access: sign up now and your account is ready when a slot opens.'}
+            </p>
+          </GeoPane>
+          <GeoPane on={view === 'elsewhere'}>
+            <div className={`${mono} text-ink`}>Coming soon{geo?.country ? ` in your country (${geo.country})` : ''}</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">Deploy opens in Pakistan first. Leave your email and we will tell you when it opens where you are. We store your email only and send nothing before then.</p>
+            <Waitlist />
+          </GeoPane>
         </div>
         <div data-testid="free-tier-notice" className="mt-4 max-w-[42rem] rounded-2xl border border-line p-6">
           <p className="text-[15px] leading-relaxed text-muted">{FREE_TIER_NOTICE} <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">Live status</a>.</p>

@@ -9,8 +9,8 @@ import './index.css';
 // 5.6 s -> 1.6 s, 2026-12-06). A page hydrates only when its canonical URL is this address (a fallback shell, such as
 // /packs/_pack.html for a pack published after the build or the 404 page, renders from scratch) and it is not in
 // NO_HYDRATE. Every prerendered route was checked for React #418/#423 on 2026-12-06 (localStorage lp-hydrate-all=1
-// forces hydration for that check); /v2 and /deploy still mismatch.
-const NO_HYDRATE = new Set(['/v2', '/deploy']);
+// forces hydration for that check); /v2 still mismatches.
+const NO_HYDRATE = new Set(['/v2']); // /deploy hydrates cleanly since the deploy-page merge (2026-12-06)
 const norm = (p) => p.replace(/\/$/, '') || '/';
 const hydrates = (p) => {
   try { if (localStorage.getItem('lp-hydrate-all') === '1') return true; } catch { /* storage blocked */ }

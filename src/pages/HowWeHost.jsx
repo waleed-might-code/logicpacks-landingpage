@@ -42,7 +42,7 @@ function Bars({ n, series, max, height = 96, marks = [], label, readout, base = 
       <svg
         viewBox={`0 0 ${n * 4} ${H}`} preserveAspectRatio="none" shapeRendering="crispEdges" role="img" aria-label={label}
         className="block w-full touch-pan-y bg-[#0e1115]" style={{ height }}
-        onPointerMove={at} onPointerDown={at} onPointerLeave={() => setPick(null)}
+        onPointerMove={at} onPointerDown={at} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPick(null); }} /* a finger lifting fires pointerleave: keep the tapped day's value on touch */
       >
         {marks.map((m) => <rect key={m.v} x="0" y={H - y(m.v)} width={n * 4} height="0.5" fill={m.color} opacity="0.7" />)}
         {rects}

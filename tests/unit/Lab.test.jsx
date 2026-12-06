@@ -116,6 +116,19 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
   });
 });
 
+describe('/deploy', () => {
+  it('renders every country view in one fixed box, only the neutral one visible before the country is known', () => {
+    renderAt('/deploy');
+    const geo = screen.getByTestId('geo');
+    expect(geo).toHaveAttribute('data-view', 'unknown');
+    const panes = [...geo.children];
+    expect(panes).toHaveLength(3);
+    expect(panes.filter((p) => p.getAttribute('aria-hidden') === 'true')).toHaveLength(2);
+    expect(panes[0]).not.toHaveAttribute('aria-hidden');
+    expect(geo).toHaveTextContent('Open in Pakistan first');
+  });
+});
+
 describe('/packs', () => {
   it('lists every public pack with level, install line and "new" when there is no usage', () => {
     renderAt('/packs');
