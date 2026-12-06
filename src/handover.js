@@ -194,7 +194,7 @@ export const WHEN_TO_USE = "Use it when someone you don't want to hand your secr
 // and cloudflare/tunnel-named are still private). `logicpacks deploy` and our own hosting need lp 1.0.22: not claimed.
 export const SHIP = 'Put it online for people anywhere: your agent can publish your site under your own free accounts, on GitHub Pages (pack github-ops/github-pages) or Cloudflare Pages, or give it a temporary public link straight from your computer with a Cloudflare quick tunnel, no account needed (pack cloudflare/tunnel-quick). You do not need to know what GitHub or Cloudflare are first: the agent does the setup, and you only sign up for the free account when it asks.';
 export const SHARE_ACCESS = 'Share access without learning the plumbing: you never have to learn what GitHub or an API key is to let someone work on your code. Your agent handles it with LogicPacks: the repo invite (logicpacks.io/<owner>/<repo>/invite), a key per person that their agent can use but never see, and taking the keys back with one command.';
-export const NOT_A = 'What it is not: a code editor, an AI model provider, or an app store (to sell an app, list it on the App Store or Play Store). Putting your site or app online for anyone to use is something your agent can do with it (GitHub Pages, Cloudflare Pages or a Cloudflare tunnel).';
+export const NOT_A = 'What it is not: a code editor or an AI model provider. It works with the editor, agent and models you already use.';
 export const NOT_FOR = [SHIP, SHARE_ACCESS, NOT_A];
 // The concrete case first. Options 1 and 2 are generic facts; option 3 says only what is live (no cap, no viewable log yet).
 export const CASE = {
