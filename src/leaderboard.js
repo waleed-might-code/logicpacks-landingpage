@@ -9,7 +9,7 @@ export const API = 'https://api.logicpacks.io';
 // Live-only: `logicpacks stats` / the push_stats MCP tool ship in the next CLI release (branch hand/leaderboard).
 // Flip to true once that release is on PyPI (uvx logicpacks@latest stats --help works); until then no page tells
 // anyone to run them. The board and the registry checks are live either way.
-export const PUSH_LIVE = false;
+export const PUSH_LIVE = true; // lp 1.0.22 on PyPI (verified by the release agent, 2026-12-06)
 export const PUSH_NOT_YET = 'Pushing your own totals needs the `logicpacks stats` command, which is not in a public release yet. Until it is, the board holds only our own team\'s entry.';
 
 export const BOARD = {

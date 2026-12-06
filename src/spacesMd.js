@@ -459,7 +459,7 @@ ${DOCS.map((d) => `- [${d.title}](/${d.slug}.md): ${d.summary}`).join('\n')}
 
 ## Pages
 
-${pages.filter((p) => !p.path?.startsWith('/deploy') && !/^\/(learn|build|install)\//.test(p.path || '') && !p.path?.startsWith('/gpu')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
+${pages.filter((p) => !p.path?.startsWith('/deploy/') && !/^\/(learn|build|install)\//.test(p.path || '') && !p.path?.startsWith('/gpu')).map((p) => `- [${p.title}](${p.md}): ${p.summary}`).join('\n')}
 
 ## Workspace app (earlier product)
 

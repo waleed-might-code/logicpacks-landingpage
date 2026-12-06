@@ -14,9 +14,9 @@ describe('machines copy', () => {
     expect(FRONT).toBe('ssh -p 2200 m.logicpacks.io');
     expect(MACHINES.start[0][0]).toBe(FRONT);
   });
-  it('holds the unreleased CLI until lp 1.0.22', () => {
-    expect(REAL_LIVE.machinesCli).toBe(false);
-    expect(MACHINES.agentsSoon).toMatch(/lp 1\.0\.22/);
+  it('shows the machine CLI now that lp 1.0.22 is on PyPI (2026-12-06)', () => {
+    expect(REAL_LIVE.machinesCli).toBe(true);
+    expect(MACHINES.agents.length).toBeGreaterThan(0);
     expect(all).toMatch(/with lp 1\.0\.22\) gives the free tier/);
   });
   it('blocks mail ports and never promises uptime', () => {

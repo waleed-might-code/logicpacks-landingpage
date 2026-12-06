@@ -37,7 +37,8 @@ describe('gpu copy', () => {
   it('keeps /gpu off the repo converter', () => {
     expect(RESERVED.has('gpu')).toBe(true);
   });
-  it('deploy is not linked before it ships', () => {
-    expect(GPU_LIVE.deploy).toBe(false);
+  it('links deploy and the gpu CLI now that lp 1.0.22 is on PyPI (2026-12-06)', () => {
+    expect(GPU_LIVE.deploy).toBe(true);
+    expect(GPU_LIVE.cli).toBe(true);
   });
 });

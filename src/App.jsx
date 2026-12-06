@@ -34,6 +34,7 @@ import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
 import Status from './pages/Status';
 import Start from './pages/Start';
+import Deploy from './pages/Deploy';
 import Changelog from './pages/Changelog';
 import { PackPage, PacksIndex } from './pages/Packs';
 import { HERO } from './handover';
@@ -73,6 +74,7 @@ const TITLES = {
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
+  '/deploy': 'Deploy · LogicPacks',
   '/changelog': 'Changelog · LogicPacks',
   '/for-everyone': 'What happens when you say it · LogicPacks',
   '/research': 'Research · LogicPacks by TechRealm',
@@ -125,6 +127,7 @@ export default function App() {
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
   if (pathname === '/start') return <Start />;
+  if (pathname === '/deploy') return <Deploy />;
   if (pathname === '/changelog') return <Changelog />;
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces') return <Spaces />;

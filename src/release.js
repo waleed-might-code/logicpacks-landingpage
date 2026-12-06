@@ -19,7 +19,7 @@ export const REAL_LIVE = {
   teamHandover: false, // agent-tooling/team-handover pack (repo invites via gh, per-person key usage, team progress): draft L0 spec only on 2026-12-04, not published; flip when it is pushed public and I verify it
   repoPacks: false, // lp repo packs (init --repo, up, repo check, guard, Action): built on hand/repo, flip when released + verified on prod
   superSkills: false, // packs exported as standard Agent Skills (core 1.0.10); not on prod until it ships and I verify it
-  machinesCli: false, // logicpacks machine up / MCP machine_* tools (hand/machines): flip when lp 1.0.22 is on PyPI and verified; the ssh front door itself is live (verified 2026-12-05)
+  machinesCli: true, // lp 1.0.22 on PyPI, verified by the release agent 2026-12-06. logicpacks machine up / MCP machine_* tools (hand/machines): flip when lp 1.0.22 is on PyPI and verified; the ssh front door itself is live (verified 2026-12-05)
   cli: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): install via lp.sh on macOS, lp doctor, push, pack use/check
   keys: true, // verified 2026-12-04 from the preview URL, throwaway HOME + @handles (deleted): dummy key, lp run: child sees lp_sealed_, allowed host gets value, other host gets placeholder, responses scrubbed, key kill
   registry: true, // api.logicpacks.io: verified 2026-12-04 (GET /, /v1/stats, /v1/spaces answer with the documented shape)
@@ -29,7 +29,7 @@ export const REAL_LIVE = {
   windows: false, // lp.ps1 tested on Windows
   startWindows: true, // verified 2026-12-05 on GitHub windows-latest (private CI mirror Tech-Realm/logicpacks-cli-ci run 47525055365): install.ps1 via iex in PowerShell 5.1, start flow with OpenCode free model ran the app on mocks, PowerShell 7 rerun idempotent
   start: true, // verified 2026-12-05: /install with a repo arg on a clean macOS home and a clean Ubuntu 24.04 container: OpenCode free model ran the app on mocks
-  spaces122: false, // lp 1.0.22 space commands (space new/members/role/leave/remove, offboard, key give): passed on prod from the hand/starter CLI 2026-12-05; flip after 1.0.22 is on PyPI and re-checked
+  spaces122: true, // lp 1.0.22 on PyPI, verified by the release agent 2026-12-06. lp 1.0.22 space commands (space new/members/role/leave/remove, offboard, key give): passed on prod from the hand/starter CLI 2026-12-05; flip after 1.0.22 is on PyPI and re-checked
   // The registry checklist on /learn (Waleed's positioning, 2026-12-03).
   discovery: false, // open-source discovery: indexes MCP servers, Apify actors, Trigger.dev jobs, ...
   outcomeSearch: false, // natural-language search by outcome

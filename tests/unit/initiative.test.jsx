@@ -104,9 +104,8 @@ describe('/leaderboard', () => {
     await waitFor(() => expect(screen.getByTestId('lb-status')).toHaveTextContent('No Linked or Verified entries yet'));
     expect(fetch).toHaveBeenCalledWith('/api/leaderboard?period=week&by=person&view=default');
     expect(screen.getByTestId('lb-honest')).toHaveTextContent('Self-reported numbers cannot be made fully cheat-proof');
-    // live-only: until the CLI release ships, no page tells people to run `logicpacks stats`
-    expect(document.body.textContent).not.toMatch(/stats push/);
-    expect(screen.getByTestId('push-not-yet')).toHaveTextContent('not in a public release yet');
+    // lp 1.0.22 is on PyPI (2026-12-06): the page tells people how to push, and the "not yet" note is gone.
+    expect(screen.queryByTestId('push-not-yet')).toBeNull();
   });
 });
 

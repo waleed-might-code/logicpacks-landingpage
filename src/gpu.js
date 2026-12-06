@@ -17,7 +17,7 @@ export const GPU_API = 'https://deploy.logicpacks.io/v1/gpu';
 //   grants: the web form + status page against deploy.logicpacks.io (deployd gpu.py on the node)
 //   cli:    `logicpacks gpu ...` is in the released logicpacks on PyPI
 //   deploy: /deploy is live (link it then)
-export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: false, deploy: false };
+export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: true, deploy: true }; // cli: lp 1.0.22 on PyPI; deploy: /deploy live (2026-12-06)
 
 export const CREDIT_UNIT = '1 GPU credit = $0.01 of provider cost';
 export const DEFAULT_CREDITS = 60;
