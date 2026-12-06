@@ -9,7 +9,7 @@ export const START = {
   cliOnly: 'curl -fsSL https://logicpacks.io/install | sh',
   windows: "$env:LOGICPACKS_REPO='github.com/owner/repo'; irm https://logicpacks.io/install.ps1 | iex",
   uvx: 'uvx logicpacks@latest add github.com/owner/repo --clone',
-  prompt: 'Use logicpacks.io: read this pack, run the app on mocks, explain what it does, and ask me what I want to build or change.',
+  prompt: 'Use logicpacks.io: read this pack, run the app on mocks, explain what it does, and ask me what I want to build or change. When I want it online, deploy it with logicpacks deploy and give me the link (no dev setup? use a free LogicPacks machine: ssh -p 2200 m.logicpacks.io).',
   freeModel: 'opencode/big-pickle',
 };
 

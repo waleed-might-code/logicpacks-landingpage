@@ -77,7 +77,7 @@ export const runInLpUrl = (t, agent = 'opencode', task = 'deploy') =>
   `https://logicpacks.io/m?run=agent&repo=github.com/${t.repo}&agent=${agent}&task=${task}`;
 
 export const startPrompt = (t) =>
-  `Start a new project from github.com/${t.repo}. Read https://logicpacks.io/${t.repo}/edit.md and follow it: fork it to my GitHub with my own gh login, set it up on local mocks, and run it. Use only my own keys. Then help me make it mine.`;
+  `Start a new project from github.com/${t.repo}. Read https://logicpacks.io/${t.repo}/edit.md and follow it: fork it to my GitHub with my own gh login, set it up on local mocks, and run it. Use only my own keys. If I have no dev setup, do it all on a free LogicPacks machine (ssh -p 2200 m.logicpacks.io new github.com/<my fork>). Deploy it with logicpacks deploy and give me the public link to share. Then help me make it mine.`;
 
 export const templatesMarkdownList = () =>
   TEMPLATES.map((t) => `- **${t.name}** ([github.com/${t.repo}](https://github.com/${t.repo})): ${t.what} Stack: ${t.stack}. Run: \`${t.run}\`. Keys: ${t.keys.length ? t.keys.map(([k]) => `\`${k}\``).join(', ') + ' (mocked until you add your own)' : 'none'}.${t.demo ? ` Live demo: ${t.demo} (${t.demoNote})` : ''} Start from it: https://logicpacks.io/${t.repo}/edit`).join('\n');
