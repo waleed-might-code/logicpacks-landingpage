@@ -13,6 +13,8 @@ export const RESERVED = new Set([
   'api', 'assets', 'labs', 'badge', 'bg', 'brands', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'windows', 'content',
   // legacy URLs that 301 to site pages (src/agent.js OLD_REDIRECTS)
   'pack', 'product',
+  // /m/... redirects to the machines launcher (public/_redirects: /m/embed, /m/embed.js, /m/verify, /m/abuse)
+  'm',
   // kept free for later
   'login', 'signup', 'account', 'settings', 'admin', 'dashboard', 'search', 'explore', 'p', 'u', 'h', 'mock', 'convert',
   'github', 'github.com', 'gitlab.com', 'blog', 'help', 'support', 'contact', 'team', 'jobs', 'press', 'legal', 'static',
