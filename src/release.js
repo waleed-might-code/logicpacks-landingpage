@@ -170,11 +170,11 @@ export const COMPUTE = {
   ],
   price: "Pay the provider's spot price; free on your own machine.",
   byo: 'Bring your own compute: packs run on your machine or your own server, end to end. Renting a GPU is optional, never required.',
-  // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your own server).
+  // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop or your own server).
   // Not yet: registering your own server as a logicpacks machine provider, and public self-hosted email packs.
   byoNow: 'Packs use your own computer first, then your own machines over ssh (logicpacks machine add), and a rented GPU only if you opt in.',
   training: 'Fine-tune a small language model with LoRA on your own Mac (MLX) or an NVIDIA GPU (QLoRA): logicpacks machine up train-llm. In our test run on a MacBook M3 Pro, held-out exact match went from 0.00 to 0.80 after 42 seconds of training, free.',
-  byoComing: 'Adding your own server or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
+  byoComing: 'Adding your own server as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
   facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
 export const imageLive = (i) => !!LIVE.compute && i.ready;

@@ -1,5 +1,5 @@
 // Renders scripts/scene/converter-demo.html to the home page loop (public/shots/converter-demo.{mp4,webm,webp}).
-// Runs on the LogicPacks VPS, not on the Mac:
+// Runs on our global compute server, not on the Mac:
 //   rsync -a scripts/scene/ public/fonts root@164.68.117.31:/root/lp-render/   (fonts/ next to the html)
 //   ssh root@164.68.117.31 'cd /root/lp-render && PW=/root/dsm-verify/node_modules/playwright node render.mjs'
 //   scp root@164.68.117.31:/root/lp-render/out/converter-demo.* public/shots/

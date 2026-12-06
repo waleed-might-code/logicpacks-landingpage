@@ -111,7 +111,7 @@ const PANELS = [
 ];
 
 export default function FreeRisksMeme({ className = '' }) {
-  const label = "Meme in three panels: with free compute (our robot on a sunny roof next to a solar panel and a running server), comes (the sun goes down), free risks (night, the power is out, the robot holds a candle next to a dark server).";
+  const label = "Meme in three panels: with free compute (our robot on a sunny roof next to a clean-energy panel and a running server), comes (the sun goes down), free risks (night, the power is out, the robot holds a candle next to a dark server).";
   const svg = (wide) => (
     <svg
       viewBox={wide ? `0 0 ${W * 3 + 4} ${H}` : `0 0 ${W} ${H * 3 + 4}`}

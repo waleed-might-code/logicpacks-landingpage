@@ -216,6 +216,31 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} ${res.status} ${ctype}${missing.length ? ` missing: ${missing.join(' | ')}` : ''}${typeOk ? '' : ' (wrong type)'}`);
 }
+// Site-wide negative needles (Waleed 2026-12-06): public copy never says where the hardware sits or what it is called
+// internally. No "homelab"/"home lab"/"home-hosted"/"in a home", no city or area name, no "VPS" (say "global compute"),
+// no "solar" (say "supported by clean energy"). "Pakistan" stays only in the terms and the /how-we-host notice.
+// Skipped: /hosting/* data files (field names) and /grants (being written by its own agent under the same rule;
+// drop it from SITE_SKIP once it is live and clean). Pack pages and llms-full.txt carry pack text from the registry, so the
+// homelab and city needles skip them (osm-business-leads uses a Lahore example) until the registry packs are renamed; /build ideas are about users' solar, not ours.
+const SITE_BANNED = [
+  ['homelab/home-hosted', /home[ -]?lab|home-hosted|in a home\b/i, /^\/(packs|llms-full\.txt)/],
+  ['city', /\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|gulberg)\b/i, /^\/packs/],
+  ['VPS', /\bVPS\b/, null],
+  ['solar', /\bsolar\b/i, /^\/(build|llms-full\.txt)/],
+];
+const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/*.json and .csv use "solar" as a data field name
+const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi'];
+let siteFails = 0;
+const sitePaths = [...new Set([...CHECKS.map((c) => c[0]), '/machines/terms', '/deploy/terms', '/deploy/terms.md', '/docs/machines', '/machines.md', '/site-stats.json', '/changelog.md', '/build', '/llms-full.txt', '/sitemap.xml'])];
+for (const path of sitePaths.filter((p) => !SITE_SKIP.test(p))) {
+  const res = await fetch(base + path, { headers: { 'User-Agent': 'agent-read-check' } });
+  let body = (await res.text()).replace(/&#x27;/g, "'");
+  for (const a of SITE_ALLOW) body = body.split(a).join('');
+  const hits = SITE_BANNED.filter(([, re, skip]) => !(skip && skip.test(path)) && re.test(body)).map(([n, re]) => `${n}: "${body.match(re)[0]}"`);
+  if (hits.length) { failed++; siteFails++; }
+  if (hits.length) console.log(`FAIL ${path} site-wide banned words: ${hits.join(' | ')}`);
+}
+console.log(`${siteFails ? 'FAIL' : 'ok  '} site-wide banned words on ${sitePaths.filter((p) => !SITE_SKIP.test(p)).length} paths${siteFails ? `: ${siteFails} page(s) above` : ''}`);
 // /install and /start serve two things on purpose (Pages Function; only on Cloudflare): the installer script as
 // text/plain to curl and other non-HTML clients, and a page to browsers (Accept: text/html): /install the install
 // guides, /start the installer page with its SHA-256 and how to undo it.

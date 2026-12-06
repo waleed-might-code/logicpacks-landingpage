@@ -4,8 +4,8 @@
 // (no client sites, stores, bringit or sevenarts.media); tokens are "processed by our AI agents", not served to users.
 const files = import.meta.glob('../public/site-stats.json', { import: 'default', eager: true });
 export const SITE_STATS = Object.values(files)[0] ?? null;
-// Machine labels from scripts/update-stats.py; never "homelab" on the site (Waleed 2026-12-06): it is our cluster.
-const machineLabel = (m) => String(m).replace(/^home\s?lab\b/i, 'Cluster');
+// Machine labels from scripts/update-stats.py; never "homelab" or "VPS" on the site (Waleed 2026-12-06): it is our cluster.
+const machineLabel = (m) => String(m).replace(/^home\s?lab\b/i, 'Cluster').replace(/^VPS$/, 'Global compute');
 
 const down = (n, unit) => Math.floor((n / unit) * 10) / 10;
 // 999 -> "999", 37570 -> "37.5k", 2_345_678 -> "2.3M", 12_987_000_000 -> "12.9 billion". Never rounds up.

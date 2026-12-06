@@ -3,7 +3,7 @@
 agent token totals, from the same stats script as "By the numbers" (scripts/agent-usage.py), in leaderboard mode.
 
   LP_SRC=<path to the logicpacks CLI source> LP_HOME=<an admin lp home> \
-  LP_STATS_HOSTS="VPS=root@host,Cluster Pi=user@host" python3 scripts/seed-leaderboard.py [--dry-run]
+  LP_STATS_HOSTS="Global compute=root@host,Cluster Pi=user@host" python3 scripts/seed-leaderboard.py [--dry-run]
 
 Each machine runs agent-usage.py with LP_USAGE_SALT (read-only; returns per-turn numbers keyed by the leaderboard's salted
 turn hash, the same hash `logicpacks stats push` uses), so a turn seen on two machines counts once, and the same turn can never

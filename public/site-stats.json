@@ -217,7 +217,7 @@
     "duplicates_of_other_machines": 0
    },
    {
-    "machine": "VPS",
+    "machine": "Global compute",
     "claude_code": 3216138,
     "codex": 430203,
     "total_with_cache_reads": 3646341,

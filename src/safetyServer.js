@@ -29,7 +29,7 @@ What teammates cannot do:
 - **What the sandbox covers.** On a Mac host, Claude turns and terminals for people you share with run inside an operating-system sandbox limited to the shared folders. Codex and OpenCode keep their tool limits only. A Windows host has no sandboxed compute: people you share with get the agent's tool limits, and a terminal for them runs as your Windows user, so leave Compute off unless you trust them.
 - **A member can read everything in a shared project folder, including \`.env\` and key files.** Neither files nor pasted text are filtered or redacted for them.
 - Keep secrets out of shared projects: use \`.gitignore\` for \`.env\` and key files, keep them outside the project folder, or use a secrets manager. Do not paste keys into a shared thread. \`lp share\` pushes the project to its GitHub remote, so anything committed is in that repository as well.
-- Do not put access to other machines (servers, home lab, VPN, SSH keys) in a shared project.
+- Do not put access to other machines (servers, VPN, SSH keys) in a shared project.
 
 ## 7. Removing someone, and how fast it takes effect
 

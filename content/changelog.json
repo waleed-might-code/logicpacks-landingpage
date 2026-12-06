@@ -32,7 +32,7 @@
   {
     "date": "2026-12-04",
     "version": "1.0.8",
-    "summary": "no private infra in lp/machine (all machines come from your config), lp machine add --homelab, training fixes"
+    "summary": "no private infra in lp/machine (all machines come from your config), lp machine add for a Proxmox node you own, training fixes"
   },
   {
     "date": "2026-12-04",

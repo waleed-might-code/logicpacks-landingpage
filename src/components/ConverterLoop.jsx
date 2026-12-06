@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // "From a GitHub link to a pack": a muted, looping, gif-like clip (scene source: scripts/scene/converter-demo.html,
-// rendered on the VPS by scripts/scene/render.mjs). Under prefers-reduced-motion only the poster frame shows.
+// rendered on our global compute server by scripts/scene/render.mjs). Under prefers-reduced-motion only the poster frame shows.
 export default function ConverterLoop() {
   const ref = useRef(null);
   const [still, setStill] = useState(false);
