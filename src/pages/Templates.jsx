@@ -8,7 +8,7 @@ import { TEMPLATES, TEMPLATES_LEAD, TEMPLATES_TITLE, startPrompt } from '../temp
 // /templates: starter apps with a pack, in the home v2 pixel theme (--px-* tokens in src/index.css).
 // The markdown twin (/templates.md) is the prerendered page.
 const link = 'font-mono text-[13px] text-[#9a978f] underline decoration-[#2a2f38] underline-offset-4 hover:text-[#ece8df] hover:decoration-[#ece8df]';
-const SPRITE = { 'starter-fullstack': 'server', 'starter-saas': 'key', 'starter-landing': 'code', 'starter-portfolio': 'scroll', 'starter-pwa': 'chip', 'starter-ai-chat': 'bot' };
+const SPRITE = { 'starter-fullstack': 'server', 'starter-saas': 'key', 'starter-landing': 'code', 'starter-portfolio': 'scroll', 'starter-pwa': 'chip', 'starter-ai-chat': 'bot', 'starter-saas-landing': 'code', 'starter-book': 'scroll' };
 
 function StartButton({ t }) {
   const [done, setDone] = useState(false);
@@ -50,7 +50,9 @@ function Card({ t, i }) {
             <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-[#ece8df]"><span className="select-none text-[#5e636c]">$ </span>{t.run}</code>
             <Copy text={t.run} />
           </div>
+          {t.demo && <p className="mt-3 text-[13px] leading-relaxed text-[#9a978f]"><span className="text-[#7fd08a]">Live demo, no keys.</span> {t.demoNote}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {t.demo && <a href={t.demo} target="_blank" rel="noopener" data-testid="template-demo" className="px-btn px-btn--ghost">Live demo</a>}
             <StartButton t={t} />
             <a href={`/${t.repo}/edit`} className={link}>Start from this</a>{' '}
             <a href={`/${t.repo}`} className={link}>As a pack</a>{' '}

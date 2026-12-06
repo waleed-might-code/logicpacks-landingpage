@@ -4,16 +4,18 @@
 // Skill, AGENTS.md and an Edit button. Each converts on logicpacks.io/<repo>. Visuals are real captures taken on our
 // server, stored under public/shots/templates/<slug>.webp (under /shots: other first segments route to the converter).
 // Start = the remix page on logicpacks.io/<repo>/edit (fork to your GitHub, pack + local mocks, your own keys).
-// Each: { repo, slug, name, kind, what, stack, keys: [[NAME, how it runs with no key]], run, alt }
+// Each: { repo, slug, name, kind, what, stack, keys: [[NAME, how it runs with no key]], run, alt, demo?, demoNote? }
+// demo = a live copy on our own hosting (static: Cloudflare; apps: frontend on Cloudflare + backend on LogicPacks Deploy). Only set once it is live and tested.
 export const TEMPLATES_TITLE = 'Start from a template';
-export const TEMPLATES_LEAD = 'Small apps that already work. Each runs with one command on built-in mocks, so you need no keys to start. Each ships a pack, a design Super Skill and an Edit button, so your agent can change it safely.';
+export const TEMPLATES_LEAD = 'Apps that already work. Click Live demo to try one in your browser, or run it with one command: none needs a key to start. Each ships a pack, a design Super Skill and an Edit button, so your agent can change it safely.';
 
 export const TEMPLATES = [
   {
     repo: 'Tech-Realm/starter-fullstack', slug: 'starter-fullstack', name: 'Full-stack app', kind: 'Full stack',
-    what: 'React and Vite in front, FastAPI and SQLite behind, with a sign-up and sign-in stub and notes per user. Dockerfile included.',
+    what: 'The minimal one: React and Vite in front, FastAPI and SQLite behind, with real accounts (sign up, log in, password reset, delete account) and a task board per user. The README walks one request from the button to the database row.',
     stack: 'React, Vite, FastAPI, SQLite', keys: [], run: './dev.sh',
-    alt: 'A dark full-stack starter: the headline Ship the app, not the setup, over a dot field, next to a Create an account form.',
+    demo: 'https://fullstack.demo.logicpacks.io/', demoNote: 'Create an account and use it. Demo data resets every 24 hours.',
+    alt: 'A light task board, signed in: three tasks with filters for all, open and done, under a banner saying demo data resets every 24 hours.',
   },
   {
     repo: 'Tech-Realm/starter-saas', slug: 'starter-saas', name: 'SaaS app', kind: 'SaaS · keys story',
@@ -23,9 +25,17 @@ export const TEMPLATES = [
   },
   {
     repo: 'Tech-Realm/starter-landing', slug: 'starter-landing', name: 'Landing page', kind: 'Landing page',
-    what: 'A fast static landing page with a dot-field hero, a product preview, features and FAQ. No framework and no build step.',
+    what: 'A striking static landing page for a fictional zine press: staged hero, marquee, hover list with preview, expanding strip, process rail, split-flap numbers, a torn-paper scroll transition, pricing and FAQ. All copy lives in one file. No framework and no build step.',
     stack: 'HTML, CSS, vanilla JS', keys: [], run: './dev.sh',
-    alt: 'A dark landing page with a dot-matrix background, the headline Ship calmer releases and an amber call to action.',
+    demo: 'https://landing.demo.logicpacks.io/', demoNote: 'Static page. The sign-up form shows what it would send and sends nothing.',
+    alt: 'A light print-shop landing page: the huge black headline Notes go in. A zine lands on your doormat, next to a fan of zine pages with a blue halftone cover.',
+  },
+  {
+    repo: 'Tech-Realm/starter-saas-landing', slug: 'starter-saas-landing', name: 'SaaS landing page', kind: 'Landing page',
+    what: 'A product landing page for a fictional kitchen tool: hero with a product mock built in HTML, feature cards, how it works, integrations, pricing with a monthly and yearly toggle, FAQ, changelog and a waitlist form. Light and dark themes.',
+    stack: 'HTML, CSS, vanilla JS', keys: [], run: './dev.sh',
+    demo: 'https://saas-landing.demo.logicpacks.io/', demoNote: 'Static page. The waitlist form shows what it would send and sends nothing.',
+    alt: 'A light SaaS landing page: the headline Know what to prep before the doors open, above a product mock with a prep list and a supplier order draft.',
   },
   {
     repo: 'Tech-Realm/starter-portfolio', slug: 'starter-portfolio', name: 'Portfolio', kind: 'Portfolio page',
@@ -35,9 +45,17 @@ export const TEMPLATES = [
   },
   {
     repo: 'Tech-Realm/starter-pwa', slug: 'starter-pwa', name: 'Mobile app (PWA)', kind: 'Installable app',
-    what: 'An installable habit tracker that works offline. Data stays on the phone in localStorage. Built for 390px screens first.',
-    stack: 'Vanilla JS, service worker, web manifest', keys: [], run: './dev.sh',
-    alt: 'A dark habit tracker: Keep the streak, a progress ring and three habits with a dot per day.',
+    what: 'An installable daily planner (habits, tasks and a one-line journal) that works offline. Service worker with an update prompt, IndexedDB, an offline outbox that syncs when you are back online, reminders you opt in to, install prompt and backup export. No backend.',
+    stack: 'Vanilla JS, service worker, IndexedDB, web manifest', keys: [], run: './dev.sh',
+    demo: 'https://pwa.demo.logicpacks.io/', demoNote: 'Install it from the browser. Your data stays on your device; sync is a local stub.',
+    alt: 'A green and marigold daily planner: Sunday, 1 of 7 done, a habits card with tally-mark streaks and a bar for each day of the week.',
+  },
+  {
+    repo: 'Tech-Realm/starter-book', slug: 'starter-book', name: 'Book launch site', kind: 'Author site',
+    what: 'A site for a fictional novel: hero with the cover and a launch countdown, about the book, a sample-chapter reader with themes and saved position, author bio, a test checkout, newsletter form and a press kit. One data file drives every page. Reviews start empty.',
+    stack: 'HTML, CSS, vanilla JS', keys: [], run: './dev.sh',
+    demo: 'https://book.demo.logicpacks.io/', demoNote: 'Static site. The checkout is a test: no payment, nothing is sent.',
+    alt: 'A deep teal book site: the title The Salt Ledger, a pre-order button and a countdown, next to a tilted book cover with wave lines and one gold dot.',
   },
   {
     repo: 'Tech-Realm/starter-ai-chat', slug: 'starter-ai-chat', name: 'AI chat app', kind: 'AI app',
@@ -51,4 +69,4 @@ export const startPrompt = (t) =>
   `Start a new project from github.com/${t.repo}. Read https://logicpacks.io/${t.repo}/edit.md and follow it: fork it to my GitHub with my own gh login, set it up on local mocks, and run it. Use only my own keys. Then help me make it mine.`;
 
 export const templatesMarkdownList = () =>
-  TEMPLATES.map((t) => `- **${t.name}** ([github.com/${t.repo}](https://github.com/${t.repo})): ${t.what} Stack: ${t.stack}. Run: \`${t.run}\`. Keys: ${t.keys.length ? t.keys.map(([k]) => `\`${k}\``).join(', ') + ' (mocked until you add your own)' : 'none'}. Start from it: https://logicpacks.io/${t.repo}/edit`).join('\n');
+  TEMPLATES.map((t) => `- **${t.name}** ([github.com/${t.repo}](https://github.com/${t.repo})): ${t.what} Stack: ${t.stack}. Run: \`${t.run}\`. Keys: ${t.keys.length ? t.keys.map(([k]) => `\`${k}\``).join(', ') + ' (mocked until you add your own)' : 'none'}.${t.demo ? ` Live demo: ${t.demo} (${t.demoNote})` : ''} Start from it: https://logicpacks.io/${t.repo}/edit`).join('\n');
