@@ -49,7 +49,7 @@ export default function Lab() {
         <HeroField />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(11,13,16,0.15),rgba(11,13,16,0.82)_72%,#0b0d10)]" />
         <div className="px-hero relative mx-auto grid w-full max-w-[76rem] gap-x-10 gap-y-6 px-5 pb-12 pt-24 sm:px-8 sm:pt-28 lg:pt-32">
-          <h1 data-testid="headline" data-md={HERO_SENTENCE} className="px-hero__h1 px-font text-[48px] leading-[1.02] text-[#ECE8DF] min-[400px]:text-[52px] sm:text-[84px] lg:text-[104px]">
+          <h1 data-testid="headline" data-md={HERO_SENTENCE} className="px-hero__h1 px-font text-[42px] leading-[1.02] min-[375px]:text-[48px] text-[#ECE8DF] min-[400px]:text-[52px] sm:text-[84px] lg:text-[104px]">
             <span className="sr-only">{HERO_SENTENCE}</span>
             <span aria-hidden="true" className="block">
               <span className="lp-hword" style={{ '--i': 0 }}><HeroWord /></span>

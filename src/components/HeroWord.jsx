@@ -58,6 +58,7 @@ export default function HeroWord() {
       setI(idx);
       // Ties the word to the cards below (CSS only, transforms only: compute/environments lift the machine cards).
       hero?.setAttribute('data-word', HERO_WORDS[idx].id);
+      window.dispatchEvent(new CustomEvent('lp-hero-word', { detail: HERO_WORDS[idx].id }));
       scramble(from, HERO_WORDS[idx].word, () => {
         timer = setTimeout(next, HOLD_MS);
       });

@@ -88,6 +88,24 @@ export default function TerminalPopup({ tool, onClose }) {
     };
   }, [tool.run]);
 
+  // Phones: size the box to the visible viewport, so the on-screen keyboard never covers the prompt.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const box = dialog.current;
+    if (!vv || !box) return undefined;
+    const fit = () => {
+      box.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+      box.style.setProperty('--vvt', `${Math.round(vv.offsetTop)}px`);
+    };
+    fit();
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    return () => {
+      vv.removeEventListener('resize', fit);
+      vv.removeEventListener('scroll', fit);
+    };
+  }, []);
+
   // Some tools paint nothing for a while after the machine connects (OpenCode's first start): say so for 40 s.
   useEffect(() => {
     if (state !== 'connected' || !tool.startNote) return undefined;

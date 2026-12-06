@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '../lib/motion';
 import { Link } from 'react-router-dom';
 import { FREE_LINE, LAUNCH_TOOLS } from '../machines';
 import { FREE_TIER_NOTICE } from '../computeNotice';
@@ -15,6 +16,13 @@ const TerminalPopup = lazy(() => import('./TerminalPopup'));
 // A tool opens the pop-up only when the Machines agent has confirmed it (popupLive). For testing against the real embed,
 // localStorage lp-popup-preview=1 opens it for every tool on this browser only.
 const popupOn = (t) => !!t?.run && (t.popupLive || (typeof localStorage !== 'undefined' && localStorage.getItem('lp-popup-preview') === '1'));
+// Phones (below 768 px, Waleed 2026-12-06: "make this mobile friendly so u can move the cards and cards are bigger"):
+// the same list becomes a swipeable deck (CSS scroll-snap: native momentum, vertical page scroll untouched), one large
+// card centred with its neighbours peeking, arrows and a "3 / 8" counter. A tap on a peeking card centres it; a tap on
+// the centred card starts it. The rotating headline centres the matching card until the visitor touches the deck.
+const DECK_MQ = '(max-width: 767px), (max-height: 500px) and (pointer: coarse)';
+const WORD_CARD = { compute: 'terminal', environments: 'python', tools: 'opencode' };
+const isDeck = () => typeof window !== 'undefined' && window.matchMedia?.(DECK_MQ).matches;
 const NOTICE_LINE = `${FREE_TIER_NOTICE.split('. ')[0]}.`;
 
 export default function LaunchFan() {
@@ -22,7 +30,67 @@ export default function LaunchFan() {
   const [copied, setCopied] = useState(false);
   const [term, setTerm] = useState(null);
   const lastCard = useRef(null);
+  const deck = useRef(null);
+  const touched = useRef(false);
+  const pending = useRef(null); // the card a smooth scroll is heading to (so quick double taps on an arrow add up)
+  const [idx, setIdx] = useState(0);
+  const reduced = useReducedMotion();
   const n = LAUNCH_TOOLS.length;
+
+  const goTo = useCallback((i, smooth = true) => {
+    const ul = deck.current;
+    const li = ul?.children[i];
+    if (!li) return;
+    pending.current = i;
+    ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }, [reduced]);
+
+  // Which card is centred (for the counter and for tap-to-centre).
+  useEffect(() => {
+    const ul = deck.current;
+    if (!ul) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mid = ul.scrollLeft + ul.clientWidth / 2;
+        let best = 0;
+        let bestD = Infinity;
+        [...ul.children].forEach((li, i) => {
+          const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        setIdx(best);
+        if (best === pending.current) pending.current = null;
+      });
+    };
+    const touch = () => { touched.current = true; };
+    ul.addEventListener('scroll', onScroll, { passive: true });
+    const own = () => { touch(); pending.current = null; };
+    ul.addEventListener('pointerdown', own, { passive: true });
+    ul.addEventListener('wheel', touch, { passive: true });
+    ul.addEventListener('keydown', touch);
+    const onWord = (e) => {
+      const id = WORD_CARD[e.detail];
+      if (!id || touched.current || !isDeck()) return;
+      const r = ul.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      goTo(LAUNCH_TOOLS.findIndex((t) => t.id === id));
+    };
+    window.addEventListener('lp-hero-word', onWord);
+    return () => {
+      cancelAnimationFrame(raf);
+      ul.removeEventListener('scroll', onScroll);
+      ul.removeEventListener('pointerdown', own);
+      ul.removeEventListener('wheel', touch);
+      ul.removeEventListener('keydown', touch);
+      window.removeEventListener('lp-hero-word', onWord);
+    };
+  }, [goTo]);
+  const step = (d) => {
+    touched.current = true;
+    goTo(Math.min(n - 1, Math.max(0, (pending.current ?? idx) + d)));
+  };
   const closeTerm = useCallback(() => {
     setTerm(null);
     lastCard.current?.focus();
@@ -30,6 +98,13 @@ export default function LaunchFan() {
   const tool = LAUNCH_TOOLS.find((t) => t.id === active);
 
   const pick = (id, btn) => {
+    const at = LAUNCH_TOOLS.findIndex((x) => x.id === id);
+    if (isDeck() && at !== idx) {
+      // A peeking card: bring it to the centre first.
+      touched.current = true;
+      goTo(at);
+      return;
+    }
     haptic();
     setCopied(false);
     const t = LAUNCH_TOOLS.find((x) => x.id === id);
@@ -53,7 +128,7 @@ export default function LaunchFan() {
 
   return (
     <div className="px-launch" data-testid="launch">
-      <ul className="px-fan" aria-label="Start a tool on a free machine" data-active={active ? 'true' : 'false'}>
+      <ul ref={deck} className="px-fan" aria-label="Start a tool on a free machine" data-active={active ? 'true' : 'false'}>
         {LAUNCH_TOOLS.map((c, i) => (
           <li key={c.id} className="px-fan__slot" data-slot={c.id} data-on={active === c.id ? 'true' : 'false'} style={{ '--o': i - (n - 1) / 2, '--i': i }}>
             <button
@@ -64,12 +139,21 @@ export default function LaunchFan() {
               aria-label={`${c.name}: ${c.sub}`}
               onClick={(e) => pick(c.id, e.currentTarget)}
               aria-haspopup={c.popupLive ? 'dialog' : undefined}
+              onFocus={() => { if (isDeck() && i !== idx) goTo(i); }}
             >
               <PackCard card={c} i={i} />
+              <span className="px-fan__go" aria-hidden="true">{c.href ? 'GPU options >' : popupOn(c) ? 'Start >' : 'Show command >'}</span>
             </button>
           </li>
         ))}
       </ul>
+      <div className="px-deck__nav">
+        <button type="button" className="px-deck__arrow" onClick={() => step(-1)} disabled={idx === 0} aria-label="Previous card">&lt;</button>
+        <p className="px-deck__count" aria-live="polite" data-testid="deck-count">
+          <span className="text-[#ECE8DF]">{idx + 1}</span> / {n}<span className="sr-only">: {LAUNCH_TOOLS[idx].name}</span>
+        </p>
+        <button type="button" className="px-deck__arrow" onClick={() => step(1)} disabled={idx === n - 1} aria-label="Next card">&gt;</button>
+      </div>
       <div id="launch-panel" className="px-launch__panel px-frame" role="region" aria-live="polite" aria-label="How to start it">
         {!tool ? (
           <p className="px-launch__hint">

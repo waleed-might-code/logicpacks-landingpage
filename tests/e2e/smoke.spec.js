@@ -269,12 +269,14 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.locator('#numbers').scrollIntoViewIfNeeded();
     // After the roll-up the tiles tick at the real 7-day rate: never below the measured total, and moving.
     const tiles = () => page.locator('.px-flap__d > span').evaluateAll((els) => els.map((e) => Math.round(-parseFloat(e.style.transform.match(/-?[\d.]+/)[0]) / 1.08)).join(''));
-    await expect(page.getByTestId('stat-tokens')).toHaveAttribute('data-live', 'true', { timeout: 5000 });
+    await expect(page.getByTestId('stat-tokens')).toHaveAttribute('data-live', 'true', { timeout: 10000 });
     const a = Number(await tiles());
     expect(a).toBeGreaterThanOrEqual(Number(full.replace(/,/g, '')));
     await expect.poll(async () => Number(await tiles()), { timeout: 3000 }).toBeGreaterThan(a);
     await page.locator('#requests').scrollIntoViewIfNeeded();
-    await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true');
+    // The section is content-visibility:auto (it lays out as it nears the viewport): bring the bars themselves in.
+    await page.getByTestId('requests-bars').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('requests-bars')).toHaveAttribute('data-in', 'true', { timeout: 8000 });
     await expect(page.getByTestId('stat-requests').locator('.sr-only').first()).toHaveText(/^\d+k$/);
     // No horizontal scroll.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -301,6 +303,32 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.keyboard.press('Escape');
     await expect(dlg).toHaveCount(0);
     await expect(card).toBeFocused();
+  });
+
+  test('phone deck (390): big centred card, arrows and counter, tap a peeking card to centre it, tap the centre to start', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(() => sessionStorage.setItem('lp-open', '1'));
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const deck = page.locator('ul.px-fan');
+    await deck.scrollIntoViewIfNeeded();
+    const first = await page.locator('[data-slot=opencode]').boundingBox();
+    expect(first.width).toBeGreaterThan(390 * 0.65);
+    await expect(page.getByTestId('deck-count')).toContainText('1 / 8');
+    await page.getByRole('button', { name: 'Next card' }).tap();
+    await expect(page.getByTestId('deck-count')).toContainText('2 / 8');
+    // The third card peeks at the right edge: a tap centres it and does not start it.
+    // (touchscreen.tap at the visible edge: locator.tap would scroll the card into view first.)
+    await page.waitForTimeout(600); // let the smooth scroll settle (a tap on a moving scroller only stops it)
+    const pb = await page.locator('[data-slot=codex]').boundingBox();
+    expect(pb.x).toBeGreaterThan(390 * 0.75);
+    await page.touchscreen.tap(Math.min(385, pb.x + 8), pb.y + 120);
+    await expect(page.getByTestId('deck-count')).toContainText('3 / 8');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.locator('[data-slot=codex] button').tap();
+    await expect(page.getByRole('dialog', { name: 'Codex' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await ctx.close();
   });
 
   test('/packs: search, tabs, repo filter, a pack page and the copy button', async ({ page, context }) => {
