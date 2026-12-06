@@ -72,7 +72,7 @@ export const MACHINES = {
     ['fullstack', 'python + Node 22, SQLite, a Postgres client and a local Redis'],
     ['data', 'python + DuckDB, Polars, PyArrow and a local Postgres server'],
     ['ai', 'python + PyTorch (CPU), transformers, Ollama with qwen2.5:0.5b, Claude Code and Codex (bring your own login), OpenCode'],
-    ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, John the Ripper (jumbo), tshark, radare2, mitmproxy, pwntools, Metasploit (msfconsole), SecLists. Practice targets on the machine itself after `lab start`: http://dvwa.lab (DVWA, editable in ~/lab/dvwa), http://juice.lab:3000 (Juice Shop), target.lab; practice hashes and a report template in ~/lab. Web and DNS only outbound.'],
+    ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, John the Ripper (jumbo), tshark, radare2, mitmproxy, pwntools, Metasploit (msfconsole), SecLists. Practice targets on the machine itself after `lab start`: http://dvwa.lab (DVWA, editable in ~/lab/dvwa), http://juice.lab:3000 (Juice Shop), target.lab; practice hashes and a report template in ~/lab. Web, DNS and ping only outbound.'],
   ],
   sizes: [
     ['small', '0.5 vCPU, 512 MB RAM, 10 GB disk', '1 credit an hour'],
@@ -95,7 +95,7 @@ export const MACHINES = {
 
 export const MACHINE_TERMS = [
   'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal in Pakistan.',
-  'Outbound limits per machine: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; machines from the cyber image reach only the web and DNS. Abuse ends your account.',
+  'Outbound limits per machine: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; machines from the cyber image reach only the web, DNS and ping. Abuse ends your account.',
   `${FREE_TIER_NOTICE} No uptime promise. Snapshot often and keep anything important somewhere else too.`,
   'Each machine is an isolated sandbox (gVisor) on its own network. We can stop or suspend any machine at any time to protect the service or others.',
   'We store your handle, your ssh public keys, your machines, snapshots and archives, credit use and the IP address of new sign-ups (to limit abuse). Your LogicPacks token inside your machine is yours and is revoked when the machine is deleted.',
