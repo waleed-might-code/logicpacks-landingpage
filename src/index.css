@@ -664,3 +664,7 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   .lp-sdgs[data-all='false'] > li[data-focus='false'] { display: none; }
   .lp-sdgs__all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
 }
+/* /packs: everything but the Crazy packs sits behind View more (rows stay in the HTML). */
+.lp-packs[data-open='false'] { display: none; }
+.lp-viewmore { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+.lp-viewmore:hover { border-color: #6f6e68; }

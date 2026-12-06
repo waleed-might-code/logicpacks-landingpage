@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import { marked } from 'marked';
 import LabShell, { More, mono, serif } from '../components/LabShell';
 import { FULL, PACKS, LEVEL_TEXT, TABS, fmtCount, installCmd, mcpCmd, rank, usageOf, weekly } from '../packsData';
+import FEATURED from '../../content/featured.json';
+
+// "Crazy packs" (packs lead, content/featured.json): shown first; every other pack sits behind "View more" (all rows stay in
+// the HTML for agents and search). Rows from the live /api/packs have no featured field: missing means not featured.
+const ALL_TABS = [...TABS, { id: 'featured', label: 'Featured', key: 'total', note: FEATURED.rule }];
 
 // /packs: a plain directory in the style of skills.sh. One row per public pack; usage is the registry's real count.
 
@@ -71,8 +76,12 @@ export function PacksIndex({ initialTab = 'all' }) {
   const [repo, setRepo] = useState('');
   const [all, setAll] = useState(false); // phones show the top 20 until asked (the full list stays in the HTML)
   const repos = useMemo(() => [...new Set(packs.map((p) => p.repoName))].sort(), [packs]);
-  const rows = rank(packs, usage, { tab, q, repo });
-  const key = (TABS.find((t) => t.id === tab) || TABS[0]).key;
+  const [more, setMore] = useState(false);
+  const featured = packs.filter((p) => p.featured === true);
+  const ranked = rank(packs, usage, { tab: tab === 'featured' ? 'all' : tab, q, repo });
+  const rows = tab === 'featured' ? ranked.filter((p) => p.featured === true) : ranked;
+  const key = (ALL_TABS.find((t) => t.id === tab) || TABS[0]).key;
+  const open = more || !!q || !!repo || tab !== initialTab || !featured.length;
   const totalUses = Object.values(usage?.packs || {}).reduce((s, u) => s + (u.total || 0), 0);
   return (
     <LabShell>
@@ -82,6 +91,32 @@ export function PacksIndex({ initialTab = 'all' }) {
           Everything the next agent or developer needs to work on a codebase safely. {packs.length} public packs in {new Set(packs.map((p) => p.space)).size} spaces, free. Install one with a single command:
         </p>
         <code className="mt-4 inline-block rounded-xl border border-line bg-[#141413] px-4 py-2 font-mono text-[14px] text-ink">$ logicpacks pack use &lt;space/pack&gt;</code>
+
+        {featured.length ? (
+          <section aria-labelledby="crazy-title" data-testid="crazy-packs" className="mt-10">
+            <h2 id="crazy-title" className="flex items-center gap-2 text-[22px] text-ink sm:text-[26px]"><span aria-hidden="true" className="text-[#efb548]">&#9733;</span>{FEATURED.label}</h2>
+            <p className="mt-2 max-w-[44rem] text-[13px] leading-relaxed text-faint">{FEATURED.rule}</p>
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
+              {featured.map((p) => (
+                <li key={p.id} data-testid="crazy-pack" className="relative flex min-w-0 flex-col rounded-2xl border border-[#efb548]/40 bg-[#141310] p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span aria-label="Featured" role="img" className="text-[#efb548]">&#9733;</span>
+                      <Link to={`/packs/${p.id}`} className="truncate text-[16px] text-ink after:absolute after:inset-0 after:content-[''] hover:underline">{p.name}</Link>
+                    </span>
+                    <Level l={p.level} />
+                  </div>
+                  {p.saves ? <p className="mt-3 text-[15px] leading-snug text-ink"><span className="text-[#efb548]">Saves: </span>{p.saves}</p> : null}
+                  {p.insight ? <p className="mt-2 text-[13px] leading-relaxed text-muted">{p.insight}</p> : null}
+                  <div className="relative z-10 mt-auto flex items-center gap-2 pt-4">
+                    <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-faint">{installCmd(p.id)}</code>
+                    <CopyCmd text={installCmd(p.id)} label={`Copy the install command for ${p.name}`} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <div className="lp-packs-bar mt-8 sm:mt-10">
         <div className="flex items-center gap-2 sm:gap-3">
@@ -100,7 +135,7 @@ export function PacksIndex({ initialTab = 'all' }) {
         </div>
 
         <div role="tablist" aria-label="Sort" className="mt-4 flex gap-5 border-b border-line text-[14px] sm:mt-6">
-          {TABS.map((t) => (
+          {ALL_TABS.map((t) => (
             <button key={t.id} role="tab" type="button" aria-selected={tab === t.id} title={t.note} onClick={() => setTab(t.id)} className={`-mb-px border-b-2 pb-2 ${tab === t.id ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
               {t.label}{t.id === 'all' && totalUses ? ` (${fmtCount(totalUses)})` : ''}
             </button>
@@ -108,7 +143,10 @@ export function PacksIndex({ initialTab = 'all' }) {
         </div>
         </div>
 
-        <ol data-testid="packs-list" className="lp-packs divide-y divide-line" data-all={all || q || repo ? 'true' : 'false'}>
+        {!open ? (
+          <button type="button" data-testid="packs-more" className="lp-viewmore" onClick={() => setMore(true)}>View more: all {packs.length} packs</button>
+        ) : null}
+        <ol data-testid="packs-list" className="lp-packs divide-y divide-line" data-open={open ? 'true' : 'false'} data-all={all || q || repo ? 'true' : 'false'}>
           <li aria-hidden="true" className="hidden grid-cols-[2.5rem_1fr_4rem_5rem_4.5rem] gap-3 py-2 text-[11px] text-faint sm:grid">
             <span>#</span><span>Pack</span><span>Level</span><span>8W</span><span className="text-right">Uses</span>
           </li>
@@ -132,8 +170,8 @@ export function PacksIndex({ initialTab = 'all' }) {
             </li>
           ))}
         </ol>
-        {!rows.length ? <p className="py-10 text-center text-muted">No pack matches.</p> : null}
-        {rows.length > 20 && !(all || q || repo) ? (
+        {open && !rows.length ? <p className="py-10 text-center text-muted">No pack matches.</p> : null}
+        {open && rows.length > 20 && !(all || q || repo) ? (
           <button type="button" className="lp-packs__all" onClick={() => setAll(true)}>Show all {rows.length} packs</button>
         ) : null}
         <p className="mt-8 text-[12px] leading-relaxed text-faint">

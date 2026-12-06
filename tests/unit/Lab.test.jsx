@@ -127,6 +127,29 @@ describe('/packs', () => {
     for (const t of ['All time', 'Trending (24h)', 'Hot']) expect(screen.getByRole('tab', { name: new RegExp(t.replace(/[()]/g, '.')) })).toBeInTheDocument();
   });
 
+  it('shows the Crazy packs first (star, saves, insight, level) and the rest behind View more', () => {
+    renderAt('/packs');
+    const featured = PACKS.packs.filter((p) => p.featured === true);
+    const section = screen.getByTestId('crazy-packs');
+    expect(within(section).getByRole('heading', { name: /Crazy packs/ })).toBeInTheDocument();
+    const cards = within(section).getAllByTestId('crazy-pack');
+    expect(cards).toHaveLength(featured.length);
+    featured.forEach((p, i) => {
+      expect(cards[i]).toHaveTextContent(p.name);
+      if (p.saves) expect(cards[i]).toHaveTextContent(p.saves);
+      if (p.insight) expect(cards[i]).toHaveTextContent(p.insight);
+      expect(cards[i]).toHaveTextContent(p.level);
+      expect(within(cards[i]).getByRole('img', { name: 'Featured' })).toBeInTheDocument();
+    });
+    // Every row is still in the HTML (agents, search); the list opens on View more.
+    const list = screen.getByTestId('packs-list');
+    expect(list).toHaveAttribute('data-open', 'false');
+    fireEvent.click(screen.getByTestId('packs-more'));
+    expect(list).toHaveAttribute('data-open', 'true');
+    fireEvent.click(screen.getByRole('tab', { name: 'Featured' }));
+    expect(screen.getAllByTestId('pack-row')).toHaveLength(featured.length);
+  });
+
   it('search and repo filter narrow the list', () => {
     renderAt('/packs');
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search packs' }), { target: { value: 'blender' } });

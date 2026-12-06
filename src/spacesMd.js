@@ -500,6 +500,22 @@ ${FLOOD.map((f) => `| ${f.date} | ${f.author}${f.handle ? ` (${f.handle})` : ''}
 }
 
 // /packs.md: every public pack in one table, plus how to install and how usage is counted.
+// "Crazy packs" first (content/featured.json, curated by the packs lead; sync-packs.mjs writes featured/saves/insight on
+// each row). Same order and words as the top of /packs. Missing fields mean not featured.
+function featuredMd() {
+  const f = PACKS.packs.filter((p) => p.featured);
+  if (!f.length) return '';
+  return `
+## Crazy packs
+
+Featured only when a pack carries a non-obvious, legitimate shortcut that saves real money or days compared with asking an agent directly.
+
+${f.map((p) => `- **[${p.name}](${u(`/packs/${p.id}`)})** (${p.level}).${p.saves ? ` Saves: ${p.saves}` : ''}${p.insight ? ` Why it works: ${p.insight}` : ''} Install: \`logicpacks pack use ${p.id}\``).join('\n')}
+
+## All packs
+`;
+}
+
 export function packsMarkdown() {
   const usage = PACKS.usage;
   const n = (id) => usage?.packs?.[id]?.total || 0;
@@ -512,7 +528,7 @@ ${PACKS.packs.length} public packs in ${PACKS.spaces} spaces (snapshot ${PACKS.g
 - **Install one:** \`logicpacks pack use <space>/<pack>\` (prints the spec, routes and the run command), or the MCP tool call \`get_pack <space>/<pack>\` through the LogicPacks connector.
 - **Level:** as the registry reports it. L1 executed; L2 its checks passed 3 of 3 runs. No public pack is L3 (human-verified) today.
 - **Uses:** ${usage?.rules || 'counted by the registry'}. ${usage?.since ? `Counting since ${usage.since}.` : 'No recorded use yet: every pack shows "new".'}
-
+${featuredMd()}
 | Pack | Space / repository | Level | Keys (names) | Uses | What it does |
 |---|---|---|---|---|---|
 ${PACKS.packs.map((p) => `| [${p.name}](${u(`/packs/${p.id}`)}) | ${p.repo ? `[${p.repoName}](${p.repo})` : p.space} | ${p.level} | ${(p.env || []).join(', ') || 'none'} | ${n(p.id) || 'new'} | ${String(p.summary).replace(/\|/g, '\\|')} |`).join('\n')}
