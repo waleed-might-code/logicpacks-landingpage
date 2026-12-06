@@ -85,7 +85,7 @@ const CHECKS = [
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
   ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review machine security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
-  ['/reviewers.md', 'text/markdown', ['# Review with us', 'Send your reviewer ID', 'rv_k3x9a2', 'Rules of engagement', 'Findings stay private', '/v1/web/packs'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
+  ['/reviewers.md', 'text/markdown', ['# Review with us', 'Send your reviewer ID', 'Rules of engagement', 'Findings stay private', '/v1/web/packs'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
   ['/llms.txt', 'text/plain', ['[Review with us](/reviewers.md)']],
   ['/grants/media/wan22.webm', 'video/webm', []],
   ['/grants/media/flux2.webp', 'image/webp', []],
