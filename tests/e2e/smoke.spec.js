@@ -121,7 +121,7 @@ test.describe('LogicPacks landing: smoke', () => {
     ['/about', '/about.md', "Why it's called LogicPacks"],
     ['/thesis', '/thesis.md', 'An answer is not an outcome.'],
     ['/spaces', '/spaces-list.md', 'Spaces any agent can use.'],
-    ['/pricing', '/pricing.md', 'Self-host free. Enterprise, talk to us.'],
+    ['/pricing', '/pricing.md', 'Free to use.'],
     ['/protocol', '/protocol.md', 'Pack Protocol'],
   ]) {
     test(`${path} reads without JavaScript and has a markdown twin`, async ({ request, browser }) => {
@@ -437,7 +437,7 @@ test.describe('LogicPacks landing: smoke', () => {
     });
   }
 
-  for (const path of ['/', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/funding', '/numbers', '/packs/contribute', '/machines/terms', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

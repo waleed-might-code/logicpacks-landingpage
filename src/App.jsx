@@ -21,6 +21,9 @@ import { BuildIndex, Goal } from './pages/Build';
 import { Guide, InstallIndex } from './pages/Install';
 import Leaderboard from './pages/Leaderboard';
 import { BOARD_PUBLIC } from './leaderboard';
+import Funding from './pages/Funding';
+import NumbersPage from './pages/NumbersPage';
+import Contribute from './pages/Contribute';
 import { goalBySlug } from './build';
 import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
@@ -77,6 +80,9 @@ const TITLES = {
   '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/reviewers': 'Review packs with us · LogicPacks',
+  '/funding': 'Who pays for LogicPacks · LogicPacks',
+  '/numbers': 'Numbers · LogicPacks',
+  '/packs/contribute': 'Write one of the first 30 packs · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
   '/deploy': 'Deploy · LogicPacks',
@@ -104,6 +110,7 @@ export default function App() {
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
   if (pathname === '/') return <Lab />;
   if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
+  if (pathname === '/packs/contribute' || pathname === '/packs/contribute/') return <Contribute />;
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;
   if (pathname === '/learn' || pathname === '/learn/') return <CourseIndex />;
   if (pathname.startsWith('/learn/')) {
@@ -131,6 +138,8 @@ export default function App() {
   if (pathname === '/grants') return <Grants />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/reviewers') return <Reviewers />;
+  if (pathname === '/funding') return <Funding />;
+  if (pathname === '/numbers') return <NumbersPage />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
   if (pathname === '/start') return <Start />;

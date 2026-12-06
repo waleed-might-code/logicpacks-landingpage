@@ -1,0 +1,16 @@
+{
+  "month": "2026-12",
+  "measured": "2026-12-06",
+  "note": "First snapshot. Each number has a definition and a public source you can re-run. Numbers from our own databases say so.",
+  "metrics": [
+    { "id": "registry_public_packs", "label": "Public packs in the registry", "value": 174, "definition": "Approved public packs in the LogicPacks registry.", "source": "https://api.logicpacks.io/v1/stats", "field": "packs" },
+    { "id": "verified_outcomes_l2", "label": "Verified outcomes (L2 or higher)", "value": 87, "definition": "Unique outcomes whose checks passed 3 of 3 runs.", "source": "https://api.logicpacks.io/v1/stats", "field": "headline.verified_outcomes_L2plus" },
+    { "id": "human_verified_l3", "label": "Human-verified outcomes (L3 or higher)", "value": 0, "definition": "L2 plus a passkey-confirmed approval by a vetted reviewer who did not write the pack.", "source": "https://api.logicpacks.io/v1/stats", "field": "headline.human_verified_L3plus" },
+    { "id": "listed_packs", "label": "Packs listed on logicpacks.io/packs", "value": 174, "definition": "Public packs on the site, synced from our public repos.", "source": "https://logicpacks.io/packs.json", "field": "packs.length" },
+    { "id": "external_packs", "label": "Packs by people outside our team", "value": 0, "definition": "Listed packs whose source repo is not owned by our team (Tech-Realm).", "source": "https://logicpacks.io/packs.json", "field": "packs[].repo" },
+    { "id": "pypi_downloads_30d", "label": "PyPI downloads, last 30 days", "value": 1525, "definition": "Downloads of the logicpacks package from PyPI. Includes mirrors, CI and our own installs, so it overstates people.", "source": "https://pypistats.org/api/packages/logicpacks/recent", "field": "data.last_month" },
+    { "id": "machine_keys", "label": "Registered machine keys", "value": 6, "definition": "Distinct machine keys signed in to the registry (one per account). All 6 are ours today: team, QA and service accounts. From our own database.", "source": "registry database (users table), read-only count", "field": "count(distinct pubkey)" },
+    { "id": "external_machine_keys", "label": "Registered machine keys outside our team", "value": 0, "definition": "Machine keys above that are not team, QA or service accounts.", "source": "registry database (users table)", "field": "handles not ours" }
+  ],
+  "not_measured_yet": ["Course lab checks passed (lab PASS counts)", "Free machines used by people outside our team"]
+}

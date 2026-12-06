@@ -63,3 +63,41 @@ describe('security copy matches lp 1.0.23 (verified in logicpacks-spaces 39865df
     expect(PROOF).not.toMatch(/400\+|50 million/);
   });
 });
+
+describe('trust plan batch 2 (Waleed-approved 2026-12-06)', () => {
+  it('/funding names the funders, the $10/day GPU grant cap, no investors, no data sale', () => {
+    renderAt('/funding');
+    const f = screen.getByTestId('funding-facts');
+    for (const t of ['Al Jash Trading (AJT) / DSM Ventures', '$10 a day', 'no outside investors', 'do not sell']) expect(f).toHaveTextContent(t);
+  });
+  it('/numbers shows the newest snapshot with a definition and source per metric', async () => {
+    const { LATEST } = await import('../../src/numbers');
+    expect(LATEST.month).toBe('2026-12');
+    for (const m of LATEST.metrics) expect(m.definition && m.source).toBeTruthy();
+    expect(LATEST.metrics.find((m) => m.id === 'external_packs').value).toBe(0);
+    expect(LATEST.metrics.find((m) => m.id === 'pypi_downloads_30d').definition).toMatch(/Includes mirrors/);
+    renderAt('/numbers');
+    expect(screen.getByTestId('numbers')).toHaveTextContent('Packs by people outside our team');
+  });
+  it('/trust has real report counts and the continuity pledge', () => {
+    renderAt('/trust');
+    const t = screen.getByTestId('trust-facts');
+    expect(t).toHaveTextContent('Reports received through GitHub private reporting: 0, fixed: 0');
+    expect(t).toHaveTextContent("90 days' notice");
+  });
+  it('/pricing is free first; Enterprise comes after; nothing "launching soon"', () => {
+    const { container } = renderAt('/pricing');
+    expect(screen.getByTestId('never-paid')).toBeInTheDocument();
+    const html = container.innerHTML;
+    expect(html.indexOf('data-testid="plan-free"')).toBeLessThan(html.indexOf('data-testid="plan-enterprise"'));
+    expect(container.textContent).not.toMatch(/launching soon/i);
+  });
+  it('/packs/contribute has the steps and keeps the $50 credit behind its flag', async () => {
+    const { CREDIT_LIVE } = await import('../../src/contribute');
+    renderAt('/packs/contribute');
+    expect(screen.getByTestId('contribute-steps')).toHaveTextContent('pack check <name> --runs 3');
+    expect(CREDIT_LIVE).toBe(false);
+    expect(document.body.textContent).not.toContain('$50');
+    expect(screen.getByTestId('first-packs').querySelectorAll('li').length).toBeGreaterThan(0);
+  });
+});

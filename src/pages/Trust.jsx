@@ -25,7 +25,7 @@ export default function Trust() {
         </dl>
         <p className="mt-10 max-w-[40rem] text-[15px] leading-relaxed text-muted">
           Found a problem with a pack, a key or the site? Write to{' '}
-          <Email address={SECURITY_CONTACT} className="text-ink underline decoration-line underline-offset-4" />. The technical details are in{' '}
+          <Email address={SECURITY_CONTACT} className="text-ink underline decoration-line underline-offset-4" />. Who pays for it: <a href="/funding" className="text-ink underline decoration-line underline-offset-4">/funding</a>. Numbers you can check: <a href="/numbers" className="text-ink underline decoration-line underline-offset-4">/numbers</a>. The technical details are in{' '}
           <a href="/security.md" className="text-ink underline decoration-line underline-offset-4">security.md</a>.
         </p>
       </section>

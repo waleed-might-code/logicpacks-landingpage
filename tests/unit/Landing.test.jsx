@@ -242,7 +242,7 @@ describe('Story, research and pricing', () => {
 
   it('/pricing: only what is live, self-host free and enterprise via WhatsApp (no managed tier, no "soon")', async () => {
     const { container } = renderAt('/pricing');
-    expect(screen.getByRole('heading', { level: 1, name: 'Self-host free. Enterprise, talk to us.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Free to use.' })).toBeInTheDocument();
     expect(screen.getByTestId('plan-free')).toHaveTextContent('$0');
     expect(screen.queryByTestId('plan-managed')).toBeNull();
     expect(container.textContent).not.toMatch(/launching soon|coming|\$2/i);

@@ -1,5 +1,5 @@
 import LabShell, { Cmd, Copy, Label, More, serif } from '../components/LabShell';
-import { MACHINES as M, MACHINE_TERMS } from '../machines';
+import { MACHINES as M, MACHINE_DURABILITY, MACHINE_TERMS } from '../machines';
 import { LIVE } from '../release';
 import { WithHostInfo } from '../components/HostInfo';
 import SshGuide from '../components/SshGuide';
@@ -73,6 +73,12 @@ export default function Machines({ termsOnly = false }) {
             </section>
           </>
         )}
+        <section id="your-files" data-sublabel="Your files" className="scroll-mt-28">
+          <h2 style={serif} className="mt-16 text-[28px] text-ink">Your files are safe, even when a machine is not up</h2>
+          <ul data-testid="machines-durability" className="mt-6 max-w-[44rem] space-y-3 text-[15px] leading-relaxed text-muted">
+            {MACHINE_DURABILITY.map((t) => <li key={t} className="border-l border-line pl-4"><WithHostInfo text={t} /></li>)}
+          </ul>
+        </section>
         <section id="terms" data-sublabel="Terms" className="scroll-mt-28">
           <h2 style={serif} className="mt-16 text-[28px] text-ink">Terms</h2>
           {termsOnly ? (

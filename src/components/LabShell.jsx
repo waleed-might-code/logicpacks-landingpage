@@ -123,6 +123,8 @@ export function MinimalShell({ children }) {
               <Link to="/build" className="hover:text-ink">Build</Link>
               <Link to="/grants" className="hover:text-ink">Grants</Link>
               <Link to="/about" className="hover:text-ink">About</Link>
+              <Link to="/funding" className="hover:text-ink">Funding</Link>
+              <Link to="/numbers" className="hover:text-ink">Numbers</Link>
               <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
               <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
               <Link to="/trust" className="hover:text-ink">Trust</Link>
@@ -165,6 +167,8 @@ export default function LabShell({ children, bare = false }) {
             <Link to="/build" className="hover:text-ink">Build</Link>
             <Link to="/grants" className="hover:text-ink">Grants</Link>
             <Link to="/about" className="hover:text-ink">About</Link>
+              <Link to="/funding" className="hover:text-ink">Funding</Link>
+              <Link to="/numbers" className="hover:text-ink">Numbers</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <Link to="/thesis" className="hover:text-ink">Thesis</Link>
             <Link to="/spaces" className="hover:text-ink">Spaces</Link>

@@ -31,3 +31,19 @@ ${ACCOUNTABLE}
 ${FUNDING}
 `;
 }
+
+// /funding (trust plan T2, approved by Waleed 2026-12-06). GPU grant cap verified in logicpacks-spaces
+// deployd/gpu.py:57 (LPD_GPU_GRANT_DAILY_CAP_USD, default 10). DSM Ventures: named only, no description until Waleed
+// gives one line (Cherry notes do not say what it is).
+export const FUNDING_PAGE = {
+  title: 'Who pays for LogicPacks',
+  lead: FUNDING,
+  facts: [
+    ['Who funds it', `${FUNDERS}. TechRealm is the software agency that builds LogicPacks; Al Jash Trading (AJT) operates it.`],
+    ['What the money pays for', 'The free tier: the packs registry, the free course, free machines and GPU grants.'],
+    ['GPU grants', 'Grant spend has a hard ceiling of $10 a day in total. When it is reached, new grant launches wait until 00:00 UTC.'],
+    ['No investors', 'LogicPacks has no outside investors.'],
+    ['We do not sell data', 'We do not sell or rent your data, and we never store your keys.'],
+    ['Paid plans', 'Enterprise is for companies that need org-wide controls. What will never cost money is listed on /pricing.'],
+  ],
+};

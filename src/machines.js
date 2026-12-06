@@ -83,7 +83,7 @@ export const MACHINES = {
     'Same credits as LogicPacks Deploy. A machine uses credits only while it runs; a stopped machine costs nothing.',
     'A machine stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
     'A new key starts as a guest: 1 small machine, 20 hours a month, no public ports. Linking it to a LogicPacks Deploy account (with lp 1.0.22) gives the free tier: 200 hours a month, 3 machines, public ports.',
-    'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Machines unused for 14 days are archived automatically and come back with restore.',
+    'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped machines are archived automatically after 14 days (7 for guests) and come back with restore.',
     'At zero credits machines stop and are never deleted.',
   ],
   agentsSoon: 'With lp 1.0.22 (next release): logicpacks machine up for agents and scripts, and the same as MCP tools. Until then everything works over ssh.',
@@ -92,6 +92,19 @@ export const MACHINES = {
     ['machine_up · machine_ssh_info · machine_snapshot · machine_restore · machine_list', 'the same as MCP tools in logicpacks mcp'],
   ],
 };
+
+// Durability, not uptime (trust plan H1, Waleed-approved 2026-12-06). Each line checked against the Machines notes:
+// janitor stops at zero credits and never deletes; auto snapshot on session end (last 3 kept); planned-stop warns every
+// terminal 6 min ahead with 5/2/1 min reminders (less in a power emergency), then snapshot + stop; auto-archive after
+// 7 days stopped for guests, 14 for accounts; archives are never purged today. If guest archive/purge rules change
+// (abuse work: 3 days + purge after 30), update the guest line here in the same change.
+export const MACHINE_DURABILITY = [
+  'Your files are never deleted because you ran out of credits: at zero credits a machine stops and waits for you.',
+  'Every session end takes an automatic snapshot (the last 3 are kept), on top of the snapshots you make yourself.',
+  'Before a planned stop, every open terminal gets a warning about 6 minutes ahead, with reminders at 5, 2 and 1 minute; then each machine is snapshotted and stopped. In a power emergency the warning can be shorter.',
+  'Stopped machines are archived, not deleted: after 7 days for guests and 14 days with an account. `restore` brings one back, and archives stay restorable for at least 30 days.',
+  'Outage history: status.logicpacks.io and the daily record on /how-we-host.',
+];
 
 export const MACHINE_TERMS = [
   'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal in Pakistan.',

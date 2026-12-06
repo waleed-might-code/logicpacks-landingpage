@@ -319,7 +319,16 @@ export const KEYS = {
 // until that release is on PyPI and verified: flip PQ_LIVE then.
 export const PQ_LIVE = false;
 export const PQ_LINE = 'Sharing a key or a pack with a person uses hybrid post-quantum key exchange: X25519 plus ML-KEM-768 (FIPS 203), combined with HKDF, from the `cryptography` library.';
+// Disclosure counts (trust plan S2). Real counts only: GitHub private vulnerability reports on Tech-Realm/logicpacks-cli,
+// pack-protocol and logicpacks (gh api .../security-advisories, checked 2026-12-06: 0, 0, 0). Email reports to
+// security@ are not counted yet (needs Waleed's mailbox count); never invent one.
+export const DISCLOSURE = { checked: '6 December 2026', received: 0, fixed: 0, medianDays: null };
+export const DISCLOSURE_LINE = `Reports received through GitHub private reporting: ${DISCLOSURE.received}, fixed: ${DISCLOSURE.fixed}${DISCLOSURE.medianDays == null ? ', median days to fix: none yet' : `, median days to fix: ${DISCLOSURE.medianDays}`} (checked ${DISCLOSURE.checked}). Email reports are not counted here yet.`;
+// Continuity pledge (trust plan T3, approved by Waleed 2026-12-06).
+export const CONTINUITY = "If we ever stop the hosted service, we give at least 90 days' notice here and by email to account holders, you can export your data, and we release the registry's code as open source. The CLI and the keys daemon are already open source and work with any registry that follows the Pack Protocol.";
 export const TRUST_FACTS = [
+  ['Security reports so far', DISCLOSURE_LINE],
+  ['If the service stops', CONTINUITY],
   ['Encryption', `Your vault uses AES-256-GCM; sharing with a person uses X25519 + HKDF-SHA256; identity and signatures use Ed25519. All from the standard open-source \`cryptography\` library, with no cipher code of our own.${PQ_LIVE ? ` ${PQ_LINE}` : ''}`],
   ['What we keep', 'Your @handle and your machines\' public keys; the packs and spaces you push and their metadata; invites, grants and masked key details (name, rules, a short hint). We keep these until you delete them or ask us to delete your @handle. Request logs hold only method, path, status and time, for a short time to run the service. Usage counts store one hashed address per pack per day, never the address itself.'],
   ['What we never keep', 'Key values and environment values. Not in the registry, a log, a ticket or a file we hold.'],

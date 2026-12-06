@@ -20,6 +20,10 @@ export const SHARE = {
   push: 'Using AI for good? Add your token usage to the shared count. `stats push` shows exactly what it sends and asks first. No public ranking.',
   cmds: ['uvx logicpacks@latest login --handle <your-name>', 'uvx logicpacks@latest stats push'],
 };
+// "Shipped" (trust plan M2): public repos named with `stats project add --sdg` that a person on our team checked runs.
+// Real entries only; empty until the first one is checked. {name, repo, sdg, checked: 'YYYY-MM-DD'}
+export const SHIPPED = [];
+export const SHIPPED_EMPTY = 'Nothing here yet. A project shows up once its public repo is named with `logicpacks stats project add "<name>" --repo <url> --sdg <1-17>` and a person on our team has checked that it runs.';
 export function shareMarkdown() {
   const push = PUSH_LIVE ? ['', SHARE.push, '', '```sh', ...SHARE.cmds, '```'] : [];
   return [`## ${SHARE.title}`, '', SHARE.post, ...push, ''].join('\n');

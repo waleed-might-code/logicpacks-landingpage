@@ -42,12 +42,12 @@ const CHECKS = [
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
-  ['/pricing', 'text/html', ['Self-host free. Enterprise, talk to us.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
+  ['/pricing', 'text/html', ['Free to use.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
   ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
-  ['/pricing.md', 'text/markdown', ['Self-host free. Enterprise, talk to us.', 'Optional rented GPUs', ...OPERATOR]],
+  ['/pricing.md', 'text/markdown', ['Free to use.', 'Optional rented GPUs', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
@@ -145,6 +145,17 @@ const CHECKS = [
   ['/trust', 'text/html', ['Report a vulnerability', 'No third-party audit yet', 'AES-256-GCM'], ['Tested by independent', 'ML-KEM']],
   ['/safety.md', 'text/markdown', ['AES-256-GCM', 'spend cap', 'No third-party audit yet']],
   ['/.well-known/security.txt', 'text/plain', ['Policy: https://logicpacks.io/docs/security', 'logicpacks-cli/security/advisories/new']],
+  // Trust plan batch 2 (Waleed-approved 2026-12-06): funding, numbers, counts + continuity, pricing, durability, contribute.
+  ['/funding', 'text/html', ['Who pays for LogicPacks.', 'Al Jash Trading (AJT) / DSM Ventures, with TechRealm', '$10 a day', 'No investors', 'We do not sell data'], ['Aljash']],
+  ['/funding.md', 'text/markdown', ['Al Jash Trading (AJT)', '$10 a day']],
+  ['/numbers', 'text/html', ['The numbers, with how to check them.', 'Includes mirrors', 'Packs by people outside our team', '/numbers/2026-12.json', 'api.logicpacks.io/v1/stats']],
+  ['/numbers/2026-12.json', 'application/json', ['"month": "2026-12"', 'pypi_downloads_30d', 'external_packs']],
+  ['/trust', 'text/html', ['Reports received through GitHub private reporting: 0', "90 days", 'open source', '/funding', '/numbers']],
+  ['/trust.md', 'text/markdown', ['Reports received through GitHub private reporting', '90 days']],
+  ['/pricing', 'text/html', ['Free to use.', 'What will never cost money', 'For companies: Enterprise'], ['Launching soon']],
+  ['/machines/terms', 'text/html', ['never deleted because you ran out of credits', 'about 6 minutes ahead', 'after 7 days for guests and 14 days with an account', 'at least 30 days', 'status.logicpacks.io']],
+  ['/packs/contribute', 'text/html', ['Write one of the first 30 packs.', 'pack new', '--runs 3', 'examples/valid', 'Good first packs'], ['$50']],
+  ['/build', 'text/html', ['Shipped', 'Nothing here yet']],
 ];
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
@@ -255,6 +266,10 @@ const SITE_BANNED = [
   ['city', /\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|gulberg)\b/i, /^\/packs/],
   ['VPS', /\bVPS\b/, null],
   ['solar', /\bsolar\b/i, /^\/(build|llms-full\.txt)/],
+  // Shipped features never described as planned or missing (trust plan S1). Each phrase maps to a CHANGELOG release:
+  // spend caps, endpoint rules, call log, agent-set rules, CLI invite (1.0.22); Windows (1.0.23); library crypto (1.0.22).
+  // Add a phrase here whenever a release ships something the site used to call "not built".
+  ['shipped-as-missing', /no spend cap|spend cap per key yet|per-key spend caps are not there yet|a call log you can (view|browse) per person|allow or block specific endpoints per person \(today|changing the rules by asking your agent\.|windows support for the cli \(today|HMAC-SHA256 keystream|standard library only|tested by independent security researchers/i, /^\/(changelog|packs|llms-full\.txt)/], // packs: pack text; llms-full: a course video transcript (lesson share-safely) still says "no spend cap per key yet" until it is re-recorded
 ];
 const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/*.json and .csv use "solar" as a data field name
 const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi'];
@@ -292,7 +307,7 @@ if (!base.includes('localhost')) {
 if (!base.includes('localhost')) {
   const res = await fetch(base + '/pricing', { headers: { Accept: 'text/markdown' } });
   const body = await res.text();
-  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Self-host free. Enterprise, talk to us.');
+  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to use.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
   for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', "## Why it's called LogicPacks"]]) {

@@ -4,7 +4,7 @@ import LabShell, { Copy, Label, mono, serif } from '../components/LabShell';
 import { Inline } from './Course';
 import { BUILD, FOCUS, REALITIES, SDGS, goalBySlug, goalPath } from '../build';
 import NotFound from './NotFound';
-import { PUSH_LIVE, SHARE } from '../leaderboard';
+import { PUSH_LIVE, SHARE, SHIPPED, SHIPPED_EMPTY } from '../leaderboard';
 
 // /build: what to build, mapped to the UN Sustainable Development Goals (data in src/build.js).
 // Each focus goal is a page + markdown twin (/build/<slug>.md, written by scripts/prerender.mjs from this render).
@@ -78,6 +78,14 @@ export function ShareSection() {
             ))}
           </div>
         </>
+      )}
+      <h3 className="mt-8 text-[18px] text-ink">Shipped</h3>
+      {SHIPPED.length ? (
+        <ul data-testid="shipped" className="mt-3 space-y-2 text-[15px] text-muted">
+          {SHIPPED.map((p) => <li key={p.repo}><a href={p.repo} className={linkCls}>{p.name}</a> (goal {p.sdg}, checked {p.checked})</li>)}
+        </ul>
+      ) : (
+        <p data-testid="shipped" className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={SHIPPED_EMPTY} /></p>
       )}
     </section>
   );
