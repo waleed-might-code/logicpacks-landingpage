@@ -3,7 +3,7 @@
 // Machines (src/machines.js) and are shown only on staged previews until MACHINES.live (live-only rule).
 // Lab lessons: goal, why, steps (text + commands), a machine (image + lab id), Check my work, Roman Urdu line.
 // Inline syntax: `code`, [text](href), **bold**. No em dashes. No region claims.
-import { COURSE, LESSONS, MODULES } from './course';
+import { CODE_ORDER, COURSE, LESSONS, MODULES } from './course';
 import { LAB, MACHINES } from './courseMachines';
 import { STAGED } from './release';
 
@@ -229,6 +229,7 @@ export const TRACKS = [
     path: COURSE.path,
     lessons: withTrack('agents', LESSONS),
     modules: MODULES,
+    codeOrder: CODE_ORDER,
     live: true,
   },
   {

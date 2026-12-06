@@ -31,8 +31,10 @@ export function writeProgress(id, done) {
   return clean;
 }
 
-const bitsOf = (track, done) => track.lessons.reduce((b, l, i) => (done.includes(l.slug) ? b | (1 << i) : b), 0);
-const slugsOf = (track, bits) => track.lessons.filter((_, i) => bits & (1 << i)).map((l) => l.slug);
+// Bit order is fixed per track (track.codeOrder, else lesson order), so adding a lesson never changes old codes.
+const orderOf = (track) => track.codeOrder ?? track.lessons.map((l) => l.slug);
+const bitsOf = (track, done) => orderOf(track).reduce((b, slug, i) => (done.includes(slug) ? b | (1 << i) : b), 0);
+const slugsOf = (track, bits) => orderOf(track).filter((_, i) => bits & (1 << i));
 
 // One code for every track with progress: { agents: [...], cyber: [...] } -> "LP2-A7.C3".
 export function encodeAll(byTrack) {

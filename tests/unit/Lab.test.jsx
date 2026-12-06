@@ -371,13 +371,13 @@ describe('why trust it', () => {
 });
 
 describe('/learn free course and the mission', () => {
-  it('lists twelve lessons, free with no account, each linked', async () => {
+  it('lists every lesson, free with no account, each linked', async () => {
     const { LESSONS } = await import('../../src/course');
     renderAt('/learn');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Learn to build with AI agents');
     expect(screen.getByTestId('course-free')).toHaveTextContent('No account needed');
     const items = within(screen.getByTestId('lessons')).getAllByRole('link');
-    expect(items).toHaveLength(12);
+    expect(items).toHaveLength(LESSONS.length);
     expect(items[0]).toHaveAttribute('href', `/learn/${LESSONS[0].slug}`);
   });
 
@@ -445,24 +445,25 @@ describe('/learn course layout and progress (Waleed 2026-12-05: sidebar, modules
     const { LESSONS } = await import('../../src/course');
     const some = [LESSONS[0].slug, LESSONS[3].slug, LESSONS[11].slug];
     expect(decodeProgress(encodeProgress(some)).sort()).toEqual([...some].sort());
-    expect(decodeProgress(encodeProgress(LESSONS.map((l) => l.slug)))).toHaveLength(12);
+    expect(decodeProgress(encodeProgress(LESSONS.map((l) => l.slug)))).toHaveLength(LESSONS.length);
     expect(decodeProgress('hello')).toBeNull();
     expect(decodeProgress('LP1-ZZZZ')).toBeNull();
   });
 
-  it('three modules of four, a sidebar with the current lesson marked, and mark as completed saves and advances', async () => {
+  it('three modules, a sidebar with the current lesson marked, and mark as completed saves and advances', async () => {
     window.localStorage.clear();
     const { MODULES, LESSONS } = await import('../../src/course');
-    expect(MODULES.map((m) => m.lessons.length)).toEqual([4, 4, 4]);
+    expect(MODULES.length).toBe(3);
+    expect(MODULES.flatMap((m) => m.lessons).length).toBe(LESSONS.length);
     expect(MODULES.flatMap((m) => m.lessons)).toEqual(LESSONS.map((l) => l.slug));
     renderAt('/learn/skills');
     const side = screen.getByRole('navigation', { name: 'Course' });
-    expect(within(side).getAllByTestId('side-lesson')).toHaveLength(12);
+    expect(within(side).getAllByTestId('side-lesson')).toHaveLength(LESSONS.length);
     expect(within(side).getByRole('link', { current: 'page' })).toHaveTextContent('What are skills and Super Skills?');
-    expect(screen.getByTestId('progress-text')).toHaveTextContent('0 of 12 done');
+    expect(screen.getByTestId('progress-text')).toHaveTextContent(`0 of ${LESSONS.length} done`);
     fireEvent.click(screen.getByTestId('complete'));
     expect(JSON.parse(window.localStorage.getItem('lp.course.v1')).done).toEqual(['skills']);
-    expect(screen.getByTestId('progress-text')).toHaveTextContent('1 of 12 done');
+    expect(screen.getByTestId('progress-text')).toHaveTextContent(`1 of ${LESSONS.length} done`);
     await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('What is MCP'), { timeout: 2000 });
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('What are skills'));
@@ -477,7 +478,7 @@ describe('/learn course layout and progress (Waleed 2026-12-05: sidebar, modules
     expect(screen.getAllByTestId('module')).toHaveLength(3);
     await waitFor(() => expect(screen.getByTestId('continue')).toHaveTextContent('Continue where you left off'));
     expect(screen.getByTestId('continue')).toHaveAttribute('href', `/learn/${LESSONS[1].slug}`);
-    fireEvent.change(screen.getByLabelText('Progress code from another device'), { target: { value: 'LP1-' + (4095).toString(36) } });
+    fireEvent.change(screen.getByLabelText('Progress code from another device'), { target: { value: 'LP2-A' + ((1 << LESSONS.length) - 1).toString(36) } });
     fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
     await waitFor(() => expect(screen.getByTestId('course-complete')).toHaveTextContent('Course complete'));
     expect(screen.getByTestId('course-complete').textContent).not.toMatch(/certificate/i);
@@ -669,5 +670,24 @@ describe('/learn tracks (Waleed 2026-12-05: cybersecurity and deploy tracks on m
     expect(decodeAll(code)).toEqual({ agents: ['skills', 'mcp'], cyber: ['linux-and-your-machine'] });
     expect(decodeAll('LP1-1')).toEqual({ agents: ['ai-coding-agents'] });
     expect(decodeAll('LP2-X1')).toBeNull();
+  });
+});
+
+describe('/learn licensing and GitHub/Cloudflare lessons (Waleed 2026-12-06)', () => {
+  it('adds both lessons in their modules; lesson references follow the order; old progress codes keep their meaning', async () => {
+    const { LESSONS, MODULES, CODE_ORDER, lessonIndex } = await import('../../src/course');
+    const { decodeAll, encodeAll } = await import('../../src/courseProgress');
+    expect(LESSONS.length).toBe(14);
+    expect(MODULES.flatMap((m) => m.lessons)).toEqual(LESSONS.map((l) => l.slug));
+    expect([...CODE_ORDER].sort()).toEqual(LESSONS.map((l) => l.slug).sort());
+    expect(CODE_ORDER.slice(0, 12)).not.toContain('license-your-code');
+    // An LP1 code from the 12-lesson course: bit 7 was mocks, bit 10 prompt-and-review.
+    expect(decodeAll('LP1-' + ((1 << 6) | (1 << 10)).toString(36).toUpperCase())).toEqual({ agents: ['mocks', 'prompt-and-review'] });
+    expect(decodeAll(encodeAll({ agents: ['license-your-code', 'ai-coding-agents'] })).agents.sort()).toEqual(['ai-coding-agents', 'license-your-code']);
+    const costs = JSON.stringify(LESSONS.find((l) => l.slug === 'costs'));
+    expect(costs).toContain(`[lesson ${lessonIndex('mocks') + 1}](/learn/mocks)`);
+    const lic = JSON.stringify(LESSONS.find((l) => l.slug === 'license-your-code'));
+    expect(lic).toMatch(/not legal advice/);
+    expect(lic).not.toMatch(/\u2014|Pakistan/);
   });
 });

@@ -33,12 +33,30 @@ export const BUNDLE_LINE = 'Packs bundle code, skills and compute so people can 
 
 export const COURSE = {
   title: 'Learn to build with AI agents',
-  lead: 'A free, practical course in twelve short lessons. Each one takes about five minutes and ends with a step you can try today.',
+  lead: 'A free, practical course in fourteen short lessons. Each one takes about five minutes and ends with a step you can try today.',
   free: 'Free. No account needed. Plain English, with a short Roman Urdu summary on each lesson.',
   path: '/learn',
 };
 
-export const LESSONS = [
+// Display order (lesson numbers). Waleed 2026-12-06: the course also teaches what GitHub and Cloudflare are and how
+// to license your own code (with access, sharing keys and taking access back: lessons share-safely, add-a-contributor).
+const ORDER = [
+  'ai-coding-agents', 'ade-vs-ide', 'skills', 'mcp', 'github-and-cloudflare',
+  'packs', 'share-safely', 'license-your-code', 'mocks', 'add-a-contributor',
+  'remix', 'put-it-live', 'prompt-and-review', 'costs',
+];
+// Progress codes store one bit per lesson in this order, which never changes: new lessons are appended, so codes
+// made before a lesson was added still restore the same lessons.
+export const CODE_ORDER = [
+  'ai-coding-agents', 'ade-vs-ide', 'skills', 'mcp', 'packs', 'share-safely', 'mocks', 'add-a-contributor',
+  'remix', 'put-it-live', 'prompt-and-review', 'costs', 'github-and-cloudflare', 'license-your-code',
+];
+// "lesson N" as a link, numbered by ORDER, so references stay right when lessons move.
+function ln(slug, word = 'lesson') {
+  return `[${word} ${ORDER.indexOf(slug) + 1}](/learn/${slug})`;
+}
+
+const ALL = [
   {
     slug: 'ai-coding-agents',
     title: 'What is an AI coding agent?',
@@ -59,7 +77,7 @@ export const LESSONS = [
       ]],
       ['What they are good and bad at', [
         'Good: boilerplate, reading an unfamiliar codebase, wiring up an API from its docs, writing tests, explaining errors.',
-        'Bad: knowing what you actually want, remembering decisions from last week, and noticing when "it runs" is not the same as "it is right". Lesson 11 is about that.',
+        'Bad: knowing what you actually want, remembering decisions from last week, and noticing when "it runs" is not the same as "it is right". ' + ln('prompt-and-review', 'Lesson') + ' is about that.',
       ]],
     ],
     tryIt: {
@@ -137,7 +155,7 @@ export const LESSONS = [
         'Most agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode) and chat apps like Claude.ai and ChatGPT can connect to MCP servers.',
       ]],
       ['Be careful what you connect', [
-        'A tool can do whatever its server allows. Connect servers you trust, give them the least access they need, and never put a raw API key where the agent can read it (lesson 6).',
+        'A tool can do whatever its server allows. Connect servers you trust, give them the least access they need, and never put a raw API key where the agent can read it (' + ln('share-safely') + ').',
       ]],
     ],
     tryIt: {
@@ -184,7 +202,7 @@ export const LESSONS = [
         'A Stripe, Supabase or OpenAI secret key usually gives full access. Once someone has it, you cannot take it back without rotating it everywhere, and you cannot tell their calls from yours. An agent that sees a key can also leak it into logs, commits or chats.',
       ]],
       ['The safe pattern', [
-        '- **Mocks first:** they run the app on local mocks with demo data (lesson 7). Often that is all they need.',
+        '- **Mocks first:** they run the app on local mocks with demo data (' + ln('mocks') + '). Often that is all they need.',
         '- **One key per person:** when they need the live service, give them their own access, not your key.',
         '- **Use, never see:** their agent gets a placeholder; the real value is added on your machine, only for hosts you allow.',
         '- **Expire and revoke:** access ends by itself, or at once when you say so.',
@@ -339,16 +357,16 @@ export const LESSONS = [
         '- **LogicPacks:** free, no account needed for public packs, the URL swap or local mocks.',
         '- **Agents:** Gemini CLI has a free tier with a Google account; GitHub Copilot has a free plan; OpenCode and Gemini CLI are open source.',
         '- **Local models:** tools like Ollama run open models on your own computer at no cost beyond your hardware.',
-        '- **Hosting:** Vercel, Netlify and Cloudflare Pages have free plans (lesson 10).',
+        '- **Hosting:** Vercel, Netlify and Cloudflare Pages have free plans (' + ln('put-it-live') + ').',
         ...(GPU_GRANTS_LIVE ? [`- **GPUs:** ${GPU_LINE} Live hourly prices: [logicpacks.io/gpu](/gpu).`] : []),
       ]],
       ['Students', [
         'The GitHub Student Developer Pack ([education.github.com/pack](https://education.github.com/pack)) gives verified students free access to GitHub Copilot and offers from other developer tools. Check the current list there.',
       ]],
       ['Stay within budget', [
-        '- Build on mocks (lesson 7) so experiments cost nothing.',
+        '- Build on mocks (' + ln('mocks') + ') so experiments cost nothing.',
         '- Set a monthly spending limit in every provider\'s dashboard (OpenAI, Anthropic, Google and others have one).',
-        '- Share per-person, rate-limited keys instead of your main key (lesson 6).',
+        '- Share per-person, rate-limited keys instead of your main key (' + ln('share-safely') + ').',
         '- Use a smaller, cheaper model for simple or bulk tasks.',
         '- Free tiers change: check the provider\'s pricing page before you rely on one.',
       ]],
@@ -360,12 +378,73 @@ export const LESSONS = [
     },
     more: [['LogicPacks pricing', '/pricing'], ...(GPU_GRANTS_LIVE ? [['GPU prices and grants', '/gpu']] : [])],
   },
+  {
+    slug: 'github-and-cloudflare',
+    title: 'GitHub and Cloudflare, in plain words',
+    lead: 'Two names you will hear all the time. GitHub keeps your code and its history. Cloudflare sits in front of websites and can put one online.',
+    urdu: 'GitHub aap ka code aur us ki history sambhalta ha. Cloudflare websites ke aage baithta ha aur site ko online bhi kr sakta ha. Dono ke free plans hein.',
+    sections: [
+      ['GitHub: where code lives', [
+        '- **Repository (repo):** a project folder with its full history. Every change is a commit you can look at or undo.',
+        '- **Public or private:** a public repo anyone can read; a private one only people you invite.',
+        '- **Collaborators:** people you add to a repo, and remove again (' + ln('add-a-contributor') + ').',
+        '- **Pull request:** a proposed change that someone reviews before it goes in.',
+        '- **GitHub Pages:** free hosting for a static site (HTML, CSS, JavaScript) straight from a repo.',
+      ]],
+      ['Cloudflare: in front of websites', [
+        '- **DNS:** turns a name like logicpacks.io into the address of the computer that serves it.',
+        '- **Cloudflare Pages:** free hosting for static sites and front ends, much like GitHub Pages.',
+        '- **Tunnels:** a public link to something running on your own computer, without opening your router. A quick tunnel needs no account and gives a temporary `trycloudflare.com` link.',
+      ]],
+      ['Your agent can drive both', [
+        'You do not have to learn every button. With the GitHub CLI (`gh`) your agent can make repos, open pull requests and turn on Pages using your own login. The public packs `github-ops-public/github-pages` and `cloudflare-public/tunnel-quick` give it the steps. You stay the owner: the accounts and keys are yours.',
+      ]],
+    ],
+    tryIt: {
+      intro: 'Make your first repo with the GitHub CLI (it asks you to log in once), then share something from your computer with a quick tunnel (install `cloudflared` from Cloudflare first):',
+      cmds: ['gh auth login', 'gh repo create my-first-site --public --clone', 'cloudflared tunnel --url http://localhost:8000'],
+      after: 'The tunnel prints a `trycloudflare.com` link that works while the command runs. Stop it with Ctrl+C and the link stops too.',
+    },
+    more: [['Putting it live', '/learn/put-it-live'], ['Packs', '/packs']],
+  },
+  {
+    slug: 'license-your-code',
+    title: 'Licensing your own code',
+    lead: 'A licence says what other people may do with your code. Without one, nobody may reuse it, even if they can see it.',
+    urdu: 'License batata ha ke log aap ke code ke saath kya kr sakte hein. License na ho toh code dekh sakte hein magar use nahi kr sakte. Kisi ko repo mein add krna license nahi hota.',
+    sections: [
+      ['No licence means all rights reserved', [
+        'Code you write is yours by copyright, unless a job or a contract says otherwise. If your repo has no licence, others may read it on GitHub but may not copy, change or share it. That is a fine choice for client work and private projects. It is a bad one for open source: nobody can safely build on it.',
+      ]],
+      ['The common choices', [
+        '- **MIT:** short and permissive. Anyone may use, change and sell it if they keep your copyright notice.',
+        '- **Apache-2.0:** permissive like MIT, plus an explicit patent grant. Pack Protocol uses it.',
+        '- **GPL-3.0:** anyone who shares a changed version must share its source under the same licence.',
+        '- **Proprietary:** no public licence; you decide case by case, in writing.',
+        'Not sure? [choosealicense.com](https://choosealicense.com) explains each one in plain words.',
+      ]],
+      ['Access is not a licence', [
+        'Inviting someone to a private repo gives them access, not rights. If a teammate, student or freelancer works on your code, write down who owns the work and what they may do with it, even in a short email. And when the work ends, take the access back (' + ln('add-a-contributor') + ').',
+      ]],
+      ['Licence, then share', [
+        'Pick the licence before you make a repo public or share it as a pack. The Edit page of a public repo shows its licence to everyone who wants to remix it (' + ln('remix') + '). This is general information, not legal advice.',
+      ]],
+    ],
+    tryIt: {
+      intro: 'See the licences GitHub knows, read one, and add it to your repo as a LICENSE file:',
+      cmds: ['gh repo license list', 'gh repo license view MIT', 'gh repo license view MIT > LICENSE'],
+      after: 'Open LICENSE and fill in the year and your name, then commit it. On github.com: Add file, Create new file, name it LICENSE and pick a template.',
+    },
+    more: [['Remixing an app', '/learn/remix'], ['Sharing safely', '/learn/share-safely']],
+  },
 ];
 
-// Modules (Waleed 2026-12-05: "proper modules, Coursera kind of effect"): four lessons each, in order.
+export const LESSONS = ORDER.map((slug) => ALL.find((l) => l.slug === slug));
+
+// Modules (Waleed 2026-12-05: "proper modules, Coursera kind of effect"), in ORDER.
 export const MODULES = [
-  { n: 1, title: 'Agents & tools', lessons: ['ai-coding-agents', 'ade-vs-ide', 'skills', 'mcp'] },
-  { n: 2, title: 'Packs & sharing', lessons: ['packs', 'share-safely', 'mocks', 'add-a-contributor'] },
+  { n: 1, title: 'Agents & tools', lessons: ['ai-coding-agents', 'ade-vs-ide', 'skills', 'mcp', 'github-and-cloudflare'] },
+  { n: 2, title: 'Packs & sharing', lessons: ['packs', 'share-safely', 'license-your-code', 'mocks', 'add-a-contributor'] },
   { n: 3, title: 'Build & ship', lessons: ['remix', 'put-it-live', 'prompt-and-review', 'costs'] },
 ];
 export const moduleOf = (slug) => MODULES.find((m) => m.lessons.includes(slug)) ?? null;
