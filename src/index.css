@@ -620,6 +620,27 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
     padding: 8px 10px; font: 500 12px/1.2 var(--px-mono); letter-spacing: 0; text-transform: none; color: var(--px-text); background: var(--px-raised); border: 2px solid var(--px-amber);
   }
 }
+/* Docs on phones: one row of doc chips, sections with Show more, tables as cards, a Copy button on code blocks. */
+.lp-docsec__btn, .lp-pre__copy { display: none; }
+.lp-pre { position: relative; }
+@media (max-width: 767px) {
+  .lp-docnav { flex-wrap: nowrap !important; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .lp-docnav::-webkit-scrollbar { display: none; }
+  .lp-docnav > li { flex: 0 0 auto; }
+  .lp-docnav a { min-height: 40px; display: flex !important; align-items: center; border: 1px solid #2a2a28; border-radius: 999px; padding-inline: 14px !important; }
+  .lp-docnav a[aria-current='page'] { border-color: #efb548; }
+  .lp-docnav-agents { display: flex; gap: 16px; }
+  .lp-docnav-agents > li { margin: 0 !important; }
+}
+@media (max-width: 639px) {
+  .lp-doc h1 { font-size: 36px; }
+  .lp-doc h2 { font-size: 20px; margin-top: 2rem; }
+  .lp-docsec { scroll-margin-top: 112px; }
+  .lp-docsec[data-open='false'] .lp-docsec__body { max-height: 13rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .lp-docsec .lp-docsec__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 10px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+  .lp-pre .lp-pre__copy { display: block; position: absolute; top: 8px; right: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #3a3a37; background: #1b1b19; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); }
+  .lp-pre pre { padding-right: 76px !important; }
+}
 /* Footer row: the copyright line, then the links in even columns (no lone link on its own line); one row on wide screens. */
 .lp-foot { display: grid; gap: 14px; }
 .lp-foot__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
