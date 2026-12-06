@@ -420,7 +420,7 @@ describe('/learn free course and the mission', () => {
   it('home keeps the hero and puts the initiative under it (Pack, Share, Build together), with Learn in the nav', () => {
     const { container } = renderAt('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Skills, tools and compute for AI agents.');
-    expect(screen.getByTestId('mission')).toHaveTextContent('Do more with your AI. Give it tools, skills and compute in one go.');
+    expect(screen.getByTestId('mission')).toHaveTextContent('Do more with your AI. Give it tools, skills and compute in one pack.');
     expect(screen.getByText('An initiative to close the AI gap in emerging countries.')).toBeInTheDocument();
     expect(within(screen.getByTestId('mission-steps')).getAllByRole('listitem').map((l) => l.querySelector('p').textContent)).toEqual(['Pack', 'Share', 'Build together']);
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);

@@ -53,7 +53,7 @@ function BuildScene() {
   );
 }
 
-export const HOME_MISSION = 'Do more with your AI. Give it tools, skills and compute in one go.';
+export const HOME_MISSION = 'Do more with your AI. Give it tools, skills and compute in one pack.';
 
 const STEPS = [
   { t: 'Pack', d: 'Logic, skills, tools, compute', Scene: PackScene },
