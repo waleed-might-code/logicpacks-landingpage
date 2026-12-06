@@ -4,6 +4,7 @@ import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { BUNDLE_LINE, COURSE, LESSON_MINUTES, MISSION, tokens } from '../course';
 import { decodeAll, encodeAll, nextLesson, useProgress } from '../courseProgress';
 import { TRACKS, trackLessonPath, visibleTracks } from '../tracks';
+import SshGuide from '../components/SshGuide';
 import { ETHICS, MACHINES, embedUrl, labCheckCmd, launchUrl, machineName, newMachineCmd, sshCmd } from '../courseMachines';
 import { FRONT } from '../machines';
 import { LessonFigures, LessonPoster, LessonVideo, TrackTrailer } from '../components/CourseMedia';
@@ -443,6 +444,7 @@ function MachineBox({ lab }) {
         <div className="mt-3" data-cmd={newMachineCmd(lab.image)}><Cmd text={newMachineCmd(lab.image)} /></div>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">After that, come back to the same machine any time. Your files are still there:</p>
         <div className="mt-3" data-cmd={sshCmd(lab.image)}><Cmd text={sshCmd(lab.image)} /></div>
+        <SshGuide className="mt-4" />
         <p className="mt-3 text-[13px] leading-relaxed text-faint">
           {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
           A guest key gets one machine: if you already use it for something else, <code className="font-mono text-[12px] text-muted">rm</code> that one or link a free account (3 machines). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>

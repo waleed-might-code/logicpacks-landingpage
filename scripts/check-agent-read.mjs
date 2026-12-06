@@ -61,8 +61,8 @@ const CHECKS = [
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
   // the `machine up` CLI line is held on production until lp 1.0.22 (LIVE.machinesCli); staged previews show it on purpose
-  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often'], PROD ? ['uvx logicpacks@latest machine up'] : []],
-  ['/machines-page.md', 'text/markdown', ['ssh -p 2200 m.logicpacks.io', 'Free tier runs on community hardware in Pakistan', 'logicpacks deploy waitlist --paid']],
+  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client'], PROD ? ['uvx logicpacks@latest machine up'] : []],
+  ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'Free tier runs on community hardware in Pakistan', 'logicpacks deploy waitlist --paid']],
   ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525']],
   // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
   ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'Pakistan time', 'grid power cuts', 'Dell PowerEdge T430', 'gVisor', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], ['Lahore', '192.168.', 'waleeds.world']],
@@ -255,7 +255,7 @@ if (stagedPreview) {
     ['/learn/cyber', 'text/html', ['Cybersecurity hands-on.', 'Only test systems you own or have written permission to test', '/learn/cyber/sql-injection-dvwa']],
     ['/learn/cyber.md', 'text/markdown', ['Cybersecurity hands-on', 'Only test systems you own']],
     ['/learn/cyber/sql-injection-dvwa', 'text/html', ['SQL injection on DVWA', 'Check my work', 'Roman Urdu', 'Only test systems you own']],
-    ['/learn/cyber/sql-injection-dvwa.md', 'text/markdown', ['# SQL injection on DVWA', '## Goal', '## Step by step', 'sqlmap -u', 'lab check cyber-04', 'learn-cyber', 'dvwa.lab', 'Only test systems you own']],
+    ['/learn/cyber/sql-injection-dvwa.md', 'text/markdown', ['# SQL injection on DVWA', '## Goal', '## Step by step', 'sqlmap -u', 'lab check cyber-04', 'learn-cyber', 'Do I have ssh?', 'ssh -V', 'dvwa.lab', 'Only test systems you own']],
     ['/learn/deploy/deploy-it.md', 'text/markdown', ['logicpacks deploy', 'lab.sh check deploy-03']],
   ]) {
     const res = await fetch(base + path);

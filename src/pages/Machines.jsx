@@ -2,6 +2,7 @@ import LabShell, { Cmd, Copy, Label, More, serif } from '../components/LabShell'
 import { MACHINES as M, MACHINE_TERMS } from '../machines';
 import { LIVE } from '../release';
 import { WithHostInfo } from '../components/HostInfo';
+import SshGuide from '../components/SshGuide';
 import FreeRisksMeme from '../components/FreeRisksMeme';
 
 const row = 'lp-mrow grid gap-1 border-t border-line py-3 sm:grid-cols-[minmax(0,22rem)_1fr] sm:gap-6';
@@ -37,6 +38,7 @@ export default function Machines({ termsOnly = false }) {
           <>
             <p className="mt-6 max-w-[44rem] text-[17px] leading-relaxed text-muted">{M.lead}</p>
             <div className="mt-8 max-w-[44rem]" data-testid="machines-one-liner"><Cmd text={M.start[0][0]} /></div>
+            <SshGuide className="mt-3 max-w-[44rem]" />
             <p data-testid="machines-notice" className="mt-6 max-w-[44rem] border-l border-line pl-4 text-[15px] leading-relaxed text-muted">
               <WithHostInfo text={M.notice} /> Snapshot often.
             </p>

@@ -256,7 +256,7 @@ export default function TerminalPopup({ tool, onClose }) {
             <button type="button" className="ml-3 underline" onClick={() => machine.current?.reconnect?.()}>Reconnect</button>
           ) : null}
           {maint ? <> <a href={statusUrl} target="_blank" rel="noopener" className="ml-1 underline">Live status</a>{selfRetry ? <span className="ml-2 text-[#6f6e68]">Retrying on its own.</span> : null}</> : null}
-          {showSsh ? <span className="ml-1">Over ssh instead: <code className="text-[#ECE8DF]">{tool.cmd}</code></span> : null}
+          {showSsh ? <span className="ml-1">Over ssh instead: <code className="text-[#ECE8DF]">{tool.cmd}</code> <a href={fullTabUrl(tool.run)} target="_blank" rel="noopener" className="ml-1 underline">No ssh? Open in browser</a></span> : null}
         </p>
         <div ref={host} className="px-term__frame" />
       </div>
