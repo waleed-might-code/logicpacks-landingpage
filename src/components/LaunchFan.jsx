@@ -35,8 +35,10 @@ export default function LaunchFan() {
   const deck = useRef(null);
   const stage = useRef(null);
   const touched = useRef(false);
-  const pending = useRef(null); // the card a smooth scroll is heading to (so quick double taps on an arrow add up)
+  const pending = useRef(null);
+  const pendingAt = useRef(0); // the card a smooth scroll is heading to (so quick double taps on an arrow add up)
   const [idx, setIdx] = useState(0);
+  const [deal, setDeal] = useState(null);   // {i, dir}: the card an arrow just brought in plays a short "deal" motion
   const reduced = useReducedMotion();
   const n = LAUNCH_TOOLS.length;
 
@@ -45,6 +47,7 @@ export default function LaunchFan() {
     const li = ul?.children[i];
     if (!li) return;
     pending.current = i;
+    pendingAt.current = Date.now();
     const st = stage.current;
     if (isDeck() && st) {   // phones: the deck follows the page scroll, so go to the card's place on the page
       const top = st.getBoundingClientRect().top + window.scrollY;
@@ -75,10 +78,14 @@ export default function LaunchFan() {
       const t = Math.min(1, Math.max(0, (raw - base - 0.3) / 0.4));
       const f = base + t * t * (3 - 2 * t);
       lis.forEach((li, i) => {
-        const d = i - f;
+        // a ring (Waleed 2026-12-06: "three cards in first view, one left one middle one right"): the last card sits
+        // to the left of the first, so every view shows a card on each side
+        let d = i - f;
+        if (d > n / 2) d -= n;
+        else if (d < -n / 2) d += n;
         const a = Math.abs(d);
         const rot = Math.max(-55, Math.min(55, -d * 38));
-        const x = Math.sign(d) * (Math.min(a, 1) * 72 + Math.max(0, a - 1) * 22);
+        const x = Math.sign(d) * (Math.min(a, 1) * 62 + Math.max(0, a - 1) * 20);
         li.style.transform = `translate3d(${x}%, 0, ${-Math.min(a, 3) * 170}px) rotateY(${rot}deg)`;
         li.style.zIndex = String(100 - Math.round(a * 10));
         li.style.opacity = String(Math.max(0, Math.min(1, 3.2 - a)));
@@ -121,7 +128,8 @@ export default function LaunchFan() {
     ul.addEventListener('keydown', touch);
     const onWord = (e) => {
       const id = WORD_CARD[e.detail];
-      if (!id || touched.current || !isDeck()) return;
+      // phones now scroll the page to move the deck, so the rotating word must not move it (it would scroll the page)
+      if (!id || touched.current || !isDeck() || stage.current) return;
       const r = ul.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
       goTo(LAUNCH_TOOLS.findIndex((t) => t.id === id));
@@ -138,7 +146,11 @@ export default function LaunchFan() {
   }, [goTo]);
   const step = (d) => {
     touched.current = true;
-    goTo(Math.min(n - 1, Math.max(0, (pending.current ?? idx) + d)));
+    const from = pending.current != null && Date.now() - pendingAt.current < 900 ? pending.current : idx;   // quick double taps add up
+    const to = Math.min(n - 1, Math.max(0, from + d));
+    haptic();
+    setDeal({ i: to, dir: d > 0 ? 'next' : 'prev', k: Date.now() });
+    goTo(to);
   };
   const closeTerm = useCallback(() => {
     setTerm(null);
@@ -186,7 +198,7 @@ export default function LaunchFan() {
       <div className="px-deckstick">
       <ul ref={deck} className="px-fan" aria-label="Start a tool on a free machine" data-active={active ? 'true' : 'false'}>
         {LAUNCH_TOOLS.map((c, i) => (
-          <li key={c.id} className="px-fan__slot" data-slot={c.id} data-on={active === c.id ? 'true' : 'false'} style={{ '--o': i - (n - 1) / 2, '--i': i }}>
+          <li key={c.id} className="px-fan__slot" data-slot={c.id} data-deal={deal && deal.i === i ? deal.dir : undefined} data-on={active === c.id ? 'true' : 'false'} style={{ '--o': i - (n - 1) / 2, '--i': i }}>
             <button
               type="button"
               className="px-fan__btn"
