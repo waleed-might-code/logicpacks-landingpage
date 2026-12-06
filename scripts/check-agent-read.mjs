@@ -65,8 +65,8 @@ const CHECKS = [
   ['/changelog.md', 'text/markdown', ['1.0.9']],
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
-  // the `machine up` CLI line is held on production until lp 1.0.22 (LIVE.machinesCli); staged previews show it on purpose
-  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'our own hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client'], PROD ? ['uvx logicpacks@latest machine up'] : []],
+  // lp 1.0.22 is on PyPI (2026-12-06, LIVE.machinesCli = true): the `machine up` CLI line is now shown everywhere
+  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'our own hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client', 'uvx logicpacks@latest machine up']],
   ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'Free tier runs on our own hardware in Pakistan', 'logicpacks deploy waitlist --paid'], NOT_HOME],
   ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
   // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
