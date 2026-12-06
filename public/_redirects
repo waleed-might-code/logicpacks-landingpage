@@ -9,6 +9,7 @@
 /m/embed.js   https://machines.techrealm.online/embed.js    302
 /m/verify     https://machines.techrealm.online/verify      302
 /m/abuse      https://machines.techrealm.online/abuse       302
+/m/connect    https://machines.techrealm.online/connect     302
 /demo/machine /  301
 /demo/packs   /  301
 # Packs merged into toolkit packs on 2026-12-06 (old ids keep working)
