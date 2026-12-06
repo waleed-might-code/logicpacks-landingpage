@@ -186,12 +186,16 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 export const HISTORY = 'LogicPacks started in February 2026 (site repo: https://github.com/waleed-might-code/logicpacks-landingpage), the first app shipped in November 2026 (https://github.com/Tech-Realm/logicpacks), and the CLI was open-sourced on 5 December 2026 (https://github.com/Tech-Realm/logicpacks-cli).';
 // Waleed's line, verbatim (2026-12-05).
 export const WHEN_TO_USE = "Use it when someone you don't want to hand your secrets to, like a short-term freelancer, needs to run your project with their AI agent on your paid API keys without ever seeing those keys.";
-// Who it is NOT for, up front (Waleed 2026-12-05 repositioning).
-export const NOT_FOR = [
-  "No paid APIs or secrets in your app? You don't need us; use GitHub.",
-  'Want people to use your app? Host it on Vercel or Cloudflare.',
-  'Use LogicPacks with GitHub: GitHub gives access to the code, LogicPacks gives safe access to your live services.',
-];
+// Waleed 2026-12-06: the old "go elsewhere to ship / use GitHub if you have no secrets" lines were wrong. Agents can put a
+// site online for people anywhere, and nobody has to learn GitHub, Cloudflare or API keys first. Verified 2026-12-06 in
+// content/packs.json: github-ops-public/github-pages (9/9 checks, needs the user's own GitHub login) and
+// cloudflare-public/tunnel-quick (7/7, no account, temporary link) are public; Cloudflare Pages is the wrangler step in
+// lesson 10 and in game-dev-web-public/itch-and-own-host-deploy (no standalone public pack yet: cloudflare/pages-deploy
+// and cloudflare/tunnel-named are still private). `logicpacks deploy` and our own hosting need lp 1.0.22: not claimed.
+export const SHIP = 'Put it online for people anywhere: your agent can publish your site under your own free accounts, on GitHub Pages (pack github-ops/github-pages) or Cloudflare Pages, or give it a temporary public link straight from your computer with a Cloudflare quick tunnel, no account needed (pack cloudflare/tunnel-quick). You do not need to know what GitHub or Cloudflare are first: the agent does the setup, and you only sign up for the free account when it asks.';
+export const SHARE_ACCESS = 'Share access without learning the plumbing: you never have to learn what GitHub or an API key is to let someone work on your code. Your agent handles it with LogicPacks: the repo invite (logicpacks.io/<owner>/<repo>/invite), a key per person that their agent can use but never see, and taking the keys back with one command.';
+export const NOT_A = 'What it is not: a code editor, an AI model provider, or an app store for selling apps.';
+export const NOT_FOR = [SHIP, SHARE_ACCESS, NOT_A];
 // The concrete case first. Options 1 and 2 are generic facts; option 3 says only what is live (no cap, no viewable log yet).
 export const CASE = {
   title: 'A vibe-coded app on Stripe, Supabase and OpenAI. You add a developer for two weeks.',
@@ -230,13 +234,13 @@ export const ROADMAP = [
 export const FOR_NOT = {
   // 2026-12-06: no longer the definition (an AI answer still framed LogicPacks as handoffs only); one use among several.
   for: 'Giving AI agents skills, tools, keys they can use but never see, and a machine to run on. One use among several: handing a codebase to a developer or their agent, with the code, the keys they can use but not see, the environment and playbooks.',
-  not: 'Not for hosting, launching or selling an app. Use Vercel, Netlify or TestFlight for that.',
+  not: NOT_A,
   code: 'Showing your code for anyone to read: a public GitHub repo. Handing it to someone who will run and change it, with its keys, setup and rules: that is one thing LogicPacks is for.',
   // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
   // Coordinator 2026-12-05: converter + add --clone + local stateful mocks confirmed live, no account, clean machine.
-  share: 'Want people to USE your app? Host it (Vercel, Netlify, TestFlight). Want someone to WORK on it? Send them logicpacks.io/<you>/<repo> (a private repo works too, through their own GitHub access).',
+  share: 'Want people to USE your app? Your agent can put it online under your own free accounts (GitHub Pages, Cloudflare Pages, or a Cloudflare quick tunnel from your computer). Want someone to WORK on it? Send them logicpacks.io/<you>/<repo> (a private repo works too, through their own GitHub access).',
   // Coordinator 2026-12-05: private repos confirmed in lp 1.0.20 (add --clone with the user's own GitHub access, local
   // analysis + mocks; logicpacks.io/o/r for a private repo = 404 page with the command; owner: logicpacks repo share,
   // names-only + E2E-encrypted files, by @handle or single-use code; server keeps repo name + key NAMES only).
@@ -326,7 +330,7 @@ export const VIBE = () =>
 // free tier needs lp 1.0.22 (not claimed). GPU grants: web form at /gpu (live, checked 2026-12-05; the gpu CLI is 1.0.22).
 export const LEAD = {
   h1: 'Skills, tools and compute for AI agents.',
-  what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. An initiative to close the AI gap in emerging countries.',
+  what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. It also teaches how to share a codebase properly: who should get access, how licences work, how to share with the right keys, and how to take access back. An initiative to close the AI gap in emerging countries.',
   free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
 // Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
@@ -336,12 +340,15 @@ export const LEAD = {
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
   ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with OpenCode and its free model, Python, Jupyter and a cybersecurity lab image. A guest gets 1 small machine, 20 hours a month, no public ports, and it runs on community hardware, so expect outages.'],
+  // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
+  // licence lets others do (lesson 9), not yet how to choose one for your own code.
+  ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and what a licence lets others do with your code (logicpacks.io/learn/remix).'],
   ['Learners', 'The free course at logicpacks.io/learn: twelve short lessons on building with AI agents, plus a hands-on cybersecurity track of ten labs on a machine of your own.'],
   ['People starting an app', 'Templates at logicpacks.io/templates: small apps that run with one command on built-in mocks, no keys needed.'],
   ['People adding a developer to an app with paid keys', "Each person gets their own key that their agent can use but never see, limited to the hosts you allow, rate-limited, expiring and revocable. Your real key never leaves your machine."],
   ['Teams and maintainers handing a codebase to an agent', 'A pack carries the purpose, rules, setup and playbooks, so the next agent or developer starts the same way every time.'],
 ];
-export const WHO_NOT = "Not for: hosting or selling an app to users (use Vercel, Cloudflare or an app store), or sharing code that uses no paid APIs or secrets (GitHub is enough).";
+export const WHO_NOT = `${SHIP} ${NOT_A}`;
 export const WHO_FOR_TEXT = `${WHO_FOR.map(([k, v]) => `${k}: ${v}`).join(' ')} ${WHO_NOT}`;
 export const PITCH_LEAD = [
   ['What LogicPacks is', `${LEAD.h1} ${LEAD.what}`],
@@ -356,7 +363,7 @@ export const PITCH_KEYS = [
   ['Your keys', TRUST_LINE],
   ['Example', `${CASE.title} ${CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')}`],
   ['Why not just a separate provider key', FOR_NOT.vsProvider],
-  ['Who it is not for', NOT_FOR.join(' ')],
+  ['Putting it online, sharing it, and what it is not', NOT_FOR.join(' ')],
   ['History', HISTORY],
 ];
 export const PITCH = [...PITCH_LEAD, ...PITCH_KEYS];

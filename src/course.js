@@ -282,8 +282,8 @@ export const LESSONS = [
     lead: 'Deploy with `logicpacks deploy` where it is available, or host anywhere. Either way, live keys are yours and set on the host, never in the code.',
     urdu: 'App ko live krne ke liye `logicpacks deploy` use kro jahan available ho, warna kahin bhi host kro. Keys host pe set kro, code mein kabhi nahi.',
     sections: [
-      ['Work on it vs use it', [
-        'LogicPacks is for people who work on an app. Putting it live is for people who use it. Every pack includes a deploy playbook (`.logicpacks/pack/playbooks/deploy.md`) so the agent knows how this app is meant to run.',
+      ['Your agent can do it for you', [
+        'You do not need to know GitHub or Cloudflare first. Ask your agent to put the site online with a pack: `github-ops-public/github-pages` publishes a static site on GitHub Pages under your own free GitHub account, and `cloudflare-public/tunnel-quick` gives a temporary public link straight from your computer with no account at all. You only sign up for a free account when the agent asks. Every pack also includes a deploy playbook (`.logicpacks/pack/playbooks/deploy.md`) so the agent knows how this app is meant to run.',
       ]],
       ['Host anywhere', [
         '- **Static sites and front ends:** Vercel, Netlify or Cloudflare Pages all have free plans.',

@@ -403,7 +403,7 @@ export function jsonLd(path = '/') {
         ['What is free?', LEAD.free],
         ['Who is LogicPacks for?', WHO_FOR_TEXT],
         ['When should I use LogicPacks?', WHEN_TO_USE],
-        ['Who is LogicPacks not for?', NOT_FOR.join(' ')],
+        ['Can it put my app online, and what is LogicPacks not?', NOT_FOR.join(' ')],
         ['Does LogicPacks store my keys?', `${TRUST_LINE} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]}`],
         [`${CASE.title} What are my options?`, CASE.options.map(([t, d], i) => `(${i + 1}) ${t}: ${d}`).join(' ')],
       ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
