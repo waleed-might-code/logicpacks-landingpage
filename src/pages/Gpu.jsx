@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
+import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
 import {
   CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
   SAFETY, WAYS, fmtUsd, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST, STATUS_URL,
@@ -28,25 +28,25 @@ export function PriceTable({ data }) {
         {GPU_PAGE.sourceLine}, updated <time dateTime={data?.updated_iso}>{fmtTime(data?.updated_iso)}</time>. {GPU_PAGE.noMarkup}
       </p>
       <div className="mt-6 overflow-x-auto">
-        <table data-testid="gpu-prices" data-md-table="" className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+        <table data-testid="gpu-prices" data-md-table="" className="lp-gpu-table w-full sm:min-w-[560px] border-collapse text-left text-[14px]">
           <thead>
             <tr className={`${mono} text-[10px] text-faint`}>
               <th className="border-b border-line py-3 pr-4 font-normal">GPU</th>
-              <th className="border-b border-line py-3 pr-4 font-normal">VRAM</th>
+              <th className="lp-gpu-x border-b border-line py-3 pr-4 font-normal">VRAM</th>
               <th className="border-b border-line py-3 pr-4 text-right font-normal">Lowest / hour</th>
-              <th className="border-b border-line py-3 pr-4 text-right font-normal">Median / hour</th>
-              <th className="border-b border-line py-3 pr-4 text-right font-normal">Available</th>
+              <th className="lp-gpu-x border-b border-line py-3 pr-4 text-right font-normal">Median / hour</th>
+              <th className="lp-gpu-x border-b border-line py-3 pr-4 text-right font-normal">Available</th>
               <th className="border-b border-line py-3 font-normal">Grant</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.gpu} className="text-ink">
-                <td className="border-b border-line py-3 pr-4">{r.gpu}</td>
-                <td className="border-b border-line py-3 pr-4 text-muted">{r.vram_gb ? `${r.vram_gb} GB` : '-'}</td>
+                <td className="border-b border-line py-3 pr-4">{r.gpu}<span className="block text-[12px] text-faint sm:hidden">{r.vram_gb ? `${r.vram_gb} GB` : ''}</span></td>
+                <td className="lp-gpu-x border-b border-line py-3 pr-4 text-muted">{r.vram_gb ? `${r.vram_gb} GB` : '-'}</td>
                 <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.lowest_usd_h) : '-'}</td>
-                <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.median_usd_h) : '-'}</td>
-                <td className="border-b border-line py-3 pr-4 text-right tabular-nums text-muted">{r.available || 'none now'}</td>
+                <td className="lp-gpu-x border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.median_usd_h) : '-'}</td>
+                <td className="lp-gpu-x border-b border-line py-3 pr-4 text-right tabular-nums text-muted">{r.available || 'none now'}</td>
                 <td className="border-b border-line py-3 text-muted">{r.grant_ok ? 'Yes' : ''}</td>
               </tr>
             ))}
@@ -134,13 +134,13 @@ export default function Gpu() {
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
         <Label>GPU</Label>
-        <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">{GPU_PAGE.title}</h1>
+        <h1 style={serif} className="mt-8 max-w-[16ch] text-[42px] leading-[0.98] text-ink sm:text-[80px]">{GPU_PAGE.title}</h1>
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">{GPU_PAGE.lead}</p>
         <p data-testid="gpu-pay-line" className="mt-4 max-w-[42rem] border-l border-muted pl-4 text-[16px] text-ink">{GPU_PAGE.payLine}</p>
         <p data-testid="gpu-free-notice" className="mt-4 max-w-[42rem] text-[14px] leading-relaxed text-muted">{GPU_FREE_NOTICE} Status: <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">{STATUS_URL.replace('https://', '')}</a>.{GPU_LIVE.deploy ? <> {PAID_TIER_WAITLIST.replace(/: join the waitlist\.$/, ':')} <a href="/deploy#paid" className="underline decoration-line underline-offset-4 hover:text-ink">join the waitlist</a>.</> : null}</p>
       </section>
 
-      <section id="prices" className="border-t border-line">
+      <section id="prices" data-sublabel="Prices" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
           <Label n="01">Hourly prices</Label>
           <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">What a GPU costs right now</h2>
@@ -148,13 +148,13 @@ export default function Gpu() {
         </div>
       </section>
 
-      <section id="ways" className="border-t border-line">
+      <section id="ways" data-sublabel="Three ways" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
           <Label n="02">Three ways</Label>
           <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">Three ways to get a GPU</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {WAYS.map((w) => (
-              <div key={w.id} data-testid={`way-${w.id}`} className="flex flex-col rounded-2xl border border-line p-6">
+              <div key={w.id} data-testid={`way-${w.id}`} className="flex min-w-0 flex-col rounded-2xl border border-line p-5 sm:p-6">
                 <div className={`${mono} text-faint`}>{w.n}</div>
                 <h3 className="mt-3 text-[20px] text-ink">{w.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{w.body}</p>
@@ -172,7 +172,7 @@ export default function Gpu() {
         </div>
       </section>
 
-      <section id="apply" className="border-t border-line">
+      <section id="apply" data-sublabel="Grant" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto grid max-w-site gap-10 px-4 py-16 sm:px-8 md:grid-cols-12">
           <div className="md:col-span-4">
             <Label n="03">Grant</Label>
@@ -183,28 +183,30 @@ export default function Gpu() {
         </div>
       </section>
 
-      <section id="safety" className="border-t border-line">
+      <section id="safety" data-sublabel="Safety" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
           <Label n="04">Safety</Label>
           <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">How boxes stay safe and stop on time</h2>
-          <ul data-testid="gpu-safety" className="mt-8 grid max-w-[60rem] gap-3 text-[15px] leading-relaxed text-muted md:grid-cols-2">
-            {SAFETY.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
-          </ul>
+          <More className="mt-8">
+            <ul data-testid="gpu-safety" className="grid max-w-[60rem] gap-3 text-[15px] leading-relaxed text-muted md:grid-cols-2">
+              {SAFETY.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
+            </ul>
+          </More>
           <p className="mt-6 text-[14px] text-muted">Images: {IMAGES.map(([k, v]) => `${k} (${v})`).join('; ')}. Terms: <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-ink">GPU terms</Link>.</p>
         </div>
       </section>
 
-      <section id="questions" className="border-t border-line">
+      <section id="questions" data-sublabel="Questions" className="scroll-mt-28 border-t border-line">
         <div className="mx-auto max-w-site px-4 py-16 sm:px-8">
           <Label n="05">Questions</Label>
-          <dl className="mt-8 max-w-[48rem] divide-y divide-line border-y border-line">
+          <More className="mt-8"><dl className="max-w-[48rem] divide-y divide-line border-y border-line">
             {FAQ.map(([q, a]) => (
               <div key={q} className="py-5">
                 <dt className="text-[16px] text-ink">{q}</dt>
                 <dd className="mt-2 text-[15px] leading-relaxed text-muted">{a}</dd>
               </div>
             ))}
-          </dl>
+          </dl></More>
         </div>
       </section>
     </LabShell>

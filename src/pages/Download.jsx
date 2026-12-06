@@ -4,7 +4,7 @@ import { AppleIcon, CheckIcon, WindowsIcon } from '../components/Icons';
 import { AGENT_PROMPT, DOWNLOADS, HELPER_INSTALL, HELPER_INSTALL_WINDOWS, INSTALL_COMMAND_WINDOWS, SMARTSCREEN_NOTE } from '../site';
 
 const container = 'mx-auto w-full max-w-site px-4 sm:px-8';
-const box = 'rounded-xl border border-line bg-panel p-[22px]';
+const box = 'min-w-0 rounded-xl border border-line bg-panel p-4 sm:p-[22px]'; // min-w-0: a long command must not widen its grid column on phones
 const btn =
   'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium leading-none whitespace-nowrap transition-colors';
 

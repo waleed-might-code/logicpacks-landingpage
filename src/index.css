@@ -650,3 +650,9 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   .lp-foot { grid-template-columns: auto 1fr; align-items: center; gap: 24px; }
   .lp-foot__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; }
 }
+/* /gpu on phones: the price table keeps GPU, lowest price and grant (VRAM goes under the name; median and availability
+   stay in the HTML and /gpu.json). /machines: a Copy button on every command row. */
+@media (max-width: 639px) {
+  .lp-gpu-table .lp-gpu-x { display: none; }
+  .lp-mrow__copy { min-height: 36px; }
+}
