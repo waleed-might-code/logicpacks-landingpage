@@ -573,8 +573,10 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
   it('cards are buttons; picking one shows its command as text with Copy; a browser button only where flagged live', () => {
     renderAt('/');
     const launch = screen.getByTestId('launch');
-    const buttons = within(launch).getAllByRole('button', { expanded: false });
+    const buttons = within(launch).getAllByRole('button').filter((b) => b.closest('[data-slot]'));
     expect(buttons.length).toBe(LAUNCH_TOOLS.length);
+    // No empty box under the cards (Waleed 2026-12-06): nothing until a tool without a pop-up is picked.
+    expect(screen.queryByRole('region', { name: 'How to start it' })).toBeNull();
     for (const t of LAUNCH_TOOLS) {
       if (t.cmd) expect(t.cmd.startsWith(FRONT.replace('ssh ', 'ssh -t '))).toBe(true);
       expect(t.id).not.toMatch(/t3/i);
@@ -592,11 +594,11 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
       tool.popupLive = live;
     }
     const gpu = LAUNCH_TOOLS.find((t) => t.id === 'gpu');
-    fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${gpu.name}:`) }));
-    expect(within(launch).getByRole('link', { name: /GPU prices and grants/ })).toHaveAttribute('href', '/gpu');
-    // The GPU card never reads as free (the hero says free compute; GPUs are a grant or your own provider).
+    // The GPU card never reads as free (the hero says free compute; GPUs are a grant or your own provider), and it
+    // goes straight to /gpu.
     expect(gpu.sub).not.toMatch(/free/i);
-    expect(screen.getByRole('region', { name: 'How to start it' }).textContent).not.toMatch(/free/i);
+    fireEvent.click(within(launch).getByRole('button', { name: new RegExp(`^${gpu.name}:`) }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('GPUs for builders');
   });
 
   it('the honest free-tier line sits by the cards and uses the shared notice', () => {

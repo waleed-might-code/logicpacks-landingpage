@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../lib/motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FREE_LINE, LAUNCH_TOOLS } from '../machines';
 import { FREE_TIER_NOTICE } from '../computeNotice';
 import { haptic } from '../lib/motion';
@@ -26,6 +26,7 @@ const isDeck = () => typeof window !== 'undefined' && window.matchMedia?.(DECK_M
 const NOTICE_LINE = `${FREE_TIER_NOTICE.split('. ')[0]}.`;
 
 export default function LaunchFan() {
+  const navigate = useNavigate();
   const [active, setActive] = useState(null);
   const [copied, setCopied] = useState(false);
   const [term, setTerm] = useState(null);
@@ -108,6 +109,11 @@ export default function LaunchFan() {
     haptic();
     setCopied(false);
     const t = LAUNCH_TOOLS.find((x) => x.id === id);
+    // GPU is not a machine: its card goes straight to /gpu (grants or your own provider), no panel.
+    if (t.href) {
+      navigate(t.href);
+      return;
+    }
     if (popupOn(t)) {
       lastCard.current = btn;
       setActive(id);
@@ -134,9 +140,8 @@ export default function LaunchFan() {
             <button
               type="button"
               className="px-fan__btn"
-              aria-expanded={active === c.id}
-              aria-controls="launch-panel"
-              aria-label={`${c.name}: ${c.sub}`}
+              aria-expanded={c.popupLive || c.href ? undefined : active === c.id}
+                            aria-label={`${c.name}: ${c.sub}`}
               onClick={(e) => pick(c.id, e.currentTarget)}
               aria-haspopup={c.popupLive ? 'dialog' : undefined}
               onFocus={() => { if (isDeck() && i !== idx) goTo(i); }}
@@ -154,35 +159,23 @@ export default function LaunchFan() {
         </p>
         <button type="button" className="px-deck__arrow" onClick={() => step(1)} disabled={idx === n - 1} aria-label="Next card">&gt;</button>
       </div>
-      <div id="launch-panel" className="px-launch__panel px-frame" role="region" aria-live="polite" aria-label="How to start it">
-        {!tool ? (
-          <p className="px-launch__hint">
-            <span className="px-font text-[#ECE8DF]">Pick a card:</span> a free machine opens right here.
-          </p>
-        ) : tool.href ? (
-          <div>
-            <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}</p>
-            <p className="mt-1 font-mono text-[12px] text-[#9a978f]">GPUs are separate: apply for a grant, or bring your own provider account.</p>
-            <p className="mt-3">
-              <Link to={tool.href} className="px-btn" onPointerDown={haptic}>GPU prices and grants <span aria-hidden="true">&gt;</span></Link>
-            </p>
+      {/* Command panel (Waleed 2026-12-06: "dont need this extra box"): it exists only while a tool without a confirmed
+          pop-up is picked, i.e. never today. Nothing is reserved for it; it appears only after a tap. */}
+      {tool && !popupOn(tool) ? (
+        <div id="launch-panel" className="px-launch__panel px-frame" role="region" aria-live="polite" aria-label="How to start it">
+          <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}</p>
+          <div className="mt-2 flex items-stretch gap-2">
+            <code data-testid="launch-cmd" className="px-launch__cmd"><span aria-hidden="true" className="text-[#efb548]">$ </span>{tool.cmd}</code>
+            <button type="button" onClick={copy} className="px-btn px-btn--ghost !px-3 !py-2 !text-[13px]" aria-label={`Copy the ${tool.name} command`}>
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+            {tool.browserLive && tool.browserUrl ? (
+              <a href={tool.browserUrl} data-testid="launch-open" className="px-btn !px-3 !py-2 !text-[13px]">Open in browser</a>
+            ) : null}
           </div>
-        ) : (
-          <div>
-            <p className="px-font text-[20px] text-[#ECE8DF]">{tool.name}</p>
-            <div className="mt-2 flex items-stretch gap-2">
-              <code data-testid="launch-cmd" className="px-launch__cmd"><span aria-hidden="true" className="text-[#efb548]">$ </span>{tool.cmd}</code>
-              <button type="button" onClick={copy} className="px-btn px-btn--ghost !px-3 !py-2 !text-[13px]" aria-label={`Copy the ${tool.name} command`}>
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-              {tool.browserLive && tool.browserUrl ? (
-                <a href={tool.browserUrl} data-testid="launch-open" className="px-btn !px-3 !py-2 !text-[13px]">Open in browser</a>
-              ) : null}
-            </div>
-            <p className="mt-2 font-mono text-[12px] leading-snug text-[#9a978f]">{tool.next}</p>
-          </div>
-        )}
-      </div>
+          <p className="mt-2 font-mono text-[12px] leading-snug text-[#9a978f]">{tool.next}</p>
+        </div>
+      ) : null}
       {term ? (
         <Suspense fallback={null}>
           <TerminalPopup tool={term} onClose={closeTerm} />

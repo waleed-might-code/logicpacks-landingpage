@@ -551,10 +551,10 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .px-fan__slot[data-on='true'] .px-card { box-shadow: 0 0 0 2px var(--px-text); filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.6)); }
 .px-fan[data-active='true'] .px-fan__slot[data-on='false'] { filter: brightness(0.55) saturate(0.7); }
 .px-fan__slot:hover, .px-fan__slot:focus-within { z-index: 5; }
-.px-launch__panel { margin-top: 6px; min-height: 132px; padding: 14px 16px; background: var(--px-stitch), var(--px-surface); box-shadow: inset 0 0 0 1px var(--px-line); }
+.px-launch__panel { margin-top: 6px; padding: 14px 16px; background: var(--px-stitch), var(--px-surface); box-shadow: inset 0 0 0 1px var(--px-line); }
 .px-launch__hint { font: 400 13px/1.45 var(--px-mono); color: var(--px-muted); }
 .px-launch__cmd { flex: 1; min-width: 0; padding: 9px 10px; font: 500 13px/1.35 var(--px-mono); color: var(--px-text); background: #0b0d10; box-shadow: inset 0 0 0 1px var(--px-line); overflow-wrap: anywhere; user-select: all; }
-@media (max-width: 639px) { .px-launch__panel { min-height: 150px; } .px-launch__cmd { font-size: 12px; } }
+@media (max-width: 639px) { .px-launch__cmd { font-size: 12px; } }
 
 /* Pixelify Sans ships fi/fl/ff ligatures that draw a broken glyph ("first" renders as "Arst"; found 2026-12-05 by the
    course-media build, confirmed in Chrome on logicpacks.io). Ligatures off everywhere the pixel theme can reach. Kept
