@@ -15,14 +15,14 @@
     "So: build on mocks first, and share real keys later. Try it. Clone the app, read LOGICPACKS.md, and start the mock."
   ],
   "files": {
-    "card.webp": 8476,
+    "card.webp": 8488,
     "fig-mock.mp4": 279366,
     "fig-mock.webm": 295549,
     "fig-mock.webp": 45966,
-    "lesson.mp4": 3785749,
+    "lesson.mp4": 3791618,
     "lesson.vtt": 2455,
-    "lesson.webm": 2374996,
-    "poster.webp": 17948
+    "lesson.webm": 2381259,
+    "poster.webp": 18012
   },
   "figClips": [
     {
@@ -44,5 +44,5 @@
     "mockrun2",
     "mockfig"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

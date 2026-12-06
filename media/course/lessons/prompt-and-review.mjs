@@ -1,4 +1,4 @@
-// Lesson 11: Prompting and reviewing agent work: verify, don't trust.
+// Lesson 13: Prompting and reviewing agent work: verify, don't trust.
 // One idea: an agent saying "done" is a claim; you check it. Prompt like a manager, review like it is someone
 // else's code, restart when it goes in circles.
 // Recording (real, 2026-12-05): rec/d-review.mp4 = git + logicpacks 1.0.21 (uvx logicpacks@latest) in a throwaway
@@ -6,7 +6,7 @@
 // shown on screen; the hook prints only "sk-…000". Tape: media/course/tapes/d-review.tape (state set up by tapes/d-setup.sh).
 // The prompt card and the diff list are diagrams (examples), not screenshots.
 export default ({ C, sprite }) => {
-  const kicker = 'Lesson 11 · Prompt and review';
+  const kicker = 'Lesson 13 · Prompt and review';
   const rules = ['one task at a time', 'say what done means', 'plan first on anything big', 'give context'];
   const checks = [['read the diff', 'files it should not have touched?'], ['run the app yourself', 'click through the change'], ['run the tests', 'ask for one for the bug it fixed'], ['watch for invented things', 'functions, packages, API fields']];
   return {

@@ -1,4 +1,4 @@
-// Lesson 7: Mocks and demo data: building without paid API keys.
+// Lesson 9: Mocks and demo data: building without paid API keys.
 // One idea: a stateful mock answers like the real API and remembers, so anyone can build before a paid key is shared.
 // Recording (real, 2026-12-05): recB/l7-mocks.mp4 = vhs in a throwaway dir and HOME, logicpacks 1.0.21:
 //   `uvx logicpacks@latest add github.com/waleedsworld/ai-seo-tool --clone`, `cd ai-seo-tool && head -14 LOGICPACKS.md`
@@ -6,7 +6,7 @@
 //   a GET on the mock's /generic/customers (output trimmed with cut / grep name so no demo e-mail or phone is shown).
 //   The mock was stopped and the clone deleted afterwards. Tape: media/course/tapes/l7-mocks.tape.
 export default ({ C, sprite }) => {
-  const kicker = 'Lesson 07 · Mocks';
+  const kicker = 'Lesson 09 · Mocks';
   const win = (id, bar, clip) => `
 <div class="win w" style="left:240px;top:150px;width:1440px;height:742px"><div class="bar"><b>REC</b> &nbsp;${bar}</div>
 <video id="${id}" class="clip" muted playsinline src="assets/rec/${clip}.mp4" data-start="{{T0+0.3}}" data-duration="{{CLIP.${clip}}}" data-track-index="1"></video></div>`;

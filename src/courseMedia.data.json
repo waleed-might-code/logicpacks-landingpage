@@ -102,7 +102,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 4274788,
+        "bytes": 4288000,
         "transcript": [
           "You can learn and build a lot for free. The money goes to two things: model use, and paid APIs. Watch those two.",
           "Free to start. LogicPacks is free, and needs no account for public packs, the URL swap or local mocks. Agents: Gemini CLI has a free tier with a Google account, GitHub Copilot has a free plan, and OpenCode is open source. Local models: tools like Ollama run open models on your own computer. Hosting: Vercel, Netlify and Cloudflare Pages have free plans. And GPUs are free to start: apply for a GPU grant, or bring your own provider account.",
@@ -669,7 +669,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3785749,
+        "bytes": 3791618,
         "transcript": [
           "A mock is a fake version of an API, that answers like the real one. With mocks, anyone can run and change an app before a single paid key is shared.",
           "Why mock? New contributors start in minutes, instead of waiting for access. Nobody burns your credits while experimenting. And tests run the same way every time, offline.",
@@ -715,7 +715,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 4591310,
+        "bytes": 4505605,
         "transcript": [
           "Code alone is not enough. The next person, or their agent, also needs to know what it is for, how to run it, and how to change it safely. A pack writes that down.",
           "So what is inside a pack? The core logic and purpose, in plain words. Playbooks for design, deploy, CI/CD and security. The names of the keys it needs, never the values, with local mocks for the ones you do not have. And rules for the agent working on it.",
@@ -761,7 +761,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3499222,
+        "bytes": 3495035,
         "transcript": [
           "An agent saying \"done\" is a claim. Your job is to check it. Read the diff. Run the app. Run the tests.",
           "Start with the prompt. Prompt like a good manager. One task at a time, small enough to review in a few minutes. Say what done means. Ask for a plan first on anything big. And give context: the file, the error message, a screenshot.",
@@ -806,7 +806,7 @@
         "webm": "lesson.webm",
         "mp4": "lesson.mp4",
         "vtt": "lesson.vtt",
-        "bytes": 3459445,
+        "bytes": 3468024,
         "transcript": [
           "GitHub shares the code. The hard part is the keys. Never paste a key into a chat, a .env file you send, or an agent's context.",
           "A secret key usually gives full access. Once someone has it, you cannot take it back without rotating it everywhere, and you cannot tell their calls from yours. And an agent that sees a key can leak it into logs, commits or chats.",
@@ -939,7 +939,7 @@
     "agents": {
       "trailer": {
         "title": "Learn to build with AI agents: course trailer",
-        "duration": 23.01,
+        "duration": 23.29,
         "width": 1280,
         "height": 720,
         "poster": "trailer-poster.webp",
@@ -947,10 +947,10 @@
         "webm": "trailer.webm",
         "mp4": "trailer.mp4",
         "vtt": "trailer.vtt",
-        "bytes": 1020600,
+        "bytes": 1024513,
         "transcript": [
           "AI agents can build real things, if you know how to work with them.",
-          "Twelve short lessons: agents and tools, packs and sharing, build and ship.",
+          "Fourteen short lessons: agents and tools, packs and sharing, build and ship.",
           "Short videos, real sessions, and a step you can try today.",
           "Free, no account needed, about five minutes each. Start with lesson one."
         ]

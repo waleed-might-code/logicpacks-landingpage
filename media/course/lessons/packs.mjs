@@ -1,4 +1,4 @@
-// Lesson 5: What is a pack?
+// Lesson 6: What is a pack?
 // One idea: a pack is everything the next agent or developer needs to take over a codebase safely, in an open format.
 // Recordings (real, 2026-12-05):
 //   recB/l5-web.mp4  = Playwright Chromium, 1280x720, slow scroll of https://logicpacks.io/Tech-Realm/pack-protocol
@@ -7,7 +7,7 @@
 //                      (1280x1700 so all 40 lines stay on screen; the video shows two 1280x720 crops of it).
 //                      Tape: media/course/tapes/l5-curl.tape.
 export default ({ C, sprite }) => {
-  const kicker = 'Lesson 05 · What is a pack?';
+  const kicker = 'Lesson 06 · What is a pack?';
   const parts = [
     ['scroll', 7, 'core logic and purpose', 'in plain words'],
     ['file', 8, 'playbooks', 'design · deploy · CI/CD · security'],

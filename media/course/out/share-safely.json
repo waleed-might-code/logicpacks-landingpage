@@ -14,14 +14,14 @@
     "So: they use the key. They never see it. Try it. Store a key, share it with someone for a week, then take it back."
   ],
   "files": {
-    "card.webp": 9408,
+    "card.webp": 9388,
     "fig-keys.mp4": 180795,
     "fig-keys.webm": 198544,
     "fig-keys.webp": 20446,
-    "lesson.mp4": 3459445,
+    "lesson.mp4": 3468024,
     "lesson.vtt": 2392,
-    "lesson.webm": 2038935,
-    "poster.webp": 19972
+    "lesson.webm": 2042275,
+    "poster.webp": 19962
   },
   "figClips": [
     {
@@ -40,5 +40,5 @@
   "recordings": [
     "keys"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

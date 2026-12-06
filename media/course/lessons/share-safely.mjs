@@ -1,4 +1,4 @@
-// Lesson 6: Sharing a codebase with a person and their agent, safely.
+// Lesson 7: Sharing a codebase with a person and their agent, safely.
 // One idea: they use the key, they never see it. The key stays in a vault on your machine.
 // Recording (real, 2026-12-05): recB/l6-keys.mp4 = vhs, logicpacks 1.0.21 (uvx logicpacks@latest) in a throwaway HOME
 // with the file master-key backend (LP_MASTER_BACKEND=file, so the macOS keychain is not touched):
@@ -8,7 +8,7 @@
 // NOT recorded: `logicpacks login`, `share ... @friend`, `revoke`: they need a real account and a real recipient, so
 // they appear only as the Try it commands (typed text), never as a recording or a drawn output.
 export default ({ C, sprite }) => {
-  const kicker = 'Lesson 06 · Share safely';
+  const kicker = 'Lesson 07 · Share safely';
   const mono = "font:500 30px/1.2 'Geist Mono',monospace;white-space:nowrap";
   return {
     slug: 'share-safely', title: 'Sharing a codebase with a person and their agent, safely', kicker,

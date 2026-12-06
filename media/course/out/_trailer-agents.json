@@ -3,25 +3,25 @@
   "track": "agents",
   "file": "trailer",
   "title": "Learn to build with AI agents: course trailer",
-  "duration": 23.01,
+  "duration": 23.29,
   "width": 1280,
   "height": 720,
   "transcript": [
     "AI agents can build real things, if you know how to work with them.",
-    "Twelve short lessons: agents and tools, packs and sharing, build and ship.",
+    "Fourteen short lessons: agents and tools, packs and sharing, build and ship.",
     "Short videos, real sessions, and a step you can try today.",
     "Free, no account needed, about five minutes each. Start with lesson one."
   ],
   "files": {
-    "trailer-card.webp": 6892,
-    "trailer-poster.webp": 14598,
-    "trailer.mp4": 1020600,
-    "trailer.vtt": 579,
-    "trailer.webm": 647537
+    "trailer-card.webp": 6974,
+    "trailer-poster.webp": 14722,
+    "trailer.mp4": 1024513,
+    "trailer.vtt": 615,
+    "trailer.webm": 637550
   },
   "figClips": [],
   "recordings": [
     "real"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

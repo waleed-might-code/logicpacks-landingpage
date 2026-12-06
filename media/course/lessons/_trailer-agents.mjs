@@ -14,14 +14,14 @@ export default ({ C, sprite }) => {
 <div class="abs" style="left:96px;top:220px;width:1300px">
   <div class="h1 a0">Learn to build</div>
   <div class="h1 a1 amber" style="margin-top:14px">with AI agents.</div>
-  <div class="t40 muted a2" style="margin-top:44px">A free course in twelve short lessons.</div>
+  <div class="t40 muted a2" style="margin-top:44px">A free course in fourteen short lessons.</div>
 </div>
 <div class="abs b" style="right:150px;top:250px">${sprite('bot', 30)}</div>`,
         js: `type('.a0',0.3,0.7); type('.a1',1.0,0.8); pop('.b',1.2); inn('.a2',2.6,{});`,
       },
       {
         id: 't2', label: '',
-        vo: ['Twelve short lessons: agents and tools, packs and sharing, build and ship.'],
+        vo: ['Fourteen short lessons: agents and tools, packs and sharing, build and ship.'],
         html: mods.map(([n, t, s, d], i) => `
 <div class="frame m m${i}" style="left:${96 + i * 584}px;top:230px;width:560px;height:560px"><div class="stitch"></div>
   <div class="abs t30 muted" style="left:50px;top:46px;letter-spacing:.14em">MODULE ${n}</div>

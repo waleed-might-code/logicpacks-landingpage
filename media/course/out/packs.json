@@ -15,14 +15,14 @@
     "So: a pack is everything needed to take over a codebase safely, in an open format. Try it. Run this command, or swap the link on any public repo you like."
   ],
   "files": {
-    "card.webp": 10250,
+    "card.webp": 10260,
     "fig-pack-page.mp4": 878996,
     "fig-pack-page.webm": 488158,
     "fig-pack-page.webp": 25652,
-    "lesson.mp4": 4591310,
+    "lesson.mp4": 4505605,
     "lesson.vtt": 2553,
-    "lesson.webm": 2671709,
-    "poster.webp": 21380
+    "lesson.webm": 2671191,
+    "poster.webp": 21388
   },
   "figClips": [
     {
@@ -43,5 +43,5 @@
     "packmd",
     "packmd2"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

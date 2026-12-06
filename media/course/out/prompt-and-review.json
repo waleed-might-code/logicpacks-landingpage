@@ -14,14 +14,14 @@
     "So: done is a claim. Verify, don't trust. Try it. See what changed, and install the hook that keeps keys out of every commit."
   ],
   "files": {
-    "card.webp": 8086,
+    "card.webp": 8082,
     "fig-hook.mp4": 267723,
     "fig-hook.webm": 299547,
     "fig-hook.webp": 34190,
-    "lesson.mp4": 3499222,
+    "lesson.mp4": 3495035,
     "lesson.vtt": 2828,
-    "lesson.webm": 2171092,
-    "poster.webp": 17920
+    "lesson.webm": 2172906,
+    "poster.webp": 17928
   },
   "figClips": [
     {
@@ -40,5 +40,5 @@
   "recordings": [
     "hook"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

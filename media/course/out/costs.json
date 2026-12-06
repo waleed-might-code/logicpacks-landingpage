@@ -14,14 +14,14 @@
     "So: learning is mostly free. Watch model use and paid APIs. Try it. Run a small model on your own computer, then set a spending limit today, before you need it."
   ],
   "files": {
-    "card.webp": 7256,
+    "card.webp": 7260,
     "fig-ollama.mp4": 97062,
     "fig-ollama.webm": 101224,
     "fig-ollama.webp": 19868,
-    "lesson.mp4": 4274788,
+    "lesson.mp4": 4288000,
     "lesson.vtt": 2911,
-    "lesson.webm": 2534851,
-    "poster.webp": 15088
+    "lesson.webm": 2532454,
+    "poster.webp": 15122
   },
   "figClips": [
     {
@@ -40,5 +40,5 @@
   "recordings": [
     "ollama"
   ],
-  "built": "2026-12-05"
+  "built": "2026-12-06"
 }

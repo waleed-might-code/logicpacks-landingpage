@@ -1,11 +1,11 @@
-// Lesson 12: Costs: free tiers, student options, staying within budget.
+// Lesson 14: Costs: free tiers, student options, staying within budget.
 // One idea: you can learn and build a lot for free; the money goes to model use and paid APIs, so watch those two.
 // Recording (real, 2026-12-05): rec/e-ollama.mp4 = `ollama run llama3.2:3b` on this Mac (the lesson's command is
 // `ollama run llama3.2`; the bare tag was not installed here and would have downloaded 2 GB, so the take uses the
 // installed 3b tag, which is the same model). Tape: media/course/tapes/e-ollama.tape.
 // The GPU row is in the lesson only while GPU_GRANTS_LIVE is true in src/release.js (true on 2026-12-05).
 export default ({ C, sprite }) => {
-  const kicker = 'Lesson 12 · Costs';
+  const kicker = 'Lesson 14 · Costs';
   const free = [
     ['LogicPacks', 'free, no account for public packs,', 'the URL swap or local mocks'],
     ['agents', 'Gemini CLI free tier, Copilot free plan,', 'OpenCode is open source'],
