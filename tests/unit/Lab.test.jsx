@@ -269,7 +269,7 @@ describe('/how-it-works free positioning', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Give your agent capabilities, not just tools.' })).toBeInTheDocument();
     expect(container.textContent).toContain('Free to access. Open to everyone. Built for any agent.');
     expect(screen.getByTestId('cost-note')).toHaveTextContent('own keys');
-    expect(screen.getByTestId('byo')).toHaveTextContent('Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.');
+    expect(screen.getByTestId('byo')).toHaveTextContent('Bring your own compute: packs run on your machine or your own server, end to end. Renting a GPU is optional, never required.');
     expect(screen.queryByTestId('byo-coming')).toBeNull();
     expect(within(screen.getByTestId('gateways')).getAllByRole('row')).toHaveLength(7);
     expect(container.textContent).not.toMatch(/unlimited free|1,000 practical outcomes/i);

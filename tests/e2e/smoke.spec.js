@@ -347,10 +347,23 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('What? Pakistan? How did you do that?');
     await expect(page.getByTestId('host-stamp')).toContainText('Pakistan time');
     await expect(page.getByTestId('uptime-days').locator('svg rect').first()).toBeAttached();
-    await expect(page.getByTestId('host-photo')).toHaveCount(4);
+    await expect(page.getByTestId('host-photo')).toHaveCount(2);
     // A tap on a chart shows that day's value.
-    await page.getByTestId('solar-days').locator('svg').tap({ position: { x: 300, y: 40 } });
-    await expect(page.getByTestId('solar-days')).toContainText(/kWh|no record/);
+    await page.getByTestId('grid-days').locator('svg').tap({ position: { x: 300, y: 40 } });
+    await expect(page.getByTestId('grid-days')).toContainText(/without grid|no record/);
+    // Support: a dialog with the email and a prefilled mail; Escape closes it.
+    await page.getByTestId('support-open').click();
+    await expect(page.getByRole('dialog')).toContainText('hello@logicpacks.io');
+    await expect(page.getByTestId('support-mail')).toHaveAttribute('href', /^mailto:hello@logicpacks\.io\?subject=/);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    // Waitlist: the real POST is mocked here (tested once on prod by hand); it sends email + source "cluster".
+    let sent = null;
+    await page.route('https://deploy.logicpacks.io/v1/waitlist', (r) => { sent = r.request().postDataJSON(); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+    await page.getByTestId('cluster-waitlist').getByLabel('Email').fill('e2e@example.com');
+    await page.getByTestId('cluster-waitlist').getByRole('button').click();
+    await expect(page.getByTestId('cluster-waitlist-msg')).toContainText("You're on the list");
+    expect(sent).toEqual({ email: 'e2e@example.com', source: 'cluster' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     for (const f of ['summary.json', 'daily.csv', 'hourly.csv', 'incidents.csv']) expect((await page.request.get(`/hosting/${f}`)).status()).toBe(200);
     // Loaded directly it hydrates the prerendered page with no mismatch.

@@ -1,6 +1,6 @@
 import { HOSTING_QUESTION, HOSTING_URL } from '../computeNotice';
 
-// The small (i) next to "community hardware in Pakistan" (Waleed 2026-12-06). A real link, so it works with a tap, a
+// The small (i) next to "our own hardware in Pakistan" (Waleed 2026-12-06). A real link, so it works with a tap, a
 // click, the keyboard and a screen reader; the question shows as a bubble on hover and focus where there is room.
 // In the markdown twins it reads as a plain link with the question as its text.
 export default function HostInfo({ className = '', newTab = false }) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the data behind /how-we-host (public/hosting/*).
 
-The page never queries the homelab. A read-only export runs on the main server four times a day (its own
+The page never queries our servers. A read-only export runs on the main server four times a day (its own
 directory and timer, lpd-hosting-export) and writes daily/hourly aggregates there. This script copies that
 file, joins it with the gateway's guard logs (dates of graceful shutdowns), runs a privacy scan and writes:
 
@@ -39,6 +39,7 @@ SCAN = [
     ("internal hostname", re.compile(r"waleeds\.world|techrealm|\.local\b|\.lan\b|pve\b|rpi\b|idrac", re.I)),
     ("city or area", re.compile(r"lahore|karachi|islamabad|rawalpindi|punjab|sindh|johar|gulberg|dha\b|model town", re.I)),
     ("person or account", re.compile(r"waleed|ajmal|majboor|hico\b|optix|ptcl|nayatel|storm ?fiber|wapda|lesco", re.I)),
+    ("internal words", re.compile(r"homelab|\bVPS\b|\bPi\b|raspberry", re.I)),
     ("other services", re.compile(r"bringit|phone|pbx|\bpay|s10\b|camera|photovault|studiolib|presence|gateway_metrics|ac_metrics", re.I)),
     ("coordinates", re.compile(r"\b[23]\d\.\d{3,}\s*,\s*[67]\d\.\d{3,}\b")),
     ("serial or key", re.compile(r"serial|password|passwd|token|secret|ssid|wi-?fi", re.I)),
@@ -58,6 +59,19 @@ def fetch(tmp):
         r = sh(["scp", "-q", "-o", "ConnectTimeout=10", f"{host}:{REMOTE}/{f}", os.path.join(tmp, f)])
         if r.returncode:
             sys.exit(f"could not copy {f}: {r.stderr.strip()[:200]}")
+    # Forecast check (read-only): grid change points (same rule as the export) and every outage_prob run.
+    for name, sql in FORECAST_SQL.items():
+        psql = ("docker exec -i timescaledb psql -U postgres -q -v ON_ERROR_STOP=1 -c 'set default_transaction_read_only=on' "
+                f"-c \"\\copy ({sql}) to stdout with csv\"")
+        r = sh(["ssh", "-o", "ConnectTimeout=10", "-o", "BatchMode=yes", host, psql], timeout=300)
+        if r.returncode == 0:
+            open(os.path.join(tmp, name), "w").write(r.stdout)
+        else:
+            print(f"warning: {name} not read; keeping the previous forecast section: {r.stderr.strip()[:200]}", file=sys.stderr)
+    # Planned power-cut stops (Machines agent, live 2026-12-06): read-only, counts only. A missing file = none yet.
+    r = sh(["ssh", "-o", "ConnectTimeout=10", "-o", "BatchMode=yes", host, "cat /srv/lpd/planned-events.jsonl 2>/dev/null || true"])
+    if r.returncode == 0:
+        open(os.path.join(tmp, "planned.jsonl"), "w").write(r.stdout)
     pi = os.environ.get("LP_HOSTING_PI_SSH")
     if pi:
         r = sh(["ssh", "-o", "ConnectTimeout=10", "-o", "BatchMode=yes", pi,
@@ -66,6 +80,78 @@ def fetch(tmp):
             open(os.path.join(tmp, "guard.txt"), "w").write(r.stdout)
         else:
             print("warning: guard logs not read; keeping the previous guard section", file=sys.stderr)
+
+
+FORECAST_SQL = {
+    "grid_edges.csv": "with p as (select ts, case when grid_voltage > 0 then grid_voltage > 150 else grid_up end up from solar_metrics "
+                      "where (grid_voltage > 0 or (raw ? 'src' and grid_up is not null))), e as (select ts, up, lag(up) over (order by ts) prev from p) "
+                      "select extract(epoch from ts)::bigint, up::int from e where prev is distinct from up order by ts",
+    "outage_prob.csv": "select extract(epoch from generated_at)::bigint, dow, hour, value from predictions where kind = 'outage_prob' order by 1",
+}
+RISKY = 0.10  # a "risky hour" in the forecast: at least a 1 in 10 chance of a grid cut in that weekday + hour
+
+
+def forecast_check(src, cut_ts):
+    """How many grid cuts the outage forecast (predictions.outage_prob, one weekday x hour table rebuilt every 30 min)
+    had marked risky before they happened, and how long before. Plus the same rule replayed on the older cuts."""
+    ep, pp = os.path.join(src, "grid_edges.csv"), os.path.join(src, "outage_prob.csv")
+    if not (os.path.exists(ep) and os.path.exists(pp)):
+        return None
+    edges = [(int(a), int(b)) for a, b in csv.reader(open(ep)) if a]
+    cuts = [(ts, edges[n + 1][0]) for n, (ts, up) in enumerate(edges) if not up and n + 1 < len(edges) and edges[n + 1][0] - ts >= 120]
+    cuts = [c for c in cuts if c[1] <= cut_ts]
+    runs = {}
+    for g, d, h, v in csv.reader(open(pp)):
+        if g:
+            runs.setdefault(int(g), {})[(int(d), int(h))] = float(v)
+    gens = sorted(runs)
+    if not gens or not cuts:
+        return None
+    slot = lambda t: (datetime.fromtimestamp(t, PKT).isoweekday() % 7, datetime.fromtimestamp(t, PKT).hour)
+    live, leads = [c for c in cuts if c[0] > gens[0] + 3600], []
+    for a, _ in live:
+        lead = 0
+        for g in reversed([g for g in gens if g <= a - 60]):
+            if runs[g][slot(a)] < RISKY:
+                break
+            lead = a - g
+        if lead:
+            leads.append(lead / 3600)
+    leads.sort()
+    # Replay: the same weekday x hour share of minutes without grid, from the cuts before each one (4+ weeks of history).
+    t0, seen_old, n_old = cuts[0][0], 0, 0
+    for i, (a, _) in enumerate(cuts):
+        if a - t0 < 28 * 86400 or a > gens[0]:
+            continue
+        down = sum(1 for x, y in cuts[:i] for t in range(x, min(y, a), 60) if slot(t) == slot(a))
+        n_old += 1
+        seen_old += down / ((a - t0) / 86400 / 7 * 60) >= RISKY
+    last = runs[gens[-1]]
+    return {
+        "since": datetime.fromtimestamp(gens[0], PKT).strftime("%Y-%m-%d"), "runs": len(gens), "risky_p": RISKY,
+        "risky_share_pct": round(100 * sum(v >= RISKY for v in last.values()) / len(last)),
+        "cuts": len(live), "seen": len(leads),
+        "min_lead_h": round(leads[0], 1) if leads else None, "median_lead_h": round(leads[len(leads) // 2], 1) if leads else None, "max_lead_h": round(leads[-1], 1) if leads else None,
+        "replay_cuts": n_old, "replay_seen": int(seen_old),
+    }
+
+
+def planned_stops(src, cut_ts):
+    """Counts of planned power-cut stops from the node's event log (dry runs and test lines left out)."""
+    path = os.path.join(src, "planned.jsonl")
+    if not os.path.exists(path):
+        return None
+    ev = []
+    for line in open(path, errors="replace"):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if not e.get("dry") and e.get("at", 0) < cut_ts:
+            ev.append(e)
+    stopped = [e for e in ev if e.get("kind") == "stopped" and e.get("reason", "power") == "power"]
+    return {"stops": len(stopped), "machines": sum(int(e.get("machines") or 0) for e in stopped),
+            "resumed": sum(1 for e in ev if e.get("kind") == "resumed")}
 
 
 def parse_guard(path):
@@ -146,6 +232,8 @@ def build(src):
         "internet": s["internet"],
         "dataset": s["dataset"],
         "guard": guard,
+        "forecast": forecast_check(src, cut_ts) or (prev or {}).get("forecast"),
+        "planned_stops": planned_stops(src, cut_ts) or (prev or {}).get("planned_stops"),
         "days": {
             "start": days[0]["day"], "n": len(days),
             "up_min": col("up_min"), "down_min": col("down_min"), "norecord_min": col("norecord_min"),
@@ -161,6 +249,10 @@ def build(src):
     }
 
     os.makedirs(OUT, exist_ok=True)
+    # Public wording (Waleed 2026-12-06): the Pi is the "community gateway"; never Pi/VPS/homelab in published files.
+    for k in ("server_power", "internet"):
+        if out[k].get("method"):
+            out[k]["method"] = re.sub(r"\bgateway Pi\b", "community gateway", out[k]["method"])
     json.dump(out, open(os.path.join(OUT, "summary.json"), "w"), separators=(",", ":"))
     with open(os.path.join(OUT, "daily.csv"), "w", newline="") as f:
         keys = ["day", "up_min", "down_min", "norecord_min", "grid_out_min", "grid_cuts", "solar_kwh", "solar_cov_min", "solar_peak_w", "soc_min",

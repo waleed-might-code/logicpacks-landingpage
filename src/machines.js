@@ -44,7 +44,7 @@ export const MACHINES = {
   title: 'A Linux machine of your own, over plain ssh',
   lead: 'One command, nothing to install: every Mac, Linux and Windows 10+ computer has ssh. Your ssh key is your login. Files, installs and history stay between visits; snapshot, restore and archive whenever you like.',
   notice: FREE_TIER_NOTICE,
-  notice2: 'Free machines run on community hardware in Pakistan. Expect outages; snapshot often.',
+  notice2: 'Free machines run on our own hardware in Pakistan. Expect outages; snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
   start: [
@@ -96,8 +96,8 @@ export const MACHINES = {
 export const MACHINE_TERMS = [
   'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal in Pakistan.',
   'Outbound limits per machine: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; machines from the cyber image reach only the web and DNS. Abuse ends your account.',
-  `${FREE_TIER_NOTICE} No uptime promise: the machines are home-hosted in Pakistan on solar and battery. Snapshot often and keep anything important somewhere else too.`,
-  'Each machine is an isolated sandbox (gVisor) on its own network; it cannot reach our network, other machines or the server itself. We can stop or suspend any machine at any time to protect the service or others.',
+  `${FREE_TIER_NOTICE} No uptime promise. Snapshot often and keep anything important somewhere else too.`,
+  'Each machine is an isolated sandbox (gVisor) on its own network. We can stop or suspend any machine at any time to protect the service or others.',
   'We store your handle, your ssh public keys, your machines, snapshots and archives, credit use and the IP address of new sign-ups (to limit abuse). Your LogicPacks token inside your machine is yours and is revoked when the machine is deleted.',
   'Credits cannot be bought and have no cash value. Early access: limits, sizes and credit amounts can change.',
   'Contact: hello@logicpacks.io or WhatsApp +1 713 632 2262.',

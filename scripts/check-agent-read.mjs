@@ -5,6 +5,8 @@ const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 // production (logicpacks.io or a main/live-* build) hides parts that are not live yet; staged previews show them
 const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_CHECK_PROD === '1';
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
+// Waleed 2026-12-06: our compute is "our own hardware" / "our cluster", never home-hosted / homelab / in a home; only "Pakistan".
+const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', 'Lahore', 'Karachi', 'Islamabad', 'data centre', 'data center'];
 const CHECKS = [
   ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'Since February 2026, TechRealm', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'tokens built with AI', 'requests, last 30 days', 'href="/index.md#numbers"', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
@@ -61,17 +63,19 @@ const CHECKS = [
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
   // the `machine up` CLI line is held on production until lp 1.0.22 (LIVE.machinesCli); staged previews show it on purpose
-  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client'], PROD ? ['uvx logicpacks@latest machine up'] : []],
-  ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'Free tier runs on community hardware in Pakistan', 'logicpacks deploy waitlist --paid']],
-  ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525']],
+  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'our own hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client'], PROD ? ['uvx logicpacks@latest machine up'] : []],
+  ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'Free tier runs on our own hardware in Pakistan', 'logicpacks deploy waitlist --paid'], NOT_HOME],
+  ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
   // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
-  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'Pakistan time', 'grid power cuts', 'Dell PowerEdge T430', 'gVisor', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], ['Lahore', '192.168.', 'waleeds.world']],
-  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'no record', '| Month | Recorded up |', 'Grid power cut', 'We do not show a cost', '/hosting/summary.json'], ['Lahore', '192.168.', 'waleeds.world']],
-  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"'], ['Lahore', '192.168.', '@']],
+  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'predict what your dog is saying', 'data points', 'grid cuts we saw coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'status.logicpacks.io', 'GPUs made people forget about cheap raw compute', 'Contribute your RAM and make Sam Altman jealous', 'Support the initiative', 'cluster-waitlist', 'Android machines', 'planned', 'Dell PowerEdge T430', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out', 'We do not show a cost', 'devices are secured']],
+  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'data points', 'cuts coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'Contribute your RAM', 'hello@logicpacks.io', 'Android machines', '/hosting/summary.json'], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out']],
+  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"forecast"', 'community gateway'], ['Lahore', '192.168.', '@', 'VPS', 'gateway Pi', 'homelab']],
   ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min']],
   ['/machines-page.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
   ['/index.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
-  ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)']],
+  ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'our own hardware in Pakistan'], NOT_HOME],
+  ['/deploy/terms', 'text/html', ['No uptime promise', 'our own hardware in Pakistan'], NOT_HOME],
+  ['/machines', 'text/html', ['our own hardware in Pakistan'], NOT_HOME],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],
   ['/for-everyone', 'text/html', ['What happens, step by step.', 'How to undo it', 'Al Jash Trading']],
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],

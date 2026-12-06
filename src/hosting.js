@@ -1,8 +1,9 @@
-// /how-we-host: how the free compute is hosted, with our own telemetry (Waleed 2026-12-06: "what? pakistan? how did
-// you do that?"). Every number comes from public/hosting/summary.json, which scripts/update-hosting.py writes from a
-// read-only export on the server. The page never queries the homelab: no file, no page numbers. Rules: nothing is
-// invented (no tariff is recorded, so no cost), gaps are shown as gaps, "Pakistan" is the only location, the newest
-// hours are held back and nothing about the home itself (its own load, devices, addresses) is published.
+// /how-we-host: how the free compute is hosted, told with our own telemetry (Waleed 2026-12-06: "what? pakistan? how did
+// you do that?"; rewritten the same day: short, confident, fun, every number real). Every number comes from
+// public/hosting/summary.json, which scripts/update-hosting.py writes from a read-only export on our server; the page
+// never queries it (no file, no numbers). Rules (kept in the pipeline, not narrated on the page): nothing invented,
+// "Pakistan" is the only place named, newest hours held back. Never "home-hosted", "homelab" or "in a home": it is
+// "our own hardware" / "our cluster" (Waleed 2026-12-06).
 const files = import.meta.glob('../public/hosting/summary.json', { import: 'default', eager: true });
 export const HOSTING = Object.values(files)[0] ?? null;
 // Real photos drop in by filename: public/hosting/photos/<slot>.webp (or .jpg). Until a file exists the slot is a frame.
@@ -16,9 +17,7 @@ export { HOSTING_URL as HOSTING_PATH, HOSTING_QUESTION } from './computeNotice';
 
 export const PHOTO_SLOTS = [
   { slot: 'server-tower', label: 'Main server photo: coming', alt: 'The main server, a Dell PowerEdge T430 tower.' },
-  { slot: 'gateway-pi', label: 'Gateway Pi photo: coming', alt: 'The Raspberry Pi gateway that stays on during a power cut.' },
-  { slot: 'solar-panels', label: 'Solar panels photo: coming', alt: 'The solar panels on the roof.' },
-  { slot: 'inverter-battery', label: 'Inverter and battery photo: coming', alt: 'The hybrid inverter and the battery.' },
+  { slot: 'gateway-pi', label: 'Community gateway photo: coming', alt: 'The community gateway that stays on during a power cut.' },
 ].map((p) => ({ ...p, src: photoUrl(p.slot) }));
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -38,7 +37,7 @@ const r1 = (n) => Math.round(n * 10) / 10;
 
 export const CAUSES = {
   grid_cut: 'Grid power cut',
-  battery_guard: 'Grid cut, battery low: the guard shut the servers down cleanly',
+  battery_guard: 'Grid cut, reserve low: the guard shut the servers down cleanly',
   load_guard: 'Circuit near its limit: the guard shut the servers down cleanly',
   guard_false_alarm: 'Guard false alarm: it shut the servers down while the grid was up',
   monitor_dead: 'The monitoring host died: nothing was recorded, for either state',
@@ -49,8 +48,8 @@ export const CAUSES = {
 // The table names in our telemetry database, in plain words.
 const TABLES = {
   host_up: 'Server reachability (one ping a minute)',
-  solar_metrics: 'Inverter: panels, battery, grid voltage',
-  power_metrics: 'Inverter: one-line summary per minute',
+  solar_metrics: 'Power: clean energy, reserve, grid voltage',
+  power_metrics: 'Power: one-line summary per minute',
   server_power: 'Server input power',
   net_ping: 'Internet checks from the gateway',
   net_speedtest: 'Speed tests',
@@ -93,8 +92,19 @@ export function hostingView(h = HOSTING) {
   const gridDays = d.grid_cuts.filter((c) => c != null).length;
   const net = dates.map((_, i) => i).filter((i) => d.net_loss_pct[i] != null);
 
+  // The lead: every row we hold in the tables behind the page (server checks, inverter, server power, internet checks).
+  const POINT_TABLES = ['host_up', 'solar_metrics', 'server_power', 'net_ping'];
+  const dataPoints = sum(h.dataset.tables.filter((t) => POINT_TABLES.includes(t.table)).map((t) => t.rows));
+  // How often the grid goes: hours with inverter readings per recorded cut (gaps in the record are not counted).
+  const recordedHours = sum(d.solar_cov_min.map((x) => x ?? 0)) / 60;
+  const cutEvery = h.grid.cuts ? Math.round(recordedHours / h.grid.cuts) : null;
+  const f = h.forecast;
+  const leadText = (hrs) => (hrs >= 48 ? `${Math.round(hrs / 24)} days` : `${Math.floor(hrs)} hours`);
+
   return {
-    h, d, dates, months, monthRows,
+    h, d, dates, months, monthRows, dataPoints, cutEvery,
+    forecast: f && f.cuts ? { ...f, sinceDay: fmtDay(f.since), minLead: leadText(f.min_lead_h), maxLead: leadText(f.max_lead_h) } : null,
+    guardTotal: h.guard ? h.guard.battery + h.guard.load : null,
     stamp: { from: fmtDayYear(h.from), through: fmtStamp(h.data_through), delay: h.delay_hours, generated: h.generated_at.slice(0, 10) },
     uptime: {
       ...u,
@@ -141,44 +151,37 @@ export function hostingView(h = HOSTING) {
   };
 }
 
+// Planned power-cut stops: live 2026-12-06 (Machines agent tested; coordinator confirmed the sentence). Counts come from
+// the node's planned-events log via scripts/update-hosting.py (summary.planned_stops).
+export const PLANNED_STOP_LIVE = true;
+export const PLANNED_STOP = 'When a cut is predicted, running machines get a 6-minute warning, are saved and paused, and start again by themselves once power is stable.';
+
+// A donation or sponsor link for "Support the initiative". Empty = no link (the dialog shows the email only).
+export const SUPPORT_URL = '';
+export const SUPPORT_EMAIL = 'hello@logicpacks.io';
+export const SUPPORT_MAIL = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('I want to support the LogicPacks cluster')}&body=${encodeURIComponent('Hi LogicPacks team,\n\nI want to support the cluster with: (RAM / a machine / a link / money / something else)\n\nName:\nWhere I am:\n')}`;
+
+// The cluster waitlist: the deploy API's waitlist (email only, stored, nothing sent), tagged source "cluster".
+export const WAITLIST_API = 'https://deploy.logicpacks.io/v1/waitlist';
+export const WAITLIST_SOURCE = 'cluster';
+
 export const HARDWARE = [
-  ['Main server', 'Dell PowerEdge T430 tower: two Intel Xeon E5-2683 v3 (28 cores, 56 threads), 78 GB of memory, four 500 GB SATA SSDs in a ZFS pool. Every free machine and deployed app runs here.'],
-  ['Gateway', 'Raspberry Pi 3 Model B on the battery circuit that is shed last. It holds the tunnel, watches the inverter and the server, and shuts the server down cleanly before the battery cut.'],
-  ['Front door', 'A small rented VPS outside Pakistan: the ssh front door (ssh -p 2200 m.logicpacks.io), the API and the registry. It reaches the server over an encrypted WireGuard link.'],
-  ['Power', 'A hybrid solar inverter with two strings of panels and a battery, shared with the home it sits in. The grid is the backup, and the grid here cuts out.'],
+  ['Server', 'Dell PowerEdge T430: two Xeon E5-2683 v3 (28 cores, 56 threads), 78 GB of memory, four SSDs in a ZFS pool.'],
+  ['Community gateway', 'Stays on through power cuts. It holds the tunnel, watches the power and shuts the server down cleanly.'],
+  ['Power', 'Supported by clean energy, with the grid as backup.'],
 ];
 
-export const ISOLATION = [
-  'Your machine is a sandbox under gVisor: its system calls go to a user-space kernel, not to the server\'s kernel.',
-  'Its disk is its own ZFS dataset, cloned from an image in an instant. The host never writes inside it.',
-  'It sits on its own network: it cannot reach our network, other machines or the server itself. Outbound is capped (about 10 Mbit/s), and mail, IRC and mining-pool ports are blocked.',
-  'All free machines and apps share one fixed slice of the server (8 CPU threads and 12 GB of memory), so a busy machine cannot starve the host.',
+// Planned, not live (Waleed 2026-12-06).
+export const NEXT_HARDWARE = [
+  'Two 300 Mbps internet links, bonded.',
+  'A Dell PowerEdge R740 with about 300 GB of RAM, plus more compute in the cluster.',
+  'Our retired Dell T3500 and T7500, back in service.',
 ];
 
-export const TRAFFIC = [
-  ['You', 'browser or ssh'],
-  ['Edge', 'Cloudflare, or our VPS for ssh'],
-  ['Tunnel', 'outbound only, from inside'],
-  ['Server', 'the T430'],
-  ['Sandbox', 'your machine'],
-];
-
-export const TRAFFIC_NOTES = [
-  'No port is open on the home router. The server and the gateway dial out to the edge and keep that tunnel open; visitors only ever talk to the edge.',
-  'When the server is off, an edge worker answers instead: app pages fall back to their last saved copy, APIs answer 503 origin_offline, and the status page keeps checking every two minutes from outside.',
-];
-
-export const SHUTDOWN_STEPS = [
-  ['Grid cut', 'The inverter moves everything to the battery and the panels. The server keeps running.'],
-  ['Battery at 86%', 'On two readings in a row with the grid still out, the gateway tells the server to power off cleanly: sandboxes stop, disks flush.'],
-  ['Battery at 80%', 'The inverter cuts the heavy circuit. The server is already off, so nothing is lost mid-write.'],
-  ['Grid back', 'The server is started again only when the grid is back (or the battery is above 90%), never on a draining battery. Machines keep their files and snapshots.'],
-];
-
-export const NOT_PUBLISHED = [
-  'The home\'s own power use, the devices on its network and anything else that would show when people are in.',
-  'Where it is, beyond "Pakistan". No addresses, names or provider details.',
-  'The newest hours: every file here stops some hours before it was made.',
-  'Minute-by-minute data. Days and hours only; incident times are rounded to the hour.',
-  'A cost per kWh. No tariff is recorded in the telemetry, so we do not guess one.',
+// What runs on it: raw bare-metal compute, virtualised. Each item is marked live or planned.
+export const WE_HOST = [
+  ['Linux machines', 'live', '/machines'],
+  ['Sandboxes and set environments (python, node, data, ai, cyber)', 'live', '/machines#images'],
+  ['Packs, inside our own ecosystem', 'live', '/packs'],
+  ['Android machines', 'planned', null],
 ];

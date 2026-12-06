@@ -606,7 +606,7 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   .lp-packs__all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
 }
 
-/* The (i) next to "community hardware in Pakistan": src/components/HostInfo.jsx. 16 px mark inside a 28 px hit area
+/* The (i) next to "our own hardware in Pakistan": src/components/HostInfo.jsx. 16 px mark inside a 28 px hit area
    (extended to 44 px on touch by ::after), bubble on hover/focus only where there is room for it. */
 .px-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -6px -2px -6px 0; vertical-align: middle; text-decoration: none; }
 .px-info::after { content: ''; position: absolute; inset: -8px; }

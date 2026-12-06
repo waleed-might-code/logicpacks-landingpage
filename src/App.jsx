@@ -69,7 +69,7 @@ const TITLES = {
   '/gpu/terms': 'Terms for GPUs · LogicPacks',
   '/machines': 'Machines: a Linux machine over plain ssh · LogicPacks',
   '/machines/terms': 'Terms for machines · LogicPacks',
-  '/how-we-host': 'How we host: a home server in Pakistan on solar, with the data · LogicPacks',
+  '/how-we-host': 'How we host: our own hardware in Pakistan, with the data · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',

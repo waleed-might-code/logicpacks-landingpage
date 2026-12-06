@@ -226,7 +226,7 @@
     "duplicates_of_other_machines": 0
    },
    {
-    "machine": "Homelab Pi",
+    "machine": "Cluster Pi",
     "claude_code": 111465395,
     "codex": 0,
     "total_with_cache_reads": 111465395,
@@ -235,7 +235,7 @@
     "duplicates_of_other_machines": 0
    },
    {
-    "machine": "Homelab T430",
+    "machine": "Cluster T430",
     "claude_code": 0,
     "codex": 49457,
     "total_with_cache_reads": 49457,
@@ -245,8 +245,8 @@
    }
   ],
   "not_reached": [
-   "Homelab T3500",
-   "Homelab T7500"
+   "Cluster T3500",
+   "Cluster T7500"
   ],
   "claude_code": {
    "input": 7024579,

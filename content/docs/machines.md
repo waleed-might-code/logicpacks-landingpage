@@ -4,10 +4,10 @@ Need a GPU, Blender, a real browser, DaVinci Resolve, ComfyUI, ffmpeg/whisper, a
 Don't set one up. Ask for one:
 
 ```bash
-lp machine up chrome                      # headless Chrome + CDP + Playwright        (homelab, free)
-lp machine up media                       # ffmpeg, yt-dlp, faster-whisper, ImageMagick (homelab, free)
-lp machine up dev                         # node, python, bun, git, gh, docker          (homelab, free)
-lp machine up android                     # fresh Android 11 emulator + adb + Chrome    (homelab, free)
+lp machine up chrome                      # headless Chrome + CDP + Playwright        (our cluster, free)
+lp machine up media                       # ffmpeg, yt-dlp, faster-whisper, ImageMagick (our cluster, free)
+lp machine up dev                         # node, python, bun, git, gh, docker          (our cluster, free)
+lp machine up android                     # fresh Android 11 emulator + adb + Chrome    (our cluster, free)
 lp machine up blender-gpu --gpu any --max-price 0.30 --max-hours 1      # Blender + Cycles on a rented GPU (Vast)
 lp machine up comfyui --gpu 4090 --max-price 0.50 --max-hours 1         # ComfyUI + Wan 2.2 (Vast)
 lp machine up davinci --gpu any --max-price 0.30 --max-hours 2          # DaVinci Resolve free on a GPU (Vast; see DaVinci below)
@@ -37,7 +37,7 @@ lp machine ls | status <id> | spend | images | offers --gpu 4090
    with no container engine, a folder machine (bare recipe) where the image has one.
 2. **your own machines over ssh** (`lp machine add NAME --ssh user@host [--jump j] [--key k] [--port p]`), in the
    order you added them. Uses your ssh config and keys; a container when the box has docker/podman, else bare.
-3. Waleed's homelab / vps sandbox (non-GPU images, when configured).
+3. Our own cluster / VPS sandbox (non-GPU images, when configured).
 4. **a rented GPU (Vast)** only if BOTH: the owner ran `lp machine config allow_rent true` at a terminal (agents
    cannot set it), and the job passes `--allow-rent` (a pack declares it). Otherwise `up` fails and lists why each
    own machine could not run the image.

@@ -48,7 +48,7 @@ export const REAL_LIVE = {
   openSourceCli: true, // the lp CLI and keyd published as open source
   preferences: true, // verified 2026-12-04 on lp 1.0.9 (fresh HOME, throwaway handle deleted): me init/learn (proposed until the user confirms; agents refused), skill draft; MCP get_preferences, learn_preference, propose_skill in the zipapp
   review: false, // lp review: human review step (until it ships, say "verified", never "human-verified")
-  compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/homelab runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
+  compute: true, // verified 2026-12-04: lp 1.0.4 from logicpacks.io/lp.sh; machine images lists 7 from the zipapp; machine up plans and stops cleanly without a provider key; GPU/own-server runs verified by core (docs/machines.md). DaVinci + training stay coming (COMPUTE.images)
 };
 // Held back even in the staged preview: parts that must not show anywhere yet (not just "not shipped").
 const HELD = new Set([]);
@@ -121,7 +121,7 @@ export const EXAMPLE = {
   ],
   pack: {
     name: 'splat-capture-to-web-viewer',
-    has: 'Frame extraction, pose solving and training scripts, three routes (your Mac, your homelab, a rented GPU), a web viewer, and checks: frames extracted, scripts parse, viewer loads headless.',
+    has: 'Frame extraction, pose solving and training scripts, three routes (your Mac, your own server, a rented GPU), a web viewer, and checks: frames extracted, scripts parse, viewer loads headless.',
     note: 'Ours, checks passed on 2026-12-04 for a single video; not in the public registry yet.',
   },
 };
@@ -169,12 +169,12 @@ export const COMPUTE = {
     { name: 'LLM fine-tuning (LoRA)', ready: true }, // lp 1.0.8 train-llm, evidence ~/Desktop/waleed_codes/lp/evidence/train-llm-* (MLX M3 Pro 0.00->0.80 in 42 s; QLoRA 4090 0.00->1.00). Image/diffusion LoRA NOT proven: stays off.
   ],
   price: "Pay the provider's spot price; free on your own machine.",
-  byo: 'Bring your own compute: packs run on your machine, your server or your homelab, end to end. Renting a GPU is optional, never required.',
-  // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your homelab box).
+  byo: 'Bring your own compute: packs run on your machine or your own server, end to end. Renting a GPU is optional, never required.',
+  // True today: lp runs packs on any Mac or Linux machine it is installed on (your laptop, your VPS, your own server).
   // Not yet: registering your own server as a logicpacks machine provider, and public self-hosted email packs.
   byoNow: 'Packs use your own computer first, then your own machines over ssh (logicpacks machine add), and a rented GPU only if you opt in.',
   training: 'Fine-tune a small language model with LoRA on your own Mac (MLX) or an NVIDIA GPU (QLoRA): logicpacks machine up train-llm. In our test run on a MacBook M3 Pro, held-out exact match went from 0.00 to 0.80 after 42 seconds of training, free.',
-  byoComing: 'Adding your own homelab or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
+  byoComing: 'Adding your own server or VPS as a logicpacks machine provider, and self-hosted email (your own SMTP server) packs in the public registry.',
   facts: ['Fresh, isolated machine per task', 'Checked before you get it', 'Keys never land on it', 'Idle machines destroy themselves after 15 minutes'],
 };
 export const imageLive = (i) => !!LIVE.compute && i.ready;

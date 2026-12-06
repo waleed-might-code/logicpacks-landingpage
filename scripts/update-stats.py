@@ -6,7 +6,7 @@ Usage (no token is stored anywhere; read-only API calls only):
   python3 scripts/update-stats.py            # falls back to this Mac's `wrangler login` OAuth token
   python3 scripts/update-stats.py --skip-tokens | --skip-cloudflare   # keep the other half from the current file
   python3 scripts/update-stats.py --private-report /tmp/x.json        # full zone ranking, NEVER commit it
-  LP_STATS_HOSTS="VPS=root@host,Homelab Pi=user@host" python3 scripts/update-stats.py   # add machines (ssh, read-only)
+  LP_STATS_HOSTS="VPS=root@host,Cluster Pi=user@host" python3 scripts/update-stats.py   # add machines (ssh, read-only)
 
 Public rules (Waleed 2026-12-05): only our own apps on the allowlist below (no client sites, no Nabeel hosting stores,
 nothing bringit or sevenarts.media); numbers are never rounded up; token usage is "processed by our team's AI agents",
