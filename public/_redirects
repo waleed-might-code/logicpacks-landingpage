@@ -7,6 +7,8 @@
 /m/           https://machines.techrealm.online/            302
 /m/embed      https://machines.techrealm.online/embed       302
 /m/embed.js   https://machines.techrealm.online/embed.js    302
+/m/verify     https://machines.techrealm.online/verify      302
+/m/abuse      https://machines.techrealm.online/abuse       302
 /demo/machine /  301
 /demo/packs   /  301
 /*    /index.html   200
