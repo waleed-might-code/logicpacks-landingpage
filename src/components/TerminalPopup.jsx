@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import HostInfo from './HostInfo';
 import { createPortal } from 'react-dom';
 import { EMBED_SCRIPT, fullTabUrl } from '../machines';
 
@@ -177,6 +178,7 @@ export default function TerminalPopup({ tool, onClose }) {
         </div>
         <p className="px-term__status" role="status" aria-live="polite" data-testid="term-status">
           {status}
+          {state === 'signed-out' && !message ? <HostInfo newTab /> : null}
           {state === 'disconnected' ? (
             <button type="button" className="ml-3 underline" onClick={() => machine.current?.reconnect?.()}>Reconnect</button>
           ) : null}

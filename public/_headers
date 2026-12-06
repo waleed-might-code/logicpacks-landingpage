@@ -42,3 +42,6 @@
   Access-Control-Allow-Origin: *
 /learn/media/*
   Cache-Control: public, max-age=86400
+/hosting/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *

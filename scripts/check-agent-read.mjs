@@ -64,6 +64,14 @@ const CHECKS = [
   ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'community hardware in Pakistan', 'Snapshot often'], PROD ? ['uvx logicpacks@latest machine up'] : []],
   ['/machines-page.md', 'text/markdown', ['ssh -p 2200 m.logicpacks.io', 'Free tier runs on community hardware in Pakistan', 'logicpacks deploy waitlist --paid']],
   ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525']],
+  // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
+  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'Pakistan time', 'grid power cuts', 'Dell PowerEdge T430', 'gVisor', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], ['Lahore', '192.168.', 'waleeds.world']],
+  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'no record', '| Month | Recorded up |', 'Grid power cut', 'We do not show a cost', '/hosting/summary.json'], ['Lahore', '192.168.', 'waleeds.world']],
+  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"'], ['Lahore', '192.168.', '@']],
+  ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min']],
+  ['/machines-page.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
+  ['/index.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
+  ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)']],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],
   ['/for-everyone', 'text/html', ['What happens, step by step.', 'How to undo it', 'Al Jash Trading']],
   ['/for-everyone.md', 'text/markdown', ['How to undo it', '~/.logicpacks']],
@@ -109,7 +117,7 @@ const CHECKS = [
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
 if (!base.includes('localhost')) {
-  for (const [from, to] of [['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
+  for (const [from, to] of [['/hosting', '/how-we-host'], ['/infrastructure', '/how-we-host'], ['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md']]) {
     const res = await fetch(base + from, { redirect: 'manual' });
     const loc = (res.headers.get('location') || '').replace(base, '');
     const ok = res.status === 301 && loc === to;

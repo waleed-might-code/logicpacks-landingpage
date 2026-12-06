@@ -1,6 +1,7 @@
 import LabShell, { Cmd, Label, serif } from '../components/LabShell';
 import { MACHINES as M, MACHINE_TERMS } from '../machines';
 import { LIVE } from '../release';
+import { WithHostInfo } from '../components/HostInfo';
 
 const row = 'grid gap-1 border-t border-line py-3 sm:grid-cols-[minmax(0,22rem)_1fr] sm:gap-6';
 
@@ -29,7 +30,7 @@ export default function Machines({ termsOnly = false }) {
             <p className="mt-6 max-w-[44rem] text-[17px] leading-relaxed text-muted">{M.lead}</p>
             <div className="mt-8 max-w-[44rem]" data-testid="machines-one-liner"><Cmd text={M.start[0][0]} /></div>
             <p data-testid="machines-notice" className="mt-6 max-w-[44rem] border-l border-line pl-4 text-[15px] leading-relaxed text-muted">
-              {M.notice} Snapshot often.
+              <WithHostInfo text={M.notice} /> Snapshot often.
             </p>
             <p className="mt-3 max-w-[44rem] text-[13px] text-faint">{M.paid} {M.paidNote}</p>
 
@@ -52,7 +53,7 @@ export default function Machines({ termsOnly = false }) {
         )}
         <h2 id="terms" style={serif} className="mt-16 text-[28px] text-ink">Terms</h2>
         <ul data-testid="machines-terms" className="mt-6 max-w-[44rem] space-y-3 text-[15px] leading-relaxed text-muted">
-          {MACHINE_TERMS.map((t) => <li key={t} className="border-l border-line pl-4">{t}</li>)}
+          {MACHINE_TERMS.map((t) => <li key={t} className="border-l border-line pl-4"><WithHostInfo text={t} /></li>)}
         </ul>
         <p className="mt-6 text-[13px] text-faint">These add to the general <a href="/terms" className="underline decoration-line underline-offset-4 hover:text-muted">terms</a>.</p>
       </section>

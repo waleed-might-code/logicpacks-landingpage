@@ -18,6 +18,7 @@ const TWINS = {
   '/gpu/terms': '/gpu/terms.md',
   '/machines': '/machines-page.md',
   '/machines/terms': '/machines/terms.md',
+  '/how-we-host': '/how-we-host.md',
   '/docs/setup': '/setup.md',
   '/docs/spaces': '/spaces.md',
   '/docs/packs': '/pack-format.md',

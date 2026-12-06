@@ -5,6 +5,7 @@ import { FREE_LINE, LAUNCH_TOOLS } from '../machines';
 import { FREE_TIER_NOTICE } from '../computeNotice';
 import { haptic } from '../lib/motion';
 import { PackCard } from './Pixel';
+import HostInfo from './HostInfo';
 
 // Hero launch cards (Waleed 2026-12-05: "can u have machines provisioned here, so commands to provision and a link").
 // The cards that come out of the pack are these: one tool each, started on a free machine in one step. Cards are
@@ -182,7 +183,7 @@ export default function LaunchFan() {
         </Suspense>
       ) : null}
       <p className="mt-2 font-mono text-[11px] leading-snug text-[#8C8A85]" data-testid="free-tier-line" title={FREE_TIER_NOTICE}>
-        <span className="text-[#C9C5BC]">{FREE_LINE}</span> {NOTICE_LINE}{' '}
+        <span className="text-[#C9C5BC]">{FREE_LINE}</span> {NOTICE_LINE}<HostInfo />{' '}
         <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Expect outages</Link>
         {' · '}
         <Link to="/machines" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Details and more tools</Link>

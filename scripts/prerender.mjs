@@ -21,7 +21,7 @@ try {
 
   const shell = readFileSync('dist/index.html', 'utf8');
   // Routes drawn only in Pixelify/Geist (no Fraunces anywhere on the page): no Fraunces preload.
-  const NO_SERIF = new Set(['/templates']);
+  const NO_SERIF = new Set(['/templates', '/how-we-host']);
   // The public catalogue count for the home brief, read live from the registry at build time (null if unreachable).
   let catalogue = null;
   try {
