@@ -49,7 +49,7 @@ export const MACHINES = {
   paidNote: PAID_TIER_NOTE,
   start: [
     [FRONT, 'First time: pick a handle, type yes, and you are in a fresh machine (about 5 seconds). Next time: the same machine.'],
-    [`${FRONT} 'python3 -c "print(42)"'`, 'Any command runs in your machine. Wrap it in single quotes so your shell keeps the inner quotes. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
+    [`${FRONT} python3 --version`, 'Any command runs in your machine (same on Mac, Linux and Windows). A command with quotes: wrap it in single quotes on Mac/Linux, e.g. \'python3 -c "print(42)"\'. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
     [`ssh -p 2200 -L 8000:localhost:8000 m.logicpacks.io`, 'Reach a port of your machine from your computer (ssh -R works the other way).'],
     ['ssh-keygen -t ed25519', 'No ssh key yet? Run this once (press Enter 3 times), then connect again.'],
   ],

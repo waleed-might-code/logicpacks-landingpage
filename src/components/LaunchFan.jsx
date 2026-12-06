@@ -33,6 +33,7 @@ export default function LaunchFan() {
   const [term, setTerm] = useState(null);
   const lastCard = useRef(null);
   const deck = useRef(null);
+  const stage = useRef(null);
   const touched = useRef(false);
   const pending = useRef(null); // the card a smooth scroll is heading to (so quick double taps on an arrow add up)
   const [idx, setIdx] = useState(0);
@@ -44,8 +45,54 @@ export default function LaunchFan() {
     const li = ul?.children[i];
     if (!li) return;
     pending.current = i;
+    const st = stage.current;
+    if (isDeck() && st) {   // phones: the deck follows the page scroll, so go to the card's place on the page
+      const top = st.getBoundingClientRect().top + window.scrollY;
+      const run = Math.max(1, st.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: top + (run * i) / Math.max(1, n - 1), behavior: smooth && !reduced ? 'smooth' : 'auto' });
+      return;
+    }
     ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: smooth && !reduced ? 'smooth' : 'auto' });
-  }, [reduced]);
+  }, [reduced, n]);
+
+  // Phones (Waleed 2026-12-06: "make it 3d like this so these look like playing cards and when u scroll the cards move"):
+  // a cover-flow deck pinned while the page scrolls past it; each card's place comes from the scroll progress.
+  useEffect(() => {
+    const st = stage.current;
+    const ul = deck.current;
+    if (!st || !ul) return undefined;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const lis = [...ul.children];
+      if (!isDeck()) { lis.forEach((li) => { li.style.transform = ''; li.style.zIndex = ''; li.style.opacity = ''; }); return; }
+      const r = st.getBoundingClientRect();
+      const run = Math.max(1, st.offsetHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, -r.top / run));
+      // each card rests centred for a while, then the next one turns in (eased), so it never sits half-way like a book
+      const raw = p * (n - 1);
+      const base = Math.min(n - 1, Math.floor(raw));
+      const t = Math.min(1, Math.max(0, (raw - base - 0.3) / 0.4));
+      const f = base + t * t * (3 - 2 * t);
+      lis.forEach((li, i) => {
+        const d = i - f;
+        const a = Math.abs(d);
+        const rot = Math.max(-55, Math.min(55, -d * 38));
+        const x = Math.sign(d) * (Math.min(a, 1) * 72 + Math.max(0, a - 1) * 22);
+        li.style.transform = `translate3d(${x}%, 0, ${-Math.min(a, 3) * 170}px) rotateY(${rot}deg)`;
+        li.style.zIndex = String(100 - Math.round(a * 10));
+        li.style.opacity = String(Math.max(0, Math.min(1, 3.2 - a)));
+      });
+      const best = Math.round(f);
+      setIdx(best);
+      if (best === pending.current) pending.current = null;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    paint();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, [n]);
 
   // Which card is centred (for the counter and for tap-to-centre).
   useEffect(() => {
@@ -135,6 +182,8 @@ export default function LaunchFan() {
 
   return (
     <div className="px-launch" data-testid="launch">
+      <div ref={stage} className="px-deckstage" style={{ '--n': n }}>
+      <div className="px-deckstick">
       <ul ref={deck} className="px-fan" aria-label="Start a tool on a free machine" data-active={active ? 'true' : 'false'}>
         {LAUNCH_TOOLS.map((c, i) => (
           <li key={c.id} className="px-fan__slot" data-slot={c.id} data-on={active === c.id ? 'true' : 'false'} style={{ '--o': i - (n - 1) / 2, '--i': i }}>
@@ -159,6 +208,8 @@ export default function LaunchFan() {
           <span className="text-[#ECE8DF]">{idx + 1}</span> / {n}<span className="sr-only">: {LAUNCH_TOOLS[idx].name}</span>
         </p>
         <button type="button" className="px-deck__arrow" onClick={() => step(1)} disabled={idx === n - 1} aria-label="Next card">&gt;</button>
+      </div>
+      </div>
       </div>
       {/* Command panel (Waleed 2026-12-06: "dont need this extra box"): it exists only while a tool without a confirmed
           pop-up is picked, i.e. never today. Nothing is reserved for it; it appears only after a tap. */}

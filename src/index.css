@@ -544,6 +544,19 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   ul.px-fan .px-card__art .px-sprite { width: calc(var(--cw) * 0.34); }
   ul.px-fan .px-card__name { font-size: calc(var(--cw) * 0.105); }
   ul.px-fan .px-card__sub { font-size: max(13px, calc(var(--cw) * 0.05)); line-height: 1.25; padding: 0 8px; }
+  /* 3D cover-flow deck pinned while the page scrolls past it (LaunchFan sets each card's transform from the scroll) */
+  .px-deckstage { position: relative; height: calc(100svh + (var(--n) - 1) * 34svh); }
+  .px-deckstick { position: sticky; top: max(56px, calc(50svh - var(--dw) * 0.62 - 40px)); }
+  .px-deckstage { --dw: min(56vw, 260px, 44svh); }
+  ul.px-fan {
+    display: block; position: relative; overflow: visible; scroll-snap-type: none; padding: 0;
+    width: 100vw; height: calc(var(--dw) * 1.12 + 70px); perspective: 1100px; perspective-origin: 50% 45%; transform-style: preserve-3d;
+  }
+  ul.px-fan .px-fan__slot, ul.px-fan:hover .px-fan__slot, ul.px-fan .px-fan__slot:hover {
+    position: absolute; left: 50%; top: 10px; margin-left: calc(var(--dw) / -2); width: var(--dw); --cw: var(--dw);
+    transform-style: preserve-3d; transition: none; will-change: transform; backface-visibility: hidden;
+  }
+  ul.px-fan .px-card { box-shadow: 0 18px 40px rgb(0 0 0 / 0.55); }
   .px-fan__go { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; font: 600 15px/1 var(--px-font); color: #0b0d10; background: var(--px-amber); clip-path: var(--px-corners); }
   .px-deck__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
   .px-deck__arrow { width: 44px; height: 44px; display: grid; place-items: center; font: 600 18px/1 var(--px-font); color: var(--px-text); background: #1a1e25; box-shadow: inset 0 0 0 1px var(--px-line); clip-path: var(--px-corners); }
