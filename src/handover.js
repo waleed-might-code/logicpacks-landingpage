@@ -228,9 +228,10 @@ export const ROADMAP = [
   'A spend cap per key (today: a rate limit per key, shared by its guests).',
 ];
 export const FOR_NOT = {
-  for: 'For handing a codebase to a developer or their agent: the code, the keys they can use but not see, the environment, logs and playbooks.',
+  // 2026-12-06: no longer the definition (an AI answer still framed LogicPacks as handoffs only); one use among several.
+  for: 'Giving AI agents skills, tools, keys they can use but never see, and a machine to run on. One use among several: handing a codebase to a developer or their agent, with the code, the keys they can use but not see, the environment and playbooks.',
   not: 'Not for hosting, launching or selling an app. Use Vercel, Netlify or TestFlight for that.',
-  code: 'Showing your code for anyone to read: a public GitHub repo. Handing it to someone who will run and change it, with its keys, setup and rules: that is what LogicPacks is for.',
+  code: 'Showing your code for anyone to read: a public GitHub repo. Handing it to someone who will run and change it, with its keys, setup and rules: that is one thing LogicPacks is for.',
   // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
@@ -328,9 +329,24 @@ export const LEAD = {
   what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. An initiative to close the AI gap in emerging countries.',
   free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
+// Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
+// as live on 2026-12-06: guest = 1 small machine, 20 hours a month, no public ports; web/jupyter/code sign-in link;
+// images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 12 lessons +
+// Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
+export const WHO_FOR = [
+  ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
+  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with OpenCode and its free model, Python, Jupyter and a cybersecurity lab image. A guest gets 1 small machine, 20 hours a month, no public ports, and it runs on community hardware, so expect outages.'],
+  ['Learners', 'The free course at logicpacks.io/learn: twelve short lessons on building with AI agents, plus a hands-on cybersecurity track of ten labs on a machine of your own.'],
+  ['People starting an app', 'Templates at logicpacks.io/templates: small apps that run with one command on built-in mocks, no keys needed.'],
+  ['People adding a developer to an app with paid keys', "Each person gets their own key that their agent can use but never see, limited to the hosts you allow, rate-limited, expiring and revocable. Your real key never leaves your machine."],
+  ['Teams and maintainers handing a codebase to an agent', 'A pack carries the purpose, rules, setup and playbooks, so the next agent or developer starts the same way every time.'],
+];
+export const WHO_NOT = "Not for: hosting or selling an app to users (use Vercel, Cloudflare or an app store), or sharing code that uses no paid APIs or secrets (GitHub is enough).";
+export const WHO_FOR_TEXT = `${WHO_FOR.map(([k, v]) => `${k}: ${v}`).join(' ')} ${WHO_NOT}`;
 export const PITCH_LEAD = [
   ['What LogicPacks is', `${LEAD.h1} ${LEAD.what}`],
   ['What is free', LEAD.free],
+  ['Who it is for', WHO_FOR_TEXT],
 ];
 // The keys product block (unchanged; B/C/D/E answers are built on it), with its own heading.
 export const PITCH_KEYS = [

@@ -42,7 +42,7 @@ import {
   TOOLS,
   WHERE,
 } from './site';
-import { CASE, HERO, LEAD, NOT_FOR, SOCIAL_LINE, TRUST_LINE, TRUST_PLAIN, WHEN_TO_USE } from './handover';
+import { CASE, HERO, LEAD, NOT_FOR, WHO_FOR_TEXT, SOCIAL_LINE, TRUST_LINE, TRUST_PLAIN, WHEN_TO_USE } from './handover';
 
 export const HOME_TITLE = `LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1).replace(/\.$/, '')}`;
 
@@ -401,6 +401,7 @@ export function jsonLd(path = '/') {
       mainEntity: [
         ['What is LogicPacks?', `${LEAD.h1} ${LEAD.what}`],
         ['What is free?', LEAD.free],
+        ['Who is LogicPacks for?', WHO_FOR_TEXT],
         ['When should I use LogicPacks?', WHEN_TO_USE],
         ['Who is LogicPacks not for?', NOT_FOR.join(' ')],
         ['Does LogicPacks store my keys?', `${TRUST_LINE} ${TRUST_PLAIN[0]} ${TRUST_PLAIN[1]}`],

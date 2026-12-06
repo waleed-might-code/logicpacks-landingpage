@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, serif } from '../components/LabShell';
-import { HERO, HISTORY, WHEN_TO_USE } from '../handover';
+import { HERO, HISTORY, LEAD, WHEN_TO_USE, WHO_FOR, WHO_NOT } from '../handover';
 import { COURSE, LESSONS, MISSION, lessonPath } from '../course';
 import { COMPANY } from '../site';
 import Email from '../components/Email';
@@ -11,7 +11,7 @@ import Email from '../components/Email';
 const linkCls = 'text-ink underline decoration-line underline-offset-4 hover:decoration-ink';
 
 export const ABOUT_TODAY = [
-  'Today, LogicPacks lets you hand an app to someone and their AI agent without handing over your keys: they run it on local mocks first, then get their own key their agent can use but never see.',
+  'Today, LogicPacks gives agents free packs of skills and tools and a free guest Linux machine, and it lets you hand an app to someone and their AI agent without handing over your keys: they run it on local mocks first, then get their own key their agent can use but never see.',
   'A pack runs on your own computer, a server of yours or a GPU you rent. Skills, code and your own AI agent are all you need to start.',
   'The Pack Protocol is open source (Apache-2.0), and so are the CLI and the keys daemon that hold your keys.',
 ];
@@ -21,7 +21,15 @@ export default function About() {
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
         <Label>About</Label>
-        <p className="mt-8 max-w-[40rem] text-[17px] leading-relaxed text-muted">{HERO.headline} {WHEN_TO_USE}</p>
+        <p data-testid="about-lead" className="mt-8 max-w-[40rem] text-[17px] leading-relaxed text-muted"><span className="text-ink">{LEAD.h1}</span> {LEAD.what}</p>
+        <h2 className="mt-8 text-[20px] text-ink">Who it is for</h2>
+        <ul data-testid="who-for" className="mt-4 max-w-[44rem] space-y-3 text-[16px] leading-relaxed text-muted">
+          {WHO_FOR.map(([k, v]) => (
+            <li key={k} className="border-l border-line pl-4"><span className="text-ink">{`${k}: `}</span>{v}</li>
+          ))}
+          <li className="border-l border-line pl-4">{WHO_NOT}</li>
+        </ul>
+        <p className="mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted">{HERO.headline} {WHEN_TO_USE}</p>
         <h1 data-testid="mission-title" style={serif} className="mt-12 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">{`${MISSION.title}.`}</h1>
         <p data-testid="mission" className="mt-6 max-w-[40rem] text-[22px] leading-snug text-ink">{MISSION.lead}</p>
         <p className="mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">{MISSION.initiative}</p>

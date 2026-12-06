@@ -5,7 +5,7 @@ import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
 import { BOARD, PUSH_LIVE, PUSH_NOT_YET } from './leaderboard';
 import { templatesMarkdownList } from './templates';
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, PITCH_LEAD, PITCH_KEYS, LEAD, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, PITCH_LEAD, PITCH_KEYS, LEAD, WHO_FOR, WHO_NOT, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -42,7 +42,12 @@ export function leadMarkdown() {
   return [
     `**LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1)}**`,
     '',
-    ...PITCH_LEAD.map(([k, v]) => `- **${k}:** ${v}`),
+    ...PITCH_LEAD.filter(([k]) => k !== 'Who it is for').map(([k, v]) => `- **${k}:** ${v}`),
+    '',
+    '### Who it is for',
+    '',
+    ...WHO_FOR.map(([k, v]) => `- **${k}:** ${v}`),
+    `- ${WHO_NOT}`,
     '',
     `### ${HERO.keysCategory}`,
     '',
@@ -117,7 +122,12 @@ export function homeFactsMarkdown(catalogue = null) {
   return [
     '## LogicPacks in brief',
     '',
-    ...PITCH_LEAD.map(([k, v]) => `- **${k}:** ${v}`),
+    ...PITCH_LEAD.filter(([k]) => k !== 'Who it is for').map(([k, v]) => `- **${k}:** ${v}`),
+    '',
+    '### Who it is for',
+    '',
+    ...WHO_FOR.map(([k, v]) => `- **${k}:** ${v}`),
+    `- ${WHO_NOT}`,
     '',
     `### ${HERO.keysCategory}`,
     '',
@@ -229,7 +239,9 @@ WhatsApp ${COMPANY.whatsapp} (${COMPANY.whatsappUrl}). Company: ${COMPANY.websit
 export function whyMarkdown() {
   return `# Why LogicPacks
 
-${HERO.headline} ${HERO.subline}
+${LEAD.h1} ${LEAD.what}
+
+This page is about one use, the keys product: ${HERO.headline} ${HERO.subline}
 
 ${PACK_DEF}
 
@@ -241,6 +253,7 @@ ${WHY_NOT.honest}
 
 ## FAQ
 
+- **Who is it for?** ${WHO_FOR.map(([k, v]) => `${k}: ${v}`).join(' ')} ${WHO_NOT}
 - **What is it for?** ${FOR_NOT.for}
 - **What is it not for?** ${FOR_NOT.not}
 - **Does it work with private repos?** Yes. ${FOR_NOT.privateRepos} ${FOR_NOT.privateHow}
