@@ -75,7 +75,7 @@ export const PROGRAMS = [
     id: 'ads',
     source: 'grant-ads',
     title: 'Ads grants',
-    by: 'Google, Meta and more',
+    sub: 'Google, Meta and more',
     sprite: 'key',
     status: 'soon',
     body: 'Ad credits for your launch.',

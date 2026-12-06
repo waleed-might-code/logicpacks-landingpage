@@ -49,9 +49,11 @@ function Clip({ src, w, h, label, className = '' }) {
   const play = () => { const v = ref.current; if (!v) return; v.play().then(() => setTap(false)).catch(() => {}); };
   return (
     <div className={`relative overflow-hidden bg-[#12151a] ${className}`}>
+      {/* Poster as a lazy <img> under the video (a video poster= is fetched at once and slowed the phone LCP). */}
+      <img src={`${src}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       <video
-        ref={ref} muted loop playsInline preload="none" poster={`${src}.webp`} width={w} height={h} aria-label={label}
-        className="block h-full w-full object-cover" data-testid="grant-clip"
+        ref={ref} muted loop playsInline preload="none" width={w} height={h} aria-label={label}
+        className="relative block h-full w-full object-cover" data-testid="grant-clip"
       >
         <source src={`${src}.webm`} type="video/webm" />
         <source src={`${src}.mp4`} type="video/mp4" />
@@ -189,7 +191,7 @@ export default function Grants() {
                   <div className="min-w-0">
                     <h3 className="px-font text-[22px] leading-tight text-[#ece8df]">{p.title}</h3>
                     <p className={`mt-1 text-[14px] ${muted}`}>
-                      Run by {p.byUrl ? <a href={p.byUrl} className={link}>{p.byLabel || p.by}</a> : p.by}
+                      {p.by ? <>Run by {p.byUrl ? <a href={p.byUrl} className={link}>{p.byLabel || p.by}</a> : p.by}</> : p.sub}
                     </p>
                   </div>
                   <span className="ml-auto shrink-0"><Badge status={p.status} /></span>
