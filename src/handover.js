@@ -194,7 +194,7 @@ export const WHEN_TO_USE = "Use it when someone you don't want to hand your secr
 // and cloudflare/tunnel-named are still private). `logicpacks deploy` and our own hosting need lp 1.0.22: not claimed.
 export const SHIP = 'Put it online for people anywhere: your agent can publish your site under your own free accounts, on GitHub Pages (pack github-ops/github-pages) or Cloudflare Pages, or give it a temporary public link straight from your computer with a Cloudflare quick tunnel, no account needed (pack cloudflare/tunnel-quick). You do not need to know what GitHub or Cloudflare are first: the agent does the setup, and you only sign up for the free account when it asks.';
 export const SHARE_ACCESS = 'Share access without learning the plumbing: you never have to learn what GitHub or an API key is to let someone work on your code. Your agent handles it with LogicPacks: the repo invite (logicpacks.io/<owner>/<repo>/invite), a key per person that their agent can use but never see, and taking the keys back with one command.';
-export const NOT_A = 'What it is not: a code editor, an AI model provider, or an app store for selling apps.';
+export const NOT_A = 'What it is not: a code editor, an AI model provider, or an app store (to sell an app, list it on the App Store or Play Store). Putting your site or app online for anyone to use is something your agent can do with it, as above.';
 export const NOT_FOR = [SHIP, SHARE_ACCESS, NOT_A];
 // The concrete case first. Options 1 and 2 are generic facts; option 3 says only what is live (no cap, no viewable log yet).
 export const CASE = {
@@ -235,7 +235,7 @@ export const FOR_NOT = {
   // 2026-12-06: no longer the definition (an AI answer still framed LogicPacks as handoffs only); one use among several.
   for: 'Giving AI agents skills, tools, keys they can use but never see, and a machine to run on. One use among several: handing a codebase to a developer or their agent, with the code, the keys they can use but not see, the environment and playbooks.',
   not: NOT_A,
-  code: 'Showing your code for anyone to read: a public GitHub repo. Handing it to someone who will run and change it, with its keys, setup and rules: that is one thing LogicPacks is for.',
+  code: 'Showing your code for anyone to read: your agent can publish it as a public GitHub repo for you. Handing it to someone who will run and change it, with its keys, setup and rules: that is one thing LogicPacks is for.',
   // Eval 2026-12-05 (prompt C/D): blind agents said "use GitHub, LogicPacks is optional" and "a separate provider key is
   // simpler". Both are half right; say where each fits. True at core 3ccc259: no repo/code hosting in lp; a guest never
   // holds the value (lp_sealed_ placeholder); revoke is per grant; no spend cap (ROADMAP).
