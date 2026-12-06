@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-05T16:23:38.137Z",
+ "generated": "2026-12-06T10:10:52.924Z",
  "source": "https://api.logicpacks.io/v1/packs",
- "spaces": 59,
+ "spaces": 61,
  "packs": [
   {
    "id": "3d-and-splats-public/splat-capture-to-web-viewer",
@@ -33,6 +33,9 @@
     "ok": 4,
     "total": 4
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-and-splats-public",
    "repoName": "Tech-Realm/space-3d-and-splats-public",
    "path": "splat-capture-to-web-viewer",
@@ -72,6 +75,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-blender-animation-public",
    "repoName": "Tech-Realm/space-3d-blender-animation-public",
    "path": "3d-printing",
@@ -109,6 +115,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-blender-animation-public",
    "repoName": "Tech-Realm/space-3d-blender-animation-public",
    "path": "export-glb-draco",
@@ -150,6 +159,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-blender-animation-public",
    "repoName": "Tech-Realm/space-3d-blender-animation-public",
    "path": "headless-blender-render",
@@ -187,6 +199,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-blender-animation-public",
    "repoName": "Tech-Realm/space-3d-blender-animation-public",
    "path": "rig-animate-character",
@@ -226,6 +241,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-3d-blender-animation-public",
    "repoName": "Tech-Realm/space-3d-blender-animation-public",
    "path": "threejs-viewer",
@@ -263,6 +281,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "alt-text-audit",
@@ -300,6 +321,9 @@
     "ok": 9,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "color-contrast-check",
@@ -337,6 +361,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "html-a11y-check",
@@ -376,6 +403,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "pdf-accessibility-check",
@@ -413,6 +443,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "plain-language-check",
@@ -450,6 +483,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accessibility-public",
    "repoName": "Tech-Realm/space-accessibility-public",
    "path": "subtitle-srt-check",
@@ -486,6 +522,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "ar-aging-report",
@@ -523,6 +562,9 @@
     "ok": 12,
     "total": 12
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "bank-reconciliation",
@@ -561,6 +603,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "bookkeeping-from-csv",
@@ -599,6 +644,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "depreciation-schedule",
@@ -635,6 +683,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "financial-statements",
@@ -672,6 +723,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-accounting-public",
    "repoName": "Tech-Realm/space-accounting-public",
    "path": "sales-tax-summary",
@@ -711,9 +765,12 @@
     "authentik-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-admin-panels-and-internal-tools-public",
    "repoName": "Tech-Realm/space-admin-panels-and-internal-tools-public",
    "path": "add-sso-with-keycloak",
@@ -755,9 +812,12 @@
     "refine-code-first"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-admin-panels-and-internal-tools-public",
    "repoName": "Tech-Realm/space-admin-panels-and-internal-tools-public",
    "path": "build-an-internal-tool-on-appsmith",
@@ -796,9 +856,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-admin-panels-and-internal-tools-public",
    "repoName": "Tech-Realm/space-admin-panels-and-internal-tools-public",
    "path": "enforce-rbac-and-audit-log",
@@ -833,9 +896,12 @@
     "stdlib-http"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-admin-panels-and-internal-tools-public",
    "repoName": "Tech-Realm/space-admin-panels-and-internal-tools-public",
    "path": "run-a-multi-tenant-crud-api",
@@ -852,6 +918,67 @@
     "spec/SPEC.md",
     "spec/source.md"
    ]
+  },
+  {
+   "id": "agents-together-public/agent-bridge",
+   "space": "agents-together-public",
+   "name": "agent-bridge",
+   "version": "1.0.0",
+   "category": "agents-together",
+   "summary": "Claude Code, Codex and OpenCode working together: hand a task to another agent's CLI and read one JSON result, fall through to the next agent (ending at OpenCode's free model) when one is out of quota, and run a write-then-review loop between two different models.",
+   "level": "L2",
+   "env": [],
+   "tools": [
+    "python3",
+    "git",
+    "any two of: codex, claude, opencode"
+   ],
+   "checks": 3,
+   "routes": [
+    "own-clis"
+   ],
+   "reliability": {
+    "ok": 9,
+    "total": 9
+   },
+   "featured": true,
+   "saves": "A second paid seat for an independent reviewer, and the stall when one plan's limit runs out.",
+   "insight": "Every agent CLI has a non-interactive mode under the login you already have, and OpenCode's free models need no account, so the chain always has a no-cost last step.",
+   "repo": "https://github.com/Tech-Realm/space-agents-together-public",
+   "repoName": "Tech-Realm/space-agents-together-public",
+   "path": "agent-bridge",
+   "spec": "# agent-bridge\n\n**Saves:** a second paid seat or API bill for an independent reviewer, and the stall when one plan's limit runs out mid-task. No paid provider needed.\n**Insight:** every coding agent CLI already has a documented non-interactive mode (`codex exec`, `claude -p`, `opencode run`), so one agent can hand work to another under the login the user already has; and OpenCode's hosted free models need no account at all, so the chain always has a no-cost last step.\n\nClaude Code, Codex and OpenCode working together on one machine: delegate a task and read the result, fall through to the next agent when one is out of quota, and run a write-then-review loop where the reviewer is a different model from the writer.\n\n## Goal\n\nFrom inside any of the three agents (or a shell script): a task handed to another agent returns one JSON result; a change written by one agent is reviewed by another and comes back either approved or with the open issues listed.\n\n## What you need\n\n| Agent | Needs | What \"free\" means here |\n|---|---|---|\n| Codex CLI (`codex`) | signed in with a ChatGPT plan (Plus or higher) or an API key | included in the plan you already pay for, up to that plan's Codex usage limit |\n| Claude Code (`claude`) | signed in with a Claude plan (Pro or higher) or an API key | included in the plan you already pay for, up to its limit |\n| OpenCode (`opencode`) | nothing: `opencode/big-pickle` and the other `-free` models work without an account | no charge; rate-limited, and the provider may use prompts to improve the model, so keep private code off this route |\n\nAny two of the three are enough. Python 3.9+ and git.\n\n## Routes (free first)\n\n1. `own-clis` (local): `python3 code/agent_call.py --to <agent>[,<agent>...] \"task\"`: your installed CLIs, your logins.\n\n## Steps\n\n1. See what is installed: `for a in codex claude opencode; do command -v $a; done`.\n2. Ask another agent (read-only): `python3 code/agent_call.py --to codex,opencode --cwd . --json \"Explain the retry logic in src/client.py\"`.\n   The result has `status` (`ok`, `quota`, `auth`, `missing`, `timeout`, `error`), `text` and `tried` (who was asked, in order).\n3. Let another agent edit (only for a change the user asked for): add `--mode write --cwd <repo>`. Codex runs in its `workspace-write` sandbox, Claude Code with `acceptEdits`, OpenCode with its default build agent. Read mode uses Codex `read-only`, Claude Code limited to Read/Grep/Glob, OpenCode's `plan` agent.\n4. Review loop: `python3 code/review_loop.py --writer codex,opencode --reviewer claude --cwd <repo> --task \"...\" --check \"<test command>\"`.\n   It stops when the reviewer answers `{\"verdict\": \"approve\"}` or after `--rounds` (default 3). Read `<repo>/.review-loop/REVIEW.md`. Nothing is committed.\n5. Make it a habit for your agents: `sh code/install_skill.sh` installs the `ask-another-agent` skill for the agents found (Claude Code, Codex, OpenCode).\n\n## Edge cases\n\n- **Quota:** a `quota` status carries the reset time the CLI printed (for example `retry Dec 10th, 2026 10:58 PM`). The chain moves on; a single-agent call exits 5. Do not loop on it.\n- **A real failure is not masked:** the chain only moves on for missing / auth / quota / timeout. If an agent ran and failed, you get that error.\n- **stdin:** pass `--stdin` to append piped input (a diff). Without the flag stdin is ignored, so the script never hangs in a non-interactive shell.\n- **Reviewer saw build junk:** the loop marks new files with `git add -N`, so add a `.gitignore` for caches or the reviewer will (rightly) flag them. In our live run that is exactly what Claude sent back in round 1.\n- **Same model on both sides** gives a weak review. Use two different agents.\n- OpenCode free model names change; list them with `opencode models | grep free` and pass `--model`.\n\n## Don'ts\n\n- Don't copy, share or export any login, session or token between tools or between people. Each CLI signs in by itself.\n- Don't work around a usage limit (second accounts, replaying a session token against an API). When a plan is out, the chain uses the next agent or stops.\n- Don't use `--mode write` on a folder with uncommitted work you care about; commit or stash first.\n- Don't send private code to a free hosted model if its terms let the provider train on prompts.\n",
+   "files": null
+  },
+  {
+   "id": "agents-together-public/codex-images-from-claude",
+   "space": "agents-together-public",
+   "name": "codex-images-from-claude",
+   "version": "1.0.0",
+   "category": "agents-together",
+   "summary": "Generate and edit images from Claude Code, OpenCode or a script through the Codex CLI's built-in image tool on your ChatGPT plan: text to image, reference images, and batches in one session. No API key and no per-image bill.",
+   "level": "L1",
+   "env": [],
+   "tools": [
+    "python3",
+    "codex (signed in with ChatGPT)"
+   ],
+   "checks": 2,
+   "routes": [
+    "codex-plan"
+   ],
+   "reliability": {
+    "ok": 3,
+    "total": 3
+   },
+   "featured": true,
+   "saves": "The per-image API bill and API key setup: images run on the ChatGPT plan you already hold.",
+   "insight": "Codex's image tool runs on the ChatGPT sign-in and is reachable from any agent through codex exec.",
+   "repo": "https://github.com/Tech-Realm/space-agents-together-public",
+   "repoName": "Tech-Realm/space-agents-together-public",
+   "path": "codex-images-from-claude",
+   "spec": "# codex-images-from-claude\n\n**Saves:** the per-image API bill and the API key setup. No paid provider needed beyond the ChatGPT plan you already hold.\n**Insight:** the Codex CLI's agent has a built-in image generation tool that runs on the ChatGPT sign-in, not on an API key. It is only reachable as a tool call made by the Codex agent, so the way in from Claude Code, OpenCode or a script is `codex exec` with an instruction to use it and a path to save to.\n\nImage generation and image editing for any agent on your machine, through the Codex CLI you are already signed in to.\n\n## Goal\n\n`gen_image.py \"prompt\" out.png` leaves a real PNG at `out.png`: from text, from one or more reference images, or a whole batch in one Codex session.\n\n## What you need, and what \"free\" means\n\n- Codex CLI (`npm i -g @openai/codex`), signed in with **ChatGPT** (`codex login`): a paid ChatGPT plan that includes Codex and image generation (Plus or higher at the time of writing).\n- \"Free\" here means **included in that plan**: no API key, no per-image charge. Images count against the plan's own Codex usage limit; when it is reached, generation stops until the reset time the CLI prints. This pack does not and will not work around that.\n- No ChatGPT plan? This route is not for you. Use a local model (see the image packs in the catalogue) or the official Images API with your own key.\n\n## Routes (free first)\n\n1. `codex-plan` (your subscription): `python3 code/gen_image.py \"prompt\" out.png`.\n\n## Steps\n\n1. Check the sign-in: `codex login status` should say `Logged in using ChatGPT`.\n2. One image: `python3 code/gen_image.py \"photorealistic interior, warm oak beams, blank matte black TV on a stone wall, no people, no text, 16:9\" scene.png`. Expect 40 to 120 s and a PNG of roughly 1.5 to 2 MB.\n3. From references: `python3 code/gen_image.py -i logo.png -i person.png \"business poster: person on the right, brand colours from the logo\" poster.png`.\n4. Batch: write `prompts.jsonl` (one `{\"file\", \"prompt\", \"refs\"}` per line) and run `python3 code/gen_image.py --batch prompts.jsonl --outdir shots/`. All images are made in one Codex session.\n5. For the web: add `--max-edge 800`.\n6. Let your agents use it without being told: `sh code/install_skill.sh` installs a `generate-image` skill for Claude Code, OpenCode and Codex.\n7. Look at every image before using it.\n\n## How it works\n\n`gen_image.py` creates a temporary working folder, runs `codex exec -C <folder> --skip-git-repo-check -s workspace-write` with stdin closed (so nothing waits for input), attaches reference images with `-i`, and tells the agent to call its image tool and save each PNG to a path inside that folder. It then copies the files to where you asked. If the agent saved somewhere else it uses the paths the agent reported, and as a last step the CLI's own `~/.codex/generated_images` copies made during this run.\n\n## Edge cases (from real use)\n\n- The model keeps the framing and face positions of a reference photo well, but it invents logos and small text. For exact brand marks: generate on a flat green background, cut out, and composite the real logo yourself.\n- Ask for \"completely blank\" surfaces (screens, signs) when you will paste your own art in later.\n- One call at a time; parallel calls hit the plan limit quickly.\n- Exit codes: 0 all images written, 3 Codex CLI missing, 4 not signed in, 5 plan usage limit (stderr says when it resets), 6 timeout.\n\n## Don'ts\n\n- Don't replay the ChatGPT session token against any OpenAI endpoint, and don't pool or share ChatGPT accounts: that is outside the terms. The only supported way to this tool is through the Codex agent.\n- Don't use a second account to get past the limit.\n- Don't put photoreal generated faces on fake testimonials or reviews.\n\n## Evidence\n\n- Checks (offline, against a stand-in `codex` that accepts the same flags): single image, reference image, batch of three in one session, agent-reported path, downscale, and the usage-limit path.\n- Live, 2026-12-06: the real Codex CLI (0.153.0) on the test account answered with its plan limit (\"try again at Dec 10th\"), and `gen_image.py` returned exit 5 with the reset time: see `examples/live-2026-12-06-usage-limit.txt`. **No live image was generated with this version of the script**, so the level stays at what the checks show.\n- The method itself is the one our team has used for months through an earlier shell version of this script (for example a 1672x941 photoreal interior in 43 s, and 11 avatars in one batch session). Those runs predate this pack and are not counted as its evidence.\n",
+   "files": null
   },
   {
    "id": "ai-video-generation-public/ai-realism-workflow",
@@ -876,6 +1003,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-ai-video-generation-public",
    "repoName": "Tech-Realm/space-ai-video-generation-public",
    "path": "ai-realism-workflow",
@@ -910,9 +1040,12 @@
     "self-hosted"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-always-on-agents-public",
    "repoName": "Tech-Realm/space-always-on-agents-public",
    "path": "cron-and-queues",
@@ -948,6 +1081,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-architecture-public",
    "repoName": "Tech-Realm/space-architecture-public",
    "path": "daylight-window-ratio",
@@ -985,6 +1121,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-architecture-public",
    "repoName": "Tech-Realm/space-architecture-public",
    "path": "material-takeoff-walls",
@@ -1022,6 +1161,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-architecture-public",
    "repoName": "Tech-Realm/space-architecture-public",
    "path": "parking-and-occupancy",
@@ -1060,6 +1202,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-architecture-public",
    "repoName": "Tech-Realm/space-architecture-public",
    "path": "room-schedule-areas",
@@ -1097,6 +1242,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-architecture-public",
    "repoName": "Tech-Realm/space-architecture-public",
    "path": "stair-geometry-check",
@@ -1130,9 +1278,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-billing-and-subscriptions-public",
    "repoName": "Tech-Realm/space-billing-and-subscriptions-public",
    "path": "price-usage-with-tiers-and-invoice",
@@ -1169,9 +1320,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-billing-and-subscriptions-public",
    "repoName": "Tech-Realm/space-billing-and-subscriptions-public",
    "path": "run-subscription-lifecycle-and-dunning",
@@ -1211,9 +1365,12 @@
     "killbill"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-billing-and-subscriptions-public",
    "repoName": "Tech-Realm/space-billing-and-subscriptions-public",
    "path": "self-host-lago-billing",
@@ -1250,9 +1407,12 @@
     "stripe-sdk"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-billing-and-subscriptions-public",
    "repoName": "Tech-Realm/space-billing-and-subscriptions-public",
    "path": "verify-payment-webhooks-idempotently",
@@ -1292,6 +1452,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "cash-flow-forecast-13-week",
@@ -1329,6 +1492,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "inventory-valuation",
@@ -1366,6 +1532,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "purchase-orders-from-reorder-points",
@@ -1403,6 +1572,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "quotation-generator",
@@ -1440,6 +1612,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "supplier-comparison",
@@ -1478,6 +1653,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-business-ops-public",
    "repoName": "Tech-Realm/space-business-ops-public",
    "path": "weekly-kpi-report",
@@ -1515,9 +1693,12 @@
     "trycloudflare"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cloudflare-public",
    "repoName": "Tech-Realm/space-cloudflare-public",
    "path": "tunnel-quick",
@@ -1559,9 +1740,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "build-a-crm-on-nocodb",
@@ -1598,9 +1782,12 @@
     "static-html"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "render-a-crm-pipeline-board",
@@ -1635,9 +1822,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "run-a-crm-pipeline",
@@ -1679,9 +1869,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "self-host-espocrm",
@@ -1724,9 +1917,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "self-host-twenty-crm",
@@ -1763,9 +1959,12 @@
     "mbox"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-crm-public",
    "repoName": "Tech-Realm/space-crm-public",
    "path": "sync-email-into-crm",
@@ -1805,6 +2004,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "dependency-advisory-match",
@@ -1843,6 +2045,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "file-permission-audit",
@@ -1879,6 +2084,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "localhost-open-ports",
@@ -1917,6 +2125,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "macos-hardening-readonly",
@@ -1953,6 +2164,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "password-policy-check",
@@ -1990,6 +2204,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "sshd-config-audit",
@@ -2028,6 +2245,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-cybersecurity-public",
    "repoName": "Tech-Realm/space-cybersecurity-public",
    "path": "tls-config-check",
@@ -2063,6 +2283,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "ab-test-significance",
@@ -2100,6 +2323,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "clean-and-dedupe",
@@ -2137,6 +2363,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "cohort-retention",
@@ -2175,6 +2404,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "csv-profile",
@@ -2191,6 +2423,36 @@
     "spec/SPEC.md",
     "spec/source.md"
    ]
+  },
+  {
+   "id": "data-science-public/jupyter-lab",
+   "space": "data-science-public",
+   "name": "jupyter-lab",
+   "version": "1.0.0",
+   "category": "data-science",
+   "summary": "start JupyterLab in the background on any machine (remote, headless, a LogicPacks machine), wait until it answers and print a working link; embeddable in your own page",
+   "level": "L1",
+   "env": [],
+   "tools": [
+    "sh",
+    "curl"
+   ],
+   "checks": 4,
+   "routes": [
+    "background"
+   ],
+   "reliability": {
+    "ok": 1,
+    "total": 1
+   },
+   "featured": false,
+   "saves": null,
+   "insight": null,
+   "repo": "https://github.com/Tech-Realm/space-data-science-public",
+   "repoName": "Tech-Realm/space-data-science-public",
+   "path": "jupyter-lab",
+   "spec": "# Start JupyterLab and get a working link\n\n## Goal\n\nJupyterLab running in the background on the machine you are on (a server, a container, a LogicPacks machine), and one\nline `READY <link>` that opens it. Safe to run again: if it is already up you get the link at once.\n\n## Steps\n\n1. `sh code/jupyter_up.sh` (port 8888) or `sh code/jupyter_up.sh 8899`. It shows Jupyter's start-up log while it waits.\n2. Open the link from the `READY` line. On a LogicPacks machine it is a one-time private https link (you stay signed in\n   after); elsewhere it is `http://127.0.0.1:<port>/lab?token=...` (reach it through `ssh -L <port>:localhost:<port>`).\n3. To show Jupyter inside your own page, pass the page's origin: `sh code/jupyter_up.sh 8888 https://example.com`.\n   Jupyter's default `frame-ancestors 'self'` makes browsers draw an empty frame otherwise.\n4. Stop it: `pkill -f 'jupyter-lab|jupyter lab'`.\n\n## Edge cases\n\n- No Jupyter installed: the script runs it with `uvx --from jupyterlab` (first run downloads it, about a minute).\n- Port taken by something else: pick another port; the readiness check is `/api/status` on that port.\n- The terminal closing does not stop Jupyter (nohup, background); the log is in `~/.cache/jupyter-lab-pack/`.\n- A server started earlier without the frame header keeps it until restarted.\n\n## Don'ts\n\n- Don't start Jupyter with `--ip 0.0.0.0` and no token on a machine others can reach. This pack only does that on a\n  LogicPacks machine, where the port is reachable by its owner alone, through LogicPacks.\n- Don't put the token URL in shared logs or chats; it is a password.\n\n## Routes (free first)\n\n1. `background`: `code/jupyter_up.sh` (sh + curl; Jupyter or uvx).\n",
+   "files": null
   },
   {
    "id": "data-science-public/linear-regression-report",
@@ -2213,6 +2475,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "linear-regression-report",
@@ -2252,6 +2517,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "pivot-summary",
@@ -2289,6 +2557,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-data-science-public",
    "repoName": "Tech-Realm/space-data-science-public",
    "path": "time-series-forecast",
@@ -2325,9 +2596,12 @@
     "shadcn-next"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-design-systems-and-ui-kits-public",
    "repoName": "Tech-Realm/space-design-systems-and-ui-kits-public",
    "path": "admin-dashboard-template",
@@ -2365,9 +2639,12 @@
     "shadcn-next"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-design-systems-and-ui-kits-public",
    "repoName": "Tech-Realm/space-design-systems-and-ui-kits-public",
    "path": "crm-pipeline-board",
@@ -2403,9 +2680,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-design-systems-and-ui-kits-public",
    "repoName": "Tech-Realm/space-design-systems-and-ui-kits-public",
    "path": "design-tokens",
@@ -2443,9 +2723,12 @@
     "shadcn-next"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-design-systems-and-ui-kits-public",
    "repoName": "Tech-Realm/space-design-systems-and-ui-kits-public",
    "path": "erp-inventory-table",
@@ -2482,9 +2765,12 @@
     "npx"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-design-systems-and-ui-kits-public",
    "repoName": "Tech-Realm/space-design-systems-and-ui-kits-public",
    "path": "shadcn-tremor-setup",
@@ -2519,9 +2805,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-docs-and-knowledge-base-public",
    "repoName": "Tech-Realm/space-docs-and-knowledge-base-public",
    "path": "docs-link-check",
@@ -2565,9 +2854,12 @@
     "cloudflare-pages"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-docs-and-knowledge-base-public",
    "repoName": "Tech-Realm/space-docs-and-knowledge-base-public",
    "path": "docusaurus-docs-site",
@@ -2609,9 +2901,12 @@
     "outline-or-bookstack"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-docs-and-knowledge-base-public",
    "repoName": "Tech-Realm/space-docs-and-knowledge-base-public",
    "path": "kb-articles",
@@ -2650,9 +2945,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "brief",
@@ -2689,9 +2987,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "certificate",
@@ -2728,9 +3029,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 10,
-    "total": 10
+    "ok": 11,
+    "total": 11
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "deck",
@@ -2766,9 +3070,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "docx",
@@ -2806,9 +3113,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "guide-handbook",
@@ -2844,9 +3154,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "pdf-generation",
@@ -2883,9 +3196,12 @@
     "pandoc-local"
    ],
    "reliability": {
-    "ok": 10,
-    "total": 10
+    "ok": 11,
+    "total": 11
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-documents-public",
    "repoName": "Tech-Realm/space-documents-public",
    "path": "report",
@@ -2924,6 +3240,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-e-signing-public",
    "repoName": "Tech-Realm/space-e-signing-public",
    "path": "audit-trail",
@@ -2962,6 +3281,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-e-signing-public",
    "repoName": "Tech-Realm/space-e-signing-public",
    "path": "pdf-signature-fields",
@@ -3004,6 +3326,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-e-signing-public",
    "repoName": "Tech-Realm/space-e-signing-public",
    "path": "typed-drawn-signatures",
@@ -3040,6 +3365,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "attendance-report",
@@ -3077,6 +3405,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "gradebook-weighted",
@@ -3115,6 +3446,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "lesson-plan-outline",
@@ -3151,6 +3485,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "quiz-from-question-bank",
@@ -3188,6 +3525,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "readability-score",
@@ -3226,6 +3566,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-education-public",
    "repoName": "Tech-Realm/space-education-public",
    "path": "spaced-repetition-schedule",
@@ -3267,6 +3610,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-email-marketing-public",
    "repoName": "Tech-Realm/space-email-marketing-public",
    "path": "cold-outreach-campaign",
@@ -3306,6 +3652,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-embeddings-rag-public",
    "repoName": "Tech-Realm/space-embeddings-rag-public",
    "path": "chunk-markdown-notes",
@@ -3351,6 +3700,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-embeddings-rag-public",
    "repoName": "Tech-Realm/space-embeddings-rag-public",
    "path": "local-embeddings-ollama",
@@ -3395,6 +3747,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-embeddings-rag-public",
    "repoName": "Tech-Realm/space-embeddings-rag-public",
    "path": "rag-answer-with-citations",
@@ -3441,6 +3796,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-embeddings-rag-public",
    "repoName": "Tech-Realm/space-embeddings-rag-public",
    "path": "retrieval-eval-recall",
@@ -3484,6 +3842,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "beam-deflection",
@@ -3520,6 +3881,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "bill-of-materials-costing",
@@ -3558,6 +3922,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "ohms-law-and-wire-sizing",
@@ -3594,6 +3961,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "pid-step-response",
@@ -3630,6 +4000,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "tolerance-stack-up",
@@ -3667,6 +4040,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-engineering-public",
    "repoName": "Tech-Realm/space-engineering-public",
    "path": "unit-converter",
@@ -3700,9 +4076,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "run-order-to-cash",
@@ -3736,9 +4115,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "run-purchase-to-pay-with-3-way-match",
@@ -3778,9 +4160,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "self-host-dolibarr",
@@ -3819,9 +4204,12 @@
     "frappe-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "self-host-erpnext",
@@ -3858,9 +4246,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "self-host-odoo-community",
@@ -3897,9 +4288,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-erp-public",
    "repoName": "Tech-Realm/space-erp-public",
    "path": "track-inventory-and-reorder",
@@ -3940,6 +4334,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-evals-public",
    "repoName": "Tech-Realm/space-evals-public",
    "path": "eval-on-fixture",
@@ -3981,6 +4378,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-evals-public",
    "repoName": "Tech-Realm/space-evals-public",
    "path": "llm-judge-rubric",
@@ -4020,6 +4420,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-evals-public",
    "repoName": "Tech-Realm/space-evals-public",
    "path": "regression-gate-before-ship",
@@ -4056,9 +4459,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-finance-dashboards-public",
    "repoName": "Tech-Realm/space-finance-dashboards-public",
    "path": "build-monthly-pnl-and-cash-flow",
@@ -4094,9 +4500,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-finance-dashboards-public",
    "repoName": "Tech-Realm/space-finance-dashboards-public",
    "path": "compute-burn-and-runway",
@@ -4134,9 +4543,12 @@
     "superset"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-finance-dashboards-public",
    "repoName": "Tech-Realm/space-finance-dashboards-public",
    "path": "publish-a-kpi-dashboard",
@@ -4175,9 +4587,12 @@
     "self-host-docker"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-finance-dashboards-public",
    "repoName": "Tech-Realm/space-finance-dashboards-public",
    "path": "self-host-metabase",
@@ -4217,9 +4632,12 @@
     "apps-script-sheet"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-forms-and-surveys-public",
    "repoName": "Tech-Realm/space-forms-and-surveys-public",
    "path": "form-inbox",
@@ -4257,9 +4675,12 @@
     "saas"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-forms-and-surveys-public",
    "repoName": "Tech-Realm/space-forms-and-surveys-public",
    "path": "nps-survey",
@@ -4297,9 +4718,12 @@
     "formbricks"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-forms-and-surveys-public",
    "repoName": "Tech-Realm/space-forms-and-surveys-public",
    "path": "survey-results-rollup",
@@ -4339,6 +4763,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "animation-retargeting",
@@ -4377,6 +4804,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "game-sprite-cutout",
@@ -4414,6 +4844,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "procedural-game-sfx",
@@ -4450,6 +4883,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "procedural-level-generator",
@@ -4489,6 +4925,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "seamless-texture",
@@ -4527,6 +4966,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-assets-and-ai-public",
    "repoName": "Tech-Realm/space-game-assets-and-ai-public",
    "path": "sprite-atlas-packer",
@@ -4564,6 +5006,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "game-asset-delivery",
@@ -4603,6 +5048,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "gamepad-input-layer",
@@ -4642,6 +5090,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "headless-game-qa",
@@ -4679,6 +5130,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "itch-and-own-host-deploy",
@@ -4718,6 +5172,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "versioned-save-games",
@@ -4755,6 +5212,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-dev-web-public",
    "repoName": "Tech-Realm/space-game-dev-web-public",
    "path": "websocket-multiplayer-room",
@@ -4792,6 +5252,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-game-engines-public",
    "repoName": "Tech-Realm/space-game-engines-public",
    "path": "blender-glb-export",
@@ -4827,6 +5290,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "bounding-box-and-centroid",
@@ -4865,6 +5331,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "csv-to-geojson",
@@ -4902,6 +5371,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "distance-matrix",
@@ -4940,6 +5412,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "point-in-polygon",
@@ -4979,6 +5454,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "polygon-area-perimeter",
@@ -5017,6 +5495,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-geospatial-public",
    "repoName": "Tech-Realm/space-geospatial-public",
    "path": "route-order-tsp",
@@ -5055,9 +5536,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 10
+    "ok": 9,
+    "total": 11
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "accounts-and-token-switching",
@@ -5096,6 +5580,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "branch-protection",
@@ -5117,7 +5604,7 @@
    "name": "clean-leaked-secrets-history",
    "version": "1.0.0",
    "category": "agents-ai",
-   "summary": "A secret got committed: stop pushing, remove it from the tree and from history (orphan commit for not-yet-shared repos, git filter-repo --replace-text otherwise), verify with gitleaks, force-push only with OK; rotation is Waleed's call.",
+   "summary": "A secret got committed: stop pushing, remove it from the tree and from history (orphan commit for not-yet-shared repos, git filter-repo --replace-text otherwise), verify with gitleaks, force-push only with OK; rotation is the owner's call.",
    "level": "L1",
    "env": [],
    "tools": [
@@ -5130,9 +5617,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "clean-leaked-secrets-history",
@@ -5155,7 +5645,7 @@
    "name": "commit-hygiene",
    "version": "1.0.0",
    "category": "agents-ai",
-   "summary": "Commit rules for every repo: author and committer = Waleed only, no Co-Authored-By/AI attribution lines, plain messages, rebase onto origin before pushing; enforced by a commit-msg hook and a safe-push script.",
+   "summary": "Commit rules for every repo: author and committer = the owner only, no Co-Authored-By/AI attribution lines, plain messages, rebase onto origin before pushing; enforced by a commit-msg hook and a safe-push script.",
    "level": "L1",
    "env": [],
    "tools": [
@@ -5167,9 +5657,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 11,
+    "total": 11
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "commit-hygiene",
@@ -5209,6 +5702,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "fork-pr-flow",
@@ -5244,9 +5740,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 9,
-    "total": 9
+    "ok": 10,
+    "total": 12
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "github-pages",
@@ -5288,6 +5787,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-github-ops-public",
    "repoName": "Tech-Realm/space-github-ops-public",
    "path": "releases-signed-assets",
@@ -5323,6 +5825,9 @@
     "ok": 9,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "appointment-reminder-plan",
@@ -5359,6 +5864,9 @@
     "ok": 9,
     "total": 11
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "appointment-slot-scheduler",
@@ -5396,6 +5904,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "claims-csv-validate",
@@ -5432,6 +5943,9 @@
     "ok": 9,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "deidentify-clinical-text",
@@ -5469,6 +5983,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "intake-form-normalize",
@@ -5505,6 +6022,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-healthcare-admin-public",
    "repoName": "Tech-Realm/space-healthcare-admin-public",
    "path": "no-show-report",
@@ -5540,9 +6060,12 @@
     "chatwoot-canned"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-helpdesk-and-support-public",
    "repoName": "Tech-Realm/space-helpdesk-and-support-public",
    "path": "canned-replies-and-csat",
@@ -5583,9 +6106,12 @@
     "saas"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-helpdesk-and-support-public",
    "repoName": "Tech-Realm/space-helpdesk-and-support-public",
    "path": "ticket-flow",
@@ -5623,9 +6149,12 @@
     "frappe-hr"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-hr-and-people-public",
    "repoName": "Tech-Realm/space-hr-and-people-public",
    "path": "employee-directory",
@@ -5663,9 +6192,12 @@
     "frappe-hr"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-hr-and-people-public",
    "repoName": "Tech-Realm/space-hr-and-people-public",
    "path": "leave-requests",
@@ -5703,9 +6235,12 @@
     "frappe-hr"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-hr-and-people-public",
    "repoName": "Tech-Realm/space-hr-and-people-public",
    "path": "onboarding-checklist",
@@ -5743,9 +6278,12 @@
     "frappe-hr"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-hr-and-people-public",
    "repoName": "Tech-Realm/space-hr-and-people-public",
    "path": "payroll-run-export",
@@ -5783,9 +6321,12 @@
     "frappe-hr"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-hr-and-people-public",
    "repoName": "Tech-Realm/space-hr-and-people-public",
    "path": "recruiting-pipeline",
@@ -5824,6 +6365,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-image-video-lora-public",
    "repoName": "Tech-Realm/space-image-video-lora-public",
    "path": "prepare-lora-image-dataset",
@@ -5862,6 +6406,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-language-and-ocr-public",
    "repoName": "Tech-Realm/space-language-and-ocr-public",
    "path": "focus-reader",
@@ -5902,6 +6449,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-language-and-ocr-public",
    "repoName": "Tech-Realm/space-language-and-ocr-public",
    "path": "translation",
@@ -5940,9 +6490,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-latex-and-papers-public",
    "repoName": "Tech-Realm/space-latex-and-papers-public",
    "path": "arxiv-submission",
@@ -5979,9 +6532,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-latex-and-papers-public",
    "repoName": "Tech-Realm/space-latex-and-papers-public",
    "path": "compile-latex",
@@ -6017,9 +6573,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-latex-and-papers-public",
    "repoName": "Tech-Realm/space-latex-and-papers-public",
    "path": "journal-submission",
@@ -6055,9 +6614,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-latex-and-papers-public",
    "repoName": "Tech-Realm/space-latex-and-papers-public",
    "path": "referee-revision",
@@ -6099,6 +6661,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-launch-skills-public",
    "repoName": "Tech-Realm/space-launch-skills-public",
    "path": "launch-day-checklist",
@@ -6136,9 +6701,12 @@
     "codex-stills"
    ],
    "reliability": {
-    "ok": 6,
-    "total": 6
+    "ok": 7,
+    "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-launch-skills-public",
    "repoName": "Tech-Realm/space-launch-skills-public",
    "path": "launch-film",
@@ -6188,6 +6756,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-launch-skills-public",
    "repoName": "Tech-Realm/space-launch-skills-public",
    "path": "startup-launch-page",
@@ -6236,9 +6807,12 @@
     "stdlib-sqlite"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-leaderboards-public",
    "repoName": "Tech-Realm/space-leaderboards-public",
    "path": "block-leaderboard-cheating",
@@ -6272,9 +6846,12 @@
     "jsonl"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-leaderboards-public",
    "repoName": "Tech-Realm/space-leaderboards-public",
    "path": "rank-agents-by-verified-outcomes",
@@ -6309,9 +6886,12 @@
     "csv"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-leaderboards-public",
    "repoName": "Tech-Realm/space-leaderboards-public",
    "path": "rank-sales-reps-from-crm",
@@ -6349,9 +6929,12 @@
     "valkey-sorted-sets"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-leaderboards-public",
    "repoName": "Tech-Realm/space-leaderboards-public",
    "path": "run-a-score-leaderboard-with-seasons",
@@ -6388,6 +6971,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "clause-finder",
@@ -6424,6 +7010,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "contract-deadlines",
@@ -6460,6 +7049,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "contract-redline-compare",
@@ -6497,6 +7089,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "cross-reference-check",
@@ -6533,6 +7128,9 @@
     "ok": 8,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "defined-terms-check",
@@ -6569,6 +7167,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-legal-ops-public",
    "repoName": "Tech-Realm/space-legal-ops-public",
    "path": "nda-redflag-scan",
@@ -6605,6 +7206,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-llm-finetuning-public",
    "repoName": "Tech-Realm/space-llm-finetuning-public",
    "path": "prepare-chat-dataset",
@@ -6642,6 +7246,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "bom-revision-diff",
@@ -6679,6 +7286,9 @@
     "ok": 8,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "bom-rollup",
@@ -6717,6 +7327,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "cnc-feeds-speeds",
@@ -6752,6 +7365,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "gcode-preflight",
@@ -6789,6 +7405,9 @@
     "ok": 8,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "sheet-cut-nesting",
@@ -6825,6 +7444,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-manufacturing-public",
    "repoName": "Tech-Realm/space-manufacturing-public",
    "path": "tolerance-stackup",
@@ -6858,9 +7480,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-oss-reuse-public",
    "repoName": "Tech-Realm/space-oss-reuse-public",
    "path": "audit-upstream-licences",
@@ -6897,9 +7522,12 @@
     "public-api"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-oss-reuse-public",
    "repoName": "Tech-Realm/space-oss-reuse-public",
    "path": "oss-index",
@@ -6940,6 +7568,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-package-publishing-public",
    "repoName": "Tech-Realm/space-package-publishing-public",
    "path": "claim-or-update-a-pypi-name",
@@ -6977,6 +7608,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "budget-monthly-summary",
@@ -7015,6 +7649,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "downloads-organizer",
@@ -7050,6 +7687,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "duplicate-file-finder",
@@ -7085,6 +7725,9 @@
     "ok": 8,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "habit-streaks",
@@ -7122,6 +7765,9 @@
     "ok": 8,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "recurring-charges-finder",
@@ -7158,6 +7804,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-personal-productivity-public",
    "repoName": "Tech-Realm/space-personal-productivity-public",
    "path": "weekly-time-blocks",
@@ -7194,9 +7843,12 @@
     "posthog"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-product-analytics-public",
    "repoName": "Tech-Realm/space-product-analytics-public",
    "path": "funnel-and-retention",
@@ -7232,9 +7884,12 @@
     "stdlib"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-product-analytics-public",
    "repoName": "Tech-Realm/space-product-analytics-public",
    "path": "tracking-plan",
@@ -7272,9 +7927,12 @@
     "gh-cli"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-project-management-public",
    "repoName": "Tech-Realm/space-project-management-public",
    "path": "github-roadmap",
@@ -7300,7 +7958,7 @@
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "Move issues through backlog, todo, in progress, review and done with points, then export",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3",
@@ -7313,9 +7971,12 @@
     "saas"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-project-management-public",
    "repoName": "Tech-Realm/space-project-management-public",
    "path": "issue-flow",
@@ -7354,6 +8015,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-research-public",
    "repoName": "Tech-Realm/space-research-public",
    "path": "deep-research-method",
@@ -7380,7 +8044,7 @@
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "Take bookings for a person or room with no double-booking, then export confirmed ones to .ics and CSV",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3",
@@ -7393,9 +8057,12 @@
     "saas"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-scheduling-public",
    "repoName": "Tech-Realm/space-scheduling-public",
    "path": "booking-without-double-booking",
@@ -7421,7 +8088,7 @@
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "List free booking slots from working hours, busy times, buffers and minimum notice in the right time zone",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3",
@@ -7433,9 +8100,12 @@
     "calcom"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-scheduling-public",
    "repoName": "Tech-Realm/space-scheduling-public",
    "path": "free-slots",
@@ -7461,7 +8131,7 @@
    "version": "1.1.0",
    "category": "scraping-automation",
    "summary": "An Apify-style actor in plain Python: input schema -> polite crawl (robots.txt, delay, same host) -> dataset items in Apify's local storage layout. Runs locally or as a container.",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3"
@@ -7471,9 +8141,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 6,
-    "total": 6
+    "ok": 7,
+    "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-scraping-automation-public",
    "repoName": "Tech-Realm/space-scraping-automation-public",
    "path": "actor-template",
@@ -7505,7 +8178,7 @@
    "version": "1.1.0",
    "category": "scraping-automation",
    "summary": "Pull job postings from public job boards that embed JSON (Next.js __NEXT_DATA__, Paylocity pageData) with plain HTTP, for lead research.",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3",
@@ -7516,9 +8189,12 @@
     "local"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-scraping-automation-public",
    "repoName": "Tech-Realm/space-scraping-automation-public",
    "path": "ats-job-boards",
@@ -7556,9 +8232,12 @@
     "apify-places"
    ],
    "reliability": {
-    "ok": 3,
-    "total": 5
+    "ok": 4,
+    "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-scraping-automation-public",
    "repoName": "Tech-Realm/space-scraping-automation-public",
    "path": "google-maps-leads",
@@ -7579,13 +8258,43 @@
    ]
   },
   {
+   "id": "social-automation-public/make-verified-social-posting",
+   "space": "social-automation-public",
+   "name": "make-verified-social-posting",
+   "version": "1.0.0",
+   "category": "social-automation",
+   "summary": "Your own posting API for LinkedIn, Facebook Pages and Instagram with no developer app or app review: importable Make.com blueprints (one webhook, one router, Make's already-verified connections) plus a queue client with dry run, ids written back and a credit cap.",
+   "level": "L2",
+   "env": [],
+   "tools": [
+    "python3",
+    "a Make.com account (free plan)"
+   ],
+   "checks": 4,
+   "routes": [
+    "make-free"
+   ],
+   "reliability": {
+    "ok": 3,
+    "total": 3
+   },
+   "featured": true,
+   "saves": "Meta app review and business verification, LinkedIn API approval, and a paid managed-OAuth or social-API subscription.",
+   "insight": "Make.com's built-in social apps are already verified by the platforms and work on its free plan; behind one webhook and a router they become your own posting API.",
+   "repo": "https://github.com/Tech-Realm/space-social-automation-public",
+   "repoName": "Tech-Realm/space-social-automation-public",
+   "path": "make-verified-social-posting",
+   "spec": "# make-verified-social-posting\n\n**Saves:** Meta's developer-app setup, app review and business verification (needed before an app of your own may publish for accounts that are not its own testers), LinkedIn's Community Management API application, and the monthly fee of a \"managed OAuth\" or social-API service. No paid provider needed.\n**Insight:** Make.com's built-in apps for Instagram for Business, Facebook Pages, LinkedIn and YouTube are already reviewed and verified by those platforms, and they work on Make's free plan. Put them behind ONE webhook with a router and you have your own posting API: an agent sends JSON, Make posts through its verified connection. A webhook trigger runs instantly (the free plan's 15-minute interval only applies to schedules), and one scenario with many routes stays inside the free plan's two-active-scenario limit.\n\n## Goal\n\nAn agent or script posts text, images, video, reels and link posts to your LinkedIn company page, Facebook Page and Instagram business account (YouTube as a draft route) from one content queue, by calling one URL that you own.\n\n## What works where (checked 2026-12-06)\n\n| Platform | Make app (verified connection) | Routes in this pack | Status |\n|---|---|---|---|\n| LinkedIn company page | LinkedIn | text, article/link, image, video, delete | proven: module settings exported from a scenario that posts in production |\n| Facebook Page | Facebook Pages | text, photos, video, reel | proven, same way |\n| Instagram business account | Instagram for Business (Facebook login) | photo, reel | **draft**: module names exist in Make's catalogue; not imported by us yet |\n| YouTube | YouTube | upload video | **draft**, separate file; free plan caps a file at 5 MB, so only tiny clips fit without a paid plan |\n| X | none | none | Make retired its native X app in 2025. X needs your own developer app and API plan; not in this pack |\n| TikTok | only \"TikTok Campaign Management\" (ads) | none | no posting module; needs TikTok's own Content Posting API approval; not in this pack |\n\nRequirements on the platform side (theirs, not Make's): the Instagram account must be a Business account linked to a Facebook Page you manage (Creator accounts are not supported by this Make app); you must be an admin of the LinkedIn page and the Facebook Page.\n\n## Make's free plan, honestly\n\n- 1,000 credits a month, 2 active scenarios, 15-minute minimum interval for **scheduled** scenarios, 5 MB maximum file size. Source: make.com/en/pricing (check it; plans change).\n- One post through this scenario costs about 3 credits (webhook trigger, the app module, the webhook response; the router and its filters are not billed). So roughly **330 posts a month** on the free plan.\n- Beyond the limit Make pauses the scenario until the next month or until you upgrade (Core plan, about USD 9 to 11 a month at the time of writing). `social_post.py` keeps its own credit count and refuses to pass 1,000 a month unless you raise `MAKE_SOCIAL_MONTHLY_CREDITS`.\n- Media is passed **by URL**: host the image or video at a public https URL first.\n\n## Routes (free first)\n\n1. `make-free` (free tier): import `blueprints/all-in-one.json` into your Make account, connect your accounts in Make's own sign-in windows, post with `code/social_post.py`.\n\n## Steps\n\n1. Create a free account at make.com. Create a scenario, open the `...` menu, **Import blueprint**, choose `blueprints/all-in-one.json` (or `linkedin-facebook.json` for only the proven routes).\n   Fill your ids in first if you like: `python3 code/make_blueprints.py --token <long random> --linkedin-org <id> --facebook-page <id> --out mine/`, then `python3 code/validate_blueprint.py mine/all-in-one.json --online --strict`.\n2. Click the webhook module, **Add** a webhook, copy its URL. Click each app module once and pick (or create) the connection: Make opens LinkedIn's / Facebook's own sign-in. Pick your page / account where a field shows `REPLACE_...`.\n3. In the scenario settings switch it **on** (\"Immediately as data arrives\").\n4. Keep the URL and token out of chat and files: `export MAKE_SOCIAL_HOOK=...` and `export MAKE_SOCIAL_TOKEN=...` (or your secrets manager).\n5. Dry run: `python3 code/social_post.py post linkedin.text --text \"Hello\"` prints what would be sent. Add `--live` to post.\n6. Queue: fill `queue.csv` (see `outcome/fixtures/queue.csv`), run `python3 code/social_post.py queue queue.csv` (dry), then `--live`. Put that line in cron for scheduled posting; rows with a future `scheduled_at` wait.\n7. `python3 code/social_post.py budget` shows credits used and posts left this month.\n",
+   "files": null
+  },
+  {
    "id": "status-pages-public/incident-log-and-uptime",
    "space": "status-pages-public",
    "name": "incident-log-and-uptime",
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "Log incidents, compute monthly uptime per service and render a static status page",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3",
@@ -7597,9 +8306,12 @@
     "uptime-kuma"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-status-pages-public",
    "repoName": "Tech-Realm/space-status-pages-public",
    "path": "incident-log-and-uptime",
@@ -7635,9 +8347,12 @@
     "github-actions"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-status-pages-public",
    "repoName": "Tech-Realm/space-status-pages-public",
    "path": "upptime-github-status",
@@ -7677,6 +8392,9 @@
     "ok": 10,
     "total": 10
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "custom-shader-material",
@@ -7717,6 +8435,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "mobile-performance-budget",
@@ -7759,6 +8480,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "pbr-environment-lighting",
@@ -7798,6 +8522,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "post-processing-bloom",
@@ -7838,6 +8565,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "r3f-starter",
@@ -7876,6 +8606,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "scene-with-glb-model",
@@ -7916,6 +8649,9 @@
     "ok": 8,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "scroll-driven-camera",
@@ -7956,6 +8692,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-threejs-public",
    "repoName": "Tech-Realm/space-threejs-public",
    "path": "splat-viewer",
@@ -7980,7 +8719,7 @@
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "Turn per-key usage into a usage dashboard (by user, team, day and key) as one static HTML page",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [
     "python3"
@@ -7991,9 +8730,12 @@
     "metabase"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 8
+    "ok": 8,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-token-management-public",
    "repoName": "Tech-Realm/space-token-management-public",
    "path": "build-a-token-usage-dashboard",
@@ -8018,7 +8760,7 @@
    "version": "1.0.0",
    "category": "enterprise",
    "summary": "Issue, scope, verify, rotate and revoke per-user/team API tokens (hashed at rest, shown once, admin-gated)",
-   "level": "L2",
+   "level": "L1",
    "env": [
     "TOKENS_ADMIN_SECRET"
    ],
@@ -8031,9 +8773,12 @@
     "litellm-virtual-keys"
    ],
    "reliability": {
-    "ok": 7,
-    "total": 7
+    "ok": 8,
+    "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-token-management-public",
    "repoName": "Tech-Realm/space-token-management-public",
    "path": "issue-scoped-api-tokens",
@@ -8070,6 +8815,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-trends-public",
    "repoName": "Tech-Realm/space-trends-public",
    "path": "finetuning-platforms-watch",
@@ -8107,6 +8855,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-trends-public",
    "repoName": "Tech-Realm/space-trends-public",
    "path": "open-weight-models-watch",
@@ -8131,7 +8882,7 @@
    "version": "1.0.0",
    "category": "video-media",
    "summary": "Source b-roll and music legally: Pexels video, Pixabay music (skip AI-tagged), licence snapshot recorded in NOTES.md, own-footage library first.",
-   "level": "L2",
+   "level": "L1",
    "env": [],
    "tools": [],
    "checks": 1,
@@ -8139,9 +8890,12 @@
     "manual"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "broll-and-licensing",
@@ -8165,7 +8919,7 @@
    "version": "1.0.0",
    "category": "video-media",
    "summary": "Captions that pass client review: word-timed, cut-aware, one position/style/size, 2-5 words per line, inside the 9:16 safe zone; SRT from Whisper word timings.",
-   "level": "L2",
+   "level": "L1",
    "env": [
     "GROQ_API_KEY"
    ],
@@ -8178,9 +8932,12 @@
     "groq-whisper"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "captions",
@@ -8217,9 +8974,12 @@
     "ffmpeg-local"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "contact-sheets-thumbnails",
@@ -8254,9 +9014,12 @@
     "ffmpeg-local"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "delivery-variants",
@@ -8292,9 +9055,12 @@
     "ffmpeg-local"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "loudness-master",
@@ -8330,9 +9096,12 @@
     "ffmpeg-local"
    ],
    "reliability": {
-    "ok": 8,
-    "total": 8
+    "ok": 9,
+    "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-video-editing-public",
    "repoName": "Tech-Realm/space-video-editing-public",
    "path": "vertical-crop-9x16",
@@ -8371,6 +9140,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-voice-models-public",
    "repoName": "Tech-Realm/space-voice-models-public",
    "path": "measure-asr-wer",
@@ -8409,6 +9181,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-voice-models-public",
    "repoName": "Tech-Realm/space-voice-models-public",
    "path": "prepare-voice-dataset",
@@ -8449,6 +9224,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "3d-website",
@@ -8494,6 +9272,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "footer",
@@ -8541,6 +9322,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "hero-section",
@@ -8589,6 +9373,9 @@
     "ok": 9,
     "total": 9
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "landing-page-patterns",
@@ -8632,6 +9419,9 @@
     "ok": 8,
     "total": 8
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "minimal-website",
@@ -8678,6 +9468,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "motion-background",
@@ -8726,6 +9519,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "navbar-header",
@@ -8771,6 +9567,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-web-development-public",
    "repoName": "Tech-Realm/space-web-development-public",
    "path": "text-ui-animations",
@@ -8815,6 +9614,9 @@
     "ok": 6,
     "total": 6
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-workflows-public",
    "repoName": "Tech-Realm/space-workflows-public",
    "path": "bank-csv-stripe-pnl",
@@ -8854,6 +9656,9 @@
     "ok": 4,
     "total": 4
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-xr-glasses-and-headsets-public",
    "repoName": "Tech-Realm/space-xr-glasses-and-headsets-public",
    "path": "spatial-video-sbs",
@@ -8891,6 +9696,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-xr-glasses-and-headsets-public",
    "repoName": "Tech-Realm/space-xr-glasses-and-headsets-public",
    "path": "webxr-hand-tracking",
@@ -8930,6 +9738,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-xr-glasses-and-headsets-public",
    "repoName": "Tech-Realm/space-xr-glasses-and-headsets-public",
    "path": "webxr-session-starter",
@@ -8966,6 +9777,9 @@
     "ok": 7,
     "total": 7
    },
+   "featured": false,
+   "saves": null,
+   "insight": null,
    "repo": "https://github.com/Tech-Realm/space-xr-glasses-and-headsets-public",
    "repoName": "Tech-Realm/space-xr-glasses-and-headsets-public",
    "path": "xr-target-readiness",
@@ -8988,7 +9802,7 @@
  ],
  "usage": {
   "since": "2026-12-05",
-  "generated": 1796487818,
+  "generated": 1796551852,
   "rules": "unique accounts or anonymised addresses per pack per day; public-approved packs only; counted when a pack is fetched by lp or the LogicPacks MCP connector",
   "packs": {
    "3d-blender-animation-public/3d-printing": {
@@ -9047,6 +9861,30 @@
     "daily": [
      [
       "2026-12-05",
+      1
+     ]
+    ]
+   },
+   "cloudflare-public/tunnel-quick": {
+    "total": 1,
+    "24h": 1,
+    "7d": 1,
+    "prev_7d": 0,
+    "daily": [
+     [
+      "2026-12-06",
+      1
+     ]
+    ]
+   },
+   "data-science-public/jupyter-lab": {
+    "total": 1,
+    "24h": 1,
+    "7d": 1,
+    "prev_7d": 0,
+    "daily": [
+     [
+      "2026-12-06",
       1
      ]
     ]

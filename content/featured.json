@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-06",
+  "label": "Crazy packs",
+  "rule": "A pack is featured only when it carries a non-obvious, legitimate shortcut that saves real money or days compared with asking an agent directly. Everything else stays listed behind View more.",
+  "packs": {
+    "social-automation-public/make-verified-social-posting": {
+      "saves": "Meta app review and business verification, LinkedIn API approval, and a paid managed-OAuth or social-API subscription.",
+      "insight": "Make.com's built-in social apps are already verified by the platforms and work on its free plan; behind one webhook and a router they become your own posting API."
+    },
+    "agents-together-public/codex-images-from-claude": {
+      "saves": "The per-image API bill and API key setup: images run on the ChatGPT plan you already hold.",
+      "insight": "Codex's image tool runs on the ChatGPT sign-in and is reachable from any agent through codex exec."
+    },
+    "agents-together-public/agent-bridge": {
+      "saves": "A second paid seat for an independent reviewer, and the stall when one plan's limit runs out.",
+      "insight": "Every agent CLI has a non-interactive mode under the login you already have, and OpenCode's free models need no account, so the chain always has a no-cost last step."
+    }
+  }
+}

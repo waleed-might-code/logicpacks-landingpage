@@ -12,6 +12,9 @@ const LITE = 'content/packs.json'; // what the browser bundle imports: no spec, 
 const FULL = process.argv.includes('--full');
 const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { packs: [] };
 const oldBy = Object.fromEntries((old.packs || []).map((p) => [p.id, p]));
+// Featured ("crazy") packs: the registry's own `featured` flag when it sends one, else the curated list in content/featured.json.
+// /packs shows featured packs on top and everything else behind View more. Each featured row carries `saves` and `insight`.
+const FEATURED = existsSync('content/featured.json') ? JSON.parse(readFileSync('content/featured.json', 'utf8')).packs || {} : {};
 
 const get = async (path) => {
   const r = await fetch(`${API}${path}`, { headers: { Accept: 'application/json', 'User-Agent': 'logicpacks-site-build' }, signal: AbortSignal.timeout(15000) });
@@ -87,6 +90,9 @@ try {
       checks: p.checks ?? null,
       routes: p.routes || [],
       reliability: p.reliability || null,
+      featured: Boolean(p.featured ?? FEATURED[id]),
+      saves: p.saves || FEATURED[id]?.saves || null,
+      insight: p.insight || FEATURED[id]?.insight || null,
       repo: g ? g.web : null,
       repoName: g ? `${g.owner}/${g.repo}` : p.space,
       path: dir,
