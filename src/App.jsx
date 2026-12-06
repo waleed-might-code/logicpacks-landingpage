@@ -32,6 +32,7 @@ import HowWeHost from './pages/HowWeHost';
 import Grants from './pages/Grants';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
+import Reviewers from './pages/Reviewers';
 import ForEveryone from './pages/ForEveryone';
 import NotFound from './pages/NotFound';
 import Status from './pages/Status';
@@ -75,6 +76,7 @@ const TITLES = {
   '/how-we-host': 'How we host: our own hardware in Pakistan, with the data · LogicPacks',
   '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
+  '/reviewers': 'Review packs with us · LogicPacks',
   '/status': 'Status · LogicPacks',
   '/start': 'Start on any repo with AI · LogicPacks',
   '/deploy': 'Deploy · LogicPacks',
@@ -128,6 +130,7 @@ export default function App() {
   if (pathname === '/how-we-host') return <HowWeHost />;
   if (pathname === '/grants') return <Grants />;
   if (pathname === '/trust') return <Trust />;
+  if (pathname === '/reviewers') return <Reviewers />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
   if (pathname === '/start') return <Start />;

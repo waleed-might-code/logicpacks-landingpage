@@ -83,6 +83,10 @@ const CHECKS = [
   ['/grants', 'text/html', ['Free compute for everyone. Instant.', '20 hours a month', 'href="/gpu#apply"', 'By request, limited: a few grants for a few people.', 'doless.work', '70mm', 'Kling', 'Wan 2.2', 'FLUX.2', '/grants/media/70mm-film.webp', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm', 'type="text/markdown" href="https://logicpacks.io/grants.md"', ...OPERATOR], GRANTS_FORBIDDEN],
   ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small machine, 20 hours a month', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
+  // /reviewers (2026-12-06): the call for outside reviewers; commands from lp 1.0.23, no payment claims.
+  ['/reviewers', 'text/html', ['Review packs with us', 'uvx logicpacks@latest passkey add', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty']],
+  ['/reviewers.md', 'text/markdown', ['# Review packs with us', '```sh\nuvx logicpacks@latest login --handle <you>\n```', '--verdict approve', 'Send your handle + passkey id to', '20 to 30 minutes'], ['paid', 'payment', 'bounty']],
+  ['/llms.txt', 'text/plain', ['[Review packs with us](/reviewers.md)']],
   ['/grants/media/wan22.webm', 'video/webm', []],
   ['/grants/media/flux2.webp', 'image/webp', []],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never']],

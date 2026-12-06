@@ -33,6 +33,7 @@ const TWINS = {
   '/docs/security': '/security.md',
   '/pricing': '/pricing.md',
   '/trust': '/trust.md',
+  '/reviewers': '/reviewers.md',
   '/changelog': '/changelog.md',
   '/status': '/status.md',
   '/start': '/start.md',
