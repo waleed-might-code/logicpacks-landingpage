@@ -141,22 +141,7 @@ test.describe('LogicPacks landing: smoke', () => {
     });
   }
 
-  test('/v2: film, three lines, platform tabs, view more', async ({ page }) => {
-    await page.goto('/v2');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The best way for teams and AI agents to work together.');
-    await expect(page.getByRole('link', { name: 'Download for Mac' })).toHaveAttribute('href', /LogicPacks-[\d.]+-arm64\.dmg/);
-    await page.getByRole('tab', { name: 'Windows' }).click();
-    await expect(page.getByRole('link', { name: 'Download for Windows' })).toHaveAttribute('href', /\/win\/LogicPacks-[\d.]+-x64\.exe/);
-    await expect(page.getByText('irm https://logicpacks.io/install.ps1 | iex')).toBeVisible();
-    await expect(page.getByText('irm https://logicpacks.io/helper.ps1 | iex')).toBeVisible();
-    await page.getByRole('tab', { name: 'Linux' }).click();
-    await expect(page.getByText('curl -fsSL https://logicpacks.io/install.sh | bash')).toBeVisible();
-    await expect(page.getByText(/Linux app coming soon/)).toBeVisible();
-    await page.getByRole('tab', { name: 'With your agent' }).click();
-    await expect(page.getByText('Paste this into your agent:')).toBeVisible();
-    await expect(page.getByRole('link', { name: /View more: how it works/ })).toHaveAttribute('href', '/overview');
-    await expect(page.locator('footer')).toContainText('Operated by Al Jash Trading');
-  });
+  // /v2 (the old workspace-app page) 301s to / in production (src/agent.js OLD_REDIRECTS); its e2e test was removed 2026-12-06.
 
   test('one fetch of the homepage (markdown) carries the Spaces facts first', async ({ request }) => {
     const md = await (await request.get('/index.md')).text();
@@ -400,7 +385,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/packs');
     const n = await page.getByTestId('pack-row').count();
-    expect(n).toBeGreaterThan(200);
+    expect(n).toBeGreaterThanOrEqual(150); // 174 after the 2026-12-06 pack merges into toolkit packs
     await page.getByRole('searchbox', { name: 'Search packs' }).fill('blender');
     expect(await page.getByTestId('pack-row').count()).toBeLessThan(n);
     await page.getByRole('tab', { name: /Trending/ }).click();
