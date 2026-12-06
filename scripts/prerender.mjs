@@ -136,7 +136,9 @@ try {
     const dir = `dist/packs/${p.space}`;
     mkdirSync(dir, { recursive: true });
     const canonical = `${SITE_URL}/packs/${p.id}`;
-    writeFileSync(`${dir}/${p.name}.html`, pageHtml(render(`/packs/${p.id}`), { canonical, title: `${p.name} · LogicPacks packs`, md: `/packs/${p.id}.md`, mdTitle: p.name, description: p.summary, og: 'packs', path: `/packs/${p.id}` }));
+    // The page carries its own spec and file list so the browser hydrates the same markup instead of rebuilding it.
+    const fullJson = JSON.stringify({ id: p.id, spec: p.spec, files: p.files }).replace(/</g, '\\u003c');
+    writeFileSync(`${dir}/${p.name}.html`, pageHtml(render(`/packs/${p.id}`), { canonical, title: `${p.name} · LogicPacks packs`, md: `/packs/${p.id}.md`, mdTitle: p.name, description: p.summary, og: 'packs', path: `/packs/${p.id}` }).replace('</body>', `<script type="application/json" id="lp-pack-full">${fullJson}</script></body>`));
     writeFileSync(`${dir}/${p.name}.md`, `${agent.packMarkdown(p)}${mdFooter(canonical)}`);
     writeFileSync(`${dir}/${p.name}.json`, JSON.stringify({ id: p.id, spec: p.spec, files: p.files }));
   }

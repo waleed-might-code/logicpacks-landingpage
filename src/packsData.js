@@ -7,6 +7,13 @@ export const PACKS = data;
 // Spec and file list per pack id: filled by the prerender (server) from content/packs-full.json; the browser fetches
 // /packs/<space>/<pack>.json instead (written by the prerender).
 export const FULL = {};
+// A prerendered pack page embeds its own entry (scripts/prerender.mjs), so hydration sees the same spec as the server.
+if (typeof document !== 'undefined') {
+  try {
+    const el = document.getElementById('lp-pack-full');
+    if (el) { const d = JSON.parse(el.textContent); FULL[d.id] = { spec: d.spec, files: d.files }; }
+  } catch { /* fall back to the fetch */ }
+}
 
 export const installCmd = (id) => `logicpacks pack use ${id}`;
 export const mcpCmd = (id) => `get_pack ${id}`;

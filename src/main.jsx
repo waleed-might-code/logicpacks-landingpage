@@ -4,13 +4,20 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './index.css';
 
-// Routes listed in HYDRATE keep their prerendered HTML (scripts/prerender.mjs renders the same <App />) and hydrate it in
-// place, so the painted DOM and its LCP image are not thrown away and rebuilt when the bundle runs. On /templates that
-// cut phone LCP from ~4.3 s, where the LCP was the client-rebuilt card image. Add a route only after checking it hydrates
-// with no React #418/#423 mismatch: /deploy and /v2 mismatch today. Every other route renders from scratch as before.
-const HYDRATE = new Set(['/templates', '/', '/packs', '/how-it-works']);
-// /packs and /how-it-works checked 2026-12-06 (no #418/#423); pack detail pages still mismatch (spec/usage text), so they re-render.
-const hydrates = (p) => HYDRATE.has(p);
+// Prerendered pages keep their HTML (scripts/prerender.mjs renders the same <App />) and hydrate it in place, so the
+// painted DOM and its LCP element are not thrown away and rebuilt when the bundle runs (/how-it-works phone LCP
+// 5.6 s -> 1.6 s, 2026-12-06). A page hydrates only when its canonical URL is this address (a fallback shell, such as
+// /packs/_pack.html for a pack published after the build or the 404 page, renders from scratch) and it is not in
+// NO_HYDRATE. Every prerendered route was checked for React #418/#423 on 2026-12-06 (localStorage lp-hydrate-all=1
+// forces hydration for that check); /v2 and /deploy still mismatch.
+const NO_HYDRATE = new Set(['/v2', '/deploy']);
+const norm = (p) => p.replace(/\/$/, '') || '/';
+const hydrates = (p) => {
+  try { if (localStorage.getItem('lp-hydrate-all') === '1') return true; } catch { /* storage blocked */ }
+  if (NO_HYDRATE.has(p)) return false;
+  const c = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+  try { return !!c && norm(new URL(c, window.location.href).pathname) === p; } catch { return false; }
+};
 const root = document.getElementById('root');
 const app = (
   <React.StrictMode>
@@ -19,5 +26,5 @@ const app = (
     </BrowserRouter>
   </React.StrictMode>
 );
-if (root.firstElementChild && hydrates(window.location.pathname.replace(/\/$/, '') || '/')) ReactDOM.hydrateRoot(root, app);
+if (root.firstElementChild && hydrates(norm(window.location.pathname))) ReactDOM.hydrateRoot(root, app);
 else ReactDOM.createRoot(root).render(app);
