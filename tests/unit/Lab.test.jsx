@@ -421,7 +421,7 @@ describe('/learn free course and the mission', () => {
     expect(screen.getByTestId('mission-title')).toHaveTextContent("Why it's called LogicPacks");
     expect(screen.getByTestId('mission-steps')).toHaveTextContent('Pack Protocol, Apache-2.0');
     expect(screen.getByTestId('mission')).toHaveTextContent('We pack logic, tools, skills and compute');
-    expect(container.textContent).toContain('Let someone work on your app without giving them your keys.');
+    expect(container.textContent).toContain('A safe way to share access to your codebase');
     expect(container.textContent).not.toMatch(/Pakistan|\u2014/);
   });
 

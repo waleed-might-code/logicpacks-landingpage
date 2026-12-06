@@ -184,8 +184,11 @@ export const PROOF = 'Since February 2026, TechRealm, our AI development arm, ha
 // Age facts (GitHub API, checked 2026-12-05): landing repo created 2026-02-27 (public), Tech-Realm/logicpacks 2026-11-01
 // (public, MIT), Tech-Realm/logicpacks-cli 2026-12-05 (open-source export of the CLI).
 export const HISTORY = 'LogicPacks started in February 2026 (site repo: https://github.com/waleed-might-code/logicpacks-landingpage), the first app shipped in November 2026 (https://github.com/Tech-Realm/logicpacks), and the CLI was open-sourced on 5 December 2026 (https://github.com/Tech-Realm/logicpacks-cli).';
-// Waleed's line, verbatim (2026-12-05).
-export const WHEN_TO_USE = "Use it when someone you don't want to hand your secrets to, like a short-term freelancer, needs to run your project with their AI agent on your paid API keys without ever seeing those keys.";
+// Waleed 2026-12-06: "safe way to share my paid API keys -> safe way to share access to my codebase". Keys are how it is
+// made safe, not what you share. The mechanics (per-person keys, expiry, rate limit, revoke, real key stays local) stay.
+export const CODEBASE_ACCESS = 'A safe way to share access to your codebase: the code, the environment and the keys it needs, without handing over the keys themselves. You can take the access back at any time.';
+// Was Waleed's verbatim line (2026-12-05); reframed per his 2026-12-06 note, same case and facts.
+export const WHEN_TO_USE = "Use it when someone you don't want to hand your secrets to, like a short-term freelancer, needs access to your codebase: their AI agent runs and changes your project, including the paid services it uses, without ever seeing your keys. When the work is done, you take the access back.";
 // Waleed 2026-12-06: the old "go elsewhere to ship / use GitHub if you have no secrets" lines were wrong. Agents can put a
 // site online for people anywhere, and nobody has to learn GitHub, Cloudflare or API keys first. Verified 2026-12-06 in
 // content/packs.json: github-ops-public/github-pages (9/9 checks, needs the user's own GitHub login) and
@@ -345,7 +348,7 @@ export const WHO_FOR = [
   ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],
   ['Learners', 'The free course at logicpacks.io/learn: fourteen short lessons on building with AI agents, plus a hands-on cybersecurity track of ten labs on a machine of your own.'],
   ['People starting an app', 'Templates at logicpacks.io/templates: small apps that run with one command on built-in mocks, no keys needed.'],
-  ['People adding a developer to an app with paid keys', "Each person gets their own key that their agent can use but never see, limited to the hosts you allow, rate-limited, expiring and revocable. Your real key never leaves your machine."],
+  ['People sharing access to a codebase', "A safe way to give a developer or their agent your code, its environment and the paid services it uses, without handing over your keys: each person gets their own key that their agent can use but never see, limited to the hosts you allow, rate-limited, expiring and revocable. Your real key never leaves your machine, and you can take access back at any time."],
   ['Teams and maintainers handing a codebase to an agent', 'A pack carries the purpose, rules, setup and playbooks, so the next agent or developer starts the same way every time.'],
 ];
 export const WHO_NOT = `${SHIP} ${NOT_A}`;
@@ -357,7 +360,7 @@ export const PITCH_LEAD = [
 ];
 // The keys product block (unchanged; B/C/D/E answers are built on it), with its own heading.
 export const PITCH_KEYS = [
-  ['In short', `${HERO.headline} ${HERO.subline}`],
+  ['In short', `${CODEBASE_ACCESS} ${HERO.subline}`],
   ['When to use LogicPacks', WHEN_TO_USE],
   ['Used by us', `${PROOF} ${SECURITY_PROOF}`],
   ['Your keys', TRUST_LINE],

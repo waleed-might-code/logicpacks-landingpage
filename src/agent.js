@@ -42,13 +42,13 @@ import {
   TOOLS,
   WHERE,
 } from './site';
-import { CASE, HERO, LEAD, NOT_FOR, WHO_FOR_TEXT, SOCIAL_LINE, TRUST_LINE, TRUST_PLAIN, WHEN_TO_USE } from './handover';
+import { CASE, CODEBASE_ACCESS, HERO, LEAD, NOT_FOR, WHO_FOR_TEXT, SOCIAL_LINE, TRUST_LINE, TRUST_PLAIN, WHEN_TO_USE } from './handover';
 
 export const HOME_TITLE = `LogicPacks: ${HERO.category.charAt(0).toLowerCase()}${HERO.category.slice(1).replace(/\.$/, '')}`;
 
 // Every human page, its markdown twin and what it is for.
 export const PAGES = [
-  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: `${LEAD.h1} ${LEAD.what} ${HERO.headline}`, description: `${LEAD.h1} ${LEAD.what} ${HERO.headline}`, social: `${LEAD.h1} ${BUNDLE_LINE}` },
+  { path: '/', md: '/index.md', title: 'LogicPacks', og: 'home', summary: `${LEAD.h1} ${LEAD.what} ${CODEBASE_ACCESS}`, description: `${LEAD.h1} ${LEAD.what} ${CODEBASE_ACCESS}`, social: `${LEAD.h1} ${BUNDLE_LINE}` },
   { path: '/packs', md: '/packs.md', title: 'Packs', og: 'packs', summary: 'Every public pack: level, required key names, usage and a one-line install. JSON at /packs.json.', description: 'LogicPacks public packs: what each does, its level, the keys it needs (names only), real usage counts and a one-line install.' },
   { path: '/learn', md: '/learn.md', title: 'Free course: learn to build with AI agents', og: 'learn', summary: `${COURSE.lead} ${COURSE.free} Lessons: ${LESSONS.map((l) => l.title.replace(/\?$/, '')).join('; ')}.`, description: `${COURSE.lead} ${COURSE.free}`, social: `${COURSE.lead} ${BUNDLE_LINE}` },
   ...LESSONS.map((l, i) => ({ path: lessonPath(l), md: `${lessonPath(l)}.md`, title: l.title, og: 'learn', summary: `Free course, lesson ${i + 1} of ${LESSONS.length}: ${l.lead.replace(/`/g, '')}`, description: `Free course, lesson ${i + 1}: ${l.lead.replace(/`/g, '')}` })),

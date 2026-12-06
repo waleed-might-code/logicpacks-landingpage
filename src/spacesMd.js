@@ -5,7 +5,7 @@ import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
 import { BOARD, PUSH_LIVE, PUSH_NOT_YET } from './leaderboard';
 import { templatesMarkdownList } from './templates';
-import { BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, PITCH_LEAD, PITCH_KEYS, LEAD, WHO_FOR, WHO_NOT, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
+import { CODEBASE_ACCESS, BELIEF, CONVERTER, DIGEST, HERO, HOW, PACK_DEF, PROBLEM, SECONDARY_LINE, WHY_NOT, OPEN, KEYS, PROOF, HISTORY, NOT_FOR, CASE, WHEN_TO_USE, PITCH, PITCH_LEAD, PITCH_KEYS, LEAD, WHO_FOR, WHO_NOT, ASK_AGENT, PROMPT_LEAD, SWAP, SECURITY_PROOF, SECURITY_PROOF_MORE, TRUST_LINE as KEYS_NEVER, TRUST_PLAIN, ROADMAP, FOR_NOT, SCAN_TIP, TRUST_FACTS, VIBE, AGENT_ADD } from './handover';
 
 const whyNotLines = () => WHY_NOT.rows.filter((r) => r.status !== 'coming').map((r) => `${r.k}: ${r.text}${r.status === 'live' ? '' : r.status === 'beta' ? ' (Beta)' : ' (Coming, not live yet)'}${r.note ? ` (${r.note})` : ''}`).join(' ');
 import { FLOOD, FLOOD_DISCLAIMER } from './flood';
@@ -28,9 +28,9 @@ const allComing = !LIVE.cli;
 // Who runs it (Waleed, 2026-11-01). Never a subsidiary; never the owner's name, email or mobile.
 export const OPERATOR_SENTENCE = 'Developed by TechRealm (techrealm.online), the software team. Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994, the legal entity that hosts and is responsible for the service.';
 
-export const DEFINITION = `${LEAD.h1} ${LEAD.what} ${HERO.headline} ${HERO.subline}`;
+export const DEFINITION = `${LEAD.h1} ${LEAD.what} ${CODEBASE_ACCESS} ${HERO.subline}`;
 
-export const SPACES_DESCRIPTION = `${LEAD.h1} ${LEAD.what} ${HERO.headline} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
+export const SPACES_DESCRIPTION = `${LEAD.h1} ${LEAD.what} ${CODEBASE_ACCESS} ${HERO.subline} ${PACK_DEF} Free, no sign-up; keys stay in a local vault and packs run on your own machines.`;
 
 // The lead block that opens llms.txt, llms-full.txt, about.md, setup.md and AGENTS.md. Many directory listings
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
@@ -193,7 +193,7 @@ ${forAssistants}
 
 ## What it is
 
-${HERO.headline} ${HERO.subline}
+${CODEBASE_ACCESS} ${HERO.subline}
 
 ${PACK_DEF} Packs are guardrails for agentic programming. A secondary line we also use: ${SECONDARY_LINE}
 
@@ -241,7 +241,7 @@ export function whyMarkdown() {
 
 ${LEAD.h1} ${LEAD.what}
 
-This page is about one use, the keys product: ${HERO.headline} ${HERO.subline}
+This page is about one use, sharing access to your codebase: ${CODEBASE_ACCESS} ${HERO.subline}
 
 ${PACK_DEF}
 

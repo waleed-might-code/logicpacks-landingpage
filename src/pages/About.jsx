@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Label, serif } from '../components/LabShell';
-import { HERO, HISTORY, LEAD, WHEN_TO_USE, WHO_FOR, WHO_NOT } from '../handover';
+import { CODEBASE_ACCESS, HERO, HISTORY, LEAD, WHEN_TO_USE, WHO_FOR, WHO_NOT } from '../handover';
 import { COURSE, LESSONS, MISSION, lessonPath } from '../course';
 import { COMPANY } from '../site';
 import Email from '../components/Email';
@@ -29,7 +29,7 @@ export default function About() {
           ))}
           <li className="border-l border-line pl-4">{WHO_NOT}</li>
         </ul>
-        <p className="mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted">{HERO.headline} {WHEN_TO_USE}</p>
+        <p className="mt-6 max-w-[40rem] text-[15px] leading-relaxed text-muted">{CODEBASE_ACCESS} {WHEN_TO_USE}</p>
         <h1 data-testid="mission-title" style={serif} className="mt-12 max-w-[18ch] text-[44px] leading-[1] text-ink sm:text-[72px]">{`${MISSION.title}.`}</h1>
         <p data-testid="mission" className="mt-6 max-w-[40rem] text-[22px] leading-snug text-ink">{MISSION.lead}</p>
         <p className="mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">{MISSION.initiative}</p>
