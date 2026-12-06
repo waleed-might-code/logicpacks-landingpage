@@ -2,6 +2,7 @@ import LabShell, { Cmd, Copy, Label, More, serif } from '../components/LabShell'
 import { MACHINES as M, MACHINE_TERMS } from '../machines';
 import { LIVE } from '../release';
 import { WithHostInfo } from '../components/HostInfo';
+import FreeRisksMeme from '../components/FreeRisksMeme';
 
 const row = 'lp-mrow grid gap-1 border-t border-line py-3 sm:grid-cols-[minmax(0,22rem)_1fr] sm:gap-6';
 
@@ -31,6 +32,7 @@ export default function Machines({ termsOnly = false }) {
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
         <Label>Machines</Label>
         <h1 style={serif} className="mt-8 max-w-[20ch] text-[38px] leading-[1] text-ink sm:text-[64px]">{termsOnly ? 'Terms for machines' : M.title}</h1>
+        {termsOnly && <FreeRisksMeme className="mt-8" />}
         {!termsOnly && (
           <>
             <p className="mt-6 max-w-[44rem] text-[17px] leading-relaxed text-muted">{M.lead}</p>
