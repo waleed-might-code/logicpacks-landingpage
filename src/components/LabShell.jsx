@@ -40,7 +40,7 @@ export function Copy({ text, label = 'Copy', className = '' }) {
           setTimeout(() => setDone(false), 1600);
         }, () => {});
       }}
-      className={`${mono} shrink-0 rounded-full border border-line px-3 py-1.5 text-[10px] text-muted hover:border-muted hover:text-ink ${className}`}
+      className={`${mono} lp-copybtn shrink-0 rounded-full border border-line px-3 py-1.5 text-[10px] text-muted hover:border-muted hover:text-ink ${className}`}
     >
       {done ? 'Copied' : label}
     </button>
@@ -49,7 +49,9 @@ export function Copy({ text, label = 'Copy', className = '' }) {
 
 export function Cmd({ text, prompt = '$' }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-line bg-[#141413] py-3 pl-4 pr-3">
+    // min-w-0: inside a grid a long command must scroll in its box, not widen the column (it pushed /start and /spaces
+    // past the screen edge on phones).
+    <div className="flex min-w-0 max-w-full items-center gap-3 rounded-xl border border-line bg-[#141413] py-3 pl-4 pr-3">
       <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-ink">
         <span className="select-none text-faint">{prompt} </span>
         {text}

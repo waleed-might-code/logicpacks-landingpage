@@ -90,7 +90,7 @@ export function Guide({ slug }) {
         {g.platforms.length > 1 && (
           <nav aria-label="Jump to your system" className="mt-6 flex flex-wrap gap-2">
             {g.platforms.map((p, k) => (
-              <a key={p.os} href={`#${p.os}`} data-sep={k} className={`${mono} rounded-full border border-line px-3 py-1.5 text-[10px] text-muted hover:border-muted hover:text-ink`}>{p.label}</a>
+              <a key={p.os} href={`#${p.os}`} data-sep={k} className={`${mono} lp-oschip rounded-full border border-line px-3 py-1.5 text-[10px] text-muted hover:border-muted hover:text-ink`}>{p.label}</a>
             )).flatMap((el, k) => (k ? [<span key={`s${k}`} className="sr-only"> · </span>, el] : [el]))}
           </nav>
         )}

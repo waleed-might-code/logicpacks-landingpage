@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Copy, Label, mono, serif } from '../components/LabShell';
 import { Inline } from './Course';
@@ -11,6 +12,7 @@ import { PUSH_LIVE } from '../leaderboard';
 const linkCls = 'text-ink underline decoration-line underline-offset-4 hover:decoration-ink';
 
 export function BuildIndex() {
+  const [allGoals, setAllGoals] = useState(false);
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-10 pt-32 sm:px-8 md:pt-40">
@@ -23,24 +25,29 @@ export function BuildIndex() {
         </p>
       </section>
       <section className="mx-auto max-w-site px-4 pb-16 sm:px-8">
-        <ol data-testid="sdgs" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: the goals with project ideas first (each card is one big tap target), the rest behind "Show all 17";
+            all 17 stay in the HTML. */}
+        <ol data-testid="sdgs" data-all={allGoals ? 'true' : 'false'} className="lp-sdgs grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {SDGS.map((g) => (
-            <li key={g.n} id={`sdg-${g.n}`} className="bg-page p-5">
+            <li key={g.n} id={`sdg-${g.n}`} data-focus={g.focus ? 'true' : 'false'} className="relative bg-page p-5">
               <div className={`${mono} flex items-center justify-between text-faint`}>
                 <span>Goal {g.n}</span>
                 {g.focus && <span className="text-muted">{g.ideas.length} ideas</span>}
               </div>
               <h2 className="mt-3 text-[18px] text-ink">
-                {g.focus ? <Link to={goalPath(g)} className="hover:underline hover:decoration-line hover:underline-offset-4">{g.name}</Link> : g.name}
+                {g.focus ? <Link to={goalPath(g)} className="after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-line hover:underline-offset-4">{g.name}</Link> : g.name}
               </h2>
               <p className="mt-2 text-[14px] leading-relaxed text-muted"><Inline text={g.line} /></p>
               <p className="mt-3 text-[13px]">
                 {g.focus && <><Link to={goalPath(g)} className={linkCls}>Project ideas</Link><span className="text-faint"> · </span></>}
-                <a href={g.un} className="text-muted underline decoration-line underline-offset-4 hover:text-ink">UN goal {g.n}</a>
+                <a href={g.un} className="relative z-10 text-muted underline decoration-line underline-offset-4 hover:text-ink">UN goal {g.n}</a>
               </p>
             </li>
           ))}
         </ol>
+        {!allGoals ? (
+          <button type="button" className="lp-sdgs__all" onClick={() => setAllGoals(true)}>Show all {SDGS.length} goals</button>
+        ) : null}
       </section>
       <section className="mx-auto max-w-site px-4 pb-24 sm:px-8">
         <div className="max-w-[42rem] border-l border-muted pl-4 text-[15px] leading-relaxed text-muted">

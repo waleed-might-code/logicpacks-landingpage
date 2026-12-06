@@ -74,7 +74,7 @@ export default function Start() {
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-site gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
           <h2 style={serif} className="text-[36px] leading-none text-ink md:col-span-4">The free model</h2>
-          <div className="space-y-4 text-[15px] leading-relaxed text-muted md:col-span-8">
+          <div className="min-w-0 space-y-4 text-[15px] leading-relaxed text-muted [overflow-wrap:anywhere] md:col-span-8">
             <p>
               With no agent installed, you get OpenCode and its free model <code className="font-mono text-ink">{START.freeModel}</code>, served by OpenCode Zen. It needs no account and no key.
               Your prompts and the code the agent reads go to OpenCode Zen. Before it opens the agent, the script checks that the model answers. Free models are sometimes busy: if none answers, it asks you to add your own key with <code className="font-mono text-ink">opencode auth login</code> (Anthropic, OpenAI, OpenRouter and others).
@@ -91,7 +91,7 @@ export default function Start() {
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-site gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
           <h2 style={serif} className="text-[36px] leading-none text-ink md:col-span-4">Read it first</h2>
-          <div className="space-y-4 text-[15px] leading-relaxed text-muted md:col-span-8">
+          <div className="min-w-0 space-y-4 text-[15px] leading-relaxed text-muted [overflow-wrap:anywhere] md:col-span-8">
             <p>
               The script is <a className={link} href="/install.sh">/install.sh</a> ({SUMS['install.sh'].lines} lines of plain sh). /install, /start and /lp.sh serve the same file.
               Windows: <a className={link} href="/install.ps1">/install.ps1</a>.
