@@ -346,7 +346,7 @@ export const VIBE = () =>
 // The pitch block (Waleed 2026-12-05): the same words in /index.md, llms.txt, the JSON-LD FAQ and the visible
 // "For AI agents & details" <details> at the bottom of the home page. No hidden text anywhere.
 // The lead (Waleed 2026-12-05). Free facts from /machines and /machines/terms as of 2026-12-05: a new ssh key is a
-// guest with 1 small machine (0.5 vCPU, 512 MB, 10 GB), 20 hours a month, no public ports, 3 GB storage; the larger
+// guest with 1 small machine (1 vCPU, 1 GB, 10 GB), 20 hours a month, a public app link for the first 7 days, 3 GB storage; the larger
 // free tier needs lp 1.0.22 (not claimed). GPU grants: web form at /gpu (live, checked 2026-12-05; the gpu CLI is 1.0.22).
 export const LEAD = {
   h1: 'Skills, tools and compute for AI agents.',
@@ -354,12 +354,12 @@ export const LEAD = {
   free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 20 hours a month, `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
 // Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
-// as live on 2026-12-06: guest = 1 small machine, 20 hours a month, no public ports; web/jupyter/code sign-in link;
+// as live on 2026-12-06: guest = 1 small machine, 20 hours a month, a public app link for the first 7 days; web/jupyter/code sign-in link;
 // images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 14 lessons +
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
-  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with OpenCode and its free model, Python, Jupyter and a cybersecurity lab image. A guest gets 1 small machine, 20 hours a month, no public ports, and it runs on community hardware, so expect outages.'],
+  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with OpenCode and its free model, Python, Jupyter and a cybersecurity lab image. A guest gets 1 small machine, 20 hours a month, a public app link for the first 7 days, and it runs on community hardware, so expect outages.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
   // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
   ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],

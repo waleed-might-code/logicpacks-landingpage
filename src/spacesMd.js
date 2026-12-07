@@ -397,12 +397,12 @@ export function fromUsMarkdownList() {
   return `${TEAM_LINE} Open source codebases we build and run with packs:\n\n${FROM_US.map((r) => `- [${r.name}](https://github.com/${r.repo}) (${r.repo}): ${r.what} Stack: ${r.stack}. As a pack: ${SITE_URL}/${r.repo}${r.demo ? `. Live demo: ${r.demo}` : ''}${appStat(r.repo) ? `. Traffic: ${appStat(r.repo)} (Cloudflare)` : ''}`).join('\n')}`;
 }
 
-export function llmsTxt(previewTop = '', forAssistants = '', pages = [], brands = '') {
+export function llmsTxt(previewTop = '', forAssistants = '', pages = [], brands = '', hostHere = '') {
   return `# LogicPacks
 
 ${previewTop}> ${SPACES_DESCRIPTION}
 
-${leadMarkdown()}
+${hostHere ? `${hostHere}\n\n` : ''}${leadMarkdown()}
 ${MISSION.title}: ${MISSION.line}
 
 ${FUNDING} Team: ${TEAM.map((p) => p.name).join(', ')} ([/about](/about.md#team)). Contact: ${CONTACT_EMAIL}.
