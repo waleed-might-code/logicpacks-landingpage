@@ -25,7 +25,7 @@ const CHECKS = [
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
   ['/how-it-works', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', '…***', 'run its checks and share it with @ahmed', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/how-it-works.md"', ...OPERATOR]],
   ['/how-it-works.md', 'text/markdown', ['Give your agent capabilities, not just tools.', 'run its checks and share it with @ahmed', ...OPERATOR]],
-  ['/spaces', 'text/html', ['Spaces any agent can use.', 'web-development', 'logicpacks spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
+  ['/spaces/all', 'text/html', ['Spaces any agent can use.', 'web-development', 'logicpacks spaces search --category', 'type="text/markdown" href="https://logicpacks.io/spaces-list.md"', ...OPERATOR]],
   ['/spaces-list.md', 'text/markdown', ['Spaces any agent can use.', 'web-development', ...OPERATOR]],
   ['/spaces.json', 'application/json', ['"spaces"', '"categories"', '"web-development"']],
   ['/docs', 'text/html', ['setup.md', 'keys.md', 'security.md', ...OPERATOR]],
@@ -216,7 +216,7 @@ for (const [path, needles] of [
 const preview = !/^https:\/\/(www\.)?logicpacks\.io$/.test(base) && !base.includes('localhost');
 // Canonical tags point at production on every page; preview builds say they are previews.
 // The home page at / is the static landing (scripts/landing-home.mjs); the page these checks describe lives at /home-classic.
-for (const [path, canonical] of [['/home-classic', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy']]) {
+for (const [path, canonical] of [['/home-classic', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces/all', 'https://logicpacks.io/spaces/all'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy']]) {
   const html = await (await fetch(base + path)).text();
   const ok = html.includes(`<link rel="canonical" href="${canonical}" />`) && (!preview || html.includes('<meta name="robots" content="noindex'));
   if (!ok) failed++;
@@ -239,7 +239,7 @@ if (preview) {
   }
 }
 // The brand list is for agents only (markdown and txt), never hidden in the HTML.
-for (const path of ['/', '/thesis', '/learn', '/protocol', '/spaces', '/docs', '/pricing']) {
+for (const path of ['/', '/thesis', '/learn', '/protocol', '/spaces/all', '/docs', '/pricing']) {
   const html = await (await fetch(base + path)).text();
   const leak = ['Bank Muscat', 'Toshiba', 'third-party agencies'].filter((n) => html.includes(n));
   if (leak.length) failed++;

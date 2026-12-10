@@ -180,12 +180,51 @@
       if (S.credits) acts.append(el('span', { class: 'credit', 'data-slot': 'credits' }, 'Credits', el('b', { text: S.credits.balance }), S.credits.used != null ? S.credits.used + ' used' : null));
     }
     const h1 = el('h1', { class: 'handle', text: '@' + S.handle });
-    const t = el('div', { class: 'hero-t' }, el('p', { class: 'addr', text: SITE + '/@' + S.handle }), h1, who, counts.children.length ? counts : null, acts.children.length ? acts : null);
+    if (isOwner()) {
+      acts.append(el('button', { class: 'quiet', type: 'button', 'data-act': 'avatar', onclick: pickAvatar, text: S.avatar ? 'Change picture' : 'Add a picture' }));
+      acts.append(el('a', { class: 'quiet', href: '/spaces/start', text: 'How to fill your space' }));
+    }
+    const ava = S.avatar ? el('img', { class: 'hero-ava', src: S.avatar, alt: '@' + S.handle, width: 96, height: 96, decoding: 'async' }) : null;
+    const t = el('div', { class: 'hero-t' }, el('p', { class: 'addr', text: SITE + '/@' + S.handle }), ava, h1, who, counts.children.length ? counts : null, acts.children.length ? acts : null);
     requestAnimationFrame(() => {   // long handles: shrink to the column instead of clipping
       const w = t.clientWidth;
       if (h1.scrollWidth > w && w > 0) h1.style.fontSize = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * w / h1.scrollWidth) + 'px';
     });
     return el('section', { class: 'hero' }, t, net(m.apps, m.shelves.length));
+  }
+
+  // ---------------------------------------------------------------- profile picture: stored by the site (/api/avatar), two squares made here
+  async function loadAvatar() {
+    try { const r = await fetch('/api/avatar/' + S.handle, { method: 'HEAD', cache: 'no-store' }); S.avatar = r.ok ? '/api/avatar/' + S.handle + '?t=' + Date.now().toString(36) : null; } catch { S.avatar = null; }
+  }
+  function square(img, n) {
+    const c = document.createElement('canvas');
+    c.width = c.height = n;
+    const s = Math.min(img.naturalWidth, img.naturalHeight);
+    c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, n, n);
+    return c.toDataURL('image/jpeg', n > 100 ? 0.86 : 0.8).split(',')[1];
+  }
+  function pickAvatar() {
+    const f = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true });
+    f.onchange = async () => {
+      const file = f.files && f.files[0];
+      f.remove();
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) return toast('That picture is over 8 MB. Pick a smaller one.');
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      try {
+        await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+        const r = await fetch('/api/avatar', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: S.me.token, s256: square(img, 256), s64: square(img, 64) }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) return toast(j.error || 'The picture was not saved.');
+        S.avatar = j.avatar;
+        render();
+        toast('Picture saved.');
+      } catch { toast('That file is not a picture this browser can read.'); } finally { URL.revokeObjectURL(url); }
+    };
+    document.body.append(f);
+    f.click();
   }
 
   // ---------------------------------------------------------------- app cards
@@ -561,7 +600,7 @@
     if (S.me) {
       r.append(el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }), el('button', { class: 'quiet', type: 'button', onclick: () => signOut(), text: 'Sign out' }));
     } else {
-      r.append(el('a', { class: 'go', href: '/u' }, icon('mark'), el('span', { text: 'Your space' })));
+      r.append(el('a', { class: 'quiet', href: '/spaces', text: 'Spaces' }), el('a', { class: 'go', href: '/u' }, icon('mark'), el('span', { text: 'Your space' })));
     }
   }
 
@@ -952,7 +991,7 @@
       return failed();
     }
     if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle + (S.focus ? '/' + S.focus : '')); }
-    await loadOwn();
+    await Promise.all([loadOwn(), loadAvatar()]);
     render();
     loadSlots();
     loadHealth();

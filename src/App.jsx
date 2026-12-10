@@ -62,7 +62,7 @@ const TITLES = {
   '/templates': 'Starter templates · LogicPacks',
   '/protocol': 'Pack Protocol · LogicPacks',
   '/thesis': 'Thesis · LogicPacks',
-  '/spaces': 'Spaces for teams and agencies · LogicPacks',
+  '/spaces/all': 'Spaces for teams and agencies · LogicPacks',
   '/docs': 'Docs · LogicPacks',
   '/overview': 'LogicPacks workspace app',
   '/download': 'Download LogicPacks',
@@ -146,7 +146,7 @@ export default function App() {
   if (pathname === '/deploy') return <Deploy />;
   if (pathname === '/changelog') return <Changelog />;
   if (pathname === '/thesis') return <Thesis />;
-  if (pathname === '/spaces') return <Spaces />;
+  if (pathname === '/spaces/all') return <Spaces />;   // /spaces is the creators directory (functions/_directory.js)
   if (pathname === '/docs') return <DocsIndex />;
   if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;
   if (pathname === '/v2') return <V2 />;

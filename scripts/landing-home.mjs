@@ -20,7 +20,7 @@ const files = on ? walk(SRC).map((p) => relative(SRC, p)) : [];
 function routes() {
   // "/x/*" also matches the page /x, so a folder that shares its name with a page (grants, numbers, download, hosting, labs) is not listed:
   // its pictures and videos are covered by the media patterns, its scripts by the three patterns below.
-  const STATIC_DIRS = ['assets', 'bg', 'brands', 'flood', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'space', 'windows'];
+  const STATIC_DIRS = ['assets', 'bg', 'brands', 'flood', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'space', 'spaces-dir', 'windows'];
   const MEDIA = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'mp4', 'webm', 'mp3', 'woff2', 'glb'];
   const ROOT_EXT = /\.(sh|ps1|sha256|svg|webmanifest|xml)$/;   // root files listed by exact name (never as a pattern)
   const ex = new Set();

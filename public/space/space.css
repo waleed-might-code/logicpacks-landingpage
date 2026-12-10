@@ -299,3 +299,4 @@ textarea.in { height: auto; padding-top: 10px; resize: vertical; }
 .rows .chips li { display: block; padding: 0; border: 0; }
 .rows .ps:has(.chips) { display: block; -webkit-line-clamp: unset; }
 .rows .ps .chips { margin-top: 8px; }
+.hero-ava { width: clamp(72px, 7vw, 104px); height: clamp(72px, 7vw, 104px); border-radius: 50%; object-fit: cover; margin: 0 0 18px; box-shadow: 0 0 0 3px rgba(134,239,172,.4); }

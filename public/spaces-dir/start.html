@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your space · LogicPacks</title>
+<meta name="description" content="Make your own space on LogicPacks: claim a handle, push your packs private first, share a link, ask for a listing in Spaces. Steps and a prompt for your coding agent.">
+<meta name="theme-color" content="#04060c">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/space/fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/space/space.css">
+<link rel="stylesheet" href="/spaces-dir/dir.css">
+<link rel="canonical" href="https://logicpacks.io/spaces/start">
+<meta property="og:title" content="Make your space · LogicPacks"><meta property="og:description" content="Claim a handle, push packs private first, share a link, ask for a listing."><meta property="og:image" content="https://logicpacks.io/og/spaces.png"><meta property="og:url" content="https://logicpacks.io/spaces/start">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z"/><path d="M16 9.6V3M22.1 14l6.2-2M19.8 21.2l3.8 5.3M12.2 21.2l-3.8 5.3M9.9 14 3.7 12"/></g></symbol>
+  <!-- one pack, three states: closed (only you), bonded (people you invited), open (anyone with the link / public) -->
+  <symbol id="g-private" viewBox="0 0 32 32"><path d="M16 5.5 26 12.8 22.2 24.5H9.8L6 12.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="g-invited" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z"/><path d="M22.1 14l5.2-1.7M9.9 14l-5.2-1.7"/></g><circle cx="28.4" cy="12" r="2.6" fill="currentColor"/><circle cx="3.6" cy="12" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="g-link" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="13" stroke-dasharray="5 4.1"/><path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z"/></g></symbol>
+  <symbol id="g-public" viewBox="0 0 32 32"><use href="#mark"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="LogicPacks home"><svg><use href="#mark"/></svg><span>logicpacks</span></a>
+  <div class="nav-r"><a class="quiet" href="/spaces">Spaces</a><a class="go" href="/u"><svg><use href="#mark"/></svg><span>Your space</span></a></div>
+</header>
+<main id="start">
+<section class="d-hero">
+  <p class="addr">logicpacks.io/spaces/start</p>
+  <h1>Make your space.</h1>
+  <p class="d-sub">Your packs and apps under your own name: logicpacks.io/@you. Push from your terminal, private first. Share a link when you want. Ask for a listing in Spaces when it is ready; we review it first.</p>
+</section>
+<section class="crs st">
+  <div class="crs-h"><h2>Five steps</h2><span class="addr">logicpacks 1.0.24</span></div>
+  <ol class="steps">
+    <li><h3>Install the command</h3><pre data-copy>pipx install logicpacks</pre><p>Or <code>curl -fsSL https://logicpacks.io/lp.sh | sh</code>. The command is <code>logicpacks</code>; on a Mac <code>lp</code> is the printer.</p></li>
+    <li><h3>Claim your handle</h3><pre data-copy>logicpacks login --handle you</pre><p>Your page is logicpacks.io/@you. This machine's key signs you in; there is no password.</p></li>
+    <li><h3>Push a pack, private</h3><pre data-copy>logicpacks push ./my-pack</pre><p>Only you can see it. <code>logicpacks pack new my-pack</code> makes a skeleton; <code>logicpacks pack lint</code> and <code>logicpacks scan</code> check it and look for secrets before anything leaves your machine.</p></li>
+    <li><h3>Share it by link</h3><pre data-copy>logicpacks link create my-space/my-pack</pre><p>Anyone with the link can open it. It is not listed anywhere.</p></li>
+    <li><h3>Ask for a listing</h3><pre data-copy>logicpacks push ./my-pack --public</pre><p>LogicPacks reviews it before it shows in <a href="/spaces">Spaces</a> and search. If it is not approved you see why. A new version of a listed pack is reviewed again.</p></li>
+  </ol>
+  <div class="later"><h3>Arrange your page <span class="addr">logicpacks 1.0.25</span></h3>
+  <pre data-copy>logicpacks space pin my-pack
+logicpacks space category add "Payments"
+logicpacks space assign my-pack "Payments"
+logicpacks space label add my-pack invoices stripe
+logicpacks space seo --title "What I build" --description "One or two sentences."</pre>
+  <p>Up to 12 pins, your own categories in your order, a layout per category, labels people can filter by, a picture, and what search engines show. Or put <code>category:</code> and <code>labels:</code> in pack.yaml; they apply when you push. The same controls are on your page when you are signed in.</p></div>
+</section>
+<section class="crs st">
+  <div class="crs-h"><h2>Or let your agent do it</h2><button class="go" type="button" id="copyPrompt"><svg><use href="#i-copy"/></svg><span>Copy the prompt</span></button></div>
+  <p class="d-sub">Paste this into Claude Code, Codex, Cursor or OpenCode, with the folder of your work in place of &lt;FOLDER&gt;. It never asks for a secret, pushes private first and lists only what you confirm.</p>
+  <pre class="prompt" id="prompt">Set up my LogicPacks space and put my work in it.
+
+Rules for you:
+- Never ask me to paste a password, API key, token or any other secret into this chat. If a step needs one, stop and tell me the command to run myself.
+- Push everything private first. Ask for a public listing only for the packs I name, after I confirm.
+- Use the command `logicpacks`, never `lp` (on a Mac `lp` is the printer).
+
+1. Run `logicpacks --version`. If it is missing, install it: `pipx install logicpacks` (or `curl -fsSL https://logicpacks.io/lp.sh | sh`). It must be 1.0.24 or newer: `logicpacks self-update` (or `pipx upgrade logicpacks`).
+2. Ask me which handle I want, then run `logicpacks login --handle &lt;handle&gt;`. This registers this machine&#x27;s key. There is no password to type.
+3. Read https://logicpacks.io/setup.md and https://logicpacks.io/pack-format.md before you make any pack.
+4. Look through &lt;FOLDER&gt; and list the projects that another person&#x27;s agent could reuse. Show me the list and wait for my answer.
+5. For each project I pick: make a pack folder (`logicpacks pack new &lt;name&gt;` makes the skeleton), fill in pack.yaml (name, version, summary, category, checks) and the spec, then run `logicpacks pack lint &lt;folder&gt;` until it passes and `logicpacks scan &lt;folder&gt;`. If scan finds a secret, stop and tell me where; do not push that pack.
+6. Push each pack private: `logicpacks push &lt;folder&gt;`. Only I can see it. Show me what you pushed, one line each.
+7. Ask me which packs to share with someone. For those, make a link: `logicpacks link create &lt;space&gt;/&lt;pack&gt;` and give me the link. Anyone with it can open the pack; it is not listed anywhere.
+8. Ask me which packs to list publicly. For exactly those, run `logicpacks push &lt;folder&gt; --public`. Tell me they are reviewed by LogicPacks before they appear in https://logicpacks.io/spaces, and that a rejection comes with a reason.
+9. Only if `logicpacks --version` says 1.0.25 or newer: pin my favourites (`logicpacks space pin &lt;pack&gt;`, 12 at most), make categories (`logicpacks space category add &quot;&lt;title&gt;&quot;`), put packs in them (`logicpacks space assign &lt;pack&gt; &quot;&lt;title&gt;&quot;`), add labels (`logicpacks space label add &lt;pack&gt; &lt;word&gt; ...`) and set the search text (`logicpacks space seo --title &quot;...&quot; --description &quot;...&quot;`). You can also write `category: &lt;category-id&gt;` and `labels: [..]` in pack.yaml; they are applied when you push. On 1.0.24 skip this step.
+10. Finish with my page address https://logicpacks.io/@&lt;handle&gt;, which packs are private, which have a link, and which are waiting for review.</pre>
+</section>
+<footer class="foot"><a href="/">logicpacks.io</a><a href="/spaces">Spaces</a><a href="/setup.md">setup.md</a><a href="/pack-format.md">Pack format</a></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const toast = (t) => { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1800); };
+  const copy = async (t, said) => { try { await navigator.clipboard.writeText(t); toast(said); } catch { toast('Select the text and copy it.'); } };
+  document.getElementById('copyPrompt').addEventListener('click', () => copy(document.getElementById('prompt').textContent, 'Prompt copied. Paste it to your agent.'));
+  for (const p of document.querySelectorAll('pre[data-copy]')) { p.tabIndex = 0; p.title = 'Click to copy'; p.addEventListener('click', () => copy(p.textContent, 'Copied.')); }
+})();
+</script>
+</body>
+</html>

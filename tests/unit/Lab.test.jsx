@@ -290,9 +290,9 @@ describe('/how-it-works ecosystem and flywheel', () => {
   });
 });
 
-describe('/spaces', () => {
+describe('/spaces/all (was /spaces; /spaces is the creators directory)', () => {
   it('lists approved spaces by category with their clone command, and filters; never lists planned ones', () => {
-    renderAt('/spaces');
+    renderAt('/spaces/all');
     expect(screen.getByRole('heading', { level: 1, name: /Your team.s packs, keys and people in one place\./ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Spaces any agent can use.' })).toBeInTheDocument();
     expect(screen.getAllByTestId('space-prompt')).toHaveLength(3);
