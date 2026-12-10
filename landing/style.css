@@ -885,3 +885,6 @@ body.fly .hero-say { display: none; }
 body.push-in .nav { opacity: 0; pointer-events: none; transition: opacity .25s; }
 @media (max-width: 760px) { .wall.push .wall-in { padding-top: 9vh; padding-bottom: 3vh; gap: 0; } .wall.push .cut { font-size: min(40vw, 30vh); padding: 0 0 .08em; } .wall.push .wall-copy .h2 { margin-bottom: 18px; } .wall.push .proof-slot { margin-top: 20px; max-width: min(100%, calc(30vh * 16 / 9)); } .wall.push .wall .row { gap: 14px; } }
 @media (max-height: 560px) { .wall.push { height: auto; } .wall.push .wall-st { position: static; height: auto; } }
+
+/* search rows for the tools built in to every machine */
+#findList li.tool .t.tg { display: grid; place-items: center; background: #07120d; color: #86efac; font: 600 13px/1 var(--mono); letter-spacing: -.02em; }

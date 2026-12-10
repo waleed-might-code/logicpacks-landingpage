@@ -330,5 +330,107 @@
   "verified_at": "2026-12-10T14:38Z",
   "launch": null,
   "url": null
+ },
+ {
+  "key": "70mm",
+  "name": "70mm Studio",
+  "alt_to": [
+   "Higgsfield"
+  ],
+  "outcome": "Make video ads from one line",
+  "category": "agentic",
+  "logo": "assets/logos/70mm.svg",
+  "image": "assets/apps/70mm.png",
+  "image_m": "assets/apps-m/70mm.png",
+  "ram_mb": 95,
+  "cold_start_s": 18.1,
+  "status": "verified",
+  "verified_at": "2026-12-10T15:17Z",
+  "launch": null,
+  "url": null,
+  "size": "small",
+  "ai": "real gateway: storyboard (deepseek-flash), one still (nanobanana-lite), one 4 s clip (seedance-2.0-mini)",
+  "starter_task": "One line in, a 3-shot storyboard out, then a still and a clip for shot 1"
+ },
+ {
+  "key": "anythingllm",
+  "name": "AnythingLLM",
+  "alt_to": [
+   "ChatGPT"
+  ],
+  "outcome": "Ask your own documents",
+  "category": "agentic",
+  "logo": "assets/logos/anythingllm.png",
+  "image": "assets/apps/anythingllm.png",
+  "image_m": "assets/apps-m/anythingllm.png",
+  "ram_mb": 306,
+  "cold_start_s": 35.5,
+  "status": "verified",
+  "verified_at": "2026-12-10T15:17Z",
+  "launch": null,
+  "url": null,
+  "size": "small",
+  "ai": "real gateway: deepseek-flash; embeddings local in the app",
+  "starter_task": "Ask the seeded staff handbook a question and get the answer with its source"
+ },
+ {
+  "key": "open-webui",
+  "name": "Open WebUI",
+  "alt_to": [
+   "ChatGPT"
+  ],
+  "outcome": "Your own private ChatGPT",
+  "category": "agentic",
+  "logo": "assets/logos/open-webui.png",
+  "image": "assets/apps/open-webui.png",
+  "image_m": "assets/apps-m/open-webui.png",
+  "ram_mb": 1572,
+  "cold_start_s": 233.2,
+  "status": "verified",
+  "verified_at": "2026-12-10T15:17Z",
+  "launch": null,
+  "url": null,
+  "size": "large",
+  "ai": "real gateway: deepseek-flash",
+  "starter_task": "First chat: a week plan as a table"
+ },
+ {
+  "key": "perplexica",
+  "name": "Perplexica",
+  "alt_to": [
+   "Perplexity"
+  ],
+  "outcome": "Get researched answers with sources",
+  "category": "agentic",
+  "logo": "assets/logos/perplexica.png",
+  "image": "assets/apps/perplexica.png",
+  "image_m": "assets/apps-m/perplexica.png",
+  "ram_mb": 670,
+  "cold_start_s": 43.4,
+  "status": "verified",
+  "verified_at": "2026-12-10T15:17Z",
+  "launch": null,
+  "url": null,
+  "size": "large",
+  "ai": "real gateway: deepseek-flash; search through its own SearXNG; embeddings local",
+  "starter_task": "A research question answered from the live web with numbered sources"
+ },
+ {
+  "key": "mautic",
+  "name": "Mautic",
+  "alt_to": [
+   "HubSpot Marketing Hub"
+  ],
+  "outcome": "Marketing automation and email campaigns",
+  "category": "Marketing",
+  "logo": "assets/logos/mautic.svg",
+  "image": "assets/apps/mautic.png",
+  "image_m": "assets/apps-m/mautic.png",
+  "ram_mb": 509,
+  "cold_start_s": 39.2,
+  "status": "verified",
+  "verified_at": "2026-12-10T15:18Z",
+  "launch": null,
+  "url": null
  }
 ]

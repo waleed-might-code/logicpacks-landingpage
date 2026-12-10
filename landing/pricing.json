@@ -8,12 +8,12 @@
   "EUR-only prices (n8n Cloud, Kimai Cloud, wallabag.it, Zammad) are recorded in native currency and not converted or counted."
  ],
  "counts": {
-  "apps": 58,
-  "verified_status": 13,
-  "pending": 30,
-  "proposed": 15,
-  "price_entries_verified": 88,
-  "price_entries_unverified": 25
+  "apps": 61,
+  "verified_status": 18,
+  "pending": 29,
+  "proposed": 14,
+  "price_entries_verified": 93,
+  "price_entries_unverified": 24
  },
  "apps": [
   {
@@ -1398,20 +1398,8 @@
   {
    "key": "mautic",
    "name": "Mautic",
-   "status": "proposed",
-   "proposed": true,
+   "status": "verified",
    "paid": [
-    {
-     "product": "HubSpot Marketing Hub",
-     "plan": "Starter",
-     "seats": 5,
-     "usd_per_month": null,
-     "usd_per_year": null,
-     "billing": "annual",
-     "source": "https://www.hubspot.com/pricing/marketing/starter",
-     "verified": false,
-     "note": "Page shows $7/seat/mo (annual) and $20/seat/mo; the $7 looks promotional or regional, so not counted. At $20 x 5 seats it is $1,200/yr."
-    },
     {
      "product": "HubSpot Marketing Hub",
      "plan": "Professional (automation tier)",
@@ -1424,6 +1412,17 @@
      "note": "$800/mo billed annually, $890 billed monthly. This is the tier with marketing automation, which is what Mautic does. Listed for reference; NOT used for the headline or totals because it is not the lowest paid plan.",
      "comparable": false,
      "usd_per_month_billed_monthly": 890
+    },
+    {
+     "product": "HubSpot Marketing Hub",
+     "plan": "Starter",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.hubspot.com/pricing/marketing/starter",
+     "verified": false,
+     "note": "Page shows $7/seat/mo (annual) and $20/seat/mo; the $7 looks promotional or regional, so not counted. At $20 x 5 seats it is $1,200/yr."
     }
    ],
    "managed": null,
@@ -1896,6 +1895,83 @@
    "headline_usd_per_year": 1200,
    "headline_from": "paid",
    "headline_product": "Airtable"
+  },
+  {
+   "key": "70mm",
+   "name": "70mm Studio",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Higgsfield",
+     "plan": "Starter (270 credits/mo)",
+     "seats": 1,
+     "usd_per_month": 19,
+     "usd_per_year": 228,
+     "billing": "annual",
+     "source": "https://higgsfield.ai/pricing.md",
+     "verified": true,
+     "note": "'Starter | 270 | $19/mo | $19/mo, billed $228 yearly'; Plus (1,200 credits) is $45/mo billed annually ($540 a year) or $59 monthly. Read on the vendor's own markdown pricing page ('as offered to customers in the United States'; prices exclude VAT); the main /pricing page renders prices by script. 70mm Studio itself has no subscription: each still and clip is charged to the user's LogicPacks credits at the price shown on the button."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 228,
+   "headline_from": "paid",
+   "headline_product": "Higgsfield",
+   "added_by": "agentic-apps hand-off 2026-12-10"
+  },
+  {
+   "key": "anythingllm",
+   "name": "AnythingLLM",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "ChatGPT",
+     "plan": "Plus",
+     "seats": 1,
+     "usd_per_month": 20,
+     "usd_per_year": 240,
+     "billing": "monthly",
+     "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+     "verified": true,
+     "note": "'Price: $20/month (billed monthly)'; no annual billing offered. OpenAI's own help centre. One person."
+    }
+   ],
+   "managed": {
+    "provider": "AnythingLLM Cloud",
+    "plan": "Basic",
+    "usd_per_month": 50,
+    "usd_per_year": 600,
+    "source": "https://anythingllm.com/cloud",
+    "verified": true,
+    "note": "'$50 /monthly', private instance; Pro is $99/mo. Bring your own LLM key. Yearly price not shown, so monthly x 12."
+   },
+   "headline_usd_per_year": 600,
+   "headline_from": "managed",
+   "headline_product": "AnythingLLM Cloud",
+   "added_by": "agentic-apps hand-off 2026-12-10"
+  },
+  {
+   "key": "perplexica",
+   "name": "Perplexica",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Perplexity",
+     "plan": "Pro",
+     "seats": 1,
+     "usd_per_month": 20,
+     "usd_per_year": 240,
+     "billing": "monthly",
+     "source": "https://www.perplexity.ai/hub/blog/ai-costs",
+     "verified": true,
+     "note": "'Perplexity $0 Pro: $20 a month Max: $200 a month ... Prices in USD as of October 2026', from Perplexity's own article; the /pro page shows no price in its text. Annual price not found, so monthly x 12."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 240,
+   "headline_from": "paid",
+   "headline_product": "Perplexity",
+   "added_by": "agentic-apps hand-off 2026-12-10"
   }
  ],
  "totals": {

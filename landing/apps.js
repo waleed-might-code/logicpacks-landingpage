@@ -138,9 +138,18 @@
   let IDX = Object.keys(META).map(k => ({ key: k, name: DB[k].name, alt_to: META[k][0], outcome: META[k][1], category: META[k][2] }));
   IDX.forEach(e => { const a = DB[e.key]; e.alt_to = a ? (a.alts || []).slice() : []; });
   { const seen = new Set(CAT.map(e => e.key)); IDX = CAT.concat(IDX.filter(e => !seen.has(e.key)), EXTRA.filter(k => !seen.has(k)).map(k => ({ key: k, name: DB[k].name, alt_to: [], outcome: '', category: '' }))); }
+  // built in to every machine: not catalog apps, tools. Each row starts (or wakes) a machine and opens straight into the tool (the launcher's ?run= route).
+  // The products people know them by are matched, and named only when they are what was typed; no price, no "free version of".
+  const TOOLS = [
+    { key: 'tool:opencode', name: 'OpenCode', outcome: 'AI coding agent', glyph: '>_', run: 'opencode', alt_to: ['Cursor', 'Claude Code', 'GitHub Copilot', 'Copilot', 'Windsurf', 'Codex'], kw: 'coding agent ai code ai coding assistant agentic pair programmer llm' },
+    { key: 'tool:vscode', name: 'VS Code in the browser', outcome: 'Code editor', glyph: '{ }', run: 'vscode', alt_to: ['GitHub Codespaces', 'Codespaces', 'Gitpod'], kw: 'ide editor code editor vscode visual studio code dev environment' },
+    { key: 'tool:jupyter', name: 'Jupyter', outcome: 'Notebooks', glyph: '[ ]', run: 'jupyter', alt_to: ['Google Colab', 'Colab', 'Deepnote'], kw: 'notebook notebooks data science python jupyterlab ipynb' },
+    { key: 'tool:terminal', name: 'Terminal and SSH', outcome: 'A shell on your machine', glyph: '$', run: 'terminal', alt_to: [], kw: 'terminal ssh shell bash command line console linux' },
+  ].map(t => Object.assign(t, { tool: true, category: 'Built in', url: 'https://machines.techrealm.online/?run=' + t.run }));
+  IDX = IDX.concat(TOOLS);
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
-  function score(e, q) { const hay = [[e.alt_to.join(' '), 4], [e.name, 3], [e.category, 2], [e.outcome, 2], [e.key, 1]]; let tot = 0;
-    for (const t of q.split(/\s+/).filter(Boolean)) { let best = 0; for (const [txt, w] of hay) { const low = txt.toLowerCase(); if (low.includes(t)) { best = Math.max(best, w * (low.startsWith(t) ? 3 : 2)); continue; }
+  function score(e, q) { const hay = [[e.alt_to.join(' '), 4], [e.name, 3], [e.category, 2], [e.outcome, 2], [e.kw || '', 2], [e.key.replace('tool:', ''), 1]]; let tot = 0;
+    for (const t of q.split(/\s+/).filter(Boolean)) { let best = 0; for (const [txt, w] of hay) { const low = txt.toLowerCase(); if (low.includes(t)) { best = Math.max(best, w * (low.startsWith(t) ? 4 : 3)); continue; }   /* an exact hit always outranks a near miss */
         if (t.length > 2) for (const wd of low.split(/[^a-z0-9]+/)) if (wd && lev(t, wd.slice(0, Math.max(t.length, wd.length > t.length + 1 ? t.length : wd.length))) <= (t.length > 5 ? 2 : 1)) best = Math.max(best, w); }
       if (!best) return 0; tot += best; } return tot; }
   const fdChips = $('#findChips'); const ic = (k, l) => window.LPicon ? window.LPicon(k, l) : '';
@@ -154,10 +163,14 @@
         for (const t of list) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sgc ' + cls; b.innerHTML = cls ? '' : ic(t, t); const l = document.createElement('span'); l.textContent = t; b.appendChild(l); if (!cls && usdOf(t)) { const p = document.createElement('s'); p.textContent = money(usdOf(t)); b.appendChild(p); } b.addEventListener('click', () => { fdIn.value = t; fdSel = 0; paintFind(); fdIn.focus({ preventScroll: true }); }); g.appendChild(b); }
         fdChips.appendChild(g); }
       return; }
-    if (!res.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Not in the catalog yet'; const a = document.createElement('a'); a.href = 'mailto:hello@logicpacks.io?subject=' + encodeURIComponent('Pack request: ' + fdIn.value.trim()); a.textContent = 'Request it'; li.appendChild(a); fdList.appendChild(li); return; }
+    if (!res.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Not in the catalog yet'; const a = document.createElement('a'); a.href = 'mailto:hello@logicpacks.io?subject=' + encodeURIComponent('Pack request: ' + fdIn.value.trim()) + '&body=' + encodeURIComponent('I would like to run this on LogicPacks: ' + fdIn.value.trim() + '\n\nWhat I use it for: '); a.textContent = 'Request it'; li.appendChild(a); fdList.appendChild(li); return; }
     res.forEach((e, i) => { const a = DB[e.key] || {}, li = document.createElement('li'); if (i === fdSel) li.className = 'on';
+      if (e.tool) { li.classList.add('tool'); const t = document.createElement('div'); t.className = 't tg'; t.textContent = e.glyph; const s = document.createElement('span'); s.innerHTML = '<b></b><small></small>'; s.firstChild.textContent = e.name;
+        const GEN = ['code', 'github', 'google'], qw = q.split(/\s+/).filter(w => w.length > 2), hit = e.alt_to.find(n => n.toLowerCase().startsWith(q)) || e.alt_to.find(n => n.toLowerCase().split(/[^a-z0-9]+/).some(x => !GEN.includes(x) && qw.some(w => x.startsWith(w) || (x.length >= 5 && lev(w, x) <= 1))));   /* the product is named only when it is what was typed */
+        s.lastChild.textContent = ['Built in to every machine', e.outcome, hit ? 'in place of ' + hit : ''].filter(Boolean).join(' · '); li.append(t, s);
+        li.addEventListener('click', () => pick(e.key, li)); li.addEventListener('pointermove', () => { if (fdSel !== i) { fdSel = i; [...fdList.children].forEach((c, j) => c.classList.toggle('on', j === i)); } }); fdList.appendChild(li); return; }
       let t; const src = a.img && !a.noimg ? a.img : ''; if (src) { t = new Image(); t.loading = 'lazy'; t.src = src; t.alt = ''; t.onerror = () => { const d = document.createElement('div'); d.className = 't'; t.replaceWith(d); }; } else { t = document.createElement('div'); t.className = 't'; }
-      const s = document.createElement('span'); s.innerHTML = '<b>' + (e.logo ? '' : ic(e.key, e.name)) + '</b><small></small>'; if (e.logo) { const lg = new Image(); lg.src = e.logo; lg.alt = ''; lg.className = 'bi'; s.firstChild.appendChild(lg); } s.firstChild.append(e.name);
+      const s = document.createElement('span'); s.innerHTML = '<b>' + mark(e.key) + '</b><small></small>'; s.firstChild.append(e.name);   /* a real mark or none, never a letter in a ring */
       s.lastChild.textContent = [e.alt_to.length ? 'replaces ' + e.alt_to.slice(0, 3).join(', ') : '', e.outcome].filter(Boolean).join(' · '); li.append(t, s); { const u = Math.max(0, ...e.alt_to.map(usdOf), usdOf(a.alt)); if (u) { const p = document.createElement('s'); p.className = 'pr'; p.textContent = money(u); li.appendChild(p); } }
       li.addEventListener('click', () => pick(e.key, li)); li.addEventListener('pointermove', () => { if (fdSel !== i) { fdSel = i; [...fdList.children].forEach((c, j) => c.classList.toggle('on', j === i)); } });
       fdList.appendChild(li); });
@@ -165,7 +178,8 @@
   const HINTS = ['Hostinger', 'Zapier', 'Notion', 'Slack', 'Airtable', 'Shopify', 'Mailchimp', 'Google Analytics']; let hintI = 0;
   setInterval(() => { if (fdOn && !fdIn.value) { hintI = (hintI + 1) % HINTS.length; fdIn.placeholder = HINTS[hintI]; } }, 1500);
   // a search result: in the flight it opens the app; on the page the pack solves itself and lands on it
-  function pick(k, li) { if (window.LPfly?.on || !window.LPapps || !ORDER.includes(k)) openApp(k, li?.getBoundingClientRect()); else { closeFind(); window.LPapps.solve(k); } }
+  function pick(k, li) { const tl = TOOLS.find(t => t.key === k); if (tl) { if (window.LPfull && window.LPfull()) { closeFind(); return; } location.assign(tl.url); return; }
+    if (window.LPfly?.on || !window.LPapps || !ORDER.includes(k)) openApp(k, li?.getBoundingClientRect()); else { closeFind(); window.LPapps.solve(k); } }
   function openFind() { if (!fd || fdOn || pnOn) return; fdOn = true; fd.classList.add('on'); fd.setAttribute('aria-hidden', 'false'); fdIn.value = ''; fdSel = 0; paintFind(); fdIn.focus({ preventScroll: true }); }
   function closeFind() { if (!fdOn) return; fdOn = false; fd.classList.remove('on'); fd.setAttribute('aria-hidden', 'true'); fdIn.blur(); }
   window.LPfind = { get open() { return fdOn; }, show: openFind, close: closeFind };

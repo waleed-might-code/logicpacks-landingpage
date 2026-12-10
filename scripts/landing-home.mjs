@@ -53,13 +53,15 @@ if (big.length) { console.error(`landing-home: over the 25 MB file limit: ${big.
 writeFileSync(join(DIST, 'home-classic.html'), readFileSync(join(DIST, 'index.html'), 'utf8').replace('<head>', '<head><meta name="robots" content="noindex">'));
 for (const f of files) if (f !== 'index.html') cpSync(join(SRC, f), join(DIST, f), { recursive: true });
 
-// Cache stamp: one value from the content of every landing text file (code and data), so any sync changes it and nobody
+// Cache stamp: one value from the content of every landing file (code, data, pictures, clips), so any sync changes it and nobody
 // has to bump ?v= by hand. It goes on the page's own script and style links and on the modules they import (not vendor/).
 const TEXT = /\.(html|js|css|json)$/;
 const stampOf = createHash('sha256');
-for (const f of [...files].sort()) if (TEXT.test(f) && !f.startsWith('vendor/')) stampOf.update(f).update(readFileSync(join(SRC, f)));
+for (const f of [...files].sort()) if (!f.startsWith('vendor/')) stampOf.update(f).update(readFileSync(join(SRC, f)));   // every file: a replaced picture or clip changes it too
 const V = stampOf.digest('hex').slice(0, 10);
-const stampHtml = (t) => t.replace(/\b((?:src|href)=")(?!https?:|\/\/|#|mailto:|data:)([^"?#]+\.(?:js|css))(?:\?v=[^"#]*)?(")/g, `$1$2?v=${V}$3`);
+// ...and on the demo clip's addresses (data-mp4, data-webm, data-poster), so a replaced recording is never served from a browser's old copy
+const stampMedia = (t) => t.replace(/\b(data-(?:mp4|webm|poster)=")([^"?#]+)(?:\?v=[^"#]*)?(")/g, `$1$2?v=${V}$3`);
+const stampHtml = (t) => stampMedia(t).replace(/\b((?:src|href)=")(?!https?:|\/\/|#|mailto:|data:)([^"?#]+\.(?:js|css))(?:\?v=[^"#]*)?(")/g, `$1$2?v=${V}$3`);
 const stampJs = (t) => t.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.\/(?!vendor\/)[^'"?]+\.js)(?:\?v=[^'"]*)?\2/g, `$1$2$3?v=${V}$2`);
 for (const f of files) {
   if (f.endsWith('.js') && !f.startsWith('vendor/')) writeFileSync(join(DIST, f), stampJs(readFileSync(join(SRC, f), 'utf8')));
