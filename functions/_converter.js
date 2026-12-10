@@ -15,6 +15,8 @@ export const RESERVED = new Set([
   'pack', 'product',
   // /m/... redirects to the machines launcher (public/_redirects: /m/embed, /m/embed.js, /m/verify, /m/abuse)
   'm',
+  // /ssh and /ssh.ps1 redirect to the one-line connect scripts (ssh.logicpacks.io)
+  'ssh',
   // kept free for later
   'login', 'signup', 'account', 'settings', 'admin', 'dashboard', 'search', 'explore', 'p', 'u', 'h', 'mock', 'convert',
   'github', 'github.com', 'gitlab.com', 'blog', 'help', 'support', 'contact', 'team', 'jobs', 'press', 'legal', 'static',

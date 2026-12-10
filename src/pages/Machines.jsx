@@ -37,7 +37,14 @@ export default function Machines({ termsOnly = false }) {
         {!termsOnly && (
           <>
             <p className="mt-6 max-w-[44rem] text-[17px] leading-relaxed text-muted">{M.lead}</p>
-            <div className="mt-8 max-w-[44rem]" data-testid="machines-one-liner"><Cmd text={M.start[0][0]} /></div>
+            <div className="mt-8 max-w-[44rem] space-y-2" data-testid="machines-one-liner">
+              {M.connect.map((w) => (
+                <div key={w.cmd || w.href} className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[9.5rem_1fr]">
+                  <span className="text-[13px] leading-tight text-muted">{w.label} <span className="text-faint">· {w.note}</span></span>
+                  {w.cmd ? <Cmd text={w.cmd} /> : <a href={w.href} className="text-[15px] text-ink underline">Open in browser</a>}
+                </div>
+              ))}
+            </div>
             <SshGuide className="mt-3 max-w-[44rem]" />
             <p data-testid="machines-notice" className="mt-6 max-w-[44rem] border-l border-line pl-4 text-[15px] leading-relaxed text-muted">
               <WithHostInfo text={M.notice} /> Snapshot often.
