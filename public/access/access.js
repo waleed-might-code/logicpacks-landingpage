@@ -130,7 +130,7 @@
   function ask(type, name) {
     const d = el('dialog');
     const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
-    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'llm' || type === 'video' ? 'USD, e.g. 5' : 'Amount (optional)', style: 'width:100%' });
+    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'llm' || type === 'video' ? 'USD, e.g. 5' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
     const err = el('p', { class: 'err' });
     d.append(el('form', { class: 'form', method: 'dialog', onsubmit: async (e) => {
       e.preventDefault();
@@ -155,7 +155,8 @@
         el('button', { type: 'button', text: 'Copy link', onclick: (e) => { navigator.clipboard.writeText(share); e.target.textContent = 'Copied'; } }),
         el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
         el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
-      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null);
+      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null,
+      p.tier !== 'guest' && p.mail ? el('p', { class: 'a-k', text: 'Check spam if our email doesn\'t arrive.' }) : null);
     const sheet = el('section', { class: 'sheet' });
     if (p.state !== 'active') {
       const unb = (p.requests || []).find((r) => r.type === 'unblock' && r.status === 'pending');
@@ -186,6 +187,27 @@
         ['llm', 'video'].map((t) => ((c[t] || {}).pending || []).length ? el('span', { class: 'tag wait', text: (t === 'llm' ? 'LLM' : 'Video') + ' request waiting' })
           : el('button', { class: 'btn', type: 'button', text: t === 'llm' ? 'Ask for LLM credits' : 'Ask for video credits', onclick: () => ask(t, t === 'llm' ? 'LLM credits' : 'video credits') })))));
     const gpu = c.gpu || {};
+    const em = c.email || {};
+    if (em.state && em.state !== 'off') {
+      const box = el('div');
+      const make = async (rotate) => {
+        try {
+          const r = await call('/v1/web/access/email', { token: S.me.token, rotate: !!rotate });
+          box.textContent = '';
+          if (r.api_key) box.append(el('p', { text: r.note }), el('p', { class: 'code-out', style: 'font-family:var(--mono);word-break:break-all', text: r.api_key }));
+          else box.append(el('p', { text: r.note || '' }));
+          if (!rotate && r.api_key) { const prof = await call('/v1/web/access/me', { token: S.me.token }); S.prof = prof; }
+        } catch (x) { box.textContent = x.message || 'Could not reach the mail service.'; }
+      };
+      const act = em.account
+        ? el('div', {}, el('a', { class: 'btn', href: 'https://mail.logicpacks.io/dashboard', target: '_blank', rel: 'noopener', text: 'Open dashboard' }), ' ', el('button', { class: 'btn', type: 'button', text: 'New API key', onclick: () => make(true) }))
+        : em.state === 'ready' ? el('button', { class: 'btn solid', type: 'button', text: 'Make my email account', onclick: () => make(false) }) : null;
+      cards.append(el('div', { class: 'acard' }, el('h2', { text: 'LogicPacks Email' }),
+        el('p', { class: 'v' }, em.account ? num(em.granted) : '–', el('small', { text: 'recipients a day' })),
+        el('p', { text: em.state === 'needs access' ? 'Comes with full access: send from your apps with an API key, add your own domain.' : em.account ? 'Send from your apps. Add your own domain on the dashboard.' : 'Send from your apps with an API key. Starts at 50 recipients a day.' }),
+        act, box,
+        em.account ? el('div', { class: 'act' }, (em.pending || []).length ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for a higher limit', onclick: () => ask('email', 'email limit') })) : null));
+    }
     cards.append(credit('GPU credits', 'gpu', gpu, el('p', { text: gpu.price ? gpu.price : 'For packs that need a GPU (splats, 3D, video models). Ask and we set it up.' })));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
       el('p', { class: 'v', text: '.cyou or .shop' }),
