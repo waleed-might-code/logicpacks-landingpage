@@ -183,24 +183,23 @@
     remeasure = () => { measure(); paint(); };
     measure(); paint(); addEventListener('resize', () => { measure(); paint(); }); addEventListener('load', () => { measure(); paint(); }); document.fonts && document.fonts.ready.then(() => { measure(); paint(); });
   })();
-  // announcement bar: the grant in one line; when the public status says compute is full it becomes the out-of-compute notice and every Start / Open leads to it
+  // announcement bar: the grant in one line. A full pool changes nothing here (Waleed 12-10: the launcher queues people by tier, the landing never says "out of compute"
+  // and never blocks Start / Open); only an unreachable launcher (state offline) swaps in the quiet restart line.
   (() => { const bar = $('#bar'), root = document.documentElement, nav = $('#nav'); if (!bar) return;
     const navTop = () => { const h = root.classList.contains('no-bar') ? 0 : bar.offsetHeight; nav && nav.style.setProperty('--nav-top', Math.max(0, h - scrollY) + 'px'); };
     addEventListener('scroll', navTop, { passive: true }); addEventListener('resize', navTop); navTop();
     const amt = () => { const a = $('#barAmt'), g = $('#grantNum'); if (a && g && g.textContent.trim()) a.textContent = g.textContent.trim(); }; amt(); addEventListener('lp-cur', amt); addEventListener('load', amt);
     $('#barX').addEventListener('click', e => { e.preventDefault(); try { localStorage.setItem('lp-bar-x', '1'); } catch (er) {} root.classList.add('no-bar'); navTop(); });
-    const full = () => { if (root.classList.contains('cap-full')) return; root.classList.add('cap-full'); root.classList.remove('no-bar'); if (root.classList.contains('bar-note')) return; $('#barT').textContent = "We're out of compute right now. Check back soon."; bar.setAttribute('role', 'status'); navTop(); };
-    window.LPfull = () => { if (!root.classList.contains('cap-full')) return false; scrollTo({ top: 0, behavior: 'smooth' }); bar.classList.remove('ping'); void bar.offsetWidth; bar.classList.add('ping'); return true; };
-    addEventListener('click', e => { if (!root.classList.contains('cap-full')) return; if (e.target.closest && e.target.closest('a.go, .av-name, .gt-b, #apppOpen, #apppMachine')) { e.preventDefault(); e.stopPropagation(); window.LPfull(); } }, true);
+    window.LPfull = () => false;   // kept for callers: capacity never blocks a start
     // back from a free session that ran out (the launcher sends people to ?session=ended): say so once, in the bar, and clean the address
     const qs = new URLSearchParams(location.search);
     if (qs.get('session') === 'ended') { const old = $('#barT').innerHTML, a = $('#barA'), href = a.getAttribute('href'); root.classList.add('bar-note'); root.classList.remove('no-bar'); $('#barT').textContent = 'Your session ended. Your files are kept. Start again when you like.'; a.removeAttribute('href'); bar.setAttribute('role', 'status'); navTop();
       qs.delete('session'); try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (er) {}
       $('#barX').addEventListener('click', e => { if (!root.classList.contains('bar-note')) return; e.stopImmediatePropagation(); e.preventDefault(); root.classList.remove('bar-note'); let gone = false; try { gone = localStorage.getItem('lp-bar-x') === '1'; } catch (er) {}   // closing the note brings back whatever the bar was before
-        if (root.classList.contains('cap-full')) { $('#barT').textContent = "We're out of compute right now. Check back soon."; navTop(); return; } if (root.classList.contains('cap-off')) { $('#barT').textContent = 'Machines are restarting. Back in a minute.'; navTop(); return; } $('#barT').innerHTML = old; a.setAttribute('href', href); amt(); root.classList.toggle('no-bar', gone); navTop(); }, true); }
-    // capacity: capacity.free.state is 'ok' | 'full' in the public demo status. ?cap=full tests it.
-    const off = () => { if (root.classList.contains('cap-full') || root.classList.contains('cap-off')) return; root.classList.add('cap-off'); root.classList.remove('no-bar'); if (root.classList.contains('bar-note')) return; $('#barT').textContent = 'Machines are restarting. Back in a minute.'; $('#barA').removeAttribute('href'); bar.setAttribute('role', 'status'); navTop(); };
-    const q = qs.get('cap'); if (q === 'full') return full(); if (q === 'offline') return off(); if (q) return;
-    fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && c.state === 'full') full(); else if (c && c.state === 'offline') off(); }).catch(() => {});   // anything else, or no answer: the bar stays as it is
+        if (root.classList.contains('cap-off')) { $('#barT').textContent = 'Machines are restarting. Back in a minute.'; navTop(); return; } $('#barT').innerHTML = old; a.setAttribute('href', href); amt(); root.classList.toggle('no-bar', gone); navTop(); }, true); }
+    // capacity: only capacity.free.state 'offline' shows anything (?cap=offline tests it); 'full' / 'busy' / 'ok' leave the funding bar as it is.
+    const off = () => { if (root.classList.contains('cap-off')) return; root.classList.add('cap-off'); root.classList.remove('no-bar'); if (root.classList.contains('bar-note')) return; $('#barT').textContent = 'Machines are restarting. Back in a minute.'; $('#barA').removeAttribute('href'); bar.setAttribute('role', 'status'); navTop(); };
+    const q = qs.get('cap'); if (q === 'offline') return off(); if (q) return;
+    fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && (c.state === 'offline' || c.offline === true)) off(); }).catch(() => {});   // anything else, or no answer: the bar stays as it is
   })();
 })();

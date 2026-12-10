@@ -79,7 +79,7 @@
   const gated = k => (USED[k] || 0) >= DEMO_S;
   let valueUsd = 0;
   function gateBox(a) { const d = document.createElement('div'); d.className = 'gt'; const b = document.createElement('a'); b.className = 'gt-b'; if (a.launch) { b.href = a.launch; b.textContent = 'Sign in to run it free'; d.appendChild(b); } else { const n = document.createElement('b'); n.className = 'gt-n'; n.textContent = NOTYET; d.appendChild(n); }
-    const bits = [], nApps = new Set(Object.values(DB).map(x => x.launch).filter(Boolean)).size; if (a.launch && nApps) bits.push(nApps + (nApps === 1 ? ' app' : ' apps')); if (a.launch && valueUsd > 0) bits.push((window.LPcur ? window.LPcur.yr(valueUsd) : '$' + Math.floor(valueUsd).toLocaleString('en')) + ' a year of software');
+    const bits = [], nApps = new Set(Object.values(DB).map(x => x.launch).filter(Boolean)).size; if (a.launch && nApps) bits.push(nApps + (nApps === 1 ? ' app' : ' apps') + ' you can run free');   /* no yearly total here: Waleed had the "a year of software" band removed */
     if (bits.length) { const sm = document.createElement('small'); sm.textContent = bits.join(', '); d.appendChild(sm); } d.addEventListener('pointerdown', e => e.stopPropagation()); d.addEventListener('click', e => e.stopPropagation()); return d; }
   // which windows, in which order: agentic / AI apps from the catalog first, then the classics, then the rest of the catalog. Only apps with a real
   // screenshot and a product people pay for get a window. Nothing here is a fixed list of new apps: a verified catalog entry is enough.
@@ -97,7 +97,9 @@
   const ORDER = ALL.filter(fits).sort((x, y) => (isAg(y) - isAg(x)) || (usdOf(DB[y].alt) - usdOf(DB[x].alt))).slice(0, 14);
   const SHELF = ORDER.concat(ALL.filter(k => !ORDER.includes(k) && DB[k].alt && usdOf(DB[k].alt) > 0 && !DB[k].noimg).sort((x, y) => usdOf(DB[y].alt) - usdOf(DB[x].alt)));
   { const row = k => { const e = CAT.find(c => c.key === k); return { key: k, name: DB[k].name, alt: DB[k].alt, usd: usdOf(DB[k].alt), outcome: e ? e.outcome : '', agentic: isAg(k) }; };
-    window.LPcat = { open: Object.fromEntries(Object.keys(DB).map(k => [k, { name: DB[k].name, run: DB[k].launch || '', live: DB[k].live || '', card: ORDER.includes(k) }])), order: ORDER.map(row), shelf: SHELF.map(row), free: [...FREE], dropped: DROPPED, why: WHY }; }
+    window.LPcat = { open: Object.fromEntries(Object.keys(DB).map(k => [k, { name: DB[k].name, run: DB[k].launch || '', live: DB[k].live || '', card: ORDER.includes(k) }])), order: ORDER.map(row), shelf: SHELF.map(row), free: [...FREE], dropped: DROPPED, why: WHY,
+      // every app we run or list as verified (the View more sheet): catalog entries plus anything with a launch route
+      all: Object.keys(DB).filter(k => CAT.some(e => e.key === k) || DB[k].launch).map(k => { const e = CAT.find(c => c.key === k) || {}; return { key: k, name: DB[k].name, run: DB[k].launch || '', img: DB[k].img && !DB[k].noimg ? DB[k].img : '', alt_to: (DB[k].alts || []).slice(), outcome: e.outcome || '', category: e.category || '', card: ORDER.includes(k) }; }) }; }
   dispatchEvent(new Event('lp-catalog'));
   const N = ORDER.length;
   const near = i => { let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N; return d; };   // shortest way round to app i

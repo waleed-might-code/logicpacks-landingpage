@@ -11,8 +11,8 @@
 <link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=1210z">
-<script>try{if(localStorage.getItem('lp-bar-x')==='1'&&!/[?&](cap=(full|offline)|session=ended)/.test(location.search))document.documentElement.classList.add('no-bar')}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=1211c">
+<script>try{if(localStorage.getItem('lp-bar-x')==='1'&&!/[?&](cap=offline|session=ended)/.test(location.search))document.documentElement.classList.add('no-bar')}catch(e){}</script>
 </head>
 <body>
 <div class="bar" id="bar"><a id="barA" href="https://logicpacks.io/grants"><span id="barT">We raised <b id="barAmt">$20,000</b> from Digital Software Market (Al Jash Trading) and we're giving all of it away<i>: compute, domains, AI keys, managed apps</i>.</span></a><button id="barX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -66,6 +66,7 @@
   </div>
   <div class="av-foot">
     <button class="chip" id="avFind" aria-label="Search apps"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search apps</span><kbd>/</kbd></button>
+    <button class="vm-go" id="avMore" type="button" data-vm aria-haspopup="dialog" aria-controls="vm"><span>View more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <div class="av-state" id="avState" aria-live="polite"></div>
   </div>
 </section>
@@ -110,6 +111,16 @@
   </div>
 </section>
 
+<section class="comm" id="comm" data-nav="light" aria-label="Community packs" hidden>
+  <div class="wrap">
+    <h2 class="h2 rv">By the community.</h2>
+    <div class="comm-feat" id="commFeat" hidden></div>
+    <div class="comm-cats" id="commCats" role="group" aria-label="Categories"></div>
+    <div class="comm-grid" id="commGrid" aria-live="polite"></div>
+    <div class="comm-foot"><button class="chip" id="commMore" type="button">View more</button><a class="comm-all" href="https://logicpacks.io/spaces">Browse all Spaces<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+  </div>
+</section>
+
 <section class="back" id="backers" data-nav="dark" aria-label="Grants and backers">
   <div class="wrap">
     <a class="grant" href="https://logicpacks.io/grants" aria-label="Grants: apply now"><span class="fit grant-num" data-fit="1"><span id="grantNum">$20,000</span><i class="grant-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><u>Apply now</u></i></span></a>
@@ -128,6 +139,19 @@
   <div class="find-box" role="dialog" aria-label="Search apps"><label class="find-s"><span>Run a free version of</span><input id="findIn" type="text" placeholder="Hostinger" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A product you pay for today"></label><div class="find-chips" id="findChips"></div><ul id="findList"></ul></div>
 </div>
 
+<div class="vm" id="vm" aria-hidden="true">
+  <div class="vm-box" role="dialog" aria-modal="true" aria-label="All apps and community packs">
+    <div class="vm-top"><label class="vm-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="vmIn" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search apps and community packs"></label><button class="vm-x" id="vmX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="vm-body">
+      <h3 class="vm-h">Apps <small id="vmAppsN"></small></h3>
+      <ul class="vm-apps" id="vmApps"></ul>
+      <h3 class="vm-h vm-sp">From Spaces <a class="comm-all" href="https://logicpacks.io/spaces">Browse all Spaces<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+      <ul class="vm-packs vm-sp" id="vmPacks"></ul>
+      <button class="chip vm-more" id="vmMore" type="button" hidden>View more</button>
+    </div>
+  </div>
+</div>
+
 <footer class="foot" data-nav="dark">
   <div class="wrap">
     <div class="foot-word fit" data-fit="1">logicpacks</div>
@@ -136,9 +160,10 @@
   <a class="ostrich" href="https://ostrich.logicpacks.io" target="_blank" rel="noopener" aria-label="meet ostrich"><img src="assets/img/ostrich-cut.png" alt="" loading="lazy"><span>meet ostrich.</span></a>
 </footer>
 
-<script type="module" src="show.js?v=1210z"></script>
-<script src="logos.js?v=1210z" defer></script>
-<script src="apps.js?v=1210z" defer></script>
-<script src="main.js?v=1210z" defer></script>
+<script type="module" src="show.js?v=1211c"></script>
+<script src="logos.js?v=1211c" defer></script>
+<script src="apps.js?v=1211c" defer></script>
+<script src="main.js?v=1211c" defer></script>
+<script src="community.js?v=1211c" defer></script>
 </body>
 </html>
