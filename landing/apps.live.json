@@ -1,1 +1,100 @@
-{"_note": "Shared live demos on LogicPacks Machines (T430). 'url' = shared demo for the framed preview (no login). 'launch' = opens the visitor's OWN instance in a new tab (top-level page, never inside a frame): guest Start with the bot check, then the app at its own URL, signed in. Live state: https://demo-status.logicpacks.io/demos.json (show the frame only when demos[key].up). 'after' = what to show once launched (same for every app).", "plausible": {"name": "Plausible", "url": "https://plausible-8000-demo.techrealm.online/share/saffronandpalm.ae?auth=aeaSEhwBpvSQlHChec2eE&embed=true&theme=light&background=transparent&period=30d", "status": "live", "launch": "https://machines.techrealm.online/?run=plausible", "launch_note": "opens the ONE shared seeded demo as a full page after the same start screen (email + terms); the screen and the page say it is a shared demo. Not the visitor's own instance: too heavy for a 1 GB free machine.", "launch_target": "_blank", "launch_kind": "shared-demo"}, "wordpress": {"name": "WordPress", "url": "https://apps-8102-demo.techrealm.online/wp-admin/post.php?post=100&action=elementor", "status": "live", "launch": "https://machines.techrealm.online/?run=wordpress", "launch_target": "_blank", "url_mobile": "https://apps-8102-demo.techrealm.online/", "note": "Elementor editor (desktop only); on phones show the designed page (url_mobile)"}, "listmonk-dash": {"name": "listmonk", "url": "https://apps-8104-demo.techrealm.online/admin/", "status": "live", "launch": "https://machines.techrealm.online/?run=listmonk", "launch_target": "_blank"}, "listmonk-campaigns": {"name": "listmonk", "url": "https://apps-8104-demo.techrealm.online/admin/campaigns", "status": "live", "launch": "https://machines.techrealm.online/?run=listmonk", "launch_target": "_blank"}, "excalidraw": {"name": "Excalidraw", "url": "https://apps-8105-demo.techrealm.online/", "status": "live", "launch": "https://machines.techrealm.online/?run=excalidraw", "launch_target": "_blank"}, "n8n": {"name": "n8n", "url": "https://apps-8101-demo.techrealm.online/home/workflows", "status": "live", "launch": "https://machines.techrealm.online/?run=n8n", "launch_target": "_blank"}, "umami-live": {"name": "Umami", "url": "https://apps-8103-demo.techrealm.online/share/lpdemoyagqau3a/saffronandpalm.ae", "status": "live", "launch": "https://machines.techrealm.online/?run=umami", "launch_target": "_blank"}, "twenty": {"name": "Twenty", "url": "https://twenty-3000-demo.techrealm.online/objects/companies", "status": "live", "launch": "https://machines.techrealm.online/?run=twenty", "launch_note": "opens the ONE shared seeded demo as a full page after the same start screen (email + terms); the screen and the page say it is a shared demo. Not the visitor's own instance: too heavy for a 1 GB free machine.", "launch_target": "_blank", "launch_kind": "shared-demo"}, "openseo": {"name": "OpenSEO", "url": null, "status": "not deployed: useful only with a paid DataForSEO key"}, "health": "https://demo-status.logicpacks.io/demos.json", "after": {"app_url": "the launch tab lands on it: https://<machine>-<port>-<handle>.techrealm.online (own instance, signed in)", "machine_url": "https://machines.techrealm.online/", "opencode_url": "https://machines.techrealm.online/?run=opencode", "keep_url": "https://machines.techrealm.online/connect", "prompt_url": "/__lp/prompt.txt on the app's own URL (also the 'Copy a prompt for your agent' button in the app's LogicPacks panel)", "prompt": "I have my own copy of an open source app running on a LogicPacks machine (a small Linux VM with Docker), and I want you to change it for me.\n\nMachine: {MACHINE}\nApp URL (signed in already): {APP_URL}\nConnect: ssh -p 2200 {MACHINE}@m.logicpacks.io\n  (first time: open https://machines.techrealm.online/connect in my browser, it gives a one-line command that adds my ssh key; run it once, then the ssh line above works)\n\nInside the machine (user dev, passwordless sudo, docker):\n- Every app lives in ~/apps/<name>/ (n8n, wordpress, umami, listmonk, excalidraw): compose.yaml, nginx.conf, data.\n- Read ~/apps/AGENTS.md first: what each app is, where its code and data are, how to restart it.\n- Start or restart an app: cd ~/apps/<name> && docker compose up -d   (logs: docker compose logs -f)\n- The app's public address maps to port 8101 n8n, 8102 wordpress, 8103 umami, 8104 listmonk, 8105 excalidraw.\n\nTask: <describe the change, for example \"change the WordPress site title to Saffron & Palm Coffee and add a page called Opening hours\", or \"in n8n, rename the workflow 'New lead: enrich and route' to 'Leads to sales'\">.\nMake the change, check it in the running app (curl the local port), and tell me what you changed.\n"}, "_policy": {"preview": "Shared demo URLs are short previews for the landing only: frameable from logicpacks.io, *.logicpacks.io, *.pages.dev and 127.0.0.1:8931; opened as a page of their own they redirect to launch (or logicpacks.io).", "launch": "launch opens the sign-in-first page: a signed-out visitor signs up (email + terms), then the app boots on their own machine; no anonymous instance.", "share": "In the launcher, machine card > Share: per app Only you / People you invited / public link; invites by email with role viewer or developer, revocable."}}
+{
+  "_note": "Shared live demos on LogicPacks Machines (T430). 'url' = shared demo for the framed preview (no login). 'launch' = opens the visitor's OWN instance in a new tab (top-level page, never inside a frame): guest Start with the bot check, then the app at its own URL, signed in. Live state: https://demo-status.logicpacks.io/demos.json (show the frame only when demos[key].up). 'after' = what to show once launched (same for every app).",
+  "plausible": {
+    "name": "Plausible",
+    "url": "https://plausible-8000-demo.techrealm.online/share/saffronandpalm.ae?auth=aeaSEhwBpvSQlHChec2eE&embed=true&theme=light&background=transparent&period=30d",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=plausible",
+    "launch_note": "opens the ONE shared seeded demo as a full page after the same start screen (email + terms); the screen and the page say it is a shared demo. Not the visitor's own instance: too heavy for a 1 GB free machine.",
+    "launch_target": "_blank",
+    "launch_kind": "shared-demo"
+  },
+  "wordpress": {
+    "name": "WordPress",
+    "url": "https://apps-8102-demo.techrealm.online/wp-admin/post.php?post=100&action=elementor",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=wordpress",
+    "launch_target": "_blank",
+    "url_mobile": "https://apps-8102-demo.techrealm.online/",
+    "note": "Elementor editor (desktop only); on phones show the designed page (url_mobile)"
+  },
+  "listmonk-dash": {
+    "name": "listmonk",
+    "url": "https://apps-8104-demo.techrealm.online/admin/",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=listmonk",
+    "launch_target": "_blank"
+  },
+  "listmonk-campaigns": {
+    "name": "listmonk",
+    "url": "https://apps-8104-demo.techrealm.online/admin/campaigns",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=listmonk",
+    "launch_target": "_blank"
+  },
+  "excalidraw": {
+    "name": "Excalidraw",
+    "url": "https://apps-8105-demo.techrealm.online/",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=excalidraw",
+    "launch_target": "_blank"
+  },
+  "n8n": {
+    "name": "n8n",
+    "url": "https://apps-8101-demo.techrealm.online/home/workflows",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=n8n",
+    "launch_target": "_blank"
+  },
+  "umami-live": {
+    "name": "Umami",
+    "url": "https://apps-8103-demo.techrealm.online/share/lpdemoyagqau3a/saffronandpalm.ae",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=umami",
+    "launch_target": "_blank"
+  },
+  "twenty": {
+    "name": "Twenty",
+    "url": "https://twenty-3000-demo.techrealm.online/objects/companies",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=twenty",
+    "launch_note": "opens the ONE shared seeded demo as a full page after the same start screen (email + terms); the screen and the page say it is a shared demo. Not the visitor's own instance: too heavy for a 1 GB free machine.",
+    "launch_target": "_blank",
+    "launch_kind": "shared-demo"
+  },
+  "openseo": {
+    "name": "OpenSEO",
+    "url": null,
+    "status": "not deployed: useful only with a paid DataForSEO key"
+  },
+  "health": "https://demo-status.logicpacks.io/demos.json",
+  "after": {
+    "app_url": "the launch tab lands on it: https://<machine>-<port>-<handle>.techrealm.online (own instance, signed in)",
+    "machine_url": "https://machines.techrealm.online/",
+    "opencode_url": "https://machines.techrealm.online/?run=opencode",
+    "keep_url": "https://machines.techrealm.online/connect",
+    "prompt_url": "/__lp/prompt.txt on the app's own URL (also the 'Copy a prompt for your agent' button in the app's LogicPacks panel)",
+    "prompt": "I have my own copy of an open source app running on a LogicPacks machine (a small Linux VM with Docker), and I want you to change it for me.\n\nMachine: {MACHINE}\nApp URL (signed in already): {APP_URL}\nConnect: ssh -p 2200 {MACHINE}@m.logicpacks.io\n  (first time: open https://machines.techrealm.online/connect in my browser, it gives a one-line command that adds my ssh key; run it once, then the ssh line above works)\n\nInside the machine (user dev, passwordless sudo, docker):\n- Every app lives in ~/apps/<name>/ (n8n, wordpress, umami, listmonk, excalidraw): compose.yaml, nginx.conf, data.\n- Read ~/apps/AGENTS.md first: what each app is, where its code and data are, how to restart it.\n- Start or restart an app: cd ~/apps/<name> && docker compose up -d   (logs: docker compose logs -f)\n- The app's public address maps to port 8101 n8n, 8102 wordpress, 8103 umami, 8104 listmonk, 8105 excalidraw.\n\nTask: <describe the change, for example \"change the WordPress site title to Saffron & Palm Coffee and add a page called Opening hours\", or \"in n8n, rename the workflow 'New lead: enrich and route' to 'Leads to sales'\">.\nMake the change, check it in the running app (curl the local port), and tell me what you changed.\n"
+  },
+  "ai-calling": {
+    "name": "AI calling",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=ai-calling",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 01:53 PKT (Machines owner). No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
+  "agent-pay": {
+    "name": "Agent cards",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=agent-pay",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 01:53 PKT (Machines owner). No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
+  "_policy": {
+    "preview": "Shared demo URLs are short previews for the landing only: frameable from logicpacks.io, *.logicpacks.io, *.pages.dev and 127.0.0.1:8931; opened as a page of their own they redirect to launch (or logicpacks.io).",
+    "launch": "launch opens the sign-in-first page: a signed-out visitor signs up (email + terms), then the app boots on their own machine; no anonymous instance.",
+    "share": "In the launcher, machine card > Share: per app Only you / People you invited / public link; invites by email with role viewer or developer, revocable."
+  }
+}
