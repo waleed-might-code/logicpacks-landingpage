@@ -1,10 +1,10 @@
 // logicpacks.io/a/<supportID>: the share page of a person on the access list ("@x is on the LogicPacks access list").
 //   GET /a/LP-7K3Q        page with link-preview tags (public card only: handle, tier, since, what they build if they made it public)
-//   GET /a/LP-7K3Q.png    the 1200x630 preview picture (made with the site's own card renderer in _og.js)
+//   GET /a/LP-7K3Q/og     the 1200x630 preview picture (not .png: _routes.json keeps picture extensions away from Functions) (made with the site's own card renderer in _og.js)
 // Data: GET https://api.logicpacks.io/v1/web/access/card/<id> (registry/access.py). Nothing private is asked for or shown.
 import { card } from './_og.js';
 
-const RE = /^\/a\/(lp-?[0-9a-z]{4,8})(\.png)?\/?$/i;
+const RE = /^\/a\/(lp-?[0-9a-z]{4,8})(\/og)?\/?$/i;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function fetchCard(env, id) {
@@ -30,7 +30,7 @@ export async function accessRoute(request, env) {
   }
   const title = `@${d.handle} is on the LogicPacks access list`;
   const desc = d.building ? `Building: ${d.building}` : 'Machines, apps and AI credits for builders. Get on the list.';
-  const img = `${url.origin}/a/${sid}.png`;
+  const img = `${url.origin}/a/${sid}/og`;
   const links = (d.links || []).map((l) => `<li><a href="${esc(l)}" rel="nofollow noopener" target="_blank">${esc(l.replace(/^https?:\/\//, ''))}</a></li>`).join('');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#04060c">

@@ -180,11 +180,13 @@
     cards.append(credit('App credits', 'app', c.app || {}, el('p', { text: 'For apps that stay on.' })));
     const ai = S.ai;
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'AI credits (models and video)' }),
-      el('p', { class: 'v' }, ai && ai.balance_usd != null ? '$' + num(ai.balance_usd) : '–', el('small', { text: 'USD' })),
-      el('p', { text: ai && ai.balance_usd != null ? ('One balance for language models and video. $' + num(ai.used_30d_usd || 0) + ' used in 30 days.') : 'Not turned on for your account yet. Ask and we set it up.' }),
+      el('p', { class: 'v' }, ai && ai.balance_usd != null ? '$' + num(ai.balance_usd) : ((c.ai || {}).granted ? '$' + num(c.ai.granted) : '–'), el('small', { text: 'USD' })),
+      el('p', { text: ai && ai.balance_usd != null ? ('One balance for language models, images and video, also when you run other people\'s apps. $' + num(ai.used_30d_usd || 0) + ' used in 30 days.') : (c.ai || {}).granted ? 'Comes with full access: models, images and video, also in apps you run.' : 'Not turned on for your account yet. Ask and we set it up.' }),
       el('div', { class: 'act' },
         ['llm', 'video'].map((t) => ((c[t] || {}).pending || []).length ? el('span', { class: 'tag wait', text: (t === 'llm' ? 'LLM' : 'Video') + ' request waiting' })
           : el('button', { class: 'btn', type: 'button', text: t === 'llm' ? 'Ask for LLM credits' : 'Ask for video credits', onclick: () => ask(t, t === 'llm' ? 'LLM credits' : 'video credits') })))));
+    const gpu = c.gpu || {};
+    cards.append(credit('GPU credits', 'gpu', gpu, el('p', { text: gpu.price ? gpu.price : 'For packs that need a GPU (splats, 3D, video models). Ask and we set it up.' })));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
       el('p', { class: 'v', text: '.cyou or .shop' }),
       el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
