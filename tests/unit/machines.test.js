@@ -14,6 +14,11 @@ describe('machines copy', () => {
     expect(FRONT).toBe('ssh -p 2200 m.logicpacks.io');
     expect(MACHINES.start[0][0]).toBe(FRONT);
   });
+  it('shows the three ways in: one line (Mac/Linux and Windows), ssh, browser', () => {
+    expect(MACHINES.connect.map((w) => w.cmd || w.href)).toEqual([
+      'curl -fsSL https://ssh.logicpacks.io | sh', 'irm https://ssh.logicpacks.io/ps | iex', FRONT, 'https://logicpacks.io/m']);
+    expect(MACHINES.start[1][0]).toBe('curl -fsSL https://ssh.logicpacks.io | sh');
+  });
   it('shows the machine CLI now that lp 1.0.22 is on PyPI (2026-12-06)', () => {
     expect(REAL_LIVE.machinesCli).toBe(true);
     expect(MACHINES.agents.length).toBeGreaterThan(0);

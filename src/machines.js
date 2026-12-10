@@ -6,6 +6,17 @@ import { FREE_TIER_NOTICE, PAID_TIER_WAITLIST, PAID_TIER_NOTE } from './computeN
 export const MACHINE_HOST = 'm.logicpacks.io';
 export const MACHINE_PORT_ARGS = '-p 2200';
 export const FRONT = `ssh ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
+// Three ways in, shown the same everywhere we tell people how to connect (2026-12-10): the one line (makes a key if you
+// have none, keeps a small helper in ~/.logicpacks, connects through the closest edge), plain ssh, the browser.
+export const ONE_LINE = 'curl -fsSL https://ssh.logicpacks.io | sh';
+export const ONE_LINE_WINDOWS = 'irm https://ssh.logicpacks.io/ps | iex';
+export const BROWSER_URL = 'https://logicpacks.io/m';
+export const CONNECT_WAYS = [
+  { label: 'One line', cmd: ONE_LINE, note: 'Mac and Linux' },
+  { label: 'One line', cmd: ONE_LINE_WINDOWS, note: 'Windows PowerShell' },
+  { label: 'ssh', cmd: FRONT, note: 'any computer with ssh' },
+  { label: 'Browser', href: BROWSER_URL, note: 'nothing to install' },
+];
 // -t lets a first-time key answer the handle and terms prompt (Machines agent, 2026-12-05).
 const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
 
@@ -47,8 +58,10 @@ export const MACHINES = {
   notice2: 'Free machines run on our own hardware in Pakistan. Expect outages; snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
+  connect: CONNECT_WAYS,
   start: [
     [FRONT, 'First time: pick a handle, type yes, and you are in a fresh machine (about 5 seconds). Next time: the same machine.'],
+    [ONE_LINE, 'The fastest way in: straight to a shell on your machine. It makes an ssh key if you have none and connects through the edge closest to you. Windows PowerShell: ' + ONE_LINE_WINDOWS],
     [`${FRONT} python3 --version`, 'Any command runs in your machine (same on Mac, Linux and Windows). A command with quotes: wrap it in single quotes on Mac/Linux, e.g. \'python3 -c "print(42)"\'. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
     [`ssh -p 2200 -L 8000:localhost:8000 m.logicpacks.io`, 'Reach a port of your machine from your computer (ssh -R works the other way).'],
     ['ssh-keygen -t ed25519', 'No ssh key yet? Run this once (press Enter 3 times), then connect again.'],
