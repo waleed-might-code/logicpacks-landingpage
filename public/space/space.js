@@ -19,7 +19,7 @@
   const KEY = 'lp-review-session';   // the same web account as logicpacks.io/reviewers
   const SITE = 'logicpacks.io';
   // Slots for the account service (credits) and managed keys. Shown only when these answer in the expected shape.
-  const SLOTS = { account: '/v1/web/account', keysCheck: '/v1/web/keys/check' };
+  const SLOTS = { balance: '/ai/v1/account/balance', tokens: '/ai/v1/account/tokens' };
   const HEALTH = 'https://demo-status.logicpacks.io/demos.json';
   const HANDLE = /^[a-z][a-z0-9_]{2,29}$/;
 
@@ -597,18 +597,19 @@
       if (e.status === 401) { S.me = null; try { localStorage.removeItem(KEY); } catch { /* */ } }
     }
   }
-  // Slots: the account service and managed keys are built elsewhere. Ask; show only what answers in shape; never throw.
+  // Slots: credits and managed keys live in the gateway (/ai/v1/account/*, docs/managed-keys.md). It is asked with the web
+  // session as a bearer; today it answers 401 to that, so nothing shows. Show only what answers in shape; never throw.
   async function loadSlots() {
     if (!isOwner()) return;
-    const tasks = [post(SLOTS.account, { token: S.me.token }).then((r) => {
-      const c = r && (r.credits || r);
-      if (c && typeof c.balance === 'number') S.credits = { balance: c.balance.toLocaleString('en-US'), used: typeof c.used_30d === 'number' ? c.used_30d.toLocaleString('en-US') : null };
-    }).catch(() => {})];
+    const ask = (path) => fetch(API + path, { cache: 'no-store', headers: { Authorization: 'Bearer ' + S.me.token } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const usd = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const [bal, toks] = await Promise.all([ask(SLOTS.balance), ask(SLOTS.tokens)]);
+    if (bal && typeof bal.balance_usd === 'number') S.credits = { balance: usd(bal.balance_usd), used: typeof bal.used_30d_usd === 'number' ? usd(bal.used_30d_usd) : null };
+    const list = Array.isArray(toks) ? toks : (toks && Array.isArray(toks.tokens) ? toks.tokens : []);
     for (const a of model().apps) {
       if (a.keys !== 'managed') continue;
-      tasks.push(post(SLOTS.keysCheck, { token: S.me.token, space: a.space, pack: a.pack }).then((r) => { if (r && r.ready === true) S.keys[a.space + '/' + a.pack] = { ready: true }; }).catch(() => {}));
+      if (list.some((t) => t && t.pack === a.space + '/' + a.pack && t.enabled !== false && !t.revoked)) S.keys[a.space + '/' + a.pack] = { ready: true };
     }
-    await Promise.all(tasks);
     if (S.credits || Object.keys(S.keys).length) render();
   }
   async function loadHealth() {
