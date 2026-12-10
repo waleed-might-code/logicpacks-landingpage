@@ -208,7 +208,7 @@
         act, box,
         em.account ? el('div', { class: 'act' }, (em.pending || []).length ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for a higher limit', onclick: () => ask('email', 'email limit') })) : null));
     }
-    cards.append(credit('GPU credits', 'gpu', gpu, el('p', { text: gpu.price ? gpu.price : 'For packs that need a GPU (splats, 3D, video models). Ask and we set it up.' })));
+    cards.append(credit('GPU credits', 'gpu', gpu, el('div', {}, el('p', { text: gpu.price ? gpu.price : 'For packs that need a GPU (splats, 3D, video models). Ask and we set it up.' }), gpu.examples ? el('p', { class: 'a-k', text: gpu.examples }) : null)));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
       el('p', { class: 'v', text: '.cyou or .shop' }),
       el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
