@@ -1,0 +1,243 @@
+[
+ {
+  "key": "drawio",
+  "name": "draw.io",
+  "alt_to": [
+   "Lucidchart",
+   "Visio"
+  ],
+  "outcome": "Draw diagrams and flowcharts",
+  "category": "Design",
+  "logo": "assets/logos/drawio.svg",
+  "image": "assets/apps/drawio.png",
+  "image_m": "assets/apps-m/drawio.png",
+  "ram_mb": 247,
+  "cold_start_s": 32.3,
+  "status": "verified",
+  "verified_at": "2026-12-10T11:41Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "it-tools",
+  "name": "IT Tools",
+  "alt_to": [
+   "CyberChef sites",
+   "online dev tools"
+  ],
+  "outcome": "80 handy developer tools",
+  "category": "Developer",
+  "logo": "assets/logos/it-tools.png",
+  "image": "assets/apps/it-tools.png",
+  "image_m": "assets/apps-m/it-tools.png",
+  "ram_mb": 20,
+  "cold_start_s": 3.5,
+  "status": "verified",
+  "verified_at": "2026-12-09T23:27Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "changedetection",
+  "name": "changedetection.io",
+  "alt_to": [
+   "Visualping"
+  ],
+  "outcome": "Get alerts when a web page changes",
+  "category": "Monitoring",
+  "logo": "assets/logos/changedetection.png",
+  "image": "assets/apps/changedetection.png",
+  "image_m": "assets/apps-m/changedetection.png",
+  "ram_mb": 165,
+  "cold_start_s": 16.8,
+  "status": "verified",
+  "verified_at": "2026-12-10T11:08Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "grafana",
+  "name": "Grafana",
+  "alt_to": [
+   "Datadog dashboards"
+  ],
+  "outcome": "Dashboards for any data",
+  "category": "Monitoring",
+  "logo": "assets/logos/grafana.svg",
+  "image": "assets/apps/grafana.png",
+  "image_m": "assets/apps-m/grafana.png",
+  "ram_mb": 498,
+  "cold_start_s": 38.1,
+  "status": "verified",
+  "verified_at": "2026-12-10T11:56Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "searxng",
+  "name": "SearXNG",
+  "alt_to": [
+   "Google Search"
+  ],
+  "outcome": "Private search without tracking",
+  "category": "Privacy",
+  "logo": "assets/logos/searxng.svg",
+  "image": "assets/apps/searxng.png",
+  "image_m": "assets/apps-m/searxng.png",
+  "ram_mb": 174,
+  "cold_start_s": 20.2,
+  "status": "verified",
+  "verified_at": "2026-12-10T11:58Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "etherpad",
+  "name": "Etherpad",
+  "alt_to": [
+   "Google Docs"
+  ],
+  "outcome": "Write together in real time",
+  "category": "Productivity",
+  "logo": "assets/logos/etherpad.ico",
+  "image": "assets/apps/etherpad.png",
+  "image_m": "assets/apps-m/etherpad.png",
+  "ram_mb": 277,
+  "cold_start_s": 40.7,
+  "status": "verified",
+  "verified_at": "2026-12-10T11:52Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "excalidraw",
+  "name": "Excalidraw",
+  "alt_to": [
+   "Miro",
+   "FigJam"
+  ],
+  "outcome": "Sketch on a shared whiteboard",
+  "category": "Design",
+  "logo": "assets/logos/excalidraw.svg",
+  "image": "assets/apps/excalidraw.png",
+  "image_m": "assets/apps-m/excalidraw.png",
+  "ram_mb": 20,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": "https://machines.techrealm.online/?run=excalidraw",
+  "url": "https://apps-8105-demo.techrealm.online/"
+ },
+ {
+  "key": "plausible",
+  "name": "Plausible",
+  "alt_to": [
+   "Google Analytics"
+  ],
+  "outcome": "Privacy-friendly site analytics",
+  "category": "Analytics",
+  "logo": "assets/logos/plausible.png",
+  "image": "assets/apps/plausible.png",
+  "image_m": "assets/apps-m/plausible.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": null,
+  "url": "https://plausible-8000-demo.techrealm.online/share/saffronandpalm.ae?auth=aeaSEhwBpvSQlHChec2eE&embed=true&theme=light&background=transparent&period=30d"
+ },
+ {
+  "key": "umami",
+  "name": "Umami",
+  "alt_to": [
+   "Google Analytics"
+  ],
+  "outcome": "Simple, fast site analytics",
+  "category": "Analytics",
+  "logo": "assets/logos/umami.svg",
+  "image": "assets/apps/umami-live.png",
+  "image_m": "assets/apps-m/umami-live.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": "https://machines.techrealm.online/?run=umami",
+  "url": "https://apps-8103-demo.techrealm.online/share/lpdemoyagqau3a/saffronandpalm.ae"
+ },
+ {
+  "key": "n8n",
+  "name": "n8n",
+  "alt_to": [
+   "Zapier",
+   "Make"
+  ],
+  "outcome": "Automate workflows with 400+ apps",
+  "category": "Automation",
+  "logo": "assets/logos/n8n.svg",
+  "image": "assets/apps/n8n.png",
+  "image_m": "assets/apps-m/n8n.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": "https://machines.techrealm.online/?run=n8n",
+  "url": "https://apps-8101-demo.techrealm.online/home/workflows"
+ },
+ {
+  "key": "wordpress",
+  "name": "WordPress",
+  "alt_to": [
+   "Wix",
+   "Squarespace",
+   "Hostinger website builder"
+  ],
+  "outcome": "Build and run your website",
+  "category": "Websites",
+  "logo": "assets/logos/wordpress.svg",
+  "image": "assets/apps/wordpress.png",
+  "image_m": "assets/apps-m/wordpress.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": "https://machines.techrealm.online/?run=wordpress",
+  "url": "https://apps-8102-demo.techrealm.online/wp-admin/post.php?post=100&action=elementor"
+ },
+ {
+  "key": "listmonk",
+  "name": "listmonk",
+  "alt_to": [
+   "Mailchimp"
+  ],
+  "outcome": "Send newsletters to your list",
+  "category": "Marketing",
+  "logo": "assets/logos/listmonk.svg",
+  "image": "assets/apps/listmonk-dash.png",
+  "image_m": "assets/apps-m/listmonk-dash.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": "https://machines.techrealm.online/?run=listmonk",
+  "url": "https://apps-8104-demo.techrealm.online/admin/"
+ },
+ {
+  "key": "twenty",
+  "name": "Twenty",
+  "alt_to": [
+   "Salesforce",
+   "HubSpot CRM"
+  ],
+  "outcome": "A modern CRM for your team",
+  "category": "CRM",
+  "logo": "assets/logos/twenty.svg",
+  "image": "assets/apps/twenty.png",
+  "image_m": "assets/apps-m/twenty.png",
+  "ram_mb": null,
+  "cold_start_s": null,
+  "status": "verified",
+  "verified_at": null,
+  "launch": null,
+  "url": "https://twenty-3000-demo.techrealm.online/objects/companies"
+ }
+]

@@ -8,7 +8,6 @@ const HANDLE = /^\/(@|u\/)([a-z][a-z0-9_]{2,29})\/?$/;
 const ALIAS = /^\/u\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/;
 const DOOR = /^\/u\/?$/;
 // Aliases live in the registry (/v1/web/alias/<alias>); these are the ones we answer even when it does not.
-const STATIC_ALIASES = { 'waleeds.world': 'waleed' };
 const SITE = 'https://logicpacks.io';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -66,7 +65,7 @@ export async function spaceRoute(request, env) {
     alias = m[1];
     door = true;
     const r = await api(env, `/v1/web/alias/${encodeURIComponent(alias)}`);
-    handle = (r.status === 200 && r.data && r.data.handle) || STATIC_ALIASES[alias] || null;
+    handle = (r.status === 200 && r.data && r.data.handle) || null;
     if (!handle) return shell(env, url, { status: 404, title: 'No one here · LogicPacks', description: 'There is no LogicPacks space at this address.', noindex: true, embed: { alias, handle: null, status: 404 } });
   } else return null;
 

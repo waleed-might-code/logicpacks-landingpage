@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicPacks — Own the software you run</title>
+<meta property="og:title" content="LogicPacks — Own the software you run">
+<meta property="og:description" content="Open-source apps on your own machine. Your data stays yours.">
+<meta name="description" content="Open-source apps on your own machine. Your data stays yours.">
+<meta name="theme-color" content="#1257d6">
+<link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=1210g">
+<script>try{if(localStorage.getItem('lp-bar-x')==='1'&&!/[?&]cap=full/.test(location.search))document.documentElement.classList.add('no-bar')}catch(e){}</script>
+</head>
+<body>
+<div class="bar" id="bar"><a id="barA" href="https://logicpacks.io/grants"><span id="barT">We raised <b id="barAmt">$20,000</b> from Digital Software Market (Al Jash Trading) and we're giving all of it away<i>: compute, domains, AI keys, managed apps</i>.</span></a><button id="barX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- the pack: a ring of the fullerene, atoms and bonds -->
+  <symbol id="mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z"/><path d="M16 9.6V3M22.1 14l6.2-2M19.8 21.2l3.8 5.3M12.2 21.2l-3.8 5.3M9.9 14 3.7 12"/></g></symbol>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="LogicPacks home"><svg class="spinmark"><use href="#mark"/></svg><span>logicpacks</span></a>
+  <div class="nav-r">
+    <button class="snd" id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 28 36" aria-hidden="true"><defs><clipPath id="dclip"><path d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></clipPath></defs>
+      <g clip-path="url(#dclip)"><path class="fill" d="M0 23 L28 23 L28 36 L0 36Z"/></g><path class="shell" d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></svg></button>
+    <a class="go" href="https://logicpacks.io" aria-label="Start: open LogicPacks"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Start</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="show" id="show" aria-label="LogicPacks">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <h1 class="sr">The software you run. Own it. <span lang="ar">كل تطبيق، ملكك لتعدّله</span></h1>
+    <i class="thread" id="thread" aria-hidden="true"></i>
+    <div class="scroll-ind" id="scrollInd"><span>Scroll</span><i></i></div>
+    <svg class="edit" id="edit" aria-hidden="true"><path id="eP"/><line id="eH"/><circle id="eA0" r="5"/><circle id="eA1" r="5.5"/><circle id="eA2" r="4.5"/></svg>
+    <div class="shapes" id="shapes" role="group" aria-label="Pack shape">
+      <button class="on" aria-label="Fullerene"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 11 28.6 17.2 25.3 27.3H14.7L11.4 17.2Z M20 11V4 M28.6 17.2l6.6-2.2 M25.3 27.3l4.1 5.7 M14.7 27.3l-4.1 5.7 M11.4 17.2 4.8 15"/><circle cx="20" cy="20" r="16"/></g><g class="at"><circle cx="20" cy="11" r="2.4"/><circle cx="28.6" cy="17.2" r="2.4"/><circle cx="25.3" cy="27.3" r="2.4"/><circle cx="14.7" cy="27.3" r="2.4"/><circle cx="11.4" cy="17.2" r="2.4"/><circle cx="20" cy="4" r="1.8"/><circle cx="35.2" cy="15" r="1.8"/><circle cx="29.4" cy="33" r="1.8"/><circle cx="10.6" cy="33" r="1.8"/><circle cx="4.8" cy="15" r="1.8"/></g></svg></button>
+      <button aria-label="Cube"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 5 33 12.5v15L20 35 7 27.5v-15Z M7 12.5 20 20l13-7.5 M20 20v15"/></g><g class="at"><circle cx="20" cy="5" r="2.4"/><circle cx="33" cy="12.5" r="2.4"/><circle cx="33" cy="27.5" r="2.4"/><circle cx="20" cy="35" r="2.4"/><circle cx="7" cy="27.5" r="2.4"/><circle cx="7" cy="12.5" r="2.4"/><circle cx="20" cy="20" r="2.4"/></g></svg></button>
+      <button aria-label="Pyramid"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 4 35 32H5Z M20 4 23.5 32"/></g><g class="at"><circle cx="20" cy="4" r="2.4"/><circle cx="35" cy="32" r="2.4"/><circle cx="5" cy="32" r="2.4"/><circle cx="23.5" cy="32" r="2.4"/></g></svg></button>
+      <button aria-label="Octahedron"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 3 34 20 20 37 6 20Z M6 20h28 M20 3l4.5 17L20 37"/></g><g class="at"><circle cx="20" cy="3" r="2.4"/><circle cx="34" cy="20" r="2.4"/><circle cx="20" cy="37" r="2.4"/><circle cx="6" cy="20" r="2.4"/><circle cx="24.5" cy="20" r="2.4"/></g></svg></button>
+    </div>
+    <i class="ghost-hand" id="ghostHand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2v17l4.5-4 3 7 3-1.4-3-6.8h6Z"/></svg></i>
+    <button class="fly-x" id="flyX" aria-label="Leave the flight"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="fly-hint"><span>Scroll to fly</span><span>Click a window to open it</span><button class="chip" id="flyFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button></div>
+    <div class="ride" id="rideA" aria-hidden="true"></div>
+    <div class="ride" id="rideB" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="apps" id="apps" data-nav="light" aria-label="Your apps">
+  <div class="apps-top">
+    <button class="av-name" id="avName"><small><i>Run a free version of</i> <em>Salesforce</em></small><s class="pr" hidden></s><i class="an-r"><b>Twenty</b><span>Open</span></i></button>
+  </div>
+  <div class="av" id="av">
+    <canvas class="av-wire" id="avBack" aria-hidden="true"></canvas>
+    <div class="av-rig" id="avRig"></div>
+    <canvas class="av-wire front" id="avFront" aria-hidden="true"></canvas>
+    <button class="av-arrow prev" id="avPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="av-arrow next" id="avNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="av-foot">
+    <button class="chip" id="avFind" aria-label="Search apps"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search apps</span><kbd>/</kbd></button>
+    <div class="av-state" id="avState" aria-live="polite"></div>
+  </div>
+</section>
+
+
+<section class="packs" id="packs" data-nav="dark">
+  <div class="wrap">
+    <h2 class="h2 rv"><span class="ln">The best open software.</span> <span class="ln muted"><span class="slot" id="outSlot"><b>Ranking you on Google</b></span></span></h2>
+  </div>
+  <div class="wrap"><div class="shelf" id="shelf" aria-label="What you get: rank on Google, track every customer, automate the busywork, sketch it together, dashboards for any data, send the newsletter"><canvas class="shelf-gl" aria-hidden="true"></canvas></div></div>
+</section>
+
+<section class="wall" id="start" data-nav="light">
+  <div class="wall-in">
+    <div class="cut" dir="rtl" lang="ar" aria-hidden="true">عدّل</div>
+    <div class="wall-copy">
+      <h2 class="h2 rv">The editable<br>internet.</h2>
+      <div class="row"><a class="go big" href="https://app.logicpacks.io"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Start with an app</span></a><a class="talk" href="mailto:hello@logicpacks.io"><span>Talk to us</span><svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q100 16 196 16"/><line class="hb" x1="70" y1="16" x2="130" y2="16"/><circle cx="4" cy="16" r="3.5"/><circle class="mh" cx="100" cy="16" r="4"/><circle cx="196" cy="16" r="3.5"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="modes" id="build" data-nav="light">
+  <svg class="tide" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path id="tideP" d="M0 60 Q360 20 720 60 T1440 60 V120 H0Z"/></svg>
+  <div class="wrap">
+    <div class="modes-grid">
+      <div class="modes-copy">
+        <h2 class="h2 feat"><span class="ln">You know that feature in</span> <span class="ln"><span class="slot" id="slot"><b>Salesforce</b></span><i>?</i></span> <span class="ln muted">Now it's yours.</span></h2>
+      </div>
+      <div class="coin-w" id="coinW">
+        <div class="coin" id="coin">
+          <div class="cf cf-a"><div class="c-day" id="coinLogo"></div><div class="c-night"><button id="coinCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg><span>Copy prompt</span></button></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
+          <div class="cf cf-b"><div class="c-day"><p>Run anything<br>for free</p><small>Your data stays yours.</small></div><div class="c-night"><p>SDK</p><nav><a href="https://logicpacks.io/docs">docs</a><a href="https://api.logicpacks.io">api</a><a href="https://mcp.logicpacks.io">mcp</a><a href="https://logicpacks.io/install">cli</a></nav></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="back" id="backers" data-nav="dark" aria-label="Grants and backers">
+  <div class="wrap">
+    <a class="grant" href="https://logicpacks.io/grants" aria-label="Grants: apply now"><span class="fit grant-num" data-fit="1"><span id="grantNum">$20,000</span><i class="grant-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><u>Apply now</u></i></span></a>
+  </div>
+  <div class="logos" aria-label="Backed by Al Jash Trading (AJT), DSM Ventures (Digital Software Market) and TechRealm. Group: Zuhd. Through DSM: Microsoft, Adobe, Autodesk."><div class="logos-t"><div class="logos-g"><em>Backed by</em><img src="assets/brands/ajt.png" alt="Al Jash Trading (AJT)" style="--h:1.15" loading="lazy"><img src="assets/brands/dsm.png" alt="DSM Ventures (Digital Software Market)" style="--h:1.2" loading="lazy"><span class="lg tr">TechRealm</span><em>Group</em><img src="assets/brands/zuhd.png" alt="Zuhd" style="--h:1.5" loading="lazy"><em>Through DSM</em><img class="inv" src="assets/brands/microsoft.svg" alt="Microsoft" style="--h:0.8" loading="lazy"><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm6.232 0H24v21.248z"/></svg>Adobe</span><span class="lg"><img src="assets/brands/autodesk.svg" alt="" loading="lazy">Autodesk</span></div><div class="logos-g" aria-hidden="true"><em>Backed by</em><img src="assets/brands/ajt.png" alt="Al Jash Trading (AJT)" style="--h:1.15" loading="lazy"><img src="assets/brands/dsm.png" alt="DSM Ventures (Digital Software Market)" style="--h:1.2" loading="lazy"><span class="lg tr">TechRealm</span><em>Group</em><img src="assets/brands/zuhd.png" alt="Zuhd" style="--h:1.5" loading="lazy"><em>Through DSM</em><img class="inv" src="assets/brands/microsoft.svg" alt="Microsoft" style="--h:0.8" loading="lazy"><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm6.232 0H24v21.248z"/></svg>Adobe</span><span class="lg"><img src="assets/brands/autodesk.svg" alt="" loading="lazy">Autodesk</span></div></div></div>
+</section>
+
+</main>
+<div class="hold-ring" id="holdRing" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="p" cx="32" cy="32" r="27"/></svg></div>
+
+<div class="appp" id="appp" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="appp-bar"><b id="apppName"></b><i id="apppState"></i><a id="apppOpen" target="_blank" rel="noopener">Open app</a><a id="apppMachine" target="_blank" rel="noopener" hidden>Open machine</a><button id="apppPrompt" class="t" hidden>Copy agent prompt</button><button id="apppX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="appp-body" id="apppBody"></div>
+</div>
+<div class="find" id="find" aria-hidden="true">
+  <div class="find-box" role="dialog" aria-label="Search apps"><label class="find-s"><span>Run a free version of</span><input id="findIn" type="text" placeholder="Hostinger" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A product you pay for today"></label><div class="find-chips" id="findChips"></div><ul id="findList"></ul></div>
+</div>
+
+<footer class="foot" data-nav="dark">
+  <div class="wrap">
+    <div class="foot-word fit" data-fit="1">logicpacks</div>
+    <div class="foot-base"><p class="ar-foot" dir="rtl" lang="ar">كل تطبيق، ملكك لتعدّله</p><nav><a href="https://github.com/Tech-Realm/logicpacks">GitHub</a><a href="https://logicpacks.io/setup.md">Docs</a><a href="https://status-logicpacks.techrealm.online">Status</a><a href="value/">Value</a><a href="mailto:hello@logicpacks.io">Contact</a></nav></div>
+  </div>
+  <a class="ostrich" href="https://ostrich.logicpacks.io" target="_blank" rel="noopener" aria-label="meet ostrich"><img src="assets/img/ostrich-cut.png" alt="" loading="lazy"><span>meet ostrich.</span></a>
+</footer>
+
+<script type="module" src="show.js?v=1210g"></script>
+<script src="logos.js?v=1210g" defer></script>
+<script src="apps.js?v=1210g" defer></script>
+<script src="main.js?v=1210g" defer></script>
+</body>
+</html>

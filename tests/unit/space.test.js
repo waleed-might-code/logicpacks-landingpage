@@ -55,8 +55,8 @@ describe('the space page', () => {
     expect(html).toContain('"apps":[]');
     expect(html).toContain('"name":"p1"');
   });
-  it('dotted alias: registry first, then the built-in map; unknown is a 404', async () => {
-    stubApi({ '/v1/web/alias/waleeds.world': [404, {}], '/v1/users/waleed/profile': [200, { handle: 'waleed', since: 1, public_spaces: [] }] });
+  it('dotted alias comes from the registry only; unknown is a 404', async () => {
+    stubApi({ '/v1/web/alias/waleeds.world': [200, { alias: 'waleeds.world', handle: 'waleed' }], '/v1/users/waleed/profile': [200, { handle: 'waleed', since: 1, public_spaces: [] }] });
     const r = await spaceRoute(req('/u/waleeds.world'), env);
     expect(r.status).toBe(200);
     expect(await r.text()).toContain('"alias":"waleeds.world"');

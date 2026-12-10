@@ -108,7 +108,7 @@ export default function App() {
   const { pathname } = useLocation();
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
-  if (pathname === '/') return <Lab />;
+  if (pathname === '/' || pathname === '/home-classic') return <Lab />; // /home-classic: this page kept reachable now that the static landing is at / (scripts/landing-home.mjs)
   if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
   if (pathname === '/packs/contribute' || pathname === '/packs/contribute/') return <Contribute />;
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;

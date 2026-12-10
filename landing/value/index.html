@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicPacks — what this software costs elsewhere</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root { --f: "Alexandria", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --navy: #0a1c44; --mute: #6f80a6; --line: rgba(10,28,68,.12); --green: #16a34a; --pad: clamp(18px, 4vw, 64px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: #f6faff; color: var(--navy); font: 400 15px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+header a { text-decoration: none; font: 700 18px/1 var(--f); letter-spacing: -.03em; }
+header a.back { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+h1 { margin: 5vh 0 0; font: 800 clamp(34px, 6vw, 92px)/.95 var(--f); letter-spacing: -.05em; }
+h1 em { font-style: normal; color: var(--green); }
+.basis { margin: 18px 0 0; max-width: 70ch; color: var(--mute); font: 500 13px/1.6 var(--mono); }
+h2 { margin: 9vh 0 18px; font: 700 clamp(22px, 2.6vw, 36px)/1.1 var(--f); letter-spacing: -.035em; }
+.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: start; }
+.get .lead { margin: 0 0 18px; font: 700 clamp(18px, 1.9vw, 26px)/1.25 var(--f); letter-spacing: -.02em; }
+.get h3 { margin: 22px 0 8px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.get ul { margin: 0; padding: 0; list-style: none; }
+.get li { padding: 7px 0; border-top: 1px solid var(--line); }
+.get svg { width: 100%; height: auto; display: block; }
+.get svg text { font: 600 13px var(--f); fill: var(--navy); } .get svg text.m { font: 500 10px var(--mono); letter-spacing: .1em; fill: var(--mute); }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 13.5px; table-layout: fixed; }
+col.c0 { width: 34px; } col.c1 { width: 11%; } col.c9 { width: 10%; } col.c2 { width: 18%; } col.c3 { width: 12%; } col.c4 { width: 9%; } col.c5 { width: 8%; } col.c6 { width: 11%; } col.c7 { width: 9%; } col.c8 { width: 12%; }
+th:last-child, td:last-child { padding-right: 0; }
+@media (max-width: 1100px) { th:nth-child(1), td:nth-child(1), th:nth-child(2), td:nth-child(2) { position: sticky; left: 0; background: #f6faff; z-index: 1; } th:nth-child(2), td:nth-child(2) { left: 34px; box-shadow: 1px 0 0 var(--line); } col.c1 { width: 118px; } col.c9 { width: 124px; } th:nth-child(3), td:nth-child(3) { padding-left: 12px; } }
+td { overflow-wrap: anywhere; }
+th { text-align: left; font: 500 10.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 10px 12px 10px 0; border-bottom: 1.5px solid var(--navy); vertical-align: bottom; }
+td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; } td.n { font: 500 13px/1.5 var(--mono); }
+td b { font-weight: 700; } td small { display: block; color: var(--mute); font-size: 12px; }
+tr.off td { color: #9aa6c0; } tr.off td.n { text-decoration: none; }
+.pill { display: inline-block; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; background: rgba(10,28,68,.07); color: var(--mute); white-space: nowrap; }
+.pill.live { background: #dcfce7; color: #166534; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); margin: 1px 0 0; }
+.sum { margin: 26px 0 0; display: grid; gap: 0; max-width: 760px; margin-left: auto; }
+.sum div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.sum div span { color: var(--mute); } .sum div b { font: 600 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.sum .add { display: block; font: 500 11.5px/1.5 var(--mono); color: var(--mute); text-align: right; }
+.sum .big { border-top: 1.5px solid var(--navy); } .sum .big span { color: var(--navy); font-weight: 700; } .sum .big b { font: 800 clamp(26px, 3.4vw, 46px)/1 var(--f); letter-spacing: -.04em; color: var(--green); }
+.none { padding: 40px 0; color: var(--mute); font: 500 13px var(--mono); }
+footer { margin: 10vh 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--mute); font: 500 12px/1.6 var(--mono); }
+@media (max-width: 800px) { .get { grid-template-columns: minmax(0, 1fr); gap: 28px; } .sum { max-width: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="../">logicpacks</a><a class="back" href="../">Back</a></header>
+  <h1>What this software costs elsewhere. <em>Free here.</em></h1>
+  <p class="basis" id="basis"></p>
+
+  <h2>What you get from us</h2>
+  <div class="get">
+    <div>
+      <p class="lead">We don't sell the apps. We give you the resources to run them.</p>
+      <p style="margin:0">LogicPacks provides general-purpose compute, not any app as a subscription.</p>
+      <h3>What we provide</h3>
+      <ul><li>Compute, storage and networking</li><li>Automated installation, configuration and deployment</li><li>AI inference credits and endpoints</li><li>Image and video generation credits</li><li>Domains and HTTPS</li></ul>
+      <h3>How it works</h3>
+      <ul><li>You get your own compute environment</li><li>You choose which applications to install</li><li>LogicPacks automates the install and setup</li><li>Each user runs their own private instance</li><li>You can deploy practically anything your compute supports (any GitHub repository), subject to that application's own licence</li></ul>
+      <p style="margin:18px 0 0;font-weight:700">The applications themselves remain independently licensed.</p>
+    </div>
+    <svg viewBox="0 0 560 430" role="img" aria-label="LogicPacks account, then your compute environment, which runs n8n, WordPress, OpenSEO or any GitHub repository. The LogicPacks AI gateway and Domain plus HTTPS attach to the environment.">
+      <g fill="none" stroke="#0a1c44" stroke-width="1.5">
+        <rect x="180" y="8" width="200" height="50" rx="10" fill="#fff"/>
+        <path d="M280 58v38"/><path d="M274 88l6 8 6-8"/>
+        <rect x="130" y="96" width="300" height="74" rx="12" fill="#eaf3ff" stroke="#16a34a" stroke-width="2"/>
+        <path d="M130 133H96M430 133h34" stroke-dasharray="4 4"/>
+        <rect x="4" y="108" width="92" height="50" rx="10" fill="#fff"/><rect x="464" y="108" width="92" height="50" rx="10" fill="#fff"/>
+        <path d="M280 170v40M70 250v-40h420v40M210 210v40M350 210v40"/>
+        <rect x="10" y="250" width="120" height="50" rx="10" fill="#fff"/><rect x="150" y="250" width="120" height="50" rx="10" fill="#fff"/><rect x="290" y="250" width="120" height="50" rx="10" fill="#fff"/><rect x="430" y="250" width="120" height="50" rx="10" fill="#fff" stroke-dasharray="5 4"/>
+      </g>
+      <text x="280" y="38" text-anchor="middle">LogicPacks account</text>
+      <text x="280" y="128" text-anchor="middle">Your compute environment</text><text class="m" x="280" y="150" text-anchor="middle">PRIVATE · YOURS</text>
+      <text x="50" y="130" text-anchor="middle" style="font-size:11px">AI</text><text x="50" y="146" text-anchor="middle" style="font-size:11px">gateway</text>
+      <text x="510" y="130" text-anchor="middle" style="font-size:11px">Domain</text><text x="510" y="146" text-anchor="middle" style="font-size:11px">+ HTTPS</text>
+      <text x="70" y="280" text-anchor="middle">n8n</text><text x="210" y="280" text-anchor="middle">WordPress</text><text x="350" y="280" text-anchor="middle">OpenSEO</text>
+      <text x="490" y="272" text-anchor="middle" style="font-size:11px">any GitHub</text><text x="490" y="288" text-anchor="middle" style="font-size:11px">repository</text>
+      <text class="m" x="280" y="330" text-anchor="middle">EACH APP UNDER ITS OWN LICENCE</text>
+    </svg>
+  </div>
+
+  <h2>The numbers</h2>
+  <div id="out"><p class="none">Prices are being checked. Nothing to show yet.</p></div>
+  <footer id="foot">Prices are the vendors' own published list prices, shown for comparison. LogicPacks does not provide those products or their hosted plans.</footer>
+</div>
+<script>
+(async () => {
+  const get = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [P, cat, live] = await Promise.all([get('../pricing.json'), get('../catalog.json'), get('../apps.live.json')]);
+  if (!P || !Array.isArray(P.apps) || !P.apps.length) return;
+  const $ = s => document.querySelector(s), esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), url = u => typeof u === 'string' && /^https?:\/\//.test(u) ? u : '';
+  const usd = v => Number.isFinite(v) && v >= 0 ? '$' + (Math.floor(v * 100) / 100).toLocaleString('en', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) : '';
+  const yr = o => !o ? NaN : Number.isFinite(o.usd_per_year) ? o.usd_per_year : Number.isFinite(o.usd_per_month) ? o.usd_per_month * 12 : NaN;
+  const mo = o => !o ? NaN : Number.isFinite(o.usd_per_month) ? o.usd_per_month : Number.isFinite(o.usd_per_year) ? o.usd_per_year / 12 : NaN;
+  // each licence name was read from the project's own repository on 2026-12-10; the link is that file
+  const LIC = { n8n: ['Sustainable Use License', 'https://github.com/n8n-io/n8n/blob/master/LICENSE.md'], plausible: ['AGPL-3.0', 'https://github.com/plausible/analytics/blob/master/LICENSE.md'], wordpress: ['GPL-2.0-or-later', 'https://github.com/WordPress/WordPress/blob/master/license.txt'],
+    twenty: ['AGPL-3.0, some files commercial', 'https://github.com/twentyhq/twenty/blob/main/LICENSE'], listmonk: ['AGPL-3.0', 'https://github.com/knadh/listmonk/blob/master/LICENSE'], umami: ['MIT', 'https://github.com/umami-software/umami/blob/master/LICENSE'],
+    excalidraw: ['MIT', 'https://github.com/excalidraw/excalidraw/blob/master/LICENSE'], 'it-tools': ['GPL-3.0', 'https://github.com/CorentinTh/it-tools/blob/main/LICENSE'], openseo: ['MIT', 'https://github.com/every-app/open-seo/blob/main/LICENSE'] };
+  const C = Array.isArray(cat) ? cat : [], liveKeys = new Set(C.filter(e => e && e.status === 'verified').map(e => e.key));
+  if (live && typeof live === 'object') for (const [k, v] of Object.entries(live)) if (v && v.status === 'live') liveKeys.add(k.split('-')[0]), liveKeys.add(k);
+  if (P.basis) $('#basis').textContent = P.basis + (P.checked_at ? ' Checked ' + P.checked_at + '.' : ''); if (Array.isArray(P.caveats)) { const ul = document.createElement('ul'); ul.style.cssText = 'margin:14px 0 0;padding-left:18px'; P.caveats.forEach(c => { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); }); $('#foot').appendChild(ul); }
+  const rows = [], counted = new Set();
+  for (const a of P.apps) { if (!a || !a.name) continue; const isLive = liveKeys.has(a.key), ok = a.status === 'verified', ce = C.find(e => e.key === a.key), first = norm((ce && ce.alt_to && ce.alt_to[0]) || '');
+    // a product that is free to use is not a saving: it is neither counted nor listed
+    const isFreeP = p => !!p && (yr(p) === 0 || /^free\b/i.test(String(p.plan || '')) || p.billing === 'free');
+    const real = (Array.isArray(a.paid) ? a.paid : []).filter(p => p && !isFreeP(p)), paid = real.length ? real : [null];
+    paid.forEach((p, i) => { const y = yr(p), good = !!p && p.verified === true && y >= 0, n = norm(p && p.product);
+      // ticked to start with: what the front page adds up (apps live here, verified, the product each one is shown against, once per product)
+      let on = false; if (good && y > 0 && ok && isLive && !counted.has(n) && (first ? (n.startsWith(first) || first.startsWith(n)) : i === 0)) { on = true; counted.add(n); }
+      rows.push({ a, p, y, good, on, isLive, ok, firstOfApp: i === 0, span: paid.length }); }); }
+  const M = a => a.managed && a.managed.verified === true && yr(a.managed) > 0 ? yr(a.managed) : 0;
+  let h = '<div class="tw"><table><colgroup><col class="c0"><col class="c1"><col class="c9"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup><thead><tr><th></th><th>App you run</th><th>On LogicPacks</th><th>Paid product it stands in for</th><th>Plan and seats assumed</th><th class="n">What the paid product costs / month</th><th class="n">/ year</th><th class="n">What the project\'s own hosted plan costs / year</th><th>Licence</th><th>Source</th></tr></thead><tbody>';
+  rows.forEach((r, i) => { const { a, p } = r, lic = LIC[a.key], mg = a.managed, src = url(p && p.source), msrc = url(mg && mg.source);
+    h += '<tr class="' + (r.good ? '' : 'off') + '"><td><input type="checkbox" data-i="' + i + '"' + (r.good && r.y > 0 ? (r.on ? ' checked' : '') : ' disabled') + ' aria-label="Count ' + esc(p ? p.product : a.name) + '"></td>'
+      + '<td>' + (r.firstOfApp ? '<b>' + esc(a.name) + '</b>' : '') + '</td><td>' + (r.firstOfApp ? (r.isLive ? 'yes' : 'not yet') : '') + '</td>'
+      + '<td>' + (p ? esc(p.product) : '<small>no paid product to compare with</small>') + (p && p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td>'
+      + '<td>' + (p ? esc(p.plan || '') + (p.seats ? '<small>' + esc(p.seats) + (typeof p.seats === 'number' ? (p.seats === 1 ? ' seat' : ' seats') : '') + '</small>' : '') + (p.billing ? '<small>' + esc(p.billing) + '</small>' : '') : '') + '</td>'
+      + '<td class="n">' + (r.good ? usd(mo(p)) : '') + '</td><td class="n">' + (r.good ? usd(r.y) : p ? '<span class="pill">' + (yr(p) >= 0 ? 'not verified' : 'no public price / unverified') + '</span>' : '') + '</td>'
+      + '<td class="n">' + (r.firstOfApp ? (M(a) ? usd(M(a)) + (mg.plan ? '<small>' + esc(mg.plan) + '</small>' : '') : mg ? '<span class="pill">' + (yr(mg) >= 0 ? 'not verified' : 'no USD price') + '</span>' : '') : '') + '</td>'
+      + '<td>' + (r.firstOfApp && lic ? '<a href="' + lic[1] + '" rel="noopener" target="_blank">' + esc(lic[0]) + '</a>' : '') + '</td>'
+      + '<td>' + (src ? '<a href="' + esc(src) + '" rel="noopener nofollow" target="_blank">' + esc(new URL(src).hostname.replace(/^www\./, '')) + '</a>' : '') + (r.firstOfApp && msrc ? '<small><a href="' + esc(msrc) + '" rel="noopener nofollow" target="_blank">hosted plan</a></small>' : '') + (P.checked_at && (src || msrc) ? '<small>' + esc(P.checked_at) + '</small>' : '') + '</td></tr>'; });
+  h += '</tbody></table></div><div class="sum"><div><span>Paid products, your selection, per year</span><b><span class="add" id="addP"></span><span id="sumP"></span></b></div><div><span>The projects\' own hosted plans for the same apps, per year</span><b><span class="add" id="addM"></span><span id="sumM"></span></b></div><div class="big"><span>On LogicPacks</span><b>$0</b></div>'
+    + '<div><span>All listed apps, the first verified paid product of each, per year (includes apps not live here yet)</span><b id="sumAll"></b></div></div>';
+  $('#out').innerHTML = h;
+  const boxes = [...document.querySelectorAll('#out input')];
+  function total() { const pv = [], apps = new Set(); boxes.forEach(b => { if (b.checked) { const r = rows[+b.dataset.i]; pv.push(r.y); apps.add(r.a); } });
+    const mv = [...apps].map(M).filter(Boolean), s = v => v.reduce((x, y) => x + y, 0), list = v => v.length > 1 ? v.map(usd).join(' + ') + ' =' : '';
+    $('#addP').textContent = list(pv); $('#sumP').textContent = usd(s(pv)) || '$0'; $('#addM').textContent = list(mv); $('#sumM').textContent = usd(s(mv)) || '$0'; }
+  boxes.forEach(b => b.addEventListener('change', total)); total();
+  { const t = P.totals && P.totals.all_listed_paid_per_year, row = $('#sumAll').parentElement; if (Number.isFinite(t) && t > 0) $('#sumAll').textContent = usd(t); else row.remove(); }
+})();
+</script>
+</body>
+</html>

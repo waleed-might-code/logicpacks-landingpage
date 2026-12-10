@@ -1,0 +1,1889 @@
+{
+ "checked_at": "2026-12-10",
+ "basis": "Lowest paid plan on the vendor's own pricing page that roughly matches what the hosted open-source app gives a small team; per-seat products priced for 5 seats; yearly figure uses the annual-billing price when offered, otherwise monthly x 12; USD list prices only; headline is the higher of the first verified paid alternative and the project's own managed cloud.",
+ "caveats": [
+  "All pages were fetched on 2026-12-10 from a Pakistan IP address. Vendors that showed tax-inclusive, local-currency or region-adjusted prices (Wix, Squarespace, Shopify, Hostinger, HubSpot Starter, openai.com) are marked verified:false and are not counted; re-check them from a US connection.",
+  "billing 'as_displayed' means the page showed one price without labelling monthly vs annual in the fetched text; usd_per_year is that price x 12.",
+  "verified:true means the figure was read on the vendor's own page (or the vendor's own help centre for ChatGPT) on the checked_at date. Prices are list prices before tax and promotions unless the note says otherwise (Mailchimp).",
+  "EUR-only prices (n8n Cloud, Kimai Cloud, wallabag.it, Zammad) are recorded in native currency and not converted or counted."
+ ],
+ "counts": {
+  "apps": 57,
+  "verified_status": 8,
+  "pending": 34,
+  "proposed": 15,
+  "price_entries_verified": 86,
+  "price_entries_unverified": 26
+ },
+ "apps": [
+  {
+   "key": "it-tools",
+   "name": "IT Tools",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Online developer tool sites",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": null,
+     "verified": true,
+     "note": "No paid equivalent: the sites it replaces are free. No price claimed."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Online developer tool sites"
+  },
+  {
+   "key": "excalidraw",
+   "name": "Excalidraw",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Miro",
+     "plan": "Starter",
+     "seats": 5,
+     "usd_per_month": 40,
+     "usd_per_year": 480,
+     "billing": "annual",
+     "source": "https://miro.com/pricing/",
+     "verified": true,
+     "note": "$8/member/month billed yearly. Monthly-billing price not shown in fetched text. 5 seats.",
+     "usd_per_seat_month": 8
+    }
+   ],
+   "managed": {
+    "provider": "Excalidraw+",
+    "plan": "Plus",
+    "usd_per_month": 30,
+    "usd_per_year": 360,
+    "source": "https://plus.excalidraw.com/pricing",
+    "verified": true,
+    "note": "'$6 a month per user' (page says 'save 14%' for annual; period of the $6 not labelled). 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 6
+   },
+   "headline_usd_per_year": 480,
+   "headline_from": "paid",
+   "headline_product": "Miro"
+  },
+  {
+   "key": "plausible",
+   "name": "Plausible",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Google Analytics",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://marketingplatform.google.com/about/analytics/",
+     "verified": true,
+     "note": "Standard Google Analytics is free of charge (page: 'free of charge'). Analytics 360 is the enterprise tier and has no list price, so it is not used."
+    }
+   ],
+   "managed": {
+    "provider": "Plausible Cloud",
+    "plan": "Starter (10k monthly pageviews)",
+    "usd_per_month": 9,
+    "usd_per_year": 108,
+    "source": "https://plausible.io/#pricing",
+    "verified": true,
+    "note": "$9/month at the 10k pageviews tier. Yearly price not shown in fetched text, so monthly x 12."
+   },
+   "headline_usd_per_year": 108,
+   "headline_from": "managed",
+   "headline_product": "Plausible Cloud"
+  },
+  {
+   "key": "umami",
+   "name": "Umami",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Google Analytics",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://marketingplatform.google.com/about/analytics/",
+     "verified": true,
+     "note": "Standard Google Analytics is free of charge (page: 'free of charge'). Analytics 360 is the enterprise tier and has no list price, so it is not used."
+    }
+   ],
+   "managed": {
+    "provider": "Umami Cloud",
+    "plan": "Pro (1M events/mo)",
+    "usd_per_month": 20,
+    "usd_per_year": 240,
+    "source": "https://umami.is/pricing",
+    "verified": true,
+    "note": "$20/month. Hobby tier is free (100K events)."
+   },
+   "headline_usd_per_year": 240,
+   "headline_from": "managed",
+   "headline_product": "Umami Cloud"
+  },
+  {
+   "key": "n8n",
+   "name": "n8n",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Zapier",
+     "plan": "Professional (750 tasks/mo)",
+     "seats": 1,
+     "usd_per_month": 19.99,
+     "usd_per_year": 239.88,
+     "billing": "annual",
+     "source": "https://zapier.com/pricing",
+     "verified": true,
+     "note": "$19.99/mo billed annually, $29.99/mo billed monthly. Not per seat. Team plan is $69/mo annual.",
+     "usd_per_month_billed_monthly": 29.99
+    },
+    {
+     "product": "Make",
+     "plan": "Core (10,000 credits/mo)",
+     "seats": 1,
+     "usd_per_month": 9,
+     "usd_per_year": 108,
+     "billing": "as_displayed",
+     "source": "https://www.make.com/en/pricing",
+     "verified": true,
+     "note": "Page shows $9/mo with a 'Save 15%' badge; the billing period for the shown price is not labelled."
+    }
+   ],
+   "managed": {
+    "provider": "n8n Cloud",
+    "plan": "Starter (2.5K executions)",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://n8n.io/pricing/",
+    "verified": false,
+    "note": "Listed in EUR only: 20 EUR/mo billed annually (240 EUR/yr). No USD list price on the page, so not counted.",
+    "currency": "EUR",
+    "native_per_month": 20,
+    "native_per_year": 240
+   },
+   "headline_usd_per_year": 239.88,
+   "headline_from": "paid",
+   "headline_product": "Zapier"
+  },
+  {
+   "key": "wordpress",
+   "name": "WordPress",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Wix",
+     "plan": "Light",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.wix.com/plans",
+     "verified": false,
+     "note": "Page was only readable from a Pakistan IP and showed $17.77/mo 'Price includes GST' (tax-inclusive regional price). US list price not confirmed."
+    },
+    {
+     "product": "Squarespace",
+     "plan": "Basic",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.squarespace.com/pricing",
+     "verified": false,
+     "note": "Page as served showed '$19/mo $12/mo' (pay annually to save up to 36%). Looks region-adjusted and the monthly/annual mapping is inferred, so not counted."
+    },
+    {
+     "product": "Hostinger Website Builder",
+     "plan": "Premium",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "48-month term",
+     "source": "https://www.hostinger.com/website-builder",
+     "verified": false,
+     "note": "Shown: $1.99/mo on a 48-month prepaid term ($95.52 upfront), renews at $10.99/mo. Promotional multi-year price, region-dependent; not counted."
+    }
+   ],
+   "managed": {
+    "provider": "WordPress.com",
+    "plan": "Personal",
+    "usd_per_month": 4,
+    "usd_per_year": 48,
+    "source": "https://wordpress.com/pricing/",
+    "verified": true,
+    "note": "US$4/mo billed annually, US$9/mo billed monthly. Premium is $8/$18.",
+    "usd_per_month_billed_monthly": 9
+   },
+   "headline_usd_per_year": 48,
+   "headline_from": "managed",
+   "headline_product": "WordPress.com"
+  },
+  {
+   "key": "listmonk",
+   "name": "listmonk",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Mailchimp",
+     "plan": "Essentials (up to 500 contacts)",
+     "seats": 1,
+     "usd_per_month": 13,
+     "usd_per_year": 156,
+     "billing": "as_displayed",
+     "source": "https://mailchimp.com/pricing/marketing/",
+     "verified": true,
+     "note": "Displayed as '$13.00/mo for 12 months' with a 'Save 50%' banner; the regular price after 12 months is filled in by script and could not be read. The lower displayed figure is used."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 156,
+   "headline_from": "paid",
+   "headline_product": "Mailchimp"
+  },
+  {
+   "key": "twenty",
+   "name": "Twenty",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Salesforce",
+     "plan": "Starter Suite",
+     "seats": 5,
+     "usd_per_month": 125,
+     "usd_per_year": 1500,
+     "billing": "annual",
+     "source": "https://www.salesforce.com/sales/pricing/",
+     "verified": true,
+     "note": "$25/user/month, billed monthly or annually (same price). 5 seats.",
+     "usd_per_seat_month": 25
+    },
+    {
+     "product": "HubSpot CRM",
+     "plan": "Starter Customer Platform",
+     "seats": 5,
+     "usd_per_month": 35,
+     "usd_per_year": 420,
+     "billing": "annual",
+     "source": "https://www.hubspot.com/pricing/crm",
+     "verified": false,
+     "note": "Page shows $7/seat/mo (upfront annual payment) and $20/seat/mo as the normal price; the $7 looks like a limited-time or regional rate, so not counted. 5 seats at $20 would be $1,200/yr.",
+     "usd_per_seat_month": 7
+    }
+   ],
+   "managed": {
+    "provider": "Twenty Cloud",
+    "plan": "Pro",
+    "usd_per_month": 45,
+    "usd_per_year": 540,
+    "source": "https://twenty.com/pricing",
+    "verified": true,
+    "note": "$9/user/month billed yearly. Monthly-billing price not shown in fetched text. 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 9
+   },
+   "headline_usd_per_year": 1500,
+   "headline_from": "paid",
+   "headline_product": "Salesforce"
+  },
+  {
+   "key": "openseo",
+   "name": "OpenSEO",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Semrush",
+     "plan": "SEO (entry plan)",
+     "seats": 1,
+     "usd_per_month": 117.33,
+     "usd_per_year": 1407.96,
+     "billing": "annual",
+     "source": "https://www.semrush.com/prices/",
+     "verified": true,
+     "note": "$117.33/mo billed annually, $139/mo billed monthly.",
+     "usd_per_month_billed_monthly": 139
+    },
+    {
+     "product": "Ahrefs",
+     "plan": "Lite",
+     "seats": 1,
+     "usd_per_month": 129,
+     "usd_per_year": 1548,
+     "billing": "monthly",
+     "source": "https://ahrefs.com/pricing",
+     "verified": true,
+     "note": "$129/mo billed monthly. Page says 'pay annually, save up to 17%' but shows no annual figure. A $29 Starter plan also exists."
+    }
+   ],
+   "managed": {
+    "provider": "OpenSEO (hosted)",
+    "plan": "usage-based",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://openseo.so/",
+    "verified": false,
+    "note": "Hosted version is billed by usage; no list price on the page. Also needs paid DataForSEO data when self-hosted."
+   },
+   "note": "Not deployed (apps.live.json).",
+   "headline_usd_per_year": 1407.96,
+   "headline_from": "paid",
+   "headline_product": "Semrush"
+  },
+  {
+   "key": "open-webui",
+   "name": "Open WebUI",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "ChatGPT",
+     "plan": "Business (Standard seat)",
+     "seats": 5,
+     "usd_per_month": 100,
+     "usd_per_year": 1200,
+     "billing": "annual",
+     "source": "https://help.openai.com/en/articles/8792828-what-is-chatgpt-team",
+     "verified": true,
+     "note": "$20/user/month billed annually, $25 billed monthly. Source is OpenAI's own help centre: chatgpt.com/pricing renders prices by script and openai.com showed PKR from our location. Open WebUI is only the chat interface; model/API costs are separate.",
+     "usd_per_seat_month": 20,
+     "usd_per_month_billed_monthly": 125
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 1200,
+   "headline_from": "paid",
+   "headline_product": "ChatGPT"
+  },
+  {
+   "key": "drawio",
+   "name": "draw.io",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Lucidchart",
+     "plan": "Individual/Team",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://lucid.app/pricing/lucidchart",
+     "verified": false,
+     "note": "Pricing page returned no plan text (script-rendered / 403). Not counted."
+    }
+   ],
+   "managed": {
+    "provider": "draw.io (app.diagrams.net)",
+    "plan": "Free",
+    "usd_per_month": 0,
+    "usd_per_year": 0,
+    "source": "https://www.drawio.com/",
+    "verified": true,
+    "note": "The project's own online editor is free: 'Free forever, no sign-up required'."
+   },
+   "headline_usd_per_year": 0,
+   "headline_from": "managed",
+   "headline_product": "draw.io (app.diagrams.net)"
+  },
+  {
+   "key": "stirling-pdf",
+   "name": "Stirling PDF",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Adobe Acrobat",
+     "plan": "Acrobat Standard for teams",
+     "seats": 5,
+     "usd_per_month": 84.95,
+     "usd_per_year": 1019.4,
+     "billing": "annual",
+     "source": "https://www.adobe.com/acrobat/pricing.html",
+     "verified": true,
+     "note": "US$16.99/mo per license (annual, billed monthly); US$203.88/yr prepaid per license. 5 licenses.",
+     "usd_per_seat_month": 16.99
+    }
+   ],
+   "managed": {
+    "provider": "Stirling PDF Cloud",
+    "plan": "Team",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://www.stirling.com/pricing",
+    "verified": false,
+    "note": "Page text says '$1/user/month, yearly billing' while its structured data says $10/user/year. Conflicting, so not counted."
+   },
+   "headline_usd_per_year": 1019.4,
+   "headline_from": "paid",
+   "headline_product": "Adobe Acrobat"
+  },
+  {
+   "key": "changedetection",
+   "name": "changedetection.io",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Visualping",
+     "plan": "Personal 1K (1,000 checks/mo)",
+     "seats": 1,
+     "usd_per_month": 10,
+     "usd_per_year": 120,
+     "billing": "annual",
+     "source": "https://visualping.io/pricing",
+     "verified": true,
+     "note": "$120/yr ($10/mo); $14/mo billed monthly.",
+     "usd_per_month_billed_monthly": 14
+    }
+   ],
+   "managed": {
+    "provider": "changedetection.io (hosted)",
+    "plan": "Subscription (up to 5,000 URLs)",
+    "usd_per_month": 8.99,
+    "usd_per_year": 107.88,
+    "source": "https://changedetection.io/",
+    "verified": true,
+    "note": "$8.99/month."
+   },
+   "headline_usd_per_year": 120,
+   "headline_from": "paid",
+   "headline_product": "Visualping"
+  },
+  {
+   "key": "grafana",
+   "name": "Grafana",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Datadog",
+     "plan": "Infrastructure Monitoring Pro",
+     "seats": 1,
+     "usd_per_month": 15,
+     "usd_per_year": 180,
+     "billing": "annual",
+     "source": "https://www.datadoghq.com/pricing/",
+     "verified": true,
+     "note": "$15 per host/month billed annually, $18 on-demand. Priced for 1 host (per-host, not per-seat).",
+     "usd_per_month_billed_monthly": 18
+    }
+   ],
+   "managed": {
+    "provider": "Grafana Cloud",
+    "plan": "Pro",
+    "usd_per_month": 19,
+    "usd_per_year": 228,
+    "source": "https://grafana.com/pricing/",
+    "verified": true,
+    "note": "$19/month platform fee plus usage. A free tier exists."
+   },
+   "headline_usd_per_year": 228,
+   "headline_from": "managed",
+   "headline_product": "Grafana Cloud"
+  },
+  {
+   "key": "searxng",
+   "name": "SearXNG",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Google Search",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": null,
+     "verified": true,
+     "note": "Google Search is free to use. No price claimed."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Google Search"
+  },
+  {
+   "key": "etherpad",
+   "name": "Etherpad",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Google Docs",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://workspace.google.com/pricing",
+     "verified": true,
+     "note": "Google Docs is free with a personal Google account, so priced at 0. (Workspace Business Starter is $7/user/mo if a team wants it; counted under Nextcloud only.)"
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Google Docs"
+  },
+  {
+   "key": "cyberchef",
+   "name": "CyberChef",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Online encoders/decoders",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": null,
+     "verified": true,
+     "note": "No paid equivalent. No price claimed."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Online encoders/decoders"
+  },
+  {
+   "key": "hoppscotch",
+   "name": "Hoppscotch",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Postman",
+     "plan": "Solo",
+     "seats": 1,
+     "usd_per_month": 9,
+     "usd_per_year": 108,
+     "billing": "annual",
+     "source": "https://www.postman.com/pricing/",
+     "verified": true,
+     "note": "$9/month billed annually, 1 user. Our recipe is the Hoppscotch frontend only (no team sync), so the single-user plan is used, not Team ($19/user/mo)."
+    }
+   ],
+   "managed": {
+    "provider": "Hoppscotch Cloud",
+    "plan": "Business",
+    "usd_per_month": 6,
+    "usd_per_year": 72,
+    "source": "https://hoppscotch.com/pricing",
+    "verified": true,
+    "note": "$6 per user/month billed annually. 1 seat to match the paid comparison. Free tier exists.",
+    "seats": 1,
+    "usd_per_seat_month": 6
+   },
+   "headline_usd_per_year": 108,
+   "headline_from": "paid",
+   "headline_product": "Postman"
+  },
+  {
+   "key": "nextcloud",
+   "name": "Nextcloud",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Google Workspace",
+     "plan": "Business Starter (30 GB/user)",
+     "seats": 5,
+     "usd_per_month": 35,
+     "usd_per_year": 420,
+     "billing": "annual",
+     "source": "https://workspace.google.com/pricing",
+     "verified": true,
+     "note": "$7.00/user/month on annual commitment (intro $6.30 offered). 5 seats.",
+     "usd_per_seat_month": 7
+    },
+    {
+     "product": "Dropbox",
+     "plan": "Business Standard",
+     "seats": 5,
+     "usd_per_month": 75,
+     "usd_per_year": 900,
+     "billing": "as_displayed",
+     "source": "https://www.dropbox.com/plans",
+     "verified": true,
+     "note": "$15/user/month as displayed (billing period not labelled in fetched text). 5 seats.",
+     "usd_per_seat_month": 15
+    }
+   ],
+   "managed": {
+    "provider": "Nextcloud",
+    "plan": "no first-party small-team hosting",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://nextcloud.com/pricing/",
+    "verified": false,
+    "note": "Nextcloud GmbH sells Enterprise subscriptions (100+ users), not small-team hosting; third-party hosts vary. Page not used."
+   },
+   "headline_usd_per_year": 420,
+   "headline_from": "paid",
+   "headline_product": "Google Workspace"
+  },
+  {
+   "key": "gitea",
+   "name": "Gitea",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "GitHub",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 20,
+     "usd_per_year": 240,
+     "billing": "as_displayed",
+     "source": "https://github.com/pricing",
+     "verified": true,
+     "note": "$4 per user/month. 5 seats.",
+     "usd_per_seat_month": 4
+    }
+   ],
+   "managed": {
+    "provider": "Gitea Cloud",
+    "plan": "Cloud",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://about.gitea.com/pricing/",
+    "verified": false,
+    "note": "Cloud price is behind a toggle and not in the page text. Self-managed Enterprise shows '$9.5 $19 /user/month' (1-year commitment)."
+   },
+   "headline_usd_per_year": 240,
+   "headline_from": "paid",
+   "headline_product": "GitHub"
+  },
+  {
+   "key": "forgejo",
+   "name": "Forgejo",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "GitHub",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 20,
+     "usd_per_year": 240,
+     "billing": "as_displayed",
+     "source": "https://github.com/pricing",
+     "verified": true,
+     "note": "$4 per user/month. 5 seats.",
+     "usd_per_seat_month": 4
+    }
+   ],
+   "managed": null,
+   "note": "No first-party managed offering (Codeberg is a free community host).",
+   "headline_usd_per_year": 240,
+   "headline_from": "paid",
+   "headline_product": "GitHub"
+  },
+  {
+   "key": "nocodb",
+   "name": "NocoDB",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Airtable",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 100,
+     "usd_per_year": 1200,
+     "billing": "annual",
+     "source": "https://airtable.com/pricing",
+     "verified": true,
+     "note": "$20/seat/month billed annually. Monthly-billing price not shown in fetched text. 5 seats.",
+     "usd_per_seat_month": 20
+    }
+   ],
+   "managed": {
+    "provider": "NocoDB Cloud",
+    "plan": "Plus",
+    "usd_per_month": 60,
+    "usd_per_year": 720,
+    "source": "https://nocodb.com/pricing",
+    "verified": true,
+    "note": "$12/seat/month billed annually, $15 billed monthly. 5 seats. Free tier up to 3 users.",
+    "seats": 5,
+    "usd_per_seat_month": 12,
+    "usd_per_month_billed_monthly": 75
+   },
+   "headline_usd_per_year": 1200,
+   "headline_from": "paid",
+   "headline_product": "Airtable"
+  },
+  {
+   "key": "pocketbase",
+   "name": "PocketBase",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Firebase",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://firebase.google.com/pricing",
+     "verified": true,
+     "note": "Spark plan is no-cost; Blaze is pay-as-you-go with no fixed fee. Priced at 0."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Firebase"
+  },
+  {
+   "key": "vaultwarden",
+   "name": "Vaultwarden",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "1Password",
+     "plan": "Teams Starter Pack",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://1password.com/pricing/password-manager",
+     "verified": false,
+     "note": "Team/business prices were not in the page text (page showed only Individual $3.99 and Families $5.99 regular, billed yearly). Not counted."
+    }
+   ],
+   "managed": {
+    "provider": "Bitwarden (cloud)",
+    "plan": "Teams",
+    "usd_per_month": 20,
+    "usd_per_year": 240,
+    "source": "https://bitwarden.com/pricing/business/",
+    "verified": true,
+    "note": "$4/user/month billed annually. 5 seats. Vaultwarden is a Bitwarden-compatible server, not Bitwarden's own code; this is the official cloud for the same clients.",
+    "seats": 5,
+    "usd_per_seat_month": 4
+   },
+   "headline_usd_per_year": 240,
+   "headline_from": "managed",
+   "headline_product": "Bitwarden (cloud)"
+  },
+  {
+   "key": "wallabag",
+   "name": "wallabag",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Instapaper",
+     "plan": "Premium",
+     "seats": 1,
+     "usd_per_month": 5.0,
+     "usd_per_year": 59.99,
+     "billing": "annual",
+     "source": "https://www.instapaper.com/premium",
+     "verified": true,
+     "note": "$59.99 per year, or $5.99 per month. (Pocket, the other alternative, has shut down.)",
+     "usd_per_month_billed_monthly": 5.99
+    }
+   ],
+   "managed": {
+    "provider": "wallabag.it",
+    "plan": "Hosted",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://www.wallabag.it/en",
+    "verified": false,
+    "note": "Listed in EUR: 'from 11 EUR a year'. No USD price, so not counted.",
+    "currency": "EUR",
+    "native_per_year": 11
+   },
+   "headline_usd_per_year": 59.99,
+   "headline_from": "paid",
+   "headline_product": "Instapaper"
+  },
+  {
+   "key": "bookstack",
+   "name": "BookStack",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Confluence",
+     "plan": "Standard",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.atlassian.com/software/confluence/pricing",
+     "verified": false,
+     "note": "Atlassian pricing page is script-rendered; no prices in fetched text. Not counted."
+    },
+    {
+     "product": "Notion",
+     "plan": "Plus",
+     "seats": 5,
+     "usd_per_month": 50,
+     "usd_per_year": 600,
+     "billing": "as_displayed",
+     "source": "https://www.notion.com/pricing",
+     "verified": true,
+     "note": "$10 per seat/month as displayed ('Save up to 20% with yearly'; which period the $10 is for is not labelled). 5 seats.",
+     "usd_per_seat_month": 10
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 600,
+   "headline_from": "paid",
+   "headline_product": "Notion"
+  },
+  {
+   "key": "espocrm",
+   "name": "EspoCRM",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Salesforce",
+     "plan": "Starter Suite",
+     "seats": 5,
+     "usd_per_month": 125,
+     "usd_per_year": 1500,
+     "billing": "annual",
+     "source": "https://www.salesforce.com/sales/pricing/",
+     "verified": true,
+     "note": "$25/user/month, billed monthly or annually (same price). 5 seats.",
+     "usd_per_seat_month": 25
+    },
+    {
+     "product": "HubSpot CRM",
+     "plan": "Starter Customer Platform",
+     "seats": 5,
+     "usd_per_month": 35,
+     "usd_per_year": 420,
+     "billing": "annual",
+     "source": "https://www.hubspot.com/pricing/crm",
+     "verified": false,
+     "note": "Page shows $7/seat/mo (upfront annual payment) and $20/seat/mo as the normal price; the $7 looks like a limited-time or regional rate, so not counted. 5 seats at $20 would be $1,200/yr.",
+     "usd_per_seat_month": 7
+    }
+   ],
+   "managed": {
+    "provider": "EspoCRM Cloud",
+    "plan": "Basic",
+    "usd_per_month": 75,
+    "usd_per_year": 900,
+    "source": "https://www.espocrm.com/cloud/",
+    "verified": true,
+    "note": "$15.00/user/month, minimum 3 users, billed for 6 months or 1 year. 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 15
+   },
+   "headline_usd_per_year": 1500,
+   "headline_from": "paid",
+   "headline_product": "Salesforce"
+  },
+  {
+   "key": "metabase",
+   "name": "Metabase",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Tableau",
+     "plan": "Creator",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.tableau.com/pricing",
+     "verified": false,
+     "note": "tableau.com returned HTTP 403 to every fetch. Not counted."
+    },
+    {
+     "product": "Looker",
+     "plan": "Standard",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://cloud.google.com/looker/pricing",
+     "verified": false,
+     "note": "Contact sales; no list price. Page not fetched.",
+     "contact_sales": true
+    }
+   ],
+   "managed": {
+    "provider": "Metabase Cloud",
+    "plan": "Starter (5 users included)",
+    "usd_per_month": 90,
+    "usd_per_year": 1080,
+    "source": "https://www.metabase.com/pricing/",
+    "verified": true,
+    "note": "$1,080/yr billed annually, or $100/mo billed monthly; 5 users included, extra users $6/mo.",
+    "usd_per_month_billed_monthly": 100
+   },
+   "headline_usd_per_year": 1080,
+   "headline_from": "managed",
+   "headline_product": "Metabase Cloud"
+  },
+  {
+   "key": "ghost",
+   "name": "Ghost",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Substack",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://substack.com/pricing",
+     "verified": true,
+     "note": "Publishing is free; Substack takes 10% of paid-subscription revenue. Priced at 0. (Medium is also free to publish on.)"
+    }
+   ],
+   "managed": {
+    "provider": "Ghost(Pro)",
+    "plan": "Starter (up to 1,000 members)",
+    "usd_per_month": 18,
+    "usd_per_year": 216,
+    "source": "https://ghost.org/pricing/",
+    "verified": true,
+    "note": "$18/mo billed yearly. Monthly-billing price not shown in fetched text."
+   },
+   "headline_usd_per_year": 216,
+   "headline_from": "managed",
+   "headline_product": "Ghost(Pro)"
+  },
+  {
+   "key": "uptime-kuma",
+   "name": "Uptime Kuma",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "UptimeRobot",
+     "plan": "Solo (10 monitors)",
+     "seats": 1,
+     "usd_per_month": 9,
+     "usd_per_year": 108,
+     "billing": "annual",
+     "source": "https://uptimerobot.com/pricing/",
+     "verified": true,
+     "note": "$108/yr ($9/mo) billed annually, $10/mo billed monthly. UptimeRobot also has a free plan (50 monitors, 5-min checks).",
+     "usd_per_month_billed_monthly": 10
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 108,
+   "headline_from": "paid",
+   "headline_product": "UptimeRobot"
+  },
+  {
+   "key": "memos",
+   "name": "Memos",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Google Keep",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": null,
+     "verified": true,
+     "note": "Google Keep / Apple Notes are free. No price claimed."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Google Keep"
+  },
+  {
+   "key": "actual",
+   "name": "Actual Budget",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "YNAB",
+     "plan": "Annual plan",
+     "seats": 1,
+     "usd_per_month": 9.08,
+     "usd_per_year": 109,
+     "billing": "annual",
+     "source": "https://www.ynab.com/pricing",
+     "verified": true,
+     "note": "$109 paid annually, or $14.99/month.",
+     "usd_per_month_billed_monthly": 14.99
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 109,
+   "headline_from": "paid",
+   "headline_product": "YNAB"
+  },
+  {
+   "key": "navidrome",
+   "name": "Navidrome",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Spotify",
+     "plan": "Premium Individual",
+     "seats": 1,
+     "usd_per_month": 12.99,
+     "usd_per_year": 155.88,
+     "billing": "monthly",
+     "source": "https://www.spotify.com/us/premium/",
+     "verified": true,
+     "note": "$12.99/month (US page). NOT a like-for-like comparison: Navidrome streams music you already own and includes no catalogue. Excluded from totals and headline.",
+     "comparable": false
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": null,
+   "headline_from": null,
+   "headline_product": null
+  },
+  {
+   "key": "kimai",
+   "name": "Kimai",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Toggl Track",
+     "plan": "Starter",
+     "seats": 5,
+     "usd_per_month": 45,
+     "usd_per_year": 540,
+     "billing": "annual",
+     "source": "https://toggl.com/track/pricing/",
+     "verified": true,
+     "note": "$9/user/month billed annually, $12 billed monthly (toggle mapping inferred from 'save up to 33%'). 5 seats.",
+     "usd_per_seat_month": 9
+    },
+    {
+     "product": "Harvest",
+     "plan": "Teams",
+     "seats": 5,
+     "usd_per_month": 45,
+     "usd_per_year": 540,
+     "billing": "annual",
+     "source": "https://www.getharvest.com/pricing",
+     "verified": true,
+     "note": "$9/seat/month ($108/seat billed annually), $11 billed monthly. 5 seats.",
+     "usd_per_seat_month": 9
+    }
+   ],
+   "managed": {
+    "provider": "Kimai Cloud",
+    "plan": "Standard",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://www.kimai.cloud/",
+    "verified": false,
+    "note": "Listed in EUR: 2.99 EUR/user/mo billed annually (3.99 monthly). No USD price, so not counted.",
+    "currency": "EUR",
+    "native_per_month": 14.95,
+    "native_per_year": 179.4,
+    "seats": 5
+   },
+   "headline_usd_per_year": 540,
+   "headline_from": "paid",
+   "headline_product": "Toggl Track"
+  },
+  {
+   "key": "docuseal",
+   "name": "DocuSeal",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "DocuSign",
+     "plan": "eSignature Standard",
+     "seats": 5,
+     "usd_per_month": 150,
+     "usd_per_year": 1800,
+     "billing": "annual",
+     "source": "https://ecom.docusign.com/plans-and-pricing/esignature",
+     "verified": true,
+     "note": "$30/user/month billed annually (Personal is $11/mo, single user). Monthly-billing price not shown in fetched text. 5 seats.",
+     "usd_per_seat_month": 30
+    }
+   ],
+   "managed": {
+    "provider": "DocuSeal Cloud",
+    "plan": "Pro",
+    "usd_per_month": 83.33,
+    "usd_per_year": 1000,
+    "source": "https://www.docuseal.com/pricing",
+    "verified": true,
+    "note": "$200/user/year, or $20/user/month. 5 seats. A free cloud tier exists.",
+    "seats": 5,
+    "usd_per_seat_month": 16.67,
+    "usd_per_month_billed_monthly": 100
+   },
+   "headline_usd_per_year": 1800,
+   "headline_from": "paid",
+   "headline_product": "DocuSign"
+  },
+  {
+   "key": "vikunja",
+   "name": "Vikunja",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Todoist",
+     "plan": "Business",
+     "seats": 5,
+     "usd_per_month": 40,
+     "usd_per_year": 480,
+     "billing": "annual",
+     "source": "https://todoist.com/pricing",
+     "verified": true,
+     "note": "US$8/user/month billed yearly ($96), $10 billed monthly. 5 seats.",
+     "usd_per_seat_month": 8,
+     "usd_per_month_billed_monthly": 50
+    },
+    {
+     "product": "Trello",
+     "plan": "Standard",
+     "seats": 5,
+     "usd_per_month": 25,
+     "usd_per_year": 300,
+     "billing": "annual",
+     "source": "https://trello.com/pricing",
+     "verified": true,
+     "note": "$5 USD per user/month billed annually ($6 billed monthly). 5 seats.",
+     "usd_per_seat_month": 5,
+     "usd_per_month_billed_monthly": 30
+    }
+   ],
+   "managed": {
+    "provider": "Vikunja Cloud",
+    "plan": "Hosted",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://vikunja.io/",
+    "verified": false,
+    "note": "vikunja.cloud redirects to vikunja.io; no hosted price found."
+   },
+   "headline_usd_per_year": 480,
+   "headline_from": "paid",
+   "headline_product": "Todoist"
+  },
+  {
+   "key": "freshrss",
+   "name": "FreshRSS",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Feedly",
+     "plan": "Pro",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://feedly.com/i/pro",
+     "verified": false,
+     "note": "Page is script-rendered; no prices in fetched text. Not counted."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": null,
+   "headline_from": null,
+   "headline_product": null
+  },
+  {
+   "key": "shlink",
+   "name": "Shlink",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Bitly",
+     "plan": "Core",
+     "seats": 1,
+     "usd_per_month": 10,
+     "usd_per_year": 120,
+     "billing": "annual",
+     "source": "https://bitly.com/pages/pricing",
+     "verified": true,
+     "note": "$10/month, annual billing only."
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 120,
+   "headline_from": "paid",
+   "headline_product": "Bitly"
+  },
+  {
+   "key": "activepieces",
+   "name": "Activepieces",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Zapier",
+     "plan": "Professional (750 tasks/mo)",
+     "seats": 1,
+     "usd_per_month": 19.99,
+     "usd_per_year": 239.88,
+     "billing": "annual",
+     "source": "https://zapier.com/pricing",
+     "verified": true,
+     "note": "$19.99/mo billed annually, $29.99/mo billed monthly. Not per seat. Team plan is $69/mo annual.",
+     "usd_per_month_billed_monthly": 29.99
+    },
+    {
+     "product": "Make",
+     "plan": "Core (10,000 credits/mo)",
+     "seats": 1,
+     "usd_per_month": 9,
+     "usd_per_year": 108,
+     "billing": "as_displayed",
+     "source": "https://www.make.com/en/pricing",
+     "verified": true,
+     "note": "Page shows $9/mo with a 'Save 15%' badge; the billing period for the shown price is not labelled."
+    }
+   ],
+   "managed": {
+    "provider": "Activepieces Cloud",
+    "plan": "Plus",
+    "usd_per_month": 20,
+    "usd_per_year": 240,
+    "source": "https://www.activepieces.com/pricing",
+    "verified": true,
+    "note": "$20/month flat, up to 5 users. Free tier exists."
+   },
+   "headline_usd_per_year": 240,
+   "headline_from": "managed",
+   "headline_product": "Activepieces Cloud"
+  },
+  {
+   "key": "baserow",
+   "name": "Baserow",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Airtable",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 100,
+     "usd_per_year": 1200,
+     "billing": "annual",
+     "source": "https://airtable.com/pricing",
+     "verified": true,
+     "note": "$20/seat/month billed annually. Monthly-billing price not shown in fetched text. 5 seats.",
+     "usd_per_seat_month": 20
+    }
+   ],
+   "managed": {
+    "provider": "Baserow Cloud",
+    "plan": "Premium",
+    "usd_per_month": 50,
+    "usd_per_year": 600,
+    "source": "https://baserow.io/pricing",
+    "verified": true,
+    "note": "$10/user/month billed yearly, $12 billed monthly. 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 10,
+    "usd_per_month_billed_monthly": 60
+   },
+   "headline_usd_per_year": 1200,
+   "headline_from": "paid",
+   "headline_product": "Airtable"
+  },
+  {
+   "key": "mattermost",
+   "name": "Mattermost",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Slack",
+     "plan": "Pro",
+     "seats": 5,
+     "usd_per_month": 36.25,
+     "usd_per_year": 435,
+     "billing": "annual",
+     "source": "https://slack.com/pricing",
+     "verified": true,
+     "note": "$7.25/user/month billed annually, $8.75 billed monthly (standard price; a 3-month promo was showing). 5 seats.",
+     "usd_per_seat_month": 7.25,
+     "usd_per_month_billed_monthly": 43.75
+    }
+   ],
+   "managed": {
+    "provider": "Mattermost",
+    "plan": "Professional",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://mattermost.com/pricing/",
+    "verified": false,
+    "note": "Every plan now shows 'Contact Sales'; no list price.",
+    "contact_sales": true
+   },
+   "headline_usd_per_year": 435,
+   "headline_from": "paid",
+   "headline_product": "Slack"
+  },
+  {
+   "key": "cal",
+   "name": "Cal.com",
+   "status": "pending",
+   "paid": [
+    {
+     "product": "Calendly",
+     "plan": "Standard",
+     "seats": 5,
+     "usd_per_month": 50,
+     "usd_per_year": 600,
+     "billing": "as_displayed",
+     "source": "https://calendly.com/pricing",
+     "verified": true,
+     "note": "$10/seat/mo as displayed (billing period not labelled in fetched text). 5 seats.",
+     "usd_per_seat_month": 10
+    }
+   ],
+   "managed": {
+    "provider": "Cal.com",
+    "plan": "Teams",
+    "usd_per_month": 60,
+    "usd_per_year": 720,
+    "source": "https://cal.com/pricing",
+    "verified": true,
+    "note": "$12/user/month billed yearly, $16 billed monthly. 5 seats. Individual plan is free.",
+    "seats": 5,
+    "usd_per_seat_month": 12,
+    "usd_per_month_billed_monthly": 80
+   },
+   "headline_usd_per_year": 720,
+   "headline_from": "managed",
+   "headline_product": "Cal.com"
+  },
+  {
+   "key": "chatwoot",
+   "name": "Chatwoot",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Intercom",
+     "plan": "Essential",
+     "seats": 5,
+     "usd_per_month": 145,
+     "usd_per_year": 1740,
+     "billing": "annual",
+     "source": "https://www.intercom.com/pricing",
+     "verified": true,
+     "note": "$29/seat/month list price billed annually (page shows $19 for new customers, 35% off). Excludes Fin AI usage ($0.99/outcome). 5 seats.",
+     "usd_per_seat_month": 29
+    }
+   ],
+   "managed": {
+    "provider": "Chatwoot Cloud",
+    "plan": "Startups",
+    "usd_per_month": 95,
+    "usd_per_year": 1140,
+    "source": "https://www.chatwoot.com/pricing",
+    "verified": true,
+    "note": "$19/agent/month as displayed. 5 agents. Free 'Hacker' tier exists.",
+    "seats": 5,
+    "usd_per_seat_month": 19
+   },
+   "headline_usd_per_year": 1740,
+   "headline_from": "paid",
+   "headline_product": "Intercom"
+  },
+  {
+   "key": "mautic",
+   "name": "Mautic",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "HubSpot Marketing Hub",
+     "plan": "Starter",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.hubspot.com/pricing/marketing/starter",
+     "verified": false,
+     "note": "Page shows $7/seat/mo (annual) and $20/seat/mo; the $7 looks promotional or regional, so not counted. At $20 x 5 seats it is $1,200/yr."
+    },
+    {
+     "product": "HubSpot Marketing Hub",
+     "plan": "Professional (automation tier)",
+     "seats": 3,
+     "usd_per_month": 800,
+     "usd_per_year": 9600,
+     "billing": "annual",
+     "source": "https://www.hubspot.com/pricing/marketing/starter",
+     "verified": true,
+     "note": "$800/mo billed annually, $890 billed monthly. This is the tier with marketing automation, which is what Mautic does. Listed for reference; NOT used for the headline or totals because it is not the lowest paid plan.",
+     "comparable": false,
+     "usd_per_month_billed_monthly": 890
+    }
+   ],
+   "managed": null,
+   "note": "No first-party Mautic cloud with a public list price was checked.",
+   "headline_usd_per_year": null,
+   "headline_from": null,
+   "headline_product": null
+  },
+  {
+   "key": "medusa",
+   "name": "Medusa",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Shopify",
+     "plan": "Basic",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.shopify.com/pricing",
+     "verified": false,
+     "note": "Page as served from Pakistan showed $25/mo monthly, $19/mo yearly, which is a regional price. US list price not confirmed, so not counted."
+    }
+   ],
+   "managed": {
+    "provider": "Medusa Cloud",
+    "plan": "Develop",
+    "usd_per_month": 29,
+    "usd_per_year": 348,
+    "source": "https://medusajs.com/pricing/",
+    "verified": true,
+    "note": "$29/month."
+   },
+   "headline_usd_per_year": 348,
+   "headline_from": "managed",
+   "headline_product": "Medusa Cloud"
+  },
+  {
+   "key": "posthog",
+   "name": "PostHog",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Mixpanel",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://mixpanel.com/pricing/",
+     "verified": true,
+     "note": "Growth plan 'starts at $0/month' (usage-based, first 1M events free). No fixed price to claim."
+    },
+    {
+     "product": "Amplitude",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://amplitude.com/pricing",
+     "verified": true,
+     "note": "Plus 'starts at $0'; Growth is custom. No fixed price to claim."
+    }
+   ],
+   "managed": {
+    "provider": "PostHog Cloud",
+    "plan": "Pay-as-you-go",
+    "usd_per_month": 0,
+    "usd_per_year": 0,
+    "source": "https://posthog.com/pricing",
+    "verified": true,
+    "note": "'$0/mo base price', usage-based with 1M free events per month."
+   },
+   "headline_usd_per_year": 0,
+   "headline_from": "paid",
+   "headline_product": "Mixpanel"
+  },
+  {
+   "key": "zammad",
+   "name": "Zammad",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Zendesk",
+     "plan": "Support Team",
+     "seats": 5,
+     "usd_per_month": 95,
+     "usd_per_year": 1140,
+     "billing": "annual",
+     "source": "https://www.zendesk.com/pricing/",
+     "verified": true,
+     "note": "$19/agent/month billed annually, $25 billed monthly. 5 agents. Suite Team (multichannel, closer to Zammad) is $55/$69 = $3,300/yr for 5.",
+     "usd_per_seat_month": 19,
+     "usd_per_month_billed_monthly": 125
+    }
+   ],
+   "managed": {
+    "provider": "Zammad (hosted)",
+    "plan": "Starter",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://zammad.com/en/pricing",
+    "verified": false,
+    "note": "Listed in EUR: 7 EUR/agent/mo annual, 9 monthly. No USD price, so not counted.",
+    "currency": "EUR",
+    "native_per_month": 35,
+    "native_per_year": 420,
+    "seats": 5
+   },
+   "headline_usd_per_year": 1140,
+   "headline_from": "paid",
+   "headline_product": "Zendesk"
+  },
+  {
+   "key": "outline",
+   "name": "Outline",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Notion",
+     "plan": "Plus",
+     "seats": 5,
+     "usd_per_month": 50,
+     "usd_per_year": 600,
+     "billing": "as_displayed",
+     "source": "https://www.notion.com/pricing",
+     "verified": true,
+     "note": "$10 per seat/month as displayed ('Save up to 20% with yearly'; which period the $10 is for is not labelled). 5 seats.",
+     "usd_per_seat_month": 10
+    }
+   ],
+   "managed": {
+    "provider": "Outline Cloud",
+    "plan": "Standard",
+    "usd_per_month": 12.5,
+    "usd_per_year": 150,
+    "source": "https://www.getoutline.com/pricing",
+    "verified": true,
+    "note": "$30/user/year, or $3/user/month. 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 2.5,
+    "usd_per_month_billed_monthly": 15
+   },
+   "headline_usd_per_year": 600,
+   "headline_from": "paid",
+   "headline_product": "Notion"
+  },
+  {
+   "key": "appsmith",
+   "name": "Appsmith",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Retool",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 30,
+     "usd_per_year": 360,
+     "billing": "annual",
+     "source": "https://retool.com/pricing",
+     "verified": true,
+     "note": "Annual billing: builder $10/mo, internal user $5/mo (monthly: $12 / $7). Priced as 1 builder + 4 internal users.",
+     "usd_per_month_billed_monthly": 40
+    }
+   ],
+   "managed": {
+    "provider": "Appsmith",
+    "plan": "Business",
+    "usd_per_month": 75,
+    "usd_per_year": 900,
+    "source": "https://www.appsmith.com/pricing",
+    "verified": true,
+    "note": "$15/user/month, billed monthly. 5 seats. Free tier exists.",
+    "seats": 5,
+    "usd_per_seat_month": 15
+   },
+   "headline_usd_per_year": 900,
+   "headline_from": "managed",
+   "headline_product": "Appsmith"
+  },
+  {
+   "key": "authentik",
+   "name": "authentik / Keycloak",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Auth0",
+     "plan": "B2C Essentials (500 MAU)",
+     "seats": 1,
+     "usd_per_month": 32.08,
+     "usd_per_year": 385,
+     "billing": "annual",
+     "source": "https://auth0.com/pricing",
+     "verified": true,
+     "note": "$385/yr or $35/month at 500 monthly active users. Free tier exists.",
+     "usd_per_month_billed_monthly": 35
+    }
+   ],
+   "managed": null,
+   "note": "authentik's own page says it does not offer a hosted version; Keycloak has no vendor cloud.",
+   "headline_usd_per_year": 385,
+   "headline_from": "paid",
+   "headline_product": "Auth0"
+  },
+  {
+   "key": "meilisearch",
+   "name": "Meilisearch",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Algolia",
+     "plan": "Free",
+     "seats": 1,
+     "usd_per_month": 0,
+     "usd_per_year": 0,
+     "billing": "free",
+     "source": "https://www.algolia.com/pricing",
+     "verified": true,
+     "note": "Grow plan starts at $0/month, then $0.50 per 1K searches. No fixed price to claim."
+    }
+   ],
+   "managed": {
+    "provider": "Meilisearch Cloud",
+    "plan": "Cloud",
+    "usd_per_month": 20,
+    "usd_per_year": 240,
+    "source": "https://www.meilisearch.com/pricing",
+    "verified": true,
+    "note": "From $20/month (starting price, varies by region)."
+   },
+   "headline_usd_per_year": 240,
+   "headline_from": "managed",
+   "headline_product": "Meilisearch Cloud"
+  },
+  {
+   "key": "glitchtip",
+   "name": "GlitchTip",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Sentry",
+     "plan": "Team",
+     "seats": 1,
+     "usd_per_month": 26,
+     "usd_per_year": 312,
+     "billing": "annual",
+     "source": "https://sentry.io/pricing/",
+     "verified": true,
+     "note": "$26/mo billed annually, $29 billed monthly. Free Developer tier exists.",
+     "usd_per_month_billed_monthly": 29
+    }
+   ],
+   "managed": {
+    "provider": "GlitchTip (hosted)",
+    "plan": "Small (100k events/mo)",
+    "usd_per_month": 15,
+    "usd_per_year": 180,
+    "source": "https://glitchtip.com/pricing",
+    "verified": true,
+    "note": "$15/month."
+   },
+   "headline_usd_per_year": 312,
+   "headline_from": "paid",
+   "headline_product": "Sentry"
+  },
+  {
+   "key": "penpot",
+   "name": "Penpot",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Figma",
+     "plan": "Professional (Full seat)",
+     "seats": 5,
+     "usd_per_month": 80,
+     "usd_per_year": 960,
+     "billing": "as_displayed",
+     "source": "https://www.figma.com/pricing/",
+     "verified": true,
+     "note": "$16/mo per Full seat as displayed (monthly/annual toggle; period of the shown price not labelled). 5 seats.",
+     "usd_per_seat_month": 16
+    }
+   ],
+   "managed": {
+    "provider": "Penpot Cloud",
+    "plan": "Professional",
+    "usd_per_month": 0,
+    "usd_per_year": 0,
+    "source": "https://penpot.app/pricing",
+    "verified": true,
+    "note": "$0. Paid 'Unlimited' plan is $7/editor/month capped at $175/month."
+   },
+   "headline_usd_per_year": 960,
+   "headline_from": "paid",
+   "headline_product": "Figma"
+  },
+  {
+   "key": "formbricks",
+   "name": "Formbricks",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Typeform",
+     "plan": "Basic",
+     "seats": 1,
+     "usd_per_month": 28,
+     "usd_per_year": 336,
+     "billing": "annual",
+     "source": "https://www.typeform.com/pricing/",
+     "verified": true,
+     "note": "Plan card: USD 28/mo billed annually, USD 39 billed monthly. The comparison table on the same page shows 25/29, so treat as approximate.",
+     "usd_per_month_billed_monthly": 39
+    }
+   ],
+   "managed": {
+    "provider": "Formbricks Cloud",
+    "plan": "Cloud",
+    "usd_per_month": null,
+    "usd_per_year": null,
+    "source": "https://formbricks.com/pricing",
+    "verified": false,
+    "note": "No self-serve cloud price in page text (hosted suite shown as 'Custom')."
+   },
+   "headline_usd_per_year": 336,
+   "headline_from": "paid",
+   "headline_product": "Typeform"
+  },
+  {
+   "key": "plane",
+   "name": "Plane",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Linear",
+     "plan": "Basic",
+     "seats": 5,
+     "usd_per_month": 50,
+     "usd_per_year": 600,
+     "billing": "annual",
+     "source": "https://linear.app/pricing",
+     "verified": true,
+     "note": "$10/user/month billed yearly. 5 seats. Free tier exists.",
+     "usd_per_seat_month": 10
+    },
+    {
+     "product": "Jira",
+     "plan": "Standard",
+     "seats": 5,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.atlassian.com/software/jira/pricing",
+     "verified": false,
+     "note": "Atlassian pricing page is script-rendered; no prices in fetched text. Not counted."
+    }
+   ],
+   "managed": {
+    "provider": "Plane Cloud",
+    "plan": "Pro",
+    "usd_per_month": 30,
+    "usd_per_year": 360,
+    "source": "https://plane.so/pricing",
+    "verified": true,
+    "note": "$6/user/month billed annually, $8 billed monthly. 5 seats.",
+    "seats": 5,
+    "usd_per_seat_month": 6,
+    "usd_per_month_billed_monthly": 40
+   },
+   "headline_usd_per_year": 600,
+   "headline_from": "paid",
+   "headline_product": "Linear"
+  },
+  {
+   "key": "flagsmith",
+   "name": "Flagsmith / Unleash",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "LaunchDarkly",
+     "plan": "Foundation",
+     "seats": 1,
+     "usd_per_month": 10,
+     "usd_per_year": 120,
+     "billing": "annual",
+     "source": "https://launchdarkly.com/pricing/",
+     "verified": true,
+     "note": "$10 per service connection/month billed annually ($12 monthly), plus $8.33 per 1K client-side MAU. Priced at the minimum: 1 service connection.",
+     "usd_per_month_billed_monthly": 12
+    }
+   ],
+   "managed": {
+    "provider": "Flagsmith",
+    "plan": "Start-Up",
+    "usd_per_month": 40,
+    "usd_per_year": 480,
+    "source": "https://www.flagsmith.com/pricing",
+    "verified": true,
+    "note": "$40/mo paid yearly, $45/mo billed monthly.",
+    "usd_per_month_billed_monthly": 45
+   },
+   "headline_usd_per_year": 480,
+   "headline_from": "managed",
+   "headline_product": "Flagsmith"
+  },
+  {
+   "key": "rudderstack",
+   "name": "RudderStack",
+   "status": "proposed",
+   "proposed": true,
+   "paid": [
+    {
+     "product": "Segment (Twilio)",
+     "plan": "Customer Data Pipeline",
+     "seats": 1,
+     "usd_per_month": null,
+     "usd_per_year": null,
+     "billing": "annual",
+     "source": "https://www.twilio.com/en-us/pricing/customer-data",
+     "verified": false,
+     "note": "segment.com/pricing now redirects to Twilio; plans show custom volume with no list price.",
+     "contact_sales": true
+    }
+   ],
+   "managed": {
+    "provider": "RudderStack Cloud",
+    "plan": "Growth (1M events/mo)",
+    "usd_per_month": 265,
+    "usd_per_year": 3180,
+    "source": "https://www.rudderstack.com/pricing/",
+    "verified": true,
+    "note": "$265/month. Free tier (250K events) exists."
+   },
+   "headline_usd_per_year": 3180,
+   "headline_from": "managed",
+   "headline_product": "RudderStack Cloud"
+  }
+ ],
+ "totals": {
+  "verified_apps_paid_per_year": 2375.88,
+  "verified_apps_managed_per_year": 1296.0,
+  "all_listed_paid_per_year": 19076.23,
+  "all_listed_managed_per_year": 14397.88,
+  "verified_apps_headline_per_year": 2771.88,
+  "verified_and_live_apps_headline_per_year": 2771.88,
+  "verified_plus_pending_paid_per_year": 13123.23,
+  "verified_plus_pending_managed_per_year": 7419.88,
+  "verified_plus_pending_headline_per_year": 15463.23,
+  "all_listed_headline_per_year": 26084.23,
+  "note": "Each app once; a paid product replaced by several apps is counted once; unverified, non-USD, contact-sales and non-comparable figures are never counted. 'all_listed' includes proposed apps. Paid and managed totals are alternatives, not additive. Headline totals take the higher of paid/managed per app; an app whose headline paid product was already counted adds nothing."
+ }
+}

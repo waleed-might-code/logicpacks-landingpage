@@ -167,6 +167,7 @@
     if (isOwner()) {
       acts.append(el('button', { class: 'go big', onclick: () => addSheet() }, icon('mark'), el('span', { text: 'Add an app' })));
       acts.append(el('button', { class: 'quiet', onclick: () => profileSheet(), text: d.display_name ? 'Edit name' : 'Add your name' }));
+      if (canAddPasskey()) acts.append(el('button', { class: 'quiet', 'data-act': 'passkey', onclick: addPasskey, text: 'Add a passkey' }));
       if (S.credits) acts.append(el('span', { class: 'credit', 'data-slot': 'credits' }, 'Credits', el('b', { text: S.credits.balance }), S.credits.used != null ? S.credits.used + ' used' : null));
     }
     const h1 = el('h1', { class: 'handle', text: '@' + S.handle });
@@ -195,11 +196,13 @@
   }
 
   function stateOf(a) {
-    const k = S.keys[a.space + '/' + a.pack];
+    // Keys ready: the app uses LogicPacks keys and this account can pay for a call (or already holds a token for the app).
+    const k = a.keys === 'managed' && S.acct ? { ready: S.acct.funded || S.acct.packs.includes(a.space + '/' + a.pack) } : null;
     if (a.instance && a.instance.state === 'running') return el('span', { class: 'state on', text: 'Running' });
     if (a.instance && a.instance.state === 'starting') return el('span', { class: 'state on', text: 'Starting' });
     if (a.role === 'backend') return el('span', { class: 'state' + (a.private && a.private.api_url ? ' on' : ''), text: a.private && a.private.api_url ? 'API ready' : 'No API address yet' });
     if (k && k.ready) return el('span', { class: 'state keys', 'data-slot': 'keys', text: 'Keys ready' });
+    if (k && k.ready === false) return el('span', { class: 'state', 'data-slot': 'keys', text: 'Keys need credits' });
     if (a.instance && a.instance.state === 'stopped') return el('span', { class: 'state', text: 'Stopped' });
     return null;
   }
@@ -220,14 +223,22 @@
     const im = asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null);
     const logo = asset(a.logo, 'logo') || (a.run && a.run.launcher ? asset(a.run.launcher, 'logo') : null);
     if (im) shot.append(img(im, 's', a.title + ' screenshot'));
-    else shot.append(el('div', { class: 'big' }, logo ? img(logo, null, '') : icon(a.role === 'backend' ? 'g-private' : 'mark')));
-    shot.append(el('span', { class: 'chip' }, logo ? img(logo, null, '') : null, el('span', { text: a.title })));
-    if (owner) { const [g, label] = SHARE[a.share] || SHARE.private; shot.append(el('span', { class: 'vis ' + a.share, title: label, 'aria-label': label }, icon(g))); }
+    else {
+      shot.classList.add('plate');
+      const r = a.run || {};
+      const from = r.repo ? r.repo.replace(/^https?:\/\//, '').replace(/\.git$/, '') : (r.image || (r.launcher ? 'machines / ' + r.launcher : ''));
+      shot.append(icon(a.role === 'backend' ? 'g-private' : 'mark', 'bg'),
+        el('p', { class: 'pt', text: a.title }),
+        from ? el('p', { class: 'pf' }, from, r.port ? el('b', { text: ':' + r.port }) : null) : null);
+    }
+    const [vg, vlabel] = SHARE[a.share] || SHARE.private;
+    const head = el('div', { class: 'app-h' }, logo ? img(logo, 'lg', '') : el('span', { class: 'lg' }, icon(a.role === 'backend' ? 'g-private' : 'mark')), el('h3', { text: a.title }),
+      owner ? el('span', { class: 'vis ' + a.share, title: vlabel, 'aria-label': vlabel }, icon(vg)) : null);
     let line, sub = null;
     if (a.role === 'backend') line = el('p', { class: 'line' }, 'Backend. ', el('span', { class: 'lead', text: 'Reached only through its API.' }));
     else if (a.alt_to && a.alt_to.length) { line = el('p', { class: 'line' }, el('span', { class: 'lead', text: 'A free version of ' }), a.alt_to[0]); sub = a.outcome || null; }
-    else line = el('p', { class: 'line', text: a.outcome || a.summary || a.title });
-    const body = el('div', { class: 'app-b' }, line, sub ? el('p', { class: 'sub', text: sub }) : null,
+    else line = a.outcome || a.summary ? el('p', { class: 'line', text: a.outcome || a.summary }) : null;   // the name is already in the head row
+    const body = el('div', { class: 'app-b' }, head, line, sub ? el('p', { class: 'sub', text: sub }) : null,
       el('div', { class: 'acts' }, stateOf(a), el('span', { class: 'sp' }),
         a.role === 'backend' ? null : el('button', { class: 'tb', type: 'button', onclick: () => copy(promptFor(a), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
         runBtn(a)));
@@ -267,11 +278,14 @@
   // ---------------------------------------------------------------- pack shelves
   const packPrompt = (sid, p) => 'Use the LogicPacks pack ' + sid + '/' + p.name + '. Read https://logicpacks.io/setup.md first, then run: logicpacks pack use ' + sid + '/' + p.name;
 
+  // The visibility glyph already says public or private: "Accounting (public packs)" reads as "Accounting".
+  const shelfName = (sh) => String(sh.title || sh.id).replace(/\s*[(\[]\s*(public|private|unlisted|team)(\s+packs?)?\s*[)\]]\s*$/i, '').trim() || sh.id;
+
   function shelfEl(sh) {
     const owner = isOwner();
     const [g] = SHARE[sh.share] || SHARE.public;
     const d = el('details', { class: 'shelf', 'data-shelf': sh.id },
-      el('summary', null, icon(g, 'g ' + sh.share), el('span', { class: 't', text: sh.title || sh.id }), el('span', { class: 'n', text: sh.packs.length + (sh.packs.length === 1 ? ' pack' : ' packs') })));
+      el('summary', null, icon(g, 'g ' + sh.share), el('span', { class: 't', text: shelfName(sh) }), el('span', { class: 'n', text: sh.packs.length + (sh.packs.length === 1 ? ' pack' : ' packs') })));
     let filled = false;
     const fill = () => {
       if (filled) return;
@@ -280,7 +294,7 @@
         const pending = sh.share === 'pending';
         d.append(el('div', { class: 'shelf-o' },
           seg(pending ? 'pending' : sh.share, pending, (k) => act(() => authed('/v1/web/space/visibility', { space: sh.id, visibility: k === 'invited' ? 'private' : k }), (r) => r.note || 'Saved.')),
-          el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sh.id, title: sh.title || sh.id, shelf: sh, people: [] }) }, 'Share')));
+          el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sh.id, title: shelfName(sh), shelf: sh, people: [] }) }, 'Share')));
       }
       d.append(el('ul', { class: 'rows' }, sh.packs.map((p) => el('li', null, el('span', { class: 'pn', text: p.name }), el('span', { class: 'ps', text: p.summary || '' }),
         el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(packPrompt(sh.id, p), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.name }))))));
@@ -606,11 +620,8 @@
     const [bal, toks] = await Promise.all([ask(SLOTS.balance), ask(SLOTS.tokens)]);
     if (bal && typeof bal.balance_usd === 'number') S.credits = { balance: usd(bal.balance_usd), used: typeof bal.used_30d_usd === 'number' ? usd(bal.used_30d_usd) : null };
     const list = Array.isArray(toks) ? toks : (toks && Array.isArray(toks.tokens) ? toks.tokens : []);
-    for (const a of model().apps) {
-      if (a.keys !== 'managed') continue;
-      if (list.some((t) => t && t.pack === a.space + '/' + a.pack && t.enabled !== false && !t.revoked)) S.keys[a.space + '/' + a.pack] = { ready: true };
-    }
-    if (S.credits || Object.keys(S.keys).length) render();
+    if (bal && typeof bal.balance_usd === 'number') S.acct = { funded: bal.blocked !== true && bal.balance_usd > 0, packs: list.filter((t) => t && !t.revoked).map((t) => t.pack) };
+    if (S.credits || S.acct) render();
   }
   async function loadHealth() {
     try {
@@ -632,7 +643,7 @@
     else if ((m = path.match(/^\/u\/([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[1]; ownerDoor = true; }
     if (alias) {
       if (embedded && embedded.alias === alias && embedded.handle) handle = embedded.handle;
-      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch { handle = ({ 'waleeds.world': 'waleed' })[alias] || null; } }
+      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch { handle = null; } }
       if (!handle) return nobody(alias, false);
     }
     if (!handle) {
@@ -661,6 +672,28 @@
     render();
     loadSlots();
     loadHealth();
+  }
+
+  // An account that came in by the CLI link (or with a password) has no passkey yet: one tap adds it, and the next
+  // sign-in is "Use a passkey" at /u/<handle>. Passkeys belong to logicpacks.io, so the button is only offered there.
+  const pkDone = () => { try { return localStorage.getItem('lp-pk-' + S.me.handle) === '1'; } catch { return false; } };
+  const canAddPasskey = () => !!(S.me && S.me.method !== 'passkey' && window.PublicKeyCredential && /(^|\.)logicpacks\.io$/.test(location.hostname) && !pkDone());
+  async function addPasskey() {
+    const done = () => { try { localStorage.setItem('lp-pk-' + S.me.handle, '1'); } catch { /* */ } render(); };
+    try {
+      const r = await post('/v1/web/passkey', { token: S.me.token });
+      const o = r.options || r;
+      const c = await navigator.credentials.create({ publicKey: {
+        rp: { id: o.rp_id, name: 'LogicPacks' }, user: { id: unb64u(o.user_id), name: o.handle, displayName: '@' + o.handle },
+        challenge: unb64u(o.challenge), pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -8 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { userVerification: 'required', residentKey: 'preferred' }, attestation: 'none', timeout: 120000 } });
+      await post('/v1/web/passkey', { token: S.me.token, presence: r.presence, credential: { id: b64u(c.rawId), clientDataJSON: b64u(c.response.clientDataJSON), attestationObject: b64u(c.response.attestationObject), name: 'browser' } });
+      toast('Passkey added. Next time: Use a passkey.');
+      done();
+    } catch (x) {
+      if (x && x.status === 409) { done(); return toast('You already have a passkey.'); }
+      toast(x && (x.name === 'NotAllowedError' || x.name === 'AbortError') ? 'The passkey was not added.' : (x && x.message) || 'That did not work.');
+    }
   }
 
   async function boot() {

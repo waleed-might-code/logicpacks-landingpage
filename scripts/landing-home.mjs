@@ -1,0 +1,66 @@
+// Last build step: the new landing (landing/, copied in by scripts/sync-landing.sh) becomes the home page.
+// - landing/* is copied to the site root as it is (its files use relative paths: style.css, assets/..., value/).
+//   A file that would replace one of the site's own files stops the build, except index.html.
+// - The home page the site had before stays at /home-classic for rollback.
+// - LANDING_HOME=0, or no landing/index.html, leaves the old home page in place.
+import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const SRC = 'landing';
+const DIST = 'dist';
+const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const on = process.env.LANDING_HOME !== '0' && existsSync(join(SRC, 'index.html'));
+const files = on ? walk(SRC).map((p) => relative(SRC, p)) : [];
+
+// _routes.json: which requests run Functions (functions/_middleware.js). Everything dynamic or content-negotiated does;
+// plain static files do not, so they cost no Workers requests and keep serving when the daily quota is used up.
+// No pattern here may match a path a Function answers: /<owner>/<repo> (repo names end in .js, .sh, .css ...), /badge/*.svg,
+// /api/*, /@handle, /u, /j, /install, /start, *.md|txt|json twins, and pages (markdown for agents on the same URL).
+function routes() {
+  const STATIC_DIRS = ['assets', 'bg', 'brands', 'download', 'flood', 'fonts', 'grants', 'helper', 'hosting', 'labs', 'numbers', 'og', 'outcomes', 'shots', 'space', 'windows'];
+  const MEDIA = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'mp4', 'webm', 'mp3', 'woff2', 'glb'];
+  const ROOT_EXT = /\.(sh|ps1|sha256|svg|webmanifest|xml)$/;   // root files listed by exact name (never as a pattern)
+  const ex = new Set();
+  if (on) ex.add('/');                                          // the home page is a static file; agents use /index.md and /llms.txt
+  for (const d of STATIC_DIRS) if (existsSync(join(DIST, d))) ex.add(`/${d}/*`);
+  for (const e of MEDIA) ex.add(`/*.${e}`);
+  ex.add('/learn/*.svg');
+  for (const n of readdirSync(DIST)) if (statSync(join(DIST, n)).isFile() && ROOT_EXT.test(n)) ex.add(`/${n}`);
+  for (const f of files) {
+    const top = f.split('/')[0];
+    if (f === 'index.html') continue;
+    if (f.includes('/')) ex.add(`/${top}/*`);
+    else if (!MEDIA.some((e) => f.endsWith(`.${e}`))) ex.add(`/${f}`);
+  }
+  const exclude = [...ex].sort();
+  if (exclude.length > 99) { console.error(`landing-home: ${exclude.length} exclude rules, the limit is 100 with the include`); process.exit(1); }
+  writeFileSync(join(DIST, '_routes.json'), `${JSON.stringify({ version: 1, include: ['/*'], exclude }, null, 1)}\n`);
+  return exclude.length;
+}
+
+if (!on) {
+  console.log(`landing-home: old home page kept; _routes.json with ${routes()} static rules`);
+  process.exit(0);
+}
+const clash = files.filter((f) => f !== 'index.html' && existsSync(join(DIST, f)));
+if (clash.length) { console.error(`landing-home: these landing files would replace site files: ${clash.join(', ')}`); process.exit(1); }
+const big = files.filter((f) => statSync(join(SRC, f)).size > 24 * 1024 * 1024);
+if (big.length) { console.error(`landing-home: over the 25 MB file limit: ${big.join(', ')}`); process.exit(1); }
+
+writeFileSync(join(DIST, 'home-classic.html'), readFileSync(join(DIST, 'index.html'), 'utf8').replace('<head>', '<head><meta name="robots" content="noindex">'));
+for (const f of files) if (f !== 'index.html') cpSync(join(SRC, f), join(DIST, f), { recursive: true });
+
+// The page itself: what the site adds for search engines and agents (the landing folder does not know its address).
+let html = readFileSync(join(SRC, 'index.html'), 'utf8');
+const head = [
+  '<link rel="canonical" href="https://logicpacks.io/">',
+  '<meta property="og:url" content="https://logicpacks.io/">',
+  /og:image/.test(html) ? '' : '<meta property="og:image" content="https://logicpacks.io/og/home.png">',
+  /rel="icon"/.test(html) ? '' : '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  '<link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">',
+  '<link rel="describedby" href="https://logicpacks.io/llms.txt">',
+].filter(Boolean).join('\n');
+if (!html.includes('</head>')) { console.error('landing-home: landing/index.html has no </head>'); process.exit(1); }
+html = html.replace('</head>', `${head}\n</head>`);
+writeFileSync(join(DIST, 'index.html'), html);
+console.log(`landing-home: ${files.length} landing files at the site root; old home at /home-classic; _routes.json with ${routes()} static rules`);

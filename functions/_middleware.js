@@ -114,7 +114,20 @@ async function installerRoute(request, env) {
   return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60', Vary: 'Accept', 'X-Content-Type-Options': 'nosniff' } });
 }
 
-export async function onRequest({ request, next, env }) {
+// Every answer that went through this code carries X-LP-Fn: 1. Static files left out by _routes.json (scripts/landing-home.mjs)
+// do not, which is how the route check tells the two apart on a live deployment.
+export async function onRequest(ctx) {
+  const res = await route(ctx);
+  try {
+    const out = new Response(res.body, res);
+    out.headers.set('X-LP-Fn', '1');
+    return out;
+  } catch {
+    return res;
+  }
+}
+
+async function route({ request, next, env }) {
   const inst = await installerRoute(request, env);
   if (inst) return inst;
   const sp = await spaceRoute(request, env); // /@handle, /u/<handle>, /u/<alias>, /u: the space page (public data only; see _space.js)
