@@ -239,5 +239,41 @@
   "verified_at": null,
   "launch": null,
   "url": "https://twenty-3000-demo.techrealm.online/objects/companies"
+ },
+ {
+  "key": "docuseal",
+  "name": "DocuSeal",
+  "alt_to": [
+   "DocuSign"
+  ],
+  "outcome": "Send documents to sign",
+  "category": "Business",
+  "logo": "assets/logos/docuseal.svg",
+  "image": "assets/apps/docuseal.png",
+  "image_m": "assets/apps-m/docuseal.png",
+  "ram_mb": 337,
+  "cold_start_s": 49.9,
+  "status": "verified",
+  "verified_at": "2026-12-10T14:05Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "grist",
+  "name": "Grist",
+  "alt_to": [
+   "Airtable"
+  ],
+  "outcome": "Spreadsheet-style databases",
+  "category": "Data",
+  "logo": "assets/logos/grist.png",
+  "image": "assets/apps/grist.png",
+  "image_m": "assets/apps-m/grist.png",
+  "ram_mb": 436,
+  "cold_start_s": 131.9,
+  "status": "verified",
+  "verified_at": "2026-12-10T14:01Z",
+  "launch": null,
+  "url": null
  }
 ]

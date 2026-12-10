@@ -8,11 +8,11 @@
   "EUR-only prices (n8n Cloud, Kimai Cloud, wallabag.it, Zammad) are recorded in native currency and not converted or counted."
  ],
  "counts": {
-  "apps": 57,
-  "verified_status": 8,
-  "pending": 34,
+  "apps": 58,
+  "verified_status": 10,
+  "pending": 33,
   "proposed": 15,
-  "price_entries_verified": 86,
+  "price_entries_verified": 87,
   "price_entries_unverified": 26
  },
  "apps": [
@@ -1096,7 +1096,7 @@
   {
    "key": "docuseal",
    "name": "DocuSeal",
-   "status": "pending",
+   "status": "verified",
    "paid": [
     {
      "product": "DocuSign",
@@ -1871,6 +1871,29 @@
    "headline_usd_per_year": 3180,
    "headline_from": "managed",
    "headline_product": "RudderStack Cloud"
+  },
+  {
+   "key": "grist",
+   "name": "Grist",
+   "status": "verified",
+   "paid": [
+    {
+     "product": "Airtable",
+     "plan": "Team",
+     "seats": 5,
+     "usd_per_month": 100,
+     "usd_per_year": 1200,
+     "billing": "annual",
+     "source": "https://airtable.com/pricing",
+     "verified": true,
+     "note": "$20/seat/month billed annually. Monthly-billing price not shown in fetched text. 5 seats.",
+     "usd_per_seat_month": 20
+    }
+   ],
+   "managed": null,
+   "headline_usd_per_year": 1200,
+   "headline_from": "paid",
+   "headline_product": "Airtable"
   }
  ],
  "totals": {
@@ -1884,6 +1907,7 @@
   "verified_plus_pending_managed_per_year": 7419.88,
   "verified_plus_pending_headline_per_year": 15463.23,
   "all_listed_headline_per_year": 26084.23,
-  "note": "Each app once; a paid product replaced by several apps is counted once; unverified, non-USD, contact-sales and non-comparable figures are never counted. 'all_listed' includes proposed apps. Paid and managed totals are alternatives, not additive. Headline totals take the higher of paid/managed per app; an app whose headline paid product was already counted adds nothing."
+  "note": "Each app once; a paid product replaced by several apps is counted once; unverified, non-USD, contact-sales and non-comparable figures are never counted. 'all_listed' includes proposed apps. Paid and managed totals are alternatives, not additive. Headline totals take the higher of paid/managed per app; an app whose headline paid product was already counted adds nothing.",
+  "note_catalog_agent": "Counts updated by the catalog agent on 2026-12-10 after new apps were verified; the totals above were NOT recomputed (they predate those apps)."
  }
 }

@@ -859,4 +859,4 @@ html.cap-full .bar { background: #fbbf24; color: #3b2300; font-weight: 600; } ht
 @media (max-height: 520px) { .modes { height: auto; padding: 14vh 0 8vh; } .modes > .wrap { position: static; height: auto; } }
 
 /* a one-off note in the bar (back from a session that ended): calm, closable, ahead of the other states */
-html.bar-note .bar { background: #0b1f17; color: #d6f5e3; font-weight: 500; } html.bar-note .bar button { display: grid; color: #d6f5e3; } html.bar-note .bar a { pointer-events: none; }
+html.bar-note .bar { background: #14532d; color: #eafff2; font-weight: 500; } html.bar-note .bar button { display: grid; color: #d6f5e3; } html.bar-note .bar a { pointer-events: none; }

@@ -38,11 +38,43 @@ export default function Thesis() {
   return (
     <LabShell>
       <article className="mx-auto max-w-[52rem] px-4 sm:px-8">
-        <header className="pb-20 pt-36 md:pt-48">
+        <header className="pb-16 pt-36 md:pt-48">
           <Label>Thesis</Label>
-          <h1 style={serif} className="mt-10 text-[52px] leading-[0.95] text-ink sm:text-[88px]">
-            An answer is not an outcome.
+          <h1 style={serif} className="mt-10 text-[44px] leading-[0.98] text-ink sm:text-[80px]">
+            Why should a tech giant decide what your software can do?
           </h1>
+        </header>
+
+        <section data-testid="own" className="space-y-8 pb-24">
+          <p style={serif} className="text-[26px] leading-[1.35] text-ink sm:text-[32px]">
+            Most of the software you run is rented. Someone else decides what it does, what it costs next year, and what becomes of everything
+            you put into it.
+          </p>
+          <p style={serif} className="text-[26px] leading-[1.35] text-muted sm:text-[32px]">
+            We think it should be yours. LogicPacks lets you own, deploy and customize any app on the internet. A forkable internet: every app is
+            a starting point you can change.
+          </p>
+          <ol className="space-y-5 pt-6 text-[18px] leading-relaxed text-muted">
+            <li>
+              <span className="text-ink">Free software gets you in.</span> Open-source apps, on a machine that is yours.
+            </li>
+            <li>
+              <span className="text-ink">AI customization gives you a reason to stay.</span> Say what you want changed, in plain words, and the
+              app becomes the one you needed.
+            </li>
+            <li>
+              <span className="text-ink">Ownership gives you something to believe in.</span> You own all the software you run. No third party
+              living off your data.
+            </li>
+          </ol>
+          <p style={serif} className="pt-4 text-[34px] leading-[1.1] text-ink sm:text-[48px]">Run it. Edit it. Own it.</p>
+        </section>
+
+        <header className="border-t border-line pb-16 pt-24">
+          <Label>What that takes</Label>
+          <h2 style={serif} className="mt-10 text-[44px] leading-[0.95] text-ink sm:text-[72px]">
+            An answer is not an outcome.
+          </h2>
         </header>
 
         <section className="space-y-8 pb-28">
