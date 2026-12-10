@@ -48,12 +48,12 @@
     <li><h3>Ask for a listing</h3><pre data-copy>logicpacks push ./my-pack --public</pre><p>LogicPacks reviews it before it shows in <a href="/spaces">Spaces</a> and search. If it is not approved you see why. A new version of a listed pack is reviewed again.</p></li>
   </ol>
   <div class="later"><h3>Arrange your page <span class="addr">logicpacks 1.0.25</span></h3>
-  <pre data-copy>logicpacks space pin my-pack
+  <pre data-copy>logicpacks space fav my-pack
 logicpacks space category add "Payments"
 logicpacks space assign my-pack "Payments"
 logicpacks space label add my-pack invoices stripe
 logicpacks space seo --title "What I build" --description "One or two sentences."</pre>
-  <p>Up to 12 pins, your own categories in your order, a layout per category, labels people can filter by, a picture, and what search engines show. Or put <code>category:</code> and <code>labels:</code> in pack.yaml; they apply when you push. The same controls are on your page when you are signed in.</p></div>
+  <p>Up to 12 favourites in the moving row on top, your own categories in your order, a layout per category, labels people can filter by, a picture, and what search engines show. Or put <code>category:</code> and <code>labels:</code> in pack.yaml; they apply when you push. The same controls are on your page when you are signed in.</p></div>
 </section>
 <section class="crs st">
   <div class="crs-h"><h2>Or let your agent do it</h2><button class="go" type="button" id="copyPrompt"><svg><use href="#i-copy"/></svg><span>Copy the prompt</span></button></div>
@@ -73,7 +73,7 @@ Rules for you:
 6. Push each pack private: `logicpacks push &lt;folder&gt;`. Only I can see it. Show me what you pushed, one line each.
 7. Ask me which packs to share with someone. For those, make a link: `logicpacks link create &lt;space&gt;/&lt;pack&gt;` and give me the link. Anyone with it can open the pack; it is not listed anywhere.
 8. Ask me which packs to list publicly. For exactly those, run `logicpacks push &lt;folder&gt; --public` (a whole space: `logicpacks space visibility &lt;space&gt; request-public`). Tell me: their links work right away, with a note that LogicPacks has not reviewed them; LogicPacks reviews each pack version before it appears in https://logicpacks.io/spaces; a rejection comes with a reason, shown on my page; a new version is reviewed again while the approved one stays listed.
-9. Only if `logicpacks --version` says 1.0.25 or newer: pin my favourites (`logicpacks space pin &lt;pack&gt;`, 12 at most), make categories (`logicpacks space category add &quot;&lt;title&gt;&quot;`), put packs in them (`logicpacks space assign &lt;pack&gt; &quot;&lt;title&gt;&quot;`), add labels (`logicpacks space label add &lt;pack&gt; &lt;word&gt; ...`) and set the search text (`logicpacks space seo --title &quot;...&quot; --description &quot;...&quot;`). You can also write `category: &lt;category-id&gt;` and `labels: [..]` in pack.yaml; they are applied when you push. On 1.0.24 skip this step.
+9. Only if `logicpacks --version` says 1.0.25 or newer: add my favourites to the moving row on top (`logicpacks space fav &lt;pack&gt;`, 12 at most), make categories (`logicpacks space category add &quot;&lt;title&gt;&quot;`), put packs in them (`logicpacks space assign &lt;pack&gt; &quot;&lt;title&gt;&quot;`), add labels (`logicpacks space label add &lt;pack&gt; &lt;word&gt; ...`) and set the search text (`logicpacks space seo --title &quot;...&quot; --description &quot;...&quot;`). You can also write `category: &lt;category-id&gt;` and `labels: [..]` in pack.yaml; they are applied when you push. On 1.0.24 skip this step.
 10. Finish with my page address https://logicpacks.io/@&lt;handle&gt;, which packs are private, which have a link, and which are waiting for review.</pre>
 </section>
 <footer class="foot"><a href="/">logicpacks.io</a><a href="/spaces">Spaces</a><a href="/setup.md">setup.md</a><a href="/pack-format.md">Pack format</a></footer>

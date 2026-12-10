@@ -3,7 +3,7 @@
 // /api/spaces/directory. Public data only.
 (() => {
   const root = document.getElementById('dir');
-  const S = { d: null, q: '', cat: null, label: null, app: false, catalog: { images: {}, logos: {} }, more: false };
+  const S = { d: null, q: '', cat: null, label: null, app: false, catalog: { images: {}, logos: {} }, more: false, thumbs: {} };
   const UPPER = new Set(['crm', 'kpi', 'erp', '3d', 'ui', 'api', 'sso', 'glb', 'csv', 'html', 'css', 'llm', 'ocr', 'rag', 'seo', 'ai', 'xr', 'cad', 'hr', 'pnl', 'gpu', 'pdf', 'sql', 'p2p', 'usdt']);
   const nice = (n) => { const t = String(n || '').split(/[-_]+/).filter(Boolean).map((w) => (UPPER.has(w) ? w.toUpperCase() : w)).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
   function el(tag, props, ...kids) {
@@ -16,7 +16,12 @@
     return e;
   }
   const icon = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
-  const pic = (p) => { const k = p.app && p.image; if (!k) return null; if (/^https:\/\//.test(k)) return k; const f = S.catalog.images[k]; return f ? '/space/apps/' + f : null; };
+  // a pack's picture: the thumbnail made from its own tested output (scripts/pack-thumbs.py), else an app's catalogue picture
+  const pic = (p) => {
+    const t = S.thumbs[p.k] || (S.thumbs._byName || {})[p.name];
+    if (t && t.thumb) return t.thumb;
+    const k = p.app && p.image; if (!k) return null; if (/^https:\/\//.test(k)) return k; const f = S.catalog.images[k]; return f ? '/space/apps/' + f : null;
+  };
   const groupOf = (p) => p.category || (p.group ? nice(p.group) : null);
 
   function packMatches(p, c) {
@@ -106,6 +111,10 @@
     const qs = new URLSearchParams(location.search);
     S.q = qs.get('q') || ''; S.cat = qs.get('category'); S.label = qs.get('label'); S.app = qs.get('app') === '1';
     try { S.catalog = await (await fetch('/space/catalog.json')).json(); } catch { /* no pictures */ }
+    try {
+      const r = await fetch('/space/thumbs/index.json');
+      if (r.ok) { S.thumbs = await r.json(); S.thumbs._byName = {}; for (const [k, v] of Object.entries(S.thumbs)) if (k !== '_byName' && k.startsWith('waleed-')) S.thumbs._byName[k.slice(k.indexOf('/') + 1)] = v; }
+    } catch { /* type cards */ }
     try { S.d = JSON.parse(document.getElementById('lp-dir-data').textContent); } catch { S.d = null; }
     if (!S.d) {
       try { const r = await fetch('/api/spaces/directory'); if (r.ok) S.d = await r.json(); } catch { /* */ }
