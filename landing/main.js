@@ -142,6 +142,12 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // the demo clip: nothing of it is requested until the section is near; it plays muted while in view and rests on its poster otherwise
+  (() => { const v = $('#proofV'); if (!v || !('IntersectionObserver' in window)) return; let armed = false;
+    const arm = () => { if (armed) return; armed = true; v.poster = v.dataset.poster; for (const [k, t] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = v.dataset[k]; s.type = t; v.appendChild(s); } if (RM) v.controls = true; };
+    new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { arm(); io.disconnect(); } }), { rootMargin: '700px 0px' }).observe(v);
+    new IntersectionObserver(es => es.forEach(e => { if (!armed || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .35 }).observe(v);
+  })();
   // announcement bar: the grant in one line; when the public status says compute is full it becomes the out-of-compute notice and every Start / Open leads to it
   (() => { const bar = $('#bar'), root = document.documentElement, nav = $('#nav'); if (!bar) return;
     const navTop = () => { const h = root.classList.contains('no-bar') ? 0 : bar.offsetHeight; nav && nav.style.setProperty('--nav-top', Math.max(0, h - scrollY) + 'px'); };

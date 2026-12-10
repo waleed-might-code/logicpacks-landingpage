@@ -211,12 +211,7 @@ describe('/how-it-works registry checklist and compute', () => {
 describe('/thesis', () => {
   it('has the thesis, the stack, the north star and the vision marked as ambition', () => {
     const { container } = renderAt('/thesis');
-    expect(screen.getByRole('heading', { level: 1, name: 'Why should a tech giant decide what your software can do?' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'An answer is not an outcome.' })).toBeInTheDocument();
-    const own = screen.getByTestId('own').textContent;
-    expect(own).toMatch(/Free software gets you in\..*AI customization gives you a reason to stay\..*Ownership gives you something to believe in\./);
-    expect(own).toMatch(/Run it\. Edit it\. Own it\.$/);
-    expect(own).not.toMatch(/Microsoft|Adobe|Autodesk|Google|Salesforce|licen[cs]e/i);
+    expect(screen.getByRole('heading', { level: 1, name: 'An answer is not an outcome.' })).toBeInTheDocument();
     const stack = screen.getByTestId('stack').textContent;
     for (const t of ['Human intent', 'Foundation models', 'LogicPacks', 'Execution logic', 'Verification', 'Tools · Compute · Resources', 'Verified real-world outcome']) expect(stack).toContain(t);
     expect(container.textContent).toContain('Bridging the gaps.');

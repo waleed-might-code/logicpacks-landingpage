@@ -1137,7 +1137,7 @@ class Rider {
     const safe = M ? 16 : 28;
     x0 = clamp(x0, safe, Math.max(safe, W - safe - this.W)); y0 = clamp(y0, 84, H - 40 - this.Hh);
     this.ax = side > 0 ? x0 - 6 : x0 + this.W + 6; this.ay = y0 + this.Hh * .55;
-    this.o += (op - this.o) * (1 - Math.exp(-dt * 10)); this.el.style.opacity = this.o.toFixed(3);
+    this.o += (op - this.o) * (1 - Math.exp(-dt * 10)); this.el.style.opacity = this.o.toFixed(3); if (this.say) this.say.style.opacity = this.o.toFixed(3);
     if (this.o < .01) { this.init = false; return; }
     this.L.forEach((l, i) => {
       const tx = x0 + l.off, ty = y0, j = side > 0 ? i : this.L.length - 1 - i;
@@ -1152,6 +1152,7 @@ class Rider {
   }
 }
 const riders = [new Rider($('#rideA'), 'The software you run.'), new Rider($('#rideB'), 'Own it.')];
+riders[1].say = $('#heroSay');   // the plain sentence under the big words comes and goes with them
 { const re = () => riders.forEach(r => { r.W = 0; }); document.fonts && document.fonts.ready.then(re); addEventListener('load', re); addEventListener('resize', re); setTimeout(re, 2500); }
 /* ================= main loop ================= */
 let exitWh = null, exitH = null;
@@ -1541,7 +1542,7 @@ function frame(now) {
     }
   }
 
-  if (!needA) riders.forEach(rd => { if (rd.o > 0) { rd.o = 0; rd.el.style.opacity = 0; rd.init = false; } });
+  if (!needA) riders.forEach(rd => { if (rd.o > 0) { rd.o = 0; rd.el.style.opacity = 0; rd.init = false; if (rd.say) rd.say.style.opacity = 0; } });
   /* ---------- SCENE B ---------- */
   if (needB) {
     const UT = [B.dive, ...B.tun, B.wh];

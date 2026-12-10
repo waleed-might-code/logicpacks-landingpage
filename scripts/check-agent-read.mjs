@@ -11,7 +11,7 @@ const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home
 // (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
 const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar', 'comfybox'];
 const CHECKS = [
-  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
+  ['/home-classic', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
   ['/how-it-works', 'text/html', ['Public posts, quoted as published. These people are not affiliated with LogicPacks.', '/flood/mitchellh.webp', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Give them your real keys', 'How the developer gets started']],
   ['/index.md', 'text/markdown', ['LogicPacks: skills, tools and compute for AI agents.', '### Let someone work on your app without giving them your keys.', 'GPUs are never free by default', 'Share access, not keys.', "Only the owner's agent can change the rules", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', '…***', ...OPERATOR]],
@@ -57,7 +57,7 @@ const CHECKS = [
   ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask tech-realm/tap/logicpacks', 'logicpacks pack allow', 'typing RUN', 'What protects you', 'Command reference'], ['majboor/tap', 'cherry', 'lp.ps1', 'You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
   ['/llms.txt', 'text/plain', ['Setup (once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
-  ['/', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
+  ['/home-classic', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
   ['/how-it-works', 'text/html', ['Public posts, quoted as published. These people are not affiliated with LogicPacks.', '/flood/mitchellh.webp', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Give them your real keys', 'How the developer gets started']],
   ['/changelog', 'text/html', ['Changelog.', '1.0.14']],
@@ -108,7 +108,7 @@ const CHECKS = [
   ['/learn/ai-coding-agents', 'text/html', ['data-testid="lesson-video"', '/learn/media/ai-coding-agents/poster.webp', 'Video transcript', 'fig-loop.svg']],
   ['/learn/media/ai-coding-agents/lesson.vtt', 'text/vtt', ['WEBVTT', 'A coding agent acts.']],
   ['/about', 'text/html', ["Why it's called LogicPacks.", 'An initiative to close the AI gap in emerging countries.', 'A safe way to share access to your codebase', 'Start the course', ...OPERATOR], ['Pakistan first', 'starting with Pakistan']],
-  ['/', 'text/html', ["Why it's called LogicPacks", 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
+  ['/home-classic', 'text/html', ["Why it's called LogicPacks", 'An initiative to close the AI gap in emerging countries.', 'href="/learn"']],
   ['/index.md', 'text/markdown', ["**Why it's called LogicPacks:** We pack logic, tools, skills and compute", 'https://logicpacks.io/learn']],
   ['/llms.txt', 'text/plain', ["Why it's called LogicPacks: We pack logic", '## Learn (free course)', '(/learn/ai-coding-agents.md)']],
   ['/about.md', 'text/markdown', ["## Why it's called LogicPacks", 'https://logicpacks.io/learn']],
@@ -202,7 +202,7 @@ if (!base.includes('localhost')) {
 }
 // SEO: one title, description, OG image and JSON-LD per page; FAQPage on /how-it-works, Course on /learn; /download is noindex.
 for (const [path, needles] of [
-  ['/', ['<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents. LogicPacks gives an AI agent', 'property="og:description" content="Skills, tools and compute for AI agents. Packs bundle code, skills and compute so people can share, edit and build together.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
+  ['/home-classic', ['<title>LogicPacks: skills, tools and compute for AI agents</title>', 'name="description" content="Skills, tools and compute for AI agents. LogicPacks gives an AI agent', 'property="og:description" content="Skills, tools and compute for AI agents. Packs bundle code, skills and compute so people can share, edit and build together.', 'og/home.png', '"@type":"WebSite"', '"SearchAction"', '"price":"0"']],
   ['/how-it-works', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
   ['/learn', ['og/learn.png', '"@type":"Course"', '"isAccessibleForFree":true', 'https://logicpacks.io/learn/costs']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
@@ -215,7 +215,8 @@ for (const [path, needles] of [
 }
 const preview = !/^https:\/\/(www\.)?logicpacks\.io$/.test(base) && !base.includes('localhost');
 // Canonical tags point at production on every page; preview builds say they are previews.
-for (const [path, canonical] of [['/', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy']]) {
+// The home page at / is the static landing (scripts/landing-home.mjs); the page these checks describe lives at /home-classic.
+for (const [path, canonical] of [['/home-classic', 'https://logicpacks.io/'], ['/learn', 'https://logicpacks.io/learn'], ['/thesis', 'https://logicpacks.io/thesis'], ['/spaces', 'https://logicpacks.io/spaces'], ['/docs/keys', 'https://logicpacks.io/docs/keys'], ['/pricing', 'https://logicpacks.io/pricing'], ['/privacy', 'https://logicpacks.io/privacy']]) {
   const html = await (await fetch(base + path)).text();
   const ok = html.includes(`<link rel="canonical" href="${canonical}" />`) && (!preview || html.includes('<meta name="robots" content="noindex'));
   if (!ok) failed++;
@@ -310,7 +311,7 @@ if (!base.includes('localhost')) {
   const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to use.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
-  for (const [path, needle] of [['/', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', "## Why it's called LogicPacks"]]) {
+  for (const [path, needle] of [['/index.md', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', "## Why it's called LogicPacks"]]) {
     const r = await fetch(base + path, { headers: { Accept: 'text/markdown' } });
     const b = await r.text();
     const good = (r.headers.get('content-type') || '').includes('text/markdown') && b.includes(needle);
