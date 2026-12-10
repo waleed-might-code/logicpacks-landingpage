@@ -32,7 +32,7 @@
     try { return await get('/v1/web/who/' + encodeURIComponent(n)); } catch (e) { if (e.status === 404) return null; throw e; }
   }
 
-  const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false, label: null };
+  const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false, label: null, cat: '', type: '', sort: '', more: 0, thumbs: null };
   const root = document.getElementById('space');
   const sheet = document.getElementById('sheet');
 
@@ -367,41 +367,11 @@
   // ---------------------------------------------------------------- pinned: the owner's pick, first on the page
   const pinsOf = () => ((S.own || S.pub || {}).pinned || []);
   const isPinned = (sid, name) => pinsOf().some((p) => p.space === sid && p.pack === name);
-  const setPin = (sid, name, on) => act(() => authed('/v1/web/space/pin', { space: sid, pack: name, pinned: on }), () => (on ? 'Pinned.' : 'Unpinned.'));
+  const setPin = (sid, name, on) => act(() => authed('/v1/web/space/pin', { space: sid, pack: name, pinned: on }), () => (on ? 'Added to Favourites.' : 'Taken out of Favourites.'));
   const KIND = { app: 'App with a screen', api: 'API', skill: 'Skill for your agent' };
   const LEVEL = { L1: 'Checked', L2: 'Tested', L3: 'Proven' };
   const UPPER = new Set(['crm', 'kpi', 'erp', '3d', 'ui', 'api', 'sso', 'rbac', 'glb', 'pbr', 'r3f', 'csv', 'html', 'css', 'llm', 'ocr', 'rag', 'seo', 'ai', 'xr', 'cad', 'hr', 'pnl', 'lora', 'gpu', 'pdf', 'sql', 'oss']);
   const nice = (n) => { const t = String(n || '').split(/[-_]+/).filter(Boolean).map((w) => (UPPER.has(w) ? w.toUpperCase() : w)).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
-
-  function pinCard(p, m) {
-    const owner = isOwner();
-    const k = keyOf(p.space, p.pack);
-    const a = p.app ? (m.apps.find((x) => x.space === p.space && x.pack === p.pack) || { ...p.app, share: p.visibility || 'public' }) : null;
-    const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
-    const c = el('article', { class: 'pin' + (im ? ' has-shot' : ''), 'data-pin': p.pack, 'data-kind': p.kind });
-    if (im) c.append(el('div', { class: 'pin-shot' }, img(im, 's', (a.title || p.name) + ' screenshot')));
-    const meta = [KIND[p.kind] || KIND.skill, shelfName({ title: p.shelf, id: p.space }).replace(/\s*\([^)]*\)\s*$/, ''), LEVEL[p.verification] || null].filter(Boolean);
-    const hidden = owner && p.visibility && p.visibility !== 'public';
-    c.append(el('div', { class: 'pin-b' },
-      el('p', { class: 'pin-k' }, icon(p.kind === 'api' ? 'g-private' : 'mark'), el('span', { text: meta[0] }), hidden ? el('span', { class: 'pin-priv', text: p.visibility === 'link' ? 'By link' : 'Only you see this' }) : null),
-      el('h3', null, el('a', { href: '/@' + S.handle + '/' + p.pack, text: a ? a.title : nice(p.name) })),
-      p.summary || (a && a.outcome) ? el('p', { class: 'pin-s', text: (a && a.outcome) || p.summary }) : null,
-      chips(k),
-      el('p', { class: 'pin-m', text: [p.pack].concat(meta.slice(1)).join(' · ') }),
-      el('div', { class: 'acts' },
-        el('button', { class: 'tb', type: 'button', onclick: () => copy(a ? promptFor(a) : packPrompt(p.space, { name: p.pack }), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
-        owner && isPinned(p.space, p.pack) ? el('button', { class: 'tb', type: 'button', 'data-unpin': p.pack, onclick: () => setPin(p.space, p.pack, false) }, 'Unpin') : null,
-        owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.pack, onclick: () => packSheet(p.space, p.pack) }, 'Edit') : null,
-        el('span', { class: 'sp' }),
-        a ? runBtn(a) : null)));
-    return c;
-  }
-
-  function pinnedSection(m) {
-    const pins = pinsOf().filter((p) => match(keyOf(p.space, p.pack), [p.pack, p.name, p.summary, (p.app || {}).outcome]));
-    if (!pins.length) return null;
-    return group('pinned', pinRow(), pins, m);
-  }
 
   // ---------------------------------------------------------------- the owner's arrangement: categories, labels, layouts
   // A category holds packs the owner put there (pack page Edit, `logicpacks space assign`, or pack.yaml category:). Packs in
@@ -410,7 +380,7 @@
   const D = () => S.own || S.pub || {};
   const labelsOf = (k) => (D().labels || {})[k] || [];
   const catsOf = () => D().categories || [];
-  const pinRow = () => D().pinned_row || { id: 'pinned', title: 'Pinned', layout: 'grid', orient: 'landscape' };
+  const pinRow = () => { const r = D().pinned_row || { id: 'pinned', title: 'Favourites', layout: 'grid', orient: 'landscape' }; return r.title === 'Pinned' ? { ...r, title: 'Favourites' } : r; };
   const inCats = () => new Set(catsOf().flatMap((c) => c.packs));
   const catOf = (k) => catsOf().find((c) => c.packs.includes(k)) || null;
   // the page's one search and the label filter: name, summary, labels, category
@@ -426,15 +396,6 @@
     if (!xs.length) return null;
     return el('ul', { class: 'chips' }, xs.map((x) => el('li', null, el('button', { type: 'button', 'aria-pressed': String(S.label === x), onclick: () => { S.label = S.label === x ? null : x; render(); }, text: x }))));
   }
-  function itemOf(k, m) {
-    const i = k.indexOf('/'), sid = k.slice(0, i), name = k.slice(i + 1);
-    const a = m.apps.find((x) => x.space === sid && x.pack === name);
-    if (a) return { space: sid, pack: name, name: a.title, summary: a.summary, kind: a.role === 'backend' ? 'api' : 'app', app: a, shelf: a.shelf ? a.shelf.title : '', visibility: a.share === 'public' ? 'public' : a.share === 'link' ? 'link' : 'private' };
-    const sh = m.shelves.find((x) => x.id === sid);
-    const p = sh && sh.packs.find((x) => x.name === name);
-    if (!p) return null;
-    return { space: sid, pack: name, name, summary: p.summary, verification: p.verification, kind: 'skill', shelf: sh.title, visibility: sh.share === 'public' ? 'public' : sh.share === 'link' ? 'link' : 'private' };
-  }
   function listRow(p) {
     const k = keyOf(p.space, p.pack), owner = isOwner();
     return el('li', { 'data-pin': p.pack }, el('a', { class: 'pn', href: '/@' + S.handle + '/' + p.pack, text: p.app ? p.app.title : p.pack }),
@@ -442,34 +403,6 @@
       owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.pack, onclick: () => packSheet(p.space, p.pack) }, 'Edit') : null,
       el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(p.app ? promptFor(p.app) : packPrompt(p.space, { name: p.pack }), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.pack })));
   }
-  function group(id, row, items, m, empty) {
-    const lay = row.layout || 'grid';
-    const body = !items.length ? el('p', { class: 'addr cat-empty', text: empty || '' })
-      : lay === 'list' ? el('ul', { class: 'rows cat-list' + (isOwner() ? ' own' : '') }, items.map(listRow))
-        : el('div', { class: 'pins lay-' + lay, 'data-n': items.length }, items.map((p) => pinCard(p, m)));
-    return el('section', { class: 'pinned cat', id: id === 'pinned' ? 'pinned' : 'c-' + id, 'data-cat': id, 'data-layout': lay, 'data-orient': row.orient || 'landscape' },
-      el('div', { class: 'packs-h' }, el('h2', { text: row.title }), items.length > 1 ? el('span', { class: 'addr', text: items.length + ' packs' }) : null), body);
-  }
-  function catSections(m) {
-    const owner = isOwner();
-    return catsOf().map((c) => {
-      const items = c.packs.map((k) => itemOf(k, m)).filter(Boolean).filter((p) => match(keyOf(p.space, p.pack), [p.pack, p.name, p.summary, (p.app || {}).outcome]));
-      if (!items.length && (!owner || S.q || S.label)) return null;
-      return group(c.id, c, items, m, 'Empty. Use Edit on a pack to put it here.');
-    }).filter(Boolean);
-  }
-  function labelBar() {
-    const all = [...new Set(Object.values(D().labels || {}).flat())].sort();
-    const find = el('input', { class: 'find', type: 'search', placeholder: 'Find a pack', 'aria-label': 'Find a pack', value: S.q, oninput: (e) => { S.q = e.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { render(); const f = document.querySelector('.bar .find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 180); } });
-    const owner = isOwner();
-    return el('div', { class: 'bar' }, el('div', { class: 'bar-in' }, find,
-      all.length ? el('ul', { class: 'chips big' }, all.map((x) => el('li', null, el('button', { type: 'button', 'aria-pressed': String(S.label === x), onclick: () => { S.label = S.label === x ? null : x; render(); }, text: x })))) : null,
-      S.label || S.q ? el('button', { class: 'quiet', type: 'button', onclick: () => { S.label = null; S.q = ''; render(); }, text: 'Clear' }) : null,
-      owner ? el('span', { class: 'sp' }) : null,
-      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'arrange', onclick: () => arrangeSheet() }, 'Arrange page') : null,
-      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'seo', onclick: () => seoSheet() }, 'Search and sharing') : null));
-  }
-
   // one pack, owner: its category, labels, pin
   function packSheet(sid, name) {
     const draw = () => {
@@ -484,7 +417,7 @@
         el('label', null, 'Category', sel),
         el('label', null, 'Labels'), el('ul', { class: 'chips edit' }, labelsOf(k).map((x) => el('li', null, x, el('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => setL({ remove: [x] }, 'Label removed.') }, icon('i-x'))))),
         el('form', { class: 'inv-row', onsubmit: (e) => { e.preventDefault(); if (inp.value.trim()) setL({ add: [inp.value.trim()] }, 'Label added.'); } }, inp, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Add' }))), err,
-        el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', disabled: !pinned && full ? true : null, onclick: async () => { await setPin(sid, name, !pinned); draw(); } }, pinned ? 'Unpin' : (full ? 'Pins are full' : 'Pin to ' + pinRow().title)), el('span', { class: 'sp' }),
+        el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', disabled: !pinned && full ? true : null, onclick: async () => { await setPin(sid, name, !pinned); draw(); } }, pinned ? 'Take out of ' + pinRow().title : (full ? pinRow().title + ' is full (12)' : 'Add to ' + pinRow().title)), el('span', { class: 'sp' }),
           el('a', { class: 'tb', href: '/@' + S.handle + '/' + name, text: 'Open its page' })));
     };
     const card = el('div', { class: 'card', role: 'dialog', 'aria-label': 'Edit ' + name });
@@ -559,12 +492,13 @@
     }
     const title = a ? a.title : nice(name);
     document.title = title + ' by @' + S.handle + ' · LogicPacks';
-    const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
+    const t = thumbOf({ space: a ? a.space : p.space, pack: name });
+    const im = (t && t.thumb) || (a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null);
     const kind = a ? (a.role === 'backend' ? KIND.api : KIND.app) : KIND.skill;
     const line = (a && (a.outcome || a.summary)) || (p && p.summary) || '';
     const facts = [kind, a && a.role !== 'backend' ? MODE[a.mode || 'session'] : null, a && a.keys === 'managed' ? 'Uses LogicPacks keys: no key to set up' : null, p && LEVEL[p.verification] ? LEVEL[p.verification] : null].filter(Boolean);
     const prompt = a ? promptFor(a) : packPrompt(p.space, { name });
-    return el('section', { class: 'packp' + (im ? ' has-shot' : ''), 'data-pack': name }, el('div', { class: 'packp-in' },
+    return el('section', { class: 'packp' + (im || (t && t.live) ? ' has-shot' : ''), 'data-pack': name }, el('div', { class: 'packp-in' },
       el('div', { class: 'packp-t' },
         el('p', { class: 'addr' }, el('a', { href: '/@' + S.handle, text: SITE + '/@' + S.handle }), '/' + name),
         el('h1', { text: title }),
@@ -572,7 +506,9 @@
         el('ul', { class: 'facts' }, facts.map((f) => el('li', { text: f }))),
         el('div', { class: 'acts' }, a ? runBtn(a) : null,
           el('button', { class: 'tb', type: 'button', onclick: () => copy(prompt, 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'), back)),
-      im ? el('div', { class: 'packp-shot' }, img(im, 's', title + ' screenshot')) : null));
+      t && t.live ? el('div', { class: 'packp-shot live' }, el('iframe', { src: t.live, sandbox: 'allow-scripts', referrerpolicy: 'no-referrer', title: title + ': what it made, live', loading: 'lazy' }),
+        el('p', { class: 'addr', text: 'Live: the page this pack made in its test, running here in a sealed frame.' }))
+        : im ? el('div', { class: 'packp-shot' }, img(im, 's', title + (t && t.kind !== 'app' ? ': what it made in its test' : ' screenshot'))) : null));
   }
 
   function shelfEl(sh) {
@@ -593,8 +529,8 @@
       const full = pinsOf().length >= ((S.own || {}).max_pins || 12);
       d.append(el('ul', { class: 'rows' + (owner ? ' own' : '') }, sh.packs.map((p) => el('li', null, el('a', { class: 'pn', href: '/@' + S.handle + '/' + p.name, text: p.name }), el('span', { class: 'ps' }, p.summary || '', chips(keyOf(sh.id, p.name))),
         owner ? (isPinned(sh.id, p.name)
-          ? el('button', { class: 'tb pinb on', type: 'button', onclick: () => setPin(sh.id, p.name, false) }, 'Unpin')
-          : el('button', { class: 'tb pinb', type: 'button', disabled: full || null, title: full ? 'Pins are full. Unpin one first.' : 'Show it first on your page', onclick: () => setPin(sh.id, p.name, true) }, 'Pin')) : null,
+          ? el('button', { class: 'tb pinb on', type: 'button', onclick: () => setPin(sh.id, p.name, false) }, '★ Favourite')
+          : el('button', { class: 'tb pinb', type: 'button', disabled: full || null, title: full ? 'Favourites is full (12). Take one out first.' : 'Add to Favourites, the moving row at the top', onclick: () => setPin(sh.id, p.name, true) }, '☆ Favourite')) : null,
         owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.name, onclick: () => packSheet(sh.id, p.name) }, 'Edit') : null,
         el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(packPrompt(sh.id, p), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.name }))))));
     };
@@ -625,6 +561,186 @@
     return el('section', { class: 'packs', id: 'packs' }, el('div', { class: 'packs-h' }, el('h2', { text: catsOf().length ? 'More packs' : 'Packs' })), list, more);
   }
 
+
+  // ---------------------------------------------------------------- thumbnails (made from each pack's own tested output: scripts/pack-thumbs.py)
+  async function loadThumbs() {
+    try {
+      const r = await fetch('/space/thumbs/index.json', { cache: 'no-cache' });
+      const j = r.ok ? await r.json() : {};
+      const byName = {};
+      for (const [k, v] of Object.entries(j)) byName[k.slice(k.indexOf('/') + 1)] = byName[k.slice(k.indexOf('/') + 1)] || v;
+      S.thumbs = { byKey: j, byName };
+    } catch { S.thumbs = { byKey: {}, byName: {} }; }
+  }
+  // a pack moved shelves keeps its picture (thumbnails are keyed by shelf/pack, then by name for this owner)
+  const thumbOf = (it) => (S.thumbs && (S.thumbs.byKey[keyOf(it.space, it.pack)] || (S.handle === 'waleed' ? S.thumbs.byName[it.pack] : null))) || null;
+
+  // every pack the reader may see, one shape: apps and skill packs alike
+  function allItems(m) {
+    const out = [];
+    for (const a of m.apps) {
+      if (a.role === 'backend' && !isOwner()) continue;
+      out.push({ space: a.space, pack: a.pack, title: a.title || nice(a.pack), summary: a.outcome || a.summary || '', kind: a.role === 'backend' ? 'api' : 'app', app: a,
+        group: 'apps', visibility: a.share === 'public' ? 'public' : a.share === 'link' ? 'link' : 'private' });
+    }
+    for (const sh of m.shelves) for (const p of sh.packs) {
+      out.push({ space: sh.id, pack: p.name, title: nice(p.name), summary: p.summary || '', kind: 'skill', verification: p.verification, group: sh.category || '', shelf: shelfName(sh),
+        visibility: sh.share === 'public' ? 'public' : sh.share === 'link' ? 'link' : 'private' });
+    }
+    const order = new Map();
+    catsOf().forEach((c, ci) => c.packs.forEach((k, pi) => order.set(k, ci * 10000 + pi)));
+    out.forEach((it, i) => { it.k = keyOf(it.space, it.pack); it.cat = catOf(it.k); it.rank = order.has(it.k) ? order.get(it.k) : 1e6 + i; });
+    return out;
+  }
+  const TYPE = { app: 'App', skill: 'Skill', api: 'API' };
+  function filtered(items) {
+    const q = S.q.trim().toLowerCase();
+    let xs = items.filter((it) => (!S.cat || (S.cat === '_other' ? !it.cat : it.cat && it.cat.id === S.cat)) && (!S.type || it.kind === S.type) && (!S.label || labelsOf(it.k).includes(S.label))
+      && (!q || [it.pack, it.title, it.summary, it.shelf, it.group, it.cat && it.cat.title, ...labelsOf(it.k)].filter(Boolean).join(' ').toLowerCase().includes(q)));
+    xs = xs.slice().sort(S.sort === 'az' ? (a, b) => a.title.localeCompare(b.title) : (a, b) => a.rank - b.rank);
+    return xs;
+  }
+  const filtering = () => !!(S.q.trim() || S.cat || S.type || S.label);
+  function syncUrl() {
+    const u = new URL(location.href);
+    for (const [k, v] of [['q', S.q.trim()], ['category', S.cat], ['label', S.label || ''], ['type', S.type], ['sort', S.sort]]) { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); }
+    history.replaceState(history.state, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash);
+  }
+  function readUrl() {
+    const q = new URLSearchParams(location.search);
+    S.q = q.get('q') || ''; S.cat = q.get('category') || ''; S.label = q.get('label') || null; S.type = TYPE[q.get('type')] ? q.get('type') : ''; S.sort = q.get('sort') === 'az' ? 'az' : '';
+  }
+  const rerender = () => { S.more = 0; syncUrl(); render(); };
+
+  // one card: the picture on top (a live preview on hover or tap when the pack has one), then name, category, labels, actions
+  function thumbCard(it, m, big) {
+    const owner = isOwner();
+    const t = thumbOf(it);
+    const a = it.app;
+    const im = (t && t.thumb) || (a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null);
+    const href = '/@' + S.handle + '/' + it.pack;
+    const shot = el('a', { class: 'tc-shot' + (im ? '' : ' type'), href, 'aria-label': it.title, tabindex: '-1' });
+    if (im) shot.append(img(im, 's', it.title));
+    else shot.append(el('span', { class: 'tc-tt', text: it.title }), it.summary ? el('span', { class: 'tc-ts', text: it.summary }) : null);
+    shot.append(el('span', { class: 'tc-kind', text: TYPE[it.kind] }));
+    const live = t && t.live;
+    if (live) {
+      let timer = null, fr = null;
+      const on = () => { if (fr) return; fr = el('iframe', { class: 'tc-live', src: live, sandbox: 'allow-scripts', loading: 'lazy', referrerpolicy: 'no-referrer', tabindex: '-1', title: it.title + ' live preview', 'aria-hidden': 'true' }); fr.style.setProperty('--k', String(shot.clientWidth / 1280)); shot.append(fr); shot.classList.add('is-live'); };
+      const off = () => { clearTimeout(timer); if (fr) { fr.remove(); fr = null; } shot.classList.remove('is-live'); };
+      shot.addEventListener('mouseenter', () => { timer = setTimeout(on, 350); });
+      shot.addEventListener('mouseleave', off);
+      shot.append(el('button', { class: 'tc-lv', type: 'button', 'aria-label': 'Live preview of ' + it.title, onclick: (e) => { e.preventDefault(); e.stopPropagation(); if (fr) off(); else on(); } }, el('i'), 'Live'));
+    }
+    const meta = [it.cat ? it.cat.title : (it.kind === 'skill' ? it.shelf : null), LEVEL[it.verification] || null, owner && it.visibility !== 'public' ? (it.visibility === 'link' ? 'By link' : 'Only you') : null].filter(Boolean);
+    const prompt = a ? promptFor(a) : packPrompt(it.space, { name: it.pack });
+    const c = el('article', { class: 'tc' + (big ? ' big' : ''), 'data-pin': it.pack, 'data-kind': it.kind }, shot,
+      el('div', { class: 'tc-b' },
+        el('h3', null, el('a', { href, text: it.title })),
+        meta.length ? el('p', { class: 'tc-m', text: meta.join(' · ') }) : null,
+        big && it.summary ? el('p', { class: 'tc-s', text: it.summary }) : null,
+        chips(it.k),
+        el('div', { class: 'acts' },
+          el('button', { class: 'tb', type: 'button', onclick: () => copy(prompt, 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
+          owner ? el('button', { class: 'tb', type: 'button', 'data-edit': it.pack, onclick: () => packSheet(it.space, it.pack) }, 'Edit') : null,
+          owner && isPinned(it.space, it.pack) && big ? el('button', { class: 'tb', type: 'button', 'data-unpin': it.pack, onclick: () => setPin(it.space, it.pack, false) }, 'Take out') : null,
+          el('span', { class: 'sp' }),
+          a ? runBtn(a) : null)));
+    return c;
+  }
+
+  // Favourites: a row that moves on by itself (arrows, swipe; stops while you hover or focus it; still for reduced motion)
+  function favSection(m, items) {
+    const favs = pinsOf().map((p) => items.find((it) => it.space === p.space && it.pack === p.pack)).filter(Boolean);
+    if (!favs.length || filtering()) return null;
+    const track = el('div', { class: 'fav-track', tabindex: '0', 'aria-label': pinRow().title }, favs.map((it) => thumbCard(it, m, true)));
+    const step = (d) => {
+      const card = track.querySelector('.tc');
+      const w = card ? card.getBoundingClientRect().width + 22 : track.clientWidth;
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      if (d > 0 && end) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: d * w, behavior: 'smooth' });
+    };
+    const sec = el('section', { class: 'fav', id: 'pinned', 'data-cat': 'pinned', 'aria-roledescription': 'carousel' },
+      el('div', { class: 'packs-h' }, el('h2', { text: pinRow().title }), el('span', { class: 'sp' }),
+        favs.length > 1 ? el('div', { class: 'fav-nav' },
+          el('button', { class: 'tb', type: 'button', 'aria-label': 'Previous', onclick: () => step(-1), text: '←' }),
+          el('button', { class: 'tb', type: 'button', 'aria-label': 'Next', onclick: () => step(1), text: '→' })) : null),
+      track);
+    clearInterval(S.favTimer);
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (favs.length > 1 && !still) {
+      let hold = false;
+      const stop = () => { hold = true; }, go = () => { hold = false; };
+      for (const [ev, f] of [['mouseenter', stop], ['mouseleave', go], ['focusin', stop], ['focusout', go], ['touchstart', stop], ['pointerdown', stop]]) track.addEventListener(ev, f, { passive: true });
+      S.favTimer = setInterval(() => { if (!hold && !document.hidden && document.body.contains(track)) step(1); }, 4500);
+    }
+    return sec;
+  }
+
+  // the filter bar: one search, category, labels, type, order; all of it in the address
+  function filterBar(items) {
+    const owner = isOwner();
+    const find = el('input', { class: 'find', type: 'search', placeholder: 'Search ' + items.length + ' packs', 'aria-label': 'Search packs', value: S.q,
+      oninput: (e) => { S.q = e.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { rerender(); const f = document.querySelector('.bar .find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200); } });
+    const cats = catsOf().filter((c) => items.some((it) => it.cat && it.cat.id === c.id));
+    const sel = (label, value, opts, set) => el('label', { class: 'fsel' }, el('span', { text: label }),
+      el('select', { 'aria-label': label, onchange: (e) => { set(e.target.value); rerender(); } }, opts.map(([v, t]) => el('option', { value: v, text: t, selected: v === value }))));
+    const labels = [...new Set(items.flatMap((it) => labelsOf(it.k)))].sort();
+    const kinds = ['app', 'skill', 'api'].filter((k) => items.some((it) => it.kind === k));
+    return el('div', { class: 'bar' }, el('div', { class: 'bar-in' }, find,
+      sel('Category', S.cat, [['', 'All'], ...cats.map((c) => [c.id, c.title]), ...(items.some((it) => !it.cat) ? [['_other', 'Other']] : [])], (v) => { S.cat = v; }),
+      labels.length ? sel('Labels', S.label || '', [['', 'All'], ...labels.map((x) => [x, x])], (v) => { S.label = v || null; }) : null,
+      kinds.length > 1 ? sel('Type', S.type, [['', 'All'], ...kinds.map((k) => [k, TYPE[k] + 's'])], (v) => { S.type = v; }) : null,
+      sel('Order', S.sort, [['', 'As arranged'], ['az', 'A to Z']], (v) => { S.sort = v; }),
+      filtering() ? el('button', { class: 'quiet', type: 'button', onclick: () => { S.q = ''; S.cat = ''; S.type = ''; S.label = null; rerender(); }, text: 'Clear' }) : null,
+      owner ? el('span', { class: 'sp' }) : null,
+      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'arrange', onclick: () => arrangeSheet() }, 'Arrange page') : null,
+      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'seo', onclick: () => seoSheet() }, 'Search and sharing') : null));
+  }
+
+  // the grid: by the owner's categories when nothing is filtered (8 each, then "All"), else one grid of what matches
+  function gridSections(m, items) {
+    const PAGE = 24;
+    const grid = (xs) => el('div', { class: 'tgrid' }, xs.map((it) => thumbCard(it, m)));
+    const moreBtn = (shown, total, onMore) => total > shown ? el('button', { class: 'go more', type: 'button', onclick: onMore }, el('span', { text: 'Show more (' + (total - shown) + ')' })) : null;
+    if (filtering() || S.sort) {
+      const xs = filtered(items);
+      const n = PAGE * (S.more + 1);
+      const head = el('div', { class: 'packs-h' }, el('h2', { text: S.cat ? (S.cat === '_other' ? 'Other packs' : ((catsOf().find((c) => c.id === S.cat) || {}).title || 'Packs')) : 'Packs' }), el('span', { class: 'addr', text: xs.length + (xs.length === 1 ? ' pack' : ' packs') }));
+      if (!xs.length) return [el('section', { class: 'tsec' }, head, el('p', { class: 'addr found-none', text: 'Nothing here matches. ' }, el('button', { class: 'quiet', type: 'button', onclick: () => { S.q = ''; S.cat = ''; S.type = ''; S.label = null; rerender(); }, text: 'Clear' })))];
+      return [el('section', { class: 'tsec', id: 'packs' }, head, grid(xs.slice(0, n)), moreBtn(n, xs.length, () => { S.more += 1; render(); }))];
+    }
+    const out = [];
+    for (const c of catsOf()) {
+      const xs = filtered(items).filter((it) => it.cat && it.cat.id === c.id);
+      if (!xs.length) { if (isOwner()) out.push(el('section', { class: 'tsec cat', 'data-cat': c.id }, el('div', { class: 'packs-h' }, el('h2', { text: c.title })), el('p', { class: 'addr cat-empty', text: 'Empty. Use Edit on a pack to put it here.' }))); continue; }
+      const lay = c.layout || 'grid';
+      const body = lay === 'list' ? el('ul', { class: 'rows cat-list' + (isOwner() ? ' own' : '') }, xs.slice(0, 8).map((it) => listRow({ space: it.space, pack: it.pack, summary: it.summary, app: it.app })))
+        : el('div', { class: lay === 'row' ? 'tgrid row' : 'tgrid' }, xs.slice(0, lay === 'row' ? 12 : 8).map((it) => thumbCard(it, m)));
+      out.push(el('section', { class: 'tsec cat', id: 'c-' + c.id, 'data-cat': c.id, 'data-layout': lay, 'data-orient': c.orient || 'landscape' },
+        el('div', { class: 'packs-h' }, el('h2', { text: c.title }), el('span', { class: 'addr', text: xs.length + (xs.length === 1 ? ' pack' : ' packs') }), el('span', { class: 'sp' }),
+          xs.length > 8 ? el('a', { class: 'quiet', href: '?category=' + encodeURIComponent(c.id), onclick: (e) => { e.preventDefault(); S.cat = c.id; rerender(); scrollTo({ top: 0 }); }, text: 'All ' + xs.length }) : null),
+        body));
+    }
+    const rest = filtered(items).filter((it) => !it.cat);
+    if (rest.length) {
+      const n = PAGE * (S.more + 1);
+      out.push(el('section', { class: 'tsec', id: 'packs' }, el('div', { class: 'packs-h' }, el('h2', { text: catsOf().length ? 'More packs' : 'Packs' }), el('span', { class: 'addr', text: rest.length + (rest.length === 1 ? ' pack' : ' packs') })),
+        grid(rest.slice(0, n)), moreBtn(n, rest.length, () => { S.more += 1; render(); })));
+    }
+    return out;
+  }
+
+  // the owner's tools that are not about looks: apps (who sees them, add one) and shelves (visibility, sharing)
+  function manageSection(m) {
+    if (!isOwner()) return null;
+    const d = el('details', { class: 'manage', id: 'manage' }, el('summary', null, el('span', { text: 'Manage apps and shelves' }), el('span', { class: 'addr', text: 'who sees what, sharing, add an app' })));
+    let done = false;
+    d.addEventListener('toggle', () => { if (done || !d.open) return; done = true; d.append(...[appsSection(m), packsSection(m)].filter(Boolean)); });
+    return d;
+  }
+
   // ---------------------------------------------------------------- the page
   function nav() {
     const r = document.getElementById('navR');
@@ -644,22 +760,17 @@
       el('button', { class: 'no', type: 'button', onclick: () => act(() => authed('/v1/web/space/decline', { invite: i.id }), () => 'Declined.') }, 'Decline'))));
   }
 
-  function nothingFound() {
-    if (!S.q && !S.label) return null;
-    if (root.querySelector && false) return null;
-    return el('p', { class: 'addr found-none', 'data-none': '1', text: 'Nothing here matches. ', hidden: true }, el('button', { class: 'quiet', type: 'button', onclick: () => { S.q = ''; S.label = null; render(); }, text: 'Clear' }));
-  }
   function render() {
     nav();
     const m = model();
     const d = S.own || S.pub;
     document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
-    root.replaceChildren(...[...(S.focus ? [unreviewedBar(), packPage(m)] : [unreviewedBar(), hero(m), invitesBar(), listingBar(), labelBar(), pinnedSection(m), ...catSections(m), appsSection(m), packsSection(m), nothingFound()]),
+    const items = S.focus ? [] : allItems(m);
+    root.replaceChildren(...[...(S.focus ? [unreviewedBar(), packPage(m)] : [unreviewedBar(), hero(m), invitesBar(), listingBar(), favSection(m, items), filterBar(items), ...gridSections(m, items),
+      isOwner() && !m.apps.length ? appsSection(m) : null, manageSection(m)]),
       el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
         S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
     root.dataset.view = S.focus ? 'pack' : isOwner() ? 'owner' : 'public';
-    const none = root.querySelector('[data-none]');
-    if (none) none.hidden = !!root.querySelector('.pin, .shelf, .app, .cat-list li');
     root.dataset.ready = '1';
   }
 
@@ -1022,8 +1133,9 @@
       }
       return failed();
     }
-    if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle + (S.focus ? '/' + S.focus : '')); }
-    await Promise.all([loadOwn(), loadAvatar()]);
+    if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle + (S.focus ? '/' + S.focus : '') + location.search); }
+    readUrl();
+    await Promise.all([loadOwn(), loadAvatar(), loadThumbs()]);
     render();
     loadSlots();
     loadHealth();

@@ -45,3 +45,9 @@
 /hosting/*
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
+/space/live/*
+  Content-Security-Policy: sandbox allow-scripts; default-src 'self' data: blob: 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=3600
+/space/thumbs/*
+  Cache-Control: public, max-age=3600
