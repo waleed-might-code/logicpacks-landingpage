@@ -296,7 +296,8 @@
   const setPin = (sid, name, on) => act(() => authed('/v1/web/space/pin', { space: sid, pack: name, pinned: on }), () => (on ? 'Pinned.' : 'Unpinned.'));
   const KIND = { app: 'App with a screen', api: 'API', skill: 'Skill for your agent' };
   const LEVEL = { L1: 'Checked', L2: 'Tested', L3: 'Proven' };
-  const nice = (n) => { const t = String(n || '').replace(/[-_]+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const UPPER = new Set(['crm', 'kpi', 'erp', '3d', 'ui', 'api', 'sso', 'rbac', 'glb', 'pbr', 'r3f', 'csv', 'html', 'css', 'llm', 'ocr', 'rag', 'seo', 'ai', 'xr', 'cad', 'hr', 'pnl', 'lora', 'gpu', 'pdf', 'sql', 'oss']);
+  const nice = (n) => { const t = String(n || '').split(/[-_]+/).filter(Boolean).map((w) => (UPPER.has(w) ? w.toUpperCase() : w)).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 
   function pinCard(p, m) {
     const owner = isOwner();
@@ -304,7 +305,7 @@
     const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
     const c = el('article', { class: 'pin' + (im ? ' has-shot' : ''), 'data-pin': p.pack, 'data-kind': p.kind });
     if (im) c.append(el('div', { class: 'pin-shot' }, img(im, 's', (a.title || p.name) + ' screenshot')));
-    const meta = [KIND[p.kind] || KIND.skill, shelfName({ title: p.shelf, id: p.space }), LEVEL[p.verification] || null].filter(Boolean);
+    const meta = [KIND[p.kind] || KIND.skill, shelfName({ title: p.shelf, id: p.space }).replace(/\s*\([^)]*\)\s*$/, ''), LEVEL[p.verification] || null].filter(Boolean);
     const hidden = owner && p.visibility && p.visibility !== 'public';
     c.append(el('div', { class: 'pin-b' },
       el('p', { class: 'pin-k' }, icon(p.kind === 'api' ? 'g-private' : 'mark'), el('span', { text: meta[0] }), hidden ? el('span', { class: 'pin-priv', text: p.visibility === 'link' ? 'By link' : 'Only you see this' }) : null),
