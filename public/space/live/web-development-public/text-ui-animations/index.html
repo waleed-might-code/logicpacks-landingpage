@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text and UI animations</title>
+  <link rel="stylesheet" href="anim.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <section class="demo">
+    <p class="tag">01 / split reveal</p>
+    <h1 data-split>Words rise into place as they enter the screen.</h1>
+  </section>
+  <section class="demo">
+    <p class="tag">02 / typewriter</p>
+    <h2>We build <span class="type" data-type='["landing pages","3D sites","launch films","dashboards"]'>landing pages</span></h2>
+  </section>
+  <section class="demo">
+    <p class="tag">03 / scramble</p>
+    <h2 data-scramble>Decrypting the brief</h2>
+  </section>
+  <section class="demo full">
+    <p class="tag">04 / marquee</p>
+    <div class="marquee" data-marquee aria-label="Clients">
+      <ul class="marquee-track"><li>Northwind</li><li>Lumen</li><li>Atlas</li><li>Courier</li><li>Fieldnotes</li><li>Ledger</li></ul>
+    </div>
+  </section>
+  <section class="demo">
+    <p class="tag">05 / counters</p>
+    <div class="stats">
+      <div><span class="num" data-count="1280">0</span><span>sites shipped</span></div>
+      <div><span class="num" data-count="99.9" data-decimals="1" data-suffix="%">0</span><span>uptime</span></div>
+      <div><span class="num" data-count="42" data-prefix="&lt;" data-suffix="ms">0</span><span>p95 TTFB</span></div>
+    </div>
+  </section>
+  <section class="demo">
+    <p class="tag">06 / magnetic + underline</p>
+    <p><a class="ul" href="#">Underline that draws in</a></p>
+    <button class="magnetic" type="button" data-magnetic>Hover me</button>
+  </section>
+  <script src="anim.js"></script>
+</body>
+</html>

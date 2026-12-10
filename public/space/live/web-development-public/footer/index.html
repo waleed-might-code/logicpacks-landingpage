@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footer starter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page"><h1>Page content</h1><p>Scroll down to the footer.</p></main>
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Home"><span class="brand-mark" aria-hidden="true"></span>Northwind</a>
+        <p class="footer-blurb">Calm tools for teams that ship. Built in small steps, tested in public.</p>
+        <form class="newsletter" id="newsletter" novalidate>
+          <label for="nl-email">Get the monthly changelog</label>
+          <div class="field">
+            <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="form-msg" id="nl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="col"><h2>Product</h2><ul><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li><li><a href="#">Changelog</a></li><li><a href="#">Status</a></li></ul></div>
+        <div class="col"><h2>Company</h2><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div class="col"><h2>Resources</h2><ul><li><a href="#">Docs</a></li><li><a href="#">Guides</a></li><li><a href="#">API</a></li><li><a href="#">Community</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">Northwind</div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Northwind Ltd.</p>
+      <ul class="legal"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul>
+      <a class="to-top" href="#" id="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+  <script src="footer.js"></script>
+</body>
+</html>

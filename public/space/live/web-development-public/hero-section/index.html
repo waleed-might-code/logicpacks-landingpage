@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero starter</title>
+  <link rel="preload" as="image" href="media/hero-poster.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" id="hero-video" muted playsinline preload="metadata" poster="media/hero-poster.jpg">
+        <source src="media/hero-loop.webm" type="video/webm">
+        <source src="media/hero-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim"></div>
+    </div>
+    <header class="hero-nav">
+      <a class="brand" href="#">Aurelia<sup>&reg;</sup></a>
+      <nav aria-label="Primary"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+      <a class="pill" href="#start">Start a project</a>
+    </header>
+    <div class="hero-content">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Booking projects for Q1</p>
+      <h1 id="hero-title" class="hero-title">Design that moves <em>people</em>, not just pixels.</h1>
+      <p class="hero-sub">A small studio for brand, product and motion. We take four projects a quarter and ship every one.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#start">Start a project</a>
+        <a class="btn btn-ghost" href="#work">See the work <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false" aria-label="Pause background video">Pause</button>
+  </section>
+  <main id="work" class="after"><h2>Next section</h2></main>
+  <script src="hero.js"></script>
+</body>
+</html>

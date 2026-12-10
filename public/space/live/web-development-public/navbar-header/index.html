@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navbar starter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header" data-state="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#" aria-label="Home"><span class="brand-mark" aria-hidden="true"></span>Northwind</a>
+      <ul class="nav-links">
+        <li><a href="#product">Product</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#customers">Customers</a></li>
+        <li><a href="#docs">Docs</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="link-quiet" href="#login">Log in</a>
+        <a class="btn" href="#start">Get started</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+    <div class="nav-drawer" id="nav-drawer" hidden>
+      <ul>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#customers">Customers</a></li>
+        <li><a href="#docs">Docs</a></li>
+        <li><a href="#login">Log in</a></li>
+      </ul>
+      <a class="btn btn-block" href="#start">Get started</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="demo"><h1>Scroll to see the header change.</h1><p>Header turns solid with a blur after 24px of scroll and hides on scroll down, shows on scroll up.</p></section>
+    <section class="demo tall" id="product"><h2>Product</h2></section>
+    <section class="demo tall" id="pricing"><h2>Pricing</h2></section>
+  </main>
+  <script src="nav.js"></script>
+</body>
+</html>

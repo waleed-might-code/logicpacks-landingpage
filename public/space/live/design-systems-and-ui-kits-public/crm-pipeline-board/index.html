@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals pipeline</title>
+<style>
+/* Design tokens: shadcn/ui-style CSS variables (HSL triplets), light + dark. Our own values, MIT. */
+:root{--background:0 0% 100%;--foreground:222 47% 11%;--card:0 0% 100%;--muted:210 40% 96%;--muted-foreground:215 16% 40%;
+--border:214 32% 91%;--primary:262 70% 50%;--primary-foreground:0 0% 100%;--danger:0 72% 45%;--ok:142 64% 30%;--radius:.6rem}
+@media (prefers-color-scheme:dark){:root{--background:222 47% 7%;--foreground:210 40% 96%;--card:222 40% 10%;--muted:217 30% 16%;
+--muted-foreground:215 20% 70%;--border:217 25% 22%}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:hsl(var(--background));color:hsl(var(--foreground))}
+header{display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid hsl(var(--border));flex-wrap:wrap}
+h1{font-size:1.15rem;margin:0}main{padding:1.25rem;max-width:1200px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1rem}
+.card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:.9rem}
+.kpi b{display:block;font-size:1.5rem}.kpi span{color:hsl(var(--muted-foreground));font-size:.85rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;align-items:end;margin-bottom:1rem}
+label{display:grid;gap:.25rem;font-size:.85rem;color:hsl(var(--muted-foreground))}
+input,select{font:inherit;padding:.5rem .6rem;border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - .2rem);background:hsl(var(--background));color:inherit;min-width:0}
+button{font:inherit;padding:.5rem .85rem;border-radius:calc(var(--radius) - .2rem);border:1px solid hsl(var(--border));background:hsl(var(--muted));color:inherit;cursor:pointer}
+button.primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:transparent}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid hsl(var(--border));white-space:nowrap}th{color:hsl(var(--muted-foreground));font-weight:600}
+.badge{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:hsl(var(--muted));font-size:.8rem}
+.badge.warn{background:hsl(var(--danger));color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.col h2{font-size:.95rem;margin:0 0 .5rem}.item{margin-bottom:.5rem}.item small{color:hsl(var(--muted-foreground))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Deals pipeline</h1><div><button id="export" type="button">Export CSV</button></div></header>
+<main>
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+<section class="card" aria-label="Add record"><form id="add"></form></section>
+<section id="view" aria-live="polite" style="margin-top:1rem"></section>
+</main>
+<script id="config" type="application/json">{"title": "Deals pipeline", "noun": "deal", "prefix": "DEAL", "primary": "262 70% 50%", "view": "board", "stages": ["Lead", "Qualified", "Proposal", "Won"], "stageField": "stage", "titleField": "name", "fields": [{"name": "name", "label": "Deal", "required": true}, {"name": "company", "label": "Company", "required": true}, {"name": "value", "label": "Value (USD)", "type": "number", "required": true}, {"name": "stage", "label": "Stage", "options": ["Lead", "Qualified", "Proposal", "Won"]}], "cols": ["name", "company", "value", "stage"], "kpis": [{"id": "pipeline", "label": "Pipeline value", "kind": "sum", "field": "value", "money": "USD"}, {"id": "won", "label": "Won deals", "kind": "count", "where": ["stage", "Won"]}, {"id": "deals", "label": "Deals", "kind": "count"}], "seed": [{"name": "Website rebuild", "company": "Northwind", "value": "5000", "stage": "Proposal"}, {"name": "Support retainer", "company": "Contoso", "value": "2500", "stage": "Won"}, {"name": "SEO audit", "company": "Fabrikam", "value": "1200", "stage": "Lead"}]}</script>
+<script>
+"use strict";
+const C = JSON.parse(document.getElementById("config").textContent);
+let rows = C.seed.map((r, i) => Object.assign({id: C.prefix + "-" + String(i + 1).padStart(4, "0")}, r));
+let seq = rows.length;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function num(v) { const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function kpis() {
+  $("#kpis").innerHTML = C.kpis.map((k) => {
+    let v;
+    if (k.kind === "count") v = rows.filter((r) => !k.where || r[k.where[0]] === k.where[1]).length;
+    else if (k.kind === "sum") v = rows.reduce((a, r) => a + num(r[k.field]), 0);
+    else if (k.kind === "low") v = rows.filter((r) => num(r[k.field]) <= num(r[k.min])).length;
+    const shown = k.money ? v.toLocaleString("en-US", {style: "currency", currency: k.money, maximumFractionDigits: 0}) : v;
+    return `<div class="card kpi" data-kpi="${esc(k.id)}"><b>${esc(shown)}</b><span>${esc(k.label)}</span></div>`;
+  }).join("");
+}
+function form() {
+  $("#add").innerHTML = C.fields.map((f) => `<label>${esc(f.label)}${f.options
+    ? `<select name="${f.name}" required>${f.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input name="${f.name}" type="${f.type || "text"}" ${f.required ? "required" : ""} ${f.type === "number" ? 'step="any" min="0"' : ""}>`}</label>`).join("")
+    + `<button class="primary" type="submit">Add ${esc(C.noun)}</button>`;
+}
+function badge(r, f) {
+  const warn = C.low && f === C.low.field && num(r[C.low.field]) <= num(r[C.low.min]);
+  return f === C.badge || warn ? `<span class="badge${warn ? " warn" : ""}">${esc(r[f])}${warn ? " low" : ""}</span>` : esc(r[f]);
+}
+function view() {
+  if (C.view === "board") {
+    $("#view").innerHTML = `<div class="board">` + C.stages.map((s, si) => `<section class="card col" data-stage="${esc(s)}"><h2>${esc(s)}
+      <span class="badge">${rows.filter((r) => r[C.stageField] === s).length}</span></h2>` + rows.filter((r) => r[C.stageField] === s).map((r) =>
+      `<div class="card item" data-id="${r.id}"><strong>${esc(r[C.titleField])}</strong><br><small>${C.cols.filter((c) => c !== C.titleField && c !== C.stageField).map((c) => esc(r[c])).join(" · ")}</small>
+      ${si < C.stages.length - 1 ? `<div><button type="button" data-move="${r.id}" aria-label="Move ${esc(r[C.titleField])} to ${esc(C.stages[si + 1])}">Move to ${esc(C.stages[si + 1])} &rarr;</button></div>` : ""}</div>`).join("") + `</section>`).join("") + `</div>`;
+  } else {
+    $("#view").innerHTML = `<div class="card table-wrap"><table><caption class="sr">${esc(C.title)}</caption><thead><tr><th>ID</th>${C.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>`
+      + rows.map((r) => `<tr data-id="${r.id}"><td>${r.id}</td>${C.cols.map((c) => `<td>${badge(r, c)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+  }
+  kpis();
+}
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const r = Object.fromEntries(new FormData(e.target).entries());
+  for (const [k, v] of Object.entries(C.defaults || {})) if (!(k in r)) r[k] = v;
+  r.id = C.prefix + "-" + String(++seq).padStart(4, "0");
+  rows.push(r); e.target.reset(); view();
+});
+document.addEventListener("click", (e) => {
+  const id = e.target.getAttribute && e.target.getAttribute("data-move");
+  if (id) { const r = rows.find((x) => x.id === id); r[C.stageField] = C.stages[C.stages.indexOf(r[C.stageField]) + 1]; view(); }
+});
+$("#export").addEventListener("click", () => {
+  const head = ["id"].concat(C.cols);
+  const q = (v) => /[",\n]/.test(String(v ?? "")) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v ?? "");
+  const csv = [head.join(",")].concat(rows.map((r) => head.map((h) => q(r[h])).join(","))).join("\n") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = C.prefix.toLowerCase() + "-export.csv"; document.body.appendChild(a); a.click(); a.remove();
+});
+form(); view();
+</script>
+</body>
+</html>

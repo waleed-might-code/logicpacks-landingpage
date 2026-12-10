@@ -1,0 +1,38 @@
+:root { --bg: #0a0a0f; --fg: #f4f4f6; --muted: rgba(244,244,246,.72);
+  --c1: #6d28d9; --c2: #0ea5e9; --c3: #f97316; --c4: #10b981;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); }
+.mb { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; padding: 64px 20px; }
+.mb-content { max-width: 640px; text-align: center; }
+.mb-content h1, .mb-content h2 { font-size: clamp(34px, 7vw, 76px); line-height: 1; letter-spacing: -.03em; margin: 8px 0 16px; }
+.mb-content p { color: var(--muted); margin: 0 auto; max-width: 44ch; }
+.tag { font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+
+/* 1. mesh */
+.mesh { position: absolute; inset: -20%; z-index: -1; filter: blur(60px) saturate(130%); }
+.mesh i { position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%; opacity: .7; mix-blend-mode: screen; will-change: transform; }
+.mesh i:nth-child(1) { background: var(--c1); left: 5%; top: 10%; animation: drift1 18s ease-in-out infinite alternate; }
+.mesh i:nth-child(2) { background: var(--c2); right: 0; top: 0; animation: drift2 22s ease-in-out infinite alternate; }
+.mesh i:nth-child(3) { background: var(--c3); left: 20%; bottom: -10%; animation: drift3 26s ease-in-out infinite alternate; }
+.mesh i:nth-child(4) { background: var(--c4); right: 10%; bottom: 0; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { to { transform: translate3d(15vw, 10vh, 0) scale(1.15); } }
+@keyframes drift2 { to { transform: translate3d(-20vw, 15vh, 0) scale(.9); } }
+@keyframes drift3 { to { transform: translate3d(10vw, -20vh, 0) scale(1.2); } }
+.mb.is-offscreen .mesh i { animation-play-state: paused; }
+
+/* 2. shader */
+.shader-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block;
+  background: radial-gradient(120% 80% at 30% 20%, #1e1b4b, transparent), radial-gradient(100% 80% at 80% 90%, #0c4a6e, transparent), var(--bg); }
+
+/* 3. video */
+.bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity .5s linear; }
+.bg-video[data-visible="true"] { opacity: 1; }
+.mb-video { background: var(--bg) url("media/loop-poster.jpg") center / cover; }
+.scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,15,.4), rgba(10,10,15,.75)); }
+.bg-toggle { margin-top: 24px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.3); color: var(--fg); font: 500 14px var(--font); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh i { animation: none; }
+  .bg-video { transition: none; }
+}

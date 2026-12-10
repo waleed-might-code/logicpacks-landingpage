@@ -1,0 +1,1262 @@
+{
+ "3d-and-splats-public/splat-capture-to-web-viewer": {
+  "thumb": "/space/thumbs/3d-and-splats-public/splat-capture-to-web-viewer.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "9bb423db556407c6"
+ },
+ "3d-blender-animation-public/3d-printing": {
+  "thumb": "/space/thumbs/3d-blender-animation-public/3d-printing.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "977085862a32ab72"
+ },
+ "3d-blender-animation-public/export-glb-draco": {
+  "thumb": "/space/thumbs/3d-blender-animation-public/export-glb-draco.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "486cc4b18ed8d52f"
+ },
+ "3d-blender-animation-public/headless-blender-render": {
+  "thumb": "/space/thumbs/3d-blender-animation-public/headless-blender-render.webp",
+  "kind": "image",
+  "from": "out/frame_0001.png",
+  "live": null,
+  "hash": "76075bcd045d691a"
+ },
+ "3d-blender-animation-public/rig-animate-character": {
+  "thumb": "/space/thumbs/3d-blender-animation-public/rig-animate-character.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "f0a7df2d96f7fccf"
+ },
+ "3d-blender-animation-public/threejs-viewer": {
+  "thumb": "/space/thumbs/3d-blender-animation-public/threejs-viewer.webp",
+  "kind": "image",
+  "from": "out/viewer-1440.png",
+  "live": null,
+  "hash": "0d38dd42a35bcc3b"
+ },
+ "accessibility-public/accessibility-toolkit": {
+  "thumb": "/space/thumbs/accessibility-public/accessibility-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "5d25524012d8243a"
+ },
+ "accessibility-public/html-a11y-check": {
+  "thumb": "/space/thumbs/accessibility-public/html-a11y-check.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b2f46a8c4f6de6f5"
+ },
+ "accessibility-public/pdf-accessibility-check": {
+  "thumb": "/space/thumbs/accessibility-public/pdf-accessibility-check.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "9fa41ce4681d3e11"
+ },
+ "accounting-public/accounting-toolkit": {
+  "thumb": "/space/thumbs/accounting-public/accounting-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "5fc5820c7c14d8d6"
+ },
+ "accounting-public/ar-aging-report": {
+  "thumb": "/space/thumbs/accounting-public/ar-aging-report.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "aeae20448657734a"
+ },
+ "accounting-public/bank-reconciliation": {
+  "thumb": "/space/thumbs/accounting-public/bank-reconciliation.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c5a53bcefa6b0f3d"
+ },
+ "accounting-public/bookkeeping-from-csv": {
+  "thumb": "/space/thumbs/accounting-public/bookkeeping-from-csv.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "274794e55c2bd299"
+ },
+ "accounting-public/financial-statements": {
+  "thumb": "/space/thumbs/accounting-public/financial-statements.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "cfd7f52230c50fdc"
+ },
+ "admin-panels-and-internal-tools-public/add-sso-with-keycloak": {
+  "thumb": "/space/thumbs/admin-panels-and-internal-tools-public/add-sso-with-keycloak.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e79756608766e210"
+ },
+ "admin-panels-and-internal-tools-public/build-an-internal-tool-on-appsmith": {
+  "thumb": "/space/thumbs/admin-panels-and-internal-tools-public/build-an-internal-tool-on-appsmith.webp",
+  "kind": "data",
+  "from": "outcome/out/ap.db",
+  "live": null,
+  "hash": "b24672d7ff66040e"
+ },
+ "admin-panels-and-internal-tools-public/enforce-rbac-and-audit-log": {
+  "thumb": "/space/thumbs/admin-panels-and-internal-tools-public/enforce-rbac-and-audit-log.webp",
+  "kind": "data",
+  "from": "outcome/out/a.db",
+  "live": null,
+  "hash": "a268e9f11fbcb9bd"
+ },
+ "admin-panels-and-internal-tools-public/run-a-multi-tenant-crud-api": {
+  "thumb": "/space/thumbs/admin-panels-and-internal-tools-public/run-a-multi-tenant-crud-api.webp",
+  "kind": "data",
+  "from": "outcome/out/t.db",
+  "live": null,
+  "hash": "5ce82f947fe92113"
+ },
+ "agents-together-public/agent-bridge": {
+  "thumb": "/space/thumbs/agents-together-public/agent-bridge.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c97d9f3e3427010a"
+ },
+ "agents-together-public/codex-images-from-claude": {
+  "thumb": "/space/thumbs/agents-together-public/codex-images-from-claude.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "1727ce341593882b"
+ },
+ "ai-video-generation-public/ai-realism-workflow": {
+  "thumb": "/space/thumbs/ai-video-generation-public/ai-realism-workflow.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "dc01c6a5aa732a26"
+ },
+ "always-on-agents-public/cron-and-queues": {
+  "thumb": "/space/thumbs/always-on-agents-public/cron-and-queues.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "86de2485d1bbb704"
+ },
+ "architecture-public/architecture-toolkit": {
+  "thumb": "/space/thumbs/architecture-public/architecture-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3827711867d7a02f"
+ },
+ "billing-and-subscriptions-public/price-usage-with-tiers-and-invoice": {
+  "thumb": "/space/thumbs/billing-and-subscriptions-public/price-usage-with-tiers-and-invoice.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a81c66d0b70368ae"
+ },
+ "billing-and-subscriptions-public/run-subscription-lifecycle-and-dunning": {
+  "thumb": "/space/thumbs/billing-and-subscriptions-public/run-subscription-lifecycle-and-dunning.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "ec2ac730ef663fd1"
+ },
+ "billing-and-subscriptions-public/self-host-lago-billing": {
+  "thumb": "/space/thumbs/billing-and-subscriptions-public/self-host-lago-billing.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2b81f4fc628b8473"
+ },
+ "billing-and-subscriptions-public/verify-payment-webhooks-idempotently": {
+  "thumb": "/space/thumbs/billing-and-subscriptions-public/verify-payment-webhooks-idempotently.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2759be7b93005c7b"
+ },
+ "business-ops-public/business-ops-toolkit": {
+  "thumb": "/space/thumbs/business-ops-public/business-ops-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "1780b3527eff3f2d"
+ },
+ "business-ops-public/cash-flow-forecast-13-week": {
+  "thumb": "/space/thumbs/business-ops-public/cash-flow-forecast-13-week.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "0e11bb7620897587"
+ },
+ "business-ops-public/weekly-kpi-report": {
+  "thumb": "/space/thumbs/business-ops-public/weekly-kpi-report.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a7bdea209e3df057"
+ },
+ "cad-public/dxf-floor-plan": {
+  "thumb": "/space/thumbs/cad-public/dxf-floor-plan.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "d3fd2f197a875266"
+ },
+ "cloudflare-public/tunnel-quick": {
+  "thumb": "/space/thumbs/cloudflare-public/tunnel-quick.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "35d41072bb0bc099"
+ },
+ "crm-public/build-a-crm-on-nocodb": {
+  "thumb": "/space/thumbs/crm-public/build-a-crm-on-nocodb.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "01a340806f576c06"
+ },
+ "crm-public/render-a-crm-pipeline-board": {
+  "thumb": "/space/thumbs/crm-public/render-a-crm-pipeline-board.webp",
+  "kind": "page",
+  "from": "outcome/out/board.html",
+  "live": "/space/live/crm-public/render-a-crm-pipeline-board/index.html",
+  "hash": "2ecd79a206bddc37"
+ },
+ "crm-public/run-a-crm-pipeline": {
+  "thumb": "/space/thumbs/crm-public/run-a-crm-pipeline.webp",
+  "kind": "data",
+  "from": "outcome/out/crm.db",
+  "live": null,
+  "hash": "b05ec35d3b1a26cf"
+ },
+ "crm-public/self-host-espocrm": {
+  "thumb": "/space/thumbs/crm-public/self-host-espocrm.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "8d94786b7cd58c51"
+ },
+ "crm-public/self-host-twenty-crm": {
+  "thumb": "/space/thumbs/crm-public/self-host-twenty-crm.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "9338e5bcb8025ebf"
+ },
+ "crm-public/sync-email-into-crm": {
+  "thumb": "/space/thumbs/crm-public/sync-email-into-crm.webp",
+  "kind": "data",
+  "from": "outcome/out/e.db",
+  "live": null,
+  "hash": "20424dca131c8344"
+ },
+ "cybersecurity-public/cybersecurity-toolkit": {
+  "thumb": "/space/thumbs/cybersecurity-public/cybersecurity-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "220edc35da8c2150"
+ },
+ "cybersecurity-public/dependency-advisory-match": {
+  "thumb": "/space/thumbs/cybersecurity-public/dependency-advisory-match.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b05df9bb642dfc0c"
+ },
+ "data-science-public/data-science-toolkit": {
+  "thumb": "/space/thumbs/data-science-public/data-science-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "bdab2e9bf5b8db29"
+ },
+ "data-science-public/jupyter-lab": {
+  "thumb": "/space/thumbs/data-science-public/jupyter-lab.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c4b4bdb913096de1"
+ },
+ "design-systems-and-ui-kits-public/admin-dashboard-template": {
+  "thumb": "/space/thumbs/design-systems-and-ui-kits-public/admin-dashboard-template.webp",
+  "kind": "image",
+  "from": "outcome/out/w1280.png",
+  "live": "/space/live/design-systems-and-ui-kits-public/admin-dashboard-template/index.html",
+  "hash": "5921802c5a0fead0"
+ },
+ "design-systems-and-ui-kits-public/crm-pipeline-board": {
+  "thumb": "/space/thumbs/design-systems-and-ui-kits-public/crm-pipeline-board.webp",
+  "kind": "image",
+  "from": "outcome/out/w1280.png",
+  "live": "/space/live/design-systems-and-ui-kits-public/crm-pipeline-board/index.html",
+  "hash": "9e45a9fdb25ba257"
+ },
+ "design-systems-and-ui-kits-public/design-tokens": {
+  "thumb": "/space/thumbs/design-systems-and-ui-kits-public/design-tokens.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "d336f63ca6ca824b"
+ },
+ "design-systems-and-ui-kits-public/erp-inventory-table": {
+  "thumb": "/space/thumbs/design-systems-and-ui-kits-public/erp-inventory-table.webp",
+  "kind": "image",
+  "from": "outcome/out/w1280.png",
+  "live": "/space/live/design-systems-and-ui-kits-public/erp-inventory-table/index.html",
+  "hash": "145b24afc9bcdf27"
+ },
+ "design-systems-and-ui-kits-public/shadcn-tremor-setup": {
+  "thumb": "/space/thumbs/design-systems-and-ui-kits-public/shadcn-tremor-setup.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "ad90b53c5f9a8cea"
+ },
+ "docs-and-knowledge-base-public/docs-and-knowledge-base-toolkit": {
+  "thumb": "/space/thumbs/docs-and-knowledge-base-public/docs-and-knowledge-base-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "50848c2234efaf2a"
+ },
+ "docs-and-knowledge-base-public/docusaurus-docs-site": {
+  "thumb": "/space/thumbs/docs-and-knowledge-base-public/docusaurus-docs-site.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "fad08341e60e0cfe"
+ },
+ "documents-public/documents-toolkit": {
+  "thumb": "/space/thumbs/documents-public/documents-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e76f78a7fd1a059d"
+ },
+ "documents-public/docx": {
+  "thumb": "/space/thumbs/documents-public/docx.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b361584e702688f6"
+ },
+ "documents-public/pdf-generation": {
+  "thumb": "/space/thumbs/documents-public/pdf-generation.webp",
+  "kind": "pdf",
+  "from": "outcome/out/a.pdf",
+  "live": null,
+  "hash": "0162225e12607f18"
+ },
+ "e-signing-public/audit-trail": {
+  "thumb": "/space/thumbs/e-signing-public/audit-trail.webp",
+  "kind": "pdf",
+  "from": "outcome/out/d.pdf",
+  "live": null,
+  "hash": "15507a360bec1f31"
+ },
+ "e-signing-public/pdf-signature-fields": {
+  "thumb": "/space/thumbs/e-signing-public/pdf-signature-fields.webp",
+  "kind": "pdf",
+  "from": "outcome/out/fields.pdf",
+  "live": null,
+  "hash": "3311ae2175e244a0"
+ },
+ "e-signing-public/typed-drawn-signatures": {
+  "thumb": "/space/thumbs/e-signing-public/typed-drawn-signatures.webp",
+  "kind": "pdf",
+  "from": "outcome/out/signed.pdf",
+  "live": null,
+  "hash": "668b6c06356625d5"
+ },
+ "education-public/education-toolkit": {
+  "thumb": "/space/thumbs/education-public/education-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "01ebae996c9a4925"
+ },
+ "email-marketing-public/cold-outreach-campaign": {
+  "thumb": "/space/thumbs/email-marketing-public/cold-outreach-campaign.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "70a9ceb1c1b2b11c"
+ },
+ "embeddings-rag-public/chunk-markdown-notes": {
+  "thumb": "/space/thumbs/embeddings-rag-public/chunk-markdown-notes.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "bb749dd34d50786d"
+ },
+ "embeddings-rag-public/local-embeddings-ollama": {
+  "thumb": "/space/thumbs/embeddings-rag-public/local-embeddings-ollama.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "214782355fd7ff6c"
+ },
+ "embeddings-rag-public/rag-answer-with-citations": {
+  "thumb": "/space/thumbs/embeddings-rag-public/rag-answer-with-citations.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c9a22043adcd85ac"
+ },
+ "embeddings-rag-public/retrieval-eval-recall": {
+  "thumb": "/space/thumbs/embeddings-rag-public/retrieval-eval-recall.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "7d21db2a30071882"
+ },
+ "engineering-public/engineering-toolkit": {
+  "thumb": "/space/thumbs/engineering-public/engineering-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a03d0a479286dc96"
+ },
+ "erp-public/run-order-to-cash": {
+  "thumb": "/space/thumbs/erp-public/run-order-to-cash.webp",
+  "kind": "data",
+  "from": "outcome/out/o.db",
+  "live": null,
+  "hash": "655820e5f0113900"
+ },
+ "erp-public/run-purchase-to-pay-with-3-way-match": {
+  "thumb": "/space/thumbs/erp-public/run-purchase-to-pay-with-3-way-match.webp",
+  "kind": "data",
+  "from": "outcome/out/p.db",
+  "live": null,
+  "hash": "67c63a6745ea707e"
+ },
+ "erp-public/self-host-dolibarr": {
+  "thumb": "/space/thumbs/erp-public/self-host-dolibarr.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "5d0f439d2b600676"
+ },
+ "erp-public/self-host-erpnext": {
+  "thumb": "/space/thumbs/erp-public/self-host-erpnext.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "bb476796f415e55f"
+ },
+ "erp-public/self-host-odoo-community": {
+  "thumb": "/space/thumbs/erp-public/self-host-odoo-community.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "57cc99394cfb352d"
+ },
+ "erp-public/track-inventory-and-reorder": {
+  "thumb": "/space/thumbs/erp-public/track-inventory-and-reorder.webp",
+  "kind": "data",
+  "from": "outcome/out/erp.db",
+  "live": null,
+  "hash": "5fd64115f0444aa6"
+ },
+ "evals-public/eval-on-fixture": {
+  "thumb": "/space/thumbs/evals-public/eval-on-fixture.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3eb90313acc64f22"
+ },
+ "evals-public/llm-judge-rubric": {
+  "thumb": "/space/thumbs/evals-public/llm-judge-rubric.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "6a6940b68c0e8d9c"
+ },
+ "evals-public/regression-gate-before-ship": {
+  "thumb": "/space/thumbs/evals-public/regression-gate-before-ship.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "efacefc2da0c645f"
+ },
+ "finance-dashboards-public/build-monthly-pnl-and-cash-flow": {
+  "thumb": "/space/thumbs/finance-dashboards-public/build-monthly-pnl-and-cash-flow.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e0a457e579c271fb"
+ },
+ "finance-dashboards-public/compute-burn-and-runway": {
+  "thumb": "/space/thumbs/finance-dashboards-public/compute-burn-and-runway.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c773898e823bbde6"
+ },
+ "finance-dashboards-public/publish-a-kpi-dashboard": {
+  "thumb": "/space/thumbs/finance-dashboards-public/publish-a-kpi-dashboard.webp",
+  "kind": "page",
+  "from": "outcome/out/kpi.html",
+  "live": "/space/live/finance-dashboards-public/publish-a-kpi-dashboard/index.html",
+  "hash": "41035302d9eb7d41"
+ },
+ "finance-dashboards-public/self-host-metabase": {
+  "thumb": "/space/thumbs/finance-dashboards-public/self-host-metabase.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "7220f7e616598afc"
+ },
+ "forms-and-surveys-public/forms-and-surveys-toolkit": {
+  "thumb": "/space/thumbs/forms-and-surveys-public/forms-and-surveys-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "33ed6f9bbd2ae64e"
+ },
+ "game-assets-and-ai-public/animation-retargeting": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/animation-retargeting.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "5a93f709b25dbf3a"
+ },
+ "game-assets-and-ai-public/game-sprite-cutout": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/game-sprite-cutout.webp",
+  "kind": "image",
+  "from": "out/sprite.png",
+  "live": null,
+  "hash": "03d8bd441242d718"
+ },
+ "game-assets-and-ai-public/procedural-game-sfx": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/procedural-game-sfx.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "717e5f3cee2456a5"
+ },
+ "game-assets-and-ai-public/procedural-level-generator": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/procedural-level-generator.webp",
+  "kind": "data",
+  "from": "out/a.json",
+  "live": null,
+  "hash": "d88db05e0e2d2a44"
+ },
+ "game-assets-and-ai-public/seamless-texture": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/seamless-texture.webp",
+  "kind": "image",
+  "from": "out/tile.png",
+  "live": null,
+  "hash": "90f42ae8c969295e"
+ },
+ "game-assets-and-ai-public/sprite-atlas-packer": {
+  "thumb": "/space/thumbs/game-assets-and-ai-public/sprite-atlas-packer.webp",
+  "kind": "image",
+  "from": "out/atlas.png",
+  "live": null,
+  "hash": "917b8070b71f4a52"
+ },
+ "game-dev-web-public/game-asset-delivery": {
+  "thumb": "/space/thumbs/game-dev-web-public/game-asset-delivery.webp",
+  "kind": "data",
+  "from": "out/a/levels/level1.30b77b8b.json",
+  "live": null,
+  "hash": "928ba1b949a1862f"
+ },
+ "game-dev-web-public/gamepad-input-layer": {
+  "thumb": "/space/thumbs/game-dev-web-public/gamepad-input-layer.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b8920aafe90a82f5"
+ },
+ "game-dev-web-public/headless-game-qa": {
+  "thumb": "/space/thumbs/game-dev-web-public/headless-game-qa.webp",
+  "kind": "image",
+  "from": "out/qa/level01.png",
+  "live": "/space/live/game-dev-web-public/headless-game-qa/index.html",
+  "hash": "33c375a9e9152a1d"
+ },
+ "game-dev-web-public/itch-and-own-host-deploy": {
+  "thumb": "/space/thumbs/game-dev-web-public/itch-and-own-host-deploy.webp",
+  "kind": "data",
+  "from": "out/game/assets/level1.json",
+  "live": null,
+  "hash": "5e17ca964849c967"
+ },
+ "game-dev-web-public/versioned-save-games": {
+  "thumb": "/space/thumbs/game-dev-web-public/versioned-save-games.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "593ffae0a73d2a3d"
+ },
+ "game-dev-web-public/websocket-multiplayer-room": {
+  "thumb": "/space/thumbs/game-dev-web-public/websocket-multiplayer-room.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3b26ab07681464e6"
+ },
+ "game-engines-public/blender-glb-export": {
+  "thumb": "/space/thumbs/game-engines-public/blender-glb-export.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "140b86c1f3f5db07"
+ },
+ "geospatial-public/geospatial-toolkit": {
+  "thumb": "/space/thumbs/geospatial-public/geospatial-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "00cadc44a0e64cac"
+ },
+ "geospatial-public/route-order-tsp": {
+  "thumb": "/space/thumbs/geospatial-public/route-order-tsp.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b5fbb67cb75cc63c"
+ },
+ "github-ops-public/accounts-and-token-switching": {
+  "thumb": "/space/thumbs/github-ops-public/accounts-and-token-switching.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "4395fe800bb252ea"
+ },
+ "github-ops-public/branch-protection": {
+  "thumb": "/space/thumbs/github-ops-public/branch-protection.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "c74ca7f7a777b1b2"
+ },
+ "github-ops-public/clean-leaked-secrets-history": {
+  "thumb": "/space/thumbs/github-ops-public/clean-leaked-secrets-history.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "6fab1f228b3c2dfa"
+ },
+ "github-ops-public/commit-hygiene": {
+  "thumb": "/space/thumbs/github-ops-public/commit-hygiene.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "02e15993d57dfb04"
+ },
+ "github-ops-public/fork-pr-flow": {
+  "thumb": "/space/thumbs/github-ops-public/fork-pr-flow.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e0203e27432356c1"
+ },
+ "github-ops-public/github-pages": {
+  "thumb": "/space/thumbs/github-ops-public/github-pages.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "ca527ca4eba69cd4"
+ },
+ "github-ops-public/releases-signed-assets": {
+  "thumb": "/space/thumbs/github-ops-public/releases-signed-assets.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a224dd8eb08136fa"
+ },
+ "healthcare-admin-public/claims-csv-validate": {
+  "thumb": "/space/thumbs/healthcare-admin-public/claims-csv-validate.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e5de619d218fee64"
+ },
+ "healthcare-admin-public/deidentify-clinical-text": {
+  "thumb": "/space/thumbs/healthcare-admin-public/deidentify-clinical-text.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "45d0b9dbb1e111fc"
+ },
+ "healthcare-admin-public/healthcare-admin-toolkit": {
+  "thumb": "/space/thumbs/healthcare-admin-public/healthcare-admin-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "9a140256eecc8d5d"
+ },
+ "helpdesk-and-support-public/helpdesk-and-support-toolkit": {
+  "thumb": "/space/thumbs/helpdesk-and-support-public/helpdesk-and-support-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "0bb8fdd112e56bc6"
+ },
+ "hr-and-people-public/hr-and-people-toolkit": {
+  "thumb": "/space/thumbs/hr-and-people-public/hr-and-people-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3d5dc5d6b124ad94"
+ },
+ "image-video-lora-public/prepare-lora-image-dataset": {
+  "thumb": "/space/thumbs/image-video-lora-public/prepare-lora-image-dataset.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "780aac1c318c2fa2"
+ },
+ "language-and-ocr-public/focus-reader": {
+  "thumb": "/space/thumbs/language-and-ocr-public/focus-reader.webp",
+  "kind": "page",
+  "from": "outcome/out/reader.html",
+  "live": "/space/live/language-and-ocr-public/focus-reader/index.html",
+  "hash": "0ce4d35813b5643c"
+ },
+ "language-and-ocr-public/translation": {
+  "thumb": "/space/thumbs/language-and-ocr-public/translation.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "bd9ee810cd5122b4"
+ },
+ "latex-and-papers-public/arxiv-submission": {
+  "thumb": "/space/thumbs/latex-and-papers-public/arxiv-submission.webp",
+  "kind": "pdf",
+  "from": "outcome/out/main-arx.pdf",
+  "live": null,
+  "hash": "91f93aa60d5a694a"
+ },
+ "latex-and-papers-public/compile-latex": {
+  "thumb": "/space/thumbs/latex-and-papers-public/compile-latex.webp",
+  "kind": "pdf",
+  "from": "outcome/out/main-final.pdf",
+  "live": null,
+  "hash": "5db7e52f11781df6"
+ },
+ "latex-and-papers-public/journal-submission": {
+  "thumb": "/space/thumbs/latex-and-papers-public/journal-submission.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2ccac162679831e6"
+ },
+ "latex-and-papers-public/referee-revision": {
+  "thumb": "/space/thumbs/latex-and-papers-public/referee-revision.webp",
+  "kind": "pdf",
+  "from": "outcome/out/main-clean.pdf",
+  "live": null,
+  "hash": "710d6c88cfa4f5b8"
+ },
+ "launch-skills-public/launch-day-checklist": {
+  "thumb": "/space/thumbs/launch-skills-public/launch-day-checklist.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "856630439ec516d6"
+ },
+ "launch-skills-public/launch-film": {
+  "thumb": "/space/thumbs/launch-skills-public/launch-film.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "86ee31f5984acd27"
+ },
+ "launch-skills-public/startup-launch-page": {
+  "thumb": "/space/thumbs/launch-skills-public/startup-launch-page.webp",
+  "kind": "page",
+  "from": "code/site/index.html",
+  "live": null,
+  "hash": "e59e04494ec2e4eb"
+ },
+ "leaderboards-public/block-leaderboard-cheating": {
+  "thumb": "/space/thumbs/leaderboards-public/block-leaderboard-cheating.webp",
+  "kind": "data",
+  "from": "outcome/out/ac.db",
+  "live": null,
+  "hash": "d6681e72b5848c52"
+ },
+ "leaderboards-public/rank-agents-by-verified-outcomes": {
+  "thumb": "/space/thumbs/leaderboards-public/rank-agents-by-verified-outcomes.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "dddc191dfb4971e4"
+ },
+ "leaderboards-public/rank-sales-reps-from-crm": {
+  "thumb": "/space/thumbs/leaderboards-public/rank-sales-reps-from-crm.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "4659fe861fd03025"
+ },
+ "leaderboards-public/run-a-score-leaderboard-with-seasons": {
+  "thumb": "/space/thumbs/leaderboards-public/run-a-score-leaderboard-with-seasons.webp",
+  "kind": "data",
+  "from": "outcome/out/lb.db",
+  "live": null,
+  "hash": "baa3d31e57537ce8"
+ },
+ "legal-ops-public/contract-redline-compare": {
+  "thumb": "/space/thumbs/legal-ops-public/contract-redline-compare.webp",
+  "kind": "page",
+  "from": "out/redline.html",
+  "live": "/space/live/legal-ops-public/contract-redline-compare/index.html",
+  "hash": "6196c7047b7e4e49"
+ },
+ "legal-ops-public/legal-ops-toolkit": {
+  "thumb": "/space/thumbs/legal-ops-public/legal-ops-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "8844b50f37f87d56"
+ },
+ "llm-finetuning-public/prepare-chat-dataset": {
+  "thumb": "/space/thumbs/llm-finetuning-public/prepare-chat-dataset.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3fb11f54bdda972e"
+ },
+ "manufacturing-public/gcode-preflight": {
+  "thumb": "/space/thumbs/manufacturing-public/gcode-preflight.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "b9b18e51968d4ab5"
+ },
+ "manufacturing-public/manufacturing-toolkit": {
+  "thumb": "/space/thumbs/manufacturing-public/manufacturing-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "07782a6abc018730"
+ },
+ "markets-public/rates-and-markets": {
+  "thumb": "/space/thumbs/markets-public/rates-and-markets.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3ca19fa803d68c1f"
+ },
+ "oss-reuse-public/audit-upstream-licences": {
+  "thumb": "/space/thumbs/oss-reuse-public/audit-upstream-licences.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "87f047eb02989529"
+ },
+ "oss-reuse-public/oss-index": {
+  "thumb": "/space/thumbs/oss-reuse-public/oss-index.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "5ee266a55d7338b3"
+ },
+ "package-publishing-public/claim-or-update-a-pypi-name": {
+  "thumb": "/space/thumbs/package-publishing-public/claim-or-update-a-pypi-name.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e029873807c3de09"
+ },
+ "personal-productivity-public/downloads-organizer": {
+  "thumb": "/space/thumbs/personal-productivity-public/downloads-organizer.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "cafec26c639b98f0"
+ },
+ "personal-productivity-public/personal-productivity-toolkit": {
+  "thumb": "/space/thumbs/personal-productivity-public/personal-productivity-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a3795aeed8991379"
+ },
+ "playlists-public/playlist-studio": {
+  "thumb": "/space/thumbs/playlists-public/playlist-studio.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "4f5fbc744cc6fee7"
+ },
+ "product-analytics-public/funnel-and-retention": {
+  "thumb": "/space/thumbs/product-analytics-public/funnel-and-retention.webp",
+  "kind": "data",
+  "from": "outcome/out/events.csv",
+  "live": null,
+  "hash": "81ca183f1b0a19ed"
+ },
+ "product-analytics-public/tracking-plan": {
+  "thumb": "/space/thumbs/product-analytics-public/tracking-plan.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2322549e8f573aa4"
+ },
+ "project-management-public/project-management-toolkit": {
+  "thumb": "/space/thumbs/project-management-public/project-management-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "4c0b9c2fbd216290"
+ },
+ "public-data-public/osm-business-leads": {
+  "thumb": "/space/thumbs/public-data-public/osm-business-leads.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2fe16f868e617c6f"
+ },
+ "research-public/deep-research-method": {
+  "thumb": "/space/thumbs/research-public/deep-research-method.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "9d1f3f6e1012c86c"
+ },
+ "scheduling-public/scheduling-toolkit": {
+  "thumb": "/space/thumbs/scheduling-public/scheduling-toolkit.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "e0f845f77493bb8b"
+ },
+ "scraping-automation-public/actor-template": {
+  "thumb": "/space/thumbs/scraping-automation-public/actor-template.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "cd51942da8ffe79e"
+ },
+ "scraping-automation-public/ats-job-boards": {
+  "thumb": "/space/thumbs/scraping-automation-public/ats-job-boards.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "15cfb9677689f66a"
+ },
+ "scraping-automation-public/google-maps-leads": {
+  "thumb": "/space/thumbs/scraping-automation-public/google-maps-leads.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "7e8cc073487acf5a"
+ },
+ "social-automation-public/make-verified-social-posting": {
+  "thumb": "/space/thumbs/social-automation-public/make-verified-social-posting.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "483ea17887c1a243"
+ },
+ "status-pages-public/incident-log-and-uptime": {
+  "thumb": "/space/thumbs/status-pages-public/incident-log-and-uptime.webp",
+  "kind": "page",
+  "from": "outcome/out/status.html",
+  "live": "/space/live/status-pages-public/incident-log-and-uptime/index.html",
+  "hash": "09c440d84e41f859"
+ },
+ "status-pages-public/upptime-github-status": {
+  "thumb": "/space/thumbs/status-pages-public/upptime-github-status.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "33c720c020f226a0"
+ },
+ "threejs-public/custom-shader-material": {
+  "thumb": "/space/thumbs/threejs-public/custom-shader-material.webp",
+  "kind": "image",
+  "from": "out/shader-compiles-and-animates.png",
+  "live": null,
+  "hash": "bfad056b5137994c"
+ },
+ "threejs-public/mobile-performance-budget": {
+  "thumb": "/space/thumbs/threejs-public/mobile-performance-budget.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a4dacd73136b0c07"
+ },
+ "threejs-public/pbr-environment-lighting": {
+  "thumb": "/space/thumbs/threejs-public/pbr-environment-lighting.webp",
+  "kind": "image",
+  "from": "out/pbr-renders.png",
+  "live": null,
+  "hash": "742056183703bd8e"
+ },
+ "threejs-public/post-processing-bloom": {
+  "thumb": "/space/thumbs/threejs-public/post-processing-bloom.webp",
+  "kind": "image",
+  "from": "out/bloom-chain-renders.png",
+  "live": null,
+  "hash": "0c10594ddce65142"
+ },
+ "threejs-public/r3f-starter": {
+  "thumb": "/space/thumbs/threejs-public/r3f-starter.webp",
+  "kind": "image",
+  "from": "out/r3f-renders.png",
+  "live": null,
+  "hash": "f01f54d90838ea0a"
+ },
+ "threejs-public/scene-with-glb-model": {
+  "thumb": "/space/thumbs/threejs-public/scene-with-glb-model.webp",
+  "kind": "image",
+  "from": "out/glb-loads-and-renders.png",
+  "live": null,
+  "hash": "1a2519ad2cfe5b2c"
+ },
+ "threejs-public/scroll-driven-camera": {
+  "thumb": "/space/thumbs/threejs-public/scroll-driven-camera.webp",
+  "kind": "image",
+  "from": "out/scroll-moves-camera.png",
+  "live": null,
+  "hash": "3f7f5e704736f4ca"
+ },
+ "threejs-public/splat-viewer": {
+  "thumb": "/space/thumbs/threejs-public/splat-viewer.webp",
+  "kind": "image",
+  "from": "out/viewer-renders-fallback.png",
+  "live": null,
+  "hash": "242f2b71890f4e9e"
+ },
+ "token-management-public/build-a-token-usage-dashboard": {
+  "thumb": "/space/thumbs/token-management-public/build-a-token-usage-dashboard.webp",
+  "kind": "page",
+  "from": "outcome/out/usage.html",
+  "live": "/space/live/token-management-public/build-a-token-usage-dashboard/index.html",
+  "hash": "246539d75fc03b51"
+ },
+ "token-management-public/issue-scoped-api-tokens": {
+  "thumb": "/space/thumbs/token-management-public/issue-scoped-api-tokens.webp",
+  "kind": "data",
+  "from": "outcome/out/selftest.db",
+  "live": null,
+  "hash": "fed4876ed5a6b372"
+ },
+ "trends-public/finetuning-platforms-watch": {
+  "thumb": "/space/thumbs/trends-public/finetuning-platforms-watch.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "45f658c5dc9bacf7"
+ },
+ "trends-public/open-weight-models-watch": {
+  "thumb": "/space/thumbs/trends-public/open-weight-models-watch.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "8bdea5c8dd17de27"
+ },
+ "video-editing-public/broll-and-licensing": {
+  "thumb": "/space/thumbs/video-editing-public/broll-and-licensing.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2191e3c679216a4a"
+ },
+ "video-editing-public/captions": {
+  "thumb": "/space/thumbs/video-editing-public/captions.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "d373a66806a673b1"
+ },
+ "video-editing-public/contact-sheets-thumbnails": {
+  "thumb": "/space/thumbs/video-editing-public/contact-sheets-thumbnails.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "10cc577ba90ad242"
+ },
+ "video-editing-public/delivery-variants": {
+  "thumb": "/space/thumbs/video-editing-public/delivery-variants.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "234e36f286d818e8"
+ },
+ "video-editing-public/loudness-master": {
+  "thumb": "/space/thumbs/video-editing-public/loudness-master.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "2a5709666d8e5d65"
+ },
+ "video-editing-public/vertical-crop-9x16": {
+  "thumb": "/space/thumbs/video-editing-public/vertical-crop-9x16.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a0fa3bdc7f1a4f75"
+ },
+ "voice-models-public/measure-asr-wer": {
+  "thumb": "/space/thumbs/voice-models-public/measure-asr-wer.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "a20e9ee01d72b7a3"
+ },
+ "voice-models-public/prepare-voice-dataset": {
+  "thumb": "/space/thumbs/voice-models-public/prepare-voice-dataset.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "146871ce00012c31"
+ },
+ "waleed-private/agent-pay": {
+  "thumb": "/space/thumbs/waleed-private/agent-pay.webp",
+  "kind": "app",
+  "from": "screenshot.png",
+  "live": null,
+  "hash": "c3b45aaecd7a655b"
+ },
+ "waleed-private/ai-calling": {
+  "thumb": "/space/thumbs/waleed-private/ai-calling.webp",
+  "kind": "app",
+  "from": "screenshot.png",
+  "live": null,
+  "hash": "c125bd2de63d4056"
+ },
+ "waleed-private/chat-app": {
+  "thumb": "/space/thumbs/waleed-private/chat-app.webp",
+  "kind": "app",
+  "from": "screenshot.png",
+  "live": null,
+  "hash": "d3a64486ceaa6a66"
+ },
+ "waleed-private/ecommerce-store": {
+  "thumb": "/space/thumbs/waleed-private/ecommerce-store.webp",
+  "kind": "app",
+  "from": "screenshot.png",
+  "live": null,
+  "hash": "c4b01ed5aabd8f3b"
+ },
+ "waleed-private/logicpacks-code": {
+  "thumb": "/space/thumbs/waleed-private/logicpacks-code.webp",
+  "kind": "app",
+  "from": "deployd/images/apps-packs/verify/out/logicpacks-code.png",
+  "live": null,
+  "hash": "eaa1cbd2777d53b0"
+ },
+ "waleed-private/pay-anywhere": {
+  "thumb": "/space/thumbs/waleed-private/pay-anywhere.webp",
+  "kind": "app",
+  "from": "screenshot.png",
+  "live": null,
+  "hash": "fdf5a34526b29301"
+ },
+ "web-development-public/3d-website": {
+  "thumb": "/space/thumbs/web-development-public/3d-website.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": null,
+  "hash": "c03e1895d916490b"
+ },
+ "web-development-public/footer": {
+  "thumb": "/space/thumbs/web-development-public/footer.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/footer/index.html",
+  "hash": "97047f906ec5d70c"
+ },
+ "web-development-public/hero-section": {
+  "thumb": "/space/thumbs/web-development-public/hero-section.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/hero-section/index.html",
+  "hash": "7f3e86f316179a7f"
+ },
+ "web-development-public/landing-page-patterns": {
+  "thumb": "/space/thumbs/web-development-public/landing-page-patterns.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/landing-page-patterns/index.html",
+  "hash": "b93b0c67f1b0e9f8"
+ },
+ "web-development-public/minimal-website": {
+  "thumb": "/space/thumbs/web-development-public/minimal-website.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/minimal-website/index.html",
+  "hash": "7273c828c69dcede"
+ },
+ "web-development-public/motion-background": {
+  "thumb": "/space/thumbs/web-development-public/motion-background.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/motion-background/index.html",
+  "hash": "7de27df139c2e185"
+ },
+ "web-development-public/navbar-header": {
+  "thumb": "/space/thumbs/web-development-public/navbar-header.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/navbar-header/index.html",
+  "hash": "a451dfd08a525b25"
+ },
+ "web-development-public/text-ui-animations": {
+  "thumb": "/space/thumbs/web-development-public/text-ui-animations.webp",
+  "kind": "page",
+  "from": "code/index.html",
+  "live": "/space/live/web-development-public/text-ui-animations/index.html",
+  "hash": "816d710c48af1eb9"
+ },
+ "workflows-public/bank-csv-stripe-pnl": {
+  "thumb": "/space/thumbs/workflows-public/bank-csv-stripe-pnl.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "1a9e03bf0d42f1de"
+ },
+ "xr-glasses-and-headsets-public/spatial-video-sbs": {
+  "thumb": "/space/thumbs/xr-glasses-and-headsets-public/spatial-video-sbs.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "3ed5f490512da7b8"
+ },
+ "xr-glasses-and-headsets-public/webxr-hand-tracking": {
+  "thumb": "/space/thumbs/xr-glasses-and-headsets-public/webxr-hand-tracking.webp",
+  "kind": "image",
+  "from": "out/simulated-hand-renders.png",
+  "live": null,
+  "hash": "f26e98c9cc9281f0"
+ },
+ "xr-glasses-and-headsets-public/webxr-session-starter": {
+  "thumb": "/space/thumbs/xr-glasses-and-headsets-public/webxr-session-starter.webp",
+  "kind": "image",
+  "from": "out/inline-fallback.png",
+  "live": null,
+  "hash": "c9eea374f01ce044"
+ },
+ "xr-glasses-and-headsets-public/xr-target-readiness": {
+  "thumb": "/space/thumbs/xr-glasses-and-headsets-public/xr-target-readiness.webp",
+  "kind": "type",
+  "from": null,
+  "live": null,
+  "hash": "f8a7ecf8fcda1f75"
+ }
+}
