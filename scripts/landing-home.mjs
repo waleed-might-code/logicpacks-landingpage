@@ -17,14 +17,16 @@ const files = on ? walk(SRC).map((p) => relative(SRC, p)) : [];
 // No pattern here may match a path a Function answers: /<owner>/<repo> (repo names end in .js, .sh, .css ...), /badge/*.svg,
 // /api/*, /@handle, /u, /j, /install, /start, *.md|txt|json twins, and pages (markdown for agents on the same URL).
 function routes() {
-  const STATIC_DIRS = ['assets', 'bg', 'brands', 'download', 'flood', 'fonts', 'grants', 'helper', 'hosting', 'labs', 'numbers', 'og', 'outcomes', 'shots', 'space', 'windows'];
+  // "/x/*" also matches the page /x, so a folder that shares its name with a page (grants, numbers, download, hosting, labs) is not listed:
+  // its pictures and videos are covered by the media patterns, its scripts by the three patterns below.
+  const STATIC_DIRS = ['assets', 'bg', 'brands', 'flood', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'space', 'windows'];
   const MEDIA = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'mp4', 'webm', 'mp3', 'woff2', 'glb'];
   const ROOT_EXT = /\.(sh|ps1|sha256|svg|webmanifest|xml)$/;   // root files listed by exact name (never as a pattern)
   const ex = new Set();
   if (on) ex.add('/');                                          // the home page is a static file; agents use /index.md and /llms.txt
   for (const d of STATIC_DIRS) if (existsSync(join(DIST, d))) ex.add(`/${d}/*`);
   for (const e of MEDIA) ex.add(`/*.${e}`);
-  ex.add('/learn/*.svg');
+  for (const x of ['/learn/*.svg', '/labs/*.sh', '/download/*.sh', '/download/*.ps1', '/hosting/*.csv']) ex.add(x);
   for (const n of readdirSync(DIST)) if (statSync(join(DIST, n)).isFile() && ROOT_EXT.test(n)) ex.add(`/${n}`);
   for (const f of files) {
     const top = f.split('/')[0];
