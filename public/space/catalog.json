@@ -1,0 +1,111 @@
+{
+ "_note": "Apps the Machines launcher runs today (?run=<key>), plus logo and screenshot files by catalogue key. Source: landing-editable catalog.json + assets.",
+ "apps": [
+  {
+   "key": "wordpress",
+   "name": "WordPress",
+   "alt_to": [
+    "Wix",
+    "Squarespace"
+   ],
+   "outcome": "Build and run your website"
+  },
+  {
+   "key": "n8n",
+   "name": "n8n",
+   "alt_to": [
+    "Zapier",
+    "Make"
+   ],
+   "outcome": "Automate workflows with 400+ apps"
+  },
+  {
+   "key": "excalidraw",
+   "name": "Excalidraw",
+   "alt_to": [
+    "Miro",
+    "FigJam"
+   ],
+   "outcome": "Sketch on a shared whiteboard"
+  },
+  {
+   "key": "listmonk",
+   "name": "listmonk",
+   "alt_to": [
+    "Mailchimp"
+   ],
+   "outcome": "Send newsletters to your list"
+  },
+  {
+   "key": "umami",
+   "name": "Umami",
+   "alt_to": [
+    "Google Analytics"
+   ],
+   "outcome": "Simple, fast site analytics"
+  }
+ ],
+ "logos": {
+  "activepieces": "activepieces.png",
+  "actual": "actual.png",
+  "baserow": "baserow.png",
+  "bookstack": "bookstack.svg",
+  "cal": "cal.svg",
+  "changedetection": "changedetection.png",
+  "cyberchef": "cyberchef.svg",
+  "docuseal": "docuseal.svg",
+  "drawio": "drawio.svg",
+  "espocrm": "espocrm.svg",
+  "etherpad": "etherpad.ico",
+  "excalidraw": "excalidraw.svg",
+  "forgejo": "forgejo.svg",
+  "freshrss": "freshrss.svg",
+  "ghost": "ghost.svg",
+  "gitea": "gitea.svg",
+  "grafana": "grafana.svg",
+  "hoppscotch": "hoppscotch.svg",
+  "it-tools": "it-tools.png",
+  "kimai": "kimai.png",
+  "listmonk": "listmonk.svg",
+  "mattermost": "mattermost.svg",
+  "memos": "memos.webp",
+  "metabase": "metabase.svg",
+  "n8n": "n8n.svg",
+  "navidrome": "navidrome.png",
+  "nextcloud": "nextcloud.svg",
+  "nocodb": "nocodb.png",
+  "open-webui": "open-webui.png",
+  "plausible": "plausible.png",
+  "pocketbase": "pocketbase.svg",
+  "searxng": "searxng.svg",
+  "shlink": "shlink.png",
+  "stirling-pdf": "stirling-pdf.png",
+  "twenty": "twenty.svg",
+  "umami": "umami.svg",
+  "uptime-kuma": "uptime-kuma.svg",
+  "vaultwarden": "vaultwarden.svg",
+  "vikunja": "vikunja.png",
+  "wallabag": "wallabag.svg",
+  "wordpress": "wordpress.svg"
+ },
+ "images": {
+  "changedetection": "changedetection.jpg",
+  "drawio": "drawio.jpg",
+  "etherpad": "etherpad.jpg",
+  "excalidraw": "excalidraw.jpg",
+  "grafana": "grafana.jpg",
+  "it-tools": "it-tools.jpg",
+  "listmonk-campaigns": "listmonk-campaigns.jpg",
+  "listmonk-dash": "listmonk-dash.jpg",
+  "n8n": "n8n.jpg",
+  "open-webui": "open-webui.jpg",
+  "openseo": "openseo.jpg",
+  "plausible": "plausible.jpg",
+  "searxng": "searxng.jpg",
+  "twenty": "twenty.jpg",
+  "umami-live": "umami-live.jpg",
+  "wordpress": "wordpress.jpg",
+  "umami": "umami-live.jpg",
+  "listmonk": "listmonk-dash.jpg"
+ }
+}

@@ -97,6 +97,7 @@ async function withLiveCount(res) {
 
 import { converterRoute } from './_converter.js';
 import { identityRoute } from './_identity.js';
+import { spaceRoute } from './_space.js';
 import { leaderboardRoute } from './_leaderboard.js';
 import { BOARD_PUBLIC } from '../src/leaderboard.js';
 
@@ -116,6 +117,8 @@ async function installerRoute(request, env) {
 export async function onRequest({ request, next, env }) {
   const inst = await installerRoute(request, env);
   if (inst) return inst;
+  const sp = await spaceRoute(request, env); // /@handle, /u/<handle>, /u/<alias>, /u: the space page (public data only; see _space.js)
+  if (sp) return sp;
   const id = await identityRoute(request, env); // /@handle profiles and /j/<LP-code> share links (before the converter: /j is ours)
   if (id) return id;
   const lb = BOARD_PUBLIC ? await leaderboardRoute(request, env) : null; // live /leaderboard.json and .md (off: no public ranking)

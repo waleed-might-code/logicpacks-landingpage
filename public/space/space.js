@@ -1,0 +1,674 @@
+/* LogicPacks space page: /@<handle> (public), /u/<handle> and /u/<alias> (the owner's door), /u (claim or sign in).
+   Public data may be embedded by the Pages function (#lp-space-data); otherwise it is read from the registry here.
+   Private data is ONLY ever fetched with the signed-in person's session, straight from the registry, which decides
+   what they may see. Nothing private is in this file, in the page source, or in any signed-out answer.
+   Registry routes: logicpacks-spaces registry/webspaces.py (+ /v1/web/signup|login|me from webreview.py). */
+(() => {
+  'use strict';
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let API = 'https://api.logicpacks.io';
+  if (LOCAL) {   // local testing only: ?api=http://127.0.0.1:19650 (never honoured on a real host)
+    try {
+      const q = new URLSearchParams(location.search).get('api');
+      if (q) sessionStorage.setItem('lp-api', q);
+      API = sessionStorage.getItem('lp-api') || API;
+    } catch { /* */ }
+  }
+  const OWN_API = API !== 'https://api.logicpacks.io';
+  const TURNSTILE = '0x4AAAAAAGimQJ7p4kupfG4J';
+  const KEY = 'lp-review-session';   // the same web account as logicpacks.io/reviewers
+  const SITE = 'logicpacks.io';
+  // Slots for the account service (credits) and managed keys. Shown only when these answer in the expected shape.
+  const SLOTS = { account: '/v1/web/account', keysCheck: '/v1/web/keys/check' };
+  const HEALTH = 'https://demo-status.logicpacks.io/demos.json';
+  const HANDLE = /^[a-z][a-z0-9_]{2,29}$/;
+
+  const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false };
+  const root = document.getElementById('space');
+  const sheet = document.getElementById('sheet');
+
+  // ---------------------------------------------------------------- tiny DOM helpers (text only: no HTML from data)
+  function el(tag, props, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (k === 'text') n.textContent = v;
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return n;
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, ...kids) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, v);
+    for (const c of kids.flat()) if (c) n.append(c);
+    return n;
+  }
+  const icon = (id, cls) => sv('svg', { class: cls || null, viewBox: id.startsWith('i-') ? '0 0 20 20' : '0 0 32 32', 'aria-hidden': 'true' }, sv('use', { href: '#' + id }));
+  let toastT;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  async function copy(text, said) {
+    try { await navigator.clipboard.writeText(text); toast(said || 'Copied'); } catch { prompt('Copy this', text); }
+  }
+
+  // ---------------------------------------------------------------- registry calls
+  async function call(method, path, body) {
+    let r;
+    try {
+      r = await fetch(API + path, method === 'GET' ? { cache: 'no-store' } : { method, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body || {}) });
+    } catch { throw Object.assign(new Error('Could not reach LogicPacks. Check your connection and try again.'), { status: 0 }); }
+    let j = null;
+    try { j = await r.json(); } catch { /* */ }
+    if (!r.ok) throw Object.assign(new Error((j && j.error) || 'Something went wrong (' + r.status + ').'), { status: r.status, data: j });
+    return j;
+  }
+  const post = (path, body) => call('POST', path, body);
+  const get = (path) => call('GET', path);
+  const authed = (path, body) => post(path, { ...(body || {}), token: S.me.token }).catch((e) => {
+    if (e.status === 401) { signOut(true); }
+    throw e;
+  });
+
+  function loadMe() {
+    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.token && s.handle) S.me = { token: s.token, handle: s.handle }; } catch { /* */ }
+  }
+  function saveMe(v) {
+    S.me = { token: v.token, handle: v.handle };
+    try { localStorage.setItem(KEY, JSON.stringify({ ...v })); } catch { /* private mode */ }
+  }
+  function signOut(silent) {
+    const t = S.me && S.me.token;
+    S.me = null; S.own = null;
+    try { localStorage.removeItem(KEY); } catch { /* */ }
+    if (t) post('/v1/web/logout', { token: t }).catch(() => {});
+    if (!silent) location.href = '/@' + (S.handle || '');
+    else boot2();
+  }
+
+  // ---------------------------------------------------------------- assets by catalogue key or https URL
+  function asset(v, kind) {
+    if (!v) return null;
+    if (/^https:\/\//.test(v)) return v;
+    const f = (kind === 'logo' ? S.catalog.logos : S.catalog.images)[v];
+    return f ? (kind === 'logo' ? '/space/logos/' : '/space/apps/') + f : null;
+  }
+  const img = (src, cls, alt) => el('img', { src, class: cls || null, alt: alt || '', loading: cls === 's' ? 'lazy' : null, decoding: 'async', referrerpolicy: 'no-referrer' });
+
+  // ---------------------------------------------------------------- model
+  function model() {
+    const apps = [], shelves = [];
+    if (S.own) {
+      for (const sh of S.own.shelves) {
+        const plain = [];
+        for (const p of sh.packs) {
+          if (p.app) apps.push({ ...p.app, shelf: sh, shared_with: p.shared_with || [], share: sh.share === 'private' && (p.shared_with || []).length ? 'invited' : sh.share });
+          else plain.push(p);
+        }
+        if (plain.length) shelves.push({ ...sh, packs: plain });
+      }
+    } else if (S.pub) {
+      for (const a of S.pub.apps || []) apps.push({ ...a, share: a.visibility || 'public' });
+      for (const sh of S.pub.shelves || []) shelves.push({ ...sh, share: sh.visibility || 'public' });
+    }
+    return { apps, shelves };
+  }
+  const isOwner = () => !!(S.own && S.me && S.me.handle === S.handle);
+  const SHARE = { private: ['g-private', 'Only me'], invited: ['g-invited', 'Invited'], link: ['g-link', 'Link'], public: ['g-public', 'Public'], pending: ['g-link', 'In review'] };
+
+  // ---------------------------------------------------------------- hero
+  function net(apps) {
+    const pos = [[118, 78], [96, 232], [300, 300], [452, 214], [438, 70], [262, 40], [200, 170]];
+    const c = [296, 170];
+    const g = sv('svg', { class: 'net', viewBox: '0 0 520 340', role: 'img', 'aria-label': apps.length ? apps.length + ' apps in this space' : 'An empty space' });
+    const shown = apps.slice(0, 6);
+    const n = shown.length || 3;
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pos[i];
+      g.append(sv('line', { class: 'bond' + (shown.length ? '' : ' empty'), x1: c[0], y1: c[1], x2: x, y2: y }));
+      if (shown.length) g.append(sv('circle', { class: 'dot', cx: (c[0] + x) / 2, cy: (c[1] + y) / 2, r: 3 }));
+    }
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pos[i];
+      const a = shown[i];
+      const logo = a && asset(a.logo, 'logo');
+      g.append(sv('circle', { class: 'node' + (a ? '' : ' empty'), cx: x, cy: y, r: 31 }));
+      if (logo) {
+        g.append(sv('circle', { class: 'lg-bg', cx: x, cy: y, r: 23 }));
+        const im = sv('image', { href: logo, x: x - 15, y: y - 15, width: 30, height: 30, preserveAspectRatio: 'xMidYMid meet' });
+        g.append(im);
+      } else if (a) {
+        g.append(sv('use', { href: '#g-' + (a.role === 'backend' ? 'private' : 'public'), x: x - 15, y: y - 15, width: 30, height: 30, style: 'color:#86efac' }));
+      }
+    }
+    g.append(sv('circle', { cx: c[0], cy: c[1], r: 62, fill: '#04060c' }));
+    g.append(sv('use', { class: 'core', href: '#mark', x: c[0] - 58, y: c[1] - 58, width: 116, height: 116 }));
+    return g;
+  }
+
+  function hero(m) {
+    const d = S.own || S.pub;
+    const who = d.display_name || d.bio ? el('p', { class: 'who' }, d.display_name || '', d.bio ? el('small', { text: d.bio }) : null) : null;
+    const nPacks = m.shelves.reduce((a, s) => a + s.packs.length, 0);
+    const counts = el('ul', { class: 'counts' },
+      m.apps.length ? el('li', null, el('b', { text: m.apps.length }), m.apps.length === 1 ? 'app' : 'apps') : null,
+      nPacks ? el('li', null, el('b', { text: nPacks }), nPacks === 1 ? 'pack' : 'packs') : null);
+    const acts = el('div', { class: 'hero-a' });
+    if (isOwner()) {
+      acts.append(el('button', { class: 'go big', onclick: () => addSheet() }, icon('mark'), el('span', { text: 'Add an app' })));
+      acts.append(el('button', { class: 'quiet', onclick: () => profileSheet(), text: d.display_name ? 'Edit name' : 'Add your name' }));
+      if (S.credits) acts.append(el('span', { class: 'credit', 'data-slot': 'credits' }, 'Credits', el('b', { text: S.credits.balance }), S.credits.used != null ? S.credits.used + ' used' : null));
+    }
+    const h1 = el('h1', { class: 'handle', text: '@' + S.handle });
+    const t = el('div', { class: 'hero-t' }, el('p', { class: 'addr', text: SITE + '/@' + S.handle }), h1, who, counts.children.length ? counts : null, acts.children.length ? acts : null);
+    requestAnimationFrame(() => {   // long handles: shrink to the column instead of clipping
+      const w = t.clientWidth;
+      if (h1.scrollWidth > w && w > 0) h1.style.fontSize = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * w / h1.scrollWidth) + 'px';
+    });
+    return el('section', { class: 'hero' }, t, net(m.apps));
+  }
+
+  // ---------------------------------------------------------------- app cards
+  function promptFor(a) {
+    const where = 'https://' + SITE + '/@' + S.handle;
+    if (a.prompt) return a.prompt;
+    return 'Use LogicPacks to run ' + a.title + ' for me on my own machine: ' + a.launch_url + ' (from ' + where + '). Read https://logicpacks.io/setup.md first. When it is up, give me its address.';
+  }
+
+  function runBtn(a) {
+    const inst = a.instance;
+    if (a.role === 'backend') return null;
+    if (inst && inst.state === 'running' && inst.url) return el('a', { class: 'go', href: inst.url, target: '_blank', rel: 'noopener' }, icon('mark'), el('span', { text: 'Open' }));
+    if (!a.runs_today) return el('span', { class: 'go wait', title: 'This app runs from its own code. The launcher opens these soon.' }, el('span', { text: 'Run, soon' }));
+    if (S.launchUp === false) return el('span', { class: 'go wait' }, el('span', { text: 'Back in a bit' }));
+    return el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run': a.pack }, icon('mark'), el('span', { text: 'Run' }));
+  }
+
+  function stateOf(a) {
+    const k = S.keys[a.space + '/' + a.pack];
+    if (a.instance && a.instance.state === 'running') return el('span', { class: 'state on', text: 'Running' });
+    if (a.instance && a.instance.state === 'starting') return el('span', { class: 'state on', text: 'Starting' });
+    if (a.role === 'backend') return el('span', { class: 'state' + (a.private && a.private.api_url ? ' on' : ''), text: a.private && a.private.api_url ? 'API ready' : 'No API address yet' });
+    if (k && k.ready) return el('span', { class: 'state keys', 'data-slot': 'keys', text: 'Keys ready' });
+    if (a.instance && a.instance.state === 'stopped') return el('span', { class: 'state', text: 'Stopped' });
+    return null;
+  }
+
+  function seg(cur, pending, onPick, opts) {
+    const o = opts || {};
+    const mk = (k, glyph, label, open) => el('button', { type: 'button', class: open ? 'open' : null, 'aria-pressed': String(cur === k), 'aria-label': label, title: label, disabled: o.lock && k !== 'private',
+      onclick: () => { if (cur !== k) onPick(k); } }, icon(glyph), el('span', { text: label }));
+    const priv = cur === 'invited' ? mk('invited', 'g-invited', 'Invited') : mk('private', 'g-private', 'Only me');
+    if (cur === 'invited') priv.addEventListener('click', () => {});
+    return el('div', { class: 'seg', role: 'group', 'aria-label': 'Who can see it' }, priv,
+      mk('link', 'g-link', 'By link', true), mk(pending ? 'pending' : 'public', 'g-public', pending ? 'In review' : 'Public', true));
+  }
+
+  function card(a) {
+    const owner = isOwner();
+    const shot = el('div', { class: 'shot' });
+    const im = asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null);
+    const logo = asset(a.logo, 'logo') || (a.run && a.run.launcher ? asset(a.run.launcher, 'logo') : null);
+    if (im) shot.append(img(im, 's', a.title + ' screenshot'));
+    else shot.append(el('div', { class: 'big' }, logo ? img(logo, null, '') : icon(a.role === 'backend' ? 'g-private' : 'mark')));
+    shot.append(el('span', { class: 'chip' }, logo ? img(logo, null, '') : null, el('span', { text: a.title })));
+    if (owner) { const [g, label] = SHARE[a.share] || SHARE.private; shot.append(el('span', { class: 'vis ' + a.share, title: label, 'aria-label': label }, icon(g))); }
+    let line, sub = null;
+    if (a.role === 'backend') line = el('p', { class: 'line' }, 'Backend. ', el('span', { class: 'lead', text: 'Reached only through its API.' }));
+    else if (a.alt_to && a.alt_to.length) { line = el('p', { class: 'line' }, el('span', { class: 'lead', text: 'A free version of ' }), a.alt_to[0]); sub = a.outcome || null; }
+    else line = el('p', { class: 'line', text: a.outcome || a.summary || a.title });
+    const body = el('div', { class: 'app-b' }, line, sub ? el('p', { class: 'sub', text: sub }) : null,
+      el('div', { class: 'acts' }, stateOf(a), el('span', { class: 'sp' }),
+        a.role === 'backend' ? null : el('button', { class: 'tb', type: 'button', onclick: () => copy(promptFor(a), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
+        runBtn(a)));
+    const c = el('article', { class: 'app', 'data-pack': a.pack, 'data-share': a.share }, shot, body);
+    if (owner) {
+      const pending = a.share === 'pending';
+      const cur = pending ? 'pending' : a.share;
+      c.append(el('div', { class: 'own' },
+        seg(cur, pending, (k) => act(() => authed('/v1/web/space/app/visibility', { space: a.space, pack: a.pack, visibility: k === 'invited' ? 'private' : k }),
+          (r) => r.note || ({ private: 'Only you see it now.', link: 'Anyone with the link can open it now.', public: 'Public.' })[k]), { lock: a.role === 'backend' }),
+        el('span', { class: 'sp' }),
+        a.role === 'backend' ? null : el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: a.space, pack: a.pack, title: a.title, shelf: a.shelf, people: a.shared_with }) }, 'Share'),
+        el('button', { class: 'tb', type: 'button', 'aria-label': 'Remove ' + a.title, title: 'Remove', onclick: () => { if (confirm('Remove ' + a.title + ' from your space?')) act(() => authed('/v1/web/space/app/remove', { space: a.space, pack: a.pack }), () => 'Removed.'); } }, icon('i-x'))));
+    }
+    return c;
+  }
+
+  function picks(big) {
+    const row = el('div', { class: 'picks' });
+    for (const x of S.catalog.apps) {
+      row.append(el('button', { class: 'pick', type: 'button', 'data-pick': x.key, onclick: () => act(() => authed('/v1/web/space/app', {
+        name: x.key, visibility: 'private', app: { title: x.name, logo: x.key, image: x.key, alt_to: x.alt_to, outcome: x.outcome, run: { launcher: x.key } } }), () => x.name + ' is in your space. Only you see it.') },
+        img(asset(x.key, 'logo'), null, ''), x.name));
+    }
+    row.append(el('button', { class: 'pick own-code', type: 'button', onclick: () => addSheet(true) }, 'Your own code'));
+    return el('div', { class: 'slot', id: 'add' }, el('h2', { text: big ? 'Put your first app here' : 'Add an app' }), row);
+  }
+
+  function appsSection(m) {
+    const owner = isOwner();
+    if (!m.apps.length && !owner) return m.shelves.length ? null : el('section', { class: 'apps' }, el('p', { class: 'none', text: 'Nothing public here yet.' }));
+    const grid = el('div', { class: 'grid' }, m.apps.map(card));
+    if (owner) grid.append(picks(!m.apps.length));
+    return el('section', { class: 'apps', id: 'apps' }, grid);
+  }
+
+  // ---------------------------------------------------------------- pack shelves
+  const packPrompt = (sid, p) => 'Use the LogicPacks pack ' + sid + '/' + p.name + '. Read https://logicpacks.io/setup.md first, then run: logicpacks pack use ' + sid + '/' + p.name;
+
+  function shelfEl(sh) {
+    const owner = isOwner();
+    const [g] = SHARE[sh.share] || SHARE.public;
+    const d = el('details', { class: 'shelf', 'data-shelf': sh.id },
+      el('summary', null, icon(g, 'g ' + sh.share), el('span', { class: 't', text: sh.title || sh.id }), el('span', { class: 'n', text: sh.packs.length + (sh.packs.length === 1 ? ' pack' : ' packs') })));
+    let filled = false;
+    const fill = () => {
+      if (filled) return;
+      filled = true;
+      if (owner) {
+        const pending = sh.share === 'pending';
+        d.append(el('div', { class: 'shelf-o' },
+          seg(pending ? 'pending' : sh.share, pending, (k) => act(() => authed('/v1/web/space/visibility', { space: sh.id, visibility: k === 'invited' ? 'private' : k }), (r) => r.note || 'Saved.')),
+          el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sh.id, title: sh.title || sh.id, shelf: sh, people: [] }) }, 'Share')));
+      }
+      d.append(el('ul', { class: 'rows' }, sh.packs.map((p) => el('li', null, el('span', { class: 'pn', text: p.name }), el('span', { class: 'ps', text: p.summary || '' }),
+        el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(packPrompt(sh.id, p), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.name }))))));
+    };
+    d.addEventListener('toggle', fill);
+    if (S.q) { d.open = true; fill(); }
+    return d;
+  }
+
+  function packsSection(m) {
+    if (!m.shelves.length) return null;
+    const list = el('div', { class: 'shelves' });
+    const more = el('button', { class: 'go more', type: 'button' });
+    const draw = () => {
+      const q = S.q.trim().toLowerCase();
+      let xs = m.shelves;
+      if (q) xs = xs.map((sh) => ((sh.title || '') + ' ' + sh.id).toLowerCase().includes(q) ? sh : { ...sh, packs: sh.packs.filter((p) => (p.name + ' ' + (p.summary || '')).toLowerCase().includes(q)) }).filter((sh) => sh.packs.length);
+      const cut = q || S.all ? xs : xs.slice(0, 24);
+      list.replaceChildren(...cut.map(shelfEl));
+      if (!cut.length) list.append(el('p', { class: 'addr', style: 'padding:22px 2px', text: 'No pack matches.' }));
+      more.hidden = cut.length === xs.length;
+      more.replaceChildren(el('span', { text: 'All ' + xs.length + ' shelves' }));
+    };
+    more.addEventListener('click', () => { S.all = true; draw(); });
+    const find = m.shelves.length > 6 ? el('input', { class: 'find', type: 'search', placeholder: 'Find a pack', 'aria-label': 'Find a pack', value: S.q, oninput: (e) => { S.q = e.target.value; draw(); } }) : null;
+    draw();
+    return el('section', { class: 'packs', id: 'packs' }, el('div', { class: 'packs-h' }, el('h2', { text: 'Packs' }), find), list, more);
+  }
+
+  // ---------------------------------------------------------------- the page
+  function nav() {
+    const r = document.getElementById('navR');
+    r.replaceChildren();
+    if (S.me) {
+      r.append(el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }), el('button', { class: 'quiet', type: 'button', onclick: () => signOut(), text: 'Sign out' }));
+    } else {
+      r.append(el('a', { class: 'go', href: '/u' }, icon('mark'), el('span', { text: 'Your space' })));
+    }
+  }
+
+  function invitesBar() {
+    const xs = (S.own && isOwner() && S.own.invites) || [];
+    if (!xs.length) return null;
+    return el('div', { class: 'invites' }, xs.map((i) => el('span', null, '@' + i.sender + ' invited you to ' + i.target + ' ',
+      el('button', { type: 'button', onclick: () => act(() => authed('/v1/web/space/accept', { invite: i.id }), () => 'Joined.') }, 'Accept'), ' ',
+      el('button', { class: 'no', type: 'button', onclick: () => act(() => authed('/v1/web/space/decline', { invite: i.id }), () => 'Declined.') }, 'Decline'))));
+  }
+
+  function render() {
+    nav();
+    const m = model();
+    const d = S.own || S.pub;
+    document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
+    root.replaceChildren(...[hero(m), invitesBar(), appsSection(m), packsSection(m),
+      el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
+        S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
+    root.dataset.view = isOwner() ? 'owner' : 'public';
+    root.dataset.ready = '1';
+  }
+
+  // run a change, then reload the owner's view from the registry (the registry is the truth)
+  async function act(fn, said) {
+    try {
+      const r = await fn();
+      await loadOwn();
+      render();
+      const msg = said && said(r || {});
+      if (msg) toast(msg);
+      return r;
+    } catch (e) { toast(e.message); return null; }
+  }
+
+  // ---------------------------------------------------------------- sheets
+  function openSheet(card) {
+    const close = () => { sheet.hidden = true; sheet.replaceChildren(); document.removeEventListener('keydown', esc); };
+    const esc = (e) => { if (e.key === 'Escape') close(); };
+    card.prepend(el('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: close }, icon('i-x')));
+    sheet.replaceChildren(card);
+    sheet.hidden = false;
+    sheet.onclick = (e) => { if (e.target === sheet) close(); };
+    document.addEventListener('keydown', esc);
+    const f = card.querySelector('input, select, button:not(.x)');
+    if (f) f.focus();
+    return close;
+  }
+
+  function shareSheet(t) {
+    const sh = S.own.shelves.find((x) => x.id === t.space) || t.shelf;
+    const target = t.pack ? t.space + '/' + t.pack : t.space;
+    const err = el('p', { class: 'err' });
+    const input = el('input', { class: 'in mono', placeholder: '@handle', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Their handle' });
+    const list = el('ul', { class: 'people' });
+    const linkbox = el('div', { class: 'linkbox', hidden: true });
+    const body = { space: t.space, ...(t.pack ? { pack: t.pack } : {}) };
+    const drawPeople = () => {
+      const cur = S.own.shelves.find((x) => x.id === t.space) || sh;
+      const rows = [];
+      const pk = t.pack && cur.packs.find((p) => p.name === t.pack);
+      for (const h of (pk ? pk.shared_with : [])) rows.push([h, 'can open it']);
+      for (const mbr of cur.members || []) rows.push([mbr.handle, t.pack ? 'whole shelf, ' + mbr.role : mbr.role]);
+      for (const p of cur.pending || []) if (p.target === target) rows.push([p.to, 'invited, not joined yet']);
+      list.replaceChildren(...rows.map(([h, r]) => el('li', null, '@' + h, el('span', { class: 'r', text: r }),
+        el('button', { type: 'button', 'aria-label': 'Remove @' + h, onclick: async () => { await act(() => authed('/v1/web/space/uninvite', { ...body, handle: h }), () => '@' + h + ' removed.'); drawPeople(); } }, icon('i-x')))));
+    };
+    const invite = async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const h = input.value.trim().replace(/^@/, '').toLowerCase();
+      if (!HANDLE.test(h)) { err.textContent = 'Type their LogicPacks handle, like @sara.'; return; }
+      try {
+        await authed('/v1/web/space/invite', { ...body, handle: h, role: 'viewer' });
+        input.value = '';
+        await loadOwn(); render(); drawPeople();
+        toast('@' + h + ' is invited. They see it once they accept.');
+      } catch (x) { err.textContent = x.message; }
+    };
+    const mkLink = async () => {
+      try {
+        const r = await authed('/v1/web/space/link', body);
+        linkbox.hidden = false;
+        linkbox.replaceChildren(r.url, ' ', el('button', { class: 'tb', type: 'button', onclick: () => copy(r.url, 'Link copied') }, icon('i-copy'), 'Copy'));
+        await loadOwn(); render();
+      } catch (x) { err.textContent = x.message; }
+    };
+    drawPeople();
+    openSheet(el('div', { class: 'card', role: 'dialog', 'aria-label': 'Share ' + t.title },
+      el('h2', { text: 'Share ' + t.title }),
+      el('form', { class: 'inv-row', onsubmit: invite }, input, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Invite' }))),
+      err, list,
+      el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', onclick: mkLink }, icon('g-link'), 'Make a join link'), el('span', { class: 'sp' }),
+        sh && sh.url ? el('button', { class: 'tb', type: 'button', onclick: () => copy(sh.url, 'Page link copied') }, icon('i-copy'), 'Copy page link') : null),
+      linkbox));
+  }
+
+  function profileSheet() {
+    const d = S.own;
+    const name = el('input', { class: 'in', maxlength: 60, value: d.display_name || '', placeholder: 'Your name or company' });
+    const bio = el('input', { class: 'in', maxlength: 160, value: d.bio || '', placeholder: 'One line about what you make' });
+    const err = el('p', { class: 'err' });
+    let close;
+    const save = async (e) => {
+      e.preventDefault();
+      const r = await act(() => authed('/v1/web/space/profile', { display_name: name.value, bio: bio.value }), () => 'Saved.');
+      if (r) close();
+    };
+    close = openSheet(el('form', { class: 'card', onsubmit: save }, el('h2', { text: 'Who is @' + S.handle + '?' }), el('label', null, 'Name', name), el('label', null, 'One line', bio), err,
+      el('div', { class: 'foot-r' }, el('span', { class: 'sp' }), el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Save' })))));
+  }
+
+  function addSheet(code) {
+    if (!code) { const a = document.getElementById('add'); if (a) { a.scrollIntoView({ behavior: 'smooth', block: 'center' }); const b = a.querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } }
+    const backs = model().apps.filter((a) => a.role === 'backend');
+    let role = 'app', vis = 'private';
+    const name = el('input', { class: 'in', maxlength: 60, placeholder: 'What people will call it', required: true });
+    const repo = el('input', { class: 'in mono', placeholder: 'https://github.com/you/app', required: true, inputmode: 'url', autocapitalize: 'off', spellcheck: 'false' });
+    const port = el('input', { class: 'in mono', placeholder: '3000', inputmode: 'numeric', required: true });
+    const out = el('input', { class: 'in', maxlength: 120, placeholder: 'What it gets done, in a few words' });
+    const api = el('input', { class: 'in mono', placeholder: 'https://… where your backend answers', inputmode: 'url', autocapitalize: 'off', spellcheck: 'false' });
+    const back = el('select', { class: 'in' }, el('option', { value: '', text: 'No backend' }), backs.map((b) => el('option', { value: b.space + '/' + b.pack, text: b.title })));
+    const keys = el('input', { type: 'checkbox' });
+    const err = el('p', { class: 'err' });
+    const roleRow = el('div'), visRow = el('div'), extra = el('div');
+    const cli = el('pre', { class: 'cli' });
+    const draw = () => {
+      const rb = (k, label) => el('button', { type: 'button', 'aria-pressed': String(role === k), onclick: () => { role = k; if (k === 'backend') vis = 'private'; draw(); } }, el('span', { text: label }));
+      roleRow.replaceChildren(el('div', { class: 'seg', role: 'group', 'aria-label': 'Kind' }, rb('app', 'App'), rb('frontend', 'Front end'), rb('backend', 'Backend')));
+      visRow.replaceChildren(seg(vis, false, (k) => { vis = k; draw(); }, { lock: role === 'backend' }));
+      extra.replaceChildren(...(role === 'backend' ? [el('label', null, 'API address (kept private)', api)] : role === 'frontend' ? [el('label', null, 'Its backend (stays private)', back)] : []));
+      cli.textContent = '# or from your terminal, with an app: block in pack.yaml\nlogicpacks push .' + (vis === 'public' ? ' --public' : '');
+    };
+    let close;
+    const save = async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const app = { title: name.value.trim(), role, run: { repo: repo.value.trim(), port: Number(port.value) }, ...(out.value.trim() ? { outcome: out.value.trim() } : {}), ...(keys.checked ? { keys: 'managed' } : {}) };
+      if (role === 'backend' && api.value.trim()) app.api = { url: api.value.trim() };
+      if (role === 'frontend' && back.value) app.backend = back.value;
+      try {
+        await authed('/v1/web/space/app', { visibility: vis, app });
+        await loadOwn(); render(); close();
+        toast(app.title + ' is in your space.');
+      } catch (x) { err.textContent = x.message; }
+    };
+    draw();
+    close = openSheet(el('form', { class: 'card wide', onsubmit: save }, el('h2', { text: 'Your own code' }),
+      el('label', null, 'Name', name), el('div', { class: 'two' }, el('label', null, 'Repo with a compose.yaml', repo), el('label', null, 'Port', port)),
+      el('label', null, 'Outcome', out), el('label', null, 'Kind'), roleRow, extra,
+      el('label', { style: 'display:flex;align-items:center;gap:10px' }, keys, 'Use LogicPacks keys (no key setup for the person running it)'),
+      el('label', null, 'Who can see it'), visRow, err, cli,
+      el('div', { class: 'foot-r' }, el('span', { class: 'sp' }), el('button', { class: 'go ink', type: 'submit' }, icon('mark'), el('span', { text: 'Add to my space' })))));
+  }
+
+  // ---------------------------------------------------------------- the door: claim a handle or sign in
+  let tsToken = '', tsId = null;
+  function turnstile(box) {
+    if (OWN_API) return;   // a local registry has no human check
+    const draw = () => { try { tsId = window.turnstile.render(box, { sitekey: TURNSTILE, theme: 'dark', callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; } }); } catch { /* */ } };
+    if (window.turnstile) return draw();
+    const s = el('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true });
+    s.onload = draw;
+    document.head.append(s);
+  }
+  const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+  function door(mode, preset) {
+    document.getElementById('navR').replaceChildren();
+    document.title = (mode === 'claim' ? 'Claim your space' : 'Open your space') + ' · LogicPacks';
+    const input = el('input', { name: 'handle', value: preset || '', placeholder: 'you', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false', maxlength: 30, 'aria-label': 'Your handle', size: 4 });
+    const pw = el('input', { class: 'field', type: 'password', name: 'password', placeholder: mode === 'claim' ? 'Password, 12 characters or more' : 'Password', autocomplete: mode === 'claim' ? 'new-password' : 'current-password', minlength: mode === 'claim' ? 12 : 1, required: true, 'aria-label': 'Password' });
+    const hint = el('p', { class: 'hint' });
+    const err = el('p', { class: 'err', role: 'alert' });
+    const ts = el('div', { class: 'ts' });
+    let free = false, checkT;
+    const fit = () => { input.style.flexBasis = Math.max(4, input.value.length + 1) + 'ch'; };
+    const check = () => {
+      fit();
+      const h = input.value = input.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '');
+      clearTimeout(checkT);
+      free = false;
+      if (mode !== 'claim') { hint.className = 'hint'; hint.replaceChildren(); return; }
+      if (!h) { hint.className = 'hint'; hint.replaceChildren('Letters, digits and _. This is your address.'); return; }
+      if (!HANDLE.test(h)) { hint.className = 'hint'; hint.replaceChildren('3 to 30 characters, starting with a letter.'); return; }
+      checkT = setTimeout(async () => {
+        try {
+          const r = await get('/v1/handles/check?handle=' + encodeURIComponent(h));
+          if (input.value !== h) return;
+          free = !!r.available;
+          hint.className = 'hint ' + (free ? 'ok' : 'no');
+          hint.replaceChildren(icon(free ? 'g-public' : 'g-private'), free ? '@' + h + ' is free' : (r.reason === 'taken' ? '@' + h + ' is taken' : '@' + h + ' is not available'));
+        } catch { /* the claim itself will say */ }
+      }, 260);
+    };
+    input.addEventListener('input', check);
+    const submit = async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const h = input.value;
+      if (!HANDLE.test(h)) { err.textContent = 'Type a handle: 3 to 30 characters, starting with a letter.'; input.focus(); return; }
+      const btn = e.submitter;
+      if (btn) btn.disabled = true;
+      try {
+        const r = mode === 'claim'
+          ? await post('/v1/web/signup', { handle: h, method: 'password', password: pw.value, turnstile: tsToken })
+          : await post('/v1/web/login', { handle: h, password: pw.value, turnstile: tsToken });
+        saveMe({ token: r.token, handle: r.handle, rid: r.rid, method: r.method });
+        location.href = '/u/' + r.handle;
+      } catch (x) {
+        err.textContent = x.message;
+        if (btn) btn.disabled = false;
+        if (tsId !== null && window.turnstile) { try { window.turnstile.reset(tsId); } catch { /* */ } tsToken = ''; }
+      }
+    };
+    const passkey = async () => {
+      err.textContent = '';
+      const h = input.value;
+      if (!HANDLE.test(h)) { err.textContent = 'Type your handle first.'; input.focus(); return; }
+      try {
+        const o = await post('/v1/web/login', { handle: h, method: 'passkey' });
+        const a = await navigator.credentials.get({ publicKey: { rpId: o.options.rp_id, challenge: unb64u(o.options.challenge), userVerification: 'required',
+          allowCredentials: o.options.allow.map((id) => ({ type: 'public-key', id: unb64u(id) })), timeout: 120000 } });
+        const r = await post('/v1/web/login/passkey', { presence: o.presence, credential: { id: b64u(a.rawId), clientDataJSON: b64u(a.response.clientDataJSON), authenticatorData: b64u(a.response.authenticatorData), signature: b64u(a.response.signature) } });
+        saveMe({ token: r.token, handle: r.handle, rid: r.rid, method: r.method });
+        location.href = '/u/' + r.handle;
+      } catch (x) { err.textContent = x.name === 'NotAllowedError' ? 'The passkey was not used.' : x.message; }
+    };
+    const form = el('form', { onsubmit: submit, novalidate: true },
+      el('h1', { class: 'claim' }, el('span', { class: 'pre', text: SITE + '/@' }), input),
+      hint,
+      el('div', { class: 'door-row' }, pw,
+        el('button', { class: 'go big', type: 'submit' }, icon('mark'), el('span', { text: mode === 'claim' ? 'Claim it' : 'Open my space' })),
+        mode === 'claim' ? null : el('button', { class: 'quiet', type: 'button', onclick: passkey, text: 'Use a passkey' })),
+      ts, err,
+      el('div', { class: 'door-row' },
+        el('button', { class: 'quiet', type: 'button', text: mode === 'claim' ? 'I have a handle' : 'Claim a new handle', onclick: () => door(mode === 'claim' ? 'signin' : 'claim', mode === 'claim' ? input.value : '') }),
+        mode === 'claim' ? null : el('span', { class: 'addr', style: 'margin:0', text: 'From the CLI: logicpacks space web' }),
+        mode !== 'claim' && preset ? el('a', { class: 'quiet', href: '/@' + preset, text: 'See the public page' }) : null));
+    root.replaceChildren(el('section', { class: 'door' }, form));
+    root.dataset.view = 'door-' + mode;
+    root.dataset.ready = '1';
+    turnstile(ts);
+    check();
+    (preset && mode !== 'claim' ? pw : input).focus();
+  }
+
+  function nobody(h, free) {
+    nav();
+    document.title = 'No one here · LogicPacks';
+    root.replaceChildren(el('section', { class: 'door nf' }, el('div', { style: 'width:100%;max-width:1100px;margin:0 auto' },
+      el('h1', { class: 'claim' }, el('span', { class: 'pre', text: '@' }), el('span', { style: 'color:#86efac', text: h })),
+      el('p', { class: 'hint ' + (free ? 'ok' : ''), style: 'font-size:15px' }, free ? [icon('g-public'), 'No one has this handle yet.'] : 'No one here.'),
+      el('div', { class: 'door-row' }, free ? el('a', { class: 'go big', href: '/u?claim=' + encodeURIComponent(h) }, icon('mark'), el('span', { text: 'Claim @' + h })) : el('a', { class: 'go big', href: '/u' }, icon('mark'), el('span', { text: 'Claim your space' }))))));
+    root.dataset.view = 'nobody';
+    root.dataset.ready = '1';
+  }
+
+  // ---------------------------------------------------------------- loading
+  async function loadPublic(h) {
+    const shelf = new URLSearchParams(location.search).get('shelf');
+    try {
+      return await get('/v1/web/space/' + h + (shelf ? '?shelf=' + encodeURIComponent(shelf) : ''));
+    } catch (e) {
+      if (e.status !== 404) throw e;
+    }
+    // spaces pages are not on for this handle yet: the plain public profile (packs, no apps)
+    const p = await get('/v1/users/' + h + '/profile');
+    return { handle: p.handle, display_name: p.display_name, bio: p.bio, since: p.since, apps: [],
+      shelves: (p.public_spaces || []).filter((s) => s.packs && s.packs.length).map((s) => ({ id: s.id, title: s.title, category: s.category, packs: s.packs, visibility: 'public' })) };
+  }
+  async function loadOwn() {
+    if (!S.me || S.me.handle !== S.handle) { S.own = null; return; }
+    try { S.own = await post('/v1/web/space', { token: S.me.token }); } catch (e) {
+      S.own = null;
+      if (e.status === 401) { S.me = null; try { localStorage.removeItem(KEY); } catch { /* */ } }
+    }
+  }
+  // Slots: the account service and managed keys are built elsewhere. Ask; show only what answers in shape; never throw.
+  async function loadSlots() {
+    if (!isOwner()) return;
+    const tasks = [post(SLOTS.account, { token: S.me.token }).then((r) => {
+      const c = r && (r.credits || r);
+      if (c && typeof c.balance === 'number') S.credits = { balance: c.balance.toLocaleString('en-US'), used: typeof c.used_30d === 'number' ? c.used_30d.toLocaleString('en-US') : null };
+    }).catch(() => {})];
+    for (const a of model().apps) {
+      if (a.keys !== 'managed') continue;
+      tasks.push(post(SLOTS.keysCheck, { token: S.me.token, space: a.space, pack: a.pack }).then((r) => { if (r && r.ready === true) S.keys[a.space + '/' + a.pack] = { ready: true }; }).catch(() => {}));
+    }
+    await Promise.all(tasks);
+    if (S.credits || Object.keys(S.keys).length) render();
+  }
+  async function loadHealth() {
+    try {
+      const c = new AbortController();
+      setTimeout(() => c.abort(), 4000);
+      const r = await fetch(HEALTH, { signal: c.signal, cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.launch && typeof j.launch.up === 'boolean' && j.launch.up === false) { S.launchUp = false; if (S.pub) render(); }
+    } catch { /* unknown: leave Run on; the launcher page itself says when it is busy */ }
+  }
+
+  async function boot2() {
+    const embedded = (() => { try { return JSON.parse(document.getElementById('lp-space-data').textContent); } catch { return null; } })();
+    const path = decodeURIComponent(location.pathname).replace(/\/+$/, '');
+    const qs = new URLSearchParams(location.search);
+    let m, handle = null, ownerDoor = false, alias = null;
+    if ((m = path.match(/^\/@([a-z][a-z0-9_]{2,29})$/))) handle = m[1];
+    else if ((m = path.match(/^\/u\/([a-z][a-z0-9_]{2,29})$/))) { handle = m[1]; ownerDoor = true; }
+    else if ((m = path.match(/^\/u\/([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[1]; ownerDoor = true; }
+    if (alias) {
+      if (embedded && embedded.alias === alias && embedded.handle) handle = embedded.handle;
+      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch { handle = ({ 'waleeds.world': 'waleed' })[alias] || null; } }
+      if (!handle) return nobody(alias, false);
+    }
+    if (!handle) {
+      if (S.me && !qs.get('claim')) { location.replace('/u/' + S.me.handle); return; }
+      return door(qs.get('claim') || !qs.get('signin') ? 'claim' : 'signin', (qs.get('claim') || '').toLowerCase().replace(/[^a-z0-9_]/g, ''));
+    }
+    S.handle = handle;
+    if (ownerDoor && (!S.me || S.me.handle !== handle)) {
+      if (!S.me) return door('signin', handle);
+    }
+    try {
+      S.pub = embedded && embedded.handle === handle && embedded.data ? embedded.data : await loadPublic(handle);
+    } catch (e) {
+      if (e.status === 404) {
+        let free = false;
+        try { free = !!(await get('/v1/handles/check?handle=' + handle)).available; } catch { /* */ }
+        return nobody(handle, free);
+      }
+      nav();
+      root.replaceChildren(el('section', { class: 'door nf' }, el('h1', { class: 'claim', text: 'Try again in a minute.' }), el('p', { class: 'hint', text: e.message })));
+      root.dataset.ready = '1';
+      return;
+    }
+    if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle); }
+    await loadOwn();
+    render();
+    loadSlots();
+    loadHealth();
+  }
+
+  async function boot() {
+    loadMe();
+    try { S.catalog = await (await fetch('/space/catalog.json')).json(); } catch { /* cards fall back to the pack glyph */ }
+    const t = (location.hash.match(/^#t=(lpw_[A-Za-z0-9_-]{20,80})$/) || [])[1];   // from `logicpacks space web`
+    if (t) {
+      history.replaceState(null, '', location.pathname + location.search);
+      try { const meR = await post('/v1/web/me', { token: t }); saveMe({ token: t, handle: meR.handle, rid: meR.rid, method: meR.method }); } catch { toast('That sign-in link has expired. Run logicpacks space web again.'); }
+    }
+    boot2();
+  }
+  boot();
+})();
