@@ -290,6 +290,42 @@
   // The visibility glyph already says public or private: "Accounting (public packs)" reads as "Accounting".
   const shelfName = (sh) => String(sh.title || sh.id).replace(/\s*[(\[]\s*(public|private|unlisted|team)(\s+packs?)?\s*[)\]]\s*$/i, '').trim() || sh.id;
 
+  // ---------------------------------------------------------------- pinned: the owner's pick, first on the page
+  const pinsOf = () => ((S.own || S.pub || {}).pinned || []);
+  const isPinned = (sid, name) => pinsOf().some((p) => p.space === sid && p.pack === name);
+  const setPin = (sid, name, on) => act(() => authed('/v1/web/space/pin', { space: sid, pack: name, pinned: on }), () => (on ? 'Pinned.' : 'Unpinned.'));
+  const KIND = { app: 'App with a screen', api: 'API', skill: 'Skill for your agent' };
+  const LEVEL = { L1: 'Checked', L2: 'Tested', L3: 'Proven' };
+  const nice = (n) => { const t = String(n || '').replace(/[-_]+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+  function pinCard(p, m) {
+    const owner = isOwner();
+    const a = p.app ? (m.apps.find((x) => x.space === p.space && x.pack === p.pack) || { ...p.app, share: p.visibility || 'public' }) : null;
+    const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
+    const c = el('article', { class: 'pin' + (im ? ' has-shot' : ''), 'data-pin': p.pack, 'data-kind': p.kind });
+    if (im) c.append(el('div', { class: 'pin-shot' }, img(im, 's', (a.title || p.name) + ' screenshot')));
+    const meta = [KIND[p.kind] || KIND.skill, shelfName({ title: p.shelf, id: p.space }), LEVEL[p.verification] || null].filter(Boolean);
+    const hidden = owner && p.visibility && p.visibility !== 'public';
+    c.append(el('div', { class: 'pin-b' },
+      el('p', { class: 'pin-k' }, icon(p.kind === 'api' ? 'g-private' : 'mark'), el('span', { text: meta[0] }), hidden ? el('span', { class: 'pin-priv', text: p.visibility === 'link' ? 'By link' : 'Only you see this' }) : null),
+      el('h3', { text: a ? a.title : nice(p.name) }),
+      p.summary || (a && a.outcome) ? el('p', { class: 'pin-s', text: (a && a.outcome) || p.summary }) : null,
+      el('p', { class: 'pin-m', text: [p.pack].concat(meta.slice(1)).join(' · ') }),
+      el('div', { class: 'acts' },
+        el('button', { class: 'tb', type: 'button', onclick: () => copy(a ? promptFor(a) : packPrompt(p.space, { name: p.pack }), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
+        owner ? el('button', { class: 'tb', type: 'button', 'data-unpin': p.pack, onclick: () => setPin(p.space, p.pack, false) }, 'Unpin') : null,
+        el('span', { class: 'sp' }),
+        a ? runBtn(a) : null)));
+    return c;
+  }
+
+  function pinnedSection(m) {
+    const pins = pinsOf();
+    if (!pins.length) return null;
+    return el('section', { class: 'pinned', id: 'pinned' }, el('div', { class: 'packs-h' }, el('h2', { text: 'Pinned' })),
+      el('div', { class: 'pins', 'data-n': pins.length }, pins.map((p) => pinCard(p, m))));
+  }
+
   function shelfEl(sh) {
     const owner = isOwner();
     const [g] = SHARE[sh.share] || SHARE.public;
@@ -305,7 +341,11 @@
           seg(pending ? 'pending' : sh.share, pending, (k) => act(() => authed('/v1/web/space/visibility', { space: sh.id, visibility: k === 'invited' ? 'private' : k }), (r) => r.note || 'Saved.')),
           el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sh.id, title: shelfName(sh), shelf: sh, people: [] }) }, 'Share')));
       }
-      d.append(el('ul', { class: 'rows' }, sh.packs.map((p) => el('li', null, el('span', { class: 'pn', text: p.name }), el('span', { class: 'ps', text: p.summary || '' }),
+      const full = pinsOf().length >= ((S.own || {}).max_pins || 6);
+      d.append(el('ul', { class: 'rows' + (owner ? ' own' : '') }, sh.packs.map((p) => el('li', null, el('span', { class: 'pn', text: p.name }), el('span', { class: 'ps', text: p.summary || '' }),
+        owner ? (isPinned(sh.id, p.name)
+          ? el('button', { class: 'tb pinb on', type: 'button', onclick: () => setPin(sh.id, p.name, false) }, 'Unpin')
+          : el('button', { class: 'tb pinb', type: 'button', disabled: full || null, title: full ? 'Six pins at most. Unpin one first.' : 'Show it first on your page', onclick: () => setPin(sh.id, p.name, true) }, 'Pin')) : null,
         el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(packPrompt(sh.id, p), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.name }))))));
     };
     d.addEventListener('toggle', fill);
@@ -357,7 +397,7 @@
     const m = model();
     const d = S.own || S.pub;
     document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
-    root.replaceChildren(...[hero(m), invitesBar(), appsSection(m), packsSection(m),
+    root.replaceChildren(...[hero(m), invitesBar(), appsSection(m), pinnedSection(m), packsSection(m),
       el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
         S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
     root.dataset.view = isOwner() ? 'owner' : 'public';
