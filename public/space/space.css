@@ -381,3 +381,6 @@ textarea.in { height: auto; padding-top: 10px; resize: vertical; }
 .alt-cyc { display: inline-grid; vertical-align: bottom; }
 .alt-cyc > span { grid-area: 1 / 1; opacity: 0; transition: opacity .6s ease; white-space: nowrap; }
 .alt-cyc > span.on { opacity: 1; }
+.packp .line.alt { margin: 4px 0 2px; }
+.tc-alt { margin: 2px 0 0; font: 700 15px/1.25 var(--f); letter-spacing: -.02em; color: var(--navy); }
+.tc-alt .lead { color: #8aa0cc; }

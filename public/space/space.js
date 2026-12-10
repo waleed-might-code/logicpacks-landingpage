@@ -251,6 +251,8 @@
     return box;
   }
 
+  const altLine = (a, cls) => a && a.role !== 'backend' && a.alt_to && a.alt_to.length ? el('p', { class: cls + ' alt' }, el('span', { class: 'lead', text: 'A free version of ' }), altNames(a.alt_to)) : null;
+
   // a launch route can land on the Machines before the registry learns about it: apps.live.json (same file the landing reads) wins then
   function liveLaunch(a) {
     const L = S.live || {}, keys = [a.pack, a.run && a.run.launcher].filter(Boolean);
@@ -530,6 +532,7 @@
       el('div', { class: 'packp-t' },
         el('p', { class: 'addr' }, el('a', { href: '/@' + S.handle, text: SITE + '/@' + S.handle }), '/' + name),
         el('h1', { text: title }),
+        altLine(a, 'line'),
         line ? el('p', { class: 'pin-s', text: line }) : null,
         el('ul', { class: 'facts' }, facts.map((f) => el('li', { text: f }))),
         el('div', { class: 'acts' }, a ? runBtn(a) : null,
@@ -666,6 +669,7 @@
       el('div', { class: 'tc-b' },
         el('h3', null, el('a', { href, text: it.title })),
         meta.length ? el('p', { class: 'tc-m', text: meta.join(' · ') }) : null,
+        big ? altLine(a, 'tc-alt') : null,
         big && it.summary ? el('p', { class: 'tc-s', text: it.summary }) : null,
         chips(it.k),
         el('div', { class: 'acts' },
