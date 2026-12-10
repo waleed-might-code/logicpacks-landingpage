@@ -187,6 +187,7 @@
 /packs/data-science-public/time-series-forecast /packs/data-science-public/data-science-toolkit 301
 # The space page when Functions are not running (they serve the same shell with public data embedded): functions/_space.js
 /@:handle   /space/   200
+/@:handle/:pack   /space/   200
 /u          /space/   200
 /u/:who     /space/   200
 /*    /index.html   200

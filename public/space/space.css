@@ -136,6 +136,24 @@ img { display: block; max-width: 100%; }
 .rows .pinb { font: 500 12.5px var(--mono); } .rows .pinb.on { color: var(--mint); } .rows .pinb:disabled { opacity: .35; cursor: default; }
 @media (max-width: 820px) { .rows.own li { grid-template-columns: 1fr auto auto; } .pin { min-height: 0; } }
 
+/* one pack: /@handle/<pack> */
+.packp { background: var(--void); color: #eaf3ff; min-height: 86vh; padding: clamp(110px, 14vh, 170px) var(--pad) 56px; }
+.packp-in { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.packp.has-shot .packp-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.packp-t { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.packp .addr a { color: inherit; } .packp .addr a:hover { color: var(--mint); }
+.packp h1 { margin: 0; font: 800 clamp(44px, 7.4vw, 124px)/.92 var(--f); letter-spacing: -.06em; color: var(--mint); overflow-wrap: anywhere; text-wrap: balance; }
+.packp.has-shot h1 { font-size: clamp(40px, 5vw, 84px); }
+.packp .pin-s { font-size: clamp(16px, 1.3vw, 20px); max-width: 60ch; -webkit-line-clamp: 5; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 13px var(--mono); color: rgba(234,243,255,.62); }
+.facts li:first-child { color: var(--mint); }
+.packp .acts { flex-wrap: wrap; gap: 14px 22px; margin-top: 8px; }
+.packp .tb, .packp .quiet { color: rgba(234,243,255,.78); } .packp .tb:hover { color: #fff; }
+.packp-shot { border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(134,239,172,.18), 0 40px 90px -40px rgba(34,197,94,.35); background: var(--skyp); aspect-ratio: 16 / 10; }
+.packp-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.pin h3 a:hover { color: var(--mint); }
+@media (max-width: 900px) { .packp.has-shot .packp-in { grid-template-columns: minmax(0, 1fr); } .packp { padding-top: 96px; } }
+
 /* packs: dark shelves */
 .packs { background: var(--void); color: #eaf3ff; padding: clamp(40px, 6vw, 84px) var(--pad) 40px; }
 .packs-h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; max-width: 1440px; margin: 0 auto 28px; }
@@ -232,3 +250,52 @@ img { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .grid > .slot:only-child { grid-column: 1 / -1; }
+
+/* the owner's arrangement: search + labels bar, categories with a layout each, sheets to arrange */
+.bar { background: var(--void); color: #eaf3ff; padding: 8px var(--pad) 0; }
+.bar-in { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.bar .sp { flex: 1; }
+.bar .tb { color: rgba(234,243,255,.72); } .bar .tb:hover { color: #fff; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { height: 26px; padding: 0 10px; border: 1px solid rgba(134,239,172,.3); border-radius: 999px; background: none; font: 500 12px var(--mono); color: var(--mint); }
+.chips button:hover { border-color: var(--mint); }
+.chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #03140b; }
+.chips.big button { height: 32px; padding: 0 13px; font-size: 13px; }
+.rows .ps .chips { margin-top: 6px; }
+.chips.edit li { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 11px; border-radius: 999px; background: var(--skyp); font: 500 12.5px var(--mono); color: var(--navy); }
+.chips.edit li button { border: 0; height: 22px; width: 22px; padding: 0; display: grid; place-items: center; color: var(--navy2); }
+.chips.edit svg { width: 14px; height: 14px; }
+.cat + .cat, .pinned + .cat { padding-top: clamp(36px, 4.4vw, 64px); }
+.cat .packs-h h2 { font-size: clamp(28px, 3.4vw, 52px); }
+.cat-empty { max-width: 1440px; margin: 0 auto; padding: 8px 2px; }
+.cat-list { max-width: 1440px; margin: 0 auto; padding-left: 0; }
+.cat-list li { border-bottom: 1px solid rgba(134,239,172,.12); }
+.cat-list .pn:hover { color: #fff; }
+/* one row: sideways, snap; the page itself never scrolls sideways */
+.pins.lay-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(84%, 360px), 380px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.pins.lay-row > .pin { scroll-snap-align: start; }
+/* card shape where there is a picture */
+[data-orient="portrait"] .pins:not(.lay-row) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+[data-orient="portrait"] .pins.lay-row { grid-auto-columns: minmax(min(70%, 260px), 280px); }
+[data-orient="portrait"] .pin-shot { aspect-ratio: 3 / 4; }
+[data-orient="portrait"] .pin h3 { font-size: clamp(22px, 1.9vw, 30px); }
+.found-none { max-width: 1440px; margin: 0 auto; padding: 40px var(--pad); background: var(--void); }
+#space > .found-none { margin: 0; max-width: none; }
+.arr { list-style: none; margin: 14px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.arr li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.arr .ord { font: 500 12px var(--mono); color: var(--navy2); }
+.arr .in { height: 38px; margin: 0; }
+.arr .lays { display: flex; gap: 6px; } .arr .lays .in { width: auto; padding-right: 4px; font-size: 13px; }
+.arr .mv { display: flex; gap: 2px; } .arr .mv .tb { padding: 6px; min-width: 28px; justify-content: center; } .arr .mv .tb:disabled { opacity: .3; }
+.arr .fix { font: 500 11.5px var(--mono); color: var(--navy2); padding: 0 6px; }
+@media (max-width: 620px) { .arr li { grid-template-columns: 22px minmax(0, 1fr) auto; } .arr .lays { grid-column: 2 / -1; } .arr .fix { display: none; } }
+.og-prev { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; background: var(--skyp); margin: 4px 0 8px; }
+textarea.in { height: auto; padding-top: 10px; resize: vertical; }
+/* what crawlers (and a page without scripts) get: the same content, plain */
+.ssr { background: var(--void); color: #eaf3ff; padding: 120px var(--pad) 60px; }
+.ssr h1 { font: 800 clamp(48px, 9vw, 140px)/.9 var(--f); letter-spacing: -.06em; color: var(--mint); margin: 0 0 18px; }
+.ssr h2 { font: 800 28px var(--f); letter-spacing: -.04em; margin: 36px 0 10px; }
+.ssr ul { list-style: none; padding: 0; margin: 0; } .ssr li { padding: 4px 0; color: rgba(234,243,255,.66); } .ssr li a { color: var(--leaf); font: 500 14px var(--mono); margin-right: 12px; }
+.rows .chips li { display: block; padding: 0; border: 0; }
+.rows .ps:has(.chips) { display: block; -webkit-line-clamp: unset; }
+.rows .ps .chips { margin-top: 8px; }

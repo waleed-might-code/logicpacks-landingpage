@@ -5,6 +5,7 @@
 // The shell is the static /space/ page; public/_redirects sends the same paths to it when Functions are not running, and
 // the page then reads the same public data itself. Markdown and JSON twins (/@h.md, /@h.json) stay in _identity.js.
 const HANDLE = /^\/(@|u\/)([a-z][a-z0-9_]{2,29})\/?$/;
+const PACK = /^\/@([a-z][a-z0-9_]{2,29})\/([a-z0-9][a-z0-9-]{0,62})\/?$/;   // one pack: the address an owner hands out
 const ALIAS = /^\/(@|u\/)([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/;
 const DOOR = /^\/u\/?$/;
 // Names are resolved by the registry (/v1/web/who/<name>): aliases first, with or without the dot (waleeds.world, waleedsworld),
@@ -33,7 +34,49 @@ export function fromProfile(p) {
       packs: s.packs.map((k) => ({ name: k.name, version: k.version, category: k.category, summary: k.summary, verification: k.verification })) })) };
 }
 
-async function shell(env, url, { status = 200, title, description, embed, canonical, noindex, cache }) {
+// What a crawler (or a browser without scripts) reads: the same public content the page draws, as plain HTML.
+// The page script replaces it on load. Every value is escaped; nothing private is ever in `data`.
+export function snapshot(data, pack) {
+  const h = esc(data.handle);
+  const link = (n, t, sub) => `<li><a href="/@${h}/${esc(n)}">${esc(t || n)}</a>${sub ? esc(sub) : ''}</li>`;
+  const apps = new Map((data.apps || []).map((a) => [`${a.space}/${a.pack}`, a]));
+  const packs = new Map((data.shelves || []).flatMap((s) => s.packs.map((p) => [`${s.id}/${p.name}`, p])));
+  const item = (k) => { const a = apps.get(k); if (a) return link(a.pack, a.title, a.outcome || a.summary); const p = packs.get(k); return p ? link(p.name, p.name, p.summary) : ''; };
+  if (pack) {
+    const a = (data.apps || []).find((x) => x.pack === pack);
+    const p = a ? null : [...packs.values()].find((x) => x.name === pack);
+    if (!a && !p) return '';
+    return `<article class="ssr"><p><a href="/@${h}">@${h}</a></p><h1>${esc(a ? a.title : pack)}</h1><p>${esc((a && (a.outcome || a.summary)) || (p && p.summary) || '')}</p></article>`;
+  }
+  const used = new Set();
+  let out = `<article class="ssr"><h1>@${h}</h1>${data.display_name ? `<p>${esc(data.display_name)}</p>` : ''}${data.bio ? `<p>${esc(data.bio)}</p>` : ''}`;
+  const pins = (data.pinned || []).map((p) => `${p.space}/${p.pack}`);
+  if (pins.length) { out += `<h2>${esc((data.pinned_row || {}).title || 'Pinned')}</h2><ul>${pins.map(item).join('')}</ul>`; }
+  for (const c of data.categories || []) { c.packs.forEach((k) => used.add(k)); out += `<h2>${esc(c.title)}</h2><ul>${c.packs.map(item).join('')}</ul>`; }
+  const restApps = [...apps.keys()].filter((k) => !used.has(k));
+  if (restApps.length) out += `<h2>Apps</h2><ul>${restApps.map(item).join('')}</ul>`;
+  for (const s of data.shelves || []) {
+    const ks = s.packs.map((p) => `${s.id}/${p.name}`).filter((k) => !used.has(k));
+    if (ks.length) out += `<h2>${esc(s.title || s.id)}</h2><ul>${ks.map(item).join('')}</ul>`;
+  }
+  return out + '</article>';
+}
+
+export function structured(data, pack, canonical, image) {
+  const person = { '@type': 'Person', name: data.display_name || '@' + data.handle, alternateName: '@' + data.handle, url: `${SITE}/@${data.handle}`, ...(data.bio ? { description: data.bio } : {}) };
+  if (pack) {
+    const a = (data.apps || []).find((x) => x.pack === pack);
+    const p = a ? null : (data.shelves || []).flatMap((s) => s.packs).find((x) => x.name === pack);
+    if (!a && !p) return null;
+    return { '@context': 'https://schema.org', '@type': a ? 'SoftwareApplication' : 'SoftwareSourceCode', name: a ? a.title : pack, url: canonical, image,
+      description: (a && (a.outcome || a.summary)) || (p && p.summary) || undefined, author: person, ...(a ? { applicationCategory: 'WebApplication', operatingSystem: 'Linux (your own machine)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}) };
+  }
+  const items = [...(data.apps || []).map((a) => [a.pack, a.title]), ...(data.shelves || []).flatMap((s) => s.packs.map((p) => [p.name, p.name]))].slice(0, 100);
+  return { '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, image, mainEntity: person,
+    hasPart: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map(([n, t], i) => ({ '@type': 'ListItem', position: i + 1, name: t, url: `${SITE}/@${data.handle}/${n}` })) } };
+}
+
+async function shell(env, url, { status = 200, title, description, embed, canonical, noindex, cache, image, ld, body }) {
   const res = await env.ASSETS.fetch(new URL('/space/', url));
   if (!res.ok) return null;
   const rw = new HTMLRewriter()
@@ -41,9 +84,12 @@ async function shell(env, url, { status = 200, title, description, embed, canoni
     .on('meta[name="description"]', { element: (e) => e.setAttribute('content', description) })
     .on('head', { element: (e) => e.append(
       (canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '') + (noindex ? '<meta name="robots" content="noindex, nofollow">' : '') +
-      `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:site_name" content="LogicPacks"><meta property="og:image" content="${SITE}/og/home.png">` +
+      `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:site_name" content="LogicPacks"><meta property="og:image" content="${esc(image || SITE + '/og/home.png')}">` +
+      (image ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(image)}">` : '') +
+      (canonical ? `<meta property="og:url" content="${esc(canonical)}"><meta property="og:type" content="profile">` : '') +
+      (ld ? `<script type="application/ld+json">${jsonForScript(ld)}</script>` : '') +
       (canonical ? `<link rel="alternate" type="text/markdown" href="${esc(canonical)}.md">` : ''), { html: true }) })
-    .on('main#space', { element: (e) => { if (embed) e.before(`<script id="lp-space-data" type="application/json">${jsonForScript(embed)}</script>`, { html: true }); } });
+    .on('main#space', { element: (e) => { if (embed) e.before(`<script id="lp-space-data" type="application/json">${jsonForScript(embed)}</script>`, { html: true }); if (body) e.setInnerContent(body, { html: true }); } });
   const out = rw.transform(res);
   return new Response(out.body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin',
     'Cache-Control': cache || 'no-store', ...(noindex ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}) } });
@@ -59,9 +105,11 @@ export async function spaceRoute(request, env) {
 
   if (DOOR.test(path)) return shell(env, url, { title: 'Your space · LogicPacks', description: 'Claim your handle and put your apps in your own space.', canonical: `${SITE}/u`, cache: 'public, max-age=120' });
 
-  let handle = null, door = false, alias = null;
+  let handle = null, door = false, alias = null, pack = null;
   path = path.toLowerCase();
-  let m = path.match(HANDLE);
+  let m = path.match(PACK);
+  if (m) { pack = m[2]; path = '/@' + m[1]; }
+  m = path.match(HANDLE);
   if (m) { handle = m[2]; door = m[1] !== '@'; }
   else if ((m = path.match(ALIAS))) {
     alias = m[2];
@@ -81,10 +129,11 @@ export async function spaceRoute(request, env) {
     r = await api(env, `/v1/users/${handle}/profile`);
     if (r.status === 200 && r.data) data = fromProfile(r.data);
   }
-  if (r.status === 301 && r.data && r.data.moved_to) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${r.data.moved_to}`, 301);
+  const tail = pack ? `/${pack}` : '';
+  if (r.status === 301 && r.data && r.data.moved_to) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${r.data.moved_to}${tail}`, 301);
   if (!data && r.status === 404) {   // not a handle: it may be someone's alias written without its dot
     const w = await api(env, `/v1/web/who/${handle}`);
-    if (w.status === 200 && w.data && w.data.handle && w.data.handle !== handle) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${w.data.handle}`, 302);
+    if (w.status === 200 && w.data && w.data.handle && w.data.handle !== handle) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${w.data.handle}${tail}`, 302);
   }
   if (!data && r.status === 404) return shell(env, url, { status: 404, title: 'No one here · LogicPacks', description: 'There is no LogicPacks space at this address.', noindex: true, embed: { handle, status: 404 } });
   if (!data) return shell(env, url, { status: 200, title: `@${handle} · LogicPacks`, description: 'A space on LogicPacks.', noindex: true, cache: 'no-store' });   // the registry did not answer: the page asks it itself and offers a retry
@@ -92,6 +141,21 @@ export async function spaceRoute(request, env) {
   const nP = (data.shelves || []).reduce((a, s) => a + s.packs.length, 0);
   const title = `@${data.handle}${data.display_name ? ` (${data.display_name})` : ''} · LogicPacks`;
   const description = data.bio || `${nA ? `${nA} app${nA === 1 ? '' : 's'} you can run on your own machine` : ''}${nA && nP ? ', ' : ''}${nP ? `${nP} pack${nP === 1 ? '' : 's'} for AI agents` : ''}${nA || nP ? '.' : 'A space on LogicPacks.'}`;
-  return shell(env, url, { title, description, embed: { handle: data.handle, alias, data }, canonical: `${SITE}/@${data.handle}`,
-    noindex: door || !!shelf, cache: door || shelf ? 'no-store' : 'public, max-age=120' });
+  const seo = data.seo || {};
+  // the owner's choice (logicpacks space seo / Search and sharing), else made from the space; private or empty spaces stay out of search
+  const hidden = door || !!shelf || !!seo.noindex || (!nA && !nP);
+  if (pack) {   // the pack's own title when it is public; a pack that is not public is never named beyond what the address already says
+    const app = (data.apps || []).find((a) => a.pack === pack);
+    const pin = (data.pinned || []).find((p) => p.pack === pack);
+    const row = (data.shelves || []).flatMap((s) => s.packs).find((p) => p.name === pack);
+    const found = app || pin || row;
+    const name = app ? app.title : pack.replace(/-/g, ' ');
+    const canonical = `${SITE}/@${data.handle}/${pack}`, image = found ? `${SITE}/api/og/space/${data.handle}/${pack}` : null;
+    return shell(env, url, { status: found ? 200 : 404, title: found ? `${name} by @${data.handle} · LogicPacks` : 'Pack · LogicPacks', description: (found && ((app && (app.outcome || app.summary)) || found.summary)) || 'A pack on LogicPacks.',
+      embed: { handle: data.handle, alias, data }, canonical, noindex: !found || hidden, cache: found ? 'public, max-age=120' : 'no-store',
+      image, ld: found && !hidden ? structured(data, pack, canonical, image) : null, body: found ? snapshot(data, pack) : '' });
+  }
+  const canonical = `${SITE}/@${data.handle}`, image = seo.image || `${SITE}/api/og/space/${data.handle}`;
+  return shell(env, url, { title: seo.title || title, description: seo.description || description, embed: { handle: data.handle, alias, data }, canonical,
+    noindex: hidden, cache: door || shelf ? 'no-store' : 'public, max-age=120', image, ld: hidden ? null : structured(data, null, canonical, image), body: snapshot(data, null) });
 }

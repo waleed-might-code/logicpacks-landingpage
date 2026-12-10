@@ -32,7 +32,7 @@
     try { return await get('/v1/web/who/' + encodeURIComponent(n)); } catch (e) { if (e.status === 404) return null; throw e; }
   }
 
-  const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false };
+  const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false, label: null };
   const root = document.getElementById('space');
   const sheet = document.getElementById('sheet');
 
@@ -279,7 +279,10 @@
   function appsSection(m) {
     const owner = isOwner();
     if (!m.apps.length && !owner) return m.shelves.length ? null : el('section', { class: 'apps' }, el('p', { class: 'none', text: 'Nothing public here yet.' }));
-    const grid = el('div', { class: 'grid' }, m.apps.map(card));
+    const taken = inCats();
+    const shown = m.apps.filter((a) => !taken.has(keyOf(a.space, a.pack)) && match(keyOf(a.space, a.pack), [a.pack, a.title, a.summary, a.outcome]));
+    if (!shown.length && !owner) return null;
+    const grid = el('div', { class: 'grid' }, shown.map(card));
     if (owner) grid.append(picks(!m.apps.length));
     return el('section', { class: 'apps', id: 'apps' }, grid);
   }
@@ -301,6 +304,7 @@
 
   function pinCard(p, m) {
     const owner = isOwner();
+    const k = keyOf(p.space, p.pack);
     const a = p.app ? (m.apps.find((x) => x.space === p.space && x.pack === p.pack) || { ...p.app, share: p.visibility || 'public' }) : null;
     const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
     const c = el('article', { class: 'pin' + (im ? ' has-shot' : ''), 'data-pin': p.pack, 'data-kind': p.kind });
@@ -309,22 +313,195 @@
     const hidden = owner && p.visibility && p.visibility !== 'public';
     c.append(el('div', { class: 'pin-b' },
       el('p', { class: 'pin-k' }, icon(p.kind === 'api' ? 'g-private' : 'mark'), el('span', { text: meta[0] }), hidden ? el('span', { class: 'pin-priv', text: p.visibility === 'link' ? 'By link' : 'Only you see this' }) : null),
-      el('h3', { text: a ? a.title : nice(p.name) }),
+      el('h3', null, el('a', { href: '/@' + S.handle + '/' + p.pack, text: a ? a.title : nice(p.name) })),
       p.summary || (a && a.outcome) ? el('p', { class: 'pin-s', text: (a && a.outcome) || p.summary }) : null,
+      chips(k),
       el('p', { class: 'pin-m', text: [p.pack].concat(meta.slice(1)).join(' · ') }),
       el('div', { class: 'acts' },
         el('button', { class: 'tb', type: 'button', onclick: () => copy(a ? promptFor(a) : packPrompt(p.space, { name: p.pack }), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'),
-        owner ? el('button', { class: 'tb', type: 'button', 'data-unpin': p.pack, onclick: () => setPin(p.space, p.pack, false) }, 'Unpin') : null,
+        owner && isPinned(p.space, p.pack) ? el('button', { class: 'tb', type: 'button', 'data-unpin': p.pack, onclick: () => setPin(p.space, p.pack, false) }, 'Unpin') : null,
+        owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.pack, onclick: () => packSheet(p.space, p.pack) }, 'Edit') : null,
         el('span', { class: 'sp' }),
         a ? runBtn(a) : null)));
     return c;
   }
 
   function pinnedSection(m) {
-    const pins = pinsOf();
+    const pins = pinsOf().filter((p) => match(keyOf(p.space, p.pack), [p.pack, p.name, p.summary, (p.app || {}).outcome]));
     if (!pins.length) return null;
-    return el('section', { class: 'pinned', id: 'pinned' }, el('div', { class: 'packs-h' }, el('h2', { text: 'Pinned' })),
-      el('div', { class: 'pins', 'data-n': pins.length }, pins.map((p) => pinCard(p, m))));
+    return group('pinned', pinRow(), pins, m);
+  }
+
+  // ---------------------------------------------------------------- the owner's arrangement: categories, labels, layouts
+  // A category holds packs the owner put there (pack page Edit, `logicpacks space assign`, or pack.yaml category:). Packs in
+  // none keep the automatic groups below. The registry sends only packs the reader may see, so this never shows more.
+  const keyOf = (sid, name) => sid + '/' + name;
+  const D = () => S.own || S.pub || {};
+  const labelsOf = (k) => (D().labels || {})[k] || [];
+  const catsOf = () => D().categories || [];
+  const pinRow = () => D().pinned_row || { id: 'pinned', title: 'Pinned', layout: 'grid', orient: 'landscape' };
+  const inCats = () => new Set(catsOf().flatMap((c) => c.packs));
+  const catOf = (k) => catsOf().find((c) => c.packs.includes(k)) || null;
+  // the page's one search and the label filter: name, summary, labels, category
+  function match(k, words) {
+    if (S.label && !labelsOf(k).includes(S.label)) return false;
+    const q = S.q.trim().toLowerCase();
+    if (!q) return true;
+    const c = catOf(k);
+    return (words.concat(labelsOf(k), c ? [c.title] : [], [k]).filter(Boolean).join(' ').toLowerCase()).includes(q);
+  }
+  function chips(k) {
+    const xs = labelsOf(k);
+    if (!xs.length) return null;
+    return el('ul', { class: 'chips' }, xs.map((x) => el('li', null, el('button', { type: 'button', 'aria-pressed': String(S.label === x), onclick: () => { S.label = S.label === x ? null : x; render(); }, text: x }))));
+  }
+  function itemOf(k, m) {
+    const i = k.indexOf('/'), sid = k.slice(0, i), name = k.slice(i + 1);
+    const a = m.apps.find((x) => x.space === sid && x.pack === name);
+    if (a) return { space: sid, pack: name, name: a.title, summary: a.summary, kind: a.role === 'backend' ? 'api' : 'app', app: a, shelf: a.shelf ? a.shelf.title : '', visibility: a.share === 'public' ? 'public' : a.share === 'link' ? 'link' : 'private' };
+    const sh = m.shelves.find((x) => x.id === sid);
+    const p = sh && sh.packs.find((x) => x.name === name);
+    if (!p) return null;
+    return { space: sid, pack: name, name, summary: p.summary, verification: p.verification, kind: 'skill', shelf: sh.title, visibility: sh.share === 'public' ? 'public' : sh.share === 'link' ? 'link' : 'private' };
+  }
+  function listRow(p) {
+    const k = keyOf(p.space, p.pack), owner = isOwner();
+    return el('li', { 'data-pin': p.pack }, el('a', { class: 'pn', href: '/@' + S.handle + '/' + p.pack, text: p.app ? p.app.title : p.pack }),
+      el('span', { class: 'ps' }, p.summary || (p.app && p.app.outcome) || '', chips(k)),
+      owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.pack, onclick: () => packSheet(p.space, p.pack) }, 'Edit') : null,
+      el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(p.app ? promptFor(p.app) : packPrompt(p.space, { name: p.pack }), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.pack })));
+  }
+  function group(id, row, items, m, empty) {
+    const lay = row.layout || 'grid';
+    const body = !items.length ? el('p', { class: 'addr cat-empty', text: empty || '' })
+      : lay === 'list' ? el('ul', { class: 'rows cat-list' + (isOwner() ? ' own' : '') }, items.map(listRow))
+        : el('div', { class: 'pins lay-' + lay, 'data-n': items.length }, items.map((p) => pinCard(p, m)));
+    return el('section', { class: 'pinned cat', id: id === 'pinned' ? 'pinned' : 'c-' + id, 'data-cat': id, 'data-layout': lay, 'data-orient': row.orient || 'landscape' },
+      el('div', { class: 'packs-h' }, el('h2', { text: row.title }), items.length > 1 ? el('span', { class: 'addr', text: items.length + ' packs' }) : null), body);
+  }
+  function catSections(m) {
+    const owner = isOwner();
+    return catsOf().map((c) => {
+      const items = c.packs.map((k) => itemOf(k, m)).filter(Boolean).filter((p) => match(keyOf(p.space, p.pack), [p.pack, p.name, p.summary, (p.app || {}).outcome]));
+      if (!items.length && (!owner || S.q || S.label)) return null;
+      return group(c.id, c, items, m, 'Empty. Use Edit on a pack to put it here.');
+    }).filter(Boolean);
+  }
+  function labelBar() {
+    const all = [...new Set(Object.values(D().labels || {}).flat())].sort();
+    const find = el('input', { class: 'find', type: 'search', placeholder: 'Find a pack', 'aria-label': 'Find a pack', value: S.q, oninput: (e) => { S.q = e.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { render(); const f = document.querySelector('.bar .find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 180); } });
+    const owner = isOwner();
+    return el('div', { class: 'bar' }, el('div', { class: 'bar-in' }, find,
+      all.length ? el('ul', { class: 'chips big' }, all.map((x) => el('li', null, el('button', { type: 'button', 'aria-pressed': String(S.label === x), onclick: () => { S.label = S.label === x ? null : x; render(); }, text: x })))) : null,
+      S.label || S.q ? el('button', { class: 'quiet', type: 'button', onclick: () => { S.label = null; S.q = ''; render(); }, text: 'Clear' }) : null,
+      owner ? el('span', { class: 'sp' }) : null,
+      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'arrange', onclick: () => arrangeSheet() }, 'Arrange page') : null,
+      owner ? el('button', { class: 'tb', type: 'button', 'data-act': 'seo', onclick: () => seoSheet() }, 'Search and sharing') : null));
+  }
+
+  // one pack, owner: its category, labels, pin
+  function packSheet(sid, name) {
+    const draw = () => {
+      const k = keyOf(sid, name), cur = catOf(k);
+      const sel = el('select', { class: 'in', 'aria-label': 'Category', onchange: async () => { await act(() => authed('/v1/web/space/assign', { space: sid, pack: name, category: sel.value || null }), () => (sel.value ? 'Moved.' : 'Back in the automatic groups.')); draw(); } },
+        el('option', { value: '', text: 'None (automatic group)' }), catsOf().map((c) => el('option', { value: c.id, text: c.title, selected: cur && cur.id === c.id })));
+      const err = el('p', { class: 'err' });
+      const inp = el('input', { class: 'in', maxlength: 24, placeholder: 'Add a label', 'aria-label': 'New label', autocapitalize: 'off' });
+      const setL = async (body, said) => { try { await authed('/v1/web/space/labels', { space: sid, pack: name, ...body }); await loadOwn(); render(); draw(); toast(said); } catch (x) { err.textContent = x.message; } };
+      const pinned = isPinned(sid, name), full = pinsOf().length >= ((S.own || {}).max_pins || 12);
+      card.replaceChildren(card.firstChild, el('h2', { text: name }), el('p', { class: 'addr', text: SITE + '/@' + S.handle + '/' + name }),
+        el('label', null, 'Category', sel),
+        el('label', null, 'Labels'), el('ul', { class: 'chips edit' }, labelsOf(k).map((x) => el('li', null, x, el('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => setL({ remove: [x] }, 'Label removed.') }, icon('i-x'))))),
+        el('form', { class: 'inv-row', onsubmit: (e) => { e.preventDefault(); if (inp.value.trim()) setL({ add: [inp.value.trim()] }, 'Label added.'); } }, inp, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Add' }))), err,
+        el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', disabled: !pinned && full ? true : null, onclick: async () => { await setPin(sid, name, !pinned); draw(); } }, pinned ? 'Unpin' : (full ? 'Pins are full' : 'Pin to ' + pinRow().title)), el('span', { class: 'sp' }),
+          el('a', { class: 'tb', href: '/@' + S.handle + '/' + name, text: 'Open its page' })));
+    };
+    const card = el('div', { class: 'card', role: 'dialog', 'aria-label': 'Edit ' + name });
+    openSheet(card);
+    draw();
+  }
+
+  // the whole page: the pinned row first, then the owner's categories in order, each with its layout
+  function arrangeSheet() {
+    const card = el('div', { class: 'card wide', role: 'dialog', 'aria-label': 'Arrange your page' });
+    const err = el('p', { class: 'err' });
+    const run = async (path, body, said) => { err.textContent = ''; try { await authed(path, body); await loadOwn(); render(); draw(); if (said) toast(said); } catch (x) { err.textContent = x.message; } };
+    const laySel = (c) => el('div', { class: 'lays' },
+      el('select', { class: 'in', 'aria-label': 'Layout of ' + c.title, onchange: (e) => run('/v1/web/space/category/layout', { id: c.id, layout: e.target.value }, 'Layout saved.') },
+        [['grid', 'Grid'], ['row', 'One row'], ['list', 'Compact list']].map(([v, t]) => el('option', { value: v, text: t, selected: c.layout === v }))),
+      el('select', { class: 'in', 'aria-label': 'Card shape of ' + c.title, onchange: (e) => run('/v1/web/space/category/layout', { id: c.id, orient: e.target.value }, 'Card shape saved.') },
+        [['landscape', 'Wide pictures'], ['portrait', 'Tall pictures']].map(([v, t]) => el('option', { value: v, text: t, selected: c.orient === v }))));
+    const name = (c) => el('input', { class: 'in', value: c.title, maxlength: 40, 'aria-label': 'Name of ' + c.title, onchange: (e) => run('/v1/web/space/category/rename', { id: c.id, title: e.target.value }, 'Renamed.') });
+    const draw = () => {
+      const cats = catsOf(), ids = cats.map((c) => c.id);
+      const move = (i, d) => { const o = ids.slice(); [o[i], o[i + d]] = [o[i + d], o[i]]; run('/v1/web/space/category/order', { order: o }); };
+      const add = el('input', { class: 'in', maxlength: 40, placeholder: 'New category, e.g. Payments', 'aria-label': 'New category' });
+      card.replaceChildren(card.firstChild, el('h2', { text: 'Arrange your page' }),
+        el('p', { class: 'addr', text: 'Top to bottom. Packs in no category stay in the automatic groups at the end.' }),
+        el('ol', { class: 'arr' },
+          el('li', { 'data-cat': 'pinned' }, el('span', { class: 'ord', text: '1' }), name(pinRow()), laySel(pinRow()), el('span', { class: 'fix', text: 'always first' })),
+          cats.map((c, i) => el('li', { 'data-cat': c.id }, el('span', { class: 'ord', text: String(i + 2) }), name(c), laySel(c),
+            el('span', { class: 'mv' },
+              el('button', { class: 'tb', type: 'button', 'aria-label': 'Move ' + c.title + ' up', disabled: i === 0 ? true : null, onclick: () => move(i, -1), text: '↑' }),
+              el('button', { class: 'tb', type: 'button', 'aria-label': 'Move ' + c.title + ' down', disabled: i === cats.length - 1 ? true : null, onclick: () => move(i, 1), text: '↓' }),
+              el('button', { class: 'tb', type: 'button', 'aria-label': 'Remove ' + c.title, onclick: () => { if (confirm('Remove the category ' + c.title + '? Its packs go back to the automatic groups.')) run('/v1/web/space/category/rm', { id: c.id }, 'Removed.'); } }, icon('i-x')))))),
+        el('form', { class: 'inv-row', onsubmit: (e) => { e.preventDefault(); if (add.value.trim()) run('/v1/web/space/category/add', { title: add.value.trim() }, 'Added. Put packs in it with Edit.'); } }, add, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Add' }))),
+        el('p', { class: 'addr', text: cats.length + ' of ' + (((S.own || {}).limits || {}).categories || 24) + ' categories' }), err);
+    };
+    openSheet(card);
+    draw();
+  }
+
+  // what search engines and link previews show
+  function seoSheet() {
+    const seo = (S.own || {}).seo || {};
+    const title = el('input', { class: 'in', maxlength: 70, value: seo.title || '', placeholder: '@' + S.handle + ' · LogicPacks' });
+    const desc = el('textarea', { class: 'in', maxlength: 200, rows: 3, placeholder: D().bio || 'One or two sentences about what is in your space' }, seo.description || '');
+    const image = el('input', { class: 'in mono', value: seo.image || '', placeholder: 'https://… (empty: the picture made from your page)', inputmode: 'url', autocapitalize: 'off', spellcheck: 'false' });
+    const noindex = el('input', { type: 'checkbox', checked: seo.noindex ? true : null });
+    const err = el('p', { class: 'err' });
+    const pic = el('img', { class: 'og-prev', alt: 'Link preview picture', src: seo.image || '/api/og/space/' + S.handle });
+    let close;
+    const save = async (e) => {
+      e.preventDefault();
+      try { await authed('/v1/web/space/seo', { title: title.value, description: desc.value, image: image.value.trim(), noindex: noindex.checked }); await loadOwn(); render(); close(); toast('Saved. Search engines see it on their next visit.'); } catch (x) { err.textContent = x.message; }
+    };
+    close = openSheet(el('form', { class: 'card wide', onsubmit: save }, el('h2', { text: 'Search and sharing' }), pic,
+      el('label', null, 'Title', title), el('label', null, 'Description', desc), el('label', null, 'Picture for link previews', image),
+      el('label', { style: 'display:flex;align-items:center;gap:10px' }, noindex, 'Keep search engines out of my page'), err,
+      el('div', { class: 'foot-r' }, el('span', { class: 'addr', text: 'logicpacks.io/@' + S.handle }), el('span', { class: 'sp' }), el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Save' })))));
+  }
+
+  // ---------------------------------------------------------------- one pack: logicpacks.io/@handle/<pack>
+  const MODE = { session: 'Runs for your session', 'on-call': 'Starts on request', weekly: 'Kept a week at a time' };
+  function packPage(m) {
+    const name = S.focus;
+    const a = m.apps.find((x) => x.pack === name);
+    let p = pinsOf().find((x) => x.pack === name) || null, sh = null;
+    if (!a && !p) for (const s of m.shelves) { const hit = s.packs.find((x) => x.name === name); if (hit) { sh = s; p = { space: s.id, pack: hit.name, summary: hit.summary, verification: hit.verification, kind: 'skill', shelf: s.title }; break; } }
+    const back = el('a', { class: 'quiet', href: '/@' + S.handle, text: 'All of @' + S.handle });
+    if (!a && !p) {
+      document.title = 'Not here · LogicPacks';
+      return el('section', { class: 'packp none-p' }, el('div', { class: 'packp-in' }, el('p', { class: 'addr', text: SITE + '/@' + S.handle + '/' + name }),
+        el('h1', { text: 'Not public.' }), el('p', { class: 'pin-s', text: S.me ? 'There is no pack with this name that you can open.' : 'If it was shared with you, sign in to open it.' }),
+        el('div', { class: 'acts' }, S.me ? null : el('a', { class: 'go', href: '/u?signin=1' }, icon('mark'), el('span', { text: 'Sign in' })), back)));
+    }
+    const title = a ? a.title : nice(name);
+    document.title = title + ' by @' + S.handle + ' · LogicPacks';
+    const im = a ? (asset(a.image, 'image') || (a.run && a.run.launcher ? asset(a.run.launcher, 'image') : null)) : null;
+    const kind = a ? (a.role === 'backend' ? KIND.api : KIND.app) : KIND.skill;
+    const line = (a && (a.outcome || a.summary)) || (p && p.summary) || '';
+    const facts = [kind, a && a.role !== 'backend' ? MODE[a.mode || 'session'] : null, a && a.keys === 'managed' ? 'Uses LogicPacks keys: no key to set up' : null, p && LEVEL[p.verification] ? LEVEL[p.verification] : null].filter(Boolean);
+    const prompt = a ? promptFor(a) : packPrompt(p.space, { name });
+    return el('section', { class: 'packp' + (im ? ' has-shot' : ''), 'data-pack': name }, el('div', { class: 'packp-in' },
+      el('div', { class: 'packp-t' },
+        el('p', { class: 'addr' }, el('a', { href: '/@' + S.handle, text: SITE + '/@' + S.handle }), '/' + name),
+        el('h1', { text: title }),
+        line ? el('p', { class: 'pin-s', text: line }) : null,
+        el('ul', { class: 'facts' }, facts.map((f) => el('li', { text: f }))),
+        el('div', { class: 'acts' }, a ? runBtn(a) : null,
+          el('button', { class: 'tb', type: 'button', onclick: () => copy(prompt, 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), 'Agent prompt'), back)),
+      im ? el('div', { class: 'packp-shot' }, img(im, 's', title + ' screenshot')) : null));
   }
 
   function shelfEl(sh) {
@@ -342,36 +519,39 @@
           seg(pending ? 'pending' : sh.share, pending, (k) => act(() => authed('/v1/web/space/visibility', { space: sh.id, visibility: k === 'invited' ? 'private' : k }), (r) => r.note || 'Saved.')),
           el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sh.id, title: shelfName(sh), shelf: sh, people: [] }) }, 'Share')));
       }
-      const full = pinsOf().length >= ((S.own || {}).max_pins || 6);
-      d.append(el('ul', { class: 'rows' + (owner ? ' own' : '') }, sh.packs.map((p) => el('li', null, el('span', { class: 'pn', text: p.name }), el('span', { class: 'ps', text: p.summary || '' }),
+      const full = pinsOf().length >= ((S.own || {}).max_pins || 12);
+      d.append(el('ul', { class: 'rows' + (owner ? ' own' : '') }, sh.packs.map((p) => el('li', null, el('a', { class: 'pn', href: '/@' + S.handle + '/' + p.name, text: p.name }), el('span', { class: 'ps' }, p.summary || '', chips(keyOf(sh.id, p.name))),
         owner ? (isPinned(sh.id, p.name)
           ? el('button', { class: 'tb pinb on', type: 'button', onclick: () => setPin(sh.id, p.name, false) }, 'Unpin')
-          : el('button', { class: 'tb pinb', type: 'button', disabled: full || null, title: full ? 'Six pins at most. Unpin one first.' : 'Show it first on your page', onclick: () => setPin(sh.id, p.name, true) }, 'Pin')) : null,
+          : el('button', { class: 'tb pinb', type: 'button', disabled: full || null, title: full ? 'Pins are full. Unpin one first.' : 'Show it first on your page', onclick: () => setPin(sh.id, p.name, true) }, 'Pin')) : null,
+        owner ? el('button', { class: 'tb', type: 'button', 'data-edit': p.name, onclick: () => packSheet(sh.id, p.name) }, 'Edit') : null,
         el('button', { class: 'tb', type: 'button', title: 'Copy a prompt for your agent', onclick: () => copy(packPrompt(sh.id, p), 'Prompt copied. Paste it to your agent.') }, icon('i-copy'), el('span', { class: 'sr', text: 'Copy prompt for ' + p.name }))))));
     };
     d.addEventListener('toggle', fill);
-    if (S.q) { d.open = true; fill(); }
+    if (S.q || S.label) { d.open = true; fill(); }
     return d;
   }
 
   function packsSection(m) {
-    if (!m.shelves.length) return null;
+    const taken = inCats();
+    const base = m.shelves.map((sh) => ({ ...sh, packs: sh.packs.filter((p) => !taken.has(keyOf(sh.id, p.name))) })).filter((sh) => sh.packs.length);
+    if (!base.length) return null;
     const list = el('div', { class: 'shelves' });
     const more = el('button', { class: 'go more', type: 'button' });
     const draw = () => {
       const q = S.q.trim().toLowerCase();
-      let xs = m.shelves;
-      if (q) xs = xs.map((sh) => ((sh.title || '') + ' ' + sh.id).toLowerCase().includes(q) ? sh : { ...sh, packs: sh.packs.filter((p) => (p.name + ' ' + (p.summary || '')).toLowerCase().includes(q)) }).filter((sh) => sh.packs.length);
-      const cut = q || S.all ? xs : xs.slice(0, 24);
+      let xs = base;
+      if (q || S.label) xs = xs.map((sh) => (!S.label && ((sh.title || '') + ' ' + sh.id + ' ' + (sh.category || '')).toLowerCase().includes(q)) ? sh : { ...sh, packs: sh.packs.filter((p) => match(keyOf(sh.id, p.name), [p.name, p.summary, p.category])) }).filter((sh) => sh.packs.length);
+      const cut = q || S.label || S.all ? xs : xs.slice(0, 24);
       list.replaceChildren(...cut.map(shelfEl));
       if (!cut.length) list.append(el('p', { class: 'addr', style: 'padding:22px 2px', text: 'No pack matches.' }));
       more.hidden = cut.length === xs.length;
       more.replaceChildren(el('span', { text: 'All ' + xs.length + ' shelves' }));
     };
     more.addEventListener('click', () => { S.all = true; draw(); });
-    const find = m.shelves.length > 6 ? el('input', { class: 'find', type: 'search', placeholder: 'Find a pack', 'aria-label': 'Find a pack', value: S.q, oninput: (e) => { S.q = e.target.value; draw(); } }) : null;
     draw();
-    return el('section', { class: 'packs', id: 'packs' }, el('div', { class: 'packs-h' }, el('h2', { text: 'Packs' }), find), list, more);
+    if (!list.querySelector('.shelf') && (S.q || S.label)) return null;
+    return el('section', { class: 'packs', id: 'packs' }, el('div', { class: 'packs-h' }, el('h2', { text: catsOf().length ? 'More packs' : 'Packs' })), list, more);
   }
 
   // ---------------------------------------------------------------- the page
@@ -393,15 +573,22 @@
       el('button', { class: 'no', type: 'button', onclick: () => act(() => authed('/v1/web/space/decline', { invite: i.id }), () => 'Declined.') }, 'Decline'))));
   }
 
+  function nothingFound() {
+    if (!S.q && !S.label) return null;
+    if (root.querySelector && false) return null;
+    return el('p', { class: 'addr found-none', 'data-none': '1', text: 'Nothing here matches. ', hidden: true }, el('button', { class: 'quiet', type: 'button', onclick: () => { S.q = ''; S.label = null; render(); }, text: 'Clear' }));
+  }
   function render() {
     nav();
     const m = model();
     const d = S.own || S.pub;
     document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
-    root.replaceChildren(...[hero(m), invitesBar(), appsSection(m), pinnedSection(m), packsSection(m),
+    root.replaceChildren(...[...(S.focus ? [packPage(m)] : [hero(m), invitesBar(), labelBar(), pinnedSection(m), ...catSections(m), appsSection(m), packsSection(m), nothingFound()]),
       el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
         S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
-    root.dataset.view = isOwner() ? 'owner' : 'public';
+    root.dataset.view = S.focus ? 'pack' : isOwner() ? 'owner' : 'public';
+    const none = root.querySelector('[data-none]');
+    if (none) none.hidden = !!root.querySelector('.pin, .shelf, .app, .cat-list li');
     root.dataset.ready = '1';
   }
 
@@ -731,7 +918,9 @@
     const qs = new URLSearchParams(location.search);
     let m, handle = null, ownerDoor = false, alias = null;
     const lower = path.toLowerCase();
-    if ((m = lower.match(/^\/@([a-z][a-z0-9_]{2,29})$/))) handle = m[1];
+    S.focus = null;
+    if ((m = lower.match(/^\/@([a-z][a-z0-9_]{2,29})\/([a-z0-9][a-z0-9-]{0,62})$/))) { handle = m[1]; S.focus = m[2]; }   // one pack: the address an owner hands out
+    else if ((m = lower.match(/^\/@([a-z][a-z0-9_]{2,29})$/))) handle = m[1];
     else if ((m = lower.match(/^\/u\/([a-z][a-z0-9_]{2,29})$/))) { handle = m[1]; ownerDoor = true; }
     else if ((m = lower.match(/^\/(u\/|@)([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[2]; ownerDoor = m[1] !== '@'; }
     // The name in the address goes through the same lookup as a typed one: an alias, with or without its dot, is its owner's space.
@@ -740,7 +929,7 @@
     else if (alias || handle) {
       let w;
       try { w = await who(alias || handle); } catch { return failed(); }
-      if (w && w.handle !== handle) { history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + w.handle); }
+      if (w && w.handle !== handle) { history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + w.handle + (S.focus ? '/' + S.focus : '')); }
       if (!w && alias) return nobody(alias, false);
       if (w) handle = w.handle;
     }
@@ -762,7 +951,7 @@
       }
       return failed();
     }
-    if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle); }
+    if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle + (S.focus ? '/' + S.focus : '')); }
     await loadOwn();
     render();
     loadSlots();

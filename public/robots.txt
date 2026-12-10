@@ -19,3 +19,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://logicpacks.io/sitemap.xml
+Sitemap: https://logicpacks.io/api/sitemap/spaces.xml

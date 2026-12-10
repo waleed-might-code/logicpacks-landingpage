@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { spaceRoute, fromProfile } from '../../functions/_space.js';
+import { spaceRoute, fromProfile, snapshot, structured } from '../../functions/_space.js';
+import { ogRoute } from '../../functions/_og.js';
+import { onRequestGet as sitemap } from '../../functions/api/sitemap/spaces.xml.js';
 
 // The shell is a static page; the function only adds PUBLIC data to it. HTMLRewriter is a Workers global: a small stand-in
 // here records what would be injected.
@@ -95,6 +97,69 @@ describe('the space page', () => {
       expect(html).not.toContain('No one here');
       expect(html).not.toContain('"status":404');
     }
+  });
+  it('/@handle/<pack> is the pack page: its own title when public, nothing named when not', async () => {
+    stubApi({ '/v1/web/space/lpqa_sp': [200, SPACE] });
+    let r = await spaceRoute(req('/@lpqa_sp/blog'), env);
+    let html = await r.text();
+    expect(r.status).toBe(200);
+    expect(html).toContain('<title>Blog by @lpqa_sp · LogicPacks</title>');
+    expect(html).toContain('https://logicpacks.io/@lpqa_sp/blog');
+    r = await spaceRoute(req('/@lpqa_sp/secret-thing'), env);
+    html = await r.text();
+    expect(r.status).toBe(404);
+    expect(html).toContain('<title>Pack · LogicPacks</title>');
+    expect(html).not.toContain('secret thing');
+    expect(r.headers.get('Cache-Control')).toBe('no-store');
+    expect(await spaceRoute(req('/@lpqa_sp/a/b'), env)).toBeNull();
+  });
+  it('SEO: the owner\'s title, description and picture; made-up picture otherwise; structured data; crawlers get the content', async () => {
+    const data = { ...SPACE, categories: [{ id: 'pay', title: 'Pay <x>', packs: ['s/p'] }], labels: { 's/p': ['usdt'] }, seo: { title: 'QA builds things', description: 'Payments & more', image: 'https://cdn.example.com/q.png' } };
+    stubApi({ '/v1/web/space/lpqa_sp': [200, data] });
+    let r = await spaceRoute(req('/@lpqa_sp'), env);
+    let html = await r.text();
+    expect(html).toContain('<title>QA builds things</title>');
+    expect(html).toContain('content=Payments & more');
+    expect(html).toContain('og:image" content="https://cdn.example.com/q.png"');
+    expect(html).toContain('"@type":"ProfilePage"');
+    expect(html).toContain('Pay &lt;x&gt;');                     // the category heading, escaped, in the crawler copy
+    expect(html).not.toContain('</script><script>alert');
+    expect(r.headers.get('X-Robots-Tag')).toBeNull();
+    stubApi({ '/v1/web/space/lpqa_sp': [200, { ...SPACE, seo: {} }] });
+    html = await (await spaceRoute(req('/@lpqa_sp'), env)).text();
+    expect(html).toContain('og:image" content="https://logicpacks.io/api/og/space/lpqa_sp"');
+    expect(html).toContain('<title>@lpqa_sp (QA <b>) · LogicPacks</title>');   // text content: HTMLRewriter escapes it
+    stubApi({ '/v1/web/space/lpqa_sp': [200, { ...SPACE, seo: { noindex: true } }] });
+    r = await spaceRoute(req('/@lpqa_sp'), env);
+    expect(r.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(await r.text()).not.toContain('ld+json');
+    stubApi({ '/v1/web/space/lpqa_sp': [200, { ...SPACE, apps: [], shelves: [] }] });   // nothing public: kept out of search
+    expect((await spaceRoute(req('/@lpqa_sp'), env)).headers.get('X-Robots-Tag')).toContain('noindex');
+    // an alias page canonicalises to the handle
+    stubApi({ '/v1/web/who/qa.example': [200, { handle: 'lpqa_sp', via: 'alias', alias: 'qa.example' }], '/v1/web/space/lpqa_sp': [200, SPACE] });
+    html = await (await spaceRoute(req('/@qa.example'), env)).text();
+    expect(html).toContain('rel="canonical" href="https://logicpacks.io/@lpqa_sp"');
+  });
+  it('the crawler copy and structured data never name a pack that is not in the public view', () => {
+    expect(snapshot(SPACE, 'hidden-one')).toBe('');
+    expect(structured(SPACE, 'hidden-one', 'x', 'y')).toBeNull();
+    const ld = structured(SPACE, 'blog', 'https://logicpacks.io/@lpqa_sp/blog', 'i');
+    expect([ld['@type'], ld.name, ld.author.alternateName]).toEqual(['SoftwareApplication', 'Blog', '@lpqa_sp']);
+    expect(snapshot(SPACE, null)).toContain('&lt;/script&gt;');
+  });
+  it('the made-up picture is a PNG, and a pack that is not public is not named in it', async () => {
+    stubApi({ '/v1/web/space/lpqa_sp': [200, SPACE] });
+    const r = await ogRoute(new Request('https://logicpacks.io/api/og/space/lpqa_sp/blog'), {});
+    expect(r.headers.get('Content-Type')).toBe('image/png');
+    const b = new Uint8Array(await r.arrayBuffer());
+    expect([...b.slice(1, 4)].map((c) => String.fromCharCode(c)).join('')).toBe('PNG');
+    expect((await ogRoute(new Request('https://logicpacks.io/api/og/space/../x'), {})).status).toBe(404);
+  });
+  it('the spaces sitemap lists what the registry says, escaped', async () => {
+    stubApi({ '/v1/web/sitemap': [200, { spaces: [{ handle: 'lpqa_sp', updated: 1765400000, packs: ['blog', 'p'] }] }] });
+    const xml = await (await sitemap({ env: {} })).text();
+    expect(xml).toContain('<loc>https://logicpacks.io/@lpqa_sp</loc><lastmod>');
+    expect(xml).toContain('<loc>https://logicpacks.io/@lpqa_sp/blog</loc>');
   });
   it('fromProfile keeps only what the page draws', () => {
     expect(fromProfile({ handle: 'x', since: 2, public_spaces: [{ id: 'a', title: 'A', packs: [{ name: 'p', summary: 's', secret: 1 }] }] }).shelves[0].packs[0]).toEqual({ name: 'p', version: undefined, category: undefined, summary: 's', verification: undefined });
