@@ -92,6 +92,38 @@
     "launch_kind": "own-instance",
     "launch_note": "Machines ?run= route live 2026-12-11 01:53 PKT (Machines owner). No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
   },
+  "chat-app": {
+    "name": "Chat app",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=chat-app",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 02:53 PKT (Machines owner). No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
+  "ecommerce-store": {
+    "name": "Online store",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=ecommerce-store",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 02:53 PKT (Machines owner). No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
+  "meme-maker": {
+    "name": "Meme maker",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=meme-maker",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 02:53 PKT (Machines owner). Sign-in only: guests see a sign-in button. No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
+  "video-gen": {
+    "name": "Video gen",
+    "status": "live",
+    "launch": "https://machines.techrealm.online/?run=video-gen",
+    "launch_target": "_blank",
+    "launch_kind": "own-instance",
+    "launch_note": "Machines ?run= route live 2026-12-11 02:53 PKT (Machines owner). Sign-in only: guests see a sign-in button. No shared demo frame (no url), so the landing carousel skips it; the space page reads launch."
+  },
   "_policy": {
     "preview": "Shared demo URLs are short previews for the landing only: frameable from logicpacks.io, *.logicpacks.io, *.pages.dev and 127.0.0.1:8931; opened as a page of their own they redirect to launch (or logicpacks.io).",
     "launch": "launch opens the sign-in-first page: a signed-out visitor signs up (email + terms), then the app boots on their own machine; no anonymous instance.",
