@@ -22,6 +22,15 @@
   const SLOTS = { balance: '/ai/v1/account/balance', tokens: '/ai/v1/account/tokens' };
   const HEALTH = 'https://demo-status.logicpacks.io/demos.json';
   const HANDLE = /^[a-z][a-z0-9_]{2,29}$/;
+  // What a person typed, tidied but never turned into a different name: case, a leading @ or address, spaces. Dots stay.
+  const typed = (v) => String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^(www\.)?logicpacks\.io\/(u\/|@)?/, '').replace(/^@+/, '').replace(/[^a-z0-9_.-]/g, '').slice(0, 60);
+  // Whose space a typed name is. The registry looks at aliases first (waleeds.world, with or without its dot), then handles.
+  // -> { handle, via: 'alias'|'handle', alias, web_signin: { password, passkey } }, or null when there is no such space.
+  async function who(name) {
+    const n = typed(name);
+    if (n.length < 3) return null;
+    try { return await get('/v1/web/who/' + encodeURIComponent(n)); } catch (e) { if (e.status === 404) return null; throw e; }
+  }
 
   const S = { me: null, handle: null, pub: null, own: null, catalog: { apps: [], logos: {}, images: {} }, launchUp: null, keys: {}, credits: null, q: '', all: false };
   const root = document.getElementById('space');
@@ -503,23 +512,29 @@
   function door(mode, preset) {
     document.getElementById('navR').replaceChildren();
     document.title = (mode === 'claim' ? 'Claim your space' : 'Open your space') + ' · LogicPacks';
-    const input = el('input', { name: 'handle', value: preset || '', placeholder: 'you', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false', maxlength: 30, 'aria-label': 'Your handle', size: 4 });
+    const input = el('input', { name: 'handle', value: preset || '', placeholder: 'you', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false', maxlength: 60, 'aria-label': 'Your handle', size: 4 });
     const pw = el('input', { class: 'field', type: 'password', name: 'password', placeholder: mode === 'claim' ? 'Password, 12 characters or more' : 'Password', autocomplete: mode === 'claim' ? 'new-password' : 'current-password', minlength: mode === 'claim' ? 12 : 1, required: true, 'aria-label': 'Password' });
     const hint = el('p', { class: 'hint' });
     const err = el('p', { class: 'err', role: 'alert' });
     const ts = el('div', { class: 'ts' });
     let free = false, checkT;
     const fit = () => { input.style.width = Math.max(3, input.value.length || 3) * 0.66 + 0.2 + 'em'; };
+    const signinLink = (h) => el('button', { class: 'quiet', type: 'button', style: 'margin-left:10px', text: 'Sign in', onclick: () => door('signin', h) });
+    // "x is @y's space": the name belongs to someone, so it is never offered for claiming.
+    const owned = (n, w) => { hint.className = 'hint no'; hint.replaceChildren(icon('g-private'), (w.via === 'alias' ? n + ' is @' + w.handle + "'s space." : '@' + w.handle + ' is taken.'), signinLink(w.handle)); };
     const check = () => {
+      const h = input.value = typed(input.value);   // dots are kept: waleeds.world must not turn into another name
       fit();
-      const h = input.value = input.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '');
       clearTimeout(checkT);
       free = false;
       if (mode !== 'claim') { hint.className = 'hint'; hint.replaceChildren(); return; }
       if (!h) { hint.className = 'hint'; hint.replaceChildren('Letters, digits and _. This is your address.'); return; }
-      if (!HANDLE.test(h)) { hint.className = 'hint'; hint.replaceChildren('3 to 30 characters, starting with a letter.'); return; }
       checkT = setTimeout(async () => {
         try {
+          const w = await who(h);
+          if (input.value !== h) return;
+          if (w) return owned(h, w);
+          if (!HANDLE.test(h)) { hint.className = 'hint'; hint.replaceChildren(/[.-]/.test(h) ? 'A handle has letters, digits and _ only. No dots.' : '3 to 30 characters, starting with a letter.'); return; }
           const r = await get('/v1/handles/check?handle=' + encodeURIComponent(h));
           if (input.value !== h) return;
           free = !!r.available;
@@ -529,13 +544,36 @@
       }, 260);
     };
     input.addEventListener('input', check);
+    // Sign-in: the typed name -> the account it means, and how that account can sign in. Says the next step, never "sign up",
+    // for a space that exists. Returns the handle to sign in as, or null after writing the reason.
+    const account = async (need) => {
+      const n = typed(input.value);
+      if (n.length < 3) { err.textContent = 'Type your handle first.'; input.focus(); return null; }
+      let w;
+      try { w = await who(n); } catch { err.textContent = 'Could not reach LogicPacks. Try again.'; return null; }
+      if (!w) { err.textContent = 'No space at ' + (HANDLE.test(n) ? '@' : '') + n + '. Check the spelling.'; input.focus(); return null; }
+      if (w.handle !== n) { hint.className = 'hint ok'; hint.replaceChildren(icon('g-public'), n + ' is @' + w.handle); }
+      const s = w.web_signin || {};
+      if (!s.password && !s.passkey) { err.textContent = 'This space has no web sign-in yet. Run: logicpacks space web'; return null; }
+      if (need === 'password' && !s.password) { err.textContent = 'This space signs in with a passkey. Tap "Use a passkey".'; return null; }
+      if (need === 'passkey' && !s.passkey) { err.textContent = 'This space has no passkey yet. Use the password.'; return null; }
+      return w.handle;
+    };
     const submit = async (e) => {
       e.preventDefault();
       err.textContent = '';
-      const h = input.value;
-      if (!HANDLE.test(h)) { err.textContent = 'Type a handle: 3 to 30 characters, starting with a letter.'; input.focus(); return; }
       const btn = e.submitter;
       if (btn) btn.disabled = true;
+      let h = typed(input.value);
+      if (mode === 'claim') {
+        let w = null;
+        try { w = await who(h); } catch { /* the claim itself will say */ }
+        if (w) { owned(h, w); if (btn) btn.disabled = false; return; }
+        if (!HANDLE.test(h)) { err.textContent = 'Type a handle: 3 to 30 characters, letters, digits and _, starting with a letter.'; input.focus(); if (btn) btn.disabled = false; return; }
+      } else {
+        h = await account('password');
+        if (!h) { if (btn) btn.disabled = false; return; }
+      }
       try {
         const r = mode === 'claim'
           ? await post('/v1/web/signup', { handle: h, method: 'password', password: pw.value, turnstile: tsToken })
@@ -550,8 +588,8 @@
     };
     const passkey = async () => {
       err.textContent = '';
-      const h = input.value;
-      if (!HANDLE.test(h)) { err.textContent = 'Type your handle first.'; input.focus(); return; }
+      const h = await account('passkey');
+      if (!h) return;
       try {
         const o = await post('/v1/web/login', { handle: h, method: 'passkey' });
         const a = await navigator.credentials.get({ publicKey: { rpId: o.options.rp_id, challenge: unb64u(o.options.challenge), userVerification: 'required',
@@ -651,17 +689,23 @@
     const path = decodeURIComponent(location.pathname).replace(/\/+$/, '');
     const qs = new URLSearchParams(location.search);
     let m, handle = null, ownerDoor = false, alias = null;
-    if ((m = path.match(/^\/@([a-z][a-z0-9_]{2,29})$/))) handle = m[1];
-    else if ((m = path.match(/^\/u\/([a-z][a-z0-9_]{2,29})$/))) { handle = m[1]; ownerDoor = true; }
-    else if ((m = path.match(/^\/u\/([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[1]; ownerDoor = true; }
-    if (alias) {
-      if (embedded && embedded.alias === alias && embedded.handle) handle = embedded.handle;
-      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch (e) { if (e.status !== 404) return failed(); handle = null; } }
-      if (!handle) return nobody(alias, false);
+    const lower = path.toLowerCase();
+    if ((m = lower.match(/^\/@([a-z][a-z0-9_]{2,29})$/))) handle = m[1];
+    else if ((m = lower.match(/^\/u\/([a-z][a-z0-9_]{2,29})$/))) { handle = m[1]; ownerDoor = true; }
+    else if ((m = lower.match(/^\/(u\/|@)([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[2]; ownerDoor = m[1] !== '@'; }
+    // The name in the address goes through the same lookup as a typed one: an alias, with or without its dot, is its owner's space.
+    const known = embedded && embedded.handle && embedded.data && (alias ? embedded.alias === alias : embedded.handle === handle);
+    if (known) handle = embedded.handle;
+    else if (alias || handle) {
+      let w;
+      try { w = await who(alias || handle); } catch { return failed(); }
+      if (w && w.handle !== handle) { history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + w.handle); }
+      if (!w && alias) return nobody(alias, false);
+      if (w) handle = w.handle;
     }
     if (!handle) {
       if (S.me && !qs.get('claim')) { location.replace('/u/' + S.me.handle); return; }
-      return door(qs.get('claim') || !qs.get('signin') ? 'claim' : 'signin', (qs.get('claim') || '').toLowerCase().replace(/[^a-z0-9_]/g, ''));
+      return door(qs.get('claim') || !qs.get('signin') ? 'claim' : 'signin', typed(qs.get('claim')));
     }
     S.handle = handle;
     if (ownerDoor && (!S.me || S.me.handle !== handle)) {

@@ -5,9 +5,10 @@
 // The shell is the static /space/ page; public/_redirects sends the same paths to it when Functions are not running, and
 // the page then reads the same public data itself. Markdown and JSON twins (/@h.md, /@h.json) stay in _identity.js.
 const HANDLE = /^\/(@|u\/)([a-z][a-z0-9_]{2,29})\/?$/;
-const ALIAS = /^\/u\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/;
+const ALIAS = /^\/(@|u\/)([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/;
 const DOOR = /^\/u\/?$/;
-// Aliases live in the registry (/v1/web/alias/<alias>); these are the ones we answer even when it does not.
+// Names are resolved by the registry (/v1/web/who/<name>): aliases first, with or without the dot (waleeds.world, waleedsworld),
+// then handles. A name that is someone's alias always leads to that space and is never shown as free to claim.
 const SITE = 'https://logicpacks.io';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -59,12 +60,14 @@ export async function spaceRoute(request, env) {
   if (DOOR.test(path)) return shell(env, url, { title: 'Your space · LogicPacks', description: 'Claim your handle and put your apps in your own space.', canonical: `${SITE}/u`, cache: 'public, max-age=120' });
 
   let handle = null, door = false, alias = null;
+  path = path.toLowerCase();
   let m = path.match(HANDLE);
   if (m) { handle = m[2]; door = m[1] !== '@'; }
   else if ((m = path.match(ALIAS))) {
-    alias = m[1];
-    door = true;
-    const r = await api(env, `/v1/web/alias/${encodeURIComponent(alias)}`);
+    alias = m[2];
+    door = m[1] !== '@';
+    if (!door && /\.(json|md)$/.test(alias)) return null;   // /@handle.json and /@handle.md are the data twins (_identity.js)
+    const r = await api(env, `/v1/web/who/${encodeURIComponent(alias)}`);
     handle = (r.status === 200 && r.data && r.data.handle) || null;
     // Only a clear "no such alias" is a 404. A registry that did not answer is not: the page asks again itself and offers a retry.
     if (!handle && r.status !== 404) return shell(env, url, { status: 200, title: 'Space · LogicPacks', description: 'A space on LogicPacks.', noindex: true, cache: 'no-store' });
@@ -79,6 +82,10 @@ export async function spaceRoute(request, env) {
     if (r.status === 200 && r.data) data = fromProfile(r.data);
   }
   if (r.status === 301 && r.data && r.data.moved_to) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${r.data.moved_to}`, 301);
+  if (!data && r.status === 404) {   // not a handle: it may be someone's alias written without its dot
+    const w = await api(env, `/v1/web/who/${handle}`);
+    if (w.status === 200 && w.data && w.data.handle && w.data.handle !== handle) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${w.data.handle}`, 302);
+  }
   if (!data && r.status === 404) return shell(env, url, { status: 404, title: 'No one here · LogicPacks', description: 'There is no LogicPacks space at this address.', noindex: true, embed: { handle, status: 404 } });
   if (!data) return shell(env, url, { status: 200, title: `@${handle} · LogicPacks`, description: 'A space on LogicPacks.', noindex: true, cache: 'no-store' });   // the registry did not answer: the page asks it itself and offers a retry
   const nA = (data.apps || []).length;

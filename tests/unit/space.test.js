@@ -55,12 +55,25 @@ describe('the space page', () => {
     expect(html).toContain('"apps":[]');
     expect(html).toContain('"name":"p1"');
   });
-  it('dotted alias comes from the registry only; unknown is a 404', async () => {
-    stubApi({ '/v1/web/alias/waleeds.world': [200, { alias: 'waleeds.world', handle: 'waleed' }], '/v1/users/waleed/profile': [200, { handle: 'waleed', since: 1, public_spaces: [] }] });
-    const r = await spaceRoute(req('/u/waleeds.world'), env);
-    expect(r.status).toBe(200);
-    expect(await r.text()).toContain('"alias":"waleeds.world"');
+  it('an alias, with or without its dot or an @, is its owner\'s space; unknown is a 404', async () => {
+    const WHO = { handle: 'waleed', via: 'alias', alias: 'waleeds.world', web_signin: { password: false, passkey: false } };
+    const calls = stubApi({ '/v1/web/who/waleeds.world': [200, WHO], '/v1/web/who/waleedsworld': [200, WHO], '/v1/users/waleed/profile': [200, { handle: 'waleed', since: 1, public_spaces: [] }] });
+    for (const path of ['/u/waleeds.world', '/@waleeds.world', '/u/Waleeds.World']) {
+      const r = await spaceRoute(req(path), env);
+      expect(r.status).toBe(200);
+      const html = await r.text();
+      expect(html).toContain('"alias":"waleeds.world"');
+      expect(html).toContain('"handle":"waleed"');
+    }
+    // the dotless form is not a new, unclaimed handle: it goes to the owner's space (door for /u, public page for /@)
+    let r = await spaceRoute(req('/@waleedsworld'), env);
+    expect([r.status, r.headers.get('Location')]).toEqual([302, 'https://logicpacks.io/@waleed']);
+    r = await spaceRoute(req('/u/waleedsworld'), env);
+    expect([r.status, r.headers.get('Location')]).toEqual([302, 'https://logicpacks.io/u/waleed']);
     expect((await spaceRoute(req('/u/nobody.example'), env)).status).toBe(404);
+    expect(await spaceRoute(req('/@waleed.json'), env)).toBeNull();
+    expect(await spaceRoute(req('/@waleed.md'), env)).toBeNull();
+    expect(calls.some((c) => /waleedsworld$/.test(c.url) && c.url.includes('/v1/web/space/'))).toBe(true);
   });
   it('unknown handle 404, renamed 301, markdown and other paths left alone', async () => {
     stubApi({ '/v1/web/space/oldname': [301, { moved_to: 'newname' }] });
@@ -73,7 +86,7 @@ describe('the space page', () => {
     expect(await spaceRoute(req('/u/a/b'), env)).toBeNull();
   });
   it('a registry that does not answer is never "No one here": the shell is served and the page retries', async () => {
-    stubApi({ '/v1/web/alias/waleeds.world': [502, {}], '/v1/web/space/lpqa_sp': [503, {}], '/v1/users/lpqa_sp/profile': [503, {}] });
+    stubApi({ '/v1/web/who/waleeds.world': [502, {}], '/v1/web/space/lpqa_sp': [503, {}], '/v1/users/lpqa_sp/profile': [503, {}] });
     for (const path of ['/u/waleeds.world', '/@lpqa_sp', '/u/lpqa_sp']) {
       const r = await spaceRoute(req(path), env);
       expect(r.status).toBe(200);
