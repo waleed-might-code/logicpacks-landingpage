@@ -384,3 +384,6 @@ textarea.in { height: auto; padding-top: 10px; resize: vertical; }
 .packp .line.alt { margin: 4px 0 2px; color: #fff; }
 .tc-alt { margin: 2px 0 0; font: 700 15px/1.25 var(--f); letter-spacing: -.02em; color: #fff; }
 .tc-alt .lead { color: #8aa0cc; }
+/* Run for an app that opens only after sign-in */
+.run-w { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.needs-in { font: 500 12px/1 var(--mono, ui-monospace, monospace); letter-spacing: .02em; color: #8aa0cc; white-space: nowrap; }

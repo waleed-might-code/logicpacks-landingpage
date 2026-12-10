@@ -259,6 +259,16 @@
     for (const k of keys) { const x = L[k]; if (x && typeof x.launch === 'string' && /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9-]+$/.test(x.launch)) return x.launch; }
     return null;
   }
+  // which Machines routes open only after sign-in: the Machines' own list (CORS-readable); unknown = say nothing
+  const runKey = (u) => { const m = /^https:\/\/machines\.techrealm\.online\/\?run=([a-z0-9][a-z0-9:._\/-]*)$/.exec(u || ''); return m ? m[1] : null; };
+  const needsSignin = (u) => { const k = runKey(u), K = S.runKeys; return !!(k && K && K[k] && K[k].signin === true); };
+  async function loadRunKeys() {
+    try {
+      const c = new AbortController(); setTimeout(() => c.abort(), 5000);
+      const j = await (await fetch('https://machines.techrealm.online/api/run-keys', { cache: 'no-store', signal: c.signal })).json();
+      if (j && j.keys && typeof j.keys === 'object') { S.runKeys = j.keys; if (S.pub && (S.pub.apps || []).some((a) => needsSignin(a.launch_url))) render(); }
+    } catch { /* unknown: no note */ }
+  }
   async function loadLive() {
     try { const r = await fetch('/apps.live.json', { cache: 'no-store' }); if (r.ok) { S.live = await r.json(); if (S.pub && (S.pub.apps || []).some(a => !a.runs_today && liveLaunch(a))) render(); } } catch { /* the registry's answer stands */ }
   }
@@ -272,6 +282,7 @@
     if (S.launchUp === false) return el('span', { class: 'go wait' }, el('span', { text: 'Back in a bit' }));
     const go = el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run': a.pack }, icon('mark'), el('span', { text: 'Run' }));
     if (a.reviewed === false && !isOwner()) go.addEventListener('click', (e) => { e.preventDefault(); warnRun(a); });
+    if (needsSignin(a.launch_url)) return el('span', { class: 'run-w' }, go, el('span', { class: 'needs-in', text: 'needs sign-in', title: 'This app opens after you sign in to LogicPacks Machines.' }));
     return go;
   }
 
@@ -1172,6 +1183,7 @@
     loadSlots();
     loadHealth();
     loadLive();
+    loadRunKeys();
   }
 
   // An account that came in by the CLI link (or with a password) has no passkey yet: one tap adds it, and the next
