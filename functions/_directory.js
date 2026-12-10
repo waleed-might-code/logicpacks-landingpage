@@ -2,6 +2,7 @@
 //   GET /spaces                  the page: static shell (public/spaces-dir/) + the directory embedded + a plain copy for crawlers
 //   GET /api/spaces/directory    the same data as JSON (registry GET /v1/web/directory + which creators have a picture)
 //   GET /spaces/start            the start page (static)
+//   GET /spaces/review           the listing review queue (static page; the registry answers only reviewers)
 // Public data only: the registry lists packs on reviewed (public-approved) shelves, never private or unreviewed ones.
 import { has } from './_avatar.js';
 
@@ -38,9 +39,9 @@ export async function dirRoute(request, env) {
     if (!d) return new Response(JSON.stringify({ error: 'The directory is not answering. Try again in a minute.' }), { status: 502, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     return new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=120', 'Access-Control-Allow-Origin': '*' } });
   }
-  if (path === '/spaces/start') {
-    if (accept.includes('text/markdown') && !accept.startsWith('text/html')) return null;
-    const res = await env.ASSETS.fetch(new URL('/spaces-dir/start', url));
+  if (path === '/spaces/start' || path === '/spaces/review') {
+    if (path === '/spaces/start' && accept.includes('text/markdown') && !accept.startsWith('text/html')) return null;
+    const res = await env.ASSETS.fetch(new URL(path === '/spaces/start' ? '/spaces-dir/start' : '/spaces-dir/review', url));
     if (!res.ok) return null;
     return new Response(res.body, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } });
   }

@@ -240,7 +240,39 @@
     if (inst && inst.state === 'running' && inst.url) return el('a', { class: 'go', href: inst.url, target: '_blank', rel: 'noopener' }, icon('mark'), el('span', { text: 'Open' }));
     if (!a.runs_today) return el('span', { class: 'go wait', title: 'This app runs from its own code. The launcher opens these soon.' }, el('span', { text: 'Run, soon' }));
     if (S.launchUp === false) return el('span', { class: 'go wait' }, el('span', { text: 'Back in a bit' }));
-    return el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run': a.pack }, icon('mark'), el('span', { text: 'Run' }));
+    const go = el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run': a.pack }, icon('mark'), el('span', { text: 'Run' }));
+    if (a.reviewed === false && !isOwner()) go.addEventListener('click', (e) => { e.preventDefault(); warnRun(a); });
+    return go;
+  }
+
+  // ---------------------------------------------------------------- not reviewed by LogicPacks: said once per visit to a space, and before each run
+  const NOT_REVIEWED = () => "You're viewing packs by @" + S.handle + '. They are not reviewed by LogicPacks and LogicPacks is not affiliated with them.';
+  function warnRun(a) {
+    const close = openSheet(el('div', { class: 'card warn-run', role: 'dialog', 'aria-label': 'Before you run it' },
+      el('h3', { text: 'Before you run ' + (a.title || a.pack) }), el('p', { text: NOT_REVIEWED() }),
+      el('div', { class: 'row' },
+        el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run-ok': a.pack, onclick: () => setTimeout(() => close(), 0) }, icon('mark'), el('span', { text: 'Run it anyway' })),
+        el('button', { class: 'quiet', type: 'button', onclick: () => close(), text: 'Not now' }))));
+  }
+  function unreviewedBar() {
+    const d = S.pub;
+    if (!d || d.reviewed !== false || isOwner()) return null;
+    const key = 'lp-unrev:' + S.handle;
+    try { if (localStorage.getItem(key)) return null; } catch { /* private mode: show it */ }
+    const bar = el('aside', { class: 'unrev', role: 'note' }, el('p', { text: NOT_REVIEWED() }),
+      el('button', { class: 'quiet', type: 'button', 'aria-label': 'Dismiss', onclick: () => { try { localStorage.setItem(key, '1'); } catch { /* ignore */ } bar.remove(); }, text: 'Got it' }));
+    return bar;
+  }
+  // the owner: what is waiting for review, and why something was not listed
+  function listingBar() {
+    if (!isOwner() || !S.own.listing) return null;
+    const rows = Object.entries(S.own.listing).filter(([, v]) => v.state !== 'approved');
+    if (!rows.length) return null;
+    return el('section', { class: 'listing' }, el('h2', { text: 'Listing in Spaces' }),
+      el('p', { class: 'sub', text: 'Your pages and links work now. A pack shows in logicpacks.io/spaces and search after LogicPacks reviews it.' }),
+      el('ul', {}, ...rows.map(([k, v]) => el('li', { 'data-state': v.state },
+        el('strong', { text: k.split('/').pop() + ' ' + v.version }),
+        el('span', { text: v.state === 'rejected' ? 'Not listed: ' + (v.reason || 'no reason given') : v.listed_version ? 'In review. ' + v.listed_version + ' stays listed meanwhile.' : 'In review.' })))));
   }
 
   function stateOf(a) {
@@ -622,7 +654,7 @@
     const m = model();
     const d = S.own || S.pub;
     document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
-    root.replaceChildren(...[...(S.focus ? [packPage(m)] : [hero(m), invitesBar(), labelBar(), pinnedSection(m), ...catSections(m), appsSection(m), packsSection(m), nothingFound()]),
+    root.replaceChildren(...[...(S.focus ? [unreviewedBar(), packPage(m)] : [unreviewedBar(), hero(m), invitesBar(), listingBar(), labelBar(), pinnedSection(m), ...catSections(m), appsSection(m), packsSection(m), nothingFound()]),
       el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
         S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
     root.dataset.view = S.focus ? 'pack' : isOwner() ? 'owner' : 'public';
