@@ -1523,7 +1523,7 @@ function frame(now) {
       if (wi) { const on = u >= a0; if (on !== rd.el.classList.contains('flash')) rd.el.classList.toggle('flash', on); }
       if (op <= 0 && rd.o < .01) { rd.update(0, 0, 1, 0, dt); return; }
       if (!rd.W) rd.measure();
-      const y = wi ? H * (M ? .875 : .885) : H * (M ? .8 : .79);
+      const y = wi ? H * (M ? .85 : .86) : H * (M ? .775 : .765);   // room underneath for the plain sentence
       rd.update(W / 2 - rd.W / 2, y, 1, op, dt);
     });
     // render A
