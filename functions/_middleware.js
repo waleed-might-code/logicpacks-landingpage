@@ -99,6 +99,7 @@ async function withLiveCount(res) {
 import { converterRoute } from './_converter.js';
 import { identityRoute } from './_identity.js';
 import { spaceRoute } from './_space.js';
+import { accessRoute } from './_access.js';
 import { dirRoute } from './_directory.js';
 import { leaderboardRoute } from './_leaderboard.js';
 import { BOARD_PUBLIC } from '../src/leaderboard.js';
@@ -132,6 +133,8 @@ export async function onRequest(ctx) {
 async function route({ request, next, env }) {
   const inst = await installerRoute(request, env);
   if (inst) return inst;
+  const ac = await accessRoute(request, env); // /a/<supportID>: access-list share card (+ .png preview)
+  if (ac) return ac;
   const sp = await spaceRoute(request, env); // /@handle, /u/<handle>, /u/<alias>, /u: the space page (public data only; see _space.js)
   if (sp) return sp;
   const dr = await dirRoute(request, env); // /spaces (the creators directory), /spaces/start, /api/spaces/directory
