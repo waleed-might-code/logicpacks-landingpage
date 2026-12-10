@@ -42,7 +42,7 @@
   <div class="crs-h"><h2>Five steps</h2><span class="addr">logicpacks 1.0.24</span></div>
   <ol class="steps">
     <li><h3>Install the command</h3><pre data-copy>pipx install logicpacks</pre><p>Or <code>curl -fsSL https://logicpacks.io/lp.sh | sh</code>. The command is <code>logicpacks</code>; on a Mac <code>lp</code> is the printer.</p></li>
-    <li><h3>Claim your handle</h3><pre data-copy>logicpacks login --handle you</pre><p>Your page is logicpacks.io/@you. This machine's key signs you in; there is no password.</p></li>
+    <li><h3>Claim your handle</h3><pre data-copy>logicpacks login --handle you</pre><p>Your page is logicpacks.io/@you. You need a LogicPacks account with access (Google sign-in or an invite); this machine's key then signs you in, with no password. Space pages are opening in stages.</p></li>
     <li><h3>Push a pack, private</h3><pre data-copy>logicpacks push ./my-pack</pre><p>Only you can see it. <code>logicpacks pack new my-pack</code> makes a skeleton; <code>logicpacks pack lint</code> and <code>logicpacks scan</code> check it and look for secrets before anything leaves your machine.</p></li>
     <li><h3>Share it by link</h3><pre data-copy>logicpacks link create my-space/my-pack</pre><p>Anyone with the link can open it. It is not listed anywhere.</p></li>
     <li><h3>Ask for a listing</h3><pre data-copy>logicpacks push ./my-pack --public</pre><p>LogicPacks reviews it before it shows in <a href="/spaces">Spaces</a> and search. If it is not approved you see why. A new version of a listed pack is reviewed again.</p></li>
@@ -66,13 +66,13 @@ Rules for you:
 - Use the command `logicpacks`, never `lp` (on a Mac `lp` is the printer).
 
 1. Run `logicpacks --version`. If it is missing, install it: `pipx install logicpacks` (or `curl -fsSL https://logicpacks.io/lp.sh | sh`). It must be 1.0.24 or newer: `logicpacks self-update` (or `pipx upgrade logicpacks`).
-2. Ask me which handle I want, then run `logicpacks login --handle &lt;handle&gt;`. This registers this machine&#x27;s key. There is no password to type.
+2. Ask me which handle I want, then run `logicpacks login --handle &lt;handle&gt;`. This registers this machine&#x27;s key. There is no password to type. A space page needs a LogicPacks account with access (Google sign-in or an invite): if the command or the page says so, stop and tell me; I sign in myself in the browser.
 3. Read https://logicpacks.io/setup.md and https://logicpacks.io/pack-format.md before you make any pack.
 4. Look through &lt;FOLDER&gt; and list the projects that another person&#x27;s agent could reuse. Show me the list and wait for my answer.
 5. For each project I pick: make a pack folder (`logicpacks pack new &lt;name&gt;` makes the skeleton), fill in pack.yaml (name, version, summary, category, checks) and the spec, then run `logicpacks pack lint &lt;folder&gt;` until it passes and `logicpacks scan &lt;folder&gt;`. If scan finds a secret, stop and tell me where; do not push that pack.
 6. Push each pack private: `logicpacks push &lt;folder&gt;`. Only I can see it. Show me what you pushed, one line each.
 7. Ask me which packs to share with someone. For those, make a link: `logicpacks link create &lt;space&gt;/&lt;pack&gt;` and give me the link. Anyone with it can open the pack; it is not listed anywhere.
-8. Ask me which packs to list publicly. For exactly those, run `logicpacks push &lt;folder&gt; --public`. Tell me they are reviewed by LogicPacks before they appear in https://logicpacks.io/spaces, and that a rejection comes with a reason.
+8. Ask me which packs to list publicly. For exactly those, run `logicpacks push &lt;folder&gt; --public` (a whole space: `logicpacks space visibility &lt;space&gt; request-public`). Tell me: their links work right away, with a note that LogicPacks has not reviewed them; LogicPacks reviews each pack version before it appears in https://logicpacks.io/spaces; a rejection comes with a reason, shown on my page; a new version is reviewed again while the approved one stays listed.
 9. Only if `logicpacks --version` says 1.0.25 or newer: pin my favourites (`logicpacks space pin &lt;pack&gt;`, 12 at most), make categories (`logicpacks space category add &quot;&lt;title&gt;&quot;`), put packs in them (`logicpacks space assign &lt;pack&gt; &quot;&lt;title&gt;&quot;`), add labels (`logicpacks space label add &lt;pack&gt; &lt;word&gt; ...`) and set the search text (`logicpacks space seo --title &quot;...&quot; --description &quot;...&quot;`). You can also write `category: &lt;category-id&gt;` and `labels: [..]` in pack.yaml; they are applied when you push. On 1.0.24 skip this step.
 10. Finish with my page address https://logicpacks.io/@&lt;handle&gt;, which packs are private, which have a link, and which are waiting for review.</pre>
 </section>
