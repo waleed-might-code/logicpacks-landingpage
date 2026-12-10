@@ -888,3 +888,12 @@ body.push-in .nav { opacity: 0; pointer-events: none; transition: opacity .25s; 
 
 /* search rows for the tools built in to every machine */
 #findList li.tool .t.tg { display: grid; place-items: center; background: #07120d; color: #86efac; font: 600 13px/1 var(--mono); letter-spacing: -.02em; }
+
+/* machines restarting: a calm notice, not the out-of-compute one */
+html.cap-off .bar { background: #dbeafe; color: #0b2a66; font-weight: 600; } html.cap-off .bar button { display: none; } html.cap-off .bar a { pointer-events: none; }
+html.bar-note.cap-off .bar { background: #14532d; color: #eafff2; } html.bar-note.cap-off .bar button { display: grid; }
+
+/* a portrait clip: a portrait card at rest, the whole phone screen when pushed in */
+.wall[data-shape="p"] .proof video { aspect-ratio: 9 / 16; object-fit: cover; }
+.wall[data-shape="p"]:not(.push) .proof { max-width: min(320px, 70vw); }
+.wall.push[data-shape="p"] .proof-slot { aspect-ratio: 9 / 16; width: auto; height: min(31vh, 300px); max-width: none; margin-top: 16px; }

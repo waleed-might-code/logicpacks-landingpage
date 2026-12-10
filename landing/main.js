@@ -144,24 +144,43 @@
 
   // the demo clip: nothing of it is requested until the section is near; it plays muted while in view and rests on its poster otherwise.
   // The section is pinned for a short stretch and the scroll pushes into the clip: it grows from its card to the whole screen, the page goes on from there.
-  (() => { const v = $('#proofV'); if (!v || !('IntersectionObserver' in window)) return; let armed = false;
-    const arm = () => { if (armed) return; armed = true; v.poster = v.dataset.poster; for (const [k, t] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = v.dataset[k]; s.type = t; v.appendChild(s); } if (RM) v.controls = true; };
+  (() => { const v = $('#proofV'); if (!v || !('IntersectionObserver' in window)) return; let armed = false, wantPlay = false;
+    // two clips are being compared: each visitor is given one, once (70% n8n, 30% WordPress; ?clip=n8n|wp forces one). A clip is only ever requested when
+    // assets/demo/clips.json says its files exist, so until the n8n clip lands everybody sees WordPress and nothing 404s.
+    // Phones get the portrait recording of the same clip when it exists (it fills the screen); otherwise the landscape one, letterboxed.
+    const FILES = { wp: 'demo', 'wp-p': 'demo-p', n8n: 'demo-n8n', 'n8n-p': 'demo-n8n-p' }, secEl = $('#start'), mqP = matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)'); let given = '';
+    try { given = localStorage.getItem('lp-clip') || ''; } catch (er) {}
+    if (given !== 'n8n' && given !== 'wp') { given = Math.random() < .7 ? 'n8n' : 'wp'; try { localStorage.setItem('lp-clip', given); } catch (er) {} }
+    const forced = new URLSearchParams(location.search).get('clip'), want = forced === 'n8n' || forced === 'wp' ? forced : given; let clip = '', shape = 'l', cur = '', have = null, haveP = null, reached = false, remeasure = () => {};
+    const ev = window.LPev = window.LPev || ((name, data) => { const d = Object.assign({ name, clip: clip || 'wp', shape, given, t: Math.round(performance.now()) }, data || {}); (window.LPevents = window.LPevents || []).push(d); try { dispatchEvent(new CustomEvent('lp-ev', { detail: d })); } catch (er) {} });   // counted here, sent nowhere: see the note on measuring
+    const manifest = () => haveP || (haveP = Promise.race([fetch('assets/demo/clips.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => (j && j.sets) || null).catch(() => null), new Promise(r => setTimeout(() => r(null), 2500))]).then(s => { have = s; }));
+    const pickSet = () => { const ex = k => k === 'wp' || !!(have && have[k] && have[k].exists === true); return (mqP.matches ? [want + '-p', want, 'wp-p', 'wp'] : [want, 'wp']).find(ex); };
+    const setClip = key => { if (key === cur) return; const swap = !!cur; cur = key; clip = key.replace('-p', ''); shape = key.endsWith('-p') ? 'p' : 'l'; if (secEl) { secEl.dataset.clip = clip; secEl.dataset.shape = shape; }
+      const base = 'assets/demo/' + FILES[key]; v.poster = base + '.jpg'; v.querySelectorAll('source').forEach(s => s.remove());
+      for (const [k, t] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = base + '.' + k; s.type = t; v.appendChild(s); } if (RM) v.controls = true; if (swap) v.load();
+      remeasure(); if (!reached) { reached = true; ev('clip_reached'); } if (wantPlay && !RM) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } };
+    const sync = () => (want !== 'n8n' && !mqP.matches ? Promise.resolve() : manifest()).then(() => setClip(pickSet()));   // the manifest is only asked for when a set other than plain WordPress could be used
+    const arm = () => { if (armed) return; armed = true; sync(); };
+    const onMq = () => { if (armed) sync(); }; mqP.addEventListener ? mqP.addEventListener('change', onMq) : mqP.addListener(onMq);
     new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { arm(); io.disconnect(); } }), { rootMargin: '700px 0px' }).observe(v);
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) arm(); if (!armed || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .2 }).observe(v);
+    new IntersectionObserver(es => es.forEach(e => { wantPlay = e.isIntersecting; if (e.isIntersecting) arm(); if (!clip || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .2 }).observe(v);
     const sec = $('#start'), st = $('#wallSt'), slot = $('#proofSlot'), fig = $('#proof'), copy = sec && sec.querySelector('.wall-in'), bg = sec && sec.querySelector('.proof-bg');
     if (RM || !sec || !st || !slot || !fig || !copy || !(window.CSS && CSS.supports('position', 'sticky'))) return;   // reduced motion: the plain card, no pin
-    sec.classList.add('push'); let S = null, on = false, lastE = -1;
+    sec.classList.add('push'); let S = null, on = false, lastE = -1, wasFull = false;
+    addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.go, .gt-b, #apppOpen, #apppMachine, #findList li.tool'); if (a && window.LPev) window.LPev('start_click', { after_full: wasFull, where: a.id || a.className || 'link' }); }, true);
     const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = t => t * t * (3 - 2 * t);
     const measure = () => { copy.style.transform = ''; fig.style.transform = ''; const a = st.getBoundingClientRect(), r = slot.getBoundingClientRect(); S = { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height, W: a.width, H: a.height }; fig.style.width = S.w + 'px'; lastE = -1; };
     const paint = () => { if (!S) return; const r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 40 ? cl(-r.top / span, 0, 1) : 0, e = sm(cl(p / .62, 0, 1));   // grown by 62% of the pin, the rest holds it full
       const pinned = r.top <= 0 && r.bottom >= innerHeight; document.body.classList.toggle('push-in', pinned && e > .04);   // the header keeps out of the picture
+      if (e >= .98 && !wasFull) { wasFull = true; window.LPev && window.LPev('clip_full'); }
       if (Math.abs(e - lastE) < .0005) return; lastE = e;
-      const k = Math.min(S.W / S.w, S.H / S.h), s = 1 + (k - 1) * e, x = S.x + ((S.W - S.w * k) / 2 - S.x) * e, y = S.y + ((S.H - S.h * k) / 2 - S.y) * e;
+      const k = shape === 'p' ? Math.max(S.W / S.w, S.H / S.h) : Math.min(S.W / S.w, S.H / S.h), s = 1 + (k - 1) * e, x = S.x + ((S.W - S.w * k) / 2 - S.x) * e, y = S.y + ((S.H - S.h * k) / 2 - S.y) * e;
       fig.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`; v.style.borderRadius = (18 * (1 - e) / s).toFixed(2) + 'px';
       copy.style.transform = e > 0 ? `scale(${(1 + e * .55).toFixed(4)})` : ''; copy.style.opacity = cl(1 - e * 2.4, 0, 1).toFixed(3); copy.style.pointerEvents = e > .3 ? 'none' : '';
       if (bg) bg.style.opacity = sm(cl(e * 1.5, 0, 1)).toFixed(3); };
     const tick = () => { if (!on) return; paint(); requestAnimationFrame(tick); };
     new IntersectionObserver(es => es.forEach(e => { const vis = e.isIntersecting; if (vis && !on) { on = true; requestAnimationFrame(tick); } else if (!vis) { on = false; document.body.classList.remove('push-in'); } }), { rootMargin: '10% 0px' }).observe(sec);
+    remeasure = () => { measure(); paint(); };
     measure(); paint(); addEventListener('resize', () => { measure(); paint(); }); addEventListener('load', () => { measure(); paint(); }); document.fonts && document.fonts.ready.then(() => { measure(); paint(); });
   })();
   // announcement bar: the grant in one line; when the public status says compute is full it becomes the out-of-compute notice and every Start / Open leads to it
@@ -178,9 +197,10 @@
     if (qs.get('session') === 'ended') { const old = $('#barT').innerHTML, a = $('#barA'), href = a.getAttribute('href'); root.classList.add('bar-note'); root.classList.remove('no-bar'); $('#barT').textContent = 'Your session ended. Your files are kept. Start again when you like.'; a.removeAttribute('href'); bar.setAttribute('role', 'status'); navTop();
       qs.delete('session'); try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (er) {}
       $('#barX').addEventListener('click', e => { if (!root.classList.contains('bar-note')) return; e.stopImmediatePropagation(); e.preventDefault(); root.classList.remove('bar-note'); let gone = false; try { gone = localStorage.getItem('lp-bar-x') === '1'; } catch (er) {}   // closing the note brings back whatever the bar was before
-        if (root.classList.contains('cap-full')) { $('#barT').textContent = "We're out of compute right now. Check back soon."; navTop(); return; } $('#barT').innerHTML = old; a.setAttribute('href', href); amt(); root.classList.toggle('no-bar', gone); navTop(); }, true); }
+        if (root.classList.contains('cap-full')) { $('#barT').textContent = "We're out of compute right now. Check back soon."; navTop(); return; } if (root.classList.contains('cap-off')) { $('#barT').textContent = 'Machines are restarting. Back in a minute.'; navTop(); return; } $('#barT').innerHTML = old; a.setAttribute('href', href); amt(); root.classList.toggle('no-bar', gone); navTop(); }, true); }
     // capacity: capacity.free.state is 'ok' | 'full' in the public demo status. ?cap=full tests it.
-    const q = qs.get('cap'); if (q === 'full') return full(); if (q) return;
-    fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && c.state === 'full') full(); }).catch(() => {});
+    const off = () => { if (root.classList.contains('cap-full') || root.classList.contains('cap-off')) return; root.classList.add('cap-off'); root.classList.remove('no-bar'); if (root.classList.contains('bar-note')) return; $('#barT').textContent = 'Machines are restarting. Back in a minute.'; $('#barA').removeAttribute('href'); bar.setAttribute('role', 'status'); navTop(); };
+    const q = qs.get('cap'); if (q === 'full') return full(); if (q === 'offline') return off(); if (q) return;
+    fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && c.state === 'full') full(); else if (c && c.state === 'offline') off(); }).catch(() => {});   // anything else, or no answer: the bar stays as it is
   })();
 })();

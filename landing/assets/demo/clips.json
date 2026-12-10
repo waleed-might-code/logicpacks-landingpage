@@ -1,0 +1,10 @@
+{
+  "_": "The demo clips in this folder. The page only requests a set whose exists is true, so flip a flag to true when its three files (.mp4, .webm, .jpg, no audio) are here. Landscape sets are 1280x720, portrait sets 720x1280. Portrait falls back to the landscape set of the same clip, then to WordPress.",
+  "sets": {
+    "wp":    { "file": "demo",       "shape": "landscape", "exists": true },
+    "wp-p":  { "file": "demo-p",     "shape": "portrait",  "exists": false },
+    "n8n":   { "file": "demo-n8n",   "shape": "landscape", "exists": false },
+    "n8n-p": { "file": "demo-n8n-p", "shape": "portrait",  "exists": false }
+  },
+  "split": { "n8n": 70, "wp": 30 }
+}
