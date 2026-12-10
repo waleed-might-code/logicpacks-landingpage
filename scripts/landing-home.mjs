@@ -5,6 +5,7 @@
 // - LANDING_HOME=0, or no landing/index.html, leaves the old home page in place.
 import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const SRC = 'landing';
 const DIST = 'dist';
@@ -52,8 +53,21 @@ if (big.length) { console.error(`landing-home: over the 25 MB file limit: ${big.
 writeFileSync(join(DIST, 'home-classic.html'), readFileSync(join(DIST, 'index.html'), 'utf8').replace('<head>', '<head><meta name="robots" content="noindex">'));
 for (const f of files) if (f !== 'index.html') cpSync(join(SRC, f), join(DIST, f), { recursive: true });
 
+// Cache stamp: one value from the content of every landing text file (code and data), so any sync changes it and nobody
+// has to bump ?v= by hand. It goes on the page's own script and style links and on the modules they import (not vendor/).
+const TEXT = /\.(html|js|css|json)$/;
+const stampOf = createHash('sha256');
+for (const f of [...files].sort()) if (TEXT.test(f) && !f.startsWith('vendor/')) stampOf.update(f).update(readFileSync(join(SRC, f)));
+const V = stampOf.digest('hex').slice(0, 10);
+const stampHtml = (t) => t.replace(/\b((?:src|href)=")(?!https?:|\/\/|#|mailto:|data:)([^"?#]+\.(?:js|css))(?:\?v=[^"#]*)?(")/g, `$1$2?v=${V}$3`);
+const stampJs = (t) => t.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.\/(?!vendor\/)[^'"?]+\.js)(?:\?v=[^'"]*)?\2/g, `$1$2$3?v=${V}$2`);
+for (const f of files) {
+  if (f.endsWith('.js') && !f.startsWith('vendor/')) writeFileSync(join(DIST, f), stampJs(readFileSync(join(SRC, f), 'utf8')));
+  else if (f.endsWith('.html') && f !== 'index.html') writeFileSync(join(DIST, f), stampHtml(readFileSync(join(SRC, f), 'utf8')));
+}
+
 // The page itself: what the site adds for search engines and agents (the landing folder does not know its address).
-let html = readFileSync(join(SRC, 'index.html'), 'utf8');
+let html = stampHtml(readFileSync(join(SRC, 'index.html'), 'utf8'));
 const head = [
   '<link rel="canonical" href="https://logicpacks.io/">',
   '<meta property="og:url" content="https://logicpacks.io/">',
@@ -65,4 +79,4 @@ const head = [
 if (!html.includes('</head>')) { console.error('landing-home: landing/index.html has no </head>'); process.exit(1); }
 html = html.replace('</head>', `${head}\n</head>`);
 writeFileSync(join(DIST, 'index.html'), html);
-console.log(`landing-home: ${files.length} landing files at the site root; old home at /home-classic; _routes.json with ${routes()} static rules`);
+console.log(`landing-home: ${files.length} landing files at the site root; old home at /home-classic; cache stamp ${V}; _routes.json with ${routes()} static rules`);

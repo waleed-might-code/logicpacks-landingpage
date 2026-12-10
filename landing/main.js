@@ -136,8 +136,9 @@
     // after the show the header gets out of the way: hidden while you read down, a solid bar when you scroll back up
     const show = $('#show'), past = show ? show.getBoundingClientRect().bottom < innerHeight * .2 : true, dy = scrollY - lastY; lastY = scrollY;
     hideAcc = clamp2(hideAcc + dy, -80, 80);
-    document.body.classList.toggle('nav-hide', past && hideAcc > 20);
-    document.body.classList.toggle('nav-solid', past && hideAcc <= 20);
+    const quiet = performance.now() < (window.LPnavQuiet || 0);   // a search that scrolls to the windows keeps the header out of the heading's way
+    document.body.classList.toggle('nav-hide', past && (quiet || hideAcc > 20));
+    document.body.classList.toggle('nav-solid', past && !quiet && hideAcc <= 20);
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 

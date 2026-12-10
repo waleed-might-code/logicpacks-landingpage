@@ -297,8 +297,9 @@
   function fitName() { const sm = nameEl && nameEl.querySelector('small'); if (!sm) return; sm.style.fontSize = ''; const box = nameEl.parentElement, cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     let w = 0; for (const c of sm.children) w = Math.max(w, c.getBoundingClientRect().width); const line = innerWidth <= 760 ? w : sm.scrollWidth; if (line > room && room > 0) sm.style.fontSize = (parseFloat(getComputedStyle(sm).fontSize) * room / line * .98).toFixed(2) + 'px'; }
   addEventListener('resize', () => fitName()); document.fonts && document.fonts.ready.then(() => fitName());
+  let spinning = false;
   function paintName() { const a = DB[ORDER[curApp()]]; if (!nameEl || !a) return; const ic = window.LPicon || (() => ''), k = ORDER[curApp()], em = nameEl.querySelector('em'), b = nameEl.querySelector('b'); if (nameEl.dataset.k === k) return; nameEl.dataset.k = k; nameEl.querySelector('small').style.display = a.alt ? '' : 'none';
-    em.innerHTML = mark(a.alt); em.append(a.alt); { const pr = nameEl.querySelector('.pr'), u = usdOf(a.alt); if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate) { for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
+    em.innerHTML = mark(a.alt); em.append(a.alt); { const pr = nameEl.querySelector('.pr'), u = usdOf(a.alt); if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
   function paintShapes() { if (shapesEl) [...shapesEl.children].forEach((b, i) => b.classList.toggle('on', i === shape)); }
   function sfx(n) { const fx = window.lpSfx; try { fx && fx.play(n, .4); } catch (e) {} }
 
@@ -392,13 +393,13 @@
   let busy = false, spin = null;
   const stateEl = $('#avState'), say = t => { if (stateEl) stateEl.textContent = t || ''; };
   function spinStart(i) { // fold onto the cube with app i somewhere on it, then keep flicking faces
-    busy = true; const n = SH[1].slots.length, t = Math.floor(Math.random() * n); if (shape !== 1) { shape = 1; shapeOld = 1; morph = 1; }
+    busy = true; spinning = true; const n = SH[1].slots.length, t = Math.floor(Math.random() * n); if (shape !== 1) { shape = 1; shapeOld = 1; morph = 1; }
     cur = cur + near(i); curF = cur; curV = 0; slotBase = ((i - t) % N + N) % N; blendDur = .38; setMode(1);
     let k = face; spin = { i, t, id: setInterval(() => { let j; do { j = Math.floor(Math.random() * n); } while (j === k); k = j; turnTo(j, 3.2); }, RM ? 400 : 175) }; }
   function spinLand(then) { // stop on the app, then the face opens back out into its card
-    if (!spin) { then && then(); return; } clearInterval(spin.id); const { t } = spin; spin = null; turnTo(t, 2);
+    if (!spin) { then && then(); return; } clearInterval(spin.id); const { t } = spin; spin = null; turnTo(t, 2); spinning = false;
     setTimeout(() => { blendDur = .55; setMode(0); setTimeout(() => { blendDur = .85; busy = false; then && then(); }, 620); }, RM ? 20 : 430); }
-  function solve(key, then) { const i = ORDER.indexOf(key); if (i < 0) { if (DB[key] && !busy) openApp(key); return; } if (busy) return; sec.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  function solve(key, then) { const i = ORDER.indexOf(key); if (i < 0) { if (DB[key] && !busy) openApp(key); return; } if (busy) return; window.LPnavQuiet = performance.now() + 2600; sec.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => { spinStart(i); setTimeout(() => spinLand(then), RM ? 60 : 1150); }, Math.abs(sec.getBoundingClientRect().top) > 80 ? 520 : 0); }
 
   /* ---------- press and hold: on the window it starts your own instance; on the chip it takes you inside ---------- */
