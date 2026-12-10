@@ -16,7 +16,7 @@ describe('access share page /a/<supportID>', () => {
     const r = await accessRoute(get('/a/lp7k3q'), {});
     const h = await r.text();
     expect(f.mock.calls[0][0]).toBe('https://api.logicpacks.io/v1/web/access/card/lp7k3q');
-    expect(h).toContain('<meta property="og:image" content="https://logicpacks.io/a/LP-7K3Q.png">');
+    expect(h).toContain('<meta property="og:image" content="https://logicpacks.io/a/LP-7K3Q/og">');
     expect(h).toContain('@sara is on the LogicPacks access list');
     expect(h).not.toContain('<b>salon</b>');
     expect(h).toContain('&lt;b&gt;salon');
