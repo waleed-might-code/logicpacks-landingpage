@@ -897,3 +897,7 @@ html.bar-note.cap-off .bar { background: #14532d; color: #eafff2; } html.bar-not
 .wall[data-shape="p"] .proof video { aspect-ratio: 9 / 16; object-fit: cover; }
 .wall[data-shape="p"]:not(.push) .proof { max-width: min(320px, 70vw); }
 .wall.push[data-shape="p"] .proof-slot { aspect-ratio: 9 / 16; width: auto; height: min(31vh, 300px); max-width: none; margin-top: 16px; }
+/* one way in: an app we cannot launch yet has no Open, only this label (panel bar, gate, search row) */
+#apppOpen[hidden] { display: none !important; }
+.gt-n { font: 600 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+@media (max-width: 760px) { #appp.no-run .appp-bar i { display: inline; margin-right: auto; font-size: 9px; letter-spacing: .1em; } #appp.no-run .appp-bar b { margin-right: 0; } }
