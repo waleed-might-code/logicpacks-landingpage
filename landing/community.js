@@ -22,8 +22,8 @@
   const listed = s => s && s.visibility === 'public-approved' && HANDLE.test(String(s.owner || '')) && SLUG.test(String(s.id || ''));
   const unreviewed = s => s.reviewed === false || s.review === 'pending' || s.listing === 'pending';
   // pictures: the site's thumbnail index (same origin; made from each pack's own outputs). Kinds image/page/pdf/app are pictures; type/data cards are not (cube instead).
-  let TH = {}; const thumbsP = getJ('/space/thumbs/index.json').then(j => { TH = j || {}; }).catch(() => {});
-  function spaces() { if (!spacesP) spacesP = thumbsP.then(() => getJ(API + '/v1/spaces')).then(j => { const m = {}; for (const s of (j && j.spaces) || []) if (listed(s)) m[s.id] = s; return m; }).catch(e => { spacesP = null; throw e; }); return spacesP; }
+  let TH = {};
+  function spaces() { if (!spacesP) spacesP = getJ('/space/thumbs/index.json').then(j => { TH = j || {}; }, () => {}).then(() => getJ(API + '/v1/spaces')).then(j => { const m = {}; for (const s of (j && j.spaces) || []) if (listed(s)) m[s.id] = s; return m; }).catch(e => { spacesP = null; throw e; }); return spacesP; }
   const keep = (m, list) => (list || []).filter(p => p && SLUG.test(String(p.name || '')) && m[p.space]).map(p => Object.assign({}, p, { _s: m[p.space] }));
   function spacePacks(id) { if (!packsOf[id]) packsOf[id] = Promise.all([spaces(), getJ(API + '/v1/packs?space=' + encodeURIComponent(id))]).then(([m, j]) => keep(m, j && j.packs)).catch(e => { delete packsOf[id]; throw e; }); return packsOf[id]; }
   const searchPacks = q => Promise.all([spaces(), getJ(API + '/v1/packs?q=' + encodeURIComponent(q))]).then(([m, j]) => keep(m, j && j.packs));
