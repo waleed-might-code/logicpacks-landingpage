@@ -20,14 +20,14 @@
   // what is really running: instances (apps.live.json) and the verified catalog (catalog.json). Neither has to exist.
   let hostUp = false, hostAt = 0, pnTok = null;
   const REACH = {}; const reach = u => REACH[u] || (REACH[u] = (() => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 5000); return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }).then(() => true, () => false).finally(() => clearTimeout(to)); })());
-  const getJ = u => Promise.race([fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null), new Promise(r => setTimeout(() => r(null), 4000))]);
+  const getJ = u => Promise.race([fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null), new Promise(r => setTimeout(() => r(null), 8000))]);
   const [liveJ, catJ, priceJ] = await Promise.all([getJ('apps.live.json'), getJ('catalog.json'), getJ('pricing.json'), Promise.race([probe(true), new Promise(r => setTimeout(r, 1800))])]);
   // our instances live on one host. Its edge serves an "offline" page when it is down, and that page must never show here:
   // nothing of ours is framed unless the status feed says the host is up (asked again whenever a window comes to the front).
   async function probe(force) { const now = Date.now(); if (!force && now - hostAt < 30000) return hostUp; hostAt = now;
     try { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000); const j = await (await fetch('https://status.logicpacks.io/api.json', { cache: 'no-store', signal: ctl.signal })).json(); clearTimeout(to); hostUp = j?.machines?.t430?.now?.up === true; } catch (e) { hostUp = false; }
     return hostUp; }
-  const liveOf = a => hostUp && a.live ? a.live : '', embedOf = a => liveOf(a) || a.embed || '', prevOf = a => liveOf(a) || a.preview || '', signOf = a => a.launch || 'https://app.logicpacks.io', openOf = a => a.live || a.launch ? signOf(a) : a.open;
+  const liveOf = a => hostUp && a.live ? a.live : '', embedOf = a => liveOf(a) || a.embed || '', prevOf = a => liveOf(a) || a.preview || '', signOf = a => a.launch || 'https://machines.techrealm.online/', openOf = a => a.live || a.launch ? signOf(a) : a.open;
   const okU = u => typeof u === 'string' && /^https?:\/\//.test(u) ? u : '', EXTRA = [], NARROW = matchMedia('(max-width: 760px)').matches;
   const dbKey = k => DB[k] ? k : Object.keys(DB).find(d => d.startsWith(k + '-')) || k;
   const CAT = (Array.isArray(catJ) ? catJ : []).filter(e => e && e.status === 'verified' && typeof e.key === 'string' && typeof e.name === 'string')
@@ -59,7 +59,9 @@
   const VER = Math.floor(Date.now() / 36e5), altSrc = n => 'assets/alt/' + String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg?v=' + VER;
   // the paid product a card is paired with comes from one place: the catalog's alt_to order, first one we hold a real screenshot of
   const ALTIMG = new Set();
-  { const names = [...new Set(Object.values(DB).flatMap(a => a.alts && a.alts.length ? a.alts : a.alt ? [a.alt] : []))], has = ALTIMG;
+  // the comparison screenshots that exist in assets/alt/ (see SOURCES.md there). Only these are ever requested: add the name here when a file is added.
+  const ALT_FILES = ['Salesforce', 'Semrush', 'Miro', 'Zapier', 'Mailchimp', 'Datadog', 'Wix'], ALT_HAS = new Set(ALT_FILES.map(n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-')));
+  { const names = [...new Set(Object.values(DB).flatMap(a => a.alts && a.alts.length ? a.alts : a.alt ? [a.alt] : []))].filter(n => ALT_HAS.has(String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-'))), has = ALTIMG;
     await Promise.race([Promise.all(names.map(n => new Promise(r => { const im = new Image(); im.onload = () => { if (im.naturalWidth >= 960) has.add(n); r(); }; im.onerror = r; im.src = altSrc(n); }))), new Promise(r => setTimeout(r, 3000))]);
     for (const a of Object.values(DB)) { const pick = (a.alts || []).find(n => has.has(n)); if (pick) a.alt = pick; } } for (const k in DB) if (DB[k].img) DB[k].img += '?v=' + VER;
   const shotOf = (a, ok, bad) => { const im = new Image(); im.alt = a.name; im.draggable = false; im.onload = () => { if (im.naturalWidth >= 960) ok && ok(im); else { a.noimg = true; bad(im); } }; im.onerror = () => { a.noimg = true; bad(im); }; im.src = a.img; return im; };
@@ -68,7 +70,7 @@
   if (priceJ && Array.isArray(priceJ.apps)) for (const e of priceJ.apps) { if (!e || !Array.isArray(e.paid)) continue;
     for (const p of e.paid) { if (!p || p.verified !== true || !p.product) continue; const y = Number.isFinite(p.usd_per_year) ? p.usd_per_year : Number.isFinite(p.usd_per_month) ? p.usd_per_month * 12 : NaN; if (y > 0) { PP[nkey(p.product)] = Math.max(PP[nkey(p.product)] || 0, y); if (e.status === 'verified') PPV[nkey(p.product)] = PP[nkey(p.product)]; } } }
   const usdOf = prod => { const n = nkey(prod); if (!n) return 0; if (PP[n]) return PP[n]; const k = Object.keys(PP).find(x => x.startsWith(n) || n.startsWith(x)); return k ? PP[k] : 0; };
-  const money = usd => (window.LPcur ? window.LPcur.yr(usd) : '$' + Math.floor(usd).toLocaleString('en')) + '/yr';
+  const money = usd => { let t = ''; try { t = window.LPcur ? window.LPcur.yr(usd) : ''; } catch (e) {} if (!t || /NaN/.test(t)) t = '$' + Math.floor(usd).toLocaleString('en'); return t + '/yr'; };   // local currency when it is known, US dollars otherwise: a price is never left out
   // a shared demo is a preview: after DEMO_S seconds of it being live in front of the visitor it is taken out of the page for good (this visit) and the way on is to sign in
   const DEMO_S = Math.max(1, +new URLSearchParams(location.search).get('demo_s') || 25), USED = (() => { try { return JSON.parse(sessionStorage.getItem('lp-demo') || '{}') || {}; } catch (e) { return {}; } })();
   const gated = k => (USED[k] || 0) >= DEMO_S;
@@ -299,7 +301,7 @@
   addEventListener('resize', () => fitName()); document.fonts && document.fonts.ready.then(() => fitName());
   let spinning = false;
   function paintName() { const a = DB[ORDER[curApp()]]; if (!nameEl || !a) return; const ic = window.LPicon || (() => ''), k = ORDER[curApp()], em = nameEl.querySelector('em'), b = nameEl.querySelector('b'); if (nameEl.dataset.k === k) return; nameEl.dataset.k = k; nameEl.querySelector('small').style.display = a.alt ? '' : 'none';
-    em.innerHTML = mark(a.alt); em.append(a.alt); { const pr = nameEl.querySelector('.pr'), u = usdOf(a.alt); if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
+    em.innerHTML = mark(a.alt); em.append(a.alt); { let pr = nameEl.querySelector('.pr'); const u = usdOf(a.alt); if (!pr) { pr = document.createElement('s'); pr.className = 'pr'; nameEl.querySelector('small').after(pr); } /* the price line exists whatever markup the page was built from */ if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
   function paintShapes() { if (shapesEl) [...shapesEl.children].forEach((b, i) => b.classList.toggle('on', i === shape)); }
   function sfx(n) { const fx = window.lpSfx; try { fx && fx.play(n, .4); } catch (e) {} }
 

@@ -148,11 +148,17 @@
     addEventListener('scroll', navTop, { passive: true }); addEventListener('resize', navTop); navTop();
     const amt = () => { const a = $('#barAmt'), g = $('#grantNum'); if (a && g && g.textContent.trim()) a.textContent = g.textContent.trim(); }; amt(); addEventListener('lp-cur', amt); addEventListener('load', amt);
     $('#barX').addEventListener('click', e => { e.preventDefault(); try { localStorage.setItem('lp-bar-x', '1'); } catch (er) {} root.classList.add('no-bar'); navTop(); });
-    const full = () => { if (root.classList.contains('cap-full')) return; root.classList.add('cap-full'); root.classList.remove('no-bar'); $('#barT').textContent = "We're out of compute right now. Check back soon."; bar.setAttribute('role', 'status'); navTop(); };
+    const full = () => { if (root.classList.contains('cap-full')) return; root.classList.add('cap-full'); root.classList.remove('no-bar'); if (root.classList.contains('bar-note')) return; $('#barT').textContent = "We're out of compute right now. Check back soon."; bar.setAttribute('role', 'status'); navTop(); };
     window.LPfull = () => { if (!root.classList.contains('cap-full')) return false; scrollTo({ top: 0, behavior: 'smooth' }); bar.classList.remove('ping'); void bar.offsetWidth; bar.classList.add('ping'); return true; };
     addEventListener('click', e => { if (!root.classList.contains('cap-full')) return; if (e.target.closest && e.target.closest('a.go, .av-name, .gt-b, #apppOpen, #apppMachine')) { e.preventDefault(); e.stopPropagation(); window.LPfull(); } }, true);
-    // capacity: { state: 'ok' | 'busy' | 'full', pool, used, free } in the public status JSON (top level `capacity`, or under machines.t430). Until the feed carries it, nothing changes. ?cap=full tests it.
-    const q = new URLSearchParams(location.search).get('cap'); if (q === 'full') return full(); if (q) return;
-    fetch('https://status.logicpacks.io/api.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = (j && (j.capacity || (j.machines && j.machines.t430 && j.machines.t430.capacity))) || null; if (c && c.state === 'full') full(); }).catch(() => {});
+    // back from a free session that ran out (the launcher sends people to ?session=ended): say so once, in the bar, and clean the address
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('session') === 'ended') { const old = $('#barT').innerHTML, a = $('#barA'), href = a.getAttribute('href'); root.classList.add('bar-note'); root.classList.remove('no-bar'); $('#barT').textContent = 'Your session ended. Your files are kept. Start again when you like.'; a.removeAttribute('href'); bar.setAttribute('role', 'status'); navTop();
+      qs.delete('session'); try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (er) {}
+      $('#barX').addEventListener('click', e => { if (!root.classList.contains('bar-note')) return; e.stopImmediatePropagation(); e.preventDefault(); root.classList.remove('bar-note'); let gone = false; try { gone = localStorage.getItem('lp-bar-x') === '1'; } catch (er) {}   // closing the note brings back whatever the bar was before
+        if (root.classList.contains('cap-full')) { $('#barT').textContent = "We're out of compute right now. Check back soon."; navTop(); return; } $('#barT').innerHTML = old; a.setAttribute('href', href); amt(); root.classList.toggle('no-bar', gone); navTop(); }, true); }
+    // capacity: capacity.free.state is 'ok' | 'full' in the public demo status. ?cap=full tests it.
+    const q = qs.get('cap'); if (q === 'full') return full(); if (q) return;
+    fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && c.state === 'full') full(); }).catch(() => {});
   })();
 })();

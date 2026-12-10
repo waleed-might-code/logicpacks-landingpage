@@ -76,7 +76,15 @@ const head = [
   '<link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">',
   '<link rel="describedby" href="https://logicpacks.io/llms.txt">',
 ].filter(Boolean).join('\n');
+// The landing reads its own data files (pricing.json, catalog.json, apps.live.json) with a 4 second give-up. On a real
+// connection, while the page starts WebGL and pulls its pictures, those answers arrive later than that and the page
+// then shows no prices and no catalogue (seen on the preview, 2026-12-10). So the three files ride inside the page and
+// the page's fetch for exactly those names is answered at once. The files themselves stay at their addresses.
+const DATA = ['pricing.json', 'catalog.json', 'apps.live.json'].filter((f) => existsSync(join(SRC, f)));
+const inline = Object.fromEntries(DATA.map((f) => [f, JSON.parse(readFileSync(join(SRC, f), 'utf8'))]));
+const dataTag = `<script type="application/json" id="lp-landing-data">${JSON.stringify(inline).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}</script>
+<script>(function(){try{var d=JSON.parse(document.getElementById('lp-landing-data').textContent),f=window.fetch;window.fetch=function(u){var k=typeof u==='string'?u.split('?')[0]:'';return Object.prototype.hasOwnProperty.call(d,k)?Promise.resolve(new Response(JSON.stringify(d[k]),{status:200,headers:{'Content-Type':'application/json'}})):f.apply(this,arguments)}}catch(e){}})()</script>`;
 if (!html.includes('</head>')) { console.error('landing-home: landing/index.html has no </head>'); process.exit(1); }
-html = html.replace('</head>', `${head}\n</head>`);
+html = html.replace('</head>', `${head}\n${dataTag}\n</head>`);
 writeFileSync(join(DIST, 'index.html'), html);
 console.log(`landing-home: ${files.length} landing files at the site root; old home at /home-classic; cache stamp ${V}; _routes.json with ${routes()} static rules`);
