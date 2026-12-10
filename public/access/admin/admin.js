@@ -44,7 +44,7 @@
           const note = el('input', { placeholder: 'note', style: 'width:140px' });
           return el('tr', {}, el('td', { text: when(r.ts) }),
             el('td', {}, el('b', { text: r.support_id || '' }), el('br'), '@' + r.handle, el('br'), el('small', { text: (r.tier || '') + ' · ' + (r.email || '') })),
-            el('td', { text: r.type }), el('td', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'domain'].includes(r.type) ? amt : (r.amount || '')),
+            el('td', { text: r.type }), el('td', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'email', 'domain'].includes(r.type) ? amt : (r.amount || '')),
             el('td', {}, r.reason || '', r.building ? el('div', { style: 'color:#4d6190;font-size:12.5px', text: 'Building: ' + r.building }) : null),
             el('td', { text: (r.flags || []).join(', ') }),
             status === 'pending' ? el('td', {}, note, ' ',
@@ -56,7 +56,7 @@
 
   function person() {
     const who = el('input', { placeholder: 'LP-7K3Q, @handle or email', style: 'width:240px' });
-    const type = el('select', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'domain'].map((t) => el('option', { text: t })));
+    const type = el('select', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'email', 'domain'].map((t) => el('option', { text: t })));
     const amount = el('input', { type: 'number', step: 'any', placeholder: 'amount', style: 'width:110px' });
     const reason = el('input', { placeholder: 'reason (shown to them for ban/slow)', style: 'width:300px' });
     const mem = el('input', { type: 'number', step: '0.5', placeholder: 'GB', style: 'width:80px' });
