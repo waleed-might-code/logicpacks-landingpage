@@ -234,7 +234,35 @@
     return 'Use LogicPacks to run ' + a.title + ' for me on my own machine: ' + a.launch_url + ' (from ' + where + '). Read https://logicpacks.io/setup.md first. When it is up, give me its address.';
   }
 
+  // "A free version of ChatGPT": several names cycle in place (~2 s each, fade); every name sits in the same grid cell so the
+  // widest one reserves the width and nothing shifts. Screen readers get the full list; reduced motion gets "A, B and more".
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const listOf = n => n.length < 2 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+  function altNames(names) {
+    names = names.filter(x => typeof x === 'string' && x).slice(0, 8);
+    if (names.length < 2) return names[0] || '';
+    if (RM) return names.slice(0, 2).join(', ') + ' and more';
+    const box = el('span', { class: 'alt-cyc', role: 'text', 'aria-label': listOf(names) }, ...names.map((n, i) => el('span', { class: i ? '' : 'on', 'aria-hidden': 'true', text: n })));
+    let i = 0, seen = false;
+    const t = setInterval(() => {
+      if (!box.isConnected) { if (seen) clearInterval(t); return; }   // re-rendered away: stop
+      seen = true; box.children[i].classList.remove('on'); i = (i + 1) % names.length; box.children[i].classList.add('on');
+    }, 2200);
+    return box;
+  }
+
+  // a launch route can land on the Machines before the registry learns about it: apps.live.json (same file the landing reads) wins then
+  function liveLaunch(a) {
+    const L = S.live || {}, keys = [a.pack, a.run && a.run.launcher].filter(Boolean);
+    for (const k of keys) { const x = L[k]; if (x && typeof x.launch === 'string' && /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9-]+$/.test(x.launch)) return x.launch; }
+    return null;
+  }
+  async function loadLive() {
+    try { const r = await fetch('/apps.live.json', { cache: 'no-store' }); if (r.ok) { S.live = await r.json(); if (S.pub && (S.pub.apps || []).some(a => !a.runs_today && liveLaunch(a))) render(); } } catch { /* the registry's answer stands */ }
+  }
+
   function runBtn(a) {
+    if (!a.runs_today && liveLaunch(a)) a = Object.assign({}, a, { runs_today: true, launch_url: liveLaunch(a) });
     const inst = a.instance;
     if (a.role === 'backend') return null;
     if (inst && inst.state === 'running' && inst.url) return el('a', { class: 'go', href: inst.url, target: '_blank', rel: 'noopener' }, icon('mark'), el('span', { text: 'Open' }));
@@ -316,7 +344,7 @@
       owner ? el('span', { class: 'vis ' + a.share, title: vlabel, 'aria-label': vlabel }, icon(vg)) : null);
     let line, sub = null;
     if (a.role === 'backend') line = el('p', { class: 'line' }, 'Backend. ', el('span', { class: 'lead', text: 'Reached only through its API.' }));
-    else if (a.alt_to && a.alt_to.length) { line = el('p', { class: 'line' }, el('span', { class: 'lead', text: 'A free version of ' }), a.alt_to[0]); sub = a.outcome || null; }
+    else if (a.alt_to && a.alt_to.length) { line = el('p', { class: 'line' }, el('span', { class: 'lead', text: 'A free version of ' }), altNames(a.alt_to)); sub = a.outcome || null; }
     else line = a.outcome || a.summary ? el('p', { class: 'line', text: a.outcome || a.summary }) : null;   // the name is already in the head row
     const body = el('div', { class: 'app-b' }, head, line, sub ? el('p', { class: 'sub', text: sub }) : null,
       el('div', { class: 'acts' }, stateOf(a), el('span', { class: 'sp' }),
@@ -1139,6 +1167,7 @@
     render();
     loadSlots();
     loadHealth();
+    loadLive();
   }
 
   // An account that came in by the CLI link (or with a password) has no passkey yet: one tap adds it, and the next
