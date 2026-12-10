@@ -66,6 +66,8 @@ export async function spaceRoute(request, env) {
     door = true;
     const r = await api(env, `/v1/web/alias/${encodeURIComponent(alias)}`);
     handle = (r.status === 200 && r.data && r.data.handle) || null;
+    // Only a clear "no such alias" is a 404. A registry that did not answer is not: the page asks again itself and offers a retry.
+    if (!handle && r.status !== 404) return shell(env, url, { status: 200, title: 'Space · LogicPacks', description: 'A space on LogicPacks.', noindex: true, cache: 'no-store' });
     if (!handle) return shell(env, url, { status: 404, title: 'No one here · LogicPacks', description: 'There is no LogicPacks space at this address.', noindex: true, embed: { alias, handle: null, status: 404 } });
   } else return null;
 
@@ -78,7 +80,7 @@ export async function spaceRoute(request, env) {
   }
   if (r.status === 301 && r.data && r.data.moved_to) return Response.redirect(`${url.origin}/${door ? 'u/' : '@'}${r.data.moved_to}`, 301);
   if (!data && r.status === 404) return shell(env, url, { status: 404, title: 'No one here · LogicPacks', description: 'There is no LogicPacks space at this address.', noindex: true, embed: { handle, status: 404 } });
-  if (!data) return shell(env, url, { status: 200, title: `@${handle} · LogicPacks`, description: 'A space on LogicPacks.', noindex: true });   // the page asks the registry itself
+  if (!data) return shell(env, url, { status: 200, title: `@${handle} · LogicPacks`, description: 'A space on LogicPacks.', noindex: true, cache: 'no-store' });   // the registry did not answer: the page asks it itself and offers a retry
   const nA = (data.apps || []).length;
   const nP = (data.shelves || []).reduce((a, s) => a + s.packs.length, 0);
   const title = `@${data.handle}${data.display_name ? ` (${data.display_name})` : ''} · LogicPacks`;

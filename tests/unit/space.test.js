@@ -72,6 +72,17 @@ describe('the space page', () => {
     expect(await spaceRoute(req('/spaces'), env)).toBeNull();
     expect(await spaceRoute(req('/u/a/b'), env)).toBeNull();
   });
+  it('a registry that does not answer is never "No one here": the shell is served and the page retries', async () => {
+    stubApi({ '/v1/web/alias/waleeds.world': [502, {}], '/v1/web/space/lpqa_sp': [503, {}], '/v1/users/lpqa_sp/profile': [503, {}] });
+    for (const path of ['/u/waleeds.world', '/@lpqa_sp', '/u/lpqa_sp']) {
+      const r = await spaceRoute(req(path), env);
+      expect(r.status).toBe(200);
+      expect(r.headers.get('Cache-Control')).toBe('no-store');
+      const html = await r.text();
+      expect(html).not.toContain('No one here');
+      expect(html).not.toContain('"status":404');
+    }
+  });
   it('fromProfile keeps only what the page draws', () => {
     expect(fromProfile({ handle: 'x', since: 2, public_spaces: [{ id: 'a', title: 'A', packs: [{ name: 'p', summary: 's', secret: 1 }] }] }).shelves[0].packs[0]).toEqual({ name: 'p', version: undefined, category: undefined, summary: 's', verification: undefined });
   });

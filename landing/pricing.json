@@ -9,11 +9,11 @@
  ],
  "counts": {
   "apps": 58,
-  "verified_status": 10,
-  "pending": 33,
+  "verified_status": 13,
+  "pending": 30,
   "proposed": 15,
-  "price_entries_verified": 87,
-  "price_entries_unverified": 26
+  "price_entries_verified": 88,
+  "price_entries_unverified": 25
  },
  "apps": [
   {
@@ -366,18 +366,19 @@
   {
    "key": "drawio",
    "name": "draw.io",
-   "status": "pending",
+   "status": "verified",
    "paid": [
     {
      "product": "Lucidchart",
-     "plan": "Individual/Team",
+     "plan": "Team",
      "seats": 5,
-     "usd_per_month": null,
-     "usd_per_year": null,
+     "usd_per_month": 50,
+     "usd_per_year": 600,
      "billing": "annual",
      "source": "https://lucid.app/pricing/lucidchart",
-     "verified": false,
-     "note": "Pricing page returned no plan text (script-rendered / 403). Not counted."
+     "verified": true,
+     "note": "'Team $10 / user per month when billed annually *'. 5 seats. Individual is '$9 per month when billed annually *' (1 user, $108/yr). The asterisk footnote text, the monthly-billing prices and any minimum team size were not in the fetched text. lucid.co/pricing and lucidchart.com/pages/pricing redirect to this URL; the page is script-rendered (raw HTML via DE server has no prices, direct fetch from the Mac was 'Access Denied'), so it was read through the US relay. Fetched today via r.jina.ai reader relay, which requested the vendor page from a US IP (ipinfo check: Oregon, US). [fetched through the r.jina.ai reader from a US address (vendor page, third-party fetcher)]",
+     "usd_per_seat_month": 10
     }
    ],
    "managed": {
@@ -389,14 +390,14 @@
     "verified": true,
     "note": "The project's own online editor is free: 'Free forever, no sign-up required'."
    },
-   "headline_usd_per_year": 0,
-   "headline_from": "managed",
-   "headline_product": "draw.io (app.diagrams.net)"
+   "headline_usd_per_year": 600,
+   "headline_from": "paid",
+   "headline_product": "Lucidchart"
   },
   {
    "key": "stirling-pdf",
    "name": "Stirling PDF",
-   "status": "pending",
+   "status": "verified",
    "paid": [
     {
      "product": "Adobe Acrobat",
@@ -587,20 +588,8 @@
   {
    "key": "nextcloud",
    "name": "Nextcloud",
-   "status": "pending",
+   "status": "verified",
    "paid": [
-    {
-     "product": "Google Workspace",
-     "plan": "Business Starter (30 GB/user)",
-     "seats": 5,
-     "usd_per_month": 35,
-     "usd_per_year": 420,
-     "billing": "annual",
-     "source": "https://workspace.google.com/pricing",
-     "verified": true,
-     "note": "$7.00/user/month on annual commitment (intro $6.30 offered). 5 seats.",
-     "usd_per_seat_month": 7
-    },
     {
      "product": "Dropbox",
      "plan": "Business Standard",
@@ -612,6 +601,18 @@
      "verified": true,
      "note": "$15/user/month as displayed (billing period not labelled in fetched text). 5 seats.",
      "usd_per_seat_month": 15
+    },
+    {
+     "product": "Google Workspace",
+     "plan": "Business Starter (30 GB/user)",
+     "seats": 5,
+     "usd_per_month": 35,
+     "usd_per_year": 420,
+     "billing": "annual",
+     "source": "https://workspace.google.com/pricing",
+     "verified": true,
+     "note": "$7.00/user/month on annual commitment (intro $6.30 offered). 5 seats.",
+     "usd_per_seat_month": 7
     }
    ],
    "managed": {
@@ -623,9 +624,9 @@
     "verified": false,
     "note": "Nextcloud GmbH sells Enterprise subscriptions (100+ users), not small-team hosting; third-party hosts vary. Page not used."
    },
-   "headline_usd_per_year": 420,
+   "headline_usd_per_year": 900,
    "headline_from": "paid",
-   "headline_product": "Google Workspace"
+   "headline_product": "Dropbox"
   },
   {
    "key": "gitea",
@@ -885,18 +886,19 @@
   {
    "key": "metabase",
    "name": "Metabase",
-   "status": "pending",
+   "status": "verified",
    "paid": [
     {
      "product": "Tableau",
-     "plan": "Creator",
+     "plan": "Tableau Cloud Standard edition, Creator licence",
      "seats": 5,
-     "usd_per_month": null,
-     "usd_per_year": null,
+     "usd_per_month": 375,
+     "usd_per_year": 4500,
      "billing": "annual",
-     "source": "https://www.tableau.com/pricing",
-     "verified": false,
-     "note": "tableau.com returned HTTP 403 to every fetch. Not counted."
+     "source": "https://www.tableau.com/pricing/cloud",
+     "verified": true,
+     "note": "Standard edition: 'Creator: $75 per user/month, billed annually. Explorer: $42 ... Viewer: $15'. Annual contract only, no monthly billing. Figure is 5 Creator seats. Every deployment needs at least one Creator; a cheaper mix of 1 Creator + 4 Viewers would be $135/mo = $1,620/yr. The main page https://www.tableau.com/pricing only shows 'Tableau Standard, starting at $15 USD/User/Month (Billed annually)' (the Viewer price). Fetched via DE server; page lists USD explicitly. [fetched through a server in Germany]",
+     "usd_per_seat_month": 75
     },
     {
      "product": "Looker",
@@ -921,9 +923,9 @@
     "note": "$1,080/yr billed annually, or $100/mo billed monthly; 5 users included, extra users $6/mo.",
     "usd_per_month_billed_monthly": 100
    },
-   "headline_usd_per_year": 1080,
-   "headline_from": "managed",
-   "headline_product": "Metabase Cloud"
+   "headline_usd_per_year": 4500,
+   "headline_from": "paid",
+   "headline_product": "Tableau"
   },
   {
    "key": "ghost",

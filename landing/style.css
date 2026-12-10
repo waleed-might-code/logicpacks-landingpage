@@ -871,3 +871,17 @@ body.fly .hero-say { display: none; }
 .proof video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #0b1020; box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 40px 90px -30px rgba(6,40,120,.55); }
 @media (max-width: 760px) { .proof { padding-bottom: 12vh; } .proof video { border-radius: 12px; } }
 @media (max-width: 760px) { .hero-say { max-width: 76vw; } }
+
+/* the push into the clip: the section pins for a short stretch, the clip grows from its card to the whole screen */
+.proof-slot, .proof-bg { display: none; }
+.wall.push { overflow: visible; overflow: clip; height: 250vh; height: 250svh; }
+.wall.push .wall-st { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.wall.push .wall-in { width: 100%; min-width: 0; box-sizing: border-box; padding-top: 11vh; padding-bottom: 5vh; transform-origin: 50% 50%; will-change: transform, opacity; }
+.wall.push .wall-copy .h2 { margin-bottom: 30px; }
+.wall.push .proof-slot { display: block; width: 100%; max-width: min(560px, calc(25vh * 16 / 9)); aspect-ratio: 16 / 9; margin-top: 34px; }
+.wall.push .proof-bg { display: block; position: absolute; inset: 0; background: #070b16; opacity: 0; z-index: 1; pointer-events: none; }
+.wall.push .proof { position: absolute; left: 0; top: 0; max-width: none; margin: 0; padding: 0; z-index: 2; transform-origin: 0 0; will-change: transform; }
+.wall.push .proof video { box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 30px 70px -30px rgba(6,40,120,.55); }
+body.push-in .nav { opacity: 0; pointer-events: none; transition: opacity .25s; }
+@media (max-width: 760px) { .wall.push .wall-in { padding-top: 9vh; padding-bottom: 3vh; gap: 0; } .wall.push .cut { font-size: min(40vw, 30vh); padding: 0 0 .08em; } .wall.push .wall-copy .h2 { margin-bottom: 18px; } .wall.push .proof-slot { margin-top: 20px; max-width: min(100%, calc(30vh * 16 / 9)); } .wall.push .wall .row { gap: 14px; } }
+@media (max-height: 560px) { .wall.push { height: auto; } .wall.push .wall-st { position: static; height: auto; } }

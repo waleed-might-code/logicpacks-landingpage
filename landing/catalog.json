@@ -275,5 +275,60 @@
   "verified_at": "2026-12-10T14:01Z",
   "launch": null,
   "url": null
+ },
+ {
+  "key": "metabase",
+  "name": "Metabase",
+  "alt_to": [
+   "Tableau"
+  ],
+  "outcome": "Ask questions about your data",
+  "category": "Data",
+  "logo": "assets/logos/metabase.svg",
+  "image": "assets/apps/metabase.png",
+  "image_m": "assets/apps-m/metabase.png",
+  "ram_mb": 1367,
+  "cold_start_s": 180.2,
+  "status": "verified",
+  "verified_at": "2026-12-10T14:36Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "stirling-pdf",
+  "name": "Stirling PDF",
+  "alt_to": [
+   "Adobe Acrobat"
+  ],
+  "outcome": "Edit, merge and convert PDFs",
+  "category": "Productivity",
+  "logo": "assets/logos/stirling-pdf.png",
+  "image": "assets/apps/stirling-pdf.png",
+  "image_m": "assets/apps-m/stirling-pdf.png",
+  "ram_mb": 421,
+  "cold_start_s": 83.3,
+  "status": "verified",
+  "verified_at": "2026-12-10T14:41Z",
+  "launch": null,
+  "url": null
+ },
+ {
+  "key": "nextcloud",
+  "name": "Nextcloud",
+  "alt_to": [
+   "Dropbox",
+   "Google Workspace"
+  ],
+  "outcome": "Your own cloud drive",
+  "category": "Files",
+  "logo": "assets/logos/nextcloud.svg",
+  "image": "assets/apps/nextcloud.png",
+  "image_m": "assets/apps-m/nextcloud.png",
+  "ram_mb": 477,
+  "cold_start_s": 218.1,
+  "status": "verified",
+  "verified_at": "2026-12-10T14:38Z",
+  "launch": null,
+  "url": null
  }
 ]

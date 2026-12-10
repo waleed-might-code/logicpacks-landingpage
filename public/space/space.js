@@ -591,6 +591,19 @@
     root.dataset.ready = '1';
   }
 
+  // The registry did not answer (not the same as "nobody has this address"): say so and let the visitor try again.
+  function failed() {
+    nav();
+    document.title = 'Could not load this space · LogicPacks';
+    const again = el('button', { class: 'go big', type: 'button', onclick: () => { again.disabled = true; root.dataset.ready = ''; boot2(); } }, icon('mark'), el('span', { text: 'Try again' }));
+    root.replaceChildren(el('section', { class: 'door nf' }, el('div', { style: 'width:100%;max-width:1100px;margin:0 auto' },
+      el('h1', { class: 'claim', style: 'font-size:clamp(34px,6vw,84px)', text: 'Could not load this space.' }),
+      el('p', { class: 'hint', style: 'font-size:15px', text: 'Try again.' }),
+      el('div', { class: 'door-row' }, again))));
+    root.dataset.view = 'error';
+    root.dataset.ready = '1';
+  }
+
   // ---------------------------------------------------------------- loading
   async function loadPublic(h) {
     const shelf = new URLSearchParams(location.search).get('shelf');
@@ -643,7 +656,7 @@
     else if ((m = path.match(/^\/u\/([a-z0-9-]+(\.[a-z0-9-]+)+)$/))) { alias = m[1]; ownerDoor = true; }
     if (alias) {
       if (embedded && embedded.alias === alias && embedded.handle) handle = embedded.handle;
-      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch { handle = null; } }
+      else { try { handle = (await get('/v1/web/alias/' + encodeURIComponent(alias))).handle; } catch (e) { if (e.status !== 404) return failed(); handle = null; } }
       if (!handle) return nobody(alias, false);
     }
     if (!handle) {
@@ -662,10 +675,7 @@
         try { free = !!(await get('/v1/handles/check?handle=' + handle)).available; } catch { /* */ }
         return nobody(handle, free);
       }
-      nav();
-      root.replaceChildren(el('section', { class: 'door nf' }, el('h1', { class: 'claim', text: 'Try again in a minute.' }), el('p', { class: 'hint', text: e.message })));
-      root.dataset.ready = '1';
-      return;
+      return failed();
     }
     if (S.pub.handle && S.pub.handle !== handle) { S.handle = S.pub.handle; history.replaceState(null, '', (ownerDoor ? '/u/' : '/@') + S.handle); }
     await loadOwn();

@@ -142,11 +142,27 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // the demo clip: nothing of it is requested until the section is near; it plays muted while in view and rests on its poster otherwise
+  // the demo clip: nothing of it is requested until the section is near; it plays muted while in view and rests on its poster otherwise.
+  // The section is pinned for a short stretch and the scroll pushes into the clip: it grows from its card to the whole screen, the page goes on from there.
   (() => { const v = $('#proofV'); if (!v || !('IntersectionObserver' in window)) return; let armed = false;
     const arm = () => { if (armed) return; armed = true; v.poster = v.dataset.poster; for (const [k, t] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = v.dataset[k]; s.type = t; v.appendChild(s); } if (RM) v.controls = true; };
     new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { arm(); io.disconnect(); } }), { rootMargin: '700px 0px' }).observe(v);
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) arm(); if (!armed || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .35 }).observe(v);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) arm(); if (!armed || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .2 }).observe(v);
+    const sec = $('#start'), st = $('#wallSt'), slot = $('#proofSlot'), fig = $('#proof'), copy = sec && sec.querySelector('.wall-in'), bg = sec && sec.querySelector('.proof-bg');
+    if (RM || !sec || !st || !slot || !fig || !copy || !(window.CSS && CSS.supports('position', 'sticky'))) return;   // reduced motion: the plain card, no pin
+    sec.classList.add('push'); let S = null, on = false, lastE = -1;
+    const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = t => t * t * (3 - 2 * t);
+    const measure = () => { copy.style.transform = ''; fig.style.transform = ''; const a = st.getBoundingClientRect(), r = slot.getBoundingClientRect(); S = { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height, W: a.width, H: a.height }; fig.style.width = S.w + 'px'; lastE = -1; };
+    const paint = () => { if (!S) return; const r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 40 ? cl(-r.top / span, 0, 1) : 0, e = sm(cl(p / .62, 0, 1));   // grown by 62% of the pin, the rest holds it full
+      const pinned = r.top <= 0 && r.bottom >= innerHeight; document.body.classList.toggle('push-in', pinned && e > .04);   // the header keeps out of the picture
+      if (Math.abs(e - lastE) < .0005) return; lastE = e;
+      const k = Math.min(S.W / S.w, S.H / S.h), s = 1 + (k - 1) * e, x = S.x + ((S.W - S.w * k) / 2 - S.x) * e, y = S.y + ((S.H - S.h * k) / 2 - S.y) * e;
+      fig.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`; v.style.borderRadius = (18 * (1 - e) / s).toFixed(2) + 'px';
+      copy.style.transform = e > 0 ? `scale(${(1 + e * .55).toFixed(4)})` : ''; copy.style.opacity = cl(1 - e * 2.4, 0, 1).toFixed(3); copy.style.pointerEvents = e > .3 ? 'none' : '';
+      if (bg) bg.style.opacity = sm(cl(e * 1.5, 0, 1)).toFixed(3); };
+    const tick = () => { if (!on) return; paint(); requestAnimationFrame(tick); };
+    new IntersectionObserver(es => es.forEach(e => { const vis = e.isIntersecting; if (vis && !on) { on = true; requestAnimationFrame(tick); } else if (!vis) { on = false; document.body.classList.remove('push-in'); } }), { rootMargin: '10% 0px' }).observe(sec);
+    measure(); paint(); addEventListener('resize', () => { measure(); paint(); }); addEventListener('load', () => { measure(); paint(); }); document.fonts && document.fonts.ready.then(() => { measure(); paint(); });
   })();
   // announcement bar: the grant in one line; when the public status says compute is full it becomes the out-of-compute notice and every Start / Open leads to it
   (() => { const bar = $('#bar'), root = document.documentElement, nav = $('#nav'); if (!bar) return;
