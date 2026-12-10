@@ -1,0 +1,256 @@
+/* logicpacks.io/access: Google sign-in, the access list form, the profile (tier, supportID, credits by type, invites, requests).
+   Talks to the registry (registry/access.py): /v1/web/google/*, /v1/web/access/*. The session is the same web session as
+   /u and /reviewers (localStorage lp-review-session). Nothing private is in this file or in the page source. */
+(() => {
+  'use strict';
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let API = 'https://api.logicpacks.io';
+  if (LOCAL) {
+    try { const q = new URLSearchParams(location.search).get('api'); if (q) sessionStorage.setItem('lp-api', q); API = sessionStorage.getItem('lp-api') || API; } catch { /* */ }
+  }
+  const KEY = 'lp-review-session';
+  const CODE_KEY = 'lp-access-code';
+  const MACHINES = 'https://machines.techrealm.online/';
+  const $app = document.getElementById('app');
+  const S = { me: null, prof: null, ai: null, msg: null };
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (k === 'class') n.className = v;
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return n;
+  };
+  const icon = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
+
+  async function call(path, body, method = 'POST') {
+    const r = await fetch(API + path, method === 'GET' ? {} : { method, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body || {}) });
+    let d = {}; try { d = await r.json(); } catch { /* */ }
+    if (!r.ok) { const e = new Error(d.error || ('Error ' + r.status)); e.status = r.status; throw e; }
+    return d;
+  }
+  const save = (v) => { S.me = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* */ } };
+  const forget = () => { S.me = null; S.prof = null; try { localStorage.removeItem(KEY); } catch { /* */ } };
+  const savedCode = () => { try { return sessionStorage.getItem(CODE_KEY) || ''; } catch { return ''; } };
+  const keepCode = (c) => { try { c ? sessionStorage.setItem(CODE_KEY, c) : sessionStorage.removeItem(CODE_KEY); } catch { /* */ } };
+  const day = (t) => t ? new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+  const num = (n) => (n == null ? '–' : (Math.round(n * 100) / 100).toLocaleString());
+
+  function nav() {
+    const r = document.getElementById('navR'); r.textContent = '';
+    if (S.me) r.append(el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }),
+      el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); render(); } }));
+  }
+
+  function googleUrl(next) { return API + '/v1/web/google/start?next=' + (next || 'access'); }
+
+  function codeField({ light, onDone } = {}) {
+    const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Invite or access code', placeholder: 'Invite or access code', value: savedCode() });
+    const err = el('p', { class: 'err' });
+    const f = el('form', { class: 'code' + (light ? ' light' : ''), onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = '';
+      const v = inp.value.trim(); if (!v) return;
+      try {
+        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
+        else {
+          const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
+          if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in with Google to use it.';
+        }
+        if (onDone) onDone();
+      } catch (x) { err.textContent = x.message; }
+    } }, inp, el('button', { type: 'submit', text: 'Use code' }));
+    return el('div', {}, f, err);
+  }
+
+  // ------------------------------------------------------------------ views
+  function viewOut() {
+    $app.textContent = '';
+    $app.append(el('section', { class: 'a-hero' },
+      el('p', { class: 'a-k', text: 'access list' }),
+      el('h1', { class: 'a-big', text: 'Get a machine.' }),
+      el('p', { class: 'a-lede', text: 'Sign in with Google and say what you are building. You get a machine for a week, renewed as long as you use it. An invite code gives full access.' }),
+      el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
+      el('div', { class: 'a-row' }, codeField()),
+      S.msg ? el('p', { class: 'err', role: 'alert', text: S.msg }) : null,
+      el('p', { class: 'a-note' }, 'Already have a space? ', el('a', { href: '/u', text: 'Sign in with your passkey' }), ', then come back here.')));
+  }
+
+  function viewJoin(ticket, suggested) {
+    $app.textContent = '';
+    const err = el('p', { class: 'err', role: 'alert' });
+    const handle = ticket ? el('input', { name: 'handle', required: true, value: suggested || '', pattern: '[a-z][a-z0-9_]{2,29}', autocomplete: 'username', spellcheck: 'false' }) : null;
+    const building = el('textarea', { name: 'building', required: true, maxlength: 500, placeholder: 'A booking page for my salon, an agent that answers WhatsApp…' });
+    const links = el('input', { name: 'links', placeholder: 'https://x.com/you, https://github.com/you' });
+    const reason = el('input', { name: 'reason', maxlength: 500, placeholder: 'One line is enough' });
+    const code = el('input', { name: 'code', value: savedCode(), placeholder: 'Optional', autocapitalize: 'characters', spellcheck: 'false' });
+    const pub = el('input', { type: 'checkbox', checked: true });
+    const btn = el('button', { class: 'go big', type: 'submit' }, icon('mark'), 'Join the access list');
+    const f = el('form', { class: 'form', onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = ''; btn.disabled = true;
+      try {
+        const body = { building: building.value, reason: reason.value, public: pub.checked,
+          links: links.value.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean).map((s) => /^https?:\/\//.test(s) ? s : 'https://' + s), code: code.value.trim() || undefined };
+        if (ticket) { body.google = ticket; body.handle = handle.value.trim().replace(/^@/, '').toLowerCase(); } else body.token = S.me.token;
+        const r = await call('/v1/web/access/join', body);
+        if (r.token) save({ token: r.token, handle: r.handle });
+        keepCode(''); S.prof = r.profile; history.replaceState(null, '', location.pathname); render();
+        if (afterNext()) return;
+      } catch (x) { err.textContent = x.message; btn.disabled = false; }
+    } },
+    handle ? el('label', {}, 'Your handle', el('span', { text: 'Your address: logicpacks.io/@handle' }), el('div', { class: 'pre' }, el('b', { text: '@' }), handle)) : null,
+    el('label', {}, 'What are you building?', building),
+    el('label', {}, 'Links', el('span', { text: 'Optional: socials, GitHub, your site' }), links),
+    el('label', {}, 'Quick reason', el('span', { text: 'Why now? One line helps us say yes fast.' }), reason),
+    el('label', {}, 'Invite or access code', code),
+    el('label', { class: 'chk' }, pub, 'Show what I am building on my share card'),
+    err, el('div', {}, btn));
+    $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'access list' }), el('h1', { class: 'a-big', text: 'Almost in.' })),
+      el('section', { class: 'sheet' }, f));
+  }
+
+  function credit(name, key, c, extra) {
+    const pend = (c.pending || []).length;
+    const v = c.balance != null ? c.balance : c.granted;
+    return el('div', { class: 'acard' },
+      el('h2', { text: name }),
+      el('p', { class: 'v' }, num(v), el('small', { text: c.unit === 'usd' ? 'USD' : c.unit || '' })),
+      c.balance != null ? el('p', { text: num(c.granted) + ' granted in total' }) : null,
+      extra || null,
+      el('div', { class: 'act' },
+        pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for more', onclick: () => ask(key, name) })),
+      (c.history || []).length ? el('ul', { class: 'hist' }, c.history.slice(0, 8).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + ' ' : '') + (h.status || '') })))) : null);
+  }
+
+  function ask(type, name) {
+    const d = el('dialog');
+    const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
+    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'llm' || type === 'video' ? 'USD, e.g. 5' : 'Amount (optional)', style: 'width:100%' });
+    const err = el('p', { class: 'err' });
+    d.append(el('form', { class: 'form', method: 'dialog', onsubmit: async (e) => {
+      e.preventDefault();
+      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? Number(amt.value) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within 15 minutes.'; load(); }
+      catch (x) { err.textContent = x.message; }
+    } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }), type === 'unblock' ? null : el('label', {}, 'How much', amt),
+    el('label', {}, 'Why', reason), err,
+    el('div', { class: 'act', style: 'display:flex;gap:10px' }, el('button', { class: 'btn solid', type: 'submit', text: 'Send' }), el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
+    document.body.append(d); d.showModal(); reason.focus();
+  }
+
+  function viewProfile() {
+    const p = S.prof;
+    $app.textContent = '';
+    const share = location.origin + '/a/' + p.support_id;
+    const text = `I'm on the LogicPacks access list. ${p.support_id}`;
+    const hero = el('section', { class: 'a-hero' },
+      el('p', { class: 'a-k', text: p.tier === 'access' ? 'full access · supportID' : p.tier === 'signed' ? 'on the access list · supportID' : 'waiting · supportID' }),
+      el('h1', { class: 'a-big sid', text: p.support_id }),
+      el('p', { class: 'a-lede', text: p.tier === 'guest' ? 'We are reading your note. This usually takes a few seconds.' : 'Share it: founders and the team can find you by this ID.' }),
+      el('div', { class: 'share' },
+        el('button', { type: 'button', text: 'Copy link', onclick: (e) => { navigator.clipboard.writeText(share); e.target.textContent = 'Copied'; } }),
+        el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
+        el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
+      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null);
+    const sheet = el('section', { class: 'sheet' });
+    if (p.state !== 'active') {
+      const unb = (p.requests || []).find((r) => r.type === 'unblock' && r.status === 'pending');
+      sheet.append(el('div', { class: 'blocked' }, el('h2', { text: p.state === 'banned' ? 'Your machines are paused' : 'Your machines are slowed down' }),
+        el('p', { text: p.state_reason || 'We saw something unusual on your account.' }), el('p', { text: 'Why so? Tell us and we will look at it.' }),
+        unb ? el('span', { class: 'tag wait', text: 'We are looking at your answer' }) : el('button', { class: 'btn solid', type: 'button', text: 'Answer', onclick: () => ask('unblock', 'unblock') })));
+    }
+    const tierReq = (p.requests || []).find((r) => r.type === 'tier' && r.status === 'pending');
+    const cards = el('div', { class: 'grid' });
+    // tier + machine
+    const m = p.machine || {};
+    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
+      el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly machine' : 'Waiting' }),
+      p.tier === 'signed' && m.until ? el('p', { text: 'Your machine is kept until ' + new Date(m.until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '. Renew it in the last 3 days.' }) : null,
+      p.tier === 'access' ? el('p', { text: 'Machines that stay on, long deployments, compute and app credits.' }) : null,
+      tierReq ? el('p', {}, el('span', { class: 'tag wait', text: tierReq.flags && tierReq.flags.length ? 'A person will look at it' : 'Approving…' })) : null,
+      el('div', { class: 'act' },
+        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'btn solid', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
+        p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
+    const c = p.credits || {};
+    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: '1 credit = 1 hour of a small machine.' })));
+    cards.append(credit('App credits', 'app', c.app || {}, el('p', { text: 'For apps that stay on.' })));
+    const ai = S.ai;
+    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'AI credits (models and video)' }),
+      el('p', { class: 'v' }, ai && ai.balance_usd != null ? '$' + num(ai.balance_usd) : '–', el('small', { text: 'USD' })),
+      el('p', { text: ai && ai.balance_usd != null ? ('One balance for language models and video. $' + num(ai.used_30d_usd || 0) + ' used in 30 days.') : 'Not turned on for your account yet. Ask and we set it up.' }),
+      el('div', { class: 'act' },
+        ['llm', 'video'].map((t) => ((c[t] || {}).pending || []).length ? el('span', { class: 'tag wait', text: (t === 'llm' ? 'LLM' : 'Video') + ' request waiting' })
+          : el('button', { class: 'btn', type: 'button', text: t === 'llm' ? 'Ask for LLM credits' : 'Ask for video credits', onclick: () => ask(t, t === 'llm' ? 'LLM credits' : 'video credits') })))));
+    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
+      el('p', { class: 'v', text: '.cyou or .shop' }),
+      el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
+      el('div', { class: 'act' }, el('span', { class: 'tag', text: (c.domain || {}).state === 'coming' ? 'Coming' : (c.domain || {}).state || '' }))));
+    // invites
+    const inv = p.invites || [];
+    const mail = el('input', { type: 'email', placeholder: 'friend@example.com', style: 'flex:1;min-width:0;border:1.5px solid #c9d7ee;border-radius:10px;padding:8px 12px;background:#fff;color:#0a1c44' });
+    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your invite' }),
+      inv.length ? inv.map((x) => el('p', { class: 'v', style: 'font-family:var(--mono);font-weight:500;font-size:26px' }, x.code, el('small', { text: x.uses_left ? 'unused' : 'used' }))) : el('p', { text: p.tier === 'access' ? 'No invites left.' : 'You get an invite to share once you have full access.' }),
+      inv.some((x) => x.uses_left) ? el('div', { class: 'act' },
+        el('button', { class: 'btn', type: 'button', text: 'Copy invite link', onclick: (e) => { navigator.clipboard.writeText(location.origin + '/access?code=' + inv.find((x) => x.uses_left).code); e.target.textContent = 'Copied'; } }),
+        p.mail ? el('form', { style: 'display:flex;gap:8px;width:100%', onsubmit: async (e) => { e.preventDefault(); try { const r = await call('/v1/web/access/invite', { token: S.me.token, email: mail.value }); S.msg = r.mail === 'sent' ? 'Invite sent to ' + mail.value + '.' : 'Could not send the mail; copy the link instead.'; render(); } catch (x) { S.msg = x.message; render(); } } }, mail, el('button', { class: 'btn solid', type: 'submit', text: 'Email it' })) : null) : null));
+    // code field
+    if (p.tier !== 'access') cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Have a code?' }), codeField({ light: true })));
+    // google
+    if (!p.google) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Sign in with Google' }), el('p', { text: 'Connect Google so you can sign in anywhere without your passkey.' }),
+      el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Connect Google', onclick: async () => { try { location.href = (await call('/v1/web/google/link', { token: S.me.token })).url; } catch (x) { S.msg = x.message; render(); } } }))));
+    if (p.admin) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Team' }), el('div', { class: 'act' }, el('a', { class: 'btn solid', href: '/access/admin', text: 'Open the queue' }))));
+    sheet.append(cards);
+    $app.append(hero, sheet);
+    if (tierReq) setTimeout(load, Math.max(2000, ((tierReq.wait_s || 0) + 1) * 1000));
+  }
+
+  async function openMachine() {
+    let url = MACHINES;
+    try { const r = await call('/v1/web/link-code', { token: S.me.token, aud: 'machines' }); url += '?lp=' + encodeURIComponent(r.code); } catch { /* the launcher's own sign-in still works */ }
+    location.href = url;
+  }
+
+  function afterNext() {
+    const n = sessionStorage.getItem('lp-access-next');
+    if (n === 'machines' && S.prof && S.prof.tier !== 'guest') { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
+    return false;
+  }
+
+  function render() {
+    nav();
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('g')) return viewJoin(h.get('g'), h.get('h'));
+    if (!S.me) return viewOut();
+    if (!S.prof) { $app.innerHTML = ''; return; }
+    if (!S.prof.building) return viewJoin(null);
+    return viewProfile();
+  }
+
+  async function load() {
+    if (!S.me) return render();
+    try { S.prof = await call('/v1/web/access/me', { token: S.me.token }); if (S.prof.handle !== S.me.handle) save({ token: S.me.token, handle: S.prof.handle }); }
+    catch (x) { if (x.status === 401) { forget(); S.msg = 'Your sign-in expired. Sign in again.'; } else S.msg = x.message; return render(); }
+    try {
+      const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token } });
+      S.ai = r.ok ? await r.json() : null;
+    } catch { S.ai = null; }
+    render();
+    afterNext();
+  }
+
+  // ------------------------------------------------------------------ start
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('code')) keepCode(qs.get('code'));
+  if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get('next')) try { sessionStorage.setItem('lp-access-next', hp.get('next')); } catch { /* */ }
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.token) S.me = s; } catch { /* */ }
+  if (hp.get('t')) { save({ token: hp.get('t'), handle: '' }); history.replaceState(null, '', location.pathname + location.search); }
+  if (hp.get('err')) { S.msg = hp.get('err'); history.replaceState(null, '', location.pathname + location.search); }
+  if (hp.get('linked')) { S.msg = 'Google is connected.'; history.replaceState(null, '', location.pathname + location.search); }
+  if (hp.get('g')) render(); else load();
+})();
