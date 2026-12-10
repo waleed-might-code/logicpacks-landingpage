@@ -125,20 +125,22 @@
   const SHARE = { private: ['g-private', 'Only me'], invited: ['g-invited', 'Invited'], link: ['g-link', 'Link'], public: ['g-public', 'Public'], pending: ['g-link', 'In review'] };
 
   // ---------------------------------------------------------------- hero
-  function net(apps) {
+  function net(apps, shelves) {
     const pos = [[118, 78], [96, 232], [300, 300], [452, 214], [438, 70], [262, 40], [200, 170]];
     const c = [296, 170];
     const g = sv('svg', { class: 'net', viewBox: '0 0 520 340', role: 'img', 'aria-label': apps.length ? apps.length + ' apps in this space' : 'An empty space' });
     const shown = apps.slice(0, 6);
-    const n = shown.length || 3;
+    const packsOnly = !shown.length && shelves > 0;   // a space of packs: small solid atoms, one per shelf (up to six)
+    const n = shown.length || (packsOnly ? Math.min(6, shelves) : 3);
     for (let i = 0; i < n; i++) {
       const [x, y] = pos[i];
-      g.append(sv('line', { class: 'bond' + (shown.length ? '' : ' empty'), x1: c[0], y1: c[1], x2: x, y2: y }));
+      g.append(sv('line', { class: 'bond' + (shown.length || packsOnly ? '' : ' empty'), x1: c[0], y1: c[1], x2: x, y2: y }));
       if (shown.length) g.append(sv('circle', { class: 'dot', cx: (c[0] + x) / 2, cy: (c[1] + y) / 2, r: 3 }));
     }
     for (let i = 0; i < n; i++) {
       const [x, y] = pos[i];
       const a = shown[i];
+      if (packsOnly) { g.append(sv('circle', { class: 'node', cx: x, cy: y, r: 13 }), sv('circle', { class: 'dot', cx: x, cy: y, r: 4 })); continue; }
       const logo = a && asset(a.logo, 'logo');
       g.append(sv('circle', { class: 'node' + (a ? '' : ' empty'), cx: x, cy: y, r: 31 }));
       if (logo) {
@@ -173,7 +175,7 @@
       const w = t.clientWidth;
       if (h1.scrollWidth > w && w > 0) h1.style.fontSize = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * w / h1.scrollWidth) + 'px';
     });
-    return el('section', { class: 'hero' }, t, net(m.apps));
+    return el('section', { class: 'hero' }, t, net(m.apps, m.shelves.length));
   }
 
   // ---------------------------------------------------------------- app cards
@@ -493,7 +495,7 @@
     const err = el('p', { class: 'err', role: 'alert' });
     const ts = el('div', { class: 'ts' });
     let free = false, checkT;
-    const fit = () => { input.style.flexBasis = Math.max(4, input.value.length + 1) + 'ch'; };
+    const fit = () => { input.style.width = Math.max(3, input.value.length || 3) * 0.66 + 0.2 + 'em'; };
     const check = () => {
       fit();
       const h = input.value = input.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '');

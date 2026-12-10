@@ -146,7 +146,7 @@ img { display: block; max-width: 100%; }
 .door form { width: 100%; max-width: 1100px; margin: 0 auto; }
 .claim { display: flex; align-items: baseline; flex-wrap: wrap; font: 800 clamp(34px, 7.6vw, 112px)/1 var(--f); letter-spacing: -.06em; margin: 0; }
 .claim .pre { color: rgba(234,243,255,.34); }
-.claim input { flex: 1 1 4ch; min-width: 4ch; width: 4ch; background: none; border: 0; border-bottom: .045em solid rgba(134,239,172,.4); padding: 0 0 .04em; font: inherit; letter-spacing: inherit; color: var(--mint); caret-color: var(--green); border-radius: 0; }
+.claim input { flex: 0 1 auto; min-width: 2em; max-width: 100%; width: 2.2em; background: none; border: 0; border-bottom: .045em solid rgba(134,239,172,.4); padding: 0 0 .04em; font: inherit; letter-spacing: inherit; color: var(--mint); caret-color: var(--green); border-radius: 0; }
 .claim input::placeholder { color: rgba(134,239,172,.28); }
 .claim input:focus-visible { outline: 0; border-bottom-color: var(--green); }
 .hint { min-height: 22px; margin: 16px 0 0; font: 500 13px var(--mono); color: rgba(234,243,255,.55); display: flex; align-items: center; gap: 9px; }
