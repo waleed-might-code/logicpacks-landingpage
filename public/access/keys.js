@@ -138,6 +138,14 @@ Give me one small task at a time. Wait for my output before the next one. If I g
 For security, only use the practice targets inside my own machine. Never scan or test anything that is not mine.`],
   ];
 
+  // What people pay, read from the gateway on the date shown. The live list is GET /ai/v1/models.
+  const PRICED = '17 Dec 2026';
+  const PRICES = [
+    ['Images, each', [['nanobanana-lite-MF', '$0.04'], ['gpt-image-2-MF', '1K $0.06 · 2K $0.08 · 4K $0.20'], ['nanobanana-2-MF', '1K $0.07 · 2K $0.09 · 4K $0.11'], ['seedream-5.5-MF', '2K $0.10']]],
+    ['Video, per second', [['seedance-2.0-mini-YH', '480p $0.07 · 720p $0.11'], ['seedance-2.0-fast-YH', '480p $0.10 · 720p $0.12'], ['seedance-2.5-flash-YH', '480p $0.13 · 720p $0.18'], ['seedance-2.0-YH', '480p $0.13 · 720p $0.21 · 1080p $0.42'], ['seedance-2.5-YH', '480p $0.21 · 720p $0.27 · 1080p $0.69']]],
+    ['Chat, per million tokens', [['deepseek-flash', 'in $1.20 · out $4.80'], ['deepseek-v4-pro', 'in $5.28 · out $15.84']]],
+  ];
+
   function prompts(box, { el }) {
     box.replaceChildren(
       el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your machine, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
@@ -146,7 +154,9 @@ For security, only use the practice targets inside my own machine. Never scan or
         const b = el('button', { class: 'btn solid', type: 'button', text: 'Copy prompt', onclick: async () => { try { await navigator.clipboard.writeText(full); b.textContent = 'Copied'; } catch { b.textContent = 'Open it and copy'; } setTimeout(() => { b.textContent = 'Copy prompt'; }, 1600); } });
         return el('div', { class: 'acard k-item' }, el('div', { class: 'k-top' }, el('b', { text: title }), need ? el('span', { class: 'tag', text: 'Uses ' + NAMES[need][0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) }) : el('span', { class: 'tag', text: 'Free' })),
           el('p', { text: what }), el('details', {}, el('summary', { text: 'Read it' }), el('pre', { class: 'k-code', text: full })), el('div', { class: 'act' }, b));
-      }));
+      }),
+      el('div', { class: 'acard' }, el('h2', { text: 'Models and prices' }), PRICES.map(([title, rows]) => el('div', { class: 'k-prices' }, el('h3', { text: title }), el('dl', {}, rows.map(([m, c]) => el('div', {}, el('dt', { text: m }), el('dd', { text: c })))))),
+        el('p', { class: 'k-dim', text: 'Rounded, checked ' + PRICED + '. A 4-second 480p clip is about $0.28. Chat is half price off-peak. Prices can change: your AI sees the exact ones at /ai/v1/models.' })));
   }
   return { keys, prompts };
 })();
