@@ -16,6 +16,9 @@ body.acc { background: var(--void); }
 .code input { flex: 1; min-width: 0; border: 0; background: none; color: #eaf3ff; padding: 13px 14px; font: 500 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .code input::placeholder { color: rgba(234,243,255,.4); letter-spacing: .02em; text-transform: none; font-family: var(--f); }
 .code button { border: 0; background: var(--green); color: #03140b; font: 600 14px var(--f); padding: 0 18px; }
+.code.plain input { text-transform: none; letter-spacing: 0; font-family: var(--f); }
+.code.plain button:disabled { opacity: .6; }
+.mailin { width: 100%; max-width: 420px; display: grid; gap: 10px; }
 .code.light { background: #fff; border-color: #c9d7ee; }
 .code.light input { color: var(--navy); }
 .code.light input::placeholder { color: var(--navy2); }

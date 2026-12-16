@@ -1,4 +1,4 @@
-/* logicpacks.io/access: Google sign-in, the access list form, the profile (tier, supportID, credits by type, invites, requests).
+/* logicpacks.io/access: Google or email-code sign-in, the access list form, the profile (tier, supportID, credits by type, invites, requests).
    Talks to the registry (registry/access.py): /v1/web/google/*, /v1/web/access/*. The session is the same web session as
    /u and /reviewers (localStorage lp-review-session). Nothing private is in this file or in the page source. */
 (() => {
@@ -60,12 +60,54 @@
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in with Google to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }
     } }, inp, el('button', { type: 'submit', text: 'Use code' }));
     return el('div', {}, f, err);
+  }
+
+  // ------------------------------------------------------------------ email code
+  const TURNSTILE = '0x4AAAAAAGimQJ7p4kupfG4J';
+  let tsToken = '', tsId = null;
+  function turnstile(box) {
+    if (LOCAL) return;   // a local registry has no human check
+    const draw = () => { try { tsId = window.turnstile.render(box, { sitekey: TURNSTILE, theme: 'dark', callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; } }); } catch { /* */ } };
+    if (window.turnstile) return draw();
+    const s = el('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true });
+    s.onload = draw; document.head.append(s);
+  }
+  function emailField() {
+    const box = el('div', { class: 'mailin' }), ts = el('div');
+    const err = el('p', { class: 'err', role: 'alert' });
+    const askMail = () => {
+      const inp = el('input', { type: 'email', required: true, autocomplete: 'email', inputmode: 'email', 'aria-label': 'Email', placeholder: 'you@example.com' });
+      const btn = el('button', { type: 'submit', text: 'Email me a code' });
+      box.replaceChildren(el('form', { class: 'code plain', onsubmit: async (e) => {
+        e.preventDefault(); err.textContent = '';
+        if (!LOCAL && !tsToken) { err.textContent = 'One second, checking you are human. Then try again.'; return; }
+        btn.disabled = true;
+        try { const r = await call('/v1/web/access/email-code', { email: inp.value.trim(), turnstile: tsToken }); askCode(r.id, inp.value.trim()); }
+        catch (x) { err.textContent = x.message; btn.disabled = false; }
+        if (tsId !== null && window.turnstile) { try { window.turnstile.reset(tsId); } catch { /* */ } tsToken = ''; }
+      } }, inp, btn), ts, err);
+    };
+    const askCode = (id, mail) => {
+      const inp = el('input', { type: 'text', required: true, inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 7, 'aria-label': '6-digit code', placeholder: '6-digit code' });
+      const btn = el('button', { type: 'submit', text: 'Sign in' });
+      box.replaceChildren(el('form', { class: 'code plain', onsubmit: async (e) => {
+        e.preventDefault(); err.textContent = ''; btn.disabled = true;
+        try {
+          const r = await call('/v1/web/access/email-verify', { id, code: inp.value });
+          S.msg = null;
+          if (r.token) { save({ token: r.token, handle: r.handle }); load(); } else viewJoin(r.ticket, r.handle);
+        } catch (x) { err.textContent = x.message; btn.disabled = false; inp.select(); }
+      } }, inp, btn), el('p', { class: 'a-note' }, 'Sent to ' + mail + '. Check spam too. ', el('button', { class: 'quiet', type: 'button', text: 'Use another email', onclick: askMail })), ts, err);
+      inp.focus();
+    };
+    askMail(); turnstile(ts);
+    return box;
   }
 
   // ------------------------------------------------------------------ views
@@ -74,8 +116,9 @@
     $app.append(el('section', { class: 'a-hero' },
       el('p', { class: 'a-k', text: 'access list' }),
       el('h1', { class: 'a-big', text: 'Get a machine.' }),
-      el('p', { class: 'a-lede', text: 'Sign in with Google and say what you are building. You get a machine for a week, renewed as long as you use it. An invite code gives full access.' }),
+      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get a machine for a week, renewed as long as you use it. An invite code gives full access.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
+      el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
       S.msg ? el('p', { class: 'err', role: 'alert', text: S.msg }) : null,
       el('p', { class: 'a-note' }, 'Already have a space? ', el('a', { href: '/u', text: 'Sign in with your passkey' }), ', then come back here.')));
