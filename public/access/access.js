@@ -50,7 +50,7 @@
 
   function googleUrl(next) { return API + '/v1/web/google/start?next=' + (next || 'access'); }
 
-  const creditText = (g) => Object.entries(g).map(([t, n]) => num(n) + ' ' + (t === 'gpu' ? 'GPU' : t) + ' credits').join(' and ');
+  const creditText = (g) => Object.entries(g).map(([t, n]) => t === 'creative' ? '$' + num(n) + ' creative grant' : num(n) + (t === 'gpu' ? ' heavy compute' : ' compute') + ' credits').join(' and ');
 
   function codeField({ light, onDone } = {}) {
     const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Credits or invite code', placeholder: 'Credits or invite code', value: savedCode() });
@@ -162,25 +162,26 @@
 
   function credit(name, key, c, extra) {
     const pend = (c.pending || []).length;
+    const asks = (c.history || []).filter((h) => h.kind !== 'grant' && h.status !== 'approved');   // grants are in "Your grants"
     const v = c.balance != null ? c.balance : c.granted;
     return el('div', { class: 'acard' },
       el('h2', { text: name }),
-      el('p', { class: 'v' }, num(v), el('small', { text: c.unit === 'usd' ? 'USD' : c.unit || '' })),
-      c.balance != null ? el('p', { text: num(c.granted) + ' granted in total' }) : null,
+      el('p', { class: 'v' }, (c.unit === 'usd' ? '$' : '') + num(v || 0), el('small', { text: c.unit === 'usd' ? '' : c.unit || '' })),
+      c.balance != null ? el('p', { text: (c.unit === 'usd' ? '$' : '') + num(c.granted) + ' granted in total' }) : null,
       extra || null,
       el('div', { class: 'act' },
-        pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for more', onclick: () => ask(key, name) })),
-      (c.history || []).length ? el('ul', { class: 'hist' }, c.history.slice(0, 8).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + ' ' : '') + (h.status || '') })))) : null);
+        pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: v ? 'Ask for more' : 'Request', onclick: () => ask(key, name) })),
+      asks.length ? el('ul', { class: 'hist' }, asks.slice(0, 5).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.name || h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + ' ' : '') + (h.status || '') })))) : null);
   }
 
   function ask(type, name) {
     const d = el('dialog');
     const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
-    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'llm' || type === 'video' ? 'USD, e.g. 5' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
+    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'creative' ? 'USD, e.g. 5' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
     const err = el('p', { class: 'err' });
     d.append(el('form', { class: 'form', method: 'dialog', onsubmit: async (e) => {
       e.preventDefault();
-      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? Number(amt.value) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within 15 minutes.'; load(); }
+      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? Number(amt.value) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
       catch (x) { err.textContent = x.message; }
     } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }), type === 'unblock' ? null : el('label', {}, 'How much', amt),
     el('label', {}, 'Why', reason), err,
@@ -217,22 +218,17 @@
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
       el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly machine' : 'Waiting' }),
       p.tier === 'signed' && m.until ? el('p', { text: 'Your machine is kept until ' + new Date(m.until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '. Renew it in the last 3 days.' }) : null,
-      p.tier === 'access' ? el('p', { text: 'Machines that stay on, long deployments, compute and app credits.' }) : null,
+      p.tier === 'access' ? el('p', { text: 'More machine time every day, compute credits and a creative grant.' }) : null,
       tierReq ? el('p', {}, el('span', { class: 'tag wait', text: tierReq.flags && tierReq.flags.length ? 'A person will look at it' : 'Approving…' })) : null,
       el('div', { class: 'act' },
         p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'btn solid', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
-    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Used after your free daily minutes. 1 credit = 1 hour of a small machine.' })));
-    cards.append(credit('App credits', 'app', c.app || {}, el('p', { text: 'For apps that stay on.' })));
-    const ai = S.ai;
-    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'AI credits (models and video)' }),
-      el('p', { class: 'v' }, ai && ai.balance_usd != null ? '$' + num(ai.balance_usd) : ((c.ai || {}).granted ? '$' + num(c.ai.granted) : '–'), el('small', { text: 'USD' })),
-      el('p', { text: ai && ai.balance_usd != null ? ('One balance for language models, images and video, also when you run other people\'s apps. $' + num(ai.used_30d_usd || 0) + ' used in 30 days.') : (c.ai || {}).granted ? 'Comes with full access: models, images and video, also in apps you run.' : 'Not turned on for your account yet. Ask and we set it up.' }),
-      el('div', { class: 'act' },
-        ['llm', 'video'].map((t) => ((c[t] || {}).pending || []).length ? el('span', { class: 'tag wait', text: (t === 'llm' ? 'LLM' : 'Video') + ' request waiting' })
-          : el('button', { class: 'btn', type: 'button', text: t === 'llm' ? 'Ask for LLM credits' : 'Ask for video credits', onclick: () => ask(t, t === 'llm' ? 'LLM credits' : 'video credits') })))));
+    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Machines and apps, after your free daily minutes. 1 credit = 1 hour of a small machine.' })));
+    const ai = S.ai, cr = Object.assign({}, c.creative || {});
+    if (ai && ai.balance_usd != null) cr.balance = ai.balance_usd;
+    cards.append(credit('Creative grant', 'creative', cr, el('p', { text: 'AI images and video, and the models behind them.' })));
     const gpu = c.gpu || {};
     const em = c.email || {};
     if (em.state && em.state !== 'off') {
@@ -255,7 +251,7 @@
         act, box,
         em.account ? el('div', { class: 'act' }, (em.pending || []).length ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for a higher limit', onclick: () => ask('email', 'email limit') })) : null));
     }
-    cards.append(credit('GPU credits', 'gpu', gpu, el('p', { text: gpu.price ? gpu.price : 'For packs that need a GPU (splats, 3D, video models). Ask and we set it up.' })));
+    cards.append(credit('Heavy compute', 'gpu', gpu, el('p', { text: 'Rented GPUs for 3D, rendering and video models.' + (gpu.price ? ' ' + gpu.price : '') })));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
       el('p', { class: 'v', text: '.cyou or .shop' }),
       el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
@@ -274,6 +270,9 @@
     if (!p.google) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Sign in with Google' }), el('p', { text: 'Connect Google so you can sign in anywhere without your passkey.' }),
       el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Connect Google', onclick: async () => { try { location.href = (await call('/v1/web/google/link', { token: S.me.token })).url; } catch (x) { S.msg = x.message; render(); } } }))));
     if (p.admin) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Team' }), el('div', { class: 'act' }, el('a', { class: 'btn solid', href: '/access/admin', text: 'Open the queue' }))));
+    const gs = p.grants || [];
+    if (gs.length) cards.prepend(el('div', { class: 'acard grants' }, el('h2', { text: 'Your grants' }),
+      el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: (g.unit === 'usd' ? '$' + num(g.amount) : num(g.amount) + ' credits') + (g.name !== g.for ? ' · ' + g.for : '') + (g.ready ? '' : ' · being set up') }), el('time', { text: day(g.ts) }))))));
     sheet.append(cards);
     $app.append(hero, sheet);
     if (tierReq) setTimeout(load, Math.max(2000, ((tierReq.wait_s || 0) + 1) * 1000));

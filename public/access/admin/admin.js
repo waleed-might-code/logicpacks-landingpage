@@ -34,6 +34,8 @@
   const show = (d) => { out.hidden = false; out.textContent = JSON.stringify(d, null, 2); };
   const fail = (x) => { out.hidden = false; out.textContent = 'Error: ' + x.message; };
 
+  const GN = { compute: 'Compute credits', app: 'Compute credits', creative: 'Creative grant ($)', video: 'Creative grant ($)', llm: 'Creative grant ($)', gpu: 'Heavy compute (GPU)', email: 'Email daily limit', domain: 'Domain' };
+  const GRANTABLE = ['compute', 'app', 'creative', 'video', 'llm', 'gpu'];
   async function queue(box, status) {
     box.textContent = 'Loading…';
     try {
@@ -44,13 +46,14 @@
         requests.map((r) => {
           const amt = el('input', { type: 'number', step: 'any', value: r.amount == null ? '' : r.amount });
           const note = el('input', { placeholder: 'note', style: 'width:140px' });
+          const gname = el('input', { placeholder: 'grant name they see', style: 'width:160px' });
           return el('tr', {}, el('td', { text: when(r.ts) }),
             el('td', {}, el('b', { text: r.support_id || '' }), el('br'), '@' + r.handle, el('br'), el('small', { text: (r.tier || '') + ' · ' + (r.email || '') })),
-            el('td', { text: r.type }), el('td', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'email', 'domain'].includes(r.type) ? amt : (r.amount || '')),
+            el('td', { text: GN[r.type] || r.type }), el('td', {}, GRANTABLE.concat('email', 'domain').includes(r.type) ? amt : (r.amount || '')),
             el('td', {}, r.reason || '', r.building ? el('div', { style: 'color:#4d6190;font-size:12.5px', text: 'Building: ' + r.building }) : null),
             el('td', { text: (r.flags || []).join(', ') }),
-            status === 'pending' ? el('td', {}, note, ' ',
-              el('button', { class: 'btn solid', text: 'Approve', onclick: async () => { try { show(await call('decide', { id: r.id, approve: true, note: note.value, amount: amt.value === '' ? undefined : Number(amt.value) })); queue(box, status); } catch (x) { fail(x); } } }), ' ',
+            status === 'pending' ? el('td', {}, GRANTABLE.includes(r.type) ? gname : null, ' ', note, ' ',
+              el('button', { class: 'btn solid', text: 'Approve', onclick: async () => { try { show(await call('decide', { id: r.id, approve: true, name: gname.value, note: note.value, amount: amt.value === '' ? undefined : Number(amt.value) })); queue(box, status); } catch (x) { fail(x); } } }), ' ',
               el('button', { class: 'btn', text: 'Deny', onclick: async () => { try { show(await call('decide', { id: r.id, approve: false, note: note.value })); queue(box, status); } catch (x) { fail(x); } } })) : el('td', { text: (r.approver || '') + ' ' + when(r.decided_ts) }));
         })));
     } catch (x) { box.textContent = x.message; }
@@ -58,14 +61,15 @@
 
   function person() {
     const who = el('input', { placeholder: 'LP-7K3Q, @handle or email', style: 'width:240px' });
-    const type = el('select', {}, ['compute', 'app', 'llm', 'video', 'gpu', 'email', 'domain'].map((t) => el('option', { text: t })));
+    const type = el('select', { 'aria-label': 'Grant type' }, ['compute', 'creative', 'gpu', 'email', 'domain'].map((t) => el('option', { value: t, text: GN[t] })));
+    const gname = el('input', { placeholder: 'grant name they see (anything)', style: 'width:220px' });
     const amount = el('input', { type: 'number', step: 'any', placeholder: 'amount', style: 'width:110px' });
     const reason = el('input', { placeholder: 'reason (shown to them for ban/slow)', style: 'width:300px' });
     const mem = el('input', { type: 'number', step: '0.5', placeholder: 'GB', style: 'width:80px' });
     const go = (a, b) => async () => { try { show(await call(a, { who: who.value, reason: reason.value, ...b() })); } catch (x) { fail(x); } };
     return el('div', {},
       el('div', { class: 'tools' }, who, el('button', { class: 'btn solid', text: 'Look up', onclick: go('person', () => ({})) })),
-      el('div', { class: 'tools' }, type, amount, reason, el('button', { class: 'btn', text: 'Grant', onclick: go('grant', () => ({ type: type.value, amount: Number(amount.value) })) })),
+      el('div', { class: 'tools' }, type, amount, gname, reason, el('button', { class: 'btn', text: 'Grant', onclick: go('grant', () => ({ name: gname.value, type: type.value, amount: Number(amount.value) })) })),
       el('div', { class: 'tools' },
         el('button', { class: 'btn', text: 'Ban', onclick: go('state', () => ({ state: 'banned' })) }),
         el('button', { class: 'btn', text: 'Slow down', onclick: go('state', () => ({ state: 'slowed', slow: 0.5 })) }),
@@ -79,15 +83,15 @@
     const uses = el('input', { type: 'number', value: '1', style: 'width:70px' });
     const note = el('input', { placeholder: 'note (e.g. launch batch)' });
     const num = (v, aria) => el('input', { type: 'number', min: '0', value: v, 'aria-label': aria, style: 'width:80px' });
-    const cn = num('1', 'how many codes'), cu = num('100', 'uses each'), cc = num('20', 'compute credits'), ca = num('0', 'app credits'), cg = num('0', 'gpu credits'), cd = num('30', 'days valid');
-    const cnote = el('input', { placeholder: 'note (e.g. launch week)' });
+    const cn = num('1', 'how many codes'), cu = num('100', 'uses each'), cc = num('20', 'compute credits'), ca = num('0', 'creative grant in dollars'), cg = num('0', 'heavy compute credits'), cd = num('30', 'days valid');
+    const cnote = el('input', { placeholder: 'grant name they see (e.g. Launch week)' });
     const label = el('input', { placeholder: 'token label, e.g. haroon-agent' });
     const scopes = ['read', 'approve', 'grant', 'ban'].map((s) => el('label', { style: 'display:inline-flex;gap:4px' }, el('input', { type: 'checkbox', value: s, checked: s === 'read' || s === 'approve' }), s));
     const email = el('input', { placeholder: 'verified Google email' });
     const handle = el('input', { placeholder: '@handle' });
     return el('div', {},
       el('div', { class: 'tools' }, 'Full access codes:', n, 'uses each', uses, note, el('button', { class: 'btn', text: 'Make codes', onclick: async () => { try { show(await call('codes', { count: Number(n.value), uses: Number(uses.value), note: note.value })); } catch (x) { fail(x); } } })),
-      el('div', { class: 'tools' }, 'Credits codes:', cn, 'uses each', cu, 'compute', cc, 'app', ca, 'gpu', cg, 'days', cd, cnote, el('button', { class: 'btn', text: 'Make credits codes', onclick: async () => { try { show(await call('codes', { kind: 'credits', count: Number(cn.value), uses: Number(cu.value), expires_days: Number(cd.value) || undefined, note: cnote.value, grants: { compute: Number(cc.value), app: Number(ca.value), gpu: Number(cg.value) } })); } catch (x) { fail(x); } } })),
+      el('div', { class: 'tools' }, 'Credits codes:', cn, 'uses each', cu, 'compute', cc, 'creative $', ca, 'heavy compute', cg, 'days', cd, cnote, el('button', { class: 'btn', text: 'Make credits codes', onclick: async () => { try { show(await call('codes', { kind: 'credits', count: Number(cn.value), uses: Number(cu.value), expires_days: Number(cd.value) || undefined, note: cnote.value, name: cnote.value, grants: { compute: Number(cc.value), creative: Number(ca.value), gpu: Number(cg.value) } })); } catch (x) { fail(x); } } })),
       el('div', { class: 'tools' }, 'Agent token:', label, ...scopes, el('button', { class: 'btn', text: 'Make token', onclick: async () => { try { show(await call('tokens', { label: label.value, scopes: scopes.map((l) => l.firstChild).filter((c) => c.checked).map((c) => c.value) })); } catch (x) { fail(x); } } }),
         el('button', { class: 'btn', text: 'List tokens', onclick: async () => { try { show(await call('tokens/list')); } catch (x) { fail(x); } } })),
       el('div', { class: 'tools' }, 'Link Google email to an existing handle:', email, handle, el('button', { class: 'btn', text: 'Link', onclick: async () => { try { show(await call('link-email', { email: email.value, handle: handle.value })); } catch (x) { fail(x); } } })),
