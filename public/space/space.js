@@ -273,14 +273,14 @@
     try { const r = await fetch('/apps.live.json', { cache: 'no-store' }); if (r.ok) { S.live = await r.json(); if (S.pub && (S.pub.apps || []).some(a => !a.runs_today && liveLaunch(a))) render(); } } catch { /* the registry's answer stands */ }
   }
 
-  // the launch line-up (2026-12-17): what the Machines open for visitors. Any other app says Coming soon, whatever the registry answers.
+  // the launch line-up (2026-12-17): what the Machines open for visitors. Any other launcher route says Coming soon, whatever the registry answers; an app on its own address (pay.logicpacks.io) is not a machine and still opens.
   const LINEUP = ['terminal', 'cyber', 'python', 'jupyter', 'excalidraw', 'opencode'];
   function runBtn(a) {
     if (!a.runs_today && liveLaunch(a)) a = Object.assign({}, a, { runs_today: true, launch_url: liveLaunch(a) });
     const inst = a.instance;
     if (a.role === 'backend') return null;
     if (inst && inst.state === 'running' && inst.url) return el('a', { class: 'go', href: inst.url, target: '_blank', rel: 'noopener' }, icon('mark'), el('span', { text: 'Open' }));
-    if (!a.runs_today || !LINEUP.includes(runKey(a.launch_url))) return el('span', { class: 'go wait' }, el('span', { text: 'Coming soon' }));
+    if (!a.runs_today || (runKey(a.launch_url) && !LINEUP.includes(runKey(a.launch_url)))) return el('span', { class: 'go wait' }, el('span', { text: 'Coming soon' }));
     if (S.launchUp === false) return el('span', { class: 'go wait' }, el('span', { text: 'Back in a bit' }));
     const go = el('a', { class: 'go', href: a.launch_url, target: '_blank', rel: 'noopener', 'data-run': a.pack }, icon('mark'), el('span', { text: 'Run' }));
     if (a.reviewed === false && !isOwner()) go.addEventListener('click', (e) => { e.preventDefault(); warnRun(a); });
