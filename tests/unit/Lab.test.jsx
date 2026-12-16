@@ -576,10 +576,10 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
 
 describe('Home pop-up live per tool (Machines agent confirmations, 2026-12-05)', () => {
   it('confirmed tools open the pop-up; held tools keep the command panel; GPU never opens one', async () => {
-    expect(LAUNCH_TOOLS.filter((t) => t.popupLive).map((t) => t.id).sort()).toEqual(['claude', 'codex', 'cyber', 'jupyter', 'opencode', 'python', 'terminal']);
+    expect(LAUNCH_TOOLS.filter((t) => t.popupLive).map((t) => t.id).sort()).toEqual(['cyber', 'jupyter', 'python', 'terminal']);
     renderAt('/');
-    // Every tool card opens the pop-up now; GPU stays a link (checked in the launch-cards tests).
-    expect(LAUNCH_TOOLS.filter((t) => t.run && !t.popupLive)).toEqual([]);
+    // OpenCode needs an account (2026-12-17): it keeps the command panel with the launcher link. GPU stays a link.
+    expect(LAUNCH_TOOLS.filter((t) => t.run && !t.popupLive).map((t) => t.id)).toEqual(['opencode']);
     const term = screen.getByRole('button', { name: /^Terminal:/ });
     expect(term).toHaveAttribute('aria-haspopup', 'dialog');
     fireEvent.click(term);

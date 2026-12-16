@@ -115,7 +115,7 @@
     if (scroll) sec.scrollIntoView({ block: 'start' }); page(); }
 
   /* ---------- the sheet: one search box, two groups (our apps, packs from Spaces) ---------- */
-  const vm = $('#vm'), vmIn = $('#vmIn'), vmApps = $('#vmApps'), vmPacks = $('#vmPacks'), vmMore = $('#vmMore'), vmAppsN = $('#vmAppsN'), NOTYET = 'Preview, not runnable yet';
+  const vm = $('#vm'), vmIn = $('#vmIn'), vmApps = $('#vmApps'), vmPacks = $('#vmPacks'), vmMore = $('#vmMore'), vmAppsN = $('#vmAppsN'), NOTYET = window.LPflags && window.LPflags.lineup ? 'Coming soon' : 'Preview, not runnable yet';
   let COMM = false, vmAll = false, vmOn = false, vmFrom = null, vmTok = 0, vmList = [], vmShown = 0, vmSp = 0, vmSpaces = null, vmBusy = false, qT = 0;
   const norm = t => String(t || '').toLowerCase();
   function appRows(q) { const L = (window.LPcat && window.LPcat.all) || [], w = norm(q).split(/\s+/).filter(Boolean);
@@ -128,7 +128,7 @@
       let t; if (a.img) { t = new Image(); t.loading = 'lazy'; t.alt = ''; t.src = a.img; t.onerror = () => t.replaceWith(el('i', 't')); } else t = el('i', 't');
       const s = el('span'); const nm = el('b'); if (window.LPhas && window.LPhas(a.key)) nm.innerHTML = window.LPicon(a.key, a.key); nm.append(a.name); s.append(nm, el('small', '', [a.outcome, a.alt_to.length ? 'in place of ' + a.alt_to.slice(0, 2).join(', ') : ''].filter(Boolean).join(' · ')));
       b.append(t, s); b.addEventListener('click', () => window.LPapp && window.LPapp.show(a.key, b.getBoundingClientRect())); li.appendChild(b);
-      if (a.run) { const o = el('a', 'va-o', 'Open'); o.href = a.run; o.target = '_blank'; o.rel = 'noopener'; li.appendChild(o); } else li.appendChild(el('em', 'va-n', NOTYET));
+      if (a.run) { const o = el('a', 'va-o', a.way || 'Sign in'); o.href = a.run; o.target = '_blank'; o.rel = 'noopener'; li.appendChild(o); } else li.appendChild(el('em', 'va-n', NOTYET));
       vmApps.appendChild(li); } }
   function packMsg(t, retry) { vmPacks.querySelector('.cm-msg')?.remove(); const li = el('li', 'cm-msg' + (retry ? ' err' : ''), t); if (retry) { const b = el('button', 'chip', 'Try again'); b.type = 'button'; b.addEventListener('click', retry); li.appendChild(b); } vmPacks.appendChild(li); }
   function showPacks(n) { const add = vmList.slice(vmShown, vmShown + n); for (const p of add) vmPacks.appendChild(card(p, 'li')); vmShown += add.length; }
@@ -142,7 +142,7 @@
     finally { if (tok === vmTok) { vmBusy = false; vmMore.disabled = false; } } }
   function resetPacks() { vmPacks.innerHTML = ''; vmList = []; vmShown = 0; vmSp = 0; vmMore.hidden = true; }
   function search() { vmTok++; vmBusy = false; appRows(vmIn.value.trim()); if (!COMM) return; resetPacks(); packMsg('Loading…'); clearTimeout(qT); qT = setTimeout(() => vmPage(true), vmIn.value.trim() ? 260 : 0); }
-  function openVm() { if (!vm || vmOn) return; window.LPfind && window.LPfind.close(); vmOn = true; vmFrom = document.activeElement; vmAll = false; vm.classList.add('on'); vm.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('vm-on'); vmIn.value = ''; search(); vmIn.focus({ preventScroll: true }); }
+  function openVm() { if (!vm || vmOn || (window.LPflags && window.LPflags.apps === false)) return; window.LPfind && window.LPfind.close(); vmOn = true; vmFrom = document.activeElement; vmAll = false; vm.classList.add('on'); vm.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('vm-on'); vmIn.value = ''; search(); vmIn.focus({ preventScroll: true }); }
   function closeVm() { if (!vmOn) return; vmOn = false; vmTok++; vm.classList.remove('on'); vm.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('vm-on'); if (vmFrom && vmFrom.focus) vmFrom.focus({ preventScroll: true }); }
   window.LPvm = { get open() { return vmOn; }, get community() { return COMM; }, show: openVm, close: closeVm };
   if (vm) {

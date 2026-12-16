@@ -12,9 +12,9 @@
   const FL = window.LPflags || {}, OC = Array.isArray(FL.outcomes) && FL.outcomes.length ? FL.outcomes : null;
   const PACKS = OC ? OC.map(o => [o.name, o.shape, o.key]) : [['Rank on Google', 0, 'openseo'], ['Track every customer', 1, 'twenty'], ['Automate the busywork', 2, 'n8n'], ['Sketch it together', 3, 'excalidraw'], ['Dashboards for any data', 0, 'grafana'], ['Send the newsletter', 2, 'listmonk-dash']];
   const PH = innerWidth < 760;
-  const LAY = OC ? OC.map((o, i) => PH ? [[15, 24, 92], [39, 34, 84], [62, 22, 88], [86, 34, 84], [26, 74, 84], [50, 80, 88], [74, 74, 84]][i % 7] : [7 + 86 * i / Math.max(1, OC.length - 1), i % 2 ? 58 : 36, i % 2 ? 112 : 128]) : PH ? [[30, 15, 140], [76, 11, 92], [70, 40, 118], [26, 52, 96], [42, 80, 112], [80, 72, 88]]
+  const LAY = OC ? OC.map((o, i) => PH ? [14 + 72 * i / Math.max(1, OC.length - 1), i % 2 ? 56 : 36, 88] : [14 + 72 * i / Math.max(1, OC.length - 1), i % 2 ? 56 : 38, 128]) : PH ? [[30, 15, 140], [76, 11, 92], [70, 40, 118], [26, 52, 96], [42, 80, 112], [80, 72, 88]]
                  : [[12, 52, 210], [30, 22, 120], [47, 60, 170], [63, 24, 110], [78, 58, 150], [92, 30, 92]];
-  const BONDS = OC ? (PH ? [[0, 1], [1, 2], [2, 3], [3, 6], [6, 5], [5, 4]].filter(b => b[0] < OC.length && b[1] < OC.length) : OC.slice(1).map((o, i) => [i, i + 1])) : PH ? [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [1, 2], [3, 4]] : [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [2, 4], [4, 5], [3, 5]];
+  const BONDS = OC ? OC.slice(1).map((o, i) => [i, i + 1]) : PH ? [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [1, 2], [3, 4]] : [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [2, 4], [4, 5], [3, 5]];
   const shelf = $('#shelf'), can = shelf && shelf.querySelector('.shelf-gl'), cx2 = can && can.getContext('2d');
   let shelfIn = 0, shelfT0 = 0, hoverPk = -1, tags = [], lastT = performance.now();
   const mols = PACKS.map(([name, sh], i) => ({ name, sh, yaw: i * 1.3, pitch: .35 + (i % 3) * .12, spin: (.18 + (i % 4) * .06) * (i % 2 ? -1 : 1), kick: 0, hl: 0 }));
@@ -22,15 +22,17 @@
   const OUT = OC ? OC.map(o => o.line) : ['Ranking you on Google', 'Tracking every customer', 'Automating the busywork', 'Sketching with your team', 'Putting any data on a dashboard', 'Sending the newsletter'];
   const outSlot = $('#outSlot'); let act = 0, actAt = 0, hold = 0;
   let want = 0;
-  // the frame: the real output of the lit outcome. A clip is only asked for when its outcome is lit and the section is near; Verified and Run need a route and a recorded run
-  const oF = OC && $('#out'), oM = $('#outM'), oEls = []; let outNear = false;
-  const okRoute = o => /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9][a-z0-9:._\/-]*$/.test(o.run || '') && /^\d{4}-\d\d-\d\d/.test(o.ran || '') && !!o.pack;
+  // the frame: the lit outcome's clip, muted. A clip is only asked for when its outcome is lit and the section is near; a tap opens it large
+  const oF = OC && $('#out'), oM = $('#outM'), oEls = [], big = $('#big'), bigV = $('#bigV'); let outNear = false;
   function outShow(i) { if (!oF || !outNear) return; const o = OC[i], base = 'assets/outcomes/' + o.key; let m = oEls[i];
-    if (!m) { m = oEls[i] = document.createElement(o.video && !RM ? 'video' : 'img'); if (m.tagName === 'VIDEO') { m.muted = m.loop = m.playsInline = true; m.setAttribute('muted', ''); m.setAttribute('playsinline', ''); m.preload = 'auto'; m.poster = base + '.jpg'; m.src = base + '.mp4'; m.setAttribute('aria-label', o.name); } else { m.alt = o.name; m.src = base + '.jpg'; } oM.appendChild(m); }
-    oEls.forEach((e, j) => { if (!e) return; e.classList.toggle('on', j === i); if (e.tagName === 'VIDEO') { if (j === i) { const p = e.play(); p && p.catch(() => {}); } else e.pause(); } });
-    const ok = okRoute(o), run = $('#outRun'); $('#outName').textContent = o.name; const st = $('#outState'); st.textContent = ok ? 'Verified' : 'Coming soon'; st.className = ok ? 'ok' : ''; run.hidden = !ok; if (ok) run.href = o.run; else run.removeAttribute('href'); }
+    if (!m) { m = oEls[i] = document.createElement(RM ? 'img' : 'video'); if (!RM) { m.muted = m.loop = m.playsInline = true; m.setAttribute('muted', ''); m.setAttribute('playsinline', ''); m.preload = 'auto'; m.poster = base + '.jpg'; m.src = base + '.mp4'; } else { m.alt = ''; m.src = base + '.jpg'; } oM.appendChild(m); }
+    oEls.forEach((e, j) => { if (!e) return; e.classList.toggle('on', j === i); if (!RM) { if (j === i && !(big && big.open)) { const p = e.play(); p && p.catch(() => {}); } else e.pause(); } });
+    oF.setAttribute('aria-label', 'Watch larger: ' + o.name); }
   if (oF) { oF.hidden = false; $('#packs').classList.add('lib'); shelf && shelf.setAttribute('aria-label', 'Outcomes: ' + OC.map(o => o.name).join(', '));
-    new IntersectionObserver(es => es.forEach(e => { outNear = e.isIntersecting; if (outNear) outShow(want); else oEls.forEach(v => v && v.tagName === 'VIDEO' && v.pause()); }), { rootMargin: '300px 0px' }).observe(oF); }
+    new IntersectionObserver(es => es.forEach(e => { outNear = e.isIntersecting; if (outNear) outShow(want); else oEls.forEach(v => v && v.pause && v.pause()); }), { rootMargin: '300px 0px' }).observe(oF);
+    if (big && big.showModal) { oF.addEventListener('click', () => { const b = 'assets/outcomes/' + OC[want].key; bigV.poster = b + '.jpg'; bigV.src = b + '-l.mp4'; bigV.setAttribute('aria-label', OC[want].name); big.showModal(); outShow(want); if (!RM) { const p = bigV.play(); p && p.catch(() => {}); } });
+      $('#bigX').addEventListener('click', () => big.close()); big.addEventListener('click', e => { if (e.target === big) big.close(); });
+      big.addEventListener('close', () => { bigV.pause(); bigV.removeAttribute('src'); bigV.load(); outShow(want); }); } }
   else { const h = $('#outHead'); if (h) h.textContent = 'The best open software.'; }
   function setAct(i, now) { if (i === want) return; want = i; outShow(i); if (window.LPtype && outSlot) window.LPtype(outSlot, OUT[i], () => { act = i; actAt = performance.now(); }); else { act = i; actAt = now; } }
   if (shelf) tags = mols.map(m => { const t = document.createElement('div'); t.className = 'pk-tag'; t.textContent = m.name; shelf.appendChild(t); return t; });
@@ -115,7 +117,7 @@
 
   const walkSec = $('.walk'), showSec = $('#show');
   (function tick(t) { requestAnimationFrame(tick); if (document.hidden) return; smallTick(t);
-    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (OC ? 5200 : RM ? 2400 : 1400)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
+    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (OC ? 5200 : RM ? 2400 : 1400) && !(big && big.open)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
     lastT = t; const sb = showSec ? showSec.getBoundingClientRect().bottom : 0; walkSec && walkSec.classList.toggle('live', sb <= innerHeight + 1); })(0);
   // the grant, in the visitor's own money: digits, never cut, always one line as wide as the column
   (() => {
@@ -156,6 +158,9 @@
 
   // the demo clip: nothing of it is requested until the section is near; it plays muted while in view and rests on its poster otherwise.
   // The section is pinned for a short stretch and the scroll pushes into the clip: it grows from its card to the whole screen, the page goes on from there.
+  let wasFull = false;
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.mc, a.go, .gt-b, #apppOpen, #apppMachine, #findList li.tool'); if (a && window.LPev) window.LPev('start_click', { after_full: wasFull, where: a.id || (a.className === 'mc' ? 'mc-' + (a.href.split('run=')[1] || '') : a.className) || 'link' }); }, true);
+  if (FL.apps === false) for (const q of ['#proof', '#proofSlot']) $(q)?.remove();   // the recorded app clip goes with the apps
   (() => { const v = $('#proofV'); if (!v || !('IntersectionObserver' in window)) return; let armed = false, wantPlay = false;
     // two clips are being compared: each visitor is given one, once (70% n8n, 30% WordPress; ?clip=n8n|wp forces one). A clip is only ever requested when
     // assets/demo/clips.json says its files exist, so until the n8n clip lands everybody sees WordPress and nothing 404s.
@@ -178,8 +183,7 @@
     new IntersectionObserver(es => es.forEach(e => { wantPlay = e.isIntersecting; if (e.isIntersecting) arm(); if (!clip || RM) return; if (e.isIntersecting) { const p = v.play(); p && p.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .2 }).observe(v);
     const sec = $('#start'), st = $('#wallSt'), slot = $('#proofSlot'), fig = $('#proof'), copy = sec && sec.querySelector('.wall-in'), bg = sec && sec.querySelector('.proof-bg');
     if (RM || !sec || !st || !slot || !fig || !copy || !(window.CSS && CSS.supports('position', 'sticky'))) return;   // reduced motion: the plain card, no pin
-    sec.classList.add('push'); let S = null, on = false, lastE = -1, wasFull = false;
-    addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.go, .gt-b, #apppOpen, #apppMachine, #findList li.tool'); if (a && window.LPev) window.LPev('start_click', { after_full: wasFull, where: a.id || a.className || 'link' }); }, true);
+    sec.classList.add('push'); let S = null, on = false, lastE = -1;
     const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = t => t * t * (3 - 2 * t);
     const measure = () => { copy.style.transform = ''; fig.style.transform = ''; const a = st.getBoundingClientRect(), r = slot.getBoundingClientRect(); S = { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height, W: a.width, H: a.height }; fig.style.width = S.w + 'px'; lastE = -1; };
     const paint = () => { if (!S) return; const r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 40 ? cl(-r.top / span, 0, 1) : 0, e = sm(cl(p / .62, 0, 1));   // grown by 62% of the pin, the rest holds it full

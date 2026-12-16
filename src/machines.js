@@ -41,9 +41,7 @@ export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux machine, ${GUEST_FREE
 export const EMBED_SCRIPT = 'https://machines.techrealm.online/embed.js';
 export const fullTabUrl = (run) => `https://logicpacks.io/m?run=${run}`;
 export const LAUNCH_TOOLS = [
-  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('opencode'), browserLive: true, run: 'opencode', popupLive: true, startNote: 'OpenCode is starting (the first time takes about 30 s)…' },
-  { id: 'claude', name: 'Claude Code', sub: 'your own login', sprite: 'chip', cmd: `${FRONT_T} claude`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('claude'), browserLive: true, run: 'claude', popupLive: true },
-  { id: 'codex', name: 'Codex', sub: 'your own login', sprite: 'code', cmd: `${FRONT_T} codex`, next: 'Runs on the ai image; sign in with your own account.', browserUrl: fullTabUrl('codex'), browserLive: true, run: 'codex', popupLive: true },
+  { id: 'opencode', name: 'OpenCode', sub: 'open-source AI agent, sign in', sprite: 'bot', cmd: `${FRONT_T} opencode`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('opencode'), browserLive: true, run: 'opencode', popupLive: false, startNote: 'OpenCode is starting (the first time takes about 30 s)…' },
   { id: 'terminal', name: 'Terminal', sub: 'a fresh Linux box', sprite: 'terminal', cmd: FRONT_T, next: 'Or Open in browser: press Start there, no ssh needed.', browserUrl: fullTabUrl('terminal'), browserLive: true, run: 'terminal', popupLive: true },
   { id: 'python', name: 'Python', sub: 'Python 3.12, uv, pandas', sprite: 'snake', cmd: `${FRONT_T} new python`, next: BROWSER_VIA_SSH, browserUrl: fullTabUrl('python'), browserLive: true, run: 'python', popupLive: true },
   { id: 'jupyter', name: 'Jupyter', sub: 'JupyterLab in a tab', sprite: 'notebook', cmd: `${FRONT_T} jupyter`, next: 'Prints a one-time link that opens JupyterLab in your browser.', browserUrl: fullTabUrl('jupyter'), browserLive: true, run: 'jupyter', popupLive: true },

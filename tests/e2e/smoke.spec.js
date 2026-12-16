@@ -288,19 +288,19 @@ test.describe('LogicPacks landing: smoke', () => {
     await deck.scrollIntoViewIfNeeded();
     const first = await page.locator('[data-slot=opencode]').boundingBox();
     expect(first.width).toBeGreaterThan(390 * 0.65);
-    await expect(page.getByTestId('deck-count')).toContainText('1 / 8');
+    await expect(page.getByTestId('deck-count')).toContainText('1 / 6');
     await page.getByRole('button', { name: 'Next card' }).tap();
-    await expect(page.getByTestId('deck-count')).toContainText('2 / 8');
+    await expect(page.getByTestId('deck-count')).toContainText('2 / 6');
     // The third card peeks at the right edge: a tap centres it and does not start it.
     // (touchscreen.tap at the visible edge: locator.tap would scroll the card into view first.)
     await page.waitForTimeout(600); // let the smooth scroll settle (a tap on a moving scroller only stops it)
-    const pb = await page.locator('[data-slot=codex]').boundingBox();
+    const pb = await page.locator('[data-slot=python]').boundingBox();
     expect(pb.x).toBeGreaterThan(390 * 0.75);
     await page.touchscreen.tap(Math.min(385, pb.x + 8), pb.y + 120);
-    await expect(page.getByTestId('deck-count')).toContainText('3 / 8');
+    await expect(page.getByTestId('deck-count')).toContainText('3 / 6');
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.locator('[data-slot=codex] button').tap();
-    await expect(page.getByRole('dialog', { name: 'Codex' })).toBeVisible();
+    await page.locator('[data-slot=python] button').tap();
+    await expect(page.getByRole('dialog', { name: 'Python' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await ctx.close();
   });

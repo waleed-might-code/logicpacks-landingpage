@@ -125,8 +125,7 @@
   "cold_start_s": null,
   "status": "verified",
   "verified_at": null,
-  "launch": "https://machines.techrealm.online/?run=excalidraw",
-  "url": "https://apps-8105-demo.techrealm.online/"
+  "launch": "https://machines.techrealm.online/?run=excalidraw"
  },
  {
   "key": "plausible",
@@ -143,8 +142,7 @@
   "cold_start_s": null,
   "status": "verified",
   "verified_at": null,
-  "launch": null,
-  "url": "https://plausible-8000-demo.techrealm.online/share/saffronandpalm.ae?auth=aeaSEhwBpvSQlHChec2eE&embed=true&theme=light&background=transparent&period=30d"
+  "launch": null
  },
  {
   "key": "umami",
@@ -160,9 +158,7 @@
   "ram_mb": null,
   "cold_start_s": null,
   "status": "verified",
-  "verified_at": null,
-  "launch": "https://machines.techrealm.online/?run=umami",
-  "url": "https://apps-8103-demo.techrealm.online/share/lpdemoyagqau3a/saffronandpalm.ae"
+  "verified_at": null
  },
  {
   "key": "n8n",
@@ -179,9 +175,7 @@
   "ram_mb": null,
   "cold_start_s": null,
   "status": "verified",
-  "verified_at": null,
-  "launch": "https://machines.techrealm.online/?run=n8n",
-  "url": "https://apps-8101-demo.techrealm.online/home/workflows"
+  "verified_at": null
  },
  {
   "key": "wordpress",
@@ -199,9 +193,7 @@
   "ram_mb": null,
   "cold_start_s": null,
   "status": "verified",
-  "verified_at": null,
-  "launch": "https://machines.techrealm.online/?run=wordpress",
-  "url": "https://apps-8102-demo.techrealm.online/wp-admin/post.php?post=100&action=elementor"
+  "verified_at": null
  },
  {
   "key": "listmonk",
@@ -217,9 +209,7 @@
   "ram_mb": null,
   "cold_start_s": null,
   "status": "verified",
-  "verified_at": null,
-  "launch": "https://machines.techrealm.online/?run=listmonk",
-  "url": "https://apps-8104-demo.techrealm.online/admin/"
+  "verified_at": null
  },
  {
   "key": "twenty",
@@ -237,8 +227,7 @@
   "cold_start_s": null,
   "status": "verified",
   "verified_at": null,
-  "launch": null,
-  "url": "https://twenty-3000-demo.techrealm.online/objects/companies"
+  "launch": null
  },
  {
   "key": "docuseal",

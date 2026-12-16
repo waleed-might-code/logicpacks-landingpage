@@ -31,16 +31,19 @@
   const liveOf = a => hostUp && a.live ? a.live : '', embedOf = liveOf, prevOf = liveOf, signOf = a => a.launch || '', openOf = signOf;
   // ONE way in for every app: the launcher route machines.techrealm.online/?run=<app> (sign in, then the app on the visitor's own machine). An app without that
   // route has no Open anywhere and no window in the default set; frames only ever come from our own demo hosts. Nothing links to a project's own website.
-  const okRun = u => typeof u === 'string' && /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9][a-z0-9:._\/-]*$/.test(u) ? u : '', okLive = u => typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.techrealm\.online(\/|$)/.test(u) ? u : '', NOTYET = 'Preview, not runnable yet';
+  const okRun = u => typeof u === 'string' && /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9][a-z0-9:._\/-]*$/.test(u) ? u : '', okLive = u => typeof u === 'string' && !/-demo\./.test(u) && /^https:\/\/[a-z0-9-]+\.techrealm\.online(\/|$)/.test(u) ? u : '', LINE = (window.LPflags && window.LPflags.lineup) || null, NOTYET = LINE ? 'Coming soon' : 'Preview, not runnable yet';
   const okU = u => typeof u === 'string' && /^https?:\/\//.test(u) ? u : '', EXTRA = [], NARROW = matchMedia('(max-width: 760px)').matches;
   const dbKey = k => DB[k] ? k : Object.keys(DB).find(d => d.startsWith(k + '-')) || k;
   const CAT = (Array.isArray(catJ) ? catJ : []).filter(e => e && !HIDE.has(e.key) && e.status === 'verified' && typeof e.key === 'string' && typeof e.name === 'string')
     .map(e => ({ key: dbKey(e.key), name: e.name, alt_to: (Array.isArray(e.alt_to) ? e.alt_to : []).map(String), outcome: String(e.outcome || ''), category: String(e.category || ''), logo: typeof e.logo === 'string' ? e.logo : '', image: typeof e.image === 'string' ? e.image : '', url: okLive(e.url), launch: okRun(e.launch) }));
   for (const e of CAT) { let a = DB[e.key]; if (!a) { a = DB[e.key] = { name: e.name, alt: e.alt_to[0] || '', img: e.image || 'assets/apps/' + e.key + '.png' }; EXTRA.push(e.key); }
     if (e.alt_to[0]) a.alt = e.alt_to[0]; a.alts = e.alt_to; if (e.url) a.live = e.url; if (e.launch) a.launch = e.launch; }
-  if (liveJ && typeof liveJ === 'object') for (const k in liveJ) { const v = liveJ[k]; if (HIDE.has(k) || !v || typeof v !== 'object' || !okLive(v.url) || (v.status && v.status !== 'live')) continue; let a = DB[k];
+  if (liveJ && typeof liveJ === 'object') for (const k in liveJ) { const v = liveJ[k]; if (HIDE.has(k) || !v || typeof v !== 'object' || !(v.app || okLive(v.url)) || (v.status && v.status !== 'live')) continue; let a = DB[k];
     if (!a) { if (!v.name) continue; a = DB[k] = { name: String(v.name), alt: '', img: 'assets/apps/' + k + '.png' }; EXTRA.push(k); }
-    a.live = NARROW && okLive(v.url_mobile) ? v.url_mobile : v.url; if (okRun(v.launch)) a.launch = v.launch; if (v.after && typeof v.after === 'object') a.after = v.after; if (v.name) a.name = String(v.name); }
+    a.live = NARROW && okLive(v.url_mobile) ? v.url_mobile : okLive(v.url); a.app = true; if (okRun(v.launch)) a.launch = v.launch; if (v.after && typeof v.after === 'object') a.after = v.after; if (v.name) a.name = String(v.name); }
+  // the line-up: an app outside it keeps its picture and its place, with no way to start it and no live frame
+  const wayIn = k => !LINE ? 'Sign in' : LINE.guest.includes(k) ? 'Start' : LINE.signin.includes(k) ? 'Sign in' : '';
+  for (const k in DB) { const a = DB[k]; a.route = !!(a.launch || a.app); a.way = a.launch ? wayIn(a.launch.split('run=')[1]) : ''; if (!a.way) { a.launch = ''; if (LINE) a.live = ''; } }
   // A product that costs nothing is never something we "replace". The rule is read from pricing.json: a compared product whose entry is free
   // ($0, a Free plan) is dropped; if the app has another product people pay for, that one is used; otherwise the app carries no comparison at all
   // (still found by its own name in search, never in the default windows, shelf, coin or hints).
@@ -79,8 +82,8 @@
   const DEMO_S = Math.max(1, +new URLSearchParams(location.search).get('demo_s') || 25), USED = (() => { try { return JSON.parse(sessionStorage.getItem('lp-demo') || '{}') || {}; } catch (e) { return {}; } })();
   const gated = k => (USED[k] || 0) >= DEMO_S;
   let valueUsd = 0;
-  function gateBox(a) { const d = document.createElement('div'); d.className = 'gt'; const b = document.createElement('a'); b.className = 'gt-b'; if (a.launch) { b.href = a.launch; b.textContent = 'Sign in to run it free'; d.appendChild(b); } else { const n = document.createElement('b'); n.className = 'gt-n'; n.textContent = NOTYET; d.appendChild(n); }
-    const bits = [], nApps = new Set(Object.values(DB).map(x => x.launch).filter(Boolean)).size; if (a.launch && nApps) bits.push(nApps + (nApps === 1 ? ' app' : ' apps') + ' you can run free');   /* no yearly total here: Waleed had the "a year of software" band removed */
+  function gateBox(a) { const d = document.createElement('div'); d.className = 'gt'; const b = document.createElement('a'); b.className = 'gt-b'; if (a.launch) { b.href = a.launch; b.textContent = a.way === 'Start' ? 'Start' : 'Sign in to run it free'; d.appendChild(b); } else { const n = document.createElement('b'); n.className = 'gt-n'; n.textContent = NOTYET; d.appendChild(n); }
+    const bits = [], nApps = new Set(Object.values(DB).map(x => x.launch).filter(Boolean)).size; if (a.launch && nApps && !LINE) bits.push(nApps + (nApps === 1 ? ' app' : ' apps') + ' you can run free');   /* no yearly total here: Waleed had the "a year of software" band removed */
     if (bits.length) { const sm = document.createElement('small'); sm.textContent = bits.join(', '); d.appendChild(sm); } d.addEventListener('pointerdown', e => e.stopPropagation()); d.addEventListener('click', e => e.stopPropagation()); return d; }
   // which windows, in which order: agentic / AI apps from the catalog first, then the classics, then the rest of the catalog. Only apps with a real
   // screenshot and a product people pay for get a window. Nothing here is a fixed list of new apps: a verified catalog entry is enough.
@@ -94,13 +97,13 @@
   // (3) real marks for both names. Agentic / AI apps lead; the rest follow by what they save a year, dearest first; under $100 a year stays out.
   const WHY = {}, ALL = [...new Set([...CAT.map(e => e.key), ...CLASSIC, ...EXTRA])].filter(k => DB[k]);
   const fits = k => { const a = DB[k], w = []; if (!a.alt || a.nocmp || !(usdOf(a.alt) > 0)) w.push(a.nocmp && !a.alt ? 'no paid product with a verified price' : 'no verified price'); else { if (!ALTIMG.has(a.alt)) w.push('no real screenshot of ' + a.alt); if (!hasMark(a.alt)) w.push('no brand mark for ' + a.alt); if (usdOf(a.alt) < 100 && !isAg(k)) w.push('under $100 a year'); }
-    if (!a.launch) w.push('not runnable yet'); if (!hasMark(k)) w.push('no brand mark for ' + a.name); if (a.noimg) w.push('no screenshot of the app'); WHY[k] = w; return !w.length; };
-  const ORDER = ALL.filter(fits).sort((x, y) => (isAg(y) - isAg(x)) || (usdOf(DB[y].alt) - usdOf(DB[x].alt))).slice(0, 14);
+    if (!a.route) w.push('not runnable yet'); if (!hasMark(k)) w.push('no brand mark for ' + a.name); if (a.noimg) w.push('no screenshot of the app'); WHY[k] = w; return !w.length; };
+  const ORDER = ALL.filter(fits).sort((x, y) => (!!DB[y].launch - !!DB[x].launch) * !!LINE || (isAg(y) - isAg(x)) || (usdOf(DB[y].alt) - usdOf(DB[x].alt))).slice(0, 14);
   const SHELF = ORDER.concat(ALL.filter(k => !ORDER.includes(k) && DB[k].alt && usdOf(DB[k].alt) > 0 && !DB[k].noimg).sort((x, y) => usdOf(DB[y].alt) - usdOf(DB[x].alt)));
   { const row = k => { const e = CAT.find(c => c.key === k); return { key: k, name: DB[k].name, alt: DB[k].alt, usd: usdOf(DB[k].alt), outcome: e ? e.outcome : '', agentic: isAg(k) }; };
     window.LPcat = { open: Object.fromEntries(Object.keys(DB).map(k => [k, { name: DB[k].name, run: DB[k].launch || '', live: DB[k].live || '', card: ORDER.includes(k) }])), order: ORDER.map(row), shelf: SHELF.map(row), free: [...FREE], dropped: DROPPED, why: WHY,
       // every app we run or list as verified (the View more sheet): catalog entries plus anything with a launch route
-      all: Object.keys(DB).filter(k => CAT.some(e => e.key === k) || DB[k].launch).map(k => { const e = CAT.find(c => c.key === k) || {}; return { key: k, name: DB[k].name, run: DB[k].launch || '', img: DB[k].img && !DB[k].noimg ? DB[k].img : '', alt_to: (DB[k].alts || []).slice(), outcome: e.outcome || '', category: e.category || '', card: ORDER.includes(k) }; }) }; }
+      all: Object.keys(DB).filter(k => CAT.some(e => e.key === k) || DB[k].route).map(k => { const e = CAT.find(c => c.key === k) || {}; return { key: k, name: DB[k].name, run: DB[k].launch || '', way: DB[k].way || '', img: DB[k].img && !DB[k].noimg ? DB[k].img : '', alt_to: (DB[k].alts || []).slice(), outcome: e.outcome || '', category: e.category || '', card: ORDER.includes(k) }; }) }; }
   dispatchEvent(new Event('lp-catalog'));
   const N = ORDER.length;
   const near = i => { let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N; return d; };   // shortest way round to app i
@@ -111,7 +114,7 @@
   function openApp(key, from) { pn.style.pointerEvents = '';
     const a = DB[key]; if (!a || !pn) return; closeFind();
     pnName.textContent = a.name; pnState.textContent = ''; const ins = a.inst, mEl = $('#apppMachine'), pEl = $('#apppPrompt');
-    if (a.launch) { pnOpen.href = a.launch; pnOpen.textContent = 'Sign in to run it free'; pnOpen.hidden = false; pn.classList.remove('no-run'); } else { pnOpen.removeAttribute('href'); pnOpen.hidden = true; pnState.textContent = NOTYET; pn.classList.add('no-run'); } pnKey = key; pn.classList.remove('gated');
+    if (a.launch) { pnOpen.href = a.launch; pnOpen.textContent = a.way === 'Start' ? 'Start' : 'Sign in to run it free'; pnOpen.hidden = false; pn.classList.remove('no-run'); } else { pnOpen.removeAttribute('href'); pnOpen.hidden = true; pnState.textContent = NOTYET; pn.classList.add('no-run'); } pnKey = key; pn.classList.remove('gated');
     if (mEl) { mEl.hidden = !ins?.machine_url; if (ins?.machine_url) mEl.href = ins.machine_url; }
     if (pEl) { pEl.hidden = !(ins?.prompt || ins?.prompt_url); pEl.textContent = 'Copy agent prompt'; pEl.onclick = async () => { try { let t = ins.prompt; if (!t && ins.prompt_url) t = await (await fetch(ins.prompt_url)).text(); await navigator.clipboard.writeText(String(t)); pEl.textContent = 'Copied'; } catch (e) { pEl.textContent = 'Copy failed'; } setTimeout(() => { pEl.textContent = 'Copy agent prompt'; }, 1600); }; }
     pnBody.innerHTML = '';
@@ -150,8 +153,10 @@
     { key: 'tool:opencode', name: 'OpenCode', outcome: 'AI coding agent', glyph: '>_', run: 'opencode', alt_to: ['Cursor', 'Claude Code', 'GitHub Copilot', 'Copilot', 'Windsurf', 'Codex'], kw: 'coding agent ai code ai coding assistant agentic pair programmer llm' },
     { key: 'tool:vscode', name: 'VS Code in the browser', outcome: 'Code editor', glyph: '{ }', run: 'vscode', alt_to: ['GitHub Codespaces', 'Codespaces', 'Gitpod'], kw: 'ide editor code editor vscode visual studio code dev environment' },
     { key: 'tool:jupyter', name: 'Jupyter', outcome: 'Notebooks', glyph: '[ ]', run: 'jupyter', alt_to: ['Google Colab', 'Colab', 'Deepnote'], kw: 'notebook notebooks data science python jupyterlab ipynb' },
+    { key: 'tool:python', name: 'Python', outcome: 'A Python shell', glyph: '>>>', run: 'python', alt_to: [], kw: 'python ipython pandas numpy' },
+    { key: 'tool:cyber', name: 'Cyber lab', outcome: 'Practice targets on your machine', glyph: '#', run: 'cyber', alt_to: [], kw: 'cyber security hacking nmap kali ctf' },
     { key: 'tool:terminal', name: 'Terminal and SSH', outcome: 'A shell on your machine', glyph: '$', run: 'terminal', alt_to: [], kw: 'terminal ssh shell bash command line console linux' },
-  ].map(t => Object.assign(t, { tool: true, category: 'Built in', url: 'https://machines.techrealm.online/?run=' + t.run }));
+  ].map(t => Object.assign(t, { tool: true, category: 'Built in', way: wayIn(t.run), url: wayIn(t.run) ? 'https://machines.techrealm.online/?run=' + t.run : '' }));
   IDX = IDX.concat(TOOLS);
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
   function score(e, q) { const hay = [[e.alt_to.join(' '), 4], [e.name, 3], [e.category, 2], [e.outcome, 2], [e.kw || '', 2], [e.key.replace('tool:', ''), 1]]; let tot = 0;
@@ -173,7 +178,7 @@
     res.forEach((e, i) => { const a = DB[e.key] || {}, li = document.createElement('li'); if (i === fdSel) li.className = 'on';
       if (e.tool) { li.classList.add('tool'); const t = document.createElement('div'); t.className = 't tg'; t.textContent = e.glyph; const s = document.createElement('span'); s.innerHTML = '<b></b><small></small>'; s.firstChild.textContent = e.name;
         const GEN = ['code', 'github', 'google'], qw = q.split(/\s+/).filter(w => w.length > 2), hit = e.alt_to.find(n => n.toLowerCase().startsWith(q)) || e.alt_to.find(n => n.toLowerCase().split(/[^a-z0-9]+/).some(x => !GEN.includes(x) && qw.some(w => w === x || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.length >= 5 && lev(w, x) <= 1))));   /* the product is named only when it is what was typed */
-        s.lastChild.textContent = ['Built in to every machine', e.outcome, hit ? 'in place of ' + hit : ''].filter(Boolean).join(' · '); li.append(t, s);
+        s.lastChild.textContent = [e.way === 'Start' ? '15 minutes free, no sign-in' : e.way || NOTYET, e.outcome, hit ? 'in place of ' + hit : ''].filter(Boolean).join(' · '); li.append(t, s);
         li.addEventListener('click', () => pick(e.key, li)); li.addEventListener('pointermove', () => { if (fdSel !== i) { fdSel = i; [...fdList.children].forEach((c, j) => c.classList.toggle('on', j === i)); } }); fdList.appendChild(li); return; }
       let t; const src = a.img && !a.noimg ? a.img : ''; if (src) { t = new Image(); t.loading = 'lazy'; t.src = src; t.alt = ''; t.onerror = () => { const d = document.createElement('div'); d.className = 't'; t.replaceWith(d); }; } else { t = document.createElement('div'); t.className = 't'; }
       const s = document.createElement('span'); s.innerHTML = '<b>' + mark(e.key) + '</b><small></small>'; s.firstChild.append(e.name);   /* a real mark or none, never a letter in a ring */
@@ -184,9 +189,10 @@
   const HINTS = ['Hostinger', ...(HIDE.has('n8n') ? [] : ['Zapier']), 'Notion', 'Slack', 'Airtable', 'Shopify', 'Mailchimp', 'Google Analytics']; let hintI = 0;
   setInterval(() => { if (fdOn && !fdIn.value) { hintI = (hintI + 1) % HINTS.length; fdIn.placeholder = HINTS[hintI]; } }, 1500);
   // a search result: in the flight it opens the app; on the page the pack solves itself and lands on it
-  function pick(k, li) { const tl = TOOLS.find(t => t.key === k); if (tl) { if (window.LPfull && window.LPfull()) { closeFind(); return; } location.assign(tl.url); return; }
+  function pick(k, li) { const tl = TOOLS.find(t => t.key === k); if (tl) { if (window.LPfull && window.LPfull()) { closeFind(); return; } if (tl.url) location.assign(tl.url); return; }
     if (window.LPfly?.on || !window.LPapps || !ORDER.includes(k)) openApp(k, li?.getBoundingClientRect()); else { closeFind(); window.LPapps.solve(k); } }
-  function openFind() { if (!fd || fdOn || pnOn) return; fdOn = true; fd.classList.add('on'); fd.setAttribute('aria-hidden', 'false'); fdIn.value = ''; fdSel = 0; paintFind(); fdIn.focus({ preventScroll: true }); }
+  const NOAPPS = !!window.LPflags && window.LPflags.apps === false; if (NOAPPS) $('#apps').hidden = true;
+  function openFind() { if (NOAPPS || !fd || fdOn || pnOn) return; fdOn = true; fd.classList.add('on'); fd.setAttribute('aria-hidden', 'false'); fdIn.value = ''; fdSel = 0; paintFind(); fdIn.focus({ preventScroll: true }); }
   function closeFind() { if (!fdOn) return; fdOn = false; fd.classList.remove('on'); fd.setAttribute('aria-hidden', 'true'); fdIn.blur(); }
   window.LPfind = { get open() { return fdOn; }, show: openFind, close: closeFind };
   fdIn?.addEventListener('input', () => { fdSel = 0; paintFind(); });
@@ -203,7 +209,7 @@
     }
     if (pnOn) { if (e.key === 'Escape') { closeApp(); e.preventDefault(); } e.stopImmediatePropagation(); return; }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
-    if ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); e.stopImmediatePropagation(); openFind(); }
+    if (NOAPPS) return; if ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); e.stopImmediatePropagation(); openFind(); }
   }, true);
 
   /* ---------- small 3D maths (numbers are CSS space: x right, y down, z toward you) ---------- */
@@ -267,7 +273,7 @@
 
   /* ---------- the view ---------- */
   const sec = $('#apps'), av = $('#av'), rig = $('#avRig'), cvB = $('#avBack'), cvF = $('#avFront'), nameEl = $('#avName'), shapesEl = $('#avShapes'), modeEl = $('#avMode');
-  if (!av || !rig) return;
+  if (!av || !rig || NOAPPS) return;
   const cards = ORDER.map((key, i) => { const a = DB[key], el = document.createElement('div'); el.className = 'avc'; el.dataset.i = i;
     if (a.img) el.appendChild(shotOf(a, null, im => { const d = document.createElement('div'); d.className = 'ph'; d.textContent = a.name; im.replaceWith(d); }));
     else { const d = document.createElement('div'); d.className = 'ph'; d.textContent = a.name; el.appendChild(d); }
@@ -321,7 +327,7 @@
   addEventListener('resize', () => fitName()); document.fonts && document.fonts.ready.then(() => fitName());
   let spinning = false;
   function paintName() { const a = DB[ORDER[curApp()]]; if (!nameEl || !a) return; const ic = window.LPicon || (() => ''), k = ORDER[curApp()], em = nameEl.querySelector('em'), b = nameEl.querySelector('b'); if (nameEl.dataset.k === k) return; nameEl.dataset.k = k; nameEl.querySelector('small').style.display = a.alt ? '' : 'none';
-    em.innerHTML = mark(a.alt); em.append(a.alt); { let pr = nameEl.querySelector('.pr'); const u = usdOf(a.alt); if (!pr) { pr = document.createElement('s'); pr.className = 'pr'; nameEl.querySelector('small').after(pr); } /* the price line exists whatever markup the page was built from */ if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
+    em.innerHTML = mark(a.alt); em.append(a.alt); if (LINE) { nameEl.querySelector('small i').textContent = a.way ? 'Run a free version of' : 'In place of'; nameEl.querySelector('.an-r span').textContent = a.way || NOTYET; nameEl.classList.toggle('soon', !a.way); } { let pr = nameEl.querySelector('.pr'); const u = usdOf(a.alt); if (!pr) { pr = document.createElement('s'); pr.className = 'pr'; nameEl.querySelector('small').after(pr); } /* the price line exists whatever markup the page was built from */ if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
   function paintShapes() { if (shapesEl) [...shapesEl.children].forEach((b, i) => b.classList.toggle('on', i === shape)); }
   function sfx(n) { const fx = window.lpSfx; try { fx && fx.play(n, .4); } catch (e) {} }
 
@@ -453,7 +459,7 @@
   nameEl?.addEventListener('pointerdown', e => holdStart(e, 'chip'));
   addEventListener('pointermove', e => { if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 8) { cancelAnimationFrame(hold.raf); hold = null; } });
   addEventListener('pointerup', () => holdEnd(false), true); addEventListener('pointercancel', () => holdEnd(false), true);
-  nameEl?.addEventListener('click', () => { if (performance.now() - swallow < 400 || window.LPfly?.on) return; const i = curApp(); openApp(ORDER[i], cards[i].el.getBoundingClientRect()); });
+  nameEl?.addEventListener('click', () => { if (performance.now() - swallow < 400 || window.LPfly?.on) return; const i = curApp(), go = DB[ORDER[i]].launch; if (go) window.open(go, '_blank', 'noopener'); else openApp(ORDER[i], cards[i].el.getBoundingClientRect()); });   /* the name goes to the launcher (it asks for the sign-in); the window itself opens the preview */
   nameEl?.addEventListener('contextmenu', e => e.preventDefault()); av.addEventListener('contextmenu', e => { if (hold) e.preventDefault(); });
   // anything on the page can ask for an app
   // the running total: every paid product these windows replace, once each, verified prices only

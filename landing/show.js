@@ -1114,7 +1114,7 @@ stage.addEventListener('pointerdown', e => { flyDown = { x: e.clientX, y: e.clie
 stage.addEventListener('click', e => {
   if (eventIsUI(e)) return;
   if (fly.on) { if (fly.a || !flyDown || Math.hypot(e.clientX - flyDown.x, e.clientY - flyDown.y) > 8) return; const app = pickB(e.clientX, e.clientY); if (app) window.LPapp?.show(app, { left: e.clientX - 160, top: e.clientY - 100, width: 320, height: 200 }); return; }
-  if (hovPack < 0) return; document.getElementById('apps')?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  if (hovPack < 0) return; document.getElementById(window.LPflags && window.LPflags.apps === false ? 'packs' : 'apps')?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 });
 let flyHovT = 0;
 stage.addEventListener('pointermove', e => { if (!fly.on) return; const n = performance.now(); if (n - flyHovT < 90) return; flyHovT = n; stage.style.cursor = pickB(e.clientX, e.clientY) ? 'pointer' : ''; });
@@ -1152,7 +1152,7 @@ class Rider {
     this.init = true;
   }
 }
-const riders = [new Rider($('#rideA'), 'The software you run.'), new Rider($('#rideB'), 'Own it.')];
+const riders = [new Rider($('#rideA'), 'For people and AI agents.'), new Rider($('#rideB'), 'Outcomes.')];
 riders[1].say = $('#heroSay');   // the plain sentence under the big words comes and goes with them
 { const re = () => riders.forEach(r => { r.W = 0; }); document.fonts && document.fonts.ready.then(re); addEventListener('load', re); addEventListener('resize', re); setTimeout(re, 2500); }
 /* ================= main loop ================= */
