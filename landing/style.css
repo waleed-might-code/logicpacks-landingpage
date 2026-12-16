@@ -1021,3 +1021,6 @@ html.bar-note.cap-off .bar { background: #14532d; color: #eafff2; } html.bar-not
 .mcs p, .cred { margin: 2px 0 0; font: 500 15px/1.4 var(--f); color: #fff; } .wall .row { margin-top: 14px; gap: 14px 30px; } .cred { max-width: 470px; margin-top: 14px; } .cred a { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 760px) { .out { margin-top: 4vh; border-radius: 12px; } .out-x { right: 12px; bottom: 12px; } .packs.lib .shelf { height: 190px; } .mcs { max-width: none; } .mc { height: 54px; grid-template-columns: 54px 1fr auto; } }
 @media (prefers-reduced-motion: reduce) { .out-m > * { transition: none; } }
+
+code.gl { display: inline; background: none; padding: 0; font: 700 .6em/1 var(--mono); color: currentColor; opacity: .55; letter-spacing: -.04em; margin-right: .45em; vertical-align: .14em; }
+.avc .alt[hidden] { display: none; }

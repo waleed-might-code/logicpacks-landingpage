@@ -167,7 +167,7 @@
     // Phones get the portrait recording of the same clip when it exists (it fills the screen); otherwise the landscape one, letterboxed.
     const FILES = { wp: 'demo', 'wp-p': 'demo-p', n8n: 'demo-n8n', 'n8n-p': 'demo-n8n-p' }, secEl = $('#start'), mqP = matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)'); let given = '';
     try { given = localStorage.getItem('lp-clip') || ''; } catch (er) {}
-    const noN8n = (FL.hide || []).includes('n8n'); if (noN8n) given = 'wp'; else if (given !== 'n8n' && given !== 'wp') { given = Math.random() < .7 ? 'n8n' : 'wp'; try { localStorage.setItem('lp-clip', given); } catch (er) {} }
+    const noN8n = false; if (noN8n) given = 'wp'; else if (given !== 'n8n' && given !== 'wp') { given = Math.random() < .7 ? 'n8n' : 'wp'; try { localStorage.setItem('lp-clip', given); } catch (er) {} }
     const forced = new URLSearchParams(location.search).get('clip'), want = (forced === 'n8n' && !noN8n) || forced === 'wp' ? forced : given; let clip = '', shape = 'l', cur = '', have = null, haveP = null, reached = false, remeasure = () => {};
     const ev = window.LPev = window.LPev || ((name, data) => { const d = Object.assign({ name, clip: clip || 'wp', shape, given, t: Math.round(performance.now()) }, data || {}); (window.LPevents = window.LPevents || []).push(d); try { dispatchEvent(new CustomEvent('lp-ev', { detail: d })); } catch (er) {} });   // counted here, sent nowhere: see the note on measuring
     const manifest = () => haveP || (haveP = Promise.race([fetch('assets/demo/clips.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => (j && j.sets) || null).catch(() => null), new Promise(r => setTimeout(() => r(null), 2500))]).then(s => { have = s; }));
@@ -218,15 +218,4 @@
     const q = qs.get('cap'); if (q === 'offline') return off(); if (q) return;
     fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && (c.state === 'offline' || c.offline === true)) off(); }).catch(() => {});   // anything else, or no answer: the bar stays as it is
   })();
-})();
-
-// A shared link to #machines: the page above it grows while it loads (Safari ends up far past it), so land on it again once
-// loaded, unless the visitor has already moved.
-(() => {
-  if (location.hash !== '#machines') return;
-  let moved = false; const stop = () => { moved = true; };
-  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, stop, { once: true, passive: true });
-  const go = () => { if (!moved) document.getElementById('machines')?.scrollIntoView({ block: 'start', behavior: 'instant' }); };
-  const run = () => [60, 600, 1500].forEach((t) => setTimeout(go, t));
-  if (document.readyState === 'complete') run(); else addEventListener('load', run, { once: true });
 })();

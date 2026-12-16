@@ -17,7 +17,9 @@
     openseo: { name: 'OpenSEO', alt: 'Semrush', img: 'assets/apps/openseo.png' },
     'listmonk-campaigns': { name: 'listmonk campaigns', alt: 'Mailchimp', img: 'assets/apps/listmonk-campaigns.png' },
   };
-  const HIDE = new Set((window.LPflags && window.LPflags.hide) || []); for (const k of HIDE) delete DB[k];   // flags.js: apps kept off the page
+  // the machines: no product to compare with, so the first line says how they start
+  const CARDS = (window.LPflags && window.LPflags.cards) || null, HIDE = new Set();
+  for (const [k, name, glyph] of [['python', 'Python', '>>>'], ['cyber', 'Cyber', '#'], ['terminal', 'Terminal', '$']]) if (CARDS && CARDS.includes(k)) DB[k] = { name, glyph, alt: '', say: ['15 minutes free.', 'No sign-in.'], img: 'assets/apps/' + k + '.png', app: true, launch: 'https://machines.techrealm.online/?run=' + k };
   // what is really running: instances (apps.live.json) and the verified catalog (catalog.json). Neither has to exist.
   let hostUp = false, hostAt = 0, pnTok = null;
   const REACH = {}; const reach = u => REACH[u] || (REACH[u] = (() => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 5000); return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }).then(() => true, () => false).finally(() => clearTimeout(to)); })());
@@ -89,7 +91,7 @@
   // screenshot and a product people pay for get a window. Nothing here is a fixed list of new apps: a verified catalog entry is enough.
   // a real brand mark or nothing: the icon set, the catalog's own logo file, or a logo we hold. Never an initial in a ring.
   const LOGO = { openseo: 'assets/brands/openseo.png' }; for (const e of CAT) if (e.logo) LOGO[e.key] = e.logo;
-  const hasMark = k => !!((window.LPhas && window.LPhas(k)) || LOGO[k]), mark = k => window.LPhas && window.LPhas(k) ? window.LPicon(k, k) : LOGO[k] ? `<img class="bi" src="${LOGO[k]}" alt="">` : '';
+  const hasMark = k => !!((window.LPhas && window.LPhas(k)) || LOGO[k]), mark = k => DB[k] && DB[k].glyph ? `<code class="gl" aria-hidden="true">${DB[k].glyph.replace(/>/g, '&gt;')}</code>` : window.LPhas && window.LPhas(k) ? window.LPicon(k, k) : LOGO[k] ? `<img class="bi" src="${LOGO[k]}" alt="">` : '';
   const FOCUS = { n8n: [1.7, 90, 40] };   // [zoom, x%, y%]: both captures of this pair keep their content in the middle of a wide empty canvas
   const AGENTIC = /^(agentic|ai)\b/i, isAg = k => CAT.some(e => e.key === k && AGENTIC.test(e.category)), CLASSIC = ['n8n', 'excalidraw', 'listmonk-dash', 'twenty', 'wordpress', 'openseo'].filter(k => DB[k]);
   await Promise.race([Promise.all(EXTRA.map(k => new Promise(r => { const im = new Image(); im.onload = () => { if (im.naturalWidth < 960) DB[k].noimg = true; r(); }; im.onerror = () => { DB[k].noimg = true; r(); }; im.src = DB[k].img; }))), new Promise(r => setTimeout(r, 3000))]);
@@ -98,8 +100,8 @@
   const WHY = {}, ALL = [...new Set([...CAT.map(e => e.key), ...CLASSIC, ...EXTRA])].filter(k => DB[k]);
   const fits = k => { const a = DB[k], w = []; if (!a.alt || a.nocmp || !(usdOf(a.alt) > 0)) w.push(a.nocmp && !a.alt ? 'no paid product with a verified price' : 'no verified price'); else { if (!ALTIMG.has(a.alt)) w.push('no real screenshot of ' + a.alt); if (!hasMark(a.alt)) w.push('no brand mark for ' + a.alt); if (usdOf(a.alt) < 100 && !isAg(k)) w.push('under $100 a year'); }
     if (!a.route) w.push('not runnable yet'); if (!hasMark(k)) w.push('no brand mark for ' + a.name); if (a.noimg) w.push('no screenshot of the app'); WHY[k] = w; return !w.length; };
-  const ORDER = ALL.filter(fits).sort((x, y) => (!!DB[y].launch - !!DB[x].launch) * !!LINE || (isAg(y) - isAg(x)) || (usdOf(DB[y].alt) - usdOf(DB[x].alt))).slice(0, 14);
-  const SHELF = ORDER.concat(ALL.filter(k => !ORDER.includes(k) && DB[k].alt && usdOf(DB[k].alt) > 0 && !DB[k].noimg).sort((x, y) => usdOf(DB[y].alt) - usdOf(DB[x].alt)));
+  const ORDER = CARDS ? CARDS.filter(k => DB[k]) : ALL.filter(fits).sort((x, y) => (!!DB[y].launch - !!DB[x].launch) * !!LINE || (isAg(y) - isAg(x)) || (usdOf(DB[y].alt) - usdOf(DB[x].alt))).slice(0, 14);
+  const SHELF = ORDER.filter(k => DB[k].alt).concat(ALL.filter(k => !ORDER.includes(k) && DB[k].alt && usdOf(DB[k].alt) > 0 && !DB[k].noimg).sort((x, y) => usdOf(DB[y].alt) - usdOf(DB[x].alt)));
   { const row = k => { const e = CAT.find(c => c.key === k); return { key: k, name: DB[k].name, alt: DB[k].alt, usd: usdOf(DB[k].alt), outcome: e ? e.outcome : '', agentic: isAg(k) }; };
     window.LPcat = { open: Object.fromEntries(Object.keys(DB).map(k => [k, { name: DB[k].name, run: DB[k].launch || '', live: DB[k].live || '', card: ORDER.includes(k) }])), order: ORDER.map(row), shelf: SHELF.map(row), free: [...FREE], dropped: DROPPED, why: WHY,
       // every app we run or list as verified (the View more sheet): catalog entries plus anything with a launch route
@@ -281,7 +283,7 @@
     // the comparison: the product you pay for on the left, its open-source alternative on the right
     const ic = window.LPicon || (() => ''), alt = document.createElement('div'); alt.className = 'alt';
     { const f = FOCUS[key]; if (f) { el.style.setProperty('--fz', f[0]); el.style.setProperty('--fo', f[1] + '% ' + f[2] + '%'); } }
-    alt.innerHTML = `<i class="ai"></i><span class="tg l">${mark(a.alt)}<u></u></span>`; alt.querySelector('.tg u').textContent = a.alt; { const u = usdOf(a.alt); if (u) { const p = document.createElement('s'); p.textContent = money(u); alt.querySelector('.tg').appendChild(p); } }
+    alt.innerHTML = `<i class="ai"></i><span class="tg l">${mark(a.alt)}<u></u></span>`; alt.querySelector('.tg u').textContent = a.alt; if (!a.alt) alt.hidden = true; { const u = usdOf(a.alt); if (u) { const p = document.createElement('s'); p.textContent = money(u); alt.querySelector('.tg').appendChild(p); } }
     // only a real screenshot of that product's own UI goes here (assets/alt/<product>.jpg, see SOURCES.md); without one the window shows our app alone
     { const pi = new Image(); pi.onload = () => { if (pi.naturalWidth >= 960) { alt.firstChild.style.backgroundImage = `url(${pi.src})`; el.classList.add('has-alt'); } }; if (a.alt) pi.src = altSrc(a.alt); }
     const tg = document.createElement('span'); tg.className = 'tg r'; tg.innerHTML = mark(key) + '<u></u>'; tg.querySelector('u').textContent = a.name;
@@ -326,8 +328,8 @@
     let w = 0; for (const c of sm.children) w = Math.max(w, c.getBoundingClientRect().width); const line = innerWidth <= 760 ? w : sm.scrollWidth; if (line > room && room > 0) sm.style.fontSize = (parseFloat(getComputedStyle(sm).fontSize) * room / line * .98).toFixed(2) + 'px'; }
   addEventListener('resize', () => fitName()); document.fonts && document.fonts.ready.then(() => fitName());
   let spinning = false;
-  function paintName() { const a = DB[ORDER[curApp()]]; if (!nameEl || !a) return; const ic = window.LPicon || (() => ''), k = ORDER[curApp()], em = nameEl.querySelector('em'), b = nameEl.querySelector('b'); if (nameEl.dataset.k === k) return; nameEl.dataset.k = k; nameEl.querySelector('small').style.display = a.alt ? '' : 'none';
-    em.innerHTML = mark(a.alt); em.append(a.alt); if (LINE) { nameEl.querySelector('small i').textContent = a.way ? 'Run a free version of' : 'In place of'; nameEl.querySelector('.an-r span').textContent = a.way || NOTYET; nameEl.classList.toggle('soon', !a.way); } { let pr = nameEl.querySelector('.pr'); const u = usdOf(a.alt); if (!pr) { pr = document.createElement('s'); pr.className = 'pr'; nameEl.querySelector('small').after(pr); } /* the price line exists whatever markup the page was built from */ if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
+  function paintName() { const a = DB[ORDER[curApp()]]; if (!nameEl || !a) return; const ic = window.LPicon || (() => ''), k = ORDER[curApp()], em = nameEl.querySelector('em'), b = nameEl.querySelector('b'); if (nameEl.dataset.k === k) return; nameEl.dataset.k = k; nameEl.querySelector('small').style.display = a.alt || a.say ? '' : 'none';
+    em.innerHTML = mark(a.alt); em.append(a.say ? a.say[1] : a.alt); if (LINE) { nameEl.querySelector('small i').textContent = a.say ? a.say[0] : a.way ? 'Run a free version of' : 'In place of'; nameEl.querySelector('.an-r span').textContent = a.way || NOTYET; nameEl.classList.toggle('soon', !a.way); } { let pr = nameEl.querySelector('.pr'); const u = usdOf(a.alt); if (!pr) { pr = document.createElement('s'); pr.className = 'pr'; nameEl.querySelector('small').after(pr); } /* the price line exists whatever markup the page was built from */ if (pr) { pr.hidden = !u; pr.textContent = u ? money(u) : ''; } } b.innerHTML = mark(k); b.append(a.name); fitName(); if (!RM && nameEl.animate && !spinning) { /* while the cube flicks through faces the names just change: a fade would leave a price and a button with no names */ for (const e of [em, b]) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' }); } }
   function paintShapes() { if (shapesEl) [...shapesEl.children].forEach((b, i) => b.classList.toggle('on', i === shape)); }
   function sfx(n) { const fx = window.lpSfx; try { fx && fx.play(n, .4); } catch (e) {} }
 

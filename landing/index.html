@@ -27,7 +27,7 @@
   <div class="nav-r">
     <button class="snd" id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 28 36" aria-hidden="true"><defs><clipPath id="dclip"><path d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></clipPath></defs>
       <g clip-path="url(#dclip)"><path class="fill" d="M0 23 L28 23 L28 36 L0 36Z"/></g><path class="shell" d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></svg></button>
-    <a class="go" href="#machines" aria-label="Start"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Start</span></a>
+    <a class="go" href="https://machines.techrealm.online/" aria-label="Start: log in or use as guest"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Start</span></a>
   </div>
 </header>
 
@@ -54,21 +54,9 @@
   </div>
 </section>
 
-<section class="packs" id="packs" data-nav="dark">
-  <div class="wrap why" id="why">
-    <p>You don't know what to ask.</p><p>AI picks the wrong tools.</p><p>It says yes, and never says what's missing.</p>
-    <h2>A pack brings the knowledge, tools, compute, GPUs and video.</h2>
-    <small>Nothing to install. GPUs and video by grant.</small>
-  </div>
-  <div class="wrap">
-    <h2 class="h2 rv"><span class="ln" id="outHead">The library of outcomes.</span> <span class="ln muted"><span class="slot" id="outSlot"><b>Rendering your 3D</b></span></span></h2>
-  </div>
-  <div class="wrap"><button class="out" id="out" type="button" aria-haspopup="dialog" hidden><span class="out-m" id="outM"></span><svg class="out-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
-  <div class="wrap"><div class="shelf" id="shelf" aria-label="Outcomes"><canvas class="shelf-gl" aria-hidden="true"></canvas></div></div>
-</section>
 <section class="apps" id="apps" data-nav="light" aria-label="Your apps">
   <div class="apps-top">
-    <button class="av-name" id="avName"><small><i>Run a free version of</i> <em>Miro</em></small><s class="pr" hidden></s><i class="an-r"><b>Excalidraw</b><span>Sign in</span></i></button>
+    <button class="av-name" id="avName"><small><i>15 minutes free.</i> <em>No sign-in.</em></small><s class="pr" hidden></s><i class="an-r"><b>Python</b><span>Start</span></i></button>
   </div>
   <div class="av" id="av">
     <canvas class="av-wire" id="avBack" aria-hidden="true"></canvas>
@@ -85,6 +73,12 @@
 </section>
 
 
+<section class="packs" id="packs" data-nav="dark">
+  <div class="wrap">
+    <h2 class="h2 rv"><span class="ln">The best open software.</span> <span class="ln muted"><span class="slot" id="outSlot"><b>Ranking you on Google</b></span></span></h2>
+  </div>
+  <div class="wrap"><div class="shelf" id="shelf" aria-label="What you get: rank on Google, track every customer, automate the busywork, sketch it together, dashboards for any data, send the newsletter"><canvas class="shelf-gl" aria-hidden="true"></canvas></div></div>
+</section>
 
 <section class="wall" id="start" data-nav="light">
   <div class="wall-st" id="wallSt">
@@ -93,14 +87,7 @@
     <div class="cut" dir="rtl" lang="ar" aria-hidden="true">عدّل</div>
     <div class="wall-copy">
       <h2 class="h2 rv">The editable<br>internet.</h2>
-      <div class="mcs" id="machines">
-        <a class="mc" href="https://machines.techrealm.online/?run=terminal"><i aria-hidden="true">$</i><b>Terminal</b><span>Start</span></a>
-        <a class="mc" href="https://machines.techrealm.online/?run=python"><i aria-hidden="true">&gt;&gt;&gt;</i><b>Python</b><span>Start</span></a>
-        <a class="mc" href="https://machines.techrealm.online/?run=cyber"><i aria-hidden="true">#</i><b>Cyber</b><span>Start</span></a>
-        <p>15 minutes free. No sign-in.</p>
-      </div>
-      <p class="cred"><a href="https://logicpacks.io/access">Sign in</a> for 30 compute credits. Jupyter, Excalidraw and OpenCode (sign-in) are on the <a href="https://machines.techrealm.online/">machines page</a>.</p>
-      <div class="row"><a class="talk" href="mailto:hello@logicpacks.io"><span>Talk to us</span><svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q100 16 196 16"/><line class="hb" x1="70" y1="16" x2="130" y2="16"/><circle cx="4" cy="16" r="3.5"/><circle class="mh" cx="100" cy="16" r="4"/><circle cx="196" cy="16" r="3.5"/></svg></a></div>
+      <div class="row"><a class="go big" href="https://machines.techrealm.online/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Start with an app</span></a><a class="talk" href="mailto:hello@logicpacks.io"><span>Talk to us</span><svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q100 16 196 16"/><line class="hb" x1="70" y1="16" x2="130" y2="16"/><circle cx="4" cy="16" r="3.5"/><circle class="mh" cx="100" cy="16" r="4"/><circle cx="196" cy="16" r="3.5"/></svg></a></div>
       <div class="proof-slot" id="proofSlot" aria-hidden="true"></div>
     </div>
   </div>
@@ -118,7 +105,7 @@
       <div class="coin-w" id="coinW">
         <div class="coin" id="coin">
           <div class="cf cf-a"><div class="c-day" id="coinLogo"></div><div class="c-night"><button id="coinCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg><span>Copy prompt</span></button></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
-          <div class="cf cf-b"><div class="c-day"><p>Bring your<br>own agent</p><small>Your data stays yours.</small></div><div class="c-night"><p>SDK</p><nav><a href="https://logicpacks.io/docs">docs</a><a href="https://api.logicpacks.io">api</a><a href="https://mcp.logicpacks.io">mcp</a><a href="https://logicpacks.io/install">cli</a></nav></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
+          <div class="cf cf-b"><div class="c-day"><p>Run anything<br>for free</p><small>Your data stays yours.</small></div><div class="c-night"><p>SDK</p><nav><a href="https://logicpacks.io/docs">docs</a><a href="https://api.logicpacks.io">api</a><a href="https://mcp.logicpacks.io">mcp</a><a href="https://logicpacks.io/install">cli</a></nav></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
         </div>
       </div>
     </div>
@@ -145,18 +132,17 @@
 </main>
 <div class="hold-ring" id="holdRing" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="p" cx="32" cy="32" r="27"/></svg></div>
 
-<dialog class="big" id="big" aria-label="Outcome"><video id="bigV" muted loop playsinline controls></video><button id="bigX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 <div class="appp" id="appp" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="appp-bar"><b id="apppName"></b><i id="apppState"></i><a id="apppOpen" target="_blank" rel="noopener">Open app</a><a id="apppMachine" target="_blank" rel="noopener" hidden>Open machine</a><button id="apppPrompt" class="t" hidden>Copy agent prompt</button><button id="apppX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="appp-body" id="apppBody"></div>
 </div>
 <div class="find" id="find" aria-hidden="true">
-  <div class="find-box" role="dialog" aria-label="Search apps"><label class="find-s"><span>In place of</span><input id="findIn" type="text" placeholder="Hostinger" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A product you pay for today"></label><div class="find-chips" id="findChips"></div><ul id="findList"></ul></div>
+  <div class="find-box" role="dialog" aria-label="Search apps"><label class="find-s"><span>Run a free version of</span><input id="findIn" type="text" placeholder="Hostinger" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A product you pay for today"></label><div class="find-chips" id="findChips"></div><ul id="findList"></ul></div>
 </div>
 
 <div class="vm" id="vm" aria-hidden="true">
-  <div class="vm-box" role="dialog" aria-modal="true" aria-label="All apps">
-    <div class="vm-top"><label class="vm-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="vmIn" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search apps"></label><button class="vm-x" id="vmX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="vm-box" role="dialog" aria-modal="true" aria-label="All apps and community packs">
+    <div class="vm-top"><label class="vm-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="vmIn" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search apps and community packs"></label><button class="vm-x" id="vmX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="vm-body">
       <h3 class="vm-h">Apps <small id="vmAppsN"></small></h3>
       <ul class="vm-apps" id="vmApps"></ul>
