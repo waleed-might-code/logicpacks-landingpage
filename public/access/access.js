@@ -50,18 +50,20 @@
 
   function googleUrl(next) { return API + '/v1/web/google/start?next=' + (next || 'access'); }
 
+  const creditText = (g) => Object.entries(g).map(([t, n]) => num(n) + ' ' + (t === 'gpu' ? 'GPU' : t) + ' credits').join(' and ');
+
   function codeField({ light, onDone } = {}) {
-    const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Invite or access code', placeholder: 'Invite or access code', value: savedCode() });
+    const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Credits or invite code', placeholder: 'Credits or invite code', value: savedCode() });
     const err = el('p', { class: 'err' });
     const f = el('form', { class: 'code' + (light ? ' light' : ''), onsubmit: async (e) => {
       e.preventDefault(); err.textContent = '';
       const v = inp.value.trim(); if (!v) return;
       try {
-        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
+        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }
@@ -117,7 +119,7 @@
     $app.append(el('section', { class: 'a-hero' },
       el('p', { class: 'a-k', text: 'access list' }),
       el('h1', { class: 'a-big', text: 'Get a machine.' }),
-      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get a machine for a week, renewed as long as you use it. An invite code gives full access.' }),
+      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get free machine time every day, plus usage credits to start.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -151,7 +153,7 @@
     el('label', {}, 'What are you building?', building),
     el('label', {}, 'Links', el('span', { text: 'Optional: socials, GitHub, your site' }), links),
     el('label', {}, 'Quick reason', el('span', { text: 'Why now? One line helps us say yes fast.' }), reason),
-    el('label', {}, 'Invite or access code', code),
+    el('label', {}, 'Credits or invite code', code),
     el('label', { class: 'chk' }, pub, 'Show what I am building on my share card'),
     err, el('div', {}, btn));
     $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'access list' }), el('h1', { class: 'a-big', text: 'Almost in.' })),
@@ -220,8 +222,9 @@
       el('div', { class: 'act' },
         p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'btn solid', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
+    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
-    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: '1 credit = 1 hour of a small machine.' })));
+    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Used after your free daily minutes. 1 credit = 1 hour of a small machine.' })));
     cards.append(credit('App credits', 'app', c.app || {}, el('p', { text: 'For apps that stay on.' })));
     const ai = S.ai;
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'AI credits (models and video)' }),
@@ -266,7 +269,7 @@
         el('button', { class: 'btn', type: 'button', text: 'Copy invite link', onclick: (e) => { navigator.clipboard.writeText(location.origin + '/access?code=' + inv.find((x) => x.uses_left).code); e.target.textContent = 'Copied'; } }),
         p.mail ? el('form', { style: 'display:flex;gap:8px;width:100%', onsubmit: async (e) => { e.preventDefault(); try { const r = await call('/v1/web/access/invite', { token: S.me.token, email: mail.value }); S.msg = r.mail === 'sent' ? 'Invite sent to ' + mail.value + '.' : 'Could not send the mail; copy the link instead.'; render(); } catch (x) { S.msg = x.message; render(); } } }, mail, el('button', { class: 'btn solid', type: 'submit', text: 'Email it' })) : null) : null));
     // code field
-    if (p.tier !== 'access') cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Have a code?' }), codeField({ light: true })));
+    
     // google
     if (!p.google) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Sign in with Google' }), el('p', { text: 'Connect Google so you can sign in anywhere without your passkey.' }),
       el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Connect Google', onclick: async () => { try { location.href = (await call('/v1/web/google/link', { token: S.me.token })).url; } catch (x) { S.msg = x.message; render(); } } }))));
