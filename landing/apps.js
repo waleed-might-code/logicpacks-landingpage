@@ -18,7 +18,8 @@
     'listmonk-campaigns': { name: 'listmonk campaigns', alt: 'Mailchimp', img: 'assets/apps/listmonk-campaigns.png' },
   };
   // the machines: no product to compare with, so the first line says how they start
-  const CARDS = (window.LPflags && window.LPflags.cards) || null, HIDE = new Set();
+  const CARDS = (window.LPflags && window.LPflags.cards) || null, HIDE = new Set(((window.LPflags && window.LPflags.hide) || []).filter(k => k !== 'n8n'));   // n8n stays below the hero, as before
+  for (const k of HIDE) delete DB[k];
   for (const [k, name, glyph] of [['python', 'Python', '>>>'], ['cyber', 'Cyber', '#'], ['terminal', 'Terminal', '$']]) if (CARDS && CARDS.includes(k)) DB[k] = { name, glyph, alt: '', say: ['15 minutes free.', 'No sign-in.'], img: 'assets/apps/' + k + '.png', app: true, launch: 'https://machines.techrealm.online/?run=' + k };
   // what is really running: instances (apps.live.json) and the verified catalog (catalog.json). Neither has to exist.
   let hostUp = false, hostAt = 0, pnTok = null;
