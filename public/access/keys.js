@@ -3,13 +3,14 @@
 window.LPKeys = (() => {
   'use strict';
   const BASE = 'https://api.logicpacks.io/ai/v1';
+  const HOST = 'https://deploy.logicpacks.io/v1';
   const NAMES = {
     models: ['AI models', 'Chat and code models'],
     creative: ['Images and video', 'Paid from your creative grant'],
     gpu: ['GPUs', 'Paid from heavy compute'],
     compute: ['Machines and apps', 'Paid from compute credits'],
   };
-  const SOON = ['gpu', 'compute'];   // the machine side does not take these keys yet: remove an id when it does
+  const SOON = [];                   // service ids the server does not take yet (shown as "Opening soon")
   const MACHINE_KEYS = false;        // true once a signed-in person's machine gets its key by itself
   const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']].filter(([id]) => !SOON.some((x) => id.startsWith(x)));
 
@@ -78,11 +79,13 @@ window.LPKeys = (() => {
           el('p', { text: 'We show it once. Keep it private: whoever has it can spend your credits.' }),
           el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Copy key', onclick: copy(ui.secret.text) }), el('button', { class: 'btn', type: 'button', text: 'Done', onclick: () => { ui.secret = null; draw(); } }))) : null,
         ui.msg ? el('p', { role: 'status', class: 'k-msg', text: ui.msg }) : null,
-        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. GPUs and machines are opening soon. You choose what each key can use and how much it can spend.' }),
+        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. It can also start GPUs and wake your machines. You choose what each key can use and how much it can spend.' }),
           el('button', { class: 'btn solid', type: 'button', text: 'New key', onclick: () => { ui.open = 'new'; ui.msg = ''; draw(); } })),
         ...live.map((k) => ui.open === k.id ? form(k) : row(k)),
         el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' Machines you start here already have a key.' : '') }),
-          el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') }))),
+          el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') })),
+          el('p', { text: 'For machines and GPUs, send the same key as "Authorization: Bearer" to these addresses. Starting a GPU uses heavy compute credits.' }),
+          el('pre', { class: 'k-code', text: 'GET  ' + HOST + '/machines\nPOST ' + HOST + '/machines/<name>/start\nPOST ' + HOST + '/machines/<name>/stop\nGET  ' + HOST + '/gpu/launch\nPOST ' + HOST + '/gpu/launch/<id>/stop' })),
       ].filter(Boolean));
     }
     async function load() {
@@ -149,7 +152,7 @@ For security, only use the practice targets inside my own machine. Never scan or
   function prompts(box, { el }) {
     box.replaceChildren(
       el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your machine, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
-      ...PROMPTS.filter(([, need]) => !SOON.includes(need)).map(([title, need, what, text]) => {
+      ...PROMPTS.filter(([, need]) => !SOON.includes(need) && (MACHINE_KEYS || !['gpu', 'compute'].includes(need))).map(([title, need, what, text]) => {
         const full = text + '\n\n' + RULES;
         const b = el('button', { class: 'btn solid', type: 'button', text: 'Copy prompt', onclick: async () => { try { await navigator.clipboard.writeText(full); b.textContent = 'Copied'; } catch { b.textContent = 'Open it and copy'; } setTimeout(() => { b.textContent = 'Copy prompt'; }, 1600); } });
         return el('div', { class: 'acard k-item' }, el('div', { class: 'k-top' }, el('b', { text: title }), need ? el('span', { class: 'tag', text: 'Uses ' + NAMES[need][0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) }) : el('span', { class: 'tag', text: 'Free' })),
