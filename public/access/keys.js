@@ -11,7 +11,7 @@ window.LPKeys = (() => {
     compute: ['Machines and apps', 'Paid from compute credits'],
   };
   const SOON = [];                   // service ids the server does not take yet (shown as "Opening soon")
-  const MACHINE_KEYS = false;        // true once a signed-in person's machine gets its key by itself
+  const MACHINE_KEYS = true;         // a signed-in person's machine gets its own key at every start (it ends when the machine stops)
   const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']].filter(([id]) => !SOON.some((x) => id.startsWith(x)));
 
   function keys(box, { el, call, token, num, day }) {
@@ -68,7 +68,7 @@ window.LPKeys = (() => {
         use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
         el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
         el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Change', onclick: () => { ui.open = k.id; draw(); } }),
-          el('button', { class: 'btn', type: 'button', text: 'New secret', onclick: act('rotate', 'Make a new secret for "' + k.name + '"? The old one stops working.') }),
+          k.machine ? null : el('button', { class: 'btn', type: 'button', text: 'New secret', onclick: act('rotate', 'Make a new secret for "' + k.name + '"? The old one stops working.') }),
           el('button', { class: 'btn', type: 'button', text: 'Delete', onclick: act('revoke', 'Delete "' + k.name + '"? Anything using it stops working.') })));
     }
 
@@ -82,7 +82,7 @@ window.LPKeys = (() => {
         ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. It can also start GPUs and wake your machines. You choose what each key can use and how much it can spend.' }),
           el('button', { class: 'btn solid', type: 'button', text: 'New key', onclick: () => { ui.open = 'new'; ui.msg = ''; draw(); } })),
         ...live.map((k) => ui.open === k.id ? form(k) : row(k)),
-        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' Machines you start here already have a key.' : '') }),
+        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' A machine you start while signed in already has a key: open its terminal and type lpm-ai to see what is ready.' : '') }),
           el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') })),
           el('p', { text: 'For machines and GPUs, send the same key as "Authorization: Bearer" to these addresses. Starting a GPU uses heavy compute credits.' }),
           el('pre', { class: 'k-code', text: 'GET  ' + HOST + '/machines\nPOST ' + HOST + '/machines/<name>/start\nPOST ' + HOST + '/machines/<name>/stop\nGET  ' + HOST + '/gpu/launch\nPOST ' + HOST + '/gpu/launch/<id>/stop' })),
@@ -125,13 +125,13 @@ Keep the key on the server, never in the browser. Handle these answers clearly: 
 Write a test that makes one real call, run it, and show me the output.`],
     ['Render 3D on a GPU', 'gpu', 'Blender and other work that needs a graphics card.', `Render this on a GPU: [your scene or file, the size, how many frames]
 
-In my LogicPacks machine, the "lp" command is ready. Read "lp gpu --help" first, then "lp gpu prices" and "lp gpu credits".
+Work in my LogicPacks machine: the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp gpu --help" first, then "lp gpu prices" and "lp gpu credits".
 Pick the cheapest GPU that fits the job. An RTX 3060 is enough for most Blender scenes.
 Render one small frame first and work out the time and credits for the full job. Tell me that number before you go on.
 Save the result to my machine, then stop the GPU and show me "lp gpu status" so I know nothing is still running.`],
     ['Put my app online', 'compute', 'It wakes up when someone opens its link.', `Put this app online: [the folder or repo]
 
-In my LogicPacks machine, the "lp" command is ready. Read "lp deploy --help" first.
+Work in my LogicPacks machine: the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp deploy --help" first.
 The app sleeps when nobody uses it and wakes when its link is opened, so it must start by itself, read its port from PORT and save its data to disk.
 Check for secrets in the code before you deploy. Afterwards open the link, test the main action, and show me what you got.`],
     ['Learn Linux, Python or security', null, 'Step by step, in a machine that is already set up.', `Teach me: [Linux, Python or security] from my level: [beginner / some experience]
