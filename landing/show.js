@@ -552,7 +552,8 @@ function setShape(si, now) {
 }
 
 // windows on faces: real apps, at depth
-const APPS = ['openseo', 'plausible', 'n8n', 'excalidraw', 'umami-live', 'listmonk-dash', 'listmonk-campaigns'];
+const HIDE = (window.LPflags && window.LPflags.hide) || []; // flags.js: apps kept off the page; a face never stays empty
+const APPS = ['openseo', 'plausible', 'n8n', 'excalidraw', 'umami-live', 'listmonk-dash', 'listmonk-campaigns'].filter(a => !HIDE.includes(a));
 const appTex = {}, hiTex = {};
 const WIN_FRAG = `uniform sampler2D map; uniform float uA, uTexA, uPlaneA, uLit, uDist, uGlowW, uR, uShape, uShapeR, uRot, uBz, uExpo, uNight; uniform vec3 uEdge; varying vec2 vUv; varying vec3 vWN, vWP;
   float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
@@ -611,7 +612,7 @@ const FACE_APPS = [
   ['openseo', 'n8n', 'plausible', 'excalidraw', 'umami-live', 'listmonk-dash'],
   ['plausible', 'n8n', 'excalidraw', 'openseo'],
   ['openseo', 'plausible', 'n8n', 'excalidraw', 'umami-live', 'listmonk-dash', 'listmonk-campaigns', 'openseo'],
-];
+].map(l => l.map(a => HIDE.includes(a) ? 'listmonk-campaigns' : a));
 // angle of a face corner in the face's own frame (so a clipped window lines up with the real edges)
 function cornerAngle(B0, c, v) { const rt = V().setFromMatrixColumn(B0, 0), up = V().setFromMatrixColumn(B0, 1), d = v.clone().sub(c); return Math.atan2(d.dot(up), d.dot(rt)); }
 function buildFaceWindows() {
@@ -796,7 +797,7 @@ for (let k = 0; k < NST; k++) {
   peek.scale.set(w * .9, w * .9 / 1.55, 1); pm.uniforms.uPlaneA.value = 1.55; pm.uniforms.uR.value = .03;
   peek.position.set(side * (M ? .85 + w * .66 : 3.0 + w * .78), .2, ZS(k) - (M ? .9 : 1.6)); peek.rotation.y = base * (M ? 3.2 : 2.3);
   sceneB.add(peek);
-  stations.push({ mesh, mat, peek, pm, side, base, tabs: [APPS[k % 7], APPS[(k + 3) % 7], APPS[(k + 5) % 7]], cur: 0, flip: 0, dir: 1, swapped: true });
+  stations.push({ mesh, mat, peek, pm, side, base, tabs: [APPS[k % APPS.length], APPS[(k + 3) % APPS.length], APPS[(k + 5) % APPS.length]], cur: 0, flip: 0, dir: 1, swapped: true });
 }
 // the route is a vector path you could grab (ref-line): one blue bezier through the tunnel, an anchor and a tangent handle at every stop
 const routeK = [];
@@ -832,7 +833,7 @@ const farWins = [];
     mesh.scale.set(s * 1.55, s, 1); mat.uniforms.uPlaneA.value = 1.55; mat.uniforms.uR.value = .04;
     mesh.rotation.set((hash(i * 8.3) - .5) * .2, -side * (.22 + hash(i * 2) * .38), (hash(i * 4.9) - .5) * .12);
     if (mesh.position.z < Zw + 50) { i++; continue; } // nothing sticks to the wormhole's walls
-    sceneB.add(mesh); farWins.push({ mesh, mat, app: APPS[(i * 3) % 7] }); i++;
+    sceneB.add(mesh); farWins.push({ mesh, mat, app: APPS[(i * (APPS.length % 3 ? 3 : 5)) % APPS.length] }); i++;
   }
 }
 // the hourglass: glowing wireframe wormhole, seen from outside, then entered

@@ -17,6 +17,7 @@
     openseo: { name: 'OpenSEO', alt: 'Semrush', img: 'assets/apps/openseo.png' },
     'listmonk-campaigns': { name: 'listmonk campaigns', alt: 'Mailchimp', img: 'assets/apps/listmonk-campaigns.png' },
   };
+  const HIDE = new Set((window.LPflags && window.LPflags.hide) || []); for (const k of HIDE) delete DB[k];   // flags.js: apps kept off the page
   // what is really running: instances (apps.live.json) and the verified catalog (catalog.json). Neither has to exist.
   let hostUp = false, hostAt = 0, pnTok = null;
   const REACH = {}; const reach = u => REACH[u] || (REACH[u] = (() => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 5000); return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }).then(() => true, () => false).finally(() => clearTimeout(to)); })());
@@ -33,11 +34,11 @@
   const okRun = u => typeof u === 'string' && /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9][a-z0-9:._\/-]*$/.test(u) ? u : '', okLive = u => typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.techrealm\.online(\/|$)/.test(u) ? u : '', NOTYET = 'Preview, not runnable yet';
   const okU = u => typeof u === 'string' && /^https?:\/\//.test(u) ? u : '', EXTRA = [], NARROW = matchMedia('(max-width: 760px)').matches;
   const dbKey = k => DB[k] ? k : Object.keys(DB).find(d => d.startsWith(k + '-')) || k;
-  const CAT = (Array.isArray(catJ) ? catJ : []).filter(e => e && e.status === 'verified' && typeof e.key === 'string' && typeof e.name === 'string')
+  const CAT = (Array.isArray(catJ) ? catJ : []).filter(e => e && !HIDE.has(e.key) && e.status === 'verified' && typeof e.key === 'string' && typeof e.name === 'string')
     .map(e => ({ key: dbKey(e.key), name: e.name, alt_to: (Array.isArray(e.alt_to) ? e.alt_to : []).map(String), outcome: String(e.outcome || ''), category: String(e.category || ''), logo: typeof e.logo === 'string' ? e.logo : '', image: typeof e.image === 'string' ? e.image : '', url: okLive(e.url), launch: okRun(e.launch) }));
   for (const e of CAT) { let a = DB[e.key]; if (!a) { a = DB[e.key] = { name: e.name, alt: e.alt_to[0] || '', img: e.image || 'assets/apps/' + e.key + '.png' }; EXTRA.push(e.key); }
     if (e.alt_to[0]) a.alt = e.alt_to[0]; a.alts = e.alt_to; if (e.url) a.live = e.url; if (e.launch) a.launch = e.launch; }
-  if (liveJ && typeof liveJ === 'object') for (const k in liveJ) { const v = liveJ[k]; if (!v || typeof v !== 'object' || !okLive(v.url) || (v.status && v.status !== 'live')) continue; let a = DB[k];
+  if (liveJ && typeof liveJ === 'object') for (const k in liveJ) { const v = liveJ[k]; if (HIDE.has(k) || !v || typeof v !== 'object' || !okLive(v.url) || (v.status && v.status !== 'live')) continue; let a = DB[k];
     if (!a) { if (!v.name) continue; a = DB[k] = { name: String(v.name), alt: '', img: 'assets/apps/' + k + '.png' }; EXTRA.push(k); }
     a.live = NARROW && okLive(v.url_mobile) ? v.url_mobile : v.url; if (okRun(v.launch)) a.launch = v.launch; if (v.after && typeof v.after === 'object') a.after = v.after; if (v.name) a.name = String(v.name); }
   // A product that costs nothing is never something we "replace". The rule is read from pricing.json: a compared product whose entry is free
@@ -87,7 +88,7 @@
   const LOGO = { openseo: 'assets/brands/openseo.png' }; for (const e of CAT) if (e.logo) LOGO[e.key] = e.logo;
   const hasMark = k => !!((window.LPhas && window.LPhas(k)) || LOGO[k]), mark = k => window.LPhas && window.LPhas(k) ? window.LPicon(k, k) : LOGO[k] ? `<img class="bi" src="${LOGO[k]}" alt="">` : '';
   const FOCUS = { n8n: [1.7, 90, 40] };   // [zoom, x%, y%]: both captures of this pair keep their content in the middle of a wide empty canvas
-  const AGENTIC = /^(agentic|ai)\b/i, isAg = k => CAT.some(e => e.key === k && AGENTIC.test(e.category)), CLASSIC = ['n8n', 'excalidraw', 'listmonk-dash', 'twenty', 'wordpress', 'openseo'];
+  const AGENTIC = /^(agentic|ai)\b/i, isAg = k => CAT.some(e => e.key === k && AGENTIC.test(e.category)), CLASSIC = ['n8n', 'excalidraw', 'listmonk-dash', 'twenty', 'wordpress', 'openseo'].filter(k => DB[k]);
   await Promise.race([Promise.all(EXTRA.map(k => new Promise(r => { const im = new Image(); im.onload = () => { if (im.naturalWidth < 960) DB[k].noimg = true; r(); }; im.onerror = () => { DB[k].noimg = true; r(); }; im.src = DB[k].img; }))), new Promise(r => setTimeout(r, 3000))]);
   // A window in the default set needs all three: (1) a verified price for the product it replaces, (2) a real screenshot of that product for the slider,
   // (3) real marks for both names. Agentic / AI apps lead; the rest follow by what they save a year, dearest first; under $100 a year stays out.
@@ -140,7 +141,7 @@
   const META = { plausible: [['Google Analytics'], 'See your visitors', 'Analytics'], n8n: [['Zapier', 'Make'], 'Automate the busywork', 'Automation'], excalidraw: [['Miro', 'FigJam'], 'Sketch it together', 'Whiteboard'],
     'umami-live': [['Google Analytics'], 'Watch live traffic', 'Analytics'], 'listmonk-dash': [['Mailchimp'], 'Send the newsletter', 'Email'], twenty: [['Salesforce', 'HubSpot'], 'Track every customer', 'CRM'],
     wordpress: [['Squarespace', 'Wix', 'Hostinger'], 'Launch your site', 'Website'], openseo: [['Semrush', 'Ahrefs'], 'Rank on Google', 'SEO'] };
-  let IDX = Object.keys(META).map(k => ({ key: k, name: DB[k].name, alt_to: META[k][0], outcome: META[k][1], category: META[k][2] }));
+  let IDX = Object.keys(META).filter(k => DB[k]).map(k => ({ key: k, name: DB[k].name, alt_to: META[k][0], outcome: META[k][1], category: META[k][2] }));
   IDX.forEach(e => { const a = DB[e.key]; e.alt_to = a ? (a.alts || []).slice() : []; });
   { const seen = new Set(CAT.map(e => e.key)); IDX = CAT.concat(IDX.filter(e => !seen.has(e.key)), EXTRA.filter(k => !seen.has(k)).map(k => ({ key: k, name: DB[k].name, alt_to: [], outcome: '', category: '' }))); }
   // built in to every machine: not catalog apps, tools. Each row starts (or wakes) a machine and opens straight into the tool (the launcher's ?run= route).
@@ -180,7 +181,7 @@
       li.addEventListener('click', () => pick(e.key, li)); li.addEventListener('pointermove', () => { if (fdSel !== i) { fdSel = i; [...fdList.children].forEach((c, j) => c.classList.toggle('on', j === i)); } });
       fdList.appendChild(li); });
   }
-  const HINTS = ['Hostinger', 'Zapier', 'Notion', 'Slack', 'Airtable', 'Shopify', 'Mailchimp', 'Google Analytics']; let hintI = 0;
+  const HINTS = ['Hostinger', ...(HIDE.has('n8n') ? [] : ['Zapier']), 'Notion', 'Slack', 'Airtable', 'Shopify', 'Mailchimp', 'Google Analytics']; let hintI = 0;
   setInterval(() => { if (fdOn && !fdIn.value) { hintI = (hintI + 1) % HINTS.length; fdIn.placeholder = HINTS[hintI]; } }, 1500);
   // a search result: in the flight it opens the app; on the page the pack solves itself and lands on it
   function pick(k, li) { const tl = TOOLS.find(t => t.key === k); if (tl) { if (window.LPfull && window.LPfull()) { closeFind(); return; } location.assign(tl.url); return; }

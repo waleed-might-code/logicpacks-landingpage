@@ -8,9 +8,9 @@ export const DEPLOY_API = 'https://deploy.logicpacks.io';
 export const PLANS = [
   { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['On your own Cloudflare account (Pages)', 'Preview URL for every branch', 'Your own domain, DNS set for you', "Cloudflare's free-plan limits apply"] },
   { id: 'everyone', name: 'Everyone', price: '200', per: 'compute credits a month, free', points: ['1 credit = 1 hour of a small backend while it is awake', 'Sleeping is free: an app that sleeps when idle often uses a few credits a day', 'Up to 3 backends + 4 branch previews'] },
-  { id: 'students', name: 'Students', price: '500', per: 'compute credits a month, free', points: ['Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand', 'Enough for one small backend that never sleeps', 'Up to 5 backends + 10 branch previews'] },
+  { id: 'students', name: 'Students', price: '500', per: 'compute credits a month, free', points: ['Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand', 'Up to 5 backends + 10 branch previews'] },
   { id: 'sizes', name: 'Burn rates', price: '1 · 2 · 4', per: 'credits per hour awake', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data = 1 an hour', 'Medium: 0.5 vCPU · 512 MB · 1 GB = 2 an hour', 'Large: 1 vCPU · 1 GB · 2 GB = 4 an hour', 'Metered per minute; asleep = 0'] },
-  { id: 'always-on', name: 'Always-on', price: 'Never sleeps', per: 'burns credits all the time', points: ['Small always-on is about 720 credits a month', 'Custom domains on a backend make it always-on', 'logicpacks deploy settings --always-on'] },
+  { id: 'full-day', name: '24-hour deployments', price: 'Coming soon', per: '', points: ['Until then an app wakes when someone opens its link'] },
 ];
 
 export const PRICING_NOTE = 'Early-access numbers; they can change. Credits reset on the 1st of every month (no rollover); granted credits carry over. At zero your apps sleep until the reset or a grant, and nothing is deleted. Need more? Apply for a grant: logicpacks deploy credits --apply 500 --reason "what you are building". Credits cannot be bought yet.';
@@ -26,7 +26,7 @@ export const MORE = [
   ['logicpacks deploy env set KEY=value', 'runtime env for the backend (your app secrets live on its box)'],
   ['logicpacks deploy domain add example.com', 'your domain on the frontend; add --backend for the API (DNS through your own token)'],
   ['logicpacks deploy credits', 'balance, burn per hour and when it runs out; --apply N for a grant'],
-  ['logicpacks deploy settings --size medium', 'bigger backend (2 credits an hour awake); --always-on to never sleep'],
+  ['logicpacks deploy settings --size medium', 'bigger backend (2 credits an hour awake)'],
   ['logicpacks deploy status | logs | rollback', 'see, debug and undo'],
   ['logicpacks deploy stop | delete', 'stop a backend or remove a preview / the whole app'],
 ];
@@ -45,7 +45,7 @@ export const LIMITS = [
   'Our own hardware, not a data center. A long power cut can pause backends; they shut down cleanly and start again by themselves when power returns.',
   'No uptime number is promised in early access. Do not host anything that must never go down, or payments.',
   '/data survives deploys and is snapshotted daily on the same server (7 days kept); that is not an off-site backup, so keep anything important in a real database too.',
-  'Backends sleep after 10 minutes without requests unless they are always-on; the next request wakes them (about 3 s) and nothing is lost on disk, but anything kept only in memory is gone, and websockets are not supported.',
+  'Backends sleep after 10 minutes without requests; the next request wakes them (about 3 s) and nothing is lost on disk, but anything kept only in memory is gone, and websockets are not supported.',
   'Python (FastAPI, Flask, anything with a Procfile) and Node (Express and friends) only. No Docker images, no websockets yet, request bodies up to 25 MB.',
   'Rate limits per app and per visitor; deploys are limited to 30 per hour.',
 ];

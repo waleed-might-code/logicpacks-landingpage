@@ -8,22 +8,34 @@
   $$('.rv').forEach(el => io.observe(el));
 
   // packs: mixed small molecules (fullerene, cube, pyramid, octahedron), each one an app, bonding into one network
-  const PACKS = [['Rank on Google', 0, 'openseo'], ['Track every customer', 1, 'twenty'], ['Automate the busywork', 2, 'n8n'], ['Sketch it together', 3, 'excalidraw'], ['Dashboards for any data', 0, 'grafana'], ['Send the newsletter', 2, 'listmonk-dash']];
+  // with flags.js outcomes on, the molecules are the outcomes: each one lights its real output in the frame above
+  const FL = window.LPflags || {}, OC = Array.isArray(FL.outcomes) && FL.outcomes.length ? FL.outcomes : null;
+  const PACKS = OC ? OC.map(o => [o.name, o.shape, o.key]) : [['Rank on Google', 0, 'openseo'], ['Track every customer', 1, 'twenty'], ['Automate the busywork', 2, 'n8n'], ['Sketch it together', 3, 'excalidraw'], ['Dashboards for any data', 0, 'grafana'], ['Send the newsletter', 2, 'listmonk-dash']];
   const PH = innerWidth < 760;
-  const LAY = PH ? [[30, 15, 140], [76, 11, 92], [70, 40, 118], [26, 52, 96], [42, 80, 112], [80, 72, 88]]
+  const LAY = OC ? OC.map((o, i) => PH ? [[15, 24, 92], [39, 34, 84], [62, 22, 88], [86, 34, 84], [26, 74, 84], [50, 80, 88], [74, 74, 84]][i % 7] : [7 + 86 * i / Math.max(1, OC.length - 1), i % 2 ? 58 : 36, i % 2 ? 112 : 128]) : PH ? [[30, 15, 140], [76, 11, 92], [70, 40, 118], [26, 52, 96], [42, 80, 112], [80, 72, 88]]
                  : [[12, 52, 210], [30, 22, 120], [47, 60, 170], [63, 24, 110], [78, 58, 150], [92, 30, 92]];
-  const BONDS = PH ? [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [1, 2], [3, 4]] : [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [2, 4], [4, 5], [3, 5]];
+  const BONDS = OC ? (PH ? [[0, 1], [1, 2], [2, 3], [3, 6], [6, 5], [5, 4]].filter(b => b[0] < OC.length && b[1] < OC.length) : OC.slice(1).map((o, i) => [i, i + 1])) : PH ? [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [1, 2], [3, 4]] : [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [2, 4], [4, 5], [3, 5]];
   const shelf = $('#shelf'), can = shelf && shelf.querySelector('.shelf-gl'), cx2 = can && can.getContext('2d');
   let shelfIn = 0, shelfT0 = 0, hoverPk = -1, tags = [], lastT = performance.now();
   const mols = PACKS.map(([name, sh], i) => ({ name, sh, yaw: i * 1.3, pitch: .35 + (i % 3) * .12, spin: (.18 + (i % 4) * .06) * (i % 2 ? -1 : 1), kick: 0, hl: 0 }));
   // the headline names one outcome at a time, and that pack is the one lit
-  const OUT = ['Ranking you on Google', 'Tracking every customer', 'Automating the busywork', 'Sketching with your team', 'Putting any data on a dashboard', 'Sending the newsletter'];
+  const OUT = OC ? OC.map(o => o.line) : ['Ranking you on Google', 'Tracking every customer', 'Automating the busywork', 'Sketching with your team', 'Putting any data on a dashboard', 'Sending the newsletter'];
   const outSlot = $('#outSlot'); let act = 0, actAt = 0, hold = 0;
   let want = 0;
-  function setAct(i, now) { if (i === want) return; want = i; if (window.LPtype && outSlot) window.LPtype(outSlot, OUT[i], () => { act = i; actAt = performance.now(); }); else { act = i; actAt = now; } }
+  // the frame: the real output of the lit outcome. A clip is only asked for when its outcome is lit and the section is near; Verified and Run need a route and a recorded run
+  const oF = OC && $('#out'), oM = $('#outM'), oEls = []; let outNear = false;
+  const okRoute = o => /^https:\/\/machines\.techrealm\.online\/\?run=[a-z0-9][a-z0-9:._\/-]*$/.test(o.run || '') && /^\d{4}-\d\d-\d\d/.test(o.ran || '') && !!o.pack;
+  function outShow(i) { if (!oF || !outNear) return; const o = OC[i], base = 'assets/outcomes/' + o.key; let m = oEls[i];
+    if (!m) { m = oEls[i] = document.createElement(o.video && !RM ? 'video' : 'img'); if (m.tagName === 'VIDEO') { m.muted = m.loop = m.playsInline = true; m.setAttribute('muted', ''); m.setAttribute('playsinline', ''); m.preload = 'auto'; m.poster = base + '.jpg'; m.src = base + '.mp4'; m.setAttribute('aria-label', o.name); } else { m.alt = o.name; m.src = base + '.jpg'; } oM.appendChild(m); }
+    oEls.forEach((e, j) => { if (!e) return; e.classList.toggle('on', j === i); if (e.tagName === 'VIDEO') { if (j === i) { const p = e.play(); p && p.catch(() => {}); } else e.pause(); } });
+    const ok = okRoute(o), run = $('#outRun'); $('#outName').textContent = o.name; const st = $('#outState'); st.textContent = ok ? 'Verified' : 'Coming soon'; st.className = ok ? 'ok' : ''; run.hidden = !ok; if (ok) run.href = o.run; else run.removeAttribute('href'); }
+  if (oF) { oF.hidden = false; $('#packs').classList.add('lib'); shelf && shelf.setAttribute('aria-label', 'Outcomes: ' + OC.map(o => o.name).join(', '));
+    new IntersectionObserver(es => es.forEach(e => { outNear = e.isIntersecting; if (outNear) outShow(want); else oEls.forEach(v => v && v.tagName === 'VIDEO' && v.pause()); }), { rootMargin: '300px 0px' }).observe(oF); }
+  else { const h = $('#outHead'); if (h) h.textContent = 'The best open software.'; }
+  function setAct(i, now) { if (i === want) return; want = i; outShow(i); if (window.LPtype && outSlot) window.LPtype(outSlot, OUT[i], () => { act = i; actAt = performance.now(); }); else { act = i; actAt = now; } }
   if (shelf) tags = mols.map(m => { const t = document.createElement('div'); t.className = 'pk-tag'; t.textContent = m.name; shelf.appendChild(t); return t; });
   // the shelf follows the catalog: agentic / AI apps take the first shapes, and no shape stands for an app without a paid product to compare with
-  function shelfCat() { const L = window.LPcat; if (!L || !L.shelf || !L.shelf.length) return; const ok = new Set(L.shelf.map(o => o.key)), has = k => list.some(p => p[2] === k);
+  function shelfCat() { if (OC) return; const L = window.LPcat; if (!L || !L.shelf || !L.shelf.length) return; const ok = new Set(L.shelf.map(o => o.key)), has = k => list.some(p => p[2] === k);
     const ag = L.order.filter(o => o.agentic && o.outcome); let list = ag.map(o => [o.outcome, 0, o.key, o.outcome]);
     PACKS.forEach((p, i) => { if (ok.has(p[2]) && !has(p[2])) list.push([p[0], p[1], p[2], OUT[i]]); });
     for (const o of L.shelf) { if (list.length >= PACKS.length) break; if (o.outcome && !has(o.key)) list.push([o.outcome, 0, o.key, o.outcome]); }
@@ -78,7 +90,7 @@
     can.addEventListener('pointermove', e => { hoverPk = pick(e); can.style.cursor = hoverPk >= 0 ? 'pointer' : ''; if (hoverPk >= 0) { setAct(hoverPk, performance.now()); hold = performance.now() + 4000; } });
     can.addEventListener('pointerdown', e => { const i = pick(e); if (i >= 0) { setAct(i, performance.now()); hold = performance.now() + 4000; } });
     can.addEventListener('pointerleave', () => { hoverPk = -1; });
-    can.addEventListener('click', e => { const i = pick(e); if (i < 0) return; mols[i].kick += Math.PI; const k = PACKS[i][2]; setTimeout(() => window.LPapps && window.LPapps.solve(k), 380); const fx = window.lpSfx; fx && fx.play('whoosh', .5, .7, 400, 2600); });
+    can.addEventListener('click', e => { const i = pick(e); if (i < 0) return; mols[i].kick += Math.PI; const k = PACKS[i][2]; if (!OC) setTimeout(() => window.LPapps && window.LPapps.solve(k), 380); const fx = window.lpSfx; fx && fx.play('whoosh', .5, .7, 400, 2600); });
   }
 
   // modes: one pack, two faces. The switch turns it, with a sound.
@@ -103,7 +115,7 @@
 
   const walkSec = $('.walk'), showSec = $('#show');
   (function tick(t) { requestAnimationFrame(tick); if (document.hidden) return; smallTick(t);
-    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (RM ? 2400 : 1400)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
+    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (OC ? 5200 : RM ? 2400 : 1400)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
     lastT = t; const sb = showSec ? showSec.getBoundingClientRect().bottom : 0; walkSec && walkSec.classList.toggle('live', sb <= innerHeight + 1); })(0);
   // the grant, in the visitor's own money: digits, never cut, always one line as wide as the column
   (() => {
@@ -150,8 +162,8 @@
     // Phones get the portrait recording of the same clip when it exists (it fills the screen); otherwise the landscape one, letterboxed.
     const FILES = { wp: 'demo', 'wp-p': 'demo-p', n8n: 'demo-n8n', 'n8n-p': 'demo-n8n-p' }, secEl = $('#start'), mqP = matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)'); let given = '';
     try { given = localStorage.getItem('lp-clip') || ''; } catch (er) {}
-    if (given !== 'n8n' && given !== 'wp') { given = Math.random() < .7 ? 'n8n' : 'wp'; try { localStorage.setItem('lp-clip', given); } catch (er) {} }
-    const forced = new URLSearchParams(location.search).get('clip'), want = forced === 'n8n' || forced === 'wp' ? forced : given; let clip = '', shape = 'l', cur = '', have = null, haveP = null, reached = false, remeasure = () => {};
+    const noN8n = (FL.hide || []).includes('n8n'); if (noN8n) given = 'wp'; else if (given !== 'n8n' && given !== 'wp') { given = Math.random() < .7 ? 'n8n' : 'wp'; try { localStorage.setItem('lp-clip', given); } catch (er) {} }
+    const forced = new URLSearchParams(location.search).get('clip'), want = (forced === 'n8n' && !noN8n) || forced === 'wp' ? forced : given; let clip = '', shape = 'l', cur = '', have = null, haveP = null, reached = false, remeasure = () => {};
     const ev = window.LPev = window.LPev || ((name, data) => { const d = Object.assign({ name, clip: clip || 'wp', shape, given, t: Math.round(performance.now()) }, data || {}); (window.LPevents = window.LPevents || []).push(d); try { dispatchEvent(new CustomEvent('lp-ev', { detail: d })); } catch (er) {} });   // counted here, sent nowhere: see the note on measuring
     const manifest = () => haveP || (haveP = Promise.race([fetch('assets/demo/clips.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => (j && j.sets) || null).catch(() => null), new Promise(r => setTimeout(() => r(null), 2500))]).then(s => { have = s; }));
     const pickSet = () => { const ex = k => k === 'wp' || !!(have && have[k] && have[k].exists === true); return (mqP.matches ? [want + '-p', want, 'wp-p', 'wp'] : [want, 'wp']).find(ex); };

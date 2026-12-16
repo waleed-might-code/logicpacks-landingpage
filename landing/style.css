@@ -999,3 +999,14 @@ html.bar-note.cap-off .bar { background: #14532d; color: #eafff2; } html.bar-not
   .rw-a { display: none; } .cg-r { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vm-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-n { font-size: 13px; } .cp.big .cp-n { font-size: 16px; } }
 .comm-grid { grid-template-columns: minmax(0, 1fr); } .cg, .rw, .comm-feat { min-width: 0; }
+
+/* ---- the library of verified outcomes: one frame with the real output, the molecules under it choose (flags.js outcomes) ---- */
+.out { position: relative; margin: 3.5vh auto 0; width: min(100%, calc(45vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #05140f; box-shadow: 0 0 0 1px rgba(134,239,172,.28), 0 40px 120px rgba(34,197,94,.16); }
+.out[hidden] { display: none; }
+.out-m, .out-m > * { position: absolute; inset: 0; width: 100%; height: 100%; } .out-m > * { object-fit: cover; opacity: 0; transition: opacity .5s; } .out-m > .on { opacity: 1; }
+.out figcaption { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; background: rgba(4,6,12,.86); color: var(--white); font-size: 14px; }
+.out figcaption b { font-weight: 600; } .out figcaption > span { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #c9c4b8; } .out figcaption > span.ok { color: #86efac; }
+.out .go[hidden] { display: none; }
+.packs.lib { padding: 12vh 0 8vh; } .packs.lib .shelf { height: 220px; margin-top: 1vh; }
+@media (max-width: 760px) { .out { margin-top: 4vh; border-radius: 12px; } .packs.lib .shelf { height: 300px; } .out figcaption { left: 8px; bottom: 8px; padding: 7px 12px; font-size: 12px; gap: 9px; } .out figcaption > span { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .out-m > * { transition: none; } }
