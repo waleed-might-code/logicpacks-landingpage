@@ -219,3 +219,14 @@
     fetch('https://demo-status.logicpacks.io/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const c = j && j.capacity && j.capacity.free; if (c && (c.state === 'offline' || c.offline === true)) off(); }).catch(() => {});   // anything else, or no answer: the bar stays as it is
   })();
 })();
+
+// A shared link to #machines: the page above it grows while it loads (Safari ends up far past it), so land on it again once
+// loaded, unless the visitor has already moved.
+(() => {
+  if (location.hash !== '#machines') return;
+  let moved = false; const stop = () => { moved = true; };
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, stop, { once: true, passive: true });
+  const go = () => { if (!moved) document.getElementById('machines')?.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+  const run = () => [60, 600, 1500].forEach((t) => setTimeout(go, t));
+  if (document.readyState === 'complete') run(); else addEventListener('load', run, { once: true });
+})();
