@@ -117,7 +117,7 @@
 
   const walkSec = $('.walk'), showSec = $('#show');
   (function tick(t) { requestAnimationFrame(tick); if (document.hidden) return; smallTick(t);
-    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (OC ? Math.min(11000, Math.max(5200, (oM && oM.querySelector('.on')?.duration || 0) * 1000)) : RM ? 2400 : 1400) && !(big && big.open)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
+    if (shelf && shelfIn) { const r = shelf.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) { const dt = Math.min(.05, (t - lastT) / 1000); mols.forEach(m => { const ks = m.kick * Math.min(1, dt * 4); m.kick -= ks; m.yaw += (RM ? 0 : m.spin * dt) + ks; }); if (t > hold && hoverPk < 0 && outSlot && !outSlot._busy && t - (outSlot._doneAt || 0) > (OC ? Math.min(11000, Math.max(5200, (oM && oM.querySelector('.on')?.duration || 0) * 1000)) : RM ? 2400 : 1400) && !(big && big.open)) setAct((want + 1) % mols.length, t); drawShelf(t); } }
     lastT = t; const sb = showSec ? showSec.getBoundingClientRect().bottom : 0; walkSec && walkSec.classList.toggle('live', sb <= innerHeight + 1); })(0);
   // the grant, in the visitor's own money: digits, never cut, always one line as wide as the column
   (() => {
