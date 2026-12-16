@@ -12,7 +12,7 @@
   const CODE_KEY = 'lp-access-code';
   const MACHINES = 'https://machines.techrealm.online/';
   const $app = document.getElementById('app');
-  const S = { me: null, prof: null, ai: null, msg: null };
+  const S = { me: null, prof: null, ai: null, msg: null, tab: 'grants' };
 
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -194,11 +194,12 @@
     $app.textContent = '';
     const share = location.origin + '/a/' + p.support_id;
     const text = `I'm on the LogicPacks access list. ${p.support_id}`;
-    const hero = el('section', { class: 'a-hero' },
+    const hero = el('section', { class: 'a-hero' + (p.tier === 'guest' ? '' : ' slim') },
       el('p', { class: 'a-k', text: p.tier === 'access' ? 'full access · supportID' : p.tier === 'signed' ? 'on the access list · supportID' : 'waiting · supportID' }),
       el('h1', { class: 'a-big sid', text: p.support_id }),
       el('p', { class: 'a-lede', text: p.tier === 'guest' ? 'We are reading your note. This usually takes a few seconds.' : 'Share it: founders and the team can find you by this ID.' }),
       el('div', { class: 'share' },
+        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'go', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
         el('button', { type: 'button', text: 'Copy link', onclick: (e) => { navigator.clipboard.writeText(share); e.target.textContent = 'Copied'; } }),
         el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
         el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
@@ -221,7 +222,6 @@
       p.tier === 'access' ? el('p', { text: 'More machine time every day, compute credits and a creative grant.' }) : null,
       tierReq ? el('p', {}, el('span', { class: 'tag wait', text: tierReq.flags && tierReq.flags.length ? 'A person will look at it' : 'Approving…' })) : null,
       el('div', { class: 'act' },
-        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'btn solid', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
@@ -273,7 +273,24 @@
     const gs = p.grants || [];
     if (gs.length) cards.prepend(el('div', { class: 'acard grants' }, el('h2', { text: 'Your grants' }),
       el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: (g.unit === 'usd' ? '$' + num(g.amount) : num(g.amount) + ' credits') + (g.name !== g.for ? ' · ' + g.for : '') + (g.ready ? '' : ' · being set up') }), el('time', { text: day(g.ts) }))))));
-    sheet.append(cards);
+    const ctx = { el, call, token: S.me.token, num, day };
+    const panes = { grants: ['Grants', cards], keys: ['API keys', el('div', { class: 'k-list' })], ai: ['Ask your AI', el('div', { class: 'k-list' })] };
+    if (p.tier !== 'guest' && p.state === 'active' && window.LPKeys) {
+      const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Your account' });
+      const show = (id) => {
+        S.tab = id;
+        for (const b of tabs.children) { const on = b.id === 'tab-' + id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
+        for (const [k, [, pane]] of Object.entries(panes)) pane.hidden = k !== id;
+        if (id === 'keys' && !panes.keys[1].childNodes.length) window.LPKeys.keys(panes.keys[1], ctx);
+        if (id === 'ai' && !panes.ai[1].childNodes.length) window.LPKeys.prompts(panes.ai[1], ctx);
+      };
+      for (const [id, [name, pane]] of Object.entries(panes)) {
+        pane.id = 'pane-' + id; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', 'tab-' + id);
+        tabs.append(el('button', { id: 'tab-' + id, type: 'button', role: 'tab', 'aria-controls': 'pane-' + id, text: name, onclick: () => show(id),
+          onkeydown: (e) => { const ids = Object.keys(panes), i = ids.indexOf(id), n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i + ids.length - 1 : -1; if (n < 0) return; const t = ids[n % ids.length]; show(t); document.getElementById('tab-' + t).focus(); } }));
+      }
+      sheet.append(tabs, cards, panes.keys[1], panes.ai[1]); show(S.tab);
+    } else sheet.append(cards);
     $app.append(hero, sheet);
     if (tierReq) setTimeout(load, Math.max(2000, ((tierReq.wait_s || 0) + 1) * 1000));
   }
@@ -314,6 +331,7 @@
 
   // ------------------------------------------------------------------ start
   const qs = new URLSearchParams(location.search);
+  if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
   const hp = new URLSearchParams(location.hash.slice(1));

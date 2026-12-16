@@ -1,0 +1,148 @@
+/* logicpacks.io/access, signed-in tabs: API keys (one key, its services and limits) and "Ask your AI" (prompts that say what to use).
+   Key routes: /v1/web/access/keys/* (registry/keys.py). A key's secret is shown once and is never stored by this page. */
+window.LPKeys = (() => {
+  'use strict';
+  const BASE = 'https://api.logicpacks.io/ai/v1';
+  const NAMES = {
+    models: ['AI models', 'Chat and code models'],
+    creative: ['Images and video', 'Paid from your creative grant'],
+    gpu: ['GPUs', 'Paid from heavy compute'],
+    compute: ['Machines and apps', 'Paid from compute credits'],
+  };
+  const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']];
+
+  function keys(box, { el, call, token, num, day }) {
+    const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
+    const ui = { open: null, secret: null, msg: '' };
+    let data = null;
+
+    const copy = (text) => async (e) => { const b = e.currentTarget, t = b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy it'; } setTimeout(() => { b.textContent = t; }, 1600); };
+
+    function form(k) {
+      const ready = Object.fromEntries((data.services || []).map((s) => [s.id, s]));
+      const name = el('input', { required: true, maxlength: 40, value: k ? k.name : '', placeholder: 'e.g. My video app' });
+      const sel = {}, lim = {};
+      const svc = Object.keys(NAMES).map((id) => {
+        sel[id] = el('select', {}, el('option', { value: '1', text: 'On' }), el('option', { value: '', text: 'Off' }));
+        sel[id].value = (k ? k.services.includes(id) : (ready[id] || {}).ready) ? '1' : '';
+        const why = ready[id] && !ready[id].ready ? ready[id].why : NAMES[id][1];
+        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: NAMES[id][0] }), el('small', { text: why })), sel[id]);
+      });
+      const lims = LIMITS.map(([id, label, unit]) => {
+        const v = k && k.limits ? k.limits[id] : null;
+        lim[id] = el('input', { type: 'number', min: '0', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
+        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') })), lim[id]);
+      });
+      const err = el('p', { class: 'err', role: 'alert' });
+      const ok = el('button', { class: 'btn solid', type: 'submit', text: k ? 'Save' : 'Make the key' });
+      return el('form', { class: 'acard k-form', onsubmit: async (e) => {
+        e.preventDefault(); err.textContent = '';
+        const services = Object.keys(sel).filter((id) => sel[id].value);
+        if (!services.length) { err.textContent = 'Turn on at least one service.'; return; }
+        const limits = Object.fromEntries(LIMITS.map(([id]) => [id, lim[id].value === '' ? null : Number(lim[id].value)]));
+        ok.disabled = true;
+        try {
+          const r = await post(k ? 'update' : 'create', Object.assign({ name: name.value.trim(), services, limits }, k ? { id: k.id } : {}));
+          ui.open = null; ui.secret = r.secret ? { id: r.key.id, text: r.secret } : null; ui.msg = k ? 'Saved.' : ''; load();
+        } catch (x) { err.textContent = x.message; ok.disabled = false; }
+      } }, el('h2', { text: k ? 'Change this key' : 'New key' }), el('label', { class: 'k-name' }, 'Name', name),
+      el('fieldset', {}, el('legend', { text: 'What it can use' }), svc), el('fieldset', {}, el('legend', { text: 'Limits' }), lims), err,
+      el('div', { class: 'act' }, ok, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { ui.open = null; draw(); } })));
+    }
+
+    function row(k) {
+      const u = k.used || {}, l = k.limits || {};
+      const use = LIMITS.filter(([id]) => l[id] != null || u[id]).map(([id, label, unit]) => label + ': ' + unit + num(u[id] || 0) + (l[id] != null ? ' of ' + unit + num(l[id]) : ''));
+      const act = (a, ask) => async () => {
+        if (!window.confirm(ask)) return;
+        try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
+      };
+      return el('div', { class: 'acard k-item' },
+        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: k.hint })),
+        el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
+        use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
+        el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
+        el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Change', onclick: () => { ui.open = k.id; draw(); } }),
+          el('button', { class: 'btn', type: 'button', text: 'New secret', onclick: act('rotate', 'Make a new secret for "' + k.name + '"? The old one stops working.') }),
+          el('button', { class: 'btn', type: 'button', text: 'Delete', onclick: act('revoke', 'Delete "' + k.name + '"? Anything using it stops working.') })));
+    }
+
+    function draw() {
+      const live = (data.keys || []).filter((k) => !k.revoked);
+      box.replaceChildren(...[
+        ui.secret ? el('div', { class: 'acard k-secret', role: 'status' }, el('h2', { text: 'Copy your key now' }), el('code', { class: 'k-code', text: ui.secret.text }),
+          el('p', { text: 'We show it once. Keep it private: whoever has it can spend your credits.' }),
+          el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Copy key', onclick: copy(ui.secret.text) }), el('button', { class: 'btn', type: 'button', text: 'Done', onclick: () => { ui.secret = null; draw(); } }))) : null,
+        ui.msg ? el('p', { role: 'status', class: 'k-msg', text: ui.msg }) : null,
+        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images, video, GPUs and machines. You choose what each key can use and how much it can spend.' }),
+          el('button', { class: 'btn solid', type: 'button', text: 'New key', onclick: () => { ui.open = 'new'; ui.msg = ''; draw(); } })),
+        ...live.map((k) => ui.open === k.id ? form(k) : row(k)),
+        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings. Machines you start here already have a key.' }),
+          el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') }))),
+      ].filter(Boolean));
+    }
+    async function load() {
+      try { data = await post('list', {}); draw(); }
+      catch (x) { box.replaceChildren(el('div', { class: 'acard' }, el('h2', { text: 'API keys' }), el('p', { text: x.status === 404 ? 'Keys open very soon.' : x.message }))); }
+    }
+    box.replaceChildren(el('p', { text: 'Loading…' })); load();
+  }
+
+  // ------------------------------------------------------------------ prompts
+  const RULES = `Work like this:
+1. Before you start, list what is missing: keys, credits, files, decisions. Ask me for all of it in one message. If my idea has a problem, say so plainly.
+2. Look for a LogicPacks pack that already solves this: run "lp pack find <topic>" if you have the lp command. Read it and follow it before you invent your own way.
+3. Use the tools named above. Do not swap in a weaker one without telling me.
+4. Before anything that spends credits, tell me the price and wait for my yes.
+5. When you say it is done, show the proof: the file, the link or the test output. If something failed, say it failed.`;
+  const API = `My LogicPacks key is in the environment variable LOGICPACKS_API_KEY. Never print it or put it in code.
+API base: ${BASE} (OpenAI format, header "Authorization: Bearer $LOGICPACKS_API_KEY").
+See models and prices first: GET ${BASE}/models`;
+  const PROMPTS = [
+    ['Make a short video', 'creative', 'A 4 to 15 second clip from a sentence or a picture.', `I want a short video of: [describe it, and where you will post it]
+
+${API}
+Start a clip: POST ${BASE}/videos with {"model": a video model from the list, "prompt": "...", "seconds": 4, "resolution": "480p", "ratio": "16:9"}. Add "first_image_url" to start from a picture.
+Then check GET ${BASE}/videos/<id> every 15 seconds. A clip can take 10 minutes, so wait at least 15 before giving up. Download it from /videos/<id>/content.
+Make one cheap 480p test first. Only make the final version after I like the test.`],
+    ['Make product images', 'creative', 'Clean pictures for a shop, an ad or a post.', `I want images of: [your product, the style, and where they will be used]
+
+${API}
+Make an image: POST ${BASE}/images/generations with {"model": an image model from the list, "prompt": "...", "resolution": "1K"}. One image per call.
+Show me one image first. Make the rest after I agree on the style. Do not invent logos, labels or claims that are not on my product.`],
+    ['Build an app that uses AI', 'models', 'A small web app with a real model behind it.', `Build this app: [what it does and who uses it]
+
+${API}
+Use POST ${BASE}/chat/completions with a chat model from the list and "stream": true for long answers.
+Keep the key on the server, never in the browser. Handle these answers clearly: 401 bad key, 402 out of credits, 429 slow down.
+Write a test that makes one real call, run it, and show me the output.`],
+    ['Render 3D on a GPU', 'gpu', 'Blender and other work that needs a graphics card.', `Render this on a GPU: [your scene or file, the size, how many frames]
+
+In my LogicPacks machine, the "lp" command is ready. Read "lp gpu --help" first, then "lp gpu prices" and "lp gpu credits".
+Pick the cheapest GPU that fits the job. An RTX 3060 is enough for most Blender scenes.
+Render one small frame first and work out the time and credits for the full job. Tell me that number before you go on.
+Save the result to my machine, then stop the GPU and show me "lp gpu status" so I know nothing is still running.`],
+    ['Put my app online', 'compute', 'It wakes up when someone opens its link.', `Put this app online: [the folder or repo]
+
+In my LogicPacks machine, the "lp" command is ready. Read "lp deploy --help" first.
+The app sleeps when nobody uses it and wakes when its link is opened, so it must start by itself, read its port from PORT and save its data to disk.
+Check for secrets in the code before you deploy. Afterwards open the link, test the main action, and show me what you got.`],
+    ['Learn Linux, Python or security', null, 'Step by step, in a machine that is already set up.', `Teach me: [Linux, Python or security] from my level: [beginner / some experience]
+
+I have a LogicPacks machine open in the browser, with everything installed.
+Give me one small task at a time. Wait for my output before the next one. If I get it wrong, explain why instead of giving me the answer at once.
+For security, only use the practice targets inside my own machine. Never scan or test anything that is not mine.`],
+  ];
+
+  function prompts(box, { el }) {
+    box.replaceChildren(
+      el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your machine, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
+      ...PROMPTS.map(([title, need, what, text]) => {
+        const full = text + '\n\n' + RULES;
+        const b = el('button', { class: 'btn solid', type: 'button', text: 'Copy prompt', onclick: async () => { try { await navigator.clipboard.writeText(full); b.textContent = 'Copied'; } catch { b.textContent = 'Open it and copy'; } setTimeout(() => { b.textContent = 'Copy prompt'; }, 1600); } });
+        return el('div', { class: 'acard k-item' }, el('div', { class: 'k-top' }, el('b', { text: title }), need ? el('span', { class: 'tag', text: 'Uses ' + NAMES[need][0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) }) : el('span', { class: 'tag', text: 'Free' })),
+          el('p', { text: what }), el('details', {}, el('summary', { text: 'Read it' }), el('pre', { class: 'k-code', text: full })), el('div', { class: 'act' }, b));
+      }));
+  }
+  return { keys, prompts };
+})();
