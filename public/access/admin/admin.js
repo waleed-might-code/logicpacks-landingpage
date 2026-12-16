@@ -126,18 +126,19 @@
     const d = await ops('overview');
     const c = (d.pool || {}).capacity || {}, f = c.free || {}, a = c.account || {}, g = d.generosity || {}, ab = d.abuse || {};
     const stat = (k, v, sub) => el('div', { class: 'stat' }, el('span', { text: k }), el('b', { text: v }), el('small', { text: sub || '' }));
-    const set = () => ask('Generosity factor', [{ name: 'factor', label: 'Factor (1 = normal, 2 = twice the limits). Empty = automatic.', type: 'number', step: '0.1', value: g.factor == null ? '' : g.factor, req: false }], 'Set',
+    const set = () => ask('Generosity factor', [{ name: 'factor', label: 'Factor, 0.1 to 5 (1 = normal, 2 = twice the limits). Empty = automatic, it follows traffic.', type: 'number', step: '0.1', value: g.factor == null ? '' : g.factor, req: false }], 'Set',
       async (v) => { await ops('generosity', { factor: v.factor === '' ? null : Number(v.factor) }); go('Overview'); });
     return [el('div', { class: 'stats' },
       stat('Visitor machines', d.visitors.running, d.visitors.mem_gb + ' of ' + (d.tiers.budget_gb || '?') + ' GB, max ' + (d.tiers.max_running || '?')),
       stat('Guest pool', (f.awake || 0) + ' / ' + (f.slots || 0), f.state || ''), stat('Account pool', (a.awake || 0) + ' / ' + (a.slots || 0), a.state || ''),
       stat('Waiting', f.queued || 0, 'in line'), stat('Today', d.pool.sessions || 0, 'sessions, median ' + (d.pool.median_session_min || 0) + ' min'),
-      stat('Generosity', g.factor == null ? 'n/a' : g.factor, g.supported ? (g.auto === true ? 'automatic' : g.auto === false ? 'set by hand' : '') : 'not in the launcher yet')),
+      stat('Generosity', g.factor == null ? 'n/a' : g.factor, g.supported ? (g.source === 'auto' ? 'automatic' : 'set by hand') : 'not in the launcher yet')),
     el('div', { class: 'tools' }, g.supported ? btn('Change generosity', set) : null,
       ab.guests_paused
         ? btn('Let new guests in', async () => { try { await ops('guests', { on: true }); go('Overview'); } catch (x) { fail(x); } }, 'solid')
         : btn('Pause new guests', () => ask('Pause new guests? People already in stay in.', [{ name: 'reason' }], 'Pause', async (v) => { await ops('guests', { on: false, reason: v.reason }); go('Overview'); })),
       ab.guests_paused ? tag('New guests paused: ' + (ab.reason || ''), 'no') : tag('New guests allowed', 'ok')),
+    g.guest_min ? el('p', { class: 'dim', text: 'Minutes per ' + (g.window || '24h') + ' now: guest ' + g.guest_min + ', email ' + g.email_min + ', signed in ' + g.signed_min + ', full access ' + g.access_min }) : null,
     h2('Per tier'), table(['Tier', 'Accounts', 'Active 24h', 'Awake', 'GB'], Object.entries(d.tiers.tiers || {}).map(([k, t]) => [k, t.accounts, t.active_24h, t.awake, t.mem_gb])),
     h2('Last days (UTC)'), table(['Day', 'People', 'Minutes awake'], (d.days || []).map((x) => [x.day, x.people, x.minutes]))];
   };
