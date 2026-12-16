@@ -9,7 +9,9 @@ window.LPKeys = (() => {
     gpu: ['GPUs', 'Paid from heavy compute'],
     compute: ['Machines and apps', 'Paid from compute credits'],
   };
-  const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']];
+  const SOON = ['gpu', 'compute'];   // the machine side does not take these keys yet: remove an id when it does
+  const MACHINE_KEYS = false;        // true once a signed-in person's machine gets its key by itself
+  const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']].filter(([id]) => !SOON.some((x) => id.startsWith(x)));
 
   function keys(box, { el, call, token, num, day }) {
     const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
@@ -24,13 +26,15 @@ window.LPKeys = (() => {
       const sel = {}, lim = {};
       const svc = Object.keys(NAMES).map((id) => {
         sel[id] = el('select', {}, el('option', { value: '1', text: 'On' }), el('option', { value: '', text: 'Off' }));
-        sel[id].value = (k ? k.services.includes(id) : (ready[id] || {}).ready) ? '1' : '';
-        const why = ready[id] && !ready[id].ready ? ready[id].why : NAMES[id][1];
+        const has = !!k && k.services.includes(id), can = !!(ready[id] || {}).ready && !SOON.includes(id);
+        sel[id].value = (k ? has : can) ? '1' : '';
+        sel[id].disabled = !can && !has;
+        const why = SOON.includes(id) ? 'Opening soon' : ready[id] && !ready[id].ready ? ready[id].why : NAMES[id][1];
         return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: NAMES[id][0] }), el('small', { text: why })), sel[id]);
       });
       const lims = LIMITS.map(([id, label, unit]) => {
         const v = k && k.limits ? k.limits[id] : null;
-        lim[id] = el('input', { type: 'number', min: '0', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
+        lim[id] = el('input', { type: 'number', min: '0.01', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
         return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') })), lim[id]);
       });
       const err = el('p', { class: 'err', role: 'alert' });
@@ -38,7 +42,7 @@ window.LPKeys = (() => {
       return el('form', { class: 'acard k-form', onsubmit: async (e) => {
         e.preventDefault(); err.textContent = '';
         const services = Object.keys(sel).filter((id) => sel[id].value);
-        if (!services.length) { err.textContent = 'Turn on at least one service.'; return; }
+        if (!services.length) { err.textContent = Object.values(sel).every((x) => x.disabled) ? 'You need a grant first. Request one under Grants.' : 'Turn on at least one service.'; return; }
         const limits = Object.fromEntries(LIMITS.map(([id]) => [id, lim[id].value === '' ? null : Number(lim[id].value)]));
         ok.disabled = true;
         try {
@@ -58,7 +62,7 @@ window.LPKeys = (() => {
         try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
       };
       return el('div', { class: 'acard k-item' },
-        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: k.hint })),
+        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your machine · ' : '') + k.hint })),
         el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
         use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
         el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
@@ -74,10 +78,10 @@ window.LPKeys = (() => {
           el('p', { text: 'We show it once. Keep it private: whoever has it can spend your credits.' }),
           el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Copy key', onclick: copy(ui.secret.text) }), el('button', { class: 'btn', type: 'button', text: 'Done', onclick: () => { ui.secret = null; draw(); } }))) : null,
         ui.msg ? el('p', { role: 'status', class: 'k-msg', text: ui.msg }) : null,
-        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images, video, GPUs and machines. You choose what each key can use and how much it can spend.' }),
+        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. GPUs and machines are opening soon. You choose what each key can use and how much it can spend.' }),
           el('button', { class: 'btn solid', type: 'button', text: 'New key', onclick: () => { ui.open = 'new'; ui.msg = ''; draw(); } })),
         ...live.map((k) => ui.open === k.id ? form(k) : row(k)),
-        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings. Machines you start here already have a key.' }),
+        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' Machines you start here already have a key.' : '') }),
           el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') }))),
       ].filter(Boolean));
     }
@@ -137,7 +141,7 @@ For security, only use the practice targets inside my own machine. Never scan or
   function prompts(box, { el }) {
     box.replaceChildren(
       el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your machine, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
-      ...PROMPTS.map(([title, need, what, text]) => {
+      ...PROMPTS.filter(([, need]) => !SOON.includes(need)).map(([title, need, what, text]) => {
         const full = text + '\n\n' + RULES;
         const b = el('button', { class: 'btn solid', type: 'button', text: 'Copy prompt', onclick: async () => { try { await navigator.clipboard.writeText(full); b.textContent = 'Copied'; } catch { b.textContent = 'Open it and copy'; } setTimeout(() => { b.textContent = 'Copy prompt'; }, 1600); } });
         return el('div', { class: 'acard k-item' }, el('div', { class: 'k-top' }, el('b', { text: title }), need ? el('span', { class: 'tag', text: 'Uses ' + NAMES[need][0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) }) : el('span', { class: 'tag', text: 'Free' })),

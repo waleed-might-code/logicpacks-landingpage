@@ -93,6 +93,7 @@ dialog::backdrop { background: rgba(4,6,12,.6); }
 .k-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .k-form legend { font: 700 15px var(--f); padding: 0 0 4px; }
 .k-name { display: grid; gap: 6px; font: 700 15px var(--f); }
 .k-form input, .k-form select { border: 1.5px solid #b9cae6; border-radius: 10px; padding: 10px 12px; background: #fff; color: var(--navy); font: 400 16px var(--f); min-width: 0; }
+.k-form select:disabled { background: #f1f5fb; color: var(--navy2); }
 .k-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid #edf2fa; }
 .k-row b { display: block; font: 500 15px var(--f); } .k-row small { font: 400 13px var(--f); color: var(--navy2); }
 .k-list summary { margin-top: 10px; font: 600 14px var(--f); cursor: pointer; }
