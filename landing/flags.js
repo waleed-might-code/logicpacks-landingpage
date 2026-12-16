@@ -11,6 +11,8 @@ window.LPflags = {
   lineup: { guest: ['terminal', 'python', 'cyber', 'jupyter', 'excalidraw'], signin: ['opencode'] },
   outcomes: [
     { key: '3d', name: '3D', line: 'Rendering your 3D', shape: 0, by: '3d-blender-animation/blender-pipeline' },
-    { key: 'product-photography', name: 'Product photography', line: 'Shooting your product', shape: 1, by: '70mm Studio' },
+    { key: 'launch-video', name: 'Launch video', line: 'Cutting your launch video', shape: 1, by: 'launch-skills/launch-film' },
+    { key: 'product-photography', name: 'Product photography', line: 'Shooting your product', shape: 2, by: '70mm Studio' },
+    { key: 'video-editing', name: 'Video editing', line: 'Cutting it for every screen', shape: 3, by: 'video-editing/vertical-crop-9x16, captions' },
   ],
 };
