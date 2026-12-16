@@ -9,7 +9,7 @@ export const PLANS = [
   { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['On your own Cloudflare account (Pages)', 'Preview URL for every branch', 'Your own domain, DNS set for you', "Cloudflare's free-plan limits apply"] },
   { id: 'everyone', name: 'Everyone', price: '200', per: 'compute credits a month, free', points: ['1 credit = 1 hour of a small backend while it is awake', 'Sleeping is free: an app that sleeps when idle often uses a few credits a day', 'Up to 3 backends + 4 branch previews'] },
   { id: 'students', name: 'Students', price: '500', per: 'compute credits a month, free', points: ['Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand', 'Up to 5 backends + 10 branch previews'] },
-  { id: 'sizes', name: 'Burn rates', price: '1 · 2 · 4', per: 'credits per hour awake', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data = 1 an hour', 'Medium: 0.5 vCPU · 512 MB · 1 GB = 2 an hour', 'Large: 1 vCPU · 1 GB · 2 GB = 4 an hour', 'Metered per minute; asleep = 0'] },
+  { id: 'sizes', name: 'Sizes', price: 'S · M · L', per: 'pick one per app', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data', 'Medium: 0.5 vCPU · 512 MB · 1 GB', 'Large: 1 vCPU · 1 GB · 2 GB', 'Asleep uses nothing'] },
   { id: 'full-day', name: '24-hour deployments', price: 'Coming soon', per: '', points: ['Until then an app wakes when someone opens its link'] },
 ];
 
@@ -25,8 +25,8 @@ export const STEPS = [
 export const MORE = [
   ['logicpacks deploy env set KEY=value', 'runtime env for the backend (your app secrets live on its box)'],
   ['logicpacks deploy domain add example.com', 'your domain on the frontend; add --backend for the API (DNS through your own token)'],
-  ['logicpacks deploy credits', 'balance, burn per hour and when it runs out; --apply N for a grant'],
-  ['logicpacks deploy settings --size medium', 'bigger backend (2 credits an hour awake)'],
+  ['logicpacks deploy credits', 'balance and when it runs out; --apply N for a grant'],
+  ['logicpacks deploy settings --size medium', 'bigger backend (uses credits faster)'],
   ['logicpacks deploy status | logs | rollback', 'see, debug and undo'],
   ['logicpacks deploy stop | delete', 'stop a backend or remove a preview / the whole app'],
 ];

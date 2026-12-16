@@ -88,9 +88,9 @@ export const MACHINES = {
     ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, John the Ripper (jumbo), tshark, radare2, mitmproxy, pwntools, Metasploit (msfconsole), SecLists. Practice targets on the machine itself after `lab start`: http://dvwa.lab (DVWA, editable in ~/lab/dvwa), http://juice.lab:3000 (Juice Shop), target.lab; practice hashes and a report template in ~/lab. Web, DNS and ping only outbound.'],
   ],
   sizes: [
-    ['small', '0.5 vCPU, 512 MB RAM, 10 GB disk', '1 credit an hour'],
-    ['medium', '1 vCPU, 1 GB RAM, 15 GB disk', '2 credits an hour'],
-    ['large', '2 vCPU, 2 GB RAM, 25 GB disk (students, when capacity allows)', '4 credits an hour'],
+    ['small', '0.5 vCPU, 512 MB RAM, 10 GB disk', 'least credits'],
+    ['medium', '1 vCPU, 1 GB RAM, 15 GB disk', 'uses credits 2x as fast'],
+    ['large', '2 vCPU, 2 GB RAM, 25 GB disk (students, when capacity allows)', 'uses credits 4x as fast'],
   ],
   credits: [
     'Same credits as LogicPacks Deploy. A machine uses credits only while it runs; a stopped machine costs nothing.',
