@@ -230,6 +230,7 @@ export const DOCS = [
   { slug: 'sharing', title: 'Sharing', summary: 'Share an app from your machine by invite (viewer or developer), and packs, spaces and vault keys with lp.' },
   { slug: 'mcp', title: 'Agents (MCP, lp agent)', summary: 'lp mcp for Claude Code, Codex, OpenCode, Cursor or Gemini CLI, the remote connector, and lp agent, the agent built into lp.' },
   { slug: 'ledgers', title: 'Ledgers', summary: 'logicpacks note / ledger / comment / inbox: shared markdown notebooks for you, your agents and the people you invite.' },
+  { slug: 'deploys', title: 'Deploy your app', summary: 'lp login, then lp deploy: frontend and backend at one URL, previews per branch, instant rollback, GitHub Actions with one key, limits.' },
   { slug: 'machines', title: 'Machines', summary: 'Hosted machines in your browser (guests, sign-in, time, stop, snapshots, billing, GPUs, email) and lp machine on your own computers.' },
   { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
   { slug: 'security', title: 'Security', summary: 'Sandboxed machines, keys agents never see, managed keys, your local vault, and what is not covered.' },
@@ -239,6 +240,7 @@ export const DOCS = [
 // The /docs index: which page answers what (people and agents).
 export const DOCS_GUIDE = [
   ['Use a machine in the browser, no install', 'machines'],
+  ['Deploy an app: lp login, then lp deploy', 'deploys'],
   ['Make an API key, call AI, images, video, GPUs', 'api'],
   ['Install lp on your computer, connect your agent', 'setup'],
   ['Share an app, a pack or a key', 'sharing'],

@@ -29,6 +29,7 @@ const TWINS = {
   '/docs/sharing': '/sharing.md',
   '/docs/mcp': '/mcp.md',
   '/docs/machines': '/machines.md',
+  '/docs/deploys': '/deploys.md',
   '/docs/ledgers': '/ledgers.md',
   '/docs/repo': '/repo.md',
   '/docs/security': '/security.md',

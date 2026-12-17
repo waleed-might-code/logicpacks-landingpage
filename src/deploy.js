@@ -1,12 +1,13 @@
 // /deploy: LogicPacks Deploy (Waleed 2026-12-05). Early access, Pakistan first.
-// Frontends go to the user's OWN Cloudflare Pages; backends run on LogicPacks Deploy, on our own hardware.
+// 2026-12-17 (Waleed: zero-friction managed deploys): `lp login` + `lp deploy`. Frontends are hosted by LogicPacks behind
+// Cloudflare's cache at the same URL as the backend; the user's own Cloudflare Pages is an option (--cloudflare).
 // Backends run on compute credits (Waleed 2026-12-05): free monthly allowance, grants, no buying (payments are a separate
 // project). Numbers mirror TIERS / SIZES in deployd/lpdeploy.py; early-access numbers.
 
 export const DEPLOY_API = 'https://deploy.logicpacks.io';
 
 export const PLANS = [
-  { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['On your own Cloudflare account (Pages)', 'Preview URL for every branch', 'Your own domain, DNS set for you', "Cloudflare's free-plan limits apply"] },
+  { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['Hosted by LogicPacks behind Cloudflare\'s cache, no Cloudflare account needed', 'One URL with your backend, a preview URL for every branch', 'Instant rollback to any of the last 5 releases', 'Up to 25 MB per site and 2 GB of traffic a day (free plan)'] },
   { id: 'everyone', name: 'Everyone', price: '200', per: 'compute credits a month, free', points: ['1 credit = 1 hour of a small backend while it is awake', 'Sleeping is free: an app that sleeps when idle often uses a few credits a day', 'Up to 3 backends + 4 branch previews'] },
   { id: 'students', name: 'Students', price: '500', per: 'compute credits a month, free', points: ['Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand', 'Up to 5 backends + 10 branch previews'] },
   { id: 'sizes', name: 'Sizes', price: 'S · M · L', per: 'pick one per app', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data', 'Medium: 0.5 vCPU · 512 MB · 1 GB', 'Large: 1 vCPU · 1 GB · 2 GB', 'Asleep uses nothing'] },
@@ -16,28 +17,30 @@ export const PLANS = [
 export const PRICING_NOTE = 'Early-access numbers; they can change. Credits reset on the 1st of every month (no rollover); granted credits carry over. At zero your apps sleep until the reset or a grant, and nothing is deleted. Need more? Apply for a grant: logicpacks deploy credits --apply 500 --reason "what you are building". Credits cannot be bought yet.';
 
 export const STEPS = [
-  ['Connect your Cloudflare', 'logicpacks deploy login cloudflare', 'Opens a Cloudflare page with the permissions filled in (Pages, DNS, Tunnel). You create the token and paste it; it stays in your local vault and never reaches us.'],
-  ['Get a backend account', 'logicpacks deploy login logicpacks --email you@uni.edu.pk', 'Only needed for backends. Pakistan first; elsewhere you can join the waitlist.'],
-  ['Deploy', 'logicpacks deploy', 'Finds the frontend (Vite, static, Next static export) and the backend (FastAPI, Flask, Express), deploys both and prints the URLs. The frontend gets the backend URL as VITE_API_URL.'],
-  ['Push to deploy', 'logicpacks deploy ci --set-secrets', 'Writes a GitHub Action: main goes to production, every other branch gets its own preview URL, a deleted branch removes its preview.'],
+  ['Sign in', 'lp login', 'Opens logicpacks.io in your browser; sign in with Google or email and press Allow. This computer gets its own LogicPacks key, kept in your local vault. Inside a LogicPacks machine you skip this step.'],
+  ['Deploy', 'lp deploy', 'Finds the frontend (Vite, static, Next static export) and the backend (FastAPI, Flask, Express), builds and deploys both, and prints one URL. The frontend gets that URL as VITE_API_URL.'],
+  ['Push to deploy (optional)', 'lp deploy ci --set-secrets', 'Writes a GitHub Action with ONE secret, LOGICPACKS_API_KEY: main goes to production, every other branch gets its own preview URL, a deleted branch removes its preview.'],
 ];
 
 export const MORE = [
   ['logicpacks deploy env set KEY=value', 'runtime env for the backend (your app secrets live on its box)'],
-  ['logicpacks deploy domain add example.com', 'your domain on the frontend; add --backend for the API (DNS through your own token)'],
+  ['lp deploy domain add www.example.com', 'your own domain (coming soon: one CNAME at your DNS, no token)'],
+  ['lp deploy --cloudflare', 'the frontend on your own Cloudflare Pages instead (logicpacks deploy login cloudflare first)'],
   ['logicpacks deploy credits', 'balance and when it runs out; --apply N for a grant'],
   ['logicpacks deploy settings --size medium', 'bigger backend (uses credits faster)'],
-  ['logicpacks deploy status | logs | rollback', 'see, debug and undo'],
+  ['lp deploy status | logs | rollback', 'see, debug and undo (a frontend rollback is instant)'],
   ['logicpacks deploy stop | delete', 'stop a backend or remove a preview / the whole app'],
 ];
 
-export const AGENT_PROMPT = `Deploy this repo with LogicPacks Deploy (https://logicpacks.io/deploy.md). Install the CLI with \`pip install -U logicpacks\` if needed. Run \`logicpacks deploy login cloudflare --link-only\`, show me the link and wait until I say I copied the token, then run \`logicpacks deploy login cloudflare --from-clipboard\` (never print the token). If there is a backend, ask for my email, show me https://logicpacks.io/deploy/terms, and after I agree run \`logicpacks deploy login logicpacks --email <mine> --accept-terms\`. Then run \`logicpacks deploy\` and give me the URLs. Finally set up push-to-deploy with \`logicpacks deploy ci --set-secrets\` and commit the workflow.`;
+export const AGENT_PROMPT = `Deploy this repo with LogicPacks (https://logicpacks.io/docs/deploys). Install the CLI with \`pip install -U logicpacks\` if needed. Inside a LogicPacks machine skip the sign-in. Otherwise run \`lp login --start\`, show me verify_url and user_code, wait until I say I pressed Allow, then run \`lp login --finish\`. Then run \`lp deploy\` and give me the URL. Finally set up push-to-deploy with \`lp deploy ci --set-secrets\` and commit the workflow.`;
 
 export const HOW_IT_RUNS = [
-  "Frontends are built on your machine (or in your GitHub Action) and uploaded to Cloudflare Pages in your own account with wrangler. We never see your Cloudflare token.",
+  "Frontends are built on your computer (or in your GitHub Action) and the build output is uploaded to LogicPacks. Every upload is a release; the last 5 are kept, so a rollback is instant. Hashed files (assets/app-1a2b3c.js) are cached by Cloudflare, pages are checked on every view so a new release shows at once.",
+  'Every upload is checked: pages that copy another company\'s sign-in or payment form, wallet recovery-phrase forms, coin miners and programs (.exe, .apk, ...) are refused.',
+  'Your LogicPacks key is the only credential. Our Cloudflare tokens stay on our servers; you never need a Cloudflare account (unless you pick --cloudflare).',
   'Backends run on our own hardware, each app in its own container with CPU, memory and process limits, a read-only system, no access to our network or other apps, and outbound internet only (no outbound email port 25).',
-  'Traffic reaches your backend through a Cloudflare tunnel: <app>-<you>.<our app domain> by default, previews at <branch>--<app>-<you>.',
-  'A custom domain on a backend creates a tunnel in YOUR Cloudflare account from your machine. Only that one tunnel\'s run token goes to your app\'s box.',
+  'Your app lives at <app>-<you>.techrealm.online (previews at <branch>--<app>-<you>.techrealm.online). Files of the frontend are answered from the site; every other path goes to your backend, so /api/... needs no CORS.',
+  'With --cloudflare, a custom domain on a backend creates a tunnel in YOUR Cloudflare account from your machine; only that one tunnel\'s run token goes to your app\'s box.',
   'Env values you set with `logicpacks deploy env set` are your app\'s runtime secrets: they are stored on the server that runs your app and passed to it as environment variables.',
 ];
 

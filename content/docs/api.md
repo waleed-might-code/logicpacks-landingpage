@@ -111,7 +111,8 @@ curl -s  https://deploy.logicpacks.io/v1/gpu/launch -H "$H"                   # 
 curl -sX POST https://deploy.logicpacks.io/v1/gpu/launch/<id>/stop -H "$H"
 ```
 
-Only these routes (and the same for your own apps: list, start, stop, deploy) accept a key. Anything else answers that a
+Only these routes (and the same for your own apps: list, start, stop, deploy, site upload and rollback, logs, env; see
+[deploys.md](deploys.md)) accept a key. Anything else answers that a
 LogicPacks key can't do it. To start a GPU, the simplest way is `lp gpu launch` inside a machine (below), or see
 [/gpu](https://logicpacks.io/gpu).
 
