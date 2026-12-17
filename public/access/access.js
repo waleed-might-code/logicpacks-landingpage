@@ -59,11 +59,11 @@
       e.preventDefault(); err.textContent = '';
       const v = inp.value.trim(); if (!v) return;
       try {
-        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
+        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }
@@ -145,7 +145,7 @@
         if (ticket) { body.google = ticket; body.handle = handle.value.trim().replace(/^@/, '').toLowerCase(); } else body.token = S.me.token;
         const r = await call('/v1/web/access/join', body);
         if (r.token) save({ token: r.token, handle: r.handle });
-        keepCode(''); S.prof = r.profile; history.replaceState(null, '', location.pathname); render();
+        keepCode(''); S.prof = r.profile; if (r.code_error) S.msg = r.code_error; history.replaceState(null, '', location.pathname); render();
         if (afterNext()) return;
       } catch (x) { err.textContent = x.message; btn.disabled = false; }
     } },
@@ -164,17 +164,18 @@
     const pend = (c.pending || []).length;
     const asks = (c.history || []).filter((h) => h.kind !== 'grant' && h.status !== 'approved');   // grants are in "Your grants"
     const v = c.balance != null ? c.balance : c.granted;
+    const asked = key === 'ai' && c.have;
     return el('div', { class: 'acard' },
       el('h2', { text: name }),
       el('p', { class: 'v' }, (c.unit === 'usd' ? '$' : '') + num(v || 0), el('small', { text: c.unit === 'usd' ? '' : c.unit || '' })),
       c.balance != null ? el('p', { text: (c.unit === 'usd' ? '$' : '') + num(c.granted) + ' granted in total' }) : null,
       extra || null,
       el('div', { class: 'act' },
-        pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: v ? 'Ask for more' : 'Request', onclick: () => ask(key, name) })),
-      asks.length ? el('ul', { class: 'hist' }, asks.slice(0, 5).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.name || h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + ' ' : '') + (h.status || '') })))) : null);
+        pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : asked ? null : el('button', { class: 'btn', type: 'button', text: v ? 'Ask for more' : 'Request', onclick: () => ask(key, name, c.offer) })),
+      asks.length ? el('ul', { class: 'hist' }, asks.slice(0, 5).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.name || h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + (key === 'ai' ? ' tokens ' : ' ') : '') + (h.status || '') })))) : null);
   }
 
-  function ask(type, name) {
+  function ask(type, name, offer) {
     const d = el('dialog');
     const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
     const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'creative' ? 'USD, e.g. 5' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
@@ -183,7 +184,8 @@
       e.preventDefault();
       try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? Number(amt.value) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
       catch (x) { err.textContent = x.message; }
-    } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }), type === 'unblock' ? null : el('label', {}, 'How much', amt),
+    } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : type === 'ai' ? 'Ask for AI tokens (DeepSeek)' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }),
+    type === 'ai' ? el('p', { text: 'An approved request gives ' + (offer || 'AI tokens (DeepSeek)') + ' for your managed key, OpenCode and your apps.' }) : type === 'unblock' ? null : el('label', {}, 'How much', amt),
     el('label', {}, 'Why', reason), err,
     el('div', { class: 'act', style: 'display:flex;gap:10px' }, el('button', { class: 'btn solid', type: 'submit', text: 'Send' }), el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
     document.body.append(d); d.showModal(); reason.focus();
@@ -226,9 +228,9 @@
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
     cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Machines and apps, after your free daily minutes. 1 credit = 1 hour of a small machine.' })));
-    const ai = S.ai, cr = Object.assign({}, c.creative || {});
-    if (ai && ai.balance_usd != null) cr.balance = ai.balance_usd;
-    cards.append(credit('Creative grant', 'creative', cr, el('p', { text: 'AI images and video, and the models behind them.' })));
+    cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'AI images and video.' })));
+    const at = c.ai || {};
+    cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('p', { text: at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' })));
     const gpu = c.gpu || {};
     const em = c.email || {};
     if (em.state && em.state !== 'off') {
@@ -247,7 +249,7 @@
         : em.state === 'ready' ? el('button', { class: 'btn solid', type: 'button', text: 'Make my email account', onclick: () => make(false) }) : null;
       cards.append(el('div', { class: 'acard' }, el('h2', { text: 'LogicPacks Email' }),
         el('p', { class: 'v' }, em.account ? num(em.granted) : '–', el('small', { text: 'recipients a day' })),
-        el('p', { text: em.state === 'needs access' ? 'Comes with full access: send from your apps with an API key, add your own domain.' : em.account ? 'Send from your apps. Add your own domain on the dashboard.' : 'Send from your apps with an API key. Starts at 50 recipients a day.' }),
+        el('p', { text: em.state === 'needs access' ? 'Comes with full access: send from your apps with an API key, add your own domain.' : em.account ? 'Send from your apps. Add your own domain on the dashboard.' : 'Send from your apps with an API key. ' + (em.entitled_cap || 50) + ' recipients a day; add your own domain on the dashboard.' }),
         act, box,
         em.account ? el('div', { class: 'act' }, (em.pending || []).length ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for a higher limit', onclick: () => ask('email', 'email limit') })) : null));
     }
@@ -256,14 +258,25 @@
       el('p', { class: 'v', text: '.cyou or .shop' }),
       el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
       el('div', { class: 'act' }, el('span', { class: 'tag', text: (c.domain || {}).state === 'coming' ? 'Coming' : (c.domain || {}).state || '' }))));
-    // invites
-    const inv = p.invites || [];
-    const mail = el('input', { type: 'email', placeholder: 'friend@example.com', style: 'flex:1;min-width:0;border:1.5px solid #c9d7ee;border-radius:10px;padding:8px 12px;background:#fff;color:#0a1c44' });
-    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your invite' }),
-      inv.length ? inv.map((x) => el('p', { class: 'v', style: 'font-family:var(--mono);font-weight:500;font-size:26px' }, x.code, el('small', { text: x.uses_left ? 'unused' : 'used' }))) : el('p', { text: p.tier === 'access' ? 'No invites left.' : 'You get an invite to share once you have full access.' }),
-      inv.some((x) => x.uses_left) ? el('div', { class: 'act' },
-        el('button', { class: 'btn', type: 'button', text: 'Copy invite link', onclick: (e) => { navigator.clipboard.writeText(location.origin + '/access?code=' + inv.find((x) => x.uses_left).code); e.target.textContent = 'Copied'; } }),
-        p.mail ? el('form', { style: 'display:flex;gap:8px;width:100%', onsubmit: async (e) => { e.preventDefault(); try { const r = await call('/v1/web/access/invite', { token: S.me.token, email: mail.value }); S.msg = r.mail === 'sent' ? 'Invite sent to ' + mail.value + '.' : 'Could not send the mail; copy the link instead.'; render(); } catch (x) { S.msg = x.message; render(); } } }, mail, el('button', { class: 'btn solid', type: 'submit', text: 'Email it' })) : null) : null));
+    // invites: the older full-access code (if any) and friend invites
+    const inv = (p.invites || []).filter((x) => x.uses_left);
+    const fi = p.friend_invites || {};
+    const copy = (code) => (e) => { navigator.clipboard.writeText(location.origin + '/access?code=' + code); e.target.textContent = 'Copied'; };
+    if (fi.can_invite || inv.length) {
+      const list = (fi.codes || []).slice(0, 12);
+      const err = el('p', { class: 'err' });
+      cards.append(el('div', { class: 'acard invites' }, el('h2', { text: 'Invite friends' }),
+        fi.friend_gets && fi.friend_gets.length ? el('p', { text: 'A friend who signs up with a new account gets ' + fi.friend_gets.join(', ') + '. They can invite friends too.' }) : null,
+        inv.map((x) => el('p', { class: 'inv' }, el('code', { text: x.code }), el('span', { class: 'tag ok', text: 'full access' }), el('button', { class: 'btn', type: 'button', text: 'Copy link', onclick: copy(x.code) }))),
+        list.length ? el('ul', { class: 'invl' }, list.map((x) => el('li', {}, el('code', { text: x.code }),
+          el('span', { class: 'tag' + (x.status === 'used' ? ' ok' : x.status === 'expired' ? ' no' : ''), text: x.status }),
+          x.status === 'unused' ? el('button', { class: 'btn', type: 'button', text: 'Copy link', onclick: copy(x.code) }) : null))) : null,
+        fi.can_invite ? el('p', { class: 'k-dim', text: fi.active + ' unused of ' + fi.limits.active + ' at once · ' + fi.made + ' of ' + fi.limits.total + ' made · ' + fi.redeemed + ' joined' }) : null,
+        fi.can_invite ? el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Make an invite', onclick: async () => {
+          try { const r = await call('/v1/web/access/invites/new', { token: S.me.token }); S.prof.friend_invites = r.invites; try { await navigator.clipboard.writeText(r.link); S.msg = 'Invite ' + r.code + ' made and its link copied.'; } catch { S.msg = 'Invite ' + r.code + ' made.'; } render(); }
+          catch (x) { err.textContent = x.message; }
+        } })) : null, err));
+    }
     // code field
     
     // google
@@ -272,7 +285,7 @@
     if (p.admin) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Team' }), el('div', { class: 'act' }, el('a', { class: 'btn solid', href: '/access/admin', text: 'Open the queue' }))));
     const gs = p.grants || [];
     if (gs.length) cards.prepend(el('div', { class: 'acard grants' }, el('h2', { text: 'Your grants' }),
-      el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: (g.unit === 'usd' ? '$' + num(g.amount) : num(g.amount) + ' credits') + (g.name !== g.for ? ' · ' + g.for : '') + (g.ready ? '' : ' · being set up') }), el('time', { text: day(g.ts) }))))));
+      el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: [g.amount == null ? '' : g.unit === 'usd' ? '$' + num(g.amount) : g.unit === 'tokens' ? num(g.amount) + ' tokens' : g.unit === 'recipients/day' ? num(g.amount) + ' recipients a day' : num(g.amount) + ' credits', g.name !== g.for ? g.for : '', g.ready ? '' : 'being set up'].filter(Boolean).join(' · ') }), el('time', { text: day(g.ts) }))))));
     const ctx = { el, call, token: S.me.token, num, day };
     const panes = { grants: ['Grants', cards], keys: ['API keys', el('div', { class: 'k-list' })], ai: ['Ask your AI', el('div', { class: 'k-list' })] };
     if (p.tier !== 'guest' && p.state === 'active' && window.LPKeys) {
@@ -326,13 +339,22 @@
       S.ai = r.ok ? await r.json() : null;
     } catch { S.ai = null; }
     render();
-    afterNext();
+    if (afterNext()) return;
+    let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
+    if (want && S.prof && S.prof.building && S.prof.state === 'active') {
+      try { sessionStorage.removeItem('lp-access-request'); } catch { /* */ }
+      const c = (S.prof.credits || {})[want] || {};
+      const names = { ai: 'AI tokens (DeepSeek)', creative: 'Creative grant', gpu: 'Heavy compute', compute: 'Compute credits', email: 'email limit' };
+      if (names[want] && !(c.pending || []).length && !(want === 'ai' && c.have)) ask(want, names[want], c.offer);
+      else if (want === 'ai' && c.have) { S.msg = 'You already have AI tokens.'; render(); }
+    }
   }
 
   // ------------------------------------------------------------------ start
   const qs = new URLSearchParams(location.search);
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
+  if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('next')) try { sessionStorage.setItem('lp-access-next', hp.get('next')); } catch { /* */ }
