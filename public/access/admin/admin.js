@@ -152,8 +152,28 @@
   };
 
   let mstate = 'running';
+  // Rented cloud nodes (deployd/miso.py, movf.py): one isolated machine per node, or the overflow server.
+  const onNode = (m) => m.node && m.node !== 't430' && !String(m.node).startsWith('moving');
+  const nodeActs = (m) => m.node === 't430'
+    ? (m.state === 'archived' ? null : btn('Isolate', () => ask('Isolate ' + m.name + ' (' + m.owner + ')? It stops, is snapshotted and moves to its own rented CubePath node (about $0.18 a day), cut off from our network. It starts there again if it was running; the owner keeps their files and keeps using it.', [{ name: 'reason' }], 'Isolate',
+      async (v) => { await ops('isolate', { id: m.id, reason: v.reason }); go('Machines'); })))
+    : onNode(m) ? btn('Bring back', () => ask('Bring ' + m.name + ' back to the T430 with the changes made on ' + m.node + '? It stops for the copy and starts here again if it was running.', [{ name: 'reason' }], 'Bring back',
+      async (v) => { await ops('bring-back', { id: m.id, reason: v.reason }); go('Machines'); })) : null;
+  const delNode = (name) => ask('Delete node ' + name + '? A machine still on it is brought back first; if the node does not answer, the machine goes back to its files from the moment it was isolated. Then the server is destroyed.', [{ name: 'reason' }], 'Delete node',
+    async (v) => { await ops('node-delete', { name, reason: v.reason }); go('Machines'); });
+  async function nodesPart() {
+    let d;
+    try { d = await ops('nodes'); } catch (x) { return [h2('Cloud nodes'), warn(x.message)]; }
+    const live = (d.nodes || []).filter((n) => !n.deleted), ov = d.overflow || {}, sp = d.spent_today_usd || {}, caps = d.caps_usd || {};
+    return [h2('Cloud nodes', live.length),
+      el('p', { class: 'dim', text: 'Today: isolate $' + (sp.iso || 0).toFixed(2) + ' of $' + (caps.iso || 0) + ', overflow $' + (sp.ovf || 0).toFixed(2) + ' of $' + (caps.ovf || 0) +
+        '. Overflow ' + (ov.on ? 'on: rents when more than ' + ov.at + ' signed-in people wait or the wait passes ' + ov.wait_min + ' min' : 'off') + (ov.why ? ' (now: ' + ov.why + ')' : '') + '.' }),
+      table(['Node', 'Role', 'Machine', 'State', 'Plan', 'Up', 'Cost so far', ''], (d.nodes || []).map((n) => [el('b', { text: n.name }), n.role === 'iso' ? 'isolated machine' : n.role === 'ovf' ? 'overflow' : n.role,
+        n.machine_id || '', tag(n.state, n.state === 'ready' ? 'ok' : n.state === 'deleted' ? '' : 'no'), (n.plan || '') + ' ' + (n.location || ''), ago(n.created), '$' + (n.cost_usd || 0).toFixed(3),
+        n.deleted ? null : btn('Delete node', () => delNode(n.name))]), 'No rented nodes.')];
+  }
   V.Machines = async (box) => {
-    const d = await ops('machines', { state: mstate });
+    const [d, np] = await Promise.all([ops('machines', { state: mstate }), nodesPart()]);
     const sel = el('select', { 'aria-label': 'State', onchange: () => { mstate = sel.value; go('Machines'); } }, ['running', 'stopped', 'archived', 'all'].map((s) => el('option', { text: s, selected: s === mstate })));
     const gpu = (d.gpu || []).filter((g) => mstate === 'all' || !['ended', 'failed'].includes(g.state));
     return [el('div', { class: 'tools' }, sel, el('span', { class: 'dim', text: d.machines.length + ' machines' })),
@@ -161,8 +181,9 @@
         el('b', { text: m.name }), el('span', {}, m.owner || '', m.registry_handle ? el('small', { text: ' @' + m.registry_handle }) : null, el('small', { text: ' ' + (m.plan || '') })),
         m.image + ' · ' + m.size, tag(m.frozen ? 'frozen' : m.state, m.state === 'running' ? 'ok' : ''), ago(m.created), ago(m.last_active),
         m.usage ? mins(m.usage.left_s) + ' of ' + m.usage.allow_min + 'm' : 'no limit', m.state === 'running' ? (m.mem || '?') + ' / ' + m.mem_limit : '', m.cpu || '', m.node,
-        el('span', { class: 'acts' }, btn('Logs', () => logs(box, m)), m.state === 'running' ? btn('Stop', () => ask('Stop ' + m.name + ' (' + m.owner + ')? Their files are kept.', [{ name: 'reason' }], 'Stop machine',
+        el('span', { class: 'acts' }, btn('Logs', () => logs(box, m)), nodeActs(m), m.state === 'running' ? btn('Stop', () => ask('Stop ' + m.name + ' (' + m.owner + ')? Their files are kept.', [{ name: 'reason' }], 'Stop machine',
           async (v) => { await ops('stop', { id: m.id, reason: v.reason }); go('Machines'); })) : null)]), 'No ' + mstate + ' machines.'),
+      ...np,
       h2('Deployed apps', (d.apps || []).length), table(['App', 'Owner', 'Address', 'State', 'Last visit'], (d.apps || []).map((x) => [x.name, x.owner, x.host, tag(x.state, x.state === 'running' ? 'ok' : ''), ago(x.last_hit)])),
       h2('GPU machines', gpu.length), table(['Owner', 'GPU', 'State', 'Started', 'Cost'], gpu.map((x) => [x.handle, x.gpu, x.state, when(x.started), x.cost_usd == null ? '' : '$' + x.cost_usd]), 'None running.')];
   };
