@@ -318,6 +318,7 @@
   function afterNext() {
     const n = sessionStorage.getItem('lp-access-next');
     if (n === 'machines' && S.prof && S.prof.tier !== 'guest') { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
+    if (n === 'device' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-device-code') || ''; location.href = '/access/device/' + (c ? '?code=' + encodeURIComponent(c) : ''); return true; }
     return false;
   }
 
