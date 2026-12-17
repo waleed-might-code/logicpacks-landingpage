@@ -224,6 +224,7 @@ export const SAY = [
 export const DOCS = [
   { slug: 'setup', title: 'Setup', summary: 'Start in the browser with nothing to install, or install lp on your computer and connect your agent.' },
   { slug: 'api', title: 'API and keys', summary: 'LogicPacks API keys from logicpacks.io/access: AI models, images and video, GPUs, machines. Base URLs, limits, the key inside your machine, errors.' },
+  { slug: 'media', title: 'Images and video', summary: 'Models and credit prices, pictures vs video jobs, start and end frames, references and uploads, 70mm asset packs, polling and download, limits, examples (curl, Python, lpm-ai).' },
   { slug: 'spaces', title: 'Spaces', summary: 'What a space is, visibility (private, team, public-approved), categories, space.yaml, search and clone.' },
   { slug: 'packs', title: 'Packs', summary: 'The pack folder: pack.yaml, spec, code, outcome checks, refs. Find, use and check a pack.' },
   { slug: 'keys', title: 'Local key vault', summary: 'Your own keys (OpenAI, Stripe, ...) in a vault on your computer: agents use them without seeing them. lp key add, lp run, share, kill.' },
@@ -242,6 +243,7 @@ export const DOCS_GUIDE = [
   ['Use a machine in the browser, no install', 'machines'],
   ['Deploy an app: lp login, then lp deploy', 'deploys'],
   ['Make an API key, call AI, images, video, GPUs', 'api'],
+  ['Make pictures and video: models, prices, frames, packs', 'media'],
   ['Install lp on your computer, connect your agent', 'setup'],
   ['Share an app, a pack or a key', 'sharing'],
   ['Keep your own API keys away from agents', 'keys'],

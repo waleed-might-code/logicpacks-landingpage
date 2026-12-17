@@ -96,6 +96,7 @@ curl -s https://api.logicpacks.io/ai/v1/videos/vid_... -H "Authorization: Bearer
   charges nothing extra.
 - Add `"first_image_url"` (a public https address) to start a video from a picture.
 - `GET /ai/v1/videos` lists your own video jobs.
+- Models, prices, start and end frames, uploads for references, asset packs and full examples: [media.md](media.md).
 
 ## Machines and GPUs
 
