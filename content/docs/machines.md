@@ -41,6 +41,31 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
   `snapshots`, `restore <name>`.
 - **Delete machine:** on the machines page; you type the machine's name to confirm.
 
+### Get your files out
+
+- **Download a snapshot:** on the machines page open the **Snapshots** tab and press **Download** on a snapshot, or
+  **Download .tar.gz / .zip** for your files as they are now. You get `home`, `root` and `srv` (your files; the system
+  that came with the machine is left out). The size shows before the download starts. The link works for 15 minutes and
+  only for your account. One download at a time.
+- **Snapshots of an archived machine** are fetched from storage first: the page says "Preparing" for a minute or two,
+  then the Download button appears.
+- **One file or folder:** press **Browse** on a snapshot (or pick it in the **Show** menu of the **Files** tab). It opens
+  read-only. Download a file or a folder, or press **Restore** to copy it back into the machine at the same place. What
+  is there now is kept next to it as `name.before-restore-<time>`.
+- **SFTP and scp** reach the machine's current files with your ssh key (no password):
+
+  ```sh
+  sftp -P 2200 <machine>@m.logicpacks.io
+  scp -P 2200 <machine>@m.logicpacks.io:project/report.pdf .
+  ```
+
+  In FileZilla or Cyberduck: protocol SFTP, host `m.logicpacks.io`, port `2200`, user = the machine's name, key file =
+  your ssh private key (for example `~/.ssh/id_ed25519`). For a snapshot's files, Restore them into the machine first.
+  Plain FTP is not offered: it sends passwords in clear text.
+- Big downloads are faster in the browser than over port 2200. After running `curl -fsSL https://ssh.logicpacks.io | sh`
+  once, sftp can use the same fast route:
+  `sftp -o ProxyCommand="python3 ~/.logicpacks/ssh/lpws-1.py" -P 2200 <machine>@m.logicpacks.io`.
+
 ### Billing & grants
 
 The **Billing** link on the machines page shows: free minutes left and when they come back; your credits (Compute,
