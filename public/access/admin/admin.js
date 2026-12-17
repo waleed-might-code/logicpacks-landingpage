@@ -194,11 +194,12 @@
   V.Support = async () => {
     const d = await ops('support', { status: sst });
     const sel = el('select', { 'aria-label': 'Status', onchange: () => { sst = sel.value; go('Support'); } }, ['open', 'answered', 'closed', 'all'].map((s) => el('option', { text: s, selected: s === sst })));
-    return [el('div', { class: 'tools' }, sel, el('span', { class: 'dim', text: d.open + ' open. People write at logicpacks.io/access/support and read answers there.' })),
+    return [el('div', { class: 'tools' }, sel, el('span', { class: 'dim', text: d.open + ' open. People write at logicpacks.io/access/support or Help on machines.techrealm.online, and read answers there (one email per answer, at most hourly).' })),
       d.tickets.length ? d.tickets.map((t) => {
         const a = el('textarea', { placeholder: 'Reply', 'aria-label': 'Reply to ' + t.subject });
         const send = (close) => async () => { try { await ops('support-reply', { id: t.id, body: a.value, close }); go('Support'); } catch (x) { fail(x); } };
-        return el('article', { class: 'ticket' }, el('div', { class: 'tools' }, el('b', { text: t.subject }), tag(t.status, t.status === 'open' ? 'wait' : ''), el('span', { class: 'dim', text: '@' + t.handle + ' ' + (t.support_id || '') + ' ' + (t.tier || '') + ' ' + (t.email || '') + ' · ' + when(t.updated) })),
+        return el('article', { class: 'ticket' }, el('div', { class: 'tools' }, el('b', { text: t.subject }), tag(t.status, t.status === 'open' ? 'wait' : ''), el('span', { class: 'dim', text: (t.handle.startsWith('guest:') ? t.handle : '@' + t.handle + ' ' + (t.support_id || '') + ' ' + (t.tier || '')) + ' ' + (t.email || '') + ' · ' + when(t.updated) })),
+          t.context ? el('p', { class: 'dim', text: [t.context.from === 'machines' ? 'From machines' : '', t.context.machine ? 'machine ' + t.context.machine + (t.context.state ? ' (' + t.context.state + (t.context.image ? ', ' + t.context.image : '') + (t.context.size ? ', ' + t.context.size : '') + ')' : '') : 'no machine', t.context.account ? 'account ' + t.context.account : '', t.context.tier ? 'tier ' + t.context.tier : '', t.context.browser, t.context.screen].filter(Boolean).join(' · '), title: t.context.ua || '' }) : null,
           t.messages.map((m) => el('p', { class: m.staff ? 'msg us' : 'msg' }, el('small', { text: (m.staff ? m.who : '@' + m.who) + ' ' + when(m.ts) }), m.body)),
           a, el('div', { class: 'tools' }, btn('Reply', send(false), 'solid'), btn('Reply and close', send(true)), t.status !== 'closed' ? btn('Close', async () => { try { await ops('support-close', { id: t.id }); go('Support'); } catch (x) { fail(x); } }) : null));
       }) : el('p', { class: 'empty', text: 'No ' + (sst === 'all' ? '' : sst + ' ') + 'questions.' })];
