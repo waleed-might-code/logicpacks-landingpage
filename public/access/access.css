@@ -102,7 +102,7 @@ dialog::backdrop { background: rgba(4,6,12,.6); }
 .k-list summary { margin-top: 10px; font: 600 14px var(--f); cursor: pointer; }
 @media (max-width: 560px) { .a-hero { padding-top: 100px; } .code { max-width: none; } }
 .invites .inv, .invl li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.invites code { font: 500 17px var(--mono); letter-spacing: .04em; }
+.invites code { font: 500 17px var(--mono); letter-spacing: .04em; color: #0a1c44; background: none; }
 .invl { list-style: none; margin: 12px 0 0; padding: 0; }
 .invl li { padding: 8px 0; border-top: 1px solid #edf2fa; }
 .invl li:first-child { border-top: 0; }
