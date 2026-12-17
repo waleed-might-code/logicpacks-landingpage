@@ -14,7 +14,7 @@ const raw = import.meta.glob('../content/docs/*.md', { query: '?raw', import: 'd
 const file = (name) => raw[`../content/docs/${name}.md`] ?? '';
 
 // Which release part each doc depends on.
-const DOC_FLAG = { setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys', mcp: 'access', machines: 'compute', ledgers: 'cli', repo: 'repoPacks', roadmap: 'cli' };
+const DOC_FLAG = { api: 'cli', setup: 'cli', spaces: 'cli', packs: 'cli', keys: 'keys', sharing: 'sharing', security: 'keys', mcp: 'access', machines: 'compute', ledgers: 'cli', repo: 'repoPacks', roadmap: 'cli' };
 
 // setup.md is documentation for the person installing LogicPacks, not orders for a visiting agent (2026-12-04).
 // The synced core file opens with an agent-addressed bootstrap and phrasebook intro; replace those with a guide
@@ -30,9 +30,17 @@ function humanSetup(md) {
 
 {{STATUS}}
 
+## Nothing to install: a machine in your browser
+
+Open https://machines.techrealm.online and press Start. As a guest you get 15 minutes a day of Terminal, Cyber, Python,
+Jupyter or Excalidraw. Sign in at https://logicpacks.io/access (Google or an email code) for more time, OpenCode, your own
+apps, grants and API keys. Details: [machines.md](machines.md), [api.md](api.md).
+
+## On your own computer
+
 You install LogicPacks yourself, once. No account, licence or API key is needed. Pick one way:
 
-## Command line (macOS, Linux)
+### Command line (macOS, Linux)
 
 \`\`\`sh
 ${LP_SH}
@@ -52,9 +60,11 @@ ${CONNECT_AGENT}
 
 Setting up the LogicPacks workspace app instead (the earlier, separate product)? See https://logicpacks.io/workspace-setup.md
 
+No agent of your own? \`lp agent\` is a small coding agent built into lp that runs on your AI tokens: [mcp.md](mcp.md).
+
 Check everything with \`logicpacks doctor\`. Remove it all with \`logicpacks uninstall\` (keeps your vault and notes unless --purge).
 ${LIVE.macApp ? `
-## Mac app
+### Mac app
 
 LogicPacks for Mac is a menu bar app for your spaces, packs, keys and notes (macOS 14 Sonoma or later, signed and notarized):
 
@@ -64,7 +74,7 @@ ${MAC_APP_BREW}
 
 Newer Homebrew may first ask you to run \`brew trust tech-realm/tap\`. Without Homebrew: \`${MAC_APP_SH}\` (downloads the DMG from downloads.logicpacks.io and checks its SHA-256).
 ` : ''}
-## Claude.ai or ChatGPT (no terminal)
+### Claude.ai or ChatGPT (no terminal)
 
 Add \`${MCP_CONNECTOR}\` as a custom connector (Claude.ai: Settings > Connectors > Add custom connector; ChatGPT: Settings > Connectors > Create, developer mode) and sign in. The connector finds, inspects and shares packs and reads your preferences; running a pack needs the command line on your computer. Details: [mcp.md](mcp.md).
 

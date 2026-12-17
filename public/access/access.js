@@ -43,6 +43,7 @@
 
   function nav() {
     const r = document.getElementById('navR'); r.textContent = '';
+    r.append(el('a', { class: 'quiet', href: '/docs', text: 'Docs' }));
     if (S.me) r.append(el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }),
       el('a', { class: 'quiet', href: '/access/support/', text: 'Support' }),
       el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); render(); } }));

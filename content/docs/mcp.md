@@ -84,3 +84,22 @@ To let an agent run packs, use the local `lp mcp` above.
 
 The server keeps a per-connector signing key, encrypted at rest; tokens are stored only as SHA-256 hashes. Arguments that
 look like a secret are refused.
+
+## No agent of your own: `lp agent`
+
+lp 1.0.25 and later has a small multi-turn coding agent built in. It can run commands, read and edit files, fetch pages and
+use the `lp` command itself (finding packs first). It uses your LogicPacks AI tokens, so there is no model key to set up.
+
+```sh
+lp agent                          # chat in this folder
+lp agent -p "add a test for parse()"   # one task, prints the answer (--json for scripts)
+lp agent --continue               # pick up the last session in this folder (--resume <id>, --list)
+```
+
+- It asks before commands, file writes, web fetches and lp commands that spend; read-only steps run without asking.
+  Answer `a` to allow a tool for the session, or start with `--auto`.
+- The key comes from `LOGICPACKS_API_KEY`, else the machine's own key in a LogicPacks machine, else your signed-in
+  account (`logicpacks login`).
+- It reads AGENTS.md, LOGICPACKS.md or CLAUDE.md in the folder. Sessions are saved in `~/.logicpacks/agent/sessions`.
+- `/usage` shows tokens used and left. With no tokens it says so and links to https://logicpacks.io/access?request=ai.
+- Models: `deepseek-flash` (default) and `deepseek-v4-pro` (`--model`, `/model`). Type `/help` for the rest.

@@ -29,9 +29,9 @@ export default function Nav() {
         aria-label="Main"
         className="pointer-events-auto mx-auto flex h-12 w-[calc(100%-32px)] max-w-[calc(1280px-64px)] items-center gap-5 rounded-full pl-5 pr-1.5 transition-colors sm:w-[calc(100%-64px)] sm:gap-7 lp-glass"
       >
-        <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
+        <a href="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
           <Logo />
-        </Link>
+        </a>
         <Link to={LINKS.whatsNew} className={link}>
           What&rsquo;s new
         </Link>

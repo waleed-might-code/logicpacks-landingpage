@@ -2,6 +2,38 @@
 
 Everything is shared by invite. Nothing is shared until the other person accepts.
 
+There are two kinds: an app running in one of your machines (below), and packs, spaces and vault keys with the `lp` command
+(further down).
+
+## Share an app from your machine
+
+On [machines.techrealm.online](https://machines.techrealm.online), open the machine, then **Share** on the app. Each app
+port has one of three settings:
+
+- **Only you** (the default).
+- **People you invited.** Type their email and pick a role. You get an invite link; the person opens it, signs in and
+  accepts. From then on the invite belongs to that account (you see which one).
+- **Public link.** Anyone with the address, optionally view-only.
+
+| Role | What they get |
+|---|---|
+| viewer | that app only, read-only: our proxy lets through only page loads (GET), not changes |
+| developer | the app plus the machine's terminal and OpenCode, with a shell as you, for 30 days |
+
+You can change a role, make a new link or remove someone at any time; removal works on their next request. An invite
+not accepted within 14 days expires. People you invited see your machine under "Shared with you".
+
+Good to know:
+
+- A developer can do anything you can do in that machine. While someone has developer access, your managed AI key is
+  taken out of the machine (so they cannot spend your credits); remove the invite to get it back.
+- An invite is bound to the account that accepts it first. We do not check that this account owns the email you typed.
+- By default a viewer cannot wake a stopped machine and a public link can. You and your developers always can.
+- To put an app online for everyone, run `lpm-serve <port> -- <command>` in the machine: it prints a public address. The
+  machine sleeps when idle and wakes when someone opens the link.
+
+## Packs, spaces and keys (lp)
+
 ```sh
 lp share invoice-reconciliation @ahmed            # a pack (name or space/pack); role read (default) or --role write
 lp share waleed-packs @ahmed --role write         # a whole space

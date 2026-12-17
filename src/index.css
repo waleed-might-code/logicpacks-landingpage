@@ -604,7 +604,7 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
   .lp-more:not([data-short='true']) .lp-more__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 10px; border-radius: 12px; border: 1px solid #2a2a28; background: #141413; color: #ECE8DF; font: 500 12px/1 var(--px-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
   .lp-more__btn::after { content: ' +'; color: #efb548; white-space: pre; }
   .lp-more[data-open='true'] .lp-more__btn::after { content: ' -'; }
-  .lp-subnav { display: block; position: fixed; inset: 56px 0 auto 0; z-index: 35; padding: 8px 12px; background: rgb(15 15 14 / 0.92); border-bottom: 1px solid #2a2a28; backdrop-filter: blur(8px); transform: translateY(-120%); transition: transform 0.25s ease; }
+  .lp-subnav { display: block; position: fixed; inset: 64px 0 auto 0; z-index: 35; padding: 8px 12px; background: rgb(15 15 14 / 0.92); border-bottom: 1px solid #2a2a28; backdrop-filter: blur(8px); transform: translateY(-120%); transition: transform 0.25s ease; }
   .lp-subnav[data-show='true'] { transform: none; }
   /* Tables become stacked cards: each row a card, each cell labelled by its column. */
   .lp-stack { overflow: visible !important; border: 0 !important; }
@@ -619,7 +619,7 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .lp-packs__all { display: none; }
 @media (max-width: 639px) {
   /* /packs: search, filter and sort stay at hand while scrolling; the top 20, then "Show all"; copy buttons are 44 px. */
-  .lp-packs-bar { position: sticky; top: 56px; z-index: 30; margin-inline: -16px; padding: 10px 16px 0; background: rgb(15 15 14 / 0.95); backdrop-filter: blur(8px); }
+  .lp-packs-bar { position: sticky; top: 64px; z-index: 30; margin-inline: -16px; padding: 10px 16px 0; background: rgb(15 15 14 / 0.95); backdrop-filter: blur(8px); }
   .lp-packs[data-all='false'] > li:nth-of-type(n + 22) { display: none; }
   .lp-packs__cmd { display: none; }
   .lp-copy { min-height: 40px; padding-inline: 18px; }
@@ -692,3 +692,15 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 @keyframes px-deal-prev { 0% { transform: translateY(0) rotate(0) scale(1); } 35% { transform: translateY(-22px) rotate(5deg) scale(1.06); } 70% { transform: translateY(4px) rotate(-1.5deg) scale(0.99); } 100% { transform: none; } }
 @keyframes px-deal-shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @media (prefers-reduced-motion: reduce) { ul.px-fan .px-fan__slot[data-deal] .px-fan__btn, ul.px-fan .px-fan__slot[data-deal] .px-card::after { animation: none; } }
+
+/* React pages' header in the static landing's look (landing/style.css .nav/.brand/.btn, its dark-top state): the mark,
+   the lowercase wordmark in Alexandria, quiet links and a paper "Start" pill. The font file ships with the landing. */
+@font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/assets/fonts/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+.lp-bar { background: rgba(4, 6, 12, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(245, 239, 228, .08); color: #f5efe4; }
+.lp-brand { display: flex; align-items: center; gap: 10px; font: 700 19px/1 'Alexandria', system-ui, sans-serif; letter-spacing: -.04em; color: #f5efe4; }
+.lp-mark { width: 26px; height: 26px; flex: none; }
+.lp-bar__l { font: 400 14px 'Alexandria', system-ui, sans-serif; color: #b9b2a3; transition: color .2s; }
+.lp-bar__l:hover, .lp-bar__l[aria-current='page'] { color: #f5efe4; }
+.lp-bar__go { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: #f5efe4; color: #15160f; font: 500 14.5px 'Alexandria', system-ui, sans-serif; white-space: nowrap; transition: transform .3s cubic-bezier(.2,.7,.1,1); }
+.lp-bar__go:hover { transform: translateY(-1px); }
+.lp-bar__go .lp-mark { width: 18px; height: 18px; }

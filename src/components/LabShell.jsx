@@ -1,7 +1,6 @@
 import Email from './Email';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Logo from './Logo';
 import { Sprite } from './Pixel';
 import { COMPANY, LINKS } from '../site';
 import { BUNDLE_LINE } from '../course';
@@ -64,11 +63,25 @@ export function Cmd({ text, prompt = '$' }) {
 const NAV = [
   ['/packs', 'Packs'],
   ['/learn', 'Learn'],
-  ['/grants', 'Grants'],
   ['/install', 'Install'],
   ['/protocol', 'Protocol'],
   ['/docs', 'Docs'],
 ];
+const NAV_WIDE = new Set(['/learn', '/install', '/protocol']);   // phones keep Packs, Docs and Start
+const START_URL = 'https://machines.techrealm.online/';
+
+// The landing's mark (landing/index.html #mark): a ring of the fullerene, atoms and bonds.
+export function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="lp-mark">
+      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+        <circle cx="16" cy="16" r="13" />
+        <path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z" />
+        <path d="M16 9.6V3M22.1 14l6.2-2M19.8 21.2l3.8 5.3M12.2 21.2l-3.8 5.3M9.9 14 3.7 12" />
+      </g>
+    </svg>
+  );
+}
 
 // The home page (Waleed 2026-12-05 redesign): logo, Packs, Docs, Download; footer with legal links and contact only.
 const NAV_MIN = [
@@ -98,10 +111,10 @@ export function MinimalShell({ children }) {
       </a>
       <header className="lp-topbar fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-3" data-scrolled={scrolled ? 'true' : 'false'}>
         <nav aria-label="Main" className="px-nav w-full max-w-[46rem]">
-          <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center gap-2">
+          <a href="/" aria-label="LogicPacks home" className="mr-auto flex items-center gap-2">
             <Sprite name="bot" scale={2} />
             <span className="px-font text-[17px] text-[#ECE8DF]">LogicPacks</span>
-          </Link>
+          </a>
           {NAV_MIN.map(([to, label]) => (
             <Link key={to} to={to} className={`px-nav__l ${to === '/install' || to === '/learn' || to === '/download' || to === '/grants' ? 'hidden sm:inline' : ''}`}>
               {label}
@@ -144,16 +157,16 @@ export default function LabShell({ children, bare = false }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-page">
         Skip to content
       </a>
-      <header className={`${bare ? 'absolute' : 'fixed border-b border-line/60 bg-[#0f0f0e]/80 backdrop-blur'} inset-x-0 top-0 z-40`}>
-        <nav aria-label="Main" className="mx-auto flex h-14 max-w-site items-center gap-3 px-4 sm:gap-7 sm:px-8">
-          <Link to="/" aria-label="LogicPacks home" className="mr-auto flex items-center">
-            <Logo />
-          </Link>
+      <header className={`lp-bar ${bare ? 'absolute' : 'fixed'} inset-x-0 top-0 z-40`}>
+        <nav aria-label="Main" className="mx-auto flex h-16 max-w-site items-center gap-3 px-4 sm:gap-6 sm:px-8">
+          {/* A plain link: "/" is the static landing, not a page of this app (a router Link would show the old home). */}
+          <a href="/" aria-label="LogicPacks home" className="lp-brand mr-auto"><Mark /><span>logicpacks</span></a>
           {NAV.map(([to, label]) => (
-            <Link key={to} to={to} aria-label={label} className={`whitespace-nowrap text-[13px] text-muted hover:text-ink sm:text-[14px]`}>
+            <Link key={to} to={to} aria-label={label} className={`lp-bar__l whitespace-nowrap ${NAV_WIDE.has(to) ? 'hidden md:inline' : ''}`}>
               {label}
             </Link>
           ))}
+          <a href={START_URL} className="lp-bar__go" aria-label="Start: log in or use as guest"><Mark /><span>Start</span></a>
         </nav>
       </header>
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>

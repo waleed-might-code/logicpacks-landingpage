@@ -1,4 +1,99 @@
-# Machines: `lp machine` (for agents)
+# Machines
+
+Two kinds:
+
+- **Hosted machines** at [machines.techrealm.online](https://machines.techrealm.online): a Linux machine in your browser,
+  nothing to install. Start as a guest or sign in.
+- **`lp machine`**: the lp command starts machines on your own computers, or rents a GPU when you allow it (further down).
+
+## Hosted machines
+
+### What you can start
+
+| | Guest | Signed in | Full access (invite code) |
+|---|---|---|---|
+| Terminal, Cyber, Python, Jupyter, Excalidraw | yes | yes | yes |
+| OpenCode | no | yes | yes |
+| Your own apps and ports, `lp deploy` | no | yes | yes |
+| AI models, images and video, GPUs | no | with a grant | yes |
+| Machines | 1 | 1 | 5 (3 awake at once) |
+
+Other apps (n8n, WordPress, VS Code and more) show "Coming soon" and cannot be started yet.
+
+Sign in with Google or an email code at https://logicpacks.io/access. The same account works on the machines page.
+
+### Time
+
+- Guests get 15 minutes per 24 hours. A bar in the terminal shows the minutes left and when they come back; a reminder
+  shows after 5 minutes and at 2 minutes left.
+- Signed-in people get more minutes per rolling 24 hours, and full access more again. The exact number moves with how
+  busy the servers are; the Billing page shows yours.
+- After the free minutes, compute credits are used: 1 credit is 1 hour of a small machine. Everyone gets 30 at sign-up,
+  full access 300.
+- Only awake time counts. A machine stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
+  the servers are full).
+
+### Stop, snapshots, delete
+
+- **Stop:** the Stop button in the terminal bar (Terminal, Python and Cyber pages), or type `stop-machine` in the
+  terminal. Files are kept. An open tab does not start it again; press Start again when you want it.
+- **Snapshots:** one is taken by itself at the end of each session (the last 3 are kept). Over ssh: `snapshot <name>`,
+  `snapshots`, `restore <name>`.
+- **Delete machine:** on the machines page; you type the machine's name to confirm.
+
+### Billing & grants
+
+The **Billing** link on the machines page shows: free minutes left and when they come back; your credits (Compute,
+GPU, AI tokens, video generation); the grants you received; your limits; which of your machines hold an API key; your
+email sending account and invite codes. **Request a grant** opens https://logicpacks.io/access, where all requests are
+made and answered. API keys: [api.md](api.md).
+
+### Ways in
+
+- Browser: https://machines.techrealm.online, then Start.
+- ssh: `ssh -p 2200 m.logicpacks.io` (your ssh key is your login), or the faster `curl -fsSL https://ssh.logicpacks.io | sh`.
+- In the machine: `lp` is installed and signed in as you, `lpm-ai` for AI (see [api.md](api.md)), `lp agent` for a small
+  coding agent, `opencode` when signed in.
+
+### Put an app online
+
+```sh
+lpm-serve 8080 -- python3 app.py        # prints https://<machine>-8080-<you>.techrealm.online/
+```
+
+The app must listen on 0.0.0.0. The machine sleeps when idle and wakes when someone opens the link (a few seconds).
+Share it with chosen people instead: [sharing.md](sharing.md). Always-on deployments are coming soon.
+
+### When the server is full or down
+
+- When guest places are full, the start page says "Sign in to start now": signed-in people can use places guests cannot.
+- When everything is full you get a place in line with the wait, or "out of compute" when no wait can be given.
+- If our server is down for a while, we may switch on a temporary server. It is for signed-in people only (no guests,
+  no Cyber), and machines made there are deleted when it is switched off. Your machines on the main server come back
+  when it does.
+
+### GPUs
+
+With a GPU grant (or GPU credits), from inside a machine:
+
+```sh
+lp gpu prices                 # what each GPU costs now
+lp gpu credits                # your GPU credits
+lp gpu launch --gpu 3060      # a GPU box; lp gpu --help for the options
+lp gpu status                 # check nothing is still running
+```
+
+1 GPU credit = $0.01 of provider cost, used per started minute while the box runs. The box stops at zero credits or at
+its time limit, and everything on it is deleted: copy results off first. Apply for a grant at https://logicpacks.io/access.
+More: [/gpu](https://logicpacks.io/gpu).
+
+### Email sending
+
+Accounts with full access or an email grant can make a LogicPacks Email account on https://logicpacks.io/access: send
+from your apps by API or SMTP, 50 recipients a day to start, with your own domain if you add its DNS records. Manage it at
+https://mail.logicpacks.io/dashboard. New senders often land in spam at first.
+
+## `lp machine`: your own computers and rented GPUs
 
 Need a GPU, Blender, a real browser, DaVinci Resolve, ComfyUI, ffmpeg/whisper, a clean dev box or an Android phone?
 Don't set one up. Ask for one:

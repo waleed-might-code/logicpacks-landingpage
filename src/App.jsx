@@ -46,6 +46,12 @@ import { PackPage, PacksIndex } from './pages/Packs';
 import { HERO } from './handover';
 
 // Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
+// Where this document was loaded (null on the server).
+const FIRST_PATH = typeof window === 'undefined' ? '/' : window.location.pathname;
+function HomeHop() {
+  useEffect(() => { window.location.replace('/'); }, []);
+  return <div className="min-h-screen bg-[#0f0f0e]" />;
+}
 const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/releases', '/whats-new']);
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
@@ -108,7 +114,11 @@ export default function App() {
   const { pathname } = useLocation();
   // logicpacks.io/ is A/B tested (functions/_middleware.js marks <html data-variant>).
     // The home page is the research-lab page (Spaces + Packs); the old A/B pages stay at /v2 and /overview.
-  if (pathname === '/' || pathname === '/home-classic') return <Lab />; // /home-classic: this page kept reachable now that the static landing is at / (scripts/landing-home.mjs)
+  // The real home page is the static landing (scripts/landing-home.mjs). A client-side move to "/" (a logo, a Home link, a
+  // Navigate) would render the old home inside the app, so it loads "/" from the server instead. Only a document that was
+  // itself served at "/" (prerender, tests, or LANDING_HOME=0) renders the old home here; /home-classic keeps it for rollback.
+  if (pathname === '/' && FIRST_PATH !== '/') return <HomeHop />;
+  if (pathname === '/' || pathname === '/home-classic') return <Lab />;
   if (pathname === '/packs' || pathname === '/packs/') return <PacksIndex />;
   if (pathname === '/packs/contribute' || pathname === '/packs/contribute/') return <Contribute />;
   if (pathname.startsWith('/packs/')) return <PackPage id={decodeURIComponent(pathname.slice(7).replace(/\/$/, ''))} />;

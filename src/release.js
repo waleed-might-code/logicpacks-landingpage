@@ -222,17 +222,28 @@ export const SAY = [
 
 // The pages agents read. Each is a markdown file at the site root and a /docs/<slug> page.
 export const DOCS = [
-  { slug: 'setup', title: 'Setup', summary: 'From "use logicpacks.io" to a finished, checked job: install, find a space, use a pack, run its checks, use keys.' },
+  { slug: 'setup', title: 'Setup', summary: 'Start in the browser with nothing to install, or install lp on your computer and connect your agent.' },
+  { slug: 'api', title: 'API and keys', summary: 'LogicPacks API keys from logicpacks.io/access: AI models, images and video, GPUs, machines. Base URLs, limits, the key inside your machine, errors.' },
   { slug: 'spaces', title: 'Spaces', summary: 'What a space is, visibility (private, team, public-approved), categories, space.yaml, search and clone.' },
   { slug: 'packs', title: 'Packs', summary: 'The pack folder: pack.yaml, spec, code, outcome checks, refs. Find, use and check a pack.' },
-  { slug: 'keys', title: 'Keys', summary: 'The local vault and swap-in proxy: add a key once, every agent reuses it without seeing it. lp run, masked hints, kill.' },
-  { slug: 'sharing', title: 'Sharing', summary: 'Share a key with a teammate over a tunnel, run tickets, revoke and kill.' },
-  { slug: 'mcp', title: 'Pack Mode (MCP)', summary: 'lp mcp: add LogicPacks to Claude Code, Codex, OpenCode, Cursor or Gemini CLI. The tools, approvals and transports.' },
+  { slug: 'keys', title: 'Local key vault', summary: 'Your own keys (OpenAI, Stripe, ...) in a vault on your computer: agents use them without seeing them. lp key add, lp run, share, kill.' },
+  { slug: 'sharing', title: 'Sharing', summary: 'Share an app from your machine by invite (viewer or developer), and packs, spaces and vault keys with lp.' },
+  { slug: 'mcp', title: 'Agents (MCP, lp agent)', summary: 'lp mcp for Claude Code, Codex, OpenCode, Cursor or Gemini CLI, the remote connector, and lp agent, the agent built into lp.' },
   { slug: 'ledgers', title: 'Ledgers', summary: 'logicpacks note / ledger / comment / inbox: shared markdown notebooks for you, your agents and the people you invite.' },
-  { slug: 'machines', title: 'Machines', summary: 'logicpacks machine: a fresh, checked machine per task (Chrome, dev, media, Android, Blender GPU, ComfyUI), spend caps, keys and isolation.' },
+  { slug: 'machines', title: 'Machines', summary: 'Hosted machines in your browser (guests, sign-in, time, stop, snapshots, billing, GPUs, email) and lp machine on your own computers.' },
   { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
-  { slug: 'security', title: 'Security', summary: 'What leaves your machine and what never does, the threat model, and what is not covered.' },
-  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet, each with what works today.' },
+  { slug: 'security', title: 'Security', summary: 'Sandboxed machines, keys agents never see, managed keys, your local vault, and what is not covered.' },
+  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet (subscriptions, more apps, always-on deploys), each with what works today.' },
+];
+
+// The /docs index: which page answers what (people and agents).
+export const DOCS_GUIDE = [
+  ['Use a machine in the browser, no install', 'machines'],
+  ['Make an API key, call AI, images, video, GPUs', 'api'],
+  ['Install lp on your computer, connect your agent', 'setup'],
+  ['Share an app, a pack or a key', 'sharing'],
+  ['Keep your own API keys away from agents', 'keys'],
+  ['What is protected and what is not', 'security'],
 ];
 
 // Spaces as the registry lists them. content/spaces.json is the static export

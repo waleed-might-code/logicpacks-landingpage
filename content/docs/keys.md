@@ -1,6 +1,9 @@
-# Keys
+# Local key vault (your own keys)
 
-**We never store your keys. Your real key never leaves your machine: calls made with a guest’s key are made from your machine, so access pauses when your machine is offline.**
+This page is about keys you already have (OpenAI, Stripe, GitHub, ...), kept on your own computer by the `lp` command.
+Looking for a LogicPacks API key made at logicpacks.io/access? That is [api.md](api.md).
+
+**Keys in your local vault never leave your machine. When you share one, calls are made from your machine, so access pauses when it is offline.**
 
 API keys live in a local encrypted vault. Agents and the programs they start never see a value: they get a placeholder
 (`lp_sealed_<20 hex>`) and the local key service (LogicPacks keys) swaps it for the real value only on HTTPS requests to the hosts that key allows.

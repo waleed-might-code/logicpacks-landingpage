@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 import { DOCS, docBySlug, docHtml } from '../docs';
+import { DOCS_GUIDE } from '../release';
 import { LP_SH, PIPX, PYPI_URL, UVX } from '../release';
 
 // Phones (Waleed 2026-12-06: pages too text heavy): each h2 part becomes a section that shows its first lines and a
@@ -94,13 +95,24 @@ export function DocsIndex() {
           <Label>Documentation</Label>
           <h1 style={serif} className="mt-6 text-[48px] leading-none text-ink sm:text-[72px]">Docs</h1>
           <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-muted">
-            Written for agents first. Each page is also a plain markdown file, so an agent told to “use logicpacks.io” can read{' '}
+            For people and agents. Each page is also a plain markdown file at /&lt;page&gt;.md, so an agent can read{' '}
             <a href="/setup.md" className="underline decoration-line underline-offset-4 hover:text-ink">/setup.md</a> and take it from there.
           </p>
           <p data-testid="docs-install" className="mt-4 max-w-[38rem] text-[14px] leading-relaxed text-faint">
             Install: <code className="font-mono text-muted">{LP_SH}</code>. Or from <a href={PYPI_URL} className="underline decoration-line underline-offset-2 hover:text-muted">PyPI</a>: <code className="font-mono text-muted">{PIPX}</code> or <code className="font-mono text-muted">{UVX}</code>.
           </p>
-          <ul className="mt-12 divide-y divide-line border-y border-line">
+          <h2 className="mt-12 text-[20px] text-ink">Where to start</h2>
+          <ul data-testid="docs-guide" className="mt-4 grid gap-2 sm:grid-cols-2">
+            {DOCS_GUIDE.map(([q, slug]) => (
+              <li key={slug}>
+                <Link to={`/docs/${slug}`} className="flex h-full items-baseline justify-between gap-4 rounded-xl border border-line px-4 py-3 text-[15px] text-muted hover:border-muted hover:text-ink">
+                  <span>{q}</span><span className="shrink-0 font-mono text-[13px] text-faint">{slug}.md</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-12 text-[20px] text-ink">All pages</h2>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
             {DOCS.map((d) => (
               <li key={d.slug}>
                 <Link to={`/docs/${d.slug}`} className="grid gap-2 py-6 hover:bg-[#141413] sm:grid-cols-[10rem_1fr]">

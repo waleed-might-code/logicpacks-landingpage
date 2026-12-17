@@ -8,7 +8,7 @@ export default function NotFound() {
         <Label>404</Label>
         <h1 style={serif} className="mt-8 text-[48px] leading-none text-ink sm:text-[72px]">Not found.</h1>
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">
-          There is no page here. Start at <Link to="/" className="text-ink underline decoration-line underline-offset-4">logicpacks.io</Link>, read{' '}
+          There is no page here. Start at <a href="/" className="text-ink underline decoration-line underline-offset-4">logicpacks.io</a>, read{' '}
           <Link to="/learn" className="text-ink underline decoration-line underline-offset-4">how it works</Link>, or the agent index{' '}
           <a href="/llms.txt" className="text-ink underline decoration-line underline-offset-4">/llms.txt</a>.
         </p>
