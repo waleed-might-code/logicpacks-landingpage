@@ -24,8 +24,8 @@ export const STEPS = [
 
 export const MORE = [
   ['logicpacks deploy env set KEY=value', 'runtime env for the backend (your app secrets live on its box)'],
-  ['lp deploy domain add www.example.com', 'your own domain (coming soon: one CNAME at your DNS, no token)'],
-  ['lp deploy --cloudflare', 'the frontend on your own Cloudflare Pages instead (logicpacks deploy login cloudflare first)'],
+  ['lp deploy domain add www.example.com', 'your own domain, in your own Cloudflare account (lp cloudflare login: a link and a code, no token)'],
+  ['lp deploy --cloudflare', 'the frontend on your own Cloudflare Pages instead'],
   ['logicpacks deploy credits', 'balance and when it runs out; --apply N for a grant'],
   ['logicpacks deploy settings --size medium', 'bigger backend (uses credits faster)'],
   ['lp deploy status | logs | rollback', 'see, debug and undo (a frontend rollback is instant)'],

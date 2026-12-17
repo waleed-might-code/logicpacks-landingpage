@@ -75,12 +75,40 @@ Uploads are checked. Pages that copy another company's sign-in or payment form, 
 coins, or send form data to a chat bot are refused, and so are programs (`.exe`, `.apk`, `.msi`, ...). If a real page is
 refused by mistake, write to support from logicpacks.io/access.
 
-## Your own Cloudflare instead
+## Custom domains (your own Cloudflare account)
 
-`lp deploy --cloudflare` sends the frontend to Cloudflare Pages in your own account, as before (`logicpacks deploy login
-cloudflare` first; your token stays on your computer). `lp deploy --hosted` switches back.
+Your domain is attached in YOUR Cloudflare account. You sign in to Cloudflare once; there is no API token to make.
 
-## Custom domains
+```sh
+lp cloudflare login                       # prints a Cloudflare link and a code; open it, enter the code, approve
+lp deploy domain add www.example.com      # Cloudflare makes the DNS record and the certificate
+lp deploy domain check www.example.com    # live yet?
+lp deploy domain ls | rm www.example.com
+lp cloudflare status | logout             # use <account> when you have several
+```
 
-Coming soon: `lp deploy domain add www.example.com` will print one CNAME (and sometimes a TXT) to add at your DNS, with no
-token. Today a custom domain needs `--cloudflare`.
+`lp deploy domain add` starts the Cloudflare sign-in by itself when you are not signed in. In a LogicPacks machine you can
+also connect from the machine page: **Share** tab, **Connect Cloudflare**.
+
+How it works: lp puts a small Worker on your domain, in your account, that passes every request to your app at
+`<app>-<you>.techrealm.online`. The domain must be a zone in your Cloudflare account (the free plan is fine). If it is not
+there yet, lp says how to add it: add the site on dash.cloudflare.com, then switch the nameservers at your registrar.
+Workers on the free plan answer 100,000 requests a day; that limit is on your account.
+
+The sign-in is Cloudflare's own (the same as `wrangler login`) and stays on your computer or in your machine. LogicPacks
+never sees it.
+
+## Your own Cloudflare Pages instead
+
+`lp deploy --cloudflare` sends the frontend to Cloudflare Pages in your own account (signs you in to Cloudflare first if
+needed). `lp deploy --hosted` switches back. A domain on a Pages frontend: `lp deploy domain add www.example.com`; when the
+domain's DNS is not in that Cloudflare account, lp prints the CNAME to add at your DNS provider.
+
+## For agents and tools: JSON lines
+
+`lp cloudflare login|status|logout --json` and `lp deploy domain add|check|ls|rm --json` print one JSON object per line,
+with no terminal needed. Sign-in lines look like
+`{"event": "login", "state": "waiting", "url": "...", "code": "...", "expires_in": 300}`, then
+`{"event": "status", "state": "connected", "account": {"id": "...", "name": "..."}}`. Errors are
+`{"event": "error", "state": "failed", "error": "..."}`. `lp cloudflare login --start` returns once the link is out;
+`lp cloudflare login --wait` waits for the approval.
