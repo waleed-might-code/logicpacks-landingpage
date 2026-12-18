@@ -49,9 +49,15 @@
       el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); render(); } }));
   }
 
-  function googleUrl(next) { return API + '/v1/web/google/start?next=' + (next || 'access'); }
+  // New people finish sign-up in the launcher's onboarding (machines.techrealm.online), unless something waits on this page:
+  // an invite or credits code, `lp login` (next=device) or a request. Then the old form here makes the account.
+  const stay = () => { try { return !!(savedCode() || sessionStorage.getItem('lp-access-request') || sessionStorage.getItem('lp-access-next') === 'device'); } catch { return false; } };
+  function googleUrl(next) { return API + '/v1/web/google/start?next=' + (stay() ? 'stay' : next || 'access'); }
+  const onboard = (url, ticket, handle) => { location.href = url.split('#')[0] + '#g=' + encodeURIComponent(ticket) + '&h=' + encodeURIComponent(handle || ''); };
 
-  const creditText = (g) => Object.entries(g).map(([t, n]) => t === 'creative' ? '$' + num(n) + ' creative grant' : num(n) + (t === 'gpu' ? ' heavy compute' : ' compute') + ' credits').join(' and ');
+  // creative grants are shown as credits (1 credit = 1 cent of the charged price, as in Creative Studio), never in dollars
+  const cc = (n) => Math.round((n || 0) * 100);
+  const creditText = (g) => Object.entries(g).map(([t, n]) => t === 'creative' ? num(cc(n)) + ' creative credits' : num(n) + (t === 'gpu' ? ' heavy compute' : ' compute') + ' credits').join(' and ');
 
   function codeField({ light, onDone } = {}) {
     const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Credits or invite code', placeholder: 'Credits or invite code', value: savedCode() });
@@ -105,7 +111,7 @@
         try {
           const r = await call('/v1/web/access/email-verify', { id, code: inp.value });
           S.msg = null;
-          if (r.token) { save({ token: r.token, handle: r.handle }); load(); } else viewJoin(r.ticket, r.handle);
+          if (r.token) { save({ token: r.token, handle: r.handle }); load(); } else if (r.onboard && !stay()) onboard(r.onboard, r.ticket, r.handle); else viewJoin(r.ticket, r.handle);
         } catch (x) { err.textContent = x.message; btn.disabled = false; inp.select(); }
       } }, inp, btn), el('p', { class: 'a-note' }, 'Sent to ' + mail + '. Check spam too. ', el('button', { class: 'quiet', type: 'button', text: 'Use another email', onclick: askMail })), ts, err);
       inp.focus();
@@ -132,16 +138,15 @@
     $app.textContent = '';
     const err = el('p', { class: 'err', role: 'alert' });
     const handle = ticket ? el('input', { name: 'handle', required: true, value: suggested || '', pattern: '[a-z][a-z0-9_]{2,29}', autocomplete: 'username', spellcheck: 'false' }) : null;
-    const building = el('textarea', { name: 'building', required: true, maxlength: 500, placeholder: 'A booking page for my salon, an agent that answers WhatsApp…' });
+    const building = el('textarea', { name: 'building', maxlength: 500, placeholder: 'Optional: a booking page for my salon, an agent that answers WhatsApp…' });
     const links = el('input', { name: 'links', placeholder: 'https://x.com/you, https://github.com/you' });
-    const reason = el('input', { name: 'reason', maxlength: 500, placeholder: 'One line is enough' });
     const code = el('input', { name: 'code', value: savedCode(), placeholder: 'Optional', autocapitalize: 'characters', spellcheck: 'false' });
     const pub = el('input', { type: 'checkbox', checked: true });
-    const btn = el('button', { class: 'go big', type: 'submit' }, icon('mark'), 'Join the access list');
+    const btn = el('button', { class: 'go big', type: 'submit' }, icon('mark'), ticket ? 'Create my account' : 'Finish setup');
     const f = el('form', { class: 'form', onsubmit: async (e) => {
       e.preventDefault(); err.textContent = ''; btn.disabled = true;
       try {
-        const body = { building: building.value, reason: reason.value, public: pub.checked,
+        const body = { building: building.value, public: pub.checked,
           links: links.value.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean).map((s) => /^https?:\/\//.test(s) ? s : 'https://' + s), code: code.value.trim() || undefined };
         if (ticket) { body.google = ticket; body.handle = handle.value.trim().replace(/^@/, '').toLowerCase(); } else body.token = S.me.token;
         const r = await call('/v1/web/access/join', body);
@@ -151,13 +156,12 @@
       } catch (x) { err.textContent = x.message; btn.disabled = false; }
     } },
     handle ? el('label', {}, 'Your handle', el('span', { text: 'Your address: logicpacks.io/@handle' }), el('div', { class: 'pre' }, el('b', { text: '@' }), handle)) : null,
-    el('label', {}, 'What are you building?', building),
+    el('label', {}, 'What will you build?', el('span', { text: 'Optional' }), building),
     el('label', {}, 'Links', el('span', { text: 'Optional: socials, GitHub, your site' }), links),
-    el('label', {}, 'Quick reason', el('span', { text: 'Why now? One line helps us say yes fast.' }), reason),
     el('label', {}, 'Credits or invite code', code),
     el('label', { class: 'chk' }, pub, 'Show what I am building on my share card'),
     err, el('div', {}, btn));
-    $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'access list' }), el('h1', { class: 'a-big', text: 'Almost in.' })),
+    $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: ticket ? 'new account' : 'one step left' }), el('h1', { class: 'a-big', text: ticket ? 'Almost in.' : 'Finish setup.' })),
       el('section', { class: 'sheet' }, f));
   }
 
@@ -168,8 +172,8 @@
     const asked = key === 'ai' && c.have;
     return el('div', { class: 'acard' },
       el('h2', { text: name }),
-      el('p', { class: 'v' }, (c.unit === 'usd' ? '$' : '') + num(v || 0), el('small', { text: c.unit === 'usd' ? '' : c.unit || '' })),
-      c.balance != null ? el('p', { text: (c.unit === 'usd' ? '$' : '') + num(c.granted) + ' granted in total' }) : null,
+      el('p', { class: 'v' }, num(c.unit === 'usd' ? cc(v) : v || 0), el('small', { text: c.unit === 'usd' ? 'credits' : c.unit || '' })),
+      c.balance != null ? el('p', { text: num(c.unit === 'usd' ? cc(c.granted) : c.granted) + ' granted in total' }) : null,
       extra || null,
       el('div', { class: 'act' },
         pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : asked ? null : el('button', { class: 'btn', type: 'button', text: v ? 'Ask for more' : 'Request', onclick: () => ask(key, name, c.offer) })),
@@ -179,11 +183,11 @@
   function ask(type, name, offer) {
     const d = el('dialog');
     const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
-    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'creative' ? 'USD, e.g. 5' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
+    const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'creative' ? 'Credits, e.g. 500' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
     const err = el('p', { class: 'err' });
     d.append(el('form', { class: 'form', method: 'dialog', onsubmit: async (e) => {
       e.preventDefault();
-      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? Number(amt.value) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
+      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? (type === 'creative' ? Number(amt.value) / 100 : Number(amt.value)) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
       catch (x) { err.textContent = x.message; }
     } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : type === 'ai' ? 'Ask for AI tokens (DeepSeek)' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }),
     type === 'ai' ? el('p', { text: 'An approved request gives ' + (offer || 'AI tokens (DeepSeek)') + ' for your managed key, OpenCode and your apps.' }) : type === 'unblock' ? null : el('label', {}, 'How much', amt),
@@ -197,12 +201,13 @@
     $app.textContent = '';
     const share = location.origin + '/a/' + p.support_id;
     const text = `I'm on the LogicPacks access list. ${p.support_id}`;
+    const rv = p.tier === 'guest' ? p.review : null;   // a flag holds this sign-up for a person
     const hero = el('section', { class: 'a-hero' + (p.tier === 'guest' ? '' : ' slim') },
-      el('p', { class: 'a-k', text: p.tier === 'access' ? 'full access · supportID' : p.tier === 'signed' ? 'on the access list · supportID' : 'waiting · supportID' }),
+      el('p', { class: 'a-k', text: p.tier === 'access' ? 'full access · supportID' : p.tier === 'signed' ? 'signed in · supportID' : rv ? 'in review · supportID' : 'one step left · supportID' }),
       el('h1', { class: 'a-big sid', text: p.support_id }),
-      el('p', { class: 'a-lede', text: p.tier === 'guest' ? 'We are reading your note. This usually takes a few seconds.' : 'Share it: founders and the team can find you by this ID.' }),
+      el('p', { class: 'a-lede', text: rv ? rv.text : p.tier === 'guest' ? 'Finish setup and your workspace is ready.' : 'Share it: founders and the team can find you by this ID.' }),
       el('div', { class: 'share' },
-        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'go', type: 'button', text: 'Open my workspace', onclick: openMachine }) : null,
+        (p.tier !== 'guest' || rv) && p.state === 'active' ? el('button', { class: 'go', type: 'button', text: 'Open my workspace', onclick: openMachine }) : null,
         el('button', { type: 'button', text: 'Copy link', onclick: (e) => { navigator.clipboard.writeText(share); e.target.textContent = 'Copied'; } }),
         el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
         el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
@@ -220,16 +225,17 @@
     // tier + machine
     const m = p.machine || {};
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
-      el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly workspace' : 'Waiting' }),
+      el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly workspace' : rv ? 'In review' : 'Finish setup' }),
       p.tier === 'signed' && m.until ? el('p', { text: 'Your workspace is kept until ' + new Date(m.until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '. Renew it in the last 3 days.' }) : null,
       p.tier === 'access' ? el('p', { text: 'More workspace time every day, compute credits and a creative grant.' }) : null,
-      tierReq ? el('p', {}, el('span', { class: 'tag wait', text: tierReq.flags && tierReq.flags.length ? 'A person will look at it' : 'Approving…' })) : null,
+      rv ? el('p', { text: rv.text }) : tierReq ? el('p', {}, el('span', { class: 'tag wait', text: 'Approving…' })) : null,
+      p.tier === 'guest' && !rv && !tierReq ? el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Finish setup', onclick: () => viewJoin(null) })) : null,
       el('div', { class: 'act' },
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
     cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after your free daily minutes. 1 credit = 1 hour of a small workspace.' })));
-    cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'AI images and video.' })));
+    cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'Credits for AI images and video.' })));
     const at = c.ai || {};
     cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('p', { text: at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' })));
     const gpu = c.gpu || {};
@@ -254,7 +260,7 @@
         act, box,
         em.account ? el('div', { class: 'act' }, (em.pending || []).length ? el('span', { class: 'tag wait', text: 'Request waiting' }) : el('button', { class: 'btn', type: 'button', text: 'Ask for a higher limit', onclick: () => ask('email', 'email limit') })) : null));
     }
-    cards.append(credit('Heavy compute', 'gpu', gpu, el('p', { text: 'Rented GPUs for 3D, rendering and video models.' + (gpu.price ? ' ' + gpu.price : '') })));
+    cards.append(credit('Heavy compute', 'gpu', gpu, el('p', { text: 'Rented GPUs for 3D, rendering and video models.' + (gpu.price && !gpu.price.includes('$') ? ' ' + gpu.price : '') })));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Free domain' }),
       el('p', { class: 'v', text: '.cyou or .shop' }),
       el('p', { text: (c.domain || {}).state === 'coming' ? 'Coming soon. Free for one year; after that you renew it yourself.' : (c.domain || {}).state === 'needs access' ? 'Comes with full access.' : 'Claim it below.' }),
@@ -286,7 +292,7 @@
     if (p.admin) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Team' }), el('div', { class: 'act' }, el('a', { class: 'btn solid', href: '/access/admin', text: 'Open the queue' }))));
     const gs = p.grants || [];
     if (gs.length) cards.prepend(el('div', { class: 'acard grants' }, el('h2', { text: 'Your grants' }),
-      el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: [g.amount == null ? '' : g.unit === 'usd' ? '$' + num(g.amount) : g.unit === 'tokens' ? num(g.amount) + ' tokens' : g.unit === 'recipients/day' ? num(g.amount) + ' recipients a day' : num(g.amount) + ' credits', g.name !== g.for ? g.for : '', g.ready ? '' : 'being set up'].filter(Boolean).join(' · ') }), el('time', { text: day(g.ts) }))))));
+      el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: [g.amount == null ? '' : g.unit === 'usd' ? num(cc(g.amount)) + ' credits' : g.unit === 'tokens' ? num(g.amount) + ' tokens' : g.unit === 'recipients/day' ? num(g.amount) + ' recipients a day' : num(g.amount) + ' credits', g.name !== g.for ? g.for : '', g.ready ? '' : 'being set up'].filter(Boolean).join(' · ') }), el('time', { text: day(g.ts) }))))));
     const ctx = { el, call, token: S.me.token, num, day };
     const panes = { grants: ['Grants', cards], keys: ['API keys', el('div', { class: 'k-list' })], ai: ['Ask your AI', el('div', { class: 'k-list' })] };
     if (p.tier !== 'guest' && p.state === 'active' && window.LPKeys) {
@@ -306,7 +312,7 @@
       sheet.append(tabs, cards, panes.keys[1], panes.ai[1]); show(S.tab);
     } else sheet.append(cards);
     $app.append(hero, sheet);
-    if (tierReq) setTimeout(load, Math.max(2000, ((tierReq.wait_s || 0) + 1) * 1000));
+    if (tierReq) setTimeout(load, rv ? 60000 : Math.max(2000, ((tierReq.wait_s || 0) + 1) * 1000));
   }
 
   async function openMachine() {
@@ -317,7 +323,7 @@
 
   function afterNext() {
     const n = sessionStorage.getItem('lp-access-next');
-    if (n === 'machines' && S.prof && S.prof.tier !== 'guest') { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
+    if (n === 'machines' && S.prof && (S.prof.tier !== 'guest' || S.prof.review)) { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
     if (n === 'device' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-device-code') || ''; location.href = '/access/device/' + (c ? '?code=' + encodeURIComponent(c) : ''); return true; }
     return false;
   }
@@ -328,7 +334,7 @@
     if (h.get('g')) return viewJoin(h.get('g'), h.get('h'));
     if (!S.me) return viewOut();
     if (!S.prof) { $app.innerHTML = ''; return; }
-    if (!S.prof.building) return viewJoin(null);
+    if (!(S.prof.onboarded != null ? S.prof.onboarded : S.prof.building)) return viewJoin(null);   // signed in, setup not finished
     return viewProfile();
   }
 
