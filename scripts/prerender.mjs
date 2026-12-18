@@ -176,7 +176,10 @@ try {
   }
 
   const about = `${agent.aboutMarkdown()}${mdFooter(`${SITE_URL}/about.md`)}`;
-  const research = `${agent.researchMarkdown()}${mdFooter(`${SITE_URL}/research`)}`;
+  // /research.md: the report for the static /research/ page (research/lpws-report.md), then the earlier generated tables.
+  const earlier = agent.researchMarkdown().replace(/^# Research\n/, '## Earlier results (desktop app era)\n').replace(/^## /gm, '## ').replace(/\nHuman page: \[\/research\]\(\/research\)\.$/, '');
+  const research = `${readFileSync('research/lpws-report.md', 'utf8').trim()}\n\n${earlier.replace(/^## (?!Earlier)/gm, '### ')}${mdFooter(`${SITE_URL}/research/`)}`;
+  writeFileSync('dist/research.md', research);
   const safety = `${agent.safetyMarkdown()}${mdFooter(`${SITE_URL}/safety.md`)}`;
   writeFileSync('dist/safety.md', safety);
   const why = `${agent.whyMarkdown()}${mdFooter(`${SITE_URL}/why.md`)}`;
@@ -203,7 +206,8 @@ try {
     compare,
     safety,
     ...docTwins.map(([d, md]) => `# Agent doc /${d.slug}.md\n\n${md}`),
-    ...twins.map(([p, md]) => (p.md === '/research.md' ? research : md)),
+    research,
+    ...twins.map(([, md]) => md),
   ]
     .filter(Boolean)
     .join('\n\n========\n\n');

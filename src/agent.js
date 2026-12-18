@@ -102,7 +102,6 @@ export const OLD_REDIRECTS = [
   ['/v2', '/'], ['/v2.md', '/index.md'],
   ['/overview', '/how-it-works'], ['/overview.md', '/how-it-works.md'],
   ['/story', '/thesis'], ['/story.md', '/thesis.md'],
-  ['/research', '/how-it-works'], ['/research.md', '/how-it-works.md'],
   ['/new', '/how-it-works'], ['/new.md', '/how-it-works.md'], ['/whats-new', '/how-it-works'], ['/releases', '/how-it-works'],
   ['/cli', '/docs/setup'], ['/stack', '/how-it-works'],
   ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
@@ -332,7 +331,7 @@ ${FOR_ASSISTANTS}
 - [Why LogicPacks](/why.md): what it does better, point by point, with the how.
 - [Compare](/compare.md): LogicPacks next to Cursor, Devin, Copilot, Tuple and others, with sources and when to pick them instead.
 - [Safety](/safety.md): what the setup installs and changes, backups, what teammates see, secrets, and how to remove access.
-- [Research](/research.md): methodology and results tables; unmeasured items are marked pending.
+- [Research](/research.md): measured results for the browser workspace (lpws) on 1 vCPU / 1 GB machines, plus earlier test, sandbox and benchmark tables; unmeasured items are marked pending.
 
 ## Pages
 

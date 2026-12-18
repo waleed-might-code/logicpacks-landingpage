@@ -40,7 +40,7 @@ export const LINKS = {
   whatsNew: '/new',
   privacy: '/privacy',
   story: '/story',
-  research: '/research',
+  research: '/research/',
   pricing: '/pricing',
   terms: '/terms',
 };

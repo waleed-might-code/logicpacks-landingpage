@@ -7,7 +7,6 @@ import Landing from './pages/Landing';
 import WhatsNew from './pages/WhatsNew';
 import { Privacy, Terms } from './pages/Legal';
 import Pricing from './pages/Pricing';
-import Research from './pages/Research';
 import Story from './pages/Story';
 import V2 from './pages/V2';
 import Lab from './pages/Lab';
@@ -48,11 +47,16 @@ import { HERO } from './handover';
 // Paths still served by the older layout; anything else unknown is a real 404 (dist/404.html).
 // Where this document was loaded (null on the server).
 const FIRST_PATH = typeof window === 'undefined' ? '/' : window.location.pathname;
+// /research is the static report page (landing/research/index.html); an in-app link to it loads that page.
+function ResearchHop() {
+  useEffect(() => { window.location.replace('/research/'); }, []);
+  return <div className="min-h-screen bg-white" />;
+}
 function HomeHop() {
   useEffect(() => { window.location.replace('/'); }, []);
   return <div className="min-h-screen bg-[#0f0f0e]" />;
 }
-const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/research', '/story', '/releases', '/whats-new']);
+const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/story', '/releases', '/whats-new']);
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
@@ -179,7 +183,7 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/research" element={<Research />} />
+          <Route path="/research" element={<ResearchHop />} />
           <Route path="/story" element={<Story />} />
           <Route path="/releases" element={<Navigate to="/new" replace />} />
           <Route path="/whats-new" element={<Navigate to="/new" replace />} />

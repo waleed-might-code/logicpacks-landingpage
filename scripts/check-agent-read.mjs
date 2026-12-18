@@ -160,7 +160,7 @@ const CHECKS = [
 let failed = 0;
 // Old URLs 301 to current pages (Cloudflare _redirects; not served by vite preview).
 if (!base.includes('localhost')) {
-  for (const [from, to] of [['/hosting', '/how-we-host'], ['/infrastructure', '/how-we-host'], ['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/research', '/how-it-works'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md'], ['/leaderboard', '/build#share'], ['/leaderboard.md', '/build.md']]) {
+  for (const [from, to] of [['/hosting', '/how-we-host'], ['/infrastructure', '/how-we-host'], ['/v2', '/'], ['/overview', '/how-it-works'], ['/story', '/thesis'], ['/new', '/how-it-works'], ['/courses', '/learn'], ['/pack/auth-pack', '/spaces'], ['/product/rpi5-kit', '/'], ['/founders', '/thesis'], ['/cli', '/docs/setup'], ['/story.md', '/thesis.md'], ['/leaderboard', '/build#share'], ['/leaderboard.md', '/build.md']]) {
     const res = await fetch(base + from, { redirect: 'manual' });
     const loc = (res.headers.get('location') || '').replace(base, '');
     const ok = res.status === 301 && loc === to;
