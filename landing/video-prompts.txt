@@ -1,0 +1,69 @@
+LogicPacks landing videos: prompts
+==================================
+
+How the videos are used (applies to every prompt):
+- They play muted as full-screen background loops behind centred white text, on a near-black page (#04060c) with a green accent (#22c55e).
+- Keep the centre of the frame calm and darker, because the headline sits there. Put the action toward the edges and in the background.
+- Seamless loop, 6-10 seconds. Slow, confident camera. No cuts every second.
+- No words, letters, UI text, logos or brand names in the video (the page adds the text).
+- No real people's faces up close, no real company products.
+- Make it work cropped to 16:9 (desktop) and to 9:16 (phone, centre crop).
+- Mood: premium, calm, a little cinematic. Dark, not neon-heavy. Green is an accent, not a wash.
+- You decide the actual idea, scene and style. These are the briefs, not the shots.
+
+
+1. HERO (the immersive one, first screen)
+-----------------------------------------
+Headline on top of it: "Ready-to-use workspaces for the agentic era."
+(The first words rotate: Collaborative workspaces, Instant workspaces, Instant projects, Shareable apps, Ready-to-use packs.)
+
+What it should make people feel: you open something and a complete, powerful workspace is simply there, ready, with AI agents already working in it. Instant, deep, immersive: the feeling of stepping inside a living machine or space built for work with AI.
+This is the most important video. It should be immersive and asset-driven, something you could watch looping for a while, like a research or product hero, not a stock clip.
+Come up with the concept yourself.
+
+
+2. AGENTIC CODING
+-----------------
+Text on top: "Agentic coding": "Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready. Open a folder and give it a task."
+
+What it should make people feel: you give a task and AI agents do the work, building, writing and running things on their own while you watch.
+Come up with the concept yourself.
+
+
+3. COLLABORATIVE
+----------------
+Text on top: "Collaborative": "Invite anyone with a link and work in the same project, live. Crazy fast: a chat turn lands in under 2 seconds."
+
+What it should make people feel: several people (and their agents) working in the same space at the same time, from different places, all in sync, fast.
+Come up with the concept yourself.
+
+
+4. FRONTIER GPUs
+----------------
+Text on top: "Frontier GPUs": "H200, H100, A100 and the RTX line. Attach one when the work needs it, by the hour."
+
+What it should make people feel: serious raw compute power that you can plug in the moment you need it, and let go when you are done.
+Come up with the concept yourself. (No real brand logos on hardware.)
+
+
+5. CREATIVE STUDIO
+------------------
+Text on top: "Creative Studio": "Images and video in the same workspace: Nano Banana, Seedance, Seedream, GPT Image and more."
+
+What it should make people feel: ideas turning into images and moving pictures right where you work, quickly, many styles.
+Come up with the concept yourself.
+
+
+6. ACCESS YOU CONTROL
+---------------------
+Text on top: "Access you control": "Add people by email, handle or link. Pick the projects they see, share AI credits, take access back any time."
+
+What it should make people feel: you decide who gets in, what they see and for how long, and you can close the door any time. Safe, clear, in control (not scary security imagery).
+Come up with the concept yourself.
+
+
+Delivery
+--------
+- For each: one 16:9 loop (1920x1080 or more) and, if possible, one 9:16 version.
+- Also one still frame from each as a poster image.
+- File names: hero, coding, together, gpus, creative, access.
