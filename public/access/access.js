@@ -237,7 +237,10 @@
     cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after your free daily minutes. 1 credit = 1 hour of a small workspace.' })));
     cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'Credits for AI images and video.' })));
     const at = c.ai || {};
-    cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('p', { text: at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' })));
+    const st = at.starter && at.starter.state !== 'expired' && at.starter.state !== 'revoked' ? at.starter : null;   // the sign-up AI starter
+    cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('div', {},
+      at.left != null ? el('p', { text: num(at.left) + ' tokens left' + (st && st.day_tokens ? ' · up to ' + num(st.day_tokens) + ' a day' : '') }) : null,
+      el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' }))));
     const gpu = c.gpu || {};
     const em = c.email || {};
     if (em.state && em.state !== 'off') {
