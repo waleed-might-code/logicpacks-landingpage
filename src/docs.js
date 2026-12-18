@@ -4,7 +4,7 @@
 // spec, and each carries the "coming in this release" banner while its part is not live.
 import { marked } from 'marked';
 import { CONNECT_AGENT, DOCS, INSTALL_REPO_LINE, LIVE, LP_SH, UVX, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
-import { leadMarkdown, trustMarkdown } from './spacesMd';
+import { trustMarkdown } from './spacesMd';
 import { teamSpacesMarkdown } from './teamSpaces';
 
 // The pack format doc is served at /pack-format.md: /packs.md is the public packs directory (2026-12-05).
@@ -30,11 +30,53 @@ function humanSetup(md) {
 
 {{STATUS}}
 
-## Nothing to install: a machine in your browser
+LogicPacks gives an AI agent models, images and video, GPUs and Linux workspaces behind one key, plus packs of skills and tools.
+Prices are in credits.
 
-Open https://machines.techrealm.online and press Start. As a guest you get 15 minutes a day of Terminal, Cyber, Python,
-Jupyter or Excalidraw. Sign in at https://logicpacks.io/access (Google or an email code) for more time, OpenCode, your own
-apps, grants and API keys. Details: [machines.md](machines.md), [api.md](api.md).
+## With a LogicPacks API key (\`lpk_...\`)
+
+Make a key on https://logicpacks.io/access (API keys), or in Billing on https://machines.techrealm.online with "Copy prompt
+for your AI". A key is shown once; revoke it on https://logicpacks.io/access at any time. Keep it in an environment
+variable such as \`LOGICPACKS_API_KEY\`, never in code or in a browser page.
+
+AI models, images and video (OpenAI-compatible):
+
+- Base URL \`https://api.logicpacks.io/ai/v1\`, header \`Authorization: Bearer $LOGICPACKS_API_KEY\`
+- Models and their prices: \`GET /models\`
+- Chat: \`POST /chat/completions\` (any OpenAI client: set its base URL and key)
+- An image: \`POST /images/generations\` with \`{"model", "prompt", "resolution": "1K"}\`
+- A video: \`POST /videos\` with \`{"model", "prompt", "seconds": 4, "resolution": "480p", "ratio": "16:9"}\`, then
+  \`GET /videos/<id>\` until it is done (up to about 10 minutes) and download \`/videos/<id>/content\`
+- Answers: 401 bad key, 402 out of credits, 429 slow down
+
+Workspaces and GPUs, base \`https://deploy.logicpacks.io/v1\`, the same header:
+
+- Workspaces: \`GET /machines\`, \`POST /machines/<name>/start\`, \`POST /machines/<name>/stop\`
+- GPUs: \`GET /gpu/launch\`, \`POST /gpu/launch\`, \`POST /gpu/launch/<id>/stop\` (\`lp gpu --help\` shows the options)
+
+One call to check a key:
+
+\`\`\`sh
+curl -s https://api.logicpacks.io/ai/v1/models -H "Authorization: Bearer $LOGICPACKS_API_KEY"
+\`\`\`
+
+A key only reaches what its account has: no grant for a service means a plain refusal that says what to ask for.
+
+## With the lp command
+
+Install it (below), then \`lp login\`: it opens the browser, you press Allow, and lp gets its own key. After that
+\`lp deploy\` puts an app online (https://logicpacks.io/docs/deploys) and \`lp gpu --help\` rents a GPU. Inside a
+LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows what the workspace key can use.
+
+## Plans and limits
+
+- Guest, no account: a workspace in the browser at https://machines.techrealm.online, 15 minutes a day (counted over the
+  last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
+  Guests get no key.
+- Signed in (Google or an email code on https://logicpacks.io/access): more time each day, OpenCode, Multiplayer Coding,
+  Creative Studio and your own apps.
+- Free plan: invite only. An invite code unlocks credits for coding, images and video, GPUs and workspaces; without one you
+  join the waitlist. Grants for more: Grants on https://logicpacks.io/access.
 
 ## On your own computer
 
@@ -105,7 +147,7 @@ export function docMarkdown(slug) {
   // Synced core docs carry no marker: put the banner right after the title.
   if (!md.includes('{{STATUS}}')) md = md.replace(/^(# [^\n]*\n)/, '$1\n{{STATUS}}\n');
   // setup.md opens with the definition, usage and no-onboarding lead (agents often read only the top).
-  const lead = slug === 'setup' ? `${leadMarkdown()}\n` : '';
+  const lead = '';   // setup.md: the short guide only (2026-12-18); the long lead stays on index.md and AGENTS.md
   // Internal names (the app's old Cherry name) stay out of public docs.
   md = md.split('\n').filter((l) => !/cherry/i.test(l)).join('\n');
   if (slug === 'setup') md = humanSetup(md);

@@ -53,7 +53,7 @@ const CHECKS = [
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Documentation', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', '…***', ...OPERATOR]],
   ['/AGENTS.md', 'text/markdown', ['shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', '/setup.md']],
-  ['/setup.md', 'text/markdown', ['shareable domain knowledge layer for AI agents', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
+  ['/setup.md', 'text/markdown', ['https://api.logicpacks.io/ai/v1', 'lp login', 'Free plan: invite only', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
   ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask tech-realm/tap/logicpacks', 'logicpacks pack allow', 'typing RUN', 'What protects you', 'Command reference'], ['majboor/tap', 'cherry', 'lp.ps1', 'You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
   ['/llms.txt', 'text/plain', ['Setup (once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
