@@ -203,8 +203,7 @@
     const full = num(it.ai_tokens) + ' AI tokens for coding · ' + num(it.creative_credits) + ' creative credits (images & video) · free daily compute · ' + num(it.compute_credits) + ' compute credits';
     const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
     const pro = el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
-    if (pl.state === 'active') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: full }),
-      el('p', { class: 'a-k', text: 'Need more? Request a grant.' }), el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, grant, pro));
+    if (pl.state === 'active' || pl.pool) return poolCard(pl, grant, pro);
     if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
     const wl = pl.waitlist;
     return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free' }),
@@ -216,6 +215,68 @@
       el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
         wl ? null : el('button', { class: 'btn solid', type: 'button', text: 'Join the waitlist', onclick: async (e) => { e.target.disabled = true; try { const r = await planCall({ action: 'waitlist' }); S.prof.plan = r; S.msg = (r.waitlist || {}).text || null; render(); } catch (x) { S.msg = x.message; render(); } } }),
         grant, pro));
+  }
+  // The plan's pool: four buckets at our cost, moved with Rebalance (the server works in "units"; never shown as money)
+  const POOL_KEYS = ['coding', 'creative', 'gpu', 'compute'];
+  function poolAbout(k, n, ab) {
+    ab = ab || {};
+    if (k === 'coding') { const d = n / (ab.tokens_per_day || 150000); return n <= 0 ? 'nothing here now' : d < 1 ? 'about part of a day of coding' : '≈ ' + num(Math.round(d)) + (Math.round(d) === 1 ? ' day' : ' days') + ' of coding'; }
+    if (k === 'creative') { const i = Math.floor(n / (ab.credits_per_image || 5)), v = Math.floor(n / (ab.credits_per_video || 34)); return n <= 0 ? 'nothing here now' : '≈ ' + num(i) + ' images or ' + num(v) + ' short videos'; }
+    if (k === 'gpu') { const h = n / (ab.gpu_credits_per_hour || 50); return n <= 0 ? 'nothing here now' : h < 1 ? '≈ ' + Math.max(1, Math.round(h * 60)) + ' min on an ' + (ab.gpu_name || 'RTX 4090') : '≈ ' + (h < 10 ? h.toFixed(1).replace(/\.0$/, '') : num(Math.round(h))) + ' h on an ' + (ab.gpu_name || 'RTX 4090'); }
+    return n <= 0 ? 'nothing here now' : '≈ ' + num(Math.floor(n)) + (Math.floor(n) === 1 ? ' hour' : ' hours') + ' of a workspace';
+  }
+  const poolNative = (b, units) => b.key === 'coding' ? Math.round(units * b.per_unit / 1000) * 1000 : Math.floor(units * b.per_unit + 1e-6);
+  const poolUnit = (b) => b.key === 'coding' ? 'tokens' : b.key === 'creative' ? 'credits' : b.key === 'gpu' ? 'GPU credits' : 'credits (hours)';
+  function poolCard(pl, grant, pro) {
+    const box = el('div', { class: 'acard pool' }, el('h2', { text: pl.state === 'active' ? 'Your plan' : 'Your credits' }),
+      el('p', { class: 'v', text: pl.state === 'active' ? 'Free plan' : 'Credits from LogicPacks' }),
+      el('div', { class: 'pbars' }, POOL_KEYS.map((k) => el('div', { class: 'pbar skel' }, el('b', { text: { coding: 'Coding', creative: 'Images & video', gpu: 'GPU', compute: 'Workspaces' }[k] }), el('i', {}, el('span', {})), el('em', { text: '…' })))));
+    const foot = el('div', { class: 'pfoot' }, el('span', { text: 'Free daily compute is always on top. Need more? ' }), grant, pro);
+    box.append(foot);
+    planCall({ action: 'pool' }).then((v) => {
+      S.pool = v;
+      const bars = el('div', { class: 'pbars' }, v.buckets.map((b) => el('div', { class: 'pbar' }, el('b', { text: b.name }),
+        el('i', {}, el('span', { style: 'width:' + (v.total_units ? Math.round(100 * b.units / v.total_units) : 0) + '%' })),
+        el('strong', { text: num(b.left) }), el('small', { text: ' ' + poolUnit(b) + ' left' }), el('em', { text: poolAbout(b.key, b.left, v.about) }))));
+      box.querySelector('.pbars').replaceWith(bars);
+      if (v.total_units > 0) bars.after(el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Rebalance', onclick: () => rebalanceDlg(v) }),
+        el('span', { class: 'k-dim', text: 'Move what you have not used between coding, images & video, GPU and workspaces.' })));
+    }).catch((x) => { const q = box.querySelector('.pbars'); if (q) q.replaceWith(el('p', { class: 'err', text: x.message })); });
+    return box;
+  }
+  function rebalanceDlg(v) {
+    const T = v.total_units, B = v.buckets, val = {};
+    B.forEach((b) => { val[b.key] = b.units; });
+    const d = el('dialog', { class: 'rebal' }), err = el('p', { class: 'err' });
+    const rows = {};
+    const paint = () => B.forEach((b) => { const r = rows[b.key]; r.inp.value = String(val[b.key]);
+      const n = poolNative(b, val[b.key]); r.now.textContent = num(b.left) + ' → ' + num(n); r.ab.textContent = poolAbout(b.key, n, v.about);
+      r.inp.style.setProperty('--p', (T ? 100 * val[b.key] / T : 0) + '%'); });
+    const setOne = (k, x) => {   // the others share what is left, keeping their proportions
+      x = Math.max(0, Math.min(T, Math.round(x)));
+      const others = POOL_KEYS.filter((o) => o !== k), sum = others.reduce((a, o) => a + val[o], 0), rest = T - x;
+      let given = 0;
+      others.forEach((o, i) => { const y = i === others.length - 1 ? rest - given : Math.round(sum ? rest * val[o] / sum : rest / others.length); val[o] = Math.max(0, y); given += val[o]; });
+      val[k] = T - others.reduce((a, o) => a + val[o], 0);
+      paint();
+    };
+    const preset = (sp) => { let g = 0; POOL_KEYS.forEach((k, i) => { val[k] = i === 3 ? T - g : Math.round(T * (sp[k] || 0)); g += val[k]; }); paint(); };
+    const list = el('div', { class: 'rrows' }, B.map((b) => {
+      const inp = el('input', { type: 'range', min: '0', max: String(T), step: '1', 'aria-label': b.name, oninput: (e) => setOne(b.key, Number(e.target.value)) });
+      if (!b.reachable) inp.disabled = true;
+      rows[b.key] = { inp, now: el('span', { class: 'rnum' }), ab: el('small', {}) };
+      return el('div', { class: 'rrow' }, el('div', { class: 'rtop' }, el('b', { text: b.name }), rows[b.key].now), inp, rows[b.key].ab);
+    }));
+    const ps = el('div', { class: 'rpre' }, [['Even split', { coding: .25, creative: .25, gpu: .25, compute: .25 }], ['All to coding', { coding: 1 }], ['All to images', { creative: 1 }],
+      ['All to GPU', { gpu: 1 }], ['All to workspaces', { compute: 1 }]].map(([t, sp]) => el('button', { class: 'btn', type: 'button', text: t, onclick: () => preset(sp) })));
+    const go = el('button', { class: 'btn solid', type: 'submit', text: 'Confirm' });
+    d.append(el('form', { class: 'form', onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = ''; go.disabled = true;
+      try { await planCall({ action: 'rebalance', split: val }); d.close(); d.remove(); S.msg = 'Done: your plan is rebalanced.'; load(); }
+      catch (x) { err.textContent = x.message; go.disabled = false; }
+    } }, el('h2', { text: 'Rebalance', style: 'margin:0' }), el('p', { text: 'Only what you have not used moves. Daily limits stay as they are.' }), ps, list, err,
+    el('div', { class: 'act', style: 'display:flex;gap:10px' }, go, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
+    document.body.append(d); paint(); d.showModal();
   }
   function convertDlg(cv) {
     const d = el('dialog'), err = el('p', { class: 'err' });
@@ -279,7 +340,7 @@
       cr.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: cr.notice }) : null,
       cr.media_left != null ? el('p', { text: num(cr.media_left) + ' creative credits left' + (cr.starter && cr.starter.day_credits ? ' · up to ' + num(cr.starter.day_credits) + ' a day' : '') }) : null,
       el('p', { text: 'Credits for AI images and video.' }),
-      cr.convert && cr.convert.left > 0 ? el('button', { class: 'btn', type: 'button', text: 'Use my creative credits for coding instead', onclick: () => convertDlg(cr.convert) }) : null)));
+      null)));
     const at = c.ai || {};
     const st = at.starter && at.starter.state !== 'expired' && at.starter.state !== 'revoked' ? at.starter : null;   // the sign-up AI starter
     cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('div', {},

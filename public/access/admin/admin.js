@@ -156,8 +156,30 @@
   const nf = (n) => n == null ? '—' : Number(n).toLocaleString('en-US');
   const usd$ = (n, d) => n == null ? '—' : '$' + Number(n).toFixed(d == null ? 2 : d);
   let aiq = '', aitier = '';
+  // "Give @handle $N": dollars of OUR cost into the person's pool (split like the Free plan; they rebalance). They never see dollars.
+  function giveBox(rates) {
+    const who = el('input', { placeholder: '@handle', autocomplete: 'off', 'aria-label': 'who', style: 'width:180px' });
+    const list = el('datalist', { id: 'give-people' }); who.setAttribute('list', 'give-people');
+    let t = null;
+    who.oninput = () => { clearTimeout(t); const q = who.value.trim().replace(/^@/, ''); if (q.length < 2) return;
+      t = setTimeout(async () => { try { const r = await fetch(API + '/v1/web/access/people', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: me && me.token, q }) }).then((x) => x.json());
+        list.replaceChildren(...(r.results || []).map((p) => el('option', { value: '@' + p.handle, text: p.name || '' }))); } catch (x) { /* typing goes on */ } }, 150); };
+    const amt = el('input', { type: 'number', min: '0.05', step: '0.5', value: '1', 'aria-label': 'dollars', style: 'width:80px' });
+    const note = el('input', { placeholder: 'note (why)', style: 'width:200px' });
+    const pre = [1, 2, 5, 10].map((v) => btn('$' + v, () => { amt.value = String(v); }));
+    const r1 = (rates || {}).per_usd;
+    const give = async (confirm) => {
+      try {
+        const r = await ops('grant-usd', { who: who.value.trim(), usd: Number(amt.value), note: note.value, confirm: !!confirm });
+        if (r.needs_confirm) { if (window.confirm(r.text)) return give(true); return; }
+        show(r); go('AI');
+      } catch (x) { fail(x); }
+    };
+    return el('div', {}, el('div', { class: 'tools' }, h2('Give credits'), who, list, '$', amt, ...pre, note, btn('Give', () => give(false), 'solid')),
+      el('p', { class: 'dim', text: (r1 ? r1.line.replace(/≈/, '≈') : '') + '. It lands in their plan’s pool (split like the Free plan) and they move it with Rebalance; they never see dollars. Over $20 for one person asks first.' }));
+  }
   V.AI = async () => {
-    const [d, u, pc, wl] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined }), ops('plan-codes'), ops('waitlist')]);
+    const [d, u, pc, wl, rates] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined }), ops('plan-codes'), ops('waitlist'), ops('pool-rates').catch(() => null)]);
     const cr = d.creative || {}, pl = d.plan || {};
     const t = d.today, c = d.capacity, s = d.starters, th = d.throttle, st = th.state || {};
     const stat = (k, v, sub) => el('div', { class: 'stat' }, el('span', { text: k }), el('b', { text: v }), el('small', { text: sub || '' }));
@@ -230,6 +252,7 @@
               async (v) => { await ops('ai-pause', { what: x.tier, reason: v.reason }); go('AI'); })),
           x.refill_tokens ? btn('Refill now', act('ai-refill', { tier: x.tier, now: true })) : null)])),
       el('p', { class: 'dim', text: d.guests + (d.first_use_bonus_tokens ? ' Every account the gateway sees for the first time also gets its own one-time bonus of ' + nf(d.first_use_bonus_tokens) + ' tokens (gateway setting free_allowance_micro), on top of the amounts above.' : '') }),
+      giveBox(rates),
       el('div', { class: 'tools' }, h2('Free plan (invite only)'),
         btn('Make invite codes', () => ask('Free plan invite codes (single use)', [{ name: 'count', label: 'How many', type: 'number', value: '1' },
           { name: 'expires_days', label: 'Valid for days', type: 'number', value: '30' }, { name: 'note', label: 'Note (who it is for)', req: false },
