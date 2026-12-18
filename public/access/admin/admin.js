@@ -187,7 +187,7 @@
       x.tokens_left > 0 ? btn('Take back', () => ask('Take the unused AI tokens back from @' + x.handle + '? (a starter: only its unspent part)', [{ name: 'reason' }], 'Take back',
         async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'revoke', reason: v.reason }); go('AI'); })) : null);
     const q = el('input', { type: 'search', placeholder: 'handle', value: aiq, 'aria-label': 'Search AI accounts' });
-    const ts = el('select', { 'aria-label': 'Tier' }, [['', 'all tiers'], ...d.tiers.map((x) => [x.tier, x.name])].map(([v, n]) => el('option', { value: v, text: n, selected: v === aitier })));
+    const ts = el('select', { 'aria-label': 'Tier' }, [['', 'all tiers'], ...d.tiers.filter((x) => x.tier).map((x) => [x.tier, x.name])].map(([v, n]) => el('option', { value: v, text: n, selected: v === aitier })));
     const find = (e) => { if (e) e.preventDefault(); aiq = q.value.trim(); aitier = ts.value; go('AI'); };
     ts.onchange = () => find();
     const ds = (d.providers || {}).deepseek || {};
