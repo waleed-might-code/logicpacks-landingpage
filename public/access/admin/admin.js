@@ -151,6 +151,85 @@
     h2('Last days (UTC)'), table(['Day', 'People', 'Minutes awake'], (d.days || []).map((x) => [x.day, x.people, x.minutes]))];
   };
 
+  // AI budget (registry/aibudget.py): the gateway's spend, the tiers, the starter line, the influx throttle, one person.
+  // Tokens are what people see; the dollars (upstream = what DeepSeek bills us, charged = what balances pay) are for us only.
+  const nf = (n) => n == null ? '—' : Number(n).toLocaleString('en-US');
+  const usd$ = (n, d) => n == null ? '—' : '$' + Number(n).toFixed(d == null ? 2 : d);
+  let aiq = '', aitier = '';
+  V.AI = async () => {
+    const [d, u] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined })]);
+    const t = d.today, c = d.capacity, s = d.starters, th = d.throttle, st = th.state || {};
+    const stat = (k, v, sub) => el('div', { class: 'stat' }, el('span', { text: k }), el('b', { text: v }), el('small', { text: sub || '' }));
+    const act = (op, body) => async () => { try { await ops(op, body); go('AI'); } catch (x) { fail(x); } };
+    const num = (v) => v === '' ? null : Number(v);
+    const editTier = (x) => ask(x.name + ': AI settings', [
+      { name: 'on', label: 'New accounts in this tier get AI tokens', options: [['1', 'On'], ['0', 'Off']] },
+      { name: 'grant_tokens', label: x.tier === 'signed' ? 'Starter size (tokens, new accounts)' : 'Grant size (tokens, new grants)', type: 'number', value: x.grant_tokens },
+      { name: 'day_tokens', label: 'Daily cap per person (tokens). Empty = no tier cap', type: 'number', value: x.day_tokens == null ? '' : x.day_tokens, req: false },
+      { name: 'refill_tokens', label: 'Refill to (tokens). Empty = no refill', type: 'number', value: x.refill_tokens == null ? '' : x.refill_tokens, req: false },
+      { name: 'refill_days', label: 'Refill every N days', type: 'number', value: x.refill_days }], 'Save',
+    async (v) => { await ops('ai-set', { tier: x.tier, on: v.on === '1', grant_tokens: num(v.grant_tokens), day_tokens: num(v.day_tokens), refill_tokens: num(v.refill_tokens), refill_days: num(v.refill_days) }); go('AI'); });
+    const editThrottle = () => ask('Influx throttle', [
+      { name: 'on', label: 'Watch for an influx', options: [['1', 'On'], ['0', 'Off']] },
+      { name: 'signups_per_hour', label: 'New starters per hour that count as an influx', type: 'number', value: th.signups_per_hour },
+      { name: 'spend_pct', label: 'Or today’s spend at this % of the ceiling', type: 'number', value: th.spend_pct },
+      { name: 'action', label: 'Then', options: [['shrink', 'Shrink new starters'], ['queue', 'Queue new starters']] },
+      { name: 'shrink_tokens', label: 'Shrunk starter size (tokens)', type: 'number', value: th.shrink_tokens },
+      { name: 'hours', label: 'For how many hours', type: 'number', value: th.hours }], 'Save',
+    async (v) => { await ops('ai-set', { throttle: { on: v.on === '1', signups_per_hour: num(v.signups_per_hour), spend_pct: num(v.spend_pct), action: v.action, shrink_tokens: num(v.shrink_tokens), hours: num(v.hours) } }); go('AI'); });
+    const ceiling = () => ask('Daily AI ceiling (all people together, upstream cost)', [{ name: 'usd', label: 'USD a day, at most $' + d.ceiling.max_usd + ' (only an env change raises that)', type: 'number', step: '0.5', value: d.ceiling.usd }], 'Set',
+      async (v) => { await ops('ai-ceiling', { usd: Number(v.usd) }); go('AI'); });
+    const userActs = (x) => el('span', { class: 'acts' },
+      btn('Top up', () => ask('Top up @' + x.handle + ' (stays in its tier)', [{ name: 'tokens', label: 'Tokens', type: 'number', value: '50000' }, { name: 'reason', req: false }], 'Top up',
+        async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'topup', tokens: Number(v.tokens), reason: v.reason }); go('AI'); })),
+      btn('Cap', () => ask('Daily cap for @' + x.handle, [{ name: 'day_tokens', label: 'Tokens a day. Empty = the tier’s cap', type: 'number', value: x.cap_from === 'own' ? x.day_cap_tokens : '', req: false }], 'Set',
+        async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'cap', day_tokens: num(v.day_tokens) }); go('AI'); })),
+      x.tokens_left > 0 ? btn('Take back', () => ask('Take the unused AI tokens back from @' + x.handle + '? (a starter: only its unspent part)', [{ name: 'reason' }], 'Take back',
+        async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'revoke', reason: v.reason }); go('AI'); })) : null);
+    const q = el('input', { type: 'search', placeholder: 'handle', value: aiq, 'aria-label': 'Search AI accounts' });
+    const ts = el('select', { 'aria-label': 'Tier' }, [['', 'all tiers'], ...d.tiers.map((x) => [x.tier, x.name])].map(([v, n]) => el('option', { value: v, text: n, selected: v === aitier })));
+    const find = (e) => { if (e) e.preventDefault(); aiq = q.value.trim(); aitier = ts.value; go('AI'); };
+    ts.onchange = () => find();
+    const ds = (d.providers || {}).deepseek || {};
+    return [
+      st.active ? warn('Influx throttle on since ' + when(st.since) + ': ' + st.why + '. New starters ' + (st.action === 'queue' ? 'wait in line' : 'are ' + nf(th.shrink_tokens) + ' tokens') + ' until ' + when(st.until) + '.') : null,
+      el('div', { class: 'stats' },
+        stat('Today', nf(t.tokens) + ' tokens', usd$(t.upstream_usd, 3) + ' of ' + usd$(t.ceiling_usd) + ' ceiling (' + (t.pct_of_ceiling || 0) + '%)'),
+        stat('Active today', nf(t.active_people), (t.active - t.active_people) + ' team · ' + nf(t.calls) + ' calls'),
+        stat('Per active person', nf(c.avg_tokens_per_active_user_day) + ' tokens', 'a day, last 7 days · ' + usd$(c.avg_upstream_usd_per_active_user_day, 4)),
+        stat('Ceiling covers', c.covers_users_per_day == null ? '—' : '~' + nf(c.covers_users_per_day), 'active people a day'),
+        stat('Not used yet', nf(d.outstanding.tokens) + ' tokens', 'allowances, ' + usd$(d.outstanding.upstream_usd) + ' upstream if all used'),
+        stat('DeepSeek balance', ds.known ? usd$(ds.usd) : 'unknown', c.provider_days_left == null ? (ds.error || '') : '~' + c.provider_days_left + ' days at this rate')),
+      el('div', {}, d.lines.map((l) => el('p', { class: 'dim', text: l }))),
+      el('div', { class: 'tools' }, btn('Change ceiling', ceiling),
+        s.paused ? btn('Resume new starters', () => ask('Resume new starters? People in line get theirs oldest first.', [{ name: 'n', label: 'How many now (empty = all; the rest come ' + s.drip + ' every 5 minutes)', type: 'number', req: false }], 'Resume',
+          async (v) => { await ops('ai-resume', { what: 'starters', n: v.n === '' ? undefined : Number(v.n) }); go('AI'); }), 'solid')
+          : btn('Pause new starters', () => ask('Pause new AI starters? New accounts wait in line (they see a calm note) until you resume.', [{ name: 'reason' }], 'Pause',
+            async (v) => { await ops('ai-pause', { what: 'starters', reason: v.reason }); go('AI'); })),
+        s.queued_now ? tag('New starters queued · ' + nf((s.states || {}).pending || 0) + ' in line', 'no') : tag('New starters: ' + nf(s.size_now) + ' tokens', 'ok'),
+        el('span', { class: 'dim', text: s.last_hour + ' new in the last hour, ' + s.last_day + ' in 24h' })),
+      h2('Tiers'), table(['Tier', 'Accounts', 'Active today', 'Tokens today', 'Tokens left', 'New get', 'Daily cap', 'Refill', 'State', ''], d.tiers.filter((x) => x.accounts || x.grant_tokens != null).map((x) => [
+        el('b', { text: x.name }), x.accounts, x.active_today, nf(x.tokens_today), nf(x.tokens_left),
+        x.grant_tokens == null ? '' : x.on ? nf(x.tier === 'signed' ? s.size_now : x.grant_tokens) : 'off',
+        x.gateway_day_cap_tokens == null ? (x.tier === 'team' ? 'none' : 'default') : nf(x.gateway_day_cap_tokens),
+        x.refill_tokens ? 'to ' + nf(x.refill_tokens) + ' every ' + x.refill_days + 'd' : (x.grant_tokens == null ? '' : 'none'),
+        x.grant_tokens == null ? '' : x.frozen ? tag('paused', 'no') : tag('on', 'ok'),
+        x.grant_tokens == null ? null : el('span', { class: 'acts' }, btn('Edit', () => editTier(x)),
+          x.frozen ? btn('Resume', act('ai-resume', { what: x.tier }), 'solid')
+            : btn('Pause', () => ask('Pause free AI for ' + x.name + '? Balances stay; calls are refused with a calm note until you resume.', [{ name: 'reason' }], 'Pause',
+              async (v) => { await ops('ai-pause', { what: x.tier, reason: v.reason }); go('AI'); })),
+          x.refill_tokens ? btn('Refill now', act('ai-refill', { tier: x.tier, now: true })) : null)])),
+      el('p', { class: 'dim', text: d.guests + (d.first_use_bonus_tokens ? ' Every account the gateway sees for the first time also gets its own one-time bonus of ' + nf(d.first_use_bonus_tokens) + ' tokens (gateway setting free_allowance_micro), on top of the amounts above.' : '') }),
+      el('div', { class: 'tools' }, h2('Influx throttle'), btn('Change', editThrottle), st.active ? btn('End it now', act('ai-resume', { what: 'throttle' })) : null),
+      el('p', { class: 'dim', text: th.on ? 'On: ' + th.signups_per_hour + ' new starters an hour or ' + th.spend_pct + '% of the ceiling → ' + (th.action === 'queue' ? 'queue new starters' : 'new starters get ' + nf(th.shrink_tokens) + ' tokens') + ' for ' + th.hours + 'h, and an alert to Waleed' + (d.alerts ? '' : ' (ledger only: LP_AI_ALERT_URL is not set)') + '.' : 'Off.' }),
+      h2('Last 7 days (UTC)'), table(['Day', 'People', 'Team', 'Calls', 'Tokens', 'Upstream', 'Charged'], d.days.slice().reverse().map((x) => [x.day, x.active_people, x.active - x.active_people, nf(x.calls), nf(x.lp_tokens), usd$(x.upstream_usd, 3), usd$(x.charged_usd, 3)])),
+      h2('People'), el('form', { class: 'tools', onsubmit: find }, q, ts, el('button', { class: 'btn sm solid', text: 'Search' })),
+      table(['Who', 'Tier', 'Tokens left', 'Today', '7 days', 'Daily cap', 'Starter', 'Last use', ''], u.users.map((x) => [
+        el('span', {}, '@' + x.handle, x.support_id ? el('small', { text: ' ' + x.support_id }) : null), x.tier + (x.frozen ? ' (paused)' : ''),
+        nf(x.tokens_left), nf(x.tokens_today), nf(x.tokens_7d), x.day_cap_tokens == null ? 'default' : nf(x.day_cap_tokens) + (x.cap_from === 'own' ? ' (own)' : ''),
+        x.starter || '', ago(x.last_use), userActs(x)]), 'No AI accounts match.')];
+  };
+
   let mstate = 'running';
   // Rented cloud nodes (deployd/miso.py, movf.py): one isolated machine per node, or the overflow server.
   const onNode = (m) => m.node && m.node !== 't430' && !String(m.node).startsWith('moving');

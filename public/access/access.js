@@ -239,6 +239,7 @@
     const at = c.ai || {};
     const st = at.starter && at.starter.state !== 'expired' && at.starter.state !== 'revoked' ? at.starter : null;   // the sign-up AI starter
     cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('div', {},
+      at.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: at.notice }) : null,   // AI budget: new starters in line, or free AI paused for a while
       at.left != null ? el('p', { text: num(at.left) + ' tokens left' + (st && st.day_tokens ? ' · up to ' + num(st.day_tokens) + ' a day' : '') }) : null,
       el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' }))));
     const gpu = c.gpu || {};
