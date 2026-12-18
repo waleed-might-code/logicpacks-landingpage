@@ -3,7 +3,7 @@
 //   A file that would replace one of the site's own files stops the build, except index.html.
 // - The home page the site had before stays at /home-classic for rollback.
 // - LANDING_HOME=0, or no landing/index.html, leaves the old home page in place.
-import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -52,6 +52,9 @@ if (big.length) { console.error(`landing-home: over the 25 MB file limit: ${big.
 
 writeFileSync(join(DIST, 'home-classic.html'), readFileSync(join(DIST, 'index.html'), 'utf8').replace('<head>', '<head><meta name="robots" content="noindex">'));
 for (const f of files) if (f !== 'index.html') cpSync(join(SRC, f), join(DIST, f), { recursive: true });
+// A landing folder page (landing/grants/index.html) replaces the old React page at the same address: drop its prerendered
+// /<x>.html, which Pages would otherwise serve for /<x> before the folder's index.html. The /<x>.md agent twin stays.
+for (const f of files) { const m = f.match(/^([^/]+)\/index\.html$/); if (m && existsSync(join(DIST, `${m[1]}.html`))) { rmSync(join(DIST, `${m[1]}.html`)); console.log(`landing-home: /${m[1]} is now the landing folder page`); } }
 
 // Cache stamp: one value from the content of every landing file (code, data, pictures, clips), so any sync changes it and nobody
 // has to bump ?v= by hand. It goes on the page's own script and style links and on the modules they import (not vendor/).
