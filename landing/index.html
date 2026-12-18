@@ -8,7 +8,7 @@
 <meta property="og:title" content="LogicPacks: ready-to-use workspaces for the agentic era">
 <meta property="og:description" content="A fast, fully equipped cloud workspace for building and creating with AI agents. Already installed, configured and ready to share.">
 <meta property="og:image" content="https://logicpacks.io/assets/hero/poster.jpg">
-<meta name="theme-color" content="#f8f8fd">
+<meta name="theme-color" content="#05070a">
 <link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -105,61 +105,36 @@ button.lbl{background:none;border:0;color:inherit;font:inherit;font-size:13px;op
  .bg{filter:brightness(.95)}
 }
 
-/* ===== light theme (new hero film, 2026-12-19) ===== */
-html,body{background:#f8f8fd;color:#121520}
-.brand svg{color:#3347ed}
-.shade,.ishade{display:none}
-.hero{height:100svh;min-height:600px}
-.media{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.bg{position:relative;inset:auto;flex-shrink:0;width:min(100vw,180svh);height:auto;aspect-ratio:16/9;object-fit:cover;filter:none;left:max(0px,calc(22vw - 39.6svh));-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
-main{align-items:flex-start;text-align:left;width:min(50%,760px)}
-h1{font-size:clamp(40px,4.6vw,96px);line-height:1.04;letter-spacing:-.05em;font-weight:700;text-shadow:none;white-space:normal!important;max-width:9.4em}
-h1 em,.slot.hot .lay:not(.out){color:#3347ed}
-h1 .tail{display:inline}
-.go{justify-content:flex-start}
-.btn{background:#3347ed;color:#fff}.btn:hover{background:#2037c8}
-.btn.ghost{background:rgba(51,71,237,.08);color:#121520;backdrop-filter:none}.btn.ghost:hover{background:rgba(51,71,237,.16)}
-.btn:focus-visible,.nav a:focus-visible,.sub:focus-visible{outline-color:#3347ed}
-.cue{color:#474e71;opacity:1}.cue:hover{color:#3347ed}
-.chip{background:#fff;border:1px solid #e3e5f2;color:#2a2f45;box-shadow:0 1px 2px rgba(18,21,32,.04)}
-.lbl{opacity:1;color:#474e71}
-.cp{background:#fff;border:1px solid #e3e5f2;border-left:3px solid #3347ed}
-.cp code{color:#121520}
-.cp button{background:#3347ed;color:#fff}
-.kick{color:#3347ed}
-/* inside: light, video as a card on the right, words on the left */
-.stick{background:#f8f8fd}
-.il{left:auto;right:clamp(20px,5vw,72px);top:50%;transform:translateY(-54%);width:min(54vw,100svh);height:auto;aspect-ratio:16/10;border-radius:22px;box-shadow:0 30px 80px -30px rgba(18,21,32,.45),0 2px 8px rgba(18,21,32,.08);filter:none;bottom:auto}
-.gpul{background:radial-gradient(ellipse at 70% 50%,rgba(51,71,237,.10),transparent 60%),#fff;overflow:hidden;padding:0 14px;border:1px solid #e3e5f2}
-.gc{border:1px solid #dfe3f7;background:#f8f8fd}.gc small{opacity:.7}
-.itext{left:clamp(20px,5vw,72px);transform:translateY(-56%);width:min(36vw,560px);text-align:left;align-items:flex-start}
-.ct h2{font-size:clamp(34px,4.2vw,72px);font-weight:700;letter-spacing:-.045em}
-.ct p{margin:18px 0 26px;color:#474e71;opacity:1}
-.chap button{color:#121520}
-.rail::after{background:#3347ed}
-.ibar{background:rgba(18,21,32,.06)}.ibar i{background:#3347ed}
-.ktop{color:#474e71}
-@media (prefers-reduced-motion:reduce){.bg{display:block}.wrap{background:none}}
-@media (max-width:900px),(max-aspect-ratio:1/1){
- .media{position:absolute;inset:auto 0 auto 0;top:clamp(58px,8svh,80px);height:min(92vw,42svh);overflow:hidden;-webkit-mask-image:linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent)}
- .bg{width:min(190vw,82svh);left:0;transform:translateX(-20%);-webkit-mask-image:none;mask-image:none}
- main{width:100%;align-items:center;text-align:center;justify-content:flex-start;padding-bottom:8px;padding-top:calc(min(92vw,42svh) + 6px)}
- h1{font-size:clamp(30px,8.4vw,48px);max-width:none}
- h1 .tail{display:block}
- .go{justify-content:center}
- .il{left:50%;right:auto;top:clamp(70px,13svh,110px);transform:translateX(-50%);width:min(92vw,560px)}
- .itext{left:50%;top:auto;bottom:clamp(110px,18svh,150px);transform:translateX(-50%);width:90vw;text-align:center;align-items:center}
- .ct p{margin:12px auto 18px}
+/* ===== light hero only (new hero film, 2026-12-19); everything below stays dark ===== */
+.hero{background:#f8f8fd;color:#121520}
+.hero .bg{filter:blur(1.2px);object-position:62% 50%}
+.hero .shade{background:radial-gradient(ellipse 62% 34% at 50% 46%,rgba(248,248,253,.94) 40%,rgba(248,248,253,.55) 70%,rgba(248,248,253,0) 100%),linear-gradient(180deg,rgba(248,248,253,.9) 0,rgba(248,248,253,0) 16%),linear-gradient(0deg,rgba(248,248,253,.97) 0,rgba(248,248,253,.85) 22%,rgba(248,248,253,0) 40%)}
+.hero .brand svg{color:#3347ed}
+.hero h1{text-shadow:none}
+.hero h1 em,.hero .slot.hot .lay:not(.out){color:#3347ed}
+.hero .btn{background:#3347ed;color:#fff}.hero .btn:hover{background:#2037c8}
+.hero .btn.ghost{background:rgba(18,21,32,.07);color:#121520;backdrop-filter:blur(6px)}.hero .btn.ghost:hover{background:rgba(18,21,32,.13)}
+.hero .btn:focus-visible,.hero .nav a:focus-visible{outline-color:#3347ed}
+.hero .cue{color:#474e71;opacity:1}.hero .cue:hover{color:#3347ed}
+.hero .chip{background:rgba(255,255,255,.85);border:1px solid #e3e5f2;color:#2a2f45}
+.hero .lbl{opacity:1;color:#474e71}
+.hero .cp{background:#fff;border:1px solid #e3e5f2;border-left:3px solid #3347ed}
+.hero .cp code{color:#121520}
+.hero .cp button{background:#3347ed;color:#fff}
+@media (prefers-reduced-motion:reduce){.hero .wrap{background:none}.hero .bg{display:block}}
+@media (max-width:640px){
+ .hero .shade{background:radial-gradient(ellipse 110% 30% at 50% 50%,rgba(248,248,253,.95) 45%,rgba(248,248,253,.5) 80%,rgba(248,248,253,.15) 100%),linear-gradient(0deg,rgba(248,248,253,.97) 0,rgba(248,248,253,0) 32%)!important}
+ .hero .bg{filter:blur(1px);object-position:70% 50%}
+ .hero button.lbl{border-color:#d9dcee;background:#fff;color:#121520}.hero .lbl-m{color:#3347ed}
 }
-@media (max-width:640px){button.lbl{border-color:#d9dcee;background:#fff;color:#121520;backdrop-filter:none}.lbl-m{color:#3347ed}.shade{display:none!important}.bg{filter:none}}
 </style>
 <link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">
 </head>
 <body>
 <div class="hero">
-<div class="media" aria-hidden="true"><video class="bg" id="bg" autoplay muted loop playsinline preload="metadata" poster="assets/hero/poster.jpg" aria-hidden="true">
+<video class="bg" id="bg" autoplay muted loop playsinline preload="metadata" poster="assets/hero/poster.jpg" aria-hidden="true">
   <source src="assets/hero/bg.mp4" type="video/mp4">
-</video></div>
+</video>
 <div class="shade" aria-hidden="true"></div>
 <div class="wrap">
   <header class="nav">
