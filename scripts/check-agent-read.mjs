@@ -34,9 +34,9 @@ const CHECKS = [
   ['/setup.md', 'text/markdown', ['# LogicPacks setup guide', 'curl -fsSL https://logicpacks.io/lp.sh | sh', 'lp spaces search', 'lp pack find', 'lp pack use', 'lp pack check', 'lp keys', 'lp run --', 'Packs, keys and sharing', 'workspace-setup.md', ...OPERATOR]],
   ['/spaces.md', 'text/markdown', ['# Spaces', 'public-approved', 'space.yaml', 'AGENTS.md', ...OPERATOR]],
   ['/pack-format.md', 'text/markdown', ['# Packs', 'pack.yaml', 'outcome/checks.yaml', 'lp pack check', ...OPERATOR]],
-  ['/keys.md', 'text/markdown', ['# Keys', 'The local key service', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
+  ['/keys.md', 'text/markdown', ['# Local key vault', 'The local key service', 'masked hints', 'lp keys --json', 'lp run', 'lp key kill', ...OPERATOR]],
   ['/sharing.md', 'text/markdown', ['# Sharing', 'Nothing is shared until the other person accepts', 'lp share', ...OPERATOR]],
-  ['/security.md', 'text/markdown', ['# Security', 'never in a command line', ...OPERATOR]],
+  ['/security.md', 'text/markdown', ['# Security', 'never from arguments', ...OPERATOR]],
   ['/lp.sh', 'text/plain', ['logicpacks.io/lp.sh']],
   ['/lp.ps1', 'text/plain', ['logicpacks.io/lp.ps1']],
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
@@ -68,10 +68,10 @@ const CHECKS = [
   // lp 1.0.22 is on PyPI (2026-12-06, LIVE.machinesCli = true): the `machine up` CLI line is now shown everywhere
   ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'our own hardware in Pakistan', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client', 'uvx logicpacks@latest machine up']],
   ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'Free tier runs on our own hardware in Pakistan', 'logicpacks deploy waitlist --paid'], NOT_HOME],
-  ['/machines/terms.md', 'text/markdown', ['Terms for machines', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
+  ['/machines/terms.md', 'text/markdown', ['Terms for workspaces', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
   // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
-  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'predict what your dog is saying', 'data points', 'grid cuts we saw coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'status.logicpacks.io', 'GPUs made people forget about cheap raw compute', 'Contribute your RAM and make Sam Altman jealous', 'Support the initiative', 'cluster-waitlist', 'Android machines', 'planned', 'Dell PowerEdge T430', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out', 'We do not show a cost', 'devices are secured']],
-  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'data points', 'cuts coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'Contribute your RAM', 'hello@logicpacks.io', 'Android machines', '/hosting/summary.json'], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out']],
+  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'predict what your dog is saying', 'data points', 'grid cuts we saw coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'status.logicpacks.io', 'GPUs made people forget about cheap raw compute', 'Contribute your RAM and make Sam Altman jealous', 'Support the initiative', 'cluster-waitlist', 'Android workspaces', 'planned', 'Dell PowerEdge T430', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out', 'We do not show a cost', 'devices are secured']],
+  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'data points', 'cuts coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'Contribute your RAM', 'hello@logicpacks.io', 'Android workspaces', '/hosting/summary.json'], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out']],
   ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"forecast"', 'community gateway'], ['Lahore', '192.168.', '@', 'VPS', 'gateway Pi', 'homelab']],
   ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min']],
   ['/machines-page.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
@@ -80,11 +80,12 @@ const CHECKS = [
   ['/deploy/terms', 'text/html', ['No uptime promise', 'our own hardware in Pakistan'], NOT_HOME],
   ['/machines', 'text/html', ['our own hardware in Pakistan'], NOT_HOME],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
-  ['/grants', 'text/html', ['Free compute for everyone. Instant.', '20 hours a month', 'href="/gpu#apply"', 'By request, limited: a few grants for a few people.', 'doless.work', '70mm', 'Kling', 'Wan 2.2', 'FLUX.2', '/grants/media/70mm-film.webp', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm', 'type="text/markdown" href="https://logicpacks.io/grants.md"', ...OPERATOR], GRANTS_FORBIDDEN],
-  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small machine, 20 hours a month', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
+  // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md stays the React page's text.
+  ['/grants', 'text/html', ['15 minutes free. No sign-in.', 'Al Jash Trading', 'Apply now', ...OPERATOR], GRANTS_FORBIDDEN],
+  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '1 small workspace, 15 minutes a day', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance', 'Grants by Al Jash Trading (AJT) / DSM Ventures, with TechRealm'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
-  ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review machine security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
+  ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
   ['/reviewers.md', 'text/markdown', ['# Review with us', 'Send your reviewer ID', 'Rules of engagement', 'Findings stay private', '/v1/web/packs'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
   ['/llms.txt', 'text/plain', ['[Review with us](/reviewers.md)']],
   ['/grants/media/wan22.webm', 'video/webm', []],
@@ -115,7 +116,7 @@ const CHECKS = [
   ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
   ['/pack-format.md', 'text/markdown', ['passkey']],
   ['/mcp.md', 'text/markdown', ['ledger_share']],
-  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Keys](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
+  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Local key vault](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
@@ -137,7 +138,7 @@ const CHECKS = [
   ['/llms.txt', 'text/plain', ['Funded by Al Jash Trading (AJT)', '## Share your AI-for-good', 'stats push'], ['## Leaderboard', '400+ repos', 'By the numbers']],
   ['/index.md', 'text/markdown', ['internally since April 2026'], ['400+ repos', '## By the numbers', 'Tested by independent']],
   ['/pricing', 'text/html', ['Al Jash Trading (AJT) / DSM Ventures']],
-  ['/grants', 'text/html', ['Grants by Al Jash Trading (AJT) / DSM Ventures'], ['Aljash']],
+  ['/grants', 'text/html', ['Al Jash Trading (AJT), DSM Ventures'], ['Aljash']],
   ['/build', 'text/html', ['Share your AI-for-good', '#LogicPacks', 'id="share"', 'No public ranking'], ['href="/leaderboard"']],
   ['/security.md', 'text/markdown', ['AES-256-GCM', 'X25519', 'Ed25519', '`cryptography`', 'lp keys cap', 'lp overlay rule add', 'lp calls --who', '## Report a vulnerability', 'No third-party security audit yet'], ['keystream', 'no spend cap', 'There is no spend cap', 'keyd.log', 'Tested by independent', 'ML-KEM']],
   ['/keys.md', 'text/markdown', ['lp keys cap', 'lp calls --who', 'overlay_rule_add'], ['Roadmap (not built yet)']],
@@ -273,7 +274,7 @@ const SITE_BANNED = [
   ['shipped-as-missing', /no spend cap|spend cap per key yet|per-key spend caps are not there yet|a call log you can (view|browse) per person|allow or block specific endpoints per person \(today|changing the rules by asking your agent\.|windows support for the cli \(today|HMAC-SHA256 keystream|standard library only|tested by independent security researchers/i, /^\/(changelog|packs|llms-full\.txt)/], // packs: pack text; llms-full: a course video transcript (lesson share-safely) still says "no spend cap per key yet" until it is re-recorded
 ];
 const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/*.json and .csv use "solar" as a data field name
-const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi'];
+const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi', 'CHASE/HIS solar H-alpha'];   // enCHASE pack: the Sun's spectra, not our power
 let siteFails = 0;
 const sitePaths = [...new Set([...CHECKS.map((c) => c[0]), '/machines/terms', '/deploy/terms', '/deploy/terms.md', '/docs/machines', '/machines.md', '/site-stats.json', '/changelog.md', '/build', '/llms-full.txt', '/sitemap.xml'])];
 for (const path of sitePaths.filter((p) => !SITE_SKIP.test(p))) {

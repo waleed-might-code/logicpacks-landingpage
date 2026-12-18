@@ -22,7 +22,7 @@ describe('machines copy', () => {
   it('shows the machine CLI now that lp 1.0.22 is on PyPI (2026-12-06)', () => {
     expect(REAL_LIVE.machinesCli).toBe(true);
     expect(MACHINES.agents.length).toBeGreaterThan(0);
-    expect(all).toMatch(/with lp 1\.0\.22\) gives the free tier/);
+    expect(all).toMatch(/15 minutes a day \(counted over the last 24 hours\)/);   // live guest limit (2026-12-18)
   });
   it('blocks mail ports and never promises uptime', () => {
     expect(all).toMatch(/25, 465, 587, 2525/);

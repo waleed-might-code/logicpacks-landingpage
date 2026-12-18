@@ -27,11 +27,10 @@ const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
 // cyber, claude, codex, jupyter, python; opencode (2026-12-06, the terminal app in 12 s).
 // Held: T3 Code (no card). OpenCode: starts over ssh; a chat with its free model is not yet confirmed, so no model claim.
 const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in link.`;
-// What "free" means for a visitor who clicks a card (live limits from deployd PLANS, Machines agent 2026-12-05): a guest key
-// gets 1 small machine and 20 credits (= 20 small-hours) a month. The 200-hour Deploy tier needs lp 1.0.22: add it here only
-// after that ships and is verified.
-export const GUEST_FREE = { hours: 20, size: 'small' };
-export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux workspace, ${GUEST_FREE.hours} hours a month, no card, no sign-up form.`;
+// What "free" means for a visitor who clicks a card (live server values 2026-12-18: machines.py PLANS guest = 1 small
+// workspace, 5 idle minutes; mcap GUEST_MIN = 15 minutes per rolling 24 hours, then sign in). Keep in step with setup.md.
+export const GUEST_FREE = { minutes: 15, size: 'small' };
+export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux workspace, ${GUEST_FREE.minutes} minutes a day, no card, no sign-up form.`;
 // Pop-up terminal (Waleed 2026-12-05: "when u click it opens terminal in browser right there as a pop up"). It uses the
 // Machines agent's embed (<lp-machine run=… source="home"> from EMBED_SCRIPT; the embed draws the terms, the outage note
 // and the Start button itself). Flip `popupLive` per tool only when the Machines agent confirms that tool works for a
@@ -72,7 +71,7 @@ export const MACHINES = {
     ['archive [workspace] · restore <workspace>', 'compress a workspace to archive storage and bring it back'],
     ['stop · start · rm <workspace> · size <size>', 'stopped workspaces cost nothing; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
-    ['web · jupyter · code', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, OpenCode (Claude Code and Codex on the ai image), snapshots and files'],
+    ['web · jupyter · code', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, Multiplayer Coding (Claude Code and Codex on the ai image), snapshots and files'],
     ['keys · keys add', 'add another computer\'s ssh key to your account'],
     ['ssh -p 2200 <workspace>@m.logicpacks.io', 'straight into a named workspace'],
   ],
@@ -93,7 +92,7 @@ export const MACHINES = {
   credits: [
     'Same credits as LogicPacks Deploy. A workspace uses credits only while it runs; a stopped workspace costs nothing.',
     'A workspace stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
-    'A new key starts as a guest: 1 small workspace, 20 hours a month, a public app link for the first 7 days. Linking it to a LogicPacks Deploy account (with lp 1.0.22) gives the free tier: 200 hours a month, 3 workspaces, public ports.',
+    'A new key starts as a guest: 1 small workspace, 15 minutes a day (counted over the last 24 hours), no public ports, and it stops after 5 idle minutes. Signing in (Google or an email code on logicpacks.io/access) gives more time each day, more workspaces and public ports; the Free plan is invite only, with a waitlist and grants.',
     'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
     'At zero credits workspaces stop and are never deleted.',
   ],

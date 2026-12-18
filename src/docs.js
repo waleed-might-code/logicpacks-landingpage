@@ -73,8 +73,8 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
 - Guest, no account: a workspace in the browser at https://machines.techrealm.online, 15 minutes a day (counted over the
   last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
   Guests get no key.
-- Signed in (Google or an email code on https://logicpacks.io/access): more time each day, OpenCode, Multiplayer Coding,
-  Creative Studio and your own apps.
+- Signed in (Google or an email code on https://logicpacks.io/access): more time each day, Multiplayer Coding (the coding
+  agent), Creative Studio and your own apps.
 - Free plan: invite only. An invite code unlocks credits for coding, images and video, GPUs and workspaces; without one you
   join the waitlist. Grants for more: Grants on https://logicpacks.io/access.
 

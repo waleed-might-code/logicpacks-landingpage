@@ -4,6 +4,7 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
 import { RunningAt } from '../../src/pages/Landing';
+import { researchMarkdown } from '../../src/agent';
 import { CONNECT_PROMPT, EXPERT_PORTRAITS_READY, HAS_SETUP, TOOLS } from '../../src/site';
 
 function renderAt(path = '/overview') {
@@ -203,7 +204,8 @@ describe('Story, research and pricing', () => {
   it('main page only hints at story, research, pricing and what is new, one line each', () => {
     const { container } = renderAt('/overview');
     const hints = screen.getAllByTestId('hint');
-    expect(hints.map((h) => h.getAttribute('href'))).toEqual(['/story', '/research', '/pricing', '/new']);
+    // /research is the static report page since 6d990c1 (landing/research/index.html): links point at its folder URL.
+    expect(hints.map((h) => h.getAttribute('href'))).toEqual(['/story', '/research/', '/pricing', '/new']);
     expect(container.textContent).not.toMatch(/testimonial|Virtual sizing|Benchmark running|\$99|access code|waitlist|invite-only/i);
     expect(screen.queryByText(/freelancer vetted by LogicPacks/)).not.toBeInTheDocument();
   });
@@ -224,20 +226,20 @@ describe('Story, research and pricing', () => {
     expect(container.textContent).not.toMatch(/Waleed|founder/i);
   });
 
-  it('/research shows measured numbers and "Benchmark running" for the rest, never invented values', () => {
+  // Since 6d990c1 /research is the static lpws report (landing/research/index.html) and the app only hops there;
+  // the measured tables live on in /research.md, built from research/benchmarks.json.
+  it('/research hops to the static report page instead of rendering the old React page', () => {
     renderAt('/research');
-    const bench = screen.getAllByTestId('benchmark').map((r) => r.textContent);
-    const metrics = BENCHMARKS.streaming.flatMap((s) => s.metrics);
-    expect(bench.length).toBe(metrics.length);
-    // Each row shows exactly its measured value from research/benchmarks.json, or "Benchmark running".
-    metrics.forEach((m, i) => expect(bench[i]).toContain(m.value == null ? 'Benchmark running' : `${m.value} ${m.unit}`));
-    // Every run is listed with its note (e.g. JPEG rows measured before the queue fix), viewer on the same Mac.
-    const runs = screen.getAllByTestId('benchmark-run').map((r) => r.textContent);
-    expect(runs.length).toBe(BENCHMARKS.runs.length);
-    expect(runs.some((t) => t.includes('Measured before the relay queue fix'))).toBe(true);
-    expect(document.body.textContent).toContain('viewer on the same Mac');
-    expect(screen.getAllByTestId('suite')[0]).toHaveTextContent('9/9 passed');
-    expect(screen.getAllByTestId('security-check').some((r) => r.textContent.includes('Refused (401)'))).toBe(true);
+    expect(screen.queryByTestId('benchmark')).toBeNull();
+  });
+
+  it('/research.md shows measured numbers and "pending" for the rest, never invented values', () => {
+    const md = researchMarkdown();
+    for (const m of BENCHMARKS.streaming.flatMap((s) => s.metrics)) expect(md).toContain(`| ${m.label} | ${m.value == null ? 'pending' : `${m.value} ${m.unit}`} |`);
+    for (const r of BENCHMARKS.runs) expect(md).toContain(`${r.latency_ms_p50} / ${r.latency_ms_p95}`);
+    expect(md).toContain('Measured before the relay queue fix');
+    expect(md).toContain('9/9 passed');
+    expect(md).toContain('Refused (401)');
   });
 
   it('/pricing: only what is live, self-host free and enterprise via WhatsApp (no managed tier, no "soon")', async () => {
