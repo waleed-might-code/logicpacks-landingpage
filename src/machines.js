@@ -71,7 +71,7 @@ export const MACHINES = {
     ['archive [workspace] · restore <workspace>', 'compress a workspace to archive storage and bring it back'],
     ['stop · start · rm <workspace> · size <size>', 'stopped workspaces cost nothing; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
-    ['web · jupyter · code', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, Multiplayer Coding (Claude Code and Codex on the ai image), snapshots and files'],
+    ['web · jupyter', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, Jupyter, Multiplayer Coding, snapshots and files. VS Code in the browser is coming soon; VS Code or Cursor on your computer connect over Remote-SSH (ports add 22)'],
     ['keys · keys add', 'add another computer\'s ssh key to your account'],
     ['ssh -p 2200 <workspace>@m.logicpacks.io', 'straight into a named workspace'],
   ],
