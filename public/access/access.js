@@ -70,7 +70,7 @@
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'plan' ? 'Free plan invite.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'plan' ? 'Free plan invite.' : r.kind === 'event' ? 'Free plan event code.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }

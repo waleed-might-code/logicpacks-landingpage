@@ -156,6 +156,33 @@
   const nf = (n) => n == null ? '—' : Number(n).toLocaleString('en-US');
   const usd$ = (n, d) => n == null ? '—' : '$' + Number(n).toFixed(d == null ? 2 : d);
   let aiq = '', aitier = '';
+  // The Free plan event code: one reusable code to say out loud at events; Rotate stops it and makes a new one
+  function eventBox(ev) {
+    ev = ev || {};
+    const rot = () => ask('Rotate the event code? The current one stops working at once; a new one is made.', [
+      { name: 'uses', label: 'How many people', type: 'number', value: String(ev.cap || 100) },
+      { name: 'days', label: 'Works for days', type: 'number', value: String(ev.days || 14) },
+      { name: 'note', label: 'Event name / note', value: ev.note || 'events' }], 'Rotate',
+    async (v) => { await ops('event-code-rotate', { uses: Number(v.uses), days: Number(v.days), note: v.note }); go('AI'); });
+    const edit = () => ask('Change the event code (same code)', [
+      { name: 'uses', label: 'Cap: people in all', type: 'number', value: String(ev.cap) },
+      { name: 'days', label: 'Works for days (from when it was made)', type: 'number', value: String(ev.days) },
+      { name: 'note', label: 'Event name / note', value: ev.note || '', req: false }], 'Save',
+    async (v) => { await ops('event-code-set', { uses: Number(v.uses), days: Number(v.days), note: v.note }); go('AI'); });
+    const head = el('div', { class: 'tools' }, h2('Event code (Free plan, reusable)'),
+      btn(ev.code ? 'Rotate' : 'Make the event code', rot, 'solid'),
+      ev.code ? btn(ev.state === 'paused' ? 'Resume' : 'Pause', async () => { try { await ops('event-code-pause', { paused: ev.state !== 'paused' }); go('AI'); } catch (x) { fail(x); } }) : null,
+      ev.code ? btn('Edit cap / end', edit) : null);
+    if (!ev.code) return el('div', {}, head, el('p', { class: 'dim', text: 'No event code yet.' }));
+    const big = el('code', { text: ev.code, style: 'font-size:30px;font-weight:800;letter-spacing:.06em;padding:6px 12px;background:#eef3fc;border-radius:10px;user-select:all' });
+    const copy = btn('Copy', async (e) => { try { await navigator.clipboard.writeText(ev.code); e.target.textContent = 'Copied'; } catch (x) { /* select it by hand */ } });
+    return el('div', {}, head,
+      el('div', { class: 'tools', style: 'align-items:center;flex-wrap:wrap' }, big, copy, tag(ev.state, ev.state === 'open' ? 'ok' : ev.state === 'paused' ? '' : 'no')),
+      el('p', { class: 'dim', text: nf(ev.uses) + ' of ' + nf(ev.cap) + ' used · ' + nf(ev.people) + ' people have the plan' + (ev.held ? ' (+' + ev.held + ' held for review)' : '') +
+        ' · about ' + usd$(ev.cost_usd) + ' our cost so far (at most ' + usd$(ev.cost_per_person_usd) + ' each) · ends ' + when(ev.expires) + (ev.note ? ' · ' + ev.note : '') +
+        '. Once per person; flagged sign-ups wait for review; the influx throttle applies.' }),
+      ev.history && ev.history.length ? el('p', { class: 'dim', text: 'Earlier: ' + ev.history.slice(0, 5).map((x) => x.code + ' (' + nf(x.uses) + ' used)').join(', ') }) : null);
+  }
   // "Give @handle $N": dollars of OUR cost into the person's pool (split like the Free plan; they rebalance). They never see dollars.
   function giveBox(rates) {
     const who = el('input', { placeholder: '@handle', autocomplete: 'off', 'aria-label': 'who', style: 'width:180px' });
@@ -179,7 +206,7 @@
       el('p', { class: 'dim', text: (r1 ? r1.line.replace(/≈/, '≈') : '') + '. It lands in their plan’s pool (split like the Free plan) and they move it with Rebalance; they never see dollars. Over $20 for one person asks first.' }));
   }
   V.AI = async () => {
-    const [d, u, pc, wl, rates] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined }), ops('plan-codes'), ops('waitlist'), ops('pool-rates').catch(() => null)]);
+    const [d, u, pc, wl, rates, ev] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined }), ops('plan-codes'), ops('waitlist'), ops('pool-rates').catch(() => null), ops('event-code').catch(() => ({}))]);
     const cr = d.creative || {}, pl = d.plan || {};
     const t = d.today, c = d.capacity, s = d.starters, th = d.throttle, st = th.state || {};
     const stat = (k, v, sub) => el('div', { class: 'stat' }, el('span', { text: k }), el('b', { text: v }), el('small', { text: sub || '' }));
@@ -252,6 +279,7 @@
               async (v) => { await ops('ai-pause', { what: x.tier, reason: v.reason }); go('AI'); })),
           x.refill_tokens ? btn('Refill now', act('ai-refill', { tier: x.tier, now: true })) : null)])),
       el('p', { class: 'dim', text: d.guests + (d.first_use_bonus_tokens ? ' Every account the gateway sees for the first time also gets its own one-time bonus of ' + nf(d.first_use_bonus_tokens) + ' tokens (gateway setting free_allowance_micro), on top of the amounts above.' : '') }),
+      eventBox(ev),
       giveBox(rates),
       el('div', { class: 'tools' }, h2('Free plan (invite only)'),
         btn('Make invite codes', () => ask('Free plan invite codes (single use)', [{ name: 'count', label: 'How many', type: 'number', value: '1' },
