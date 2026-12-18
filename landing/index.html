@@ -112,6 +112,19 @@ var k=0;function step(){if(document.hidden)return;k=(k+1)%seq.length;roll(A,seq[
 setTimeout(function(){step();setInterval(step,2800)},3200);})();
 (function(){var c=document.getElementById('cpBtn');if(!c)return;c.addEventListener('click',function(){var t=document.getElementById('agentPrompt').textContent;var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)};
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)});})();
+(function(){var t=document.querySelector('.track');if(!t)return;
+var all=[].slice.call(t.children),half=all.slice(0,all.length/2),nv=null,base=[],seen={};
+half.forEach(function(c){var x=c.textContent;if(/^NVIDIA /.test(x)){if(!nv)nv=c.querySelector('svg').outerHTML}else base.push(c.outerHTML)});
+var fallback=half.filter(function(c){return /^NVIDIA /.test(c.textContent)}).map(function(c){return c.textContent.slice(7)});
+function build(g){g=g.filter(function(n){if(seen[n])return false;seen[n]=1;return true});if(!g.length||!nv)return;
+var out=[],k=Math.max(1,Math.round(base.length/g.length)),gi=0;
+for(var i=0;i<base.length;i++){out.push(base[i]);if((i+1)%k===0&&gi<g.length)out.push('<span class="chip">'+nv+'NVIDIA '+g[gi++].replace(/[<&]/g,'')+'</span>')}
+while(gi<g.length)out.push('<span class="chip">'+nv+'NVIDIA '+g[gi++].replace(/[<&]/g,'')+'</span>');
+var h=out.join('');t.innerHTML=h+h;t.style.animationDuration=(out.length*2.6)+'s'}
+build(fallback.slice());seen={};
+fetch('/gpu-prices.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(!d||!d.models)return;var g=d.models.filter(function(m){return m.gpu&&m.available!==0}).sort(function(a,b){return (b.median_usd_h||0)-(a.median_usd_h||0)}).map(function(m){return m.gpu});
+if(g.length){seen={};build(g)}}).catch(function(){});})();
 </script>
 </body>
 </html>
