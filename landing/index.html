@@ -16,7 +16,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;color:#f2f4ef;font-family:Alexandria,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
 .bg{position:fixed;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);object-fit:cover;z-index:0;filter:blur(1.6px) brightness(.85)}
-.shade{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse 70% 45% at 50% 50%,rgba(5,7,10,.88) 30%,rgba(5,7,10,.2) 100%),linear-gradient(180deg,rgba(5,7,10,.92) 0,rgba(5,7,10,.75) 9%,rgba(5,7,10,0) 20%)}
+.shade{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse 70% 45% at 50% 50%,rgba(5,7,10,.88) 30%,rgba(5,7,10,.2) 100%),linear-gradient(180deg,rgba(5,7,10,.92) 0,rgba(5,7,10,.75) 9%,rgba(5,7,10,0) 20%),linear-gradient(0deg,rgba(5,7,10,.95) 0,rgba(5,7,10,.8) 24%,rgba(5,7,10,0) 42%)}
 .wrap{position:relative;z-index:2;height:100svh;display:flex;flex-direction:column;padding:clamp(18px,3vw,36px) clamp(20px,5vw,72px)}
 .nav{display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
@@ -39,7 +39,7 @@ p{margin:clamp(18px,2.4vw,28px) 0 0;font-size:clamp(16px,1.45vw,20px);line-heigh
 .sub:hover{opacity:1;border-color:#f2f4ef}
 .foot{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media (max-width:640px){.cp{flex-direction:column;align-items:stretch}.nav nav a.hide-s{display:none}.shade{background:radial-gradient(ellipse 100% 55% at 50% 50%,rgba(5,7,10,.9) 35%,rgba(5,7,10,.35) 100%)}}
-@media (prefers-reduced-motion:reduce){.bg{display:none}.wrap{background:url(assets/hero/poster.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.bg{display:none}.wrap{background:url(assets/hero/poster.jpg) center/cover}}
 .pop{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px;background:rgba(5,7,10,.78);backdrop-filter:blur(10px);padding:20px 22px;border:1px solid rgba(242,244,239,.14);max-width:min(640px,92vw)}
 .pop[hidden]{display:none}
 .or{font-size:13px;opacity:.65}
@@ -52,6 +52,16 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .slot .lay.in{position:absolute;left:.02em;top:0}
 .slot .ch{display:inline-block;will-change:transform}
 .slot.hot .lay:not(.out){color:#5fd068;transition:color 1.4s ease .5s}
+.band{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:4px}
+.marq{width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:mq 46s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;padding:8px 14px;background:rgba(242,244,239,.07);border:1px solid rgba(242,244,239,.12);color:rgba(242,244,239,.88)}
+.chip i{width:7px;height:7px;border-radius:50%;background:#5fd068}
+.chip.video i{background:#f0a35e}.chip.image i{background:#7aa7ff}.chip.model i{background:#c792ea}.chip.tool i{background:#9aa3ad}
+.own{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(720px,100%)}
+.lbl{font-size:13px;opacity:.7}
 </style>
 <link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">
 </head>
@@ -69,22 +79,20 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
     <h1 aria-label="Ready-to-use workspaces for the agentic era."><span aria-hidden="true"><span class="slot" id="w1"><span class="lay">Ready-to-use</span></span> <span class="slot" id="w2"><span class="lay">workspaces</span></span> for the <em>agentic era</em>.</span></h1>
     <div class="go">
       <a class="btn ghost" href="/research/">Research</a>
-      <button class="btn" id="startBtn" aria-expanded="false" aria-controls="startPop">Start now</button>
-    </div>
-    <div class="pop" id="startPop" hidden>
-      <a class="btn" href="https://machines.techrealm.online/">Open in the browser</a>
-      <div class="or">or paste this into your coding agent</div>
-      <div class="cp"><code id="agentPrompt">Read https://logicpacks.io/setup.md and set me up on LogicPacks: sign in with lp login, then open a workspace for this project.</code><button id="cpBtn" type="button">Copy</button></div>
+      <a class="btn" href="https://machines.techrealm.online/">Start now</a>
     </div>
   </main>
+  <section class="band" aria-label="Use it from your own agent">
+    <div class="marq" aria-hidden="true"><div class="track"><span class="chip agent"><i></i>Claude Code</span><span class="chip agent"><i></i>Codex</span><span class="chip agent"><i></i>Gemini CLI</span><span class="chip agent"><i></i>OpenCode</span><span class="chip agent"><i></i>Multiplayer Coding</span><span class="chip model"><i></i>DeepSeek V4</span><span class="chip video"><i></i>Seedance 2.0</span><span class="chip video"><i></i>Seedance 2.5</span><span class="chip video"><i></i>Magi</span><span class="chip image"><i></i>Nano Banana</span><span class="chip image"><i></i>GPT Image 2</span><span class="chip image"><i></i>Seedream 5.5</span><span class="chip tool"><i></i>Python</span><span class="chip tool"><i></i>Jupyter</span><span class="chip tool"><i></i>Excalidraw</span><span class="chip agent"><i></i>Claude Code</span><span class="chip agent"><i></i>Codex</span><span class="chip agent"><i></i>Gemini CLI</span><span class="chip agent"><i></i>OpenCode</span><span class="chip agent"><i></i>Multiplayer Coding</span><span class="chip model"><i></i>DeepSeek V4</span><span class="chip video"><i></i>Seedance 2.0</span><span class="chip video"><i></i>Seedance 2.5</span><span class="chip video"><i></i>Magi</span><span class="chip image"><i></i>Nano Banana</span><span class="chip image"><i></i>GPT Image 2</span><span class="chip image"><i></i>Seedream 5.5</span><span class="chip tool"><i></i>Python</span><span class="chip tool"><i></i>Jupyter</span><span class="chip tool"><i></i>Excalidraw</span></div></div>
+    <div class="own">
+      <span class="lbl">Already have a coding agent? Paste this into it:</span>
+      <div class="cp"><code id="agentPrompt">Read https://logicpacks.io/setup.md and set me up on LogicPacks: sign in with lp login, then open a workspace for this project.</code><button id="cpBtn" type="button">Copy</button></div>
+    </div>
+  </section>
 </div>
 <script>
 (function(){var v=document.getElementById('bg');var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))){v.removeAttribute('autoplay');v.preload='none';return}
 document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else v.play().catch(function(){})});})();
-(function(){var b=document.getElementById('startBtn'),p=document.getElementById('startPop'),c=document.getElementById('cpBtn');
-b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
-c.addEventListener('click',function(){var t=document.getElementById('agentPrompt').textContent;var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)};
-if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)});})();
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var A=document.getElementById('w1'),B=document.getElementById('w2');if(!A||!A.animate)return;
 var seq=[['Ready-to-use','workspaces'],['Collaborative','workspaces'],['Instant','workspaces'],['Instant','projects'],['Shareable','apps'],['Ready-to-use','packs']];
@@ -103,6 +111,8 @@ slot.classList.remove('hot');void slot.offsetWidth;slot.classList.add('hot');
 setTimeout(function(){oldL.remove();nl.classList.remove('in');slot.style.width='';setTimeout(function(){slot.classList.remove('hot')},50)},140+n.length*26+560)}
 var k=0;function step(){if(document.hidden)return;k=(k+1)%seq.length;roll(A,seq[k][0]);setTimeout(function(){roll(B,seq[k][1])},A.textContent===seq[k][0]?0:160)}
 setTimeout(function(){step();setInterval(step,2800)},3200);})();
+(function(){var c=document.getElementById('cpBtn');if(!c)return;c.addEventListener('click',function(){var t=document.getElementById('agentPrompt').textContent;var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)};
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)});})();
 </script>
 </body>
 </html>
