@@ -66,11 +66,11 @@
       e.preventDefault(); err.textContent = '';
       const v = inp.value.trim(); if (!v) return;
       try {
-        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
+        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.plan ? (r.redeemed.plan === 'pending' ? 'Invite accepted: your Free plan unlocks when your sign-up is approved.' : 'You\'re in: Free plan unlocked.') : r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'plan' ? 'Free plan invite.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }
@@ -196,6 +196,44 @@
     document.body.append(d); d.showModal(); reason.focus();
   }
 
+  // ------------------------------------------------------------------ the Free plan (invite only), the waitlist, creative -> coding
+  const planCall = (b) => call('/v1/web/access/plan', Object.assign({ token: S.me.token }, b));
+  function planCard(p) {
+    const pl = p.plan || {}, it = pl.items || {};
+    const full = num(it.ai_tokens) + ' AI tokens for coding · ' + num(it.creative_credits) + ' creative credits (images & video) · free daily compute · ' + num(it.compute_credits) + ' compute credits';
+    const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
+    const pro = el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
+    if (pl.state === 'active') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: full }),
+      el('p', { class: 'a-k', text: 'Need more? Request a grant.' }), el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, grant, pro));
+    if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
+    const wl = pl.waitlist;
+    return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free' }),
+      el('p', { text: 'Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
+      el('p', { text: (pl.text || 'The Free plan is invite-only. Have an invite code? Enter it here. Or request a grant.') }),
+      el('p', { class: 'a-k', text: 'Free plan: ' + full + '.' }),
+      codeField({ light: true }),
+      wl ? el('p', {}, el('span', { class: 'tag ok', text: wl.text })) : null,
+      el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
+        wl ? null : el('button', { class: 'btn solid', type: 'button', text: 'Join the waitlist', onclick: async (e) => { e.target.disabled = true; try { const r = await planCall({ action: 'waitlist' }); S.prof.plan = r; S.msg = (r.waitlist || {}).text || null; render(); } catch (x) { S.msg = x.message; render(); } } }),
+        grant, pro));
+  }
+  function convertDlg(cv) {
+    const d = el('dialog'), err = el('p', { class: 'err' });
+    const n = el('input', { type: 'number', min: '1', max: String(cv.left), step: '1', value: String(cv.left), style: 'width:100%' });
+    const say = el('p', { class: 'v', style: 'font-size:22px' });
+    const upd = () => { const k = Math.max(0, Math.min(cv.left, Math.floor(Number(n.value) || 0))); say.textContent = num(k) + ' creative credits → ' + num(k * cv.tokens_per_credit) + ' AI tokens'; };
+    n.oninput = upd; upd();
+    d.append(el('form', { class: 'form', onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = '';
+      try { const r = await planCall({ action: 'convert', credits: Math.floor(Number(n.value)) }); d.close(); d.remove(); S.msg = 'Done: ' + num(r.credits) + ' creative credits became ' + num(r.tokens) + ' AI tokens for coding.'; load(); }
+      catch (x) { err.textContent = x.message; }
+    } }, el('h2', { text: 'Use my creative credits for coding instead', style: 'margin:0' }),
+    el('p', { text: 'One way: credits you move become AI tokens for coding and cannot come back. You have ' + num(cv.left) + ' creative credits.' }),
+    el('label', {}, 'Creative credits to move', n), say, err,
+    el('div', { class: 'act', style: 'display:flex;gap:10px' }, el('button', { class: 'btn solid', type: 'submit', text: 'Move them' }), el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
+    document.body.append(d); d.showModal();
+  }
+
   function viewProfile() {
     const p = S.prof;
     $app.textContent = '';
@@ -222,6 +260,7 @@
     }
     const tierReq = (p.requests || []).find((r) => r.type === 'tier' && r.status === 'pending');
     const cards = el('div', { class: 'grid' });
+    cards.append(planCard(p));
     // tier + machine
     const m = p.machine || {};
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
@@ -232,10 +271,15 @@
       p.tier === 'guest' && !rv && !tierReq ? el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Finish setup', onclick: () => viewJoin(null) })) : null,
       el('div', { class: 'act' },
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
-    cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
+    if ((p.plan || {}).state !== 'none') cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a code' }), codeField({ light: true })));   // without the plan, the code box is in the plan card
     const c = p.credits || {};
     cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after your free daily minutes. 1 credit = 1 hour of a small workspace.' })));
-    cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'Credits for AI images and video.' })));
+    const cr = c.creative || {};
+    cards.append(credit('Creative credits', 'creative', cr, el('div', {},
+      cr.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: cr.notice }) : null,
+      cr.media_left != null ? el('p', { text: num(cr.media_left) + ' creative credits left' + (cr.starter && cr.starter.day_credits ? ' · up to ' + num(cr.starter.day_credits) + ' a day' : '') }) : null,
+      el('p', { text: 'Credits for AI images and video.' }),
+      cr.convert && cr.convert.left > 0 ? el('button', { class: 'btn', type: 'button', text: 'Use my creative credits for coding instead', onclick: () => convertDlg(cr.convert) }) : null)));
     const at = c.ai || {};
     const st = at.starter && at.starter.state !== 'expired' && at.starter.state !== 'revoked' ? at.starter : null;   // the sign-up AI starter
     cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('div', {},
@@ -350,6 +394,13 @@
       const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token } });
       S.ai = r.ok ? await r.json() : null;
     } catch { S.ai = null; }
+    if (S.prof && S.prof.plan && S.prof.plan.toast) { S.msg = 'You\'re in: Free plan unlocked.'; planCall({ action: 'seen' }).catch(() => {}); }
+    if (S.prof && S.prof.onboarded && savedCode() && !S.codeTried) {   // a code from a link (?code= or #code=), used once signed in
+      S.codeTried = true;
+      try { const r = await call('/v1/web/access/code', { token: S.me.token, code: savedCode() }); S.prof = r.profile; S.msg = r.redeemed.plan ? (r.redeemed.plan === 'pending' ? 'Invite accepted: your Free plan unlocks when your sign-up is approved.' : 'You\'re in: Free plan unlocked.') : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted.'; }
+      catch (x) { S.msg = x.message; }
+      keepCode('');
+    }
     render();
     if (afterNext()) return;
     let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
@@ -366,6 +417,7 @@
   const qs = new URLSearchParams(location.search);
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
+  { const hc = new URLSearchParams(location.hash.slice(1)).get('code'); if (hc) { keepCode(hc); history.replaceState(null, '', location.pathname + location.search); } }
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
   const hp = new URLSearchParams(location.hash.slice(1));

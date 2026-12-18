@@ -157,7 +157,8 @@
   const usd$ = (n, d) => n == null ? '—' : '$' + Number(n).toFixed(d == null ? 2 : d);
   let aiq = '', aitier = '';
   V.AI = async () => {
-    const [d, u] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined })]);
+    const [d, u, pc, wl] = await Promise.all([ops('ai-budget'), ops('ai-users', { q: aiq, tier: aitier || undefined }), ops('plan-codes'), ops('waitlist')]);
+    const cr = d.creative || {}, pl = d.plan || {};
     const t = d.today, c = d.capacity, s = d.starters, th = d.throttle, st = th.state || {};
     const stat = (k, v, sub) => el('div', { class: 'stat' }, el('span', { text: k }), el('b', { text: v }), el('small', { text: sub || '' }));
     const act = (op, body) => async () => { try { await ops(op, body); go('AI'); } catch (x) { fail(x); } };
@@ -167,16 +168,23 @@
       { name: 'grant_tokens', label: x.tier === 'signed' ? 'Starter size (tokens, new accounts)' : 'Grant size (tokens, new grants)', type: 'number', value: x.grant_tokens },
       { name: 'day_tokens', label: 'Daily cap per person (tokens). Empty = no tier cap', type: 'number', value: x.day_tokens == null ? '' : x.day_tokens, req: false },
       { name: 'refill_tokens', label: 'Refill to (tokens). Empty = no refill', type: 'number', value: x.refill_tokens == null ? '' : x.refill_tokens, req: false },
-      { name: 'refill_days', label: 'Refill every N days', type: 'number', value: x.refill_days }], 'Save',
-    async (v) => { await ops('ai-set', { tier: x.tier, on: v.on === '1', grant_tokens: num(v.grant_tokens), day_tokens: num(v.day_tokens), refill_tokens: num(v.refill_tokens), refill_days: num(v.refill_days) }); go('AI'); });
+      { name: 'refill_days', label: 'Refill every N days', type: 'number', value: x.refill_days },
+      ...(x.tier === 'signed' ? [
+        { name: 'auto_starter', label: 'Every plain sign-up gets the AI starter (off = only the Free plan: invite, waitlist)', options: x.auto_starter ? [['1', 'On'], ['0', 'Off']] : [['0', 'Off'], ['1', 'On']] },
+        { name: 'creative_on', label: 'Free plan includes the creative starter', options: x.creative_on ? [['1', 'On'], ['0', 'Off']] : [['0', 'Off'], ['1', 'On']] },
+        { name: 'creative_credits', label: 'Creative starter (credits; 1 = 1 cent charged, our cost is 1/' + (cr.multiplier || 4) + ')', type: 'number', value: x.creative_credits },
+        { name: 'creative_day_credits', label: 'Creative credits a day per person. Empty = no cap', type: 'number', value: x.creative_day_credits == null ? '' : x.creative_day_credits, req: false }] : [])], 'Save',
+    async (v) => { await ops('ai-set', Object.assign({ tier: x.tier, on: v.on === '1', grant_tokens: num(v.grant_tokens), day_tokens: num(v.day_tokens), refill_tokens: num(v.refill_tokens), refill_days: num(v.refill_days) },
+      x.tier === 'signed' ? { auto_starter: v.auto_starter === '1', creative_on: v.creative_on === '1', creative_credits: num(v.creative_credits), creative_day_credits: num(v.creative_day_credits) } : {})); go('AI'); });
     const editThrottle = () => ask('Influx throttle', [
       { name: 'on', label: 'Watch for an influx', options: [['1', 'On'], ['0', 'Off']] },
       { name: 'signups_per_hour', label: 'New starters per hour that count as an influx', type: 'number', value: th.signups_per_hour },
       { name: 'spend_pct', label: 'Or today’s spend at this % of the ceiling', type: 'number', value: th.spend_pct },
       { name: 'action', label: 'Then', options: [['shrink', 'Shrink new starters'], ['queue', 'Queue new starters']] },
       { name: 'shrink_tokens', label: 'Shrunk starter size (tokens)', type: 'number', value: th.shrink_tokens },
+      { name: 'shrink_creative_credits', label: 'Shrunk creative starter (credits)', type: 'number', value: th.shrink_creative_credits },
       { name: 'hours', label: 'For how many hours', type: 'number', value: th.hours }], 'Save',
-    async (v) => { await ops('ai-set', { throttle: { on: v.on === '1', signups_per_hour: num(v.signups_per_hour), spend_pct: num(v.spend_pct), action: v.action, shrink_tokens: num(v.shrink_tokens), hours: num(v.hours) } }); go('AI'); });
+    async (v) => { await ops('ai-set', { throttle: { on: v.on === '1', signups_per_hour: num(v.signups_per_hour), spend_pct: num(v.spend_pct), action: v.action, shrink_tokens: num(v.shrink_tokens), shrink_creative_credits: num(v.shrink_creative_credits), hours: num(v.hours) } }); go('AI'); });
     const ceiling = () => ask('Daily AI ceiling (all people together, upstream cost)', [{ name: 'usd', label: 'USD a day, at most $' + d.ceiling.max_usd + ' (only an env change raises that)', type: 'number', step: '0.5', value: d.ceiling.usd }], 'Set',
       async (v) => { await ops('ai-ceiling', { usd: Number(v.usd) }); go('AI'); });
     const userActs = (x) => el('span', { class: 'acts' },
@@ -199,7 +207,9 @@
         stat('Per active person', nf(c.avg_tokens_per_active_user_day) + ' tokens', 'a day, last 7 days · ' + usd$(c.avg_upstream_usd_per_active_user_day, 4)),
         stat('Ceiling covers', c.covers_users_per_day == null ? '—' : '~' + nf(c.covers_users_per_day), 'active people a day'),
         stat('Not used yet', nf(d.outstanding.tokens) + ' tokens', 'allowances, ' + usd$(d.outstanding.upstream_usd) + ' upstream if all used'),
-        stat('DeepSeek balance', ds.known ? usd$(ds.usd) : 'unknown', c.provider_days_left == null ? (ds.error || '') : '~' + c.provider_days_left + ' days at this rate')),
+        stat('DeepSeek balance', ds.known ? usd$(ds.usd) : 'unknown', c.provider_days_left == null ? (ds.error || '') : '~' + c.provider_days_left + ' days at this rate'),
+        stat('Creative not used', nf(cr.outstanding_credits) + ' credits', usd$(cr.outstanding_cost_usd) + ' our cost · today ' + nf(cr.today_credits) + ' used'),
+        stat('Free plan', nf(pl.active) + ' people', 'costs us at most ' + usd$(pl.cost_per_free_user_usd) + ' each · ' + nf(pl.waitlist) + ' waiting')),
       el('div', {}, d.lines.map((l) => el('p', { class: 'dim', text: l }))),
       el('div', { class: 'tools' }, btn('Change ceiling', ceiling),
         s.paused ? btn('Resume new starters', () => ask('Resume new starters? People in line get theirs oldest first.', [{ name: 'n', label: 'How many now (empty = all; the rest come ' + s.drip + ' every 5 minutes)', type: 'number', req: false }], 'Resume',
@@ -220,8 +230,25 @@
               async (v) => { await ops('ai-pause', { what: x.tier, reason: v.reason }); go('AI'); })),
           x.refill_tokens ? btn('Refill now', act('ai-refill', { tier: x.tier, now: true })) : null)])),
       el('p', { class: 'dim', text: d.guests + (d.first_use_bonus_tokens ? ' Every account the gateway sees for the first time also gets its own one-time bonus of ' + nf(d.first_use_bonus_tokens) + ' tokens (gateway setting free_allowance_micro), on top of the amounts above.' : '') }),
+      el('div', { class: 'tools' }, h2('Free plan (invite only)'),
+        btn('Make invite codes', () => ask('Free plan invite codes (single use)', [{ name: 'count', label: 'How many', type: 'number', value: '1' },
+          { name: 'expires_days', label: 'Valid for days', type: 'number', value: '30' }, { name: 'note', label: 'Note (who it is for)', req: false },
+          { name: 'email', label: 'Their email (optional: it then applies by itself when they sign in)', type: 'email', req: false }], 'Make',
+        async (v) => { const r = await ops('plan-code-new', { count: Number(v.count), expires_days: Number(v.expires_days), note: v.note, email: v.email || undefined }); await go('AI'); show(r); }), 'solid'),
+        btn('Give it to one person', () => ask('Give the Free plan to one person', [{ name: 'who', label: '@handle, supportID or email' }], 'Give',
+          async (v) => { await ops('plan-grant', { who: v.who }); go('AI'); })),
+        el('span', { class: 'dim', text: nf(pl.active) + ' have it, ' + nf(pl.pending) + ' held until approval, ' + nf(pc.open) + ' open codes. New people get: ' + nf(s.size_now) + ' AI tokens + ' + nf(cr.starter_credits) + ' creative credits (' + usd$(pl.cost_per_free_user_usd) + ' at most). Plain sign-ups: ' + (pl.auto_starter ? 'AI starter on' : 'compute only') + '.' })),
+      table(['Code', 'State', 'Note', 'For', 'Made', 'Expires', 'Used by', ''], pc.codes.slice(0, 50).map((x) => [el('code', { text: x.code }), tag(x.state, x.state === 'open' ? 'ok' : ''), x.note, x.for_email || '', when(x.created), when(x.expires), x.used_by || '',
+        x.state === 'open' ? btn('Revoke', act('plan-code-revoke', { code: x.code })) : null]), 'No invite codes yet.'),
+      el('div', { class: 'tools' }, h2('Waitlist', wl.count),
+        wl.count ? btn('Invite next N', () => ask('Invite the next people on the waitlist? They get the Free plan at once (nothing to type) and see “You’re in” next time they open LogicPacks. No email is sent.', [{ name: 'n', label: 'How many, oldest first', type: 'number', value: String(Math.min(10, wl.count)) }], 'Invite',
+          async (v) => { await ops('waitlist-invite', { n: Number(v.n) }); go('AI'); }), 'solid') : null,
+        pl.next_50_usd_day != null && wl.count ? el('span', { class: 'dim', text: 'The next 50 add about ' + usd$(pl.next_50_usd_day) + ' a day at today’s average (at most ' + usd$(pl.next_50_max_usd) + ' in all).' }) : null,
+        el('span', { class: 'dim', text: nf(wl.invited) + ' invited so far.' })),
+      table(['#', 'Who', 'Tier', 'Joined', ''], wl.waiting.map((x, i) => [i + 1, el('span', {}, '@' + x.handle, x.support_id ? el('small', { text: ' ' + x.support_id }) : null), x.tier, ago(x.joined_at),
+        el('span', { class: 'acts' }, btn('Invite', act('waitlist-invite', { who: '@' + x.handle })), btn('Remove', act('waitlist-remove', { who: '@' + x.handle })))]), 'Nobody is waiting.'),
       el('div', { class: 'tools' }, h2('Influx throttle'), btn('Change', editThrottle), st.active ? btn('End it now', act('ai-resume', { what: 'throttle' })) : null),
-      el('p', { class: 'dim', text: th.on ? 'On: ' + th.signups_per_hour + ' new starters an hour or ' + th.spend_pct + '% of the ceiling → ' + (th.action === 'queue' ? 'queue new starters' : 'new starters get ' + nf(th.shrink_tokens) + ' tokens') + ' for ' + th.hours + 'h, and an alert to Waleed' + (d.alerts ? '' : ' (ledger only: LP_AI_ALERT_URL is not set)') + '.' : 'Off.' }),
+      el('p', { class: 'dim', text: th.on ? 'On: ' + th.signups_per_hour + ' new starters an hour or ' + th.spend_pct + '% of the ceiling → ' + (th.action === 'queue' ? 'queue new starters' : 'new starters get ' + nf(th.shrink_tokens) + ' tokens and ' + nf(th.shrink_creative_credits) + ' creative credits') + ' for ' + th.hours + 'h, and an alert to Waleed' + (d.alerts ? '' : ' (ledger only: LP_AI_ALERT_URL is not set)') + '.' : 'Off.' }),
       h2('Last 7 days (UTC)'), table(['Day', 'People', 'Team', 'Calls', 'Tokens', 'Upstream', 'Charged'], d.days.slice().reverse().map((x) => [x.day, x.active_people, x.active - x.active_people, nf(x.calls), nf(x.lp_tokens), usd$(x.upstream_usd, 3), usd$(x.charged_usd, 3)])),
       h2('People'), el('form', { class: 'tools', onsubmit: find }, q, ts, el('button', { class: 'btn sm solid', text: 'Search' })),
       table(['Who', 'Tier', 'Tokens left', 'Today', '7 days', 'Daily cap', 'Starter', 'Last use', ''], u.users.map((x) => [
