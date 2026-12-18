@@ -105,36 +105,30 @@ button.lbl{background:none;border:0;color:inherit;font:inherit;font-size:13px;op
  .bg{filter:brightness(.95)}
 }
 
-/* ===== light hero only (new hero film, 2026-12-19); everything below stays dark ===== */
-.hero{background:#f8f8fd;color:#121520}
-.hero .bg{filter:blur(1.2px);object-position:62% 50%}
-.hero .shade{background:radial-gradient(ellipse 62% 34% at 50% 46%,rgba(248,248,253,.94) 40%,rgba(248,248,253,.55) 70%,rgba(248,248,253,0) 100%),linear-gradient(180deg,rgba(248,248,253,.9) 0,rgba(248,248,253,0) 16%),linear-gradient(0deg,rgba(248,248,253,.97) 0,rgba(248,248,253,.85) 22%,rgba(248,248,253,0) 40%)}
-.hero .brand svg{color:#3347ed}
-.hero h1{text-shadow:none}
-.hero h1 em,.hero .slot.hot .lay:not(.out){color:#3347ed}
-.hero .btn{background:#3347ed;color:#fff}.hero .btn:hover{background:#2037c8}
-.hero .btn.ghost{background:rgba(18,21,32,.07);color:#121520;backdrop-filter:blur(6px)}.hero .btn.ghost:hover{background:rgba(18,21,32,.13)}
-.hero .btn:focus-visible,.hero .nav a:focus-visible{outline-color:#3347ed}
-.hero .cue{color:#474e71;opacity:1}.hero .cue:hover{color:#3347ed}
-.hero .chip{background:rgba(255,255,255,.85);border:1px solid #e3e5f2;color:#2a2f45}
-.hero .lbl{opacity:1;color:#474e71}
-.hero .cp{background:#fff;border:1px solid #e3e5f2;border-left:3px solid #3347ed}
-.hero .cp code{color:#121520}
-.hero .cp button{background:#3347ed;color:#fff}
-@media (prefers-reduced-motion:reduce){.hero .wrap{background:none}.hero .bg{display:block}}
-@media (max-width:640px){
- .hero .shade{background:radial-gradient(ellipse 110% 30% at 50% 50%,rgba(248,248,253,.95) 45%,rgba(248,248,253,.5) 80%,rgba(248,248,253,.15) 100%),linear-gradient(0deg,rgba(248,248,253,.97) 0,rgba(248,248,253,0) 32%)!important}
- .hero .bg{filter:blur(1px);object-position:70% 50%}
- .hero button.lbl{border-color:#d9dcee;background:#fff;color:#121520}.hero .lbl-m{color:#3347ed}
-}
+/* ===== new loops + Geist display type (2026-12-19) ===== */
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(assets/fonts/Geist-VF.woff2) format('woff2')}
+.bg{filter:none}
+.shade{background:radial-gradient(ellipse 60% 42% at 50% 50%,rgba(5,7,10,.42) 20%,rgba(5,7,10,0) 100%),linear-gradient(180deg,rgba(5,7,10,.7) 0,rgba(5,7,10,0) 16%),linear-gradient(0deg,rgba(5,7,10,.9) 0,rgba(5,7,10,.55) 22%,rgba(5,7,10,0) 42%)}
+h1,.ct h2{font-family:Geist,Alexandria,system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
+h1{font-size:clamp(34px,4.4vw,74px);line-height:1.02;text-shadow:none}
+/* see-through type: bright at the top, melting into the film at the bottom */
+h1 .lay,h1 .tail,h1 .ch,.ct h2{background:linear-gradient(180deg,rgba(255,255,255,.98) 15%,rgba(255,255,255,.62) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,.ct h2{filter:drop-shadow(0 1px 14px rgba(0,0,0,.4))}
+h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background:linear-gradient(180deg,#8ff09a 10%,rgba(95,208,104,.62) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.ghost{background:rgba(242,244,239,.1);border:1px solid rgba(242,244,239,.22);backdrop-filter:blur(10px)}
+.il{filter:none}
+.ishade{background:radial-gradient(ellipse 58% 40% at 50% 48%,rgba(5,7,10,.55) 20%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 28%)}
+.ct h2{font-size:clamp(40px,6vw,96px)}
+.cred{display:block;margin-top:10px;font-size:11px;opacity:.45}
+@media (max-width:640px){.shade{background:radial-gradient(ellipse 100% 36% at 50% 48%,rgba(5,7,10,.5) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 34%)!important}.bg{filter:none}.ishade{background:radial-gradient(ellipse 100% 40% at 50% 48%,rgba(5,7,10,.6) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 30%)}}
+@media (prefers-reduced-motion:reduce){.bg{display:block}.wrap{background:none}}
 </style>
 <link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">
 </head>
 <body>
 <div class="hero">
-<video class="bg" id="bg" autoplay muted loop playsinline preload="metadata" poster="assets/hero/poster.jpg" aria-hidden="true">
-  <source src="assets/hero/bg.mp4" type="video/mp4">
-</video>
+<video class="bg" id="bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<script>(function(){var o=matchMedia("(max-aspect-ratio:4/5)").matches?"m":"d",v=document.getElementById("bg");window.LPO=o;v.poster="assets/loops/"+o+"/hero.jpg";v.src="assets/loops/"+o+"/hero.mp4"})()</script>
 <div class="shade" aria-hidden="true"></div>
 <div class="wrap">
   <header class="nav">
@@ -160,11 +154,11 @@ button.lbl{background:none;border:0;color:inherit;font:inherit;font-size:13px;op
 </div>
 <section class="inside" id="inside" aria-label="What's inside a workspace" style="--n:5">
   <div class="stick">
-    <video class="il" data-i="0" muted loop playsinline preload="none" poster="assets/inside/coding.jpg" data-src="assets/inside/coding.mp4" aria-hidden="true"></video><video class="il" data-i="1" muted loop playsinline preload="none" poster="assets/inside/together.jpg" data-src="assets/inside/together.mp4" aria-hidden="true"></video><div class="il gpul" data-i="2" aria-hidden="true"><div class="gr"></div><div class="gr rev"></div><div class="gr"></div></div><video class="il" data-i="3" muted loop playsinline preload="none" poster="assets/inside/creative.jpg" data-src="assets/inside/creative.mp4" aria-hidden="true"></video><video class="il" data-i="4" muted loop playsinline preload="none" poster="assets/inside/access.jpg" data-src="assets/inside/access.mp4" aria-hidden="true"></video>
-    <div class="ishade" aria-hidden="true"></div>
+        <video class="il" data-i="0" muted loop playsinline preload="none" data-n="coding" aria-hidden="true"></video><video class="il" data-i="1" muted loop playsinline preload="none" data-n="together" aria-hidden="true"></video><video class="il" data-i="2" muted loop playsinline preload="none" data-n="gpus" aria-hidden="true"></video><video class="il" data-i="3" muted loop playsinline preload="none" data-n="creative" aria-hidden="true"></video><video class="il" data-i="4" muted loop playsinline preload="none" data-n="access" aria-hidden="true"></video>
+    <div class="ishade" aria-hidden="true"></div><script>[].forEach.call(document.querySelectorAll(".il[data-n]"),function(v){var b="assets/loops/"+(window.LPO||"d")+"/"+v.dataset.n;v.poster=b+".jpg";v.dataset.src=b+".mp4"})</script>
     <span class="kick ktop">Inside every workspace</span>
     <div class="icol"><div class="rail"><ol class="chap"><li data-i="0"><button type="button">Agentic coding</button></li><li data-i="1"><button type="button">Collaborative</button></li><li data-i="2"><button type="button">Frontier GPUs</button></li><li data-i="3"><button type="button">Creative Studio</button></li><li data-i="4"><button type="button">Access you control</button></li></ol></div></div>
-    <div class="itext"><div class="ct" data-i="0"><h2>Agentic coding</h2><p>Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready. Open a folder and give it a task.</p></div><div class="ct" data-i="1"><h2>Collaborative</h2><p>Invite anyone with a link and work in the same project, live. Crazy fast: a chat turn lands in under 2 seconds.</p></div><div class="ct" data-i="2"><h2>Frontier GPUs</h2><p>H200, H100, A100 and the RTX line. Attach one when the work needs it, by the hour.</p></div><div class="ct" data-i="3"><h2>Creative Studio</h2><p>Images and video in the same workspace: Nano Banana, Seedance, Seedream, GPT Image and more.</p></div><div class="ct" data-i="4"><h2>Access you control</h2><p>Add people by email, handle or link. Pick the projects they see, share AI credits, take access back any time.</p></div><a class="btn" href="https://machines.techrealm.online/">Start now</a></div>
+    <div class="itext"><div class="ct" data-i="0"><h2>Agentic coding</h2><p>Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready. Open a folder and give it a task.</p></div><div class="ct" data-i="1"><h2>Collaborative</h2><p>Invite anyone with a link and work in the same project, live. Crazy fast: a chat turn lands in under 2 seconds.</p><small class="cred">Earth textures: Solar System Scope, CC BY 4.0</small></div><div class="ct" data-i="2"><h2>Frontier GPUs</h2><p>H200, H100, A100 and the RTX line. Attach one when the work needs it, by the hour.</p></div><div class="ct" data-i="3"><h2>Creative Studio</h2><p>Images and video in the same workspace: Nano Banana, Seedance, Seedream, GPT Image and more.</p></div><div class="ct" data-i="4"><h2>Access you control</h2><p>Add people by email, handle or link. Pick the projects they see, share AI credits, take access back any time.</p></div><a class="btn" href="https://machines.techrealm.online/">Start now</a></div>
     <div class="ibar" aria-hidden="true"><i></i></div>
   </div>
 </section>
@@ -218,10 +212,6 @@ C.forEach(function(li,i){li.querySelector('button').addEventListener('click',fun
 document.addEventListener('visibilitychange',function(){if(document.hidden)vid(cur,false);else if(near)vid(cur,true)});
 set(0);
 var hb=document.getElementById('bg'),hero=document.querySelector('.hero');if(hb&&hero)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!rm&&!save){var p=hb.play();if(p&&p.catch)p.catch(function(){})}}else hb.pause()}).observe(hero);
-var nv=document.querySelector('.track svg path[fill="#76B900"]');nv=nv&&nv.parentNode.outerHTML;var rows=sec.querySelectorAll('.gr');
-function gpus(list){if(!nv||!list.length)return;var h=list.map(function(g){return '<span class="gc">'+nv+'<span><b>'+g.n.replace(/[<&]/g,'')+'</b>'+(g.v?'<br><small>'+g.v+' GB</small>':'')+'</span></span>'}).join('');rows.forEach(function(r,i){var o=list.length?i%list.length:0;r.innerHTML=h+h})}
-gpus([{n:'H200',v:141},{n:'H100',v:80},{n:'A100',v:80},{n:'L40S',v:48},{n:'RTX 5090',v:32},{n:'RTX 4090',v:24},{n:'RTX A6000',v:48}]);
-fetch('/gpu-prices.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var seen={},l=[];d.models.filter(function(m){return m.gpu&&m.available!==0}).sort(function(a,b){return (b.median_usd_h||0)-(a.median_usd_h||0)}).forEach(function(m){var k=m.gpu.replace(/ (SXM\d?|PCIE|NVL)$/i,'');if(!seen[k]){seen[k]=1;l.push({n:k,v:m.vram_gb})}});gpus(l)}).catch(function(){});
 })();
 (function(){var b=document.getElementById('ownBtn');if(!b)return;b.addEventListener('click',function(){if(innerWidth>640)return;var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();
 </script>
