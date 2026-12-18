@@ -47,6 +47,11 @@ p{margin:clamp(18px,2.4vw,28px) 0 0;font-size:clamp(16px,1.45vw,20px);line-heigh
 .cp code{flex:1;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe9d1}
 .cp button{flex:none;background:#5fd068;color:#05070a;border:0;font:700 14px Alexandria,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
 button.btn{border:0;cursor:pointer;font-family:inherit}
+.slot{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;white-space:nowrap;padding:0 .02em .14em;margin-bottom:-.14em;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.slot .lay{display:inline-block}
+.slot .lay.in{position:absolute;left:.02em;top:0}
+.slot .ch{display:inline-block;will-change:transform}
+.slot.hot .lay:not(.out){color:#5fd068;transition:color 1.4s ease .5s}
 </style>
 <link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">
 </head>
@@ -61,7 +66,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
     <nav><a class="hide-s" href="/research/">Research</a><a class="hide-s" href="/docs">Docs</a><a class="hide-s" href="/grants/">Grants</a><a href="https://machines.techrealm.online/">Workspaces</a></nav>
   </header>
   <main>
-    <h1>Ready-to-use workspaces for the <em>agentic era</em>.</h1>
+    <h1 aria-label="Ready-to-use workspaces for the agentic era."><span aria-hidden="true"><span class="slot" id="w1"><span class="lay">Ready-to-use</span></span> <span class="slot" id="w2"><span class="lay">workspaces</span></span> for the <em>agentic era</em>.</span></h1>
     <div class="go">
       <a class="btn ghost" href="/research/">Research</a>
       <button class="btn" id="startBtn" aria-expanded="false" aria-controls="startPop">Start now</button>
@@ -80,6 +85,24 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)v.pau
 b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
 c.addEventListener('click',function(){var t=document.getElementById('agentPrompt').textContent;var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)};
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)});})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var A=document.getElementById('w1'),B=document.getElementById('w2');if(!A||!A.animate)return;
+var seq=[['Ready-to-use','workspaces'],['Collaborative','workspaces'],['Instant','workspaces'],['Instant','projects'],['Shareable','apps'],['Ready-to-use','packs']];
+var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:-9999px';A.parentNode.appendChild(ms);
+function chars(t){var f=document.createDocumentFragment();for(var i=0;i<t.length;i++){var c=document.createElement('span');c.className='ch';c.textContent=t[i]===' '?'\u00a0':t[i];f.appendChild(c)}return f}
+function roll(slot,t){var cur=slot.querySelector('.lay:not(.out)');if(!cur||cur.textContent===t)return;
+ms.textContent=t;var w0=slot.getBoundingClientRect().width,w1=ms.getBoundingClientRect().width+slot.offsetWidth-cur.getBoundingClientRect().width;
+slot.style.width=w0+'px';
+var oldL=cur;oldL.classList.add('out');if(!oldL.querySelector('.ch')){var tx=oldL.textContent;oldL.textContent='';oldL.appendChild(chars(tx))}
+var nl=document.createElement('span');nl.className='lay in';nl.appendChild(chars(t));slot.appendChild(nl);
+var o=oldL.querySelectorAll('.ch'),n=nl.querySelectorAll('.ch'),ease='cubic-bezier(.2,.8,.2,1)';
+for(var i=0;i<o.length;i++)o[i].animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-105%)',opacity:0}],{duration:420,delay:i*22,easing:ease,fill:'forwards'});
+for(var j=0;j<n.length;j++)n[j].animate([{transform:'translateY(105%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:520,delay:120+j*26,easing:ease,fill:'backwards'});
+requestAnimationFrame(function(){slot.style.width=w1+'px'});
+slot.classList.remove('hot');void slot.offsetWidth;slot.classList.add('hot');
+setTimeout(function(){oldL.remove();nl.classList.remove('in');slot.style.width='';setTimeout(function(){slot.classList.remove('hot')},50)},140+n.length*26+560)}
+var k=0;function step(){if(document.hidden)return;k=(k+1)%seq.length;roll(A,seq[k][0]);setTimeout(function(){roll(B,seq[k][1])},A.textContent===seq[k][0]?0:160)}
+setTimeout(function(){step();setInterval(step,2800)},3200);})();
 </script>
 </body>
 </html>
