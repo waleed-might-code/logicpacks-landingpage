@@ -8,7 +8,7 @@ window.LPKeys = (() => {
     models: ['AI models', 'Chat and code models'],
     creative: ['Images and video', 'Paid from your creative grant'],
     gpu: ['GPUs', 'Paid from heavy compute'],
-    compute: ['Machines and apps', 'Paid from compute credits'],
+    compute: ['Workspaces and apps', 'Paid from compute credits'],
   };
   const SOON = [];                   // service ids the server does not take yet (shown as "Opening soon")
   const MACHINE_KEYS = true;         // a signed-in person's machine gets its own key at every start (it ends when the machine stops)
@@ -63,7 +63,7 @@ window.LPKeys = (() => {
         try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
       };
       return el('div', { class: 'acard k-item' },
-        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your machine · ' : '') + k.hint })),
+        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint })),
         el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
         use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
         el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
@@ -79,13 +79,13 @@ window.LPKeys = (() => {
           el('p', { text: 'We show it once. Keep it private: whoever has it can spend your credits.' }),
           el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Copy key', onclick: copy(ui.secret.text) }), el('button', { class: 'btn', type: 'button', text: 'Done', onclick: () => { ui.secret = null; draw(); } }))) : null,
         ui.msg ? el('p', { role: 'status', class: 'k-msg', text: ui.msg }) : null,
-        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. It can also start GPUs and wake your machines. You choose what each key can use and how much it can spend.' }),
+        ui.open === 'new' ? form(null) : el('div', { class: 'k-new' }, el('p', { text: 'One key for AI models, images and video. It can also start GPUs and wake your workspaces. You choose what each key can use and how much it can spend.' }),
           el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'New key', onclick: () => { ui.open = 'new'; ui.msg = ''; draw(); } }),
             el('a', { class: 'btn', href: '/docs/api', target: '_blank', rel: 'noopener', text: 'API docs' }))),
         ...live.map((k) => ui.open === k.id ? form(k) : row(k)),
-        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' A machine you start while signed in already has a key: open its terminal and type lpm-ai to see what is ready.' : '') }),
+        el('div', { class: 'acard' }, el('h2', { text: 'Where to use it' }), el('p', { text: 'Any app that works with OpenAI works with these two settings.' + (MACHINE_KEYS ? ' A workspace you start while signed in already has a key: open its terminal and type lpm-ai to see what is ready.' : '') }),
           el('pre', { class: 'k-code', text: 'OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=your LogicPacks key' }), el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Copy', onclick: copy('OPENAI_BASE_URL=' + BASE + '\nOPENAI_API_KEY=') })),
-          el('p', { text: 'For machines and GPUs, send the same key as "Authorization: Bearer" to these addresses. Starting a GPU uses heavy compute credits.' }),
+          el('p', { text: 'For workspaces and GPUs, send the same key as "Authorization: Bearer" to these addresses. Starting a GPU uses heavy compute credits.' }),
           el('pre', { class: 'k-code', text: 'GET  ' + HOST + '/machines\nPOST ' + HOST + '/machines/<name>/start\nPOST ' + HOST + '/machines/<name>/stop\nGET  ' + HOST + '/gpu/launch\nPOST ' + HOST + '/gpu/launch/<id>/stop' })),
       ].filter(Boolean));
     }
@@ -126,20 +126,20 @@ Keep the key on the server, never in the browser. Handle these answers clearly: 
 Write a test that makes one real call, run it, and show me the output.`],
     ['Render 3D on a GPU', 'gpu', 'Blender and other work that needs a graphics card.', `Render this on a GPU: [your scene or file, the size, how many frames]
 
-Work in my LogicPacks machine: the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp gpu --help" first, then "lp gpu prices" and "lp gpu credits".
+Work in my LogicPacks workspace (a Linux computer in the cloud): the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp gpu --help" first, then "lp gpu prices" and "lp gpu credits".
 Pick the cheapest GPU that fits the job. An RTX 3060 is enough for most Blender scenes.
 Render one small frame first and work out the time and credits for the full job. Tell me that number before you go on.
-Save the result to my machine, then stop the GPU and show me "lp gpu status" so I know nothing is still running.`],
+Save the result to my workspace, then stop the GPU and show me "lp gpu status" so I know nothing is still running.`],
     ['Put my app online', 'compute', 'It wakes up when someone opens its link.', `Put this app online: [the folder or repo]
 
-Work in my LogicPacks machine: the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp deploy --help" first.
+Work in my LogicPacks workspace (a Linux computer in the cloud): the "lp" command is ready there and already signed in. Run "lpm-ai" to see what I can use. Read "lp deploy --help" first.
 The app sleeps when nobody uses it and wakes when its link is opened, so it must start by itself, read its port from PORT and save its data to disk.
 Check for secrets in the code before you deploy. Afterwards open the link, test the main action, and show me what you got.`],
-    ['Learn Linux, Python or security', null, 'Step by step, in a machine that is already set up.', `Teach me: [Linux, Python or security] from my level: [beginner / some experience]
+    ['Learn Linux, Python or security', null, 'Step by step, in a workspace that is already set up.', `Teach me: [Linux, Python or security] from my level: [beginner / some experience]
 
-I have a LogicPacks machine open in the browser, with everything installed.
+I have a LogicPacks workspace (a Linux computer in the cloud) open in the browser, with everything installed.
 Give me one small task at a time. Wait for my output before the next one. If I get it wrong, explain why instead of giving me the answer at once.
-For security, only use the practice targets inside my own machine. Never scan or test anything that is not mine.`],
+For security, only use the practice targets inside my own workspace. Never scan or test anything that is not mine.`],
   ];
 
   // What people pay, read from the gateway on the date shown. The live list is GET /ai/v1/models.
@@ -152,7 +152,7 @@ For security, only use the practice targets inside my own machine. Never scan or
 
   function prompts(box, { el }) {
     box.replaceChildren(
-      el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your machine, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
+      el('p', { class: 'k-intro', text: 'Copy one, fill in the [brackets], and paste it into OpenCode in your workspace, or any AI that can run commands. It tells the AI which tools to use, to say what is missing, and to prove the result.' }),
       ...PROMPTS.filter(([, need]) => !SOON.includes(need) && (MACHINE_KEYS || !['gpu', 'compute'].includes(need))).map(([title, need, what, text]) => {
         const full = text + '\n\n' + RULES;
         const b = el('button', { class: 'btn solid', type: 'button', text: 'Copy prompt', onclick: async () => { try { await navigator.clipboard.writeText(full); b.textContent = 'Copied'; } catch { b.textContent = 'Open it and copy'; } setTimeout(() => { b.textContent = 'Copy prompt'; }, 1600); } });

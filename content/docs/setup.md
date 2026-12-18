@@ -43,7 +43,7 @@ Remove everything: `logicpacks uninstall` (keeps your vault and notes unless `--
 
 # Reference
 
-This page is for you, the person setting LogicPacks up. It explains what to install, what it changes on your machine,
+This page is for you, the person setting LogicPacks up. It explains what to install, what it changes in your workspace,
 and which command does what. It does not give instructions to AI agents.
 
 ## Install (once)
@@ -59,14 +59,14 @@ command `/usr/bin/lp` exists; if `lp --version` does not print `lp 1.x`, use `lo
 
 `logicpacks mcp install <claude|codex|opencode|cursor|gemini> --apply` adds the LogicPacks MCP server to that agent, and
 `logicpacks skill sync` installs the small local `logicpacks` skill into your agents' skill folders. That skill is a
-markdown file on your machine that you can read (`logicpacks skill show logicpacks`), edit, or remove
+markdown file in your workspace that you can read (`logicpacks skill show logicpacks`), edit, or remove
 (`logicpacks skill rm logicpacks`). It tells your agent to read your preferences first, look for a tested pack before
 improvising, and report a pack's results to you.
 
 **Your OK, enforced by lp:** the first run of a pack someone else wrote stops and asks you (a dialog on your Mac, or your
 terminal) before anything runs. Your agent cannot answer it for you.
 
-Your preferences (`logicpacks me`) are a note on your machine: how you work, what never to do, your technical level,
+Your preferences (`logicpacks me`) are a note in your workspace: how you work, what never to do, your technical level,
 writing style and budget. Agents you connect read them; you confirm or delete what they learn.
 
 ## Command reference
@@ -101,7 +101,7 @@ Every command takes `--json`. Never put key values in notes: they are refused; w
 | "push it publicly" | `lp push [folder] --space <new-space-id> --public` (listed after review) |
 | "update the pack" (after editing files) | `lp push [folder]` again: patch bump + a CHANGELOG.md line, checks re-run |
 | "share X with @ahmed" | `lp share <pack or space or KEY_NAME> @ahmed [--role read\|write] [--ttl 7d]`. Nothing is shared until @ahmed accepts. |
-| "what was shared with me / any invites?" | `lp invites` (`--json` for machines) |
+| "what was shared with me / any invites?" | `lp invites` (`--json` for workspaces) |
 | "accept / reject that invite" | `lp invite accept <id>` / `lp invite reject <id>` |
 | "cancel the invite I sent" | `lp invite cancel <id>` |
 | "stop sharing with @ahmed" | `lp unshare <thing> @ahmed` (immediate) |
@@ -117,7 +117,7 @@ Every command takes `--json`. Never put key values in notes: they are refused; w
 | "add my OpenAI key" | ask the user to run `lp key add OPENAI_API_KEY --provider openai` themselves (it reads the value from the prompt or stdin) |
 | "which keys can I use?" | `lp keys` (`--json`): names, masked hints, where they work. Never the values. |
 | "call the API with my key" | `lp run --keys OPENAI_API_KEY -- <command>` (the command sees a placeholder; LogicPacks keys puts the real key on the wire) |
-| "let @ahmed use my key" | `lp share OPENAI_API_KEY @ahmed --ttl 7d`, then `lp host up` on this machine |
+| "let @ahmed use my key" | `lp share OPENAI_API_KEY @ahmed --ttl 7d`, then `lp host up` in this workspace |
 | "remove / kill that key" | `lp key kill <NAME>` (deletes it and revokes every grant) |
 | "review pack X" | `lp review <space>/<pack>@<version> --verdict approve\|reject\|needs-work --notes "<what you checked and saw>"` |
 | "tell the team on Discord/Slack/Telegram/email" | `lp channel add ...` once, then `lp notify <channel> "<text>"` |
@@ -166,8 +166,8 @@ entry and the small `logicpacks` skill to that agent. Remove everything: `logicp
 `--purge` deletes them too).
 
 Handles: lowercase, 3-30 characters, `a-z 0-9 _`, starting with a letter; words like `admin` and `logicpacks` are reserved.
-Your profile is `logicpacks.io/@<handle>`. Signing in on a second machine with the same handle prints a code; approve it from the
-first machine with `lp device approve <code>`.
+Your profile is `logicpacks.io/@<handle>`. Signing in on a second workspace with the same handle prints a code; approve it from the
+first workspace with `lp device approve <code>`.
 
 Registry API: `https://api.logicpacks.io` (override with `LP_REGISTRY` or `lp login --registry <url>`).
 

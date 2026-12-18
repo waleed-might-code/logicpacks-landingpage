@@ -243,7 +243,7 @@ export default function Grants() {
         <span id="apply-agents" aria-hidden="true" /><span id="apply-media" aria-hidden="true" /><span id="apply-ads" aria-hidden="true" /><span id="apply-compute" aria-hidden="true" />
         <p className="px-kicker">Apply</p>
         <h2 className="px-font mt-4 text-[30px] leading-tight text-[#ece8df] sm:text-[40px]">{FORM.title}</h2>
-        <p className={`mt-3 max-w-[40rem] text-[16px] leading-relaxed ${muted}`}>{FORM.lead} Free machines and GPU grants need no form here: <a href="/m" className={link}>start a machine</a> or <a href="/gpu#apply" className={link}>apply for a GPU</a>.</p>
+        <p className={`mt-3 max-w-[40rem] text-[16px] leading-relaxed ${muted}`}>{FORM.lead} Free workspaces and GPU grants need no form here: <a href="/m" className={link}>start a machine</a> or <a href="/gpu#apply" className={link}>apply for a GPU</a>.</p>
         <p hidden data-md={MD_FORM}>{MD_FORM}</p>
         <div data-md-skip="true"><RequestForm program={program} setProgram={setProgram} /></div>
         <p data-testid="grants-by" className={`mt-14 font-mono text-[13px] ${muted}`}>{GRANTS_BY}</p>

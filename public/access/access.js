@@ -119,8 +119,8 @@
     $app.textContent = '';
     $app.append(el('section', { class: 'a-hero' },
       el('p', { class: 'a-k', text: 'access list' }),
-      el('h1', { class: 'a-big', text: 'Get a machine.' }),
-      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get free machine time every day, plus usage credits to start.' }),
+      el('h1', { class: 'a-big', text: 'Get a workspace.' }),
+      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get free workspace time every day, plus usage credits to start.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -202,7 +202,7 @@
       el('h1', { class: 'a-big sid', text: p.support_id }),
       el('p', { class: 'a-lede', text: p.tier === 'guest' ? 'We are reading your note. This usually takes a few seconds.' : 'Share it: founders and the team can find you by this ID.' }),
       el('div', { class: 'share' },
-        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'go', type: 'button', text: 'Open my machine', onclick: openMachine }) : null,
+        p.tier !== 'guest' && p.state === 'active' ? el('button', { class: 'go', type: 'button', text: 'Open my workspace', onclick: openMachine }) : null,
         el('button', { type: 'button', text: 'Copy link', onclick: (e) => { navigator.clipboard.writeText(share); e.target.textContent = 'Copied'; } }),
         el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
         el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
@@ -211,7 +211,7 @@
     const sheet = el('section', { class: 'sheet' });
     if (p.state !== 'active') {
       const unb = (p.requests || []).find((r) => r.type === 'unblock' && r.status === 'pending');
-      sheet.append(el('div', { class: 'blocked' }, el('h2', { text: p.state === 'banned' ? 'Your machines are paused' : 'Your machines are slowed down' }),
+      sheet.append(el('div', { class: 'blocked' }, el('h2', { text: p.state === 'banned' ? 'Your workspaces are paused' : 'Your workspaces are slowed down' }),
         el('p', { text: p.state_reason || 'We saw something unusual on your account.' }), el('p', { text: 'Why so? Tell us and we will look at it.' }),
         unb ? el('span', { class: 'tag wait', text: 'We are looking at your answer' }) : el('button', { class: 'btn solid', type: 'button', text: 'Answer', onclick: () => ask('unblock', 'unblock') })));
     }
@@ -220,15 +220,15 @@
     // tier + machine
     const m = p.machine || {};
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
-      el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly machine' : 'Waiting' }),
-      p.tier === 'signed' && m.until ? el('p', { text: 'Your machine is kept until ' + new Date(m.until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '. Renew it in the last 3 days.' }) : null,
-      p.tier === 'access' ? el('p', { text: 'More machine time every day, compute credits and a creative grant.' }) : null,
+      el('p', { class: 'v', text: p.tier === 'access' ? 'Full' : p.tier === 'signed' ? 'Weekly workspace' : 'Waiting' }),
+      p.tier === 'signed' && m.until ? el('p', { text: 'Your workspace is kept until ' + new Date(m.until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '. Renew it in the last 3 days.' }) : null,
+      p.tier === 'access' ? el('p', { text: 'More workspace time every day, compute credits and a creative grant.' }) : null,
       tierReq ? el('p', {}, el('span', { class: 'tag wait', text: tierReq.flags && tierReq.flags.length ? 'A person will look at it' : 'Approving…' })) : null,
       el('div', { class: 'act' },
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a credits code' }), codeField({ light: true })));
     const c = p.credits || {};
-    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Machines and apps, after your free daily minutes. 1 credit = 1 hour of a small machine.' })));
+    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after your free daily minutes. 1 credit = 1 hour of a small workspace.' })));
     cards.append(credit('Creative grant', 'creative', c.creative || {}, el('p', { text: 'AI images and video.' })));
     const at = c.ai || {};
     cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('p', { text: at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' })));

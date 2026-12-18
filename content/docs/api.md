@@ -1,6 +1,6 @@
 # API and keys
 
-A LogicPacks API key is one key for AI models, images and video, GPUs, and your own machines and apps. You make it on
+A LogicPacks API key is one key for AI models, images and video, GPUs, and your own workspaces and apps. You make it on
 [logicpacks.io/access](https://logicpacks.io/access) under the **API keys** tab, after you sign in.
 
 This page is about keys we manage for you. Keys you already have (OpenAI, Stripe, ...) stay in your local vault: see [keys.md](keys.md).
@@ -19,7 +19,7 @@ A key looks like `lpk_<16 characters>_<43 characters>`. You can have up to 10 ke
 | AI models | chat and code models | your AI tokens |
 | Images and video | image and video models | your video generation (creative) credit |
 | GPUs | launch, check and stop a GPU box | GPU credits |
-| Machines and apps | list, start and stop your own machines and apps | compute credits |
+| Workspaces and apps | list, start and stop your own workspaces and apps | compute credits |
 
 A service you have no grant for is greyed out, with the reason. Ask for a grant on the **Grants** tab of the same page.
 
@@ -30,7 +30,7 @@ Limits per key (leave empty for no limit; the key then stops when your own balan
 - compute credits per day
 
 On each key: **Change** (name, services, limits), **New secret** (the old secret stops working at once), **Delete**
-(it stops working; AI calls at once, machine and GPU calls within about a minute).
+(it stops working; AI calls at once, workspace and GPU calls within about a minute).
 
 A key can never do more than your account. It cannot read or change grants, make other keys, see other people or do
 anything as an admin. If your account is blocked, all its keys stop.
@@ -98,10 +98,10 @@ curl -s https://api.logicpacks.io/ai/v1/videos/vid_... -H "Authorization: Bearer
 - `GET /ai/v1/videos` lists your own video jobs.
 - Models, prices, start and end frames, uploads for references, asset packs and full examples: [media.md](media.md).
 
-## Machines and GPUs
+## Workspaces and GPUs
 
 Base URL: `https://deploy.logicpacks.io/v1`, same key, header `Authorization: Bearer`. The key needs the
-**Machines and apps** service for machines and the **GPUs** service for GPUs.
+**Workspaces and apps** service for workspaces and the **GPUs** service for GPUs.
 
 ```sh
 H="Authorization: Bearer $LOGICPACKS_API_KEY"
@@ -114,16 +114,16 @@ curl -sX POST https://deploy.logicpacks.io/v1/gpu/launch/<id>/stop -H "$H"
 
 Only these routes (and the same for your own apps: list, start, stop, deploy, site upload and rollback, logs, env; see
 [deploys.md](deploys.md)) accept a key. Anything else answers that a
-LogicPacks key can't do it. To start a GPU, the simplest way is `lp gpu launch` inside a machine (below), or see
+LogicPacks key can't do it. To start a GPU, the simplest way is `lp gpu launch` inside a workspace (below), or see
 [/gpu](https://logicpacks.io/gpu).
 
-A machine or GPU that a key started is stopped when that key's daily credit limit is used up. Deleting a key starts nothing
+A workspace or GPU that a key started is stopped when that key's daily credit limit is used up. Deleting a key starts nothing
 new; what it already started runs until its own stop or deadline.
 
-## Inside a LogicPacks machine: no key to paste
+## Inside a LogicPacks workspace: no key to paste
 
-When you are signed in, every machine you start at [machines.techrealm.online](https://machines.techrealm.online) gets its
-own key. It is a new key at each start and it stops working when the machine stops. Guest machines get none.
+When you are signed in, every workspace you start at [machines.techrealm.online](https://machines.techrealm.online) gets its
+own key. It is a new key at each start and it stops working when the workspace stops. Guest workspaces get none.
 
 ```sh
 lpm-ai                                  # what is ready, and what to ask for when something is not
@@ -141,9 +141,9 @@ and `base_url`). A program that runs as a service loads them at its start:
 set -a; . /lpm-run/ai; set +a
 ```
 
-The key lives in `/lpm-run/ai`, outside the machine's disk, so it is never in a snapshot or an archive. It is also taken
-back when you delete the machine, when you sign out everywhere, and while another person has developer access to that
-machine. It is listed on the API keys tab as "In your machine"; deleting it there takes AI out of that machine.
+The key lives in `/lpm-run/ai`, outside the workspace's disk, so it is never in a snapshot or an archive. It is also taken
+back when you delete the workspace, when you sign out everywhere, and while another person has developer access to that
+workspace. It is listed on the API keys tab as "In your workspace"; deleting it there takes AI out of that workspace.
 
 ## When you run out
 
@@ -173,7 +173,7 @@ large, 429 too fast or a limit reached, 503 the daily limit for everyone is reac
 
 AI is shown in tokens, not money. Invited people and approved requests get an AI tokens grant (450,000 AI tokens for
 DeepSeek). Ask for one at https://logicpacks.io/access?request=ai. Your tokens left show on the Grants tab, on the
-Billing page of your machines, and in `lp agent` (`/usage`).
+Billing page of your workspaces, and in `lp agent` (`/usage`).
 
 ## Prompts
 

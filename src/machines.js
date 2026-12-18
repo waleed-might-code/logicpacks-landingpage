@@ -31,7 +31,7 @@ const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in 
 // gets 1 small machine and 20 credits (= 20 small-hours) a month. The 200-hour Deploy tier needs lp 1.0.22: add it here only
 // after that ships and is verified.
 export const GUEST_FREE = { hours: 20, size: 'small' };
-export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux machine, ${GUEST_FREE.hours} hours a month, no card, no sign-up form.`;
+export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux workspace, ${GUEST_FREE.hours} hours a month, no card, no sign-up form.`;
 // Pop-up terminal (Waleed 2026-12-05: "when u click it opens terminal in browser right there as a pop up"). It uses the
 // Machines agent's embed (<lp-machine run=… source="home"> from EMBED_SCRIPT; the embed draws the terms, the outage note
 // and the Start button itself). Flip `popupLive` per tool only when the Machines agent confirms that tool works for a
@@ -50,31 +50,31 @@ export const LAUNCH_TOOLS = [
 ];
 
 export const MACHINES = {
-  title: 'A Linux machine of your own, over plain ssh',
+  title: 'A Linux workspace of your own, over plain ssh',
   lead: 'One command, nothing to install: every Mac, Linux and Windows 10+ computer has ssh. Your ssh key is your login. Files, installs and history stay between visits; snapshot, restore and archive whenever you like.',
   notice: FREE_TIER_NOTICE,
-  notice2: 'Free machines run on our own hardware in Pakistan. Expect outages; snapshot often.',
+  notice2: 'Free workspaces run on our own hardware in Pakistan. Expect outages; snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
   connect: CONNECT_WAYS,
   start: [
-    [FRONT, 'First time: pick a handle, type yes, and you are in a fresh machine (about 5 seconds). Next time: the same machine.'],
-    [ONE_LINE, 'The fastest way in: straight to a shell on your machine. It makes an ssh key if you have none and connects through the edge closest to you. Windows PowerShell: ' + ONE_LINE_WINDOWS],
-    [`${FRONT} python3 --version`, 'Any command runs in your machine (same on Mac, Linux and Windows). A command with quotes: wrap it in single quotes on Mac/Linux, e.g. \'python3 -c "print(42)"\'. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
-    [`ssh -p 2200 -L 8000:localhost:8000 m.logicpacks.io`, 'Reach a port of your machine from your computer (ssh -R works the other way).'],
+    [FRONT, 'First time: pick a handle, type yes, and you are in a fresh workspace (about 5 seconds). Next time: the same workspace.'],
+    [ONE_LINE, 'The fastest way in: straight to a shell in your workspace. It makes an ssh key if you have none and connects through the edge closest to you. Windows PowerShell: ' + ONE_LINE_WINDOWS],
+    [`${FRONT} python3 --version`, 'Any command runs in your workspace (same on Mac, Linux and Windows). A command with quotes: wrap it in single quotes on Mac/Linux, e.g. \'python3 -c "print(42)"\'. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
+    [`ssh -p 2200 -L 8000:localhost:8000 m.logicpacks.io`, 'Reach a port of your workspace from your computer (ssh -R works the other way).'],
     ['ssh-keygen -t ed25519', 'No ssh key yet? Run this once (press Enter 3 times), then connect again.'],
   ],
   commands: [
-    ['new [image|snapshot] [--size small|medium|large] [--name N]', 'a new machine'],
-    ['new github.com/owner/repo', 'a new machine with the repo cloned (logicpacks add --clone)'],
-    ['ls · credits · images · whoami · help', 'your machines, credits and images'],
+    ['new [image|snapshot] [--size small|medium|large] [--name N]', 'a new workspace'],
+    ['new github.com/owner/repo', 'a new workspace with the repo cloned (logicpacks add --clone)'],
+    ['ls · credits · images · whoami · help', 'your workspaces, credits and images'],
     ['snapshot [name] · snapshots · restore <snapshot> · snapshots rm <name>', 'instant snapshots (copy-on-write); the last 3 automatic ones on session end are kept too. new --from <snapshot> starts another machine from one. In the browser: the Snapshots tab of each machine'],
-    ['archive [machine] · restore <machine>', 'compress a machine to archive storage and bring it back'],
-    ['stop · start · rm <machine> · size <size>', 'stopped machines cost nothing; deleting keeps your named snapshots'],
+    ['archive [workspace] · restore <workspace>', 'compress a workspace to archive storage and bring it back'],
+    ['stop · start · rm <workspace> · size <size>', 'stopped workspaces cost nothing; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
-    ['web · jupyter · code', 'a one-time sign-in link to your machines in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, OpenCode (Claude Code and Codex on the ai image), snapshots and files'],
+    ['web · jupyter · code', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, VS Code, Jupyter, OpenCode (Claude Code and Codex on the ai image), snapshots and files'],
     ['keys · keys add', 'add another computer\'s ssh key to your account'],
-    ['ssh -p 2200 <machine>@m.logicpacks.io', 'straight into a named machine'],
+    ['ssh -p 2200 <workspace>@m.logicpacks.io', 'straight into a named workspace'],
   ],
   images: [
     ['base', 'Ubuntu 24.04, git, curl, build-essential, tmux, vim, python3, uv, the LogicPacks CLI (signed in as you), OpenCode with its free model'],
@@ -91,11 +91,11 @@ export const MACHINES = {
     ['large', '2 vCPU, 2 GB RAM, 25 GB disk (students, when capacity allows)', 'uses credits 4x as fast'],
   ],
   credits: [
-    'Same credits as LogicPacks Deploy. A machine uses credits only while it runs; a stopped machine costs nothing.',
-    'A machine stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
-    'A new key starts as a guest: 1 small machine, 20 hours a month, a public app link for the first 7 days. Linking it to a LogicPacks Deploy account (with lp 1.0.22) gives the free tier: 200 hours a month, 3 machines, public ports.',
-    'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped machines are archived automatically after 14 days (7 for guests) and come back with restore.',
-    'At zero credits machines stop and are never deleted.',
+    'Same credits as LogicPacks Deploy. A workspace uses credits only while it runs; a stopped workspace costs nothing.',
+    'A workspace stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
+    'A new key starts as a guest: 1 small workspace, 20 hours a month, a public app link for the first 7 days. Linking it to a LogicPacks Deploy account (with lp 1.0.22) gives the free tier: 200 hours a month, 3 workspaces, public ports.',
+    'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
+    'At zero credits workspaces stop and are never deleted.',
   ],
   agentsSoon: 'With lp 1.0.22 (next release): logicpacks machine up for agents and scripts, and the same as MCP tools. Until then everything works over ssh.',
   agents: [
@@ -110,19 +110,19 @@ export const MACHINES = {
 // 7 days stopped for guests, 14 for accounts; archives are never purged today. If guest archive/purge rules change
 // (abuse work: 3 days + purge after 30), update the guest line here in the same change.
 export const MACHINE_DURABILITY = [
-  'Your files are never deleted because you ran out of credits: at zero credits a machine stops and waits for you.',
+  'Your files are never deleted because you ran out of credits: at zero credits a workspace stops and waits for you.',
   'Every session end takes an automatic snapshot (the last 3 are kept), on top of the snapshots you make yourself.',
-  'Before a planned stop, every open terminal gets a warning about 6 minutes ahead, with reminders at 5, 2 and 1 minute; then each machine is snapshotted and stopped. In a power emergency the warning can be shorter.',
-  'Stopped machines are archived, not deleted: after 7 days for guests and 14 days with an account. `restore` brings one back, and archives stay restorable for at least 30 days.',
+  'Before a planned stop, every open terminal gets a warning about 6 minutes ahead, with reminders at 5, 2 and 1 minute; then each workspace is snapshotted and stopped. In a power emergency the warning can be shorter.',
+  'Stopped workspaces are archived, not deleted: after 7 days for guests and 14 days with an account. `restore` brings one back, and archives stay restorable for at least 30 days.',
   'Outage history: status.logicpacks.io and the daily record on /how-we-host.',
 ];
 
 export const MACHINE_TERMS = [
   'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal in Pakistan.',
-  'Outbound limits per machine: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; machines from the cyber image reach only the web, DNS and ping. Abuse ends your account.',
+  'Outbound limits per workspace: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; workspaces from the cyber image reach only the web, DNS and ping. Abuse ends your account.',
   `${FREE_TIER_NOTICE} No uptime promise. Snapshot often and keep anything important somewhere else too.`,
-  'Each machine is an isolated sandbox (gVisor) on its own network. We can stop or suspend any machine at any time to protect the service or others.',
-  'We store your handle, your ssh public keys, your machines, snapshots and archives, credit use and the IP address of new sign-ups (to limit abuse). Your LogicPacks token inside your machine is yours and is revoked when the machine is deleted.',
+  'Each workspace is an isolated sandbox (gVisor) on its own network. We can stop or suspend any workspace at any time to protect the service or others.',
+  'We store your handle, your ssh public keys, your workspaces, snapshots and archives, credit use and the IP address of new sign-ups (to limit abuse). Your LogicPacks token inside your workspace is yours and is revoked when the workspace is deleted.',
   'Credits cannot be bought and have no cash value. Early access: limits, sizes and credit amounts can change.',
   'Contact: hello@logicpacks.io or WhatsApp +1 713 632 2262.',
 ];

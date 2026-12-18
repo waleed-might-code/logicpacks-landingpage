@@ -2,7 +2,7 @@
 
 {{STATUS}}
 
-A repo pack makes a code repository runnable by anyone's agent, on their own machine, with no account: real keys if they
+A repo pack makes a code repository runnable by anyone's agent, on their own workspace, with no account: real keys if they
 have them, local stateful mocks with demo data if they don't. It also tells every agent what it may not touch, and checks
 pull requests against those rules. It is a folder you commit: `.logicpacks/` (Pack Protocol 1.1, section 12).
 
@@ -99,13 +99,13 @@ logicpacks contributor grant --link STRIPE_SECRET_KEY --for 1d --profile read-on
 logicpacks contributor revoke @someone STRIPE_SECRET_KEY
 ```
 
-The contributor never sees the key: LogicPacks keys proxies the provider from the maintainer's machine, and the profile
+The contributor never sees the key: LogicPacks keys proxies the provider from the maintainer's workspace, and the profile
 (overlay rules) limits what the key may do. Without a profile, the grant is refused.
 
 ## Private part
 
 Files a repo can't hold (an `.env.local`, a schema dump) go in `.logicpacks/private/`. `logicpacks push --private-part`
-encrypts them on your machine and seals the key for each device of each person you granted
+encrypts them in your workspace and seals the key for each device of each person you granted
 (`logicpacks contributor grant @someone --private-part`, then push again). `logicpacks up` on a granted device fetches them;
 anyone else gets "not shared with you". The registry stores only ciphertext and never lists private files.
 

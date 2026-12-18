@@ -7,7 +7,7 @@ lp login      # opens logicpacks.io in your browser: sign in, check the code, pr
 lp deploy     # in your project folder: builds and deploys, prints your URL
 ```
 
-Inside a LogicPacks machine you skip `lp login`: the machine already carries your key. Run `lp deploy`.
+Inside a LogicPacks workspace you skip `lp login`: the workspace already carries your key. Run `lp deploy`.
 
 ## What happens
 
@@ -46,12 +46,12 @@ lp deploy ci --set-secrets    # writes .github/workflows/logicpacks-deploy.yml a
 ```
 
 The only secret is `LOGICPACKS_API_KEY`. `--set-secrets` uses this computer's key; a separate key per repo is cleaner:
-make one on [logicpacks.io/access](https://logicpacks.io/access?tab=keys) with only **Machines and apps** on, then
+make one on [logicpacks.io/access](https://logicpacks.io/access?tab=keys) with only **Workspaces and apps** on, then
 `gh secret set LOGICPACKS_API_KEY`. main goes to production, other branches to previews, a deleted branch removes its preview.
 
 ## Your key
 
-`lp login` gives this computer its own key, named `lp login: <computer>`, with **Machines and apps** (and **AI models** when
+`lp login` gives this computer its own key, named `lp login: <computer>`, with **Workspaces and apps** (and **AI models** when
 your account has AI tokens). It sits in your local vault; `lp deploy`, `lp agent`, `lp mcp` and CI use it. `lp whoami` shows
 who you are; `lp logout` forgets the key here. Switch a key off any time under **API keys** on logicpacks.io/access.
 
@@ -87,15 +87,15 @@ lp deploy domain ls | rm www.example.com
 lp cloudflare status | logout             # use <account> when you have several
 ```
 
-`lp deploy domain add` starts the Cloudflare sign-in by itself when you are not signed in. In a LogicPacks machine you can
-also connect from the machine page: **Share** tab, **Connect Cloudflare**.
+`lp deploy domain add` starts the Cloudflare sign-in by itself when you are not signed in. In a LogicPacks workspace you can
+also connect from the workspace page: **Share** tab, **Connect Cloudflare**.
 
 How it works: lp puts a small Worker on your domain, in your account, that passes every request to your app at
 `<app>-<you>.techrealm.online`. The domain must be a zone in your Cloudflare account (the free plan is fine). If it is not
 there yet, lp says how to add it: add the site on dash.cloudflare.com, then switch the nameservers at your registrar.
 Workers on the free plan answer 100,000 requests a day; that limit is on your account.
 
-The sign-in is Cloudflare's own (the same as `wrangler login`) and stays on your computer or in your machine. LogicPacks
+The sign-in is Cloudflare's own (the same as `wrangler login`) and stays on your computer or in your workspace. LogicPacks
 never sees it.
 
 ## Your own Cloudflare Pages instead

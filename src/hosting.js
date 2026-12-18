@@ -154,7 +154,7 @@ export function hostingView(h = HOSTING) {
 // Planned power-cut stops: live 2026-12-06 (Machines agent tested; coordinator confirmed the sentence). Counts come from
 // the node's planned-events log via scripts/update-hosting.py (summary.planned_stops).
 export const PLANNED_STOP_LIVE = true;
-export const PLANNED_STOP = 'When a cut is predicted, running machines get a 6-minute warning, are saved and paused, and start again by themselves once power is stable.';
+export const PLANNED_STOP = 'When a cut is predicted, running workspaces get a 6-minute warning, are saved and paused, and start again by themselves once power is stable.';
 
 // A donation or sponsor link for "Support the initiative". Empty = no link (the dialog shows the email only).
 export const SUPPORT_URL = '';
@@ -180,8 +180,8 @@ export const NEXT_HARDWARE = [
 
 // What runs on it: raw bare-metal compute, virtualised. Each item is marked live or planned.
 export const WE_HOST = [
-  ['Linux machines', 'live', '/machines'],
+  ['Linux workspaces', 'live', '/machines'],
   ['Sandboxes and set environments (python, node, data, ai, cyber)', 'live', '/machines#images'],
   ['Packs, inside our own ecosystem', 'live', '/packs'],
-  ['Android machines', 'planned', null],
+  ['Android workspaces', 'planned', null],
 ];

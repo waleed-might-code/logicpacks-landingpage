@@ -21,7 +21,7 @@ describe('/reviewers', () => {
     render(<MemoryRouter initialEntries={['/reviewers']}><Reviewers /></MemoryRouter>);
     expect(REVIEWERS.steps).toHaveLength(6);
     expect(screen.getByTestId('reviewers-steps').textContent).toContain('Send your reviewer ID');
-    expect(screen.getByTestId('reviewers-tab-security').textContent).toBe('Review machine security');
+    expect(screen.getByTestId('reviewers-tab-security').textContent).toBe('Review workspace security');
     expect(screen.getByTestId('security-rules').textContent).toContain('No denial of service');
     expect(screen.getByTestId('security-areas').textContent).toContain('runsc-lpmvps');
     expect(document.body.textContent).toContain('hello@logicpacks.io');

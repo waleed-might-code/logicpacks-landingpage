@@ -1,15 +1,15 @@
 # Images and video
 
-Make pictures and short videos with your LogicPacks credits: in **70mm lite** on a machine (no code), with `lpm-ai`
-inside a machine (one command), or by API from anywhere with a LogicPacks key. All three use the same models, the
+Make pictures and short videos with your LogicPacks credits: in **70mm lite** in a workspace (no code), with `lpm-ai`
+inside a workspace (one command), or by API from anywhere with a LogicPacks key. All three use the same models, the
 same prices and the same credits.
 
 - **70mm lite:** the 70mm hexagon on [machines.techrealm.online](https://machines.techrealm.online) (sign in first).
-  Results are saved in the machine in `~/70mm/images` and `~/70mm/videos`. Its **API** button shows whatever you set
+  Results are saved in the workspace in `~/70mm/images` and `~/70mm/videos`. Its **API** button shows whatever you set
   up there as a ready `curl`, Python, JavaScript or `lpm-ai` command.
 - **By API:** base URL `https://api.logicpacks.io/ai/v1`, header `Authorization: Bearer $LOGICPACKS_API_KEY`. Make a
   key at [logicpacks.io/access](https://logicpacks.io/access) → **API keys** with **Images and video** turned on (see
-  [api.md](api.md)). Inside a machine the key is already there, in `~/.logicpacks/machine.env`.
+  [api.md](api.md)). Inside a workspace the key is already there, in `~/.logicpacks/machine.env`.
 
 ## Models and prices
 
@@ -88,7 +88,7 @@ back. A `failed` job says why and shows `"refunded": true`. `GET /videos` lists 
 ## Asset packs
 
 70mm lite keeps reusable inputs in **packs**: characters, products, logos, backgrounds and style snippets, with
-thumbnails, tags and the prompt that made them. Every machine has the read-only **Starter pack** (made for LogicPacks:
+thumbnails, tags and the prompt that made them. Every workspace has the read-only **Starter pack** (made for LogicPacks:
 4 characters, 4 products, a logo, 4 backgrounds, 6 styles). In the **Assets** tab:
 
 - one click puts an item in as the start frame, end frame or a reference, or adds a style to the prompt;
@@ -107,7 +107,7 @@ A pack is a folder `~/70mm/packs/<name>/` with the files and a `manifest.json`:
 `type` is one of character, product, logo, background, style, other. A zip without a manifest still imports: its
 pictures and clips become the items. Up to 300 items per pack.
 
-## Inside a machine: lpm-ai
+## Inside a workspace: lpm-ai
 
 No key to set:
 

@@ -10,13 +10,13 @@ export const TURNSTILE_SITEKEY = '0x4AAAAAAGimQJ7p4kupfG4J';
 
 export const REVIEWERS = {
   title: 'Review with us',
-  lead: 'All in your browser, nothing to install. Review a pack: run it in a live machine and approve it. Or test how safe our machines are.',
-  tabs: [['packs', 'Review packs'], ['security', 'Review machine security']],
+  lead: 'All in your browser, nothing to install. Review a pack: run it in a live workspace and approve it. Or test how safe our workspaces are.',
+  tabs: [['packs', 'Review packs'], ['security', 'Review workspace security']],
   steps: [
     ['Get a handle', 'Pick a handle and sign up right here. Letters, digits and _ only (no hyphens).'],
     ['Passkey or password', 'A passkey is the default: Touch ID, Windows Hello or your phone. No passkey? Use a password of 12 or more characters.'],
     ['Find a pack', 'Search, or pick one of the suggested L2 packs. You only see packs you did not write.'],
-    ['Try it live', 'A machine opens next to the form with the pack in it and review-check typed. Press Enter: it runs the checks 3 times and sends the result to us.'],
+    ['Try it live', 'A workspace opens next to the form with the pack in it and review-check typed. Press Enter: it runs the checks 3 times and sends the result to us.'],
     ['Review and approve', 'Paste what you used and what you saw, add notes, then approve or request changes. Approve asks for your passkey or password.'],
     ['Send your reviewer ID', `After your first review you get an ID like rv_k3x9a2. Email it to ${HELLO_CONTACT} so we can verify you.`],
   ],
@@ -24,24 +24,24 @@ export const REVIEWERS = {
     'Never review a pack you wrote. The page hides them and the registry refuses them.',
     'Say in your notes if you have a conflict: your own tool, your employer, a client.',
     'Reviews are public under your handle, with how you confirmed them (passkey or password).',
-    'Approve needs the check to pass in your machine. The result and the evidence hash come from the machine itself, not from what you paste.',
+    'Approve needs the check to pass in your workspace. The result and the evidence hash come from the workspace itself, not from what you paste.',
     'Your approvals count toward L3 once we have checked your reviewer ID with you and added you to the reviewer list (api.logicpacks.io/v1/reviewers). We can remove a review or a reviewer.',
   ],
   time: 'About 20 to 30 minutes per pack. Review as many or as few as you like.',
   cli: 'Prefer your own terminal? The CLI still works: uvx logicpacks@latest review <space>/<pack>@<version> --verdict approve (details in /docs).',
   contact: HELLO_CONTACT,
   security: {
-    lead: 'Try to break our free machines, inside the rules below. A live machine of your own opens next to the report form.',
+    lead: 'Try to break our free workspaces, inside the rules below. A live workspace of your own opens next to the report form.',
     areas: [
-      ['sandbox', 'Sandbox escape', 'Machines run under gVisor (runtime runsc-lpmvps). Try to reach the host or another machine from inside yours.'],
-      ['network', 'Network', 'Anti-spoofing, outbound rules, the mail and LAN blocks, ping limits. Test from your machine at low rates.'],
-      ['limits', 'Resource limits', 'Disk, RAM, CPU and process limits of your own machine. Show a limit holds or not, then stop.'],
+      ['sandbox', 'Sandbox escape', 'Workspaces run under gVisor (runtime runsc-lpmvps). Try to reach the host or another workspace from inside yours.'],
+      ['network', 'Network', 'Anti-spoofing, outbound rules, the mail and LAN blocks, ping limits. Test from your workspace at low rates.'],
+      ['limits', 'Resource limits', 'Disk, RAM, CPU and process limits of your own workspace. Show a limit holds or not, then stop.'],
       ['guests', 'Guest and abuse limits', 'Sign-up rate limits and the human check (Turnstile). A few tries by hand, never many sign-ups.'],
-      ['terminal', 'Browser terminal and embed', 'The browser terminal and the machine embed on logicpacks.io: sign-in, clipboard, links, messages between frames.'],
+      ['terminal', 'Browser terminal and embed', 'The browser terminal and the workspace embed on logicpacks.io: sign-in, clipboard, links, messages between frames.'],
     ],
     rules: [
-      'Your own machine and your own accounts only.',
-      'Never touch other users, their machines or data, or any other service on our hosts.',
+      'Your own workspace and your own accounts only.',
+      'Never touch other users, their workspaces or data, or any other service on our hosts.',
       'No denial of service and no volume tests: no floods, no load runs, no mass sign-ups.',
       'Stop at the first finding and report it here. Do not go further or keep access.',
       'Findings stay private and go to our security inbox. Only the number of reviews per area is public.',
@@ -74,6 +74,6 @@ export function lastOutput(buf) {
 }
 
 export const REVIEWERS_MD = [
-  'All of this works in the browser at https://logicpacks.io/reviewers (sign up, live machine, review form). Agents: the page needs a person (a passkey or a password, and a human check).',
+  'All of this works in the browser at https://logicpacks.io/reviewers (sign up, live workspace, review form). Agents: the page needs a person (a passkey or a password, and a human check).',
   'API used by the page (JSON sent as text/plain): POST https://api.logicpacks.io/v1/web/signup, /v1/web/run, /v1/web/review; GET /v1/web/packs?q= lists L2 packs to review; GET /v1/security-reviews shows the public counts per area.',
 ].join('\n\n');

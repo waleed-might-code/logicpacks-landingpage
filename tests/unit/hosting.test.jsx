@@ -54,7 +54,7 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     for (const id of ['uptime-days', 'uptime-hours', 'grid-days']) expect(screen.getByTestId(id).querySelector('svg[role=img]')).toHaveAttribute('aria-label');
     for (const t of ['T3500', 'R740', '300 Mbps']) expect(screen.getByTestId('host-next')).toHaveTextContent(t);
     expect(screen.getByTestId('host-next').textContent.match(/planned/g)).toHaveLength(3);
-    expect(screen.getByTestId('host-we-host')).toHaveTextContent(/Android machinesplanned/);
+    expect(screen.getByTestId('host-we-host')).toHaveTextContent(/Android workspacesplanned/);
   });
 
   it('planned stops: the sentence only when PLANNED_STOP_LIVE, the count only when the log has real stops', () => {

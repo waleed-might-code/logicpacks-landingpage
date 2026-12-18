@@ -126,7 +126,7 @@ declared output as `step.NAME = value` (plus any `RESULT ...` line a step printe
 ## Routes (free first)
 
 A pack can say how it runs, in order of preference. `lp pack use`, `lp pack check` and `lp run --pack` pick the **first route
-whose needs are met** on this machine; `--route <id>` forces one. Put free routes first (lint warns otherwise).
+whose needs are met** in this workspace; `--route <id>` forces one. Put free routes first (lint warns otherwise).
 
 ```yaml
 routes:
@@ -160,7 +160,7 @@ Every pack version has a level. lp computes it; a `verification:` value written 
 
 - `lp push` runs the checks up to 3 times (stopping at the first failure); `lp pack check --runs 3` does the same by hand.
   Each run is recorded in `outcome/results.json`: pass/fail, route, compute seconds, environment fingerprint
-  (OS, CPU, Python, machine), inputs fingerprint (`--input NAME=value`, passed as `LP_IN_NAME`), plus history.
+  (OS, CPU, Python, workspace), inputs fingerprint (`--input NAME=value`, passed as `LP_IN_NAME`), plus history.
 - **Who wrote it.** `authored_by: agent:<name>` in pack.yaml (or `lp push --authored-by agent:<name>`, or `LP_AUTHORED_BY`)
   says an AI agent wrote the pack. The space owner (e.g. `@waleed`) still owns it. The no-self-review rule is about the
   human who wrote the content: for an agent-written pack, the owner's own review counts as human verification. A human
@@ -178,7 +178,7 @@ Every pack version has a level. lp computes it; a `verification:` value written 
 - **Why the passkey.** The registry accepts a human review only with a one-time confirmation whose passkey signature
   (WebAuthn, user verification required) covers a registry nonce and the digest of exactly those review records (pack,
   version, verdict, notes, evidence hash). It is used once, within 30 minutes. The private key never leaves the
-  authenticator, so an agent on the same machine cannot produce it: faking a terminal, posting `kind: human` directly,
+  authenticator, so an agent on the same workspace cannot produce it: faking a terminal, posting `kind: human` directly,
   replaying a confirmation onto other reviews or doctoring the batch are all refused (tests/test_presence.py). Reviews made
   before 1.0.7 without a passkey no longer count as human. Your first human review creates your passkey (or
   `logicpacks passkey add`); later ones can only be added or removed after confirming with an existing one, and every new

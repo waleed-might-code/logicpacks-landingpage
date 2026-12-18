@@ -1,12 +1,12 @@
-# Machines
+# Workspaces
 
 Two kinds:
 
-- **Hosted machines** at [machines.techrealm.online](https://machines.techrealm.online): a Linux machine in your browser,
+- **Hosted workspaces** at [machines.techrealm.online](https://machines.techrealm.online): a Linux computer in the cloud, in your browser,
   nothing to install. Start as a guest or sign in.
 - **`lp machine`**: the lp command starts machines on your own computers, or rents a GPU when you allow it (further down).
 
-## Hosted machines
+## Hosted workspaces
 
 ### What you can start
 
@@ -16,11 +16,11 @@ Two kinds:
 | OpenCode | no | yes | yes |
 | Your own apps and ports, `lp deploy` | no | yes | yes |
 | AI models, images and video, GPUs | no | with a grant | yes |
-| Machines | 1 | 1 | 5 (3 awake at once) |
+| Workspaces | 1 | 1 | 5 (3 awake at once) |
 
 Other apps (n8n, WordPress, VS Code and more) show "Coming soon" and cannot be started yet.
 
-Sign in with Google or an email code at https://logicpacks.io/access. The same account works on the machines page.
+Sign in with Google or an email code at https://logicpacks.io/access. The same account works in the workspaces page.
 
 ### Time
 
@@ -28,9 +28,9 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
   shows after 5 minutes and at 2 minutes left.
 - Signed-in people get more minutes per rolling 24 hours, and full access more again. The exact number moves with how
   busy the servers are; the Billing page shows yours.
-- After the free minutes, compute credits are used: 1 credit is 1 hour of a small machine. Everyone gets 30 at sign-up,
+- After the free minutes, compute credits are used: 1 credit is 1 hour of a small workspace. Everyone gets 30 at sign-up,
   full access 300.
-- Only awake time counts. A machine stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
+- Only awake time counts. A workspace stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
   the servers are full).
 
 ### Stop, snapshots, delete
@@ -39,28 +39,28 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
   terminal. Files are kept. An open tab does not start it again; press Start again when you want it.
 - **Snapshots:** one is taken by itself at the end of each session (the last 3 are kept). Over ssh: `snapshot <name>`,
   `snapshots`, `restore <name>`.
-- **Delete machine:** on the machines page; you type the machine's name to confirm.
+- **Delete workspace:** in the workspaces page; you type the workspace's name to confirm.
 
 ### Get your files out
 
-- **Download a snapshot:** on the machines page open the **Snapshots** tab and press **Download** on a snapshot, or
+- **Download a snapshot:** in the workspaces page open the **Snapshots** tab and press **Download** on a snapshot, or
   **Download .tar.gz / .zip** for your files as they are now. You get `home`, `root` and `srv` (your files; the system
-  that came with the machine is left out). The size shows before the download starts. The link works for 15 minutes and
+  that came with the workspace is left out). The size shows before the download starts. The link works for 15 minutes and
   only for your account. One download at a time.
-- **Snapshots of an archived machine** are fetched from storage first: the page says "Preparing" for a minute or two,
+- **Snapshots of an archived workspace** are fetched from storage first: the page says "Preparing" for a minute or two,
   then the Download button appears.
 - **One file or folder:** press **Browse** on a snapshot (or pick it in the **Show** menu of the **Files** tab). It opens
-  read-only. Download a file or a folder, or press **Restore** to copy it back into the machine at the same place. What
+  read-only. Download a file or a folder, or press **Restore** to copy it back into the workspace at the same place. What
   is there now is kept next to it as `name.before-restore-<time>`.
-- **SFTP and scp** reach the machine's current files with your ssh key (no password):
+- **SFTP and scp** reach the workspace's current files with your ssh key (no password):
 
   ```sh
   sftp -P 2200 <machine>@m.logicpacks.io
   scp -P 2200 <machine>@m.logicpacks.io:project/report.pdf .
   ```
 
-  In FileZilla or Cyberduck: protocol SFTP, host `m.logicpacks.io`, port `2200`, user = the machine's name, key file =
-  your ssh private key (for example `~/.ssh/id_ed25519`). For a snapshot's files, Restore them into the machine first.
+  In FileZilla or Cyberduck: protocol SFTP, host `m.logicpacks.io`, port `2200`, user = the workspace's name, key file =
+  your ssh private key (for example `~/.ssh/id_ed25519`). For a snapshot's files, Restore them into the workspace first.
   Plain FTP is not offered: it sends passwords in clear text.
 - Big downloads are faster in the browser than over port 2200. After running `curl -fsSL https://ssh.logicpacks.io | sh`
   once, sftp can use the same fast route:
@@ -68,8 +68,8 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
 
 ### Billing & grants
 
-The **Billing** link on the machines page shows: free minutes left and when they come back; your credits (Compute,
-GPU, AI tokens, video generation); the grants you received; your limits; which of your machines hold an API key; your
+The **Billing** link in the workspaces page shows: free minutes left and when they come back; your credits (Compute,
+GPU, AI tokens, video generation); the grants you received; your limits; which of your workspaces hold an API key; your
 email sending account and invite codes. **Request a grant** opens https://logicpacks.io/access, where all requests are
 made and answered. API keys: [api.md](api.md).
 
@@ -77,7 +77,7 @@ made and answered. API keys: [api.md](api.md).
 
 - Browser: https://machines.techrealm.online, then Start.
 - ssh: `ssh -p 2200 m.logicpacks.io` (your ssh key is your login), or the faster `curl -fsSL https://ssh.logicpacks.io | sh`.
-- In the machine: `lp` is installed and signed in as you, `lpm-ai` for AI (see [api.md](api.md)), `lp agent` for a small
+- In the workspace: `lp` is installed and signed in as you, `lpm-ai` for AI (see [api.md](api.md)), `lp agent` for a small
   coding agent, `opencode` when signed in.
 
 ### Put an app online
@@ -86,7 +86,7 @@ made and answered. API keys: [api.md](api.md).
 lpm-serve 8080 -- python3 app.py        # prints https://<machine>-8080-<you>.techrealm.online/
 ```
 
-The app must listen on 0.0.0.0. The machine sleeps when idle and wakes when someone opens the link (a few seconds).
+The app must listen on 0.0.0.0. The workspace sleeps when idle and wakes when someone opens the link (a few seconds).
 Share it with chosen people instead: [sharing.md](sharing.md). Always-on deployments are coming soon.
 
 ### When the server is full or down
@@ -94,12 +94,12 @@ Share it with chosen people instead: [sharing.md](sharing.md). Always-on deploym
 - When guest places are full, the start page says "Sign in to start now": signed-in people can use places guests cannot.
 - When everything is full you get a place in line with the wait, or "out of compute" when no wait can be given.
 - If our server is down for a while, we may switch on a temporary server. It is for signed-in people only (no guests,
-  no Cyber), and machines made there are deleted when it is switched off. Your machines on the main server come back
+  no Cyber), and workspaces made there are deleted when it is switched off. Your workspaces on the main server come back
   when it does.
 
 ### GPUs
 
-With a GPU grant (or GPU credits), from inside a machine:
+With a GPU grant (or GPU credits), from inside a workspace:
 
 ```sh
 lp gpu prices                 # what each GPU costs now
@@ -119,6 +119,8 @@ from your apps by API or SMTP, 50 recipients a day to start, with your own domai
 https://mail.logicpacks.io/dashboard. New senders often land in spam at first.
 
 ## `lp machine`: your own computers and rented GPUs
+
+`lp workspace …` is the same command under its new name (lp 1.0.26 and later); `lp machine …` keeps working.
 
 Need a GPU, Blender, a real browser, DaVinci Resolve, ComfyUI, ffmpeg/whisper, a clean dev box or an Android phone?
 Don't set one up. Ask for one:

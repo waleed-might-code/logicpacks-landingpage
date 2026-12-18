@@ -29,20 +29,20 @@ function loadEmbed() {
 
 // The pop-up never shows a raw state or error code (Waleed's screenshot 2026-12-06: "origin_offline Over ssh instead").
 // Every embed state and code maps to a sentence; anything unknown gets a plain fallback.
-export const MAINTENANCE = "We're doing maintenance. Your machine and files are safe. Back in a minute or two.";
+export const MAINTENANCE = "We're doing maintenance. Your workspace and files are safe. Back in a minute or two.";
 export const STATUS_URL = 'https://status.logicpacks.io';
 const MAINT_CODES = new Set(['maintenance', 'offline', 'origin_offline', 'origin_down', 'origin_unreachable', 'upstream_down', 'bad_gateway', 'gateway_timeout', 'unavailable', 'service_unavailable', 'restarting', 'down']);
 const CODE_TEXT = {
   rate_limited: 'Too many tries from this network right now. Wait a minute and try again.',
   limit: 'This network or browser has reached today\'s free sign-up limit. Use the command above, or try again tomorrow.',
-  full: 'All free machines are busy right now. Try again in a few minutes.',
+  full: 'All free workspaces are busy right now. Try again in a few minutes.',
   no_credits: "You've used this month's free hours.",
-  timeout: 'The machine is taking longer than usual to answer. Retrying…',
+  timeout: 'The workspace is taking longer than usual to answer. Retrying…',
   network: 'The connection dropped. Check your internet and try again.',
   auth: 'Your session expired. Press Start in the window to sign in again.',
   unauthorized: 'Your session expired. Press Start in the window to sign in again.',
 };
-const GENERIC = 'Something went wrong starting the machine. Try again, or open it in a full tab.';
+const GENERIC = 'Something went wrong starting the workspace. Try again, or open it in a full tab.';
 const looksLikeCode = (t) => /^[\w.:-]+$/.test(String(t || '').trim()) || /^(error|err|code)[:\s]/i.test(String(t || '').trim());
 const norm = (t) => String(t || '').trim().toLowerCase().replace(/[-\s]+/g, '_');
 export const isMaintenance = (state, msg, code) => [state, code, looksLikeCode(msg) ? msg : ''].some((v) => MAINT_CODES.has(norm(v)));
@@ -64,15 +64,15 @@ export function statusText(state, msg, code, step) {
 
 const STATUS = {
   loading: 'Loading the terminal…',
-  'signed-out': 'Read the note in the window and press Start. Free machines run on our own hardware; expect outages.',
-  creating: 'Creating your machine…',
-  starting: 'Starting your machine and the tool…',
+  'signed-out': 'Read the note in the window and press Start. Free workspaces run on our own hardware; expect outages.',
+  creating: 'Creating your workspace…',
+  starting: 'Starting your workspace and the tool…',
   connected: 'Connected.',
-  full: 'All free machines are busy right now. Try again in a few minutes.',
+  full: 'All free workspaces are busy right now. Try again in a few minutes.',
   'no-credits': "You've used this month's free hours.",
   limit: "This network or browser has reached today's free sign-up limit. Use the command above, or try again tomorrow.",
-  'needs-replace': 'Your free machine runs another image. The window asks before it replaces it (it snapshots first).',
-  disconnected: 'The machine stopped or the connection dropped.',
+  'needs-replace': 'Your free workspace runs another image. The window asks before it replaces it (it snapshots first).',
+  disconnected: 'The workspace stopped or the connection dropped.',
   error: '',
   maintenance: MAINTENANCE,
   closed: 'Closed.',
@@ -104,7 +104,7 @@ export default function TerminalPopup({ tool, onClose }) {
       setStep(d.step || '');
       setCode(d.code || d.error || '');
       if (d.status_url && /^https:\/\//.test(d.status_url)) setStatusUrl(d.status_url);
-      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your machine…' : d.step === 'slow' ? 'Still starting: a first start can take about a minute…' : d.step === 'check' ? 'Checking this browser (a few seconds)…' : ''));
+      setMessage(d.message || (d.step === 'account' ? 'Creating your free account…' : d.step === 'machine' ? 'Creating your workspace…' : d.step === 'slow' ? 'Still starting: a first start can take about a minute…' : d.step === 'check' ? 'Checking this browser (a few seconds)…' : ''));
     };
     loadEmbed()
       .then(() => {

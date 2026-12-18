@@ -31,8 +31,8 @@ export default function Machines({ termsOnly = false }) {
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
-        <Label>Machines</Label>
-        <h1 style={serif} className="mt-8 max-w-[20ch] text-[38px] leading-[1] text-ink sm:text-[64px]">{termsOnly ? 'Terms for machines' : M.title}</h1>
+        <Label>Workspaces</Label>
+        <h1 style={serif} className="mt-8 max-w-[20ch] text-[38px] leading-[1] text-ink sm:text-[64px]">{termsOnly ? 'Terms for workspaces' : M.title}</h1>
         {termsOnly && <FreeRisksMeme className="mt-8" />}
         {!termsOnly && (
           <>
@@ -81,7 +81,7 @@ export default function Machines({ termsOnly = false }) {
           </>
         )}
         <section id="your-files" data-sublabel="Your files" className="scroll-mt-28">
-          <h2 style={serif} className="mt-16 text-[28px] text-ink">Your files are safe, even when a machine is not up</h2>
+          <h2 style={serif} className="mt-16 text-[28px] text-ink">Your files are safe, even when a workspace is not up</h2>
           <ul data-testid="machines-durability" className="mt-6 max-w-[44rem] space-y-3 text-[15px] leading-relaxed text-muted">
             {MACHINE_DURABILITY.map((t) => <li key={t} className="border-l border-line pl-4"><WithHostInfo text={t} /></li>)}
           </ul>

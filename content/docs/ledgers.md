@@ -39,7 +39,7 @@ are merged by case and spacing (How-to = How-To), and the most-used spelling win
 | invites to ledgers | `logicpacks ledger invites`, `logicpacks ledger accept <id>`, `logicpacks ledger reject <id>` |
 | stop sharing | `logicpacks ledger unshare bringit --from @ahmed` (immediate) |
 | sync now | `logicpacks ledger sync [L \| --all]` (writes sync by themselves) |
-| use an existing notes folder as `main` | `logicpacks ledger new main --path ~/notes` (never rewrites the notes; `--sync` to reach it from other machines) |
+| use an existing notes folder as `main` | `logicpacks ledger new main --path ~/notes` (never rewrites the notes; `--sync` to reach it from other workspaces) |
 | keep the "add to cherry" habit | `logicpacks ledger cherry-alias` installs `cherry add/search/read/dump/ls` |
 
 ## Issues and fixes flow into pack versions

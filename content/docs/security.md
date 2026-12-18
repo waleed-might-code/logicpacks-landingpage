@@ -1,26 +1,26 @@
 # Security
 
-LogicPacks has two parts with different rules: **hosted machines and managed API keys** (we run them), and the
+LogicPacks has two parts with different rules: **hosted workspaces and managed API keys** (we run them), and the
 **lp command and its local key vault** (runs on your computer). This page says what each protects and what it does not.
 
-## Hosted machines (machines.techrealm.online)
+## Hosted workspaces (machines.techrealm.online)
 
-- **Sandbox.** Each machine is a container that runs in gVisor, a sandbox kernel between your programs and the server's
-  kernel. You get root inside your machine; it is not root on the server.
-- **Network.** Machines can reach the internet but not our local network, the server itself or cloud metadata addresses.
+- **Sandbox.** Each workspace is a container that runs in gVisor, a sandbox kernel between your programs and the server's
+  kernel. You get root inside your workspace; it is not root on the server.
+- **Network.** Workspaces can reach the internet but not our local network, the server itself or cloud metadata addresses.
   Mail ports (25, 465, 587) are blocked, outbound speed and new connections are limited, and the Cyber image may only use
-  web and DNS. Scans, mass mail and mining stop the machine, and a guest is blocked for a day.
-- **Your files.** A machine's disk is its own. Stopping keeps it. An automatic snapshot is taken at the end of each
-  session (the last 3 are kept), and you can take named ones. A machine left stopped is archived, not deleted (guest archives go after 30 days). Delete
-  machine (you type its name) removes it.
-- **Keys are never shown to agents.** Model, image, video and GPU calls in your machine use a managed key that the
-  launcher puts in `/lpm-run/ai`, outside the machine's disk, so it is never in a snapshot or archive. It is a new key at
-  each start and is revoked when the machine stops, when you delete it, when you sign out everywhere, and while someone
-  else has developer access. Guest machines get no key.
-- **Sharing.** An app in your machine is private until you share it. Viewers get read-only access at our proxy; developers
+  web and DNS. Scans, mass mail and mining stop the workspace, and a guest is blocked for a day.
+- **Your files.** A workspace's disk is its own. Stopping keeps it. An automatic snapshot is taken at the end of each
+  session (the last 3 are kept), and you can take named ones. A workspace left stopped is archived, not deleted (guest archives go after 30 days). Delete
+  workspace (you type its name) removes it.
+- **Keys are never shown to agents.** Model, image, video and GPU calls in your workspace use a managed key that the
+  launcher puts in `/lpm-run/ai`, outside the workspace's disk, so it is never in a snapshot or archive. It is a new key at
+  each start and is revoked when the workspace stops, when you delete it, when you sign out everywhere, and while someone
+  else has developer access. Guest workspaces get no key.
+- **Sharing.** An app in your workspace is private until you share it. Viewers get read-only access at our proxy; developers
   get a shell as you. See [sharing.md](sharing.md).
 - **Admin routes are admin-only.** The operator console and the launcher's admin routes accept only requests signed by
-  our admin service. Every operator change, and every time an operator opens a machine's logs, is written to a ledger.
+  our admin service. Every operator change, and every time an operator opens a workspace's logs, is written to a ledger.
 - **Guests and abuse.** New guests pass a human check (Cloudflare Turnstile in the browser). Starts are rate limited per
   address and network, and a surge of new guests pauses guest starts for everyone until it is quiet again.
 
@@ -28,27 +28,27 @@ LogicPacks has two parts with different rules: **hosted machines and managed API
 
 - We store a hash and a short hint of each key, never the key itself. The secret is shown once.
 - Each key has its own services and limits, can be changed, given a new secret or deleted on logicpacks.io/access.
-  A deleted key stops at once for AI, and within about a minute for machines and GPUs.
+  A deleted key stops at once for AI, and within about a minute for workspaces and GPUs.
 - A key can only use the listed routes. It cannot read or change grants, make keys, see other accounts or admin anything.
 - The keys for the AI and media providers behind our API are LogicPacks' own, kept on our server. They never reach a
-  machine or a user. Details: [api.md](api.md).
+  workspace or a user. Details: [api.md](api.md).
 
 ## Your local vault (the lp command)
 
 **Keys in your local vault never leave your machine. When you share one, calls are made from your machine, so access
 pauses when it is offline.**
 
-- The real key sits in an encrypted vault on your machine; the vault's master key is in your OS keychain. LogicPacks
+- The real key sits in an encrypted vault in your workspace; the vault's master key is in your OS keychain. LogicPacks
   servers never receive it.
 - Agents and programs get a sealed placeholder (`lp_sealed_...`), never the key. A guest's agent gets the same.
 - The CLI and the keys service are open source (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli, with release
-  notes and checksums. The hosted registry, MCP server, machines and API gateway are not open source.
-- A shared key is used through your machine: the guest's lp sends the request, with a ticket signed by the registry,
-  through a tunnel to you. Your machine checks the ticket, the grant, the allowed hosts and the rate, adds the key, calls
+  notes and checksums. The hosted registry, MCP server, workspaces and API gateway are not open source.
+- A shared key is used through your workspace: the guest's lp sends the request, with a ticket signed by the registry,
+  through a tunnel to you. Your workspace checks the ticket, the grant, the allowed hosts and the rate, adds the key, calls
   the provider and scrubs the key out of the answer. Revoke takes effect on the next request.
 - A call log per person (`lp calls --who @dev`) holds names only, never values, bodies or headers.
 - Caps and rules per person: `lp keys cap KEY @dev --usd 5`, `lp overlay rule add KEY --deny refunds --for @dev`. They are
-  signed on your machine, so a hand-edited file never loosens them.
+  signed in your workspace, so a hand-edited file never loosens them.
 - For a key you share, the registry keeps only its name and rules. Its hint is "…***": no characters of the key.
 
 The details:
@@ -63,7 +63,7 @@ The details:
 - **Use.** The local key service (127.0.0.1 only) swaps placeholders only for hosts the key allows, only for sessions
   `lp run` opened, and scrubs answers (raw, URL-encoded and base64 forms).
 - **Scanning.** `lp scan`, the pre-commit hook, `lp push` and the registry refuse secret-looking values (422).
-- **Identity.** `lp login` makes an Ed25519 key per machine; every registry request is signed (method, path, time, body
+- **Identity.** `lp login` makes an Ed25519 key per workspace; every registry request is signed (method, path, time, body
   hash; 5 minute window).
 - **Limits.** `--inject` gives real values to the child process (logged and flagged). A teammate's request content is
   visible to your key service while it is forwarded. Anyone with your OS account can use your keys.
@@ -72,15 +72,15 @@ Threat model in full: https://github.com/Tech-Realm/logicpacks-cli/blob/main/doc
 
 ## What is not covered
 
-- **We can read machine disks.** Machines are not encrypted against us: the people who run the server could read them.
+- **We can read workspace disks.** Workspaces are not encrypted against us: the people who run the server could read them.
   Do not keep anything there you could not afford to have seen; keep your own keys in your local vault.
 - **gVisor is a sandbox, not a separate computer.** It narrows what a program can reach on the server; it is not a VM.
-- **One server, community hardware.** Free machines run on our own hardware in Pakistan. Expect outages and snapshot
-  often. When it is down we may switch on a temporary server for signed-in people only; machines made there are deleted
+- **One server, community hardware.** Free workspaces run on our own hardware in Pakistan. Expect outages and snapshot
+  often. When it is down we may switch on a temporary server for signed-in people only; workspaces made there are deleted
   when it goes.
-- **What you type is not recorded,** but the launcher logs the address and path of web requests to machines and keeps
-  machine events (start, stop, share, admin actions).
-- **Developer access is full access.** A developer you invite has a shell as you in that machine.
+- **What you type is not recorded,** but the launcher logs the address and path of web requests to workspaces and keeps
+  workspace events (start, stop, share, admin actions).
+- **Developer access is full access.** A developer you invite has a shell as you in that workspace.
 - **Read-only viewers** are enforced at our proxy for the apps we ship; an app that changes data on a plain page load is
   not covered.
 - **Invites are bound to whoever accepts first.** We do not prove the accepting account owns the invited email.

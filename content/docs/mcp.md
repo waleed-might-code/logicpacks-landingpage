@@ -3,7 +3,7 @@
 `logicpacks` is the same program as `lp`. Configs use it because `lp` is also the printer command on macOS and Linux.
 
 `lp mcp` is an MCP server. Any MCP client (Claude Code, Codex, OpenCode, Cursor, Gemini CLI) can then find, run, check,
-push and share packs. Keys stay on your machine with LogicPacks keys: the model sees key NAMES, masked hints and `lp_sealed_*` placeholders, never values.
+push and share packs. Keys stay in your workspace with LogicPacks keys: the model sees key NAMES, masked hints and `lp_sealed_*` placeholders, never values.
 
 ## Add it to your client
 
@@ -98,7 +98,7 @@ lp agent --continue               # pick up the last session in this folder (--r
 
 - It asks before commands, file writes, web fetches and lp commands that spend; read-only steps run without asking.
   Answer `a` to allow a tool for the session, or start with `--auto`.
-- The key comes from `LOGICPACKS_API_KEY`, else the machine's own key in a LogicPacks machine, else your signed-in
+- The key comes from `LOGICPACKS_API_KEY`, else the workspace's own key in a LogicPacks workspace, else your signed-in
   account (`logicpacks login`).
 - It reads AGENTS.md, LOGICPACKS.md or CLAUDE.md in the folder. Sessions are saved in `~/.logicpacks/agent/sessions`.
 - `/usage` shows tokens used and left. With no tokens it says so and links to https://logicpacks.io/access?request=ai.

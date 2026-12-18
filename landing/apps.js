@@ -157,8 +157,8 @@
     { key: 'tool:vscode', name: 'VS Code in the browser', outcome: 'Code editor', glyph: '{ }', run: 'vscode', alt_to: ['GitHub Codespaces', 'Codespaces', 'Gitpod'], kw: 'ide editor code editor vscode visual studio code dev environment' },
     { key: 'tool:jupyter', name: 'Jupyter', outcome: 'Notebooks', glyph: '[ ]', run: 'jupyter', alt_to: ['Google Colab', 'Colab', 'Deepnote'], kw: 'notebook notebooks data science python jupyterlab ipynb' },
     { key: 'tool:python', name: 'Python', outcome: 'A Python shell', glyph: '>>>', run: 'python', alt_to: [], kw: 'python ipython pandas numpy' },
-    { key: 'tool:cyber', name: 'Cyber lab', outcome: 'Practice targets on your machine', glyph: '#', run: 'cyber', alt_to: [], kw: 'cyber security hacking nmap kali ctf' },
-    { key: 'tool:terminal', name: 'Terminal and SSH', outcome: 'A shell on your machine', glyph: '$', run: 'terminal', alt_to: [], kw: 'terminal ssh shell bash command line console linux' },
+    { key: 'tool:cyber', name: 'Cyber lab', outcome: 'Practice targets in your workspace', glyph: '#', run: 'cyber', alt_to: [], kw: 'cyber security hacking nmap kali ctf' },
+    { key: 'tool:terminal', name: 'Terminal and SSH', outcome: 'A shell in your workspace', glyph: '$', run: 'terminal', alt_to: [], kw: 'terminal ssh shell bash command line console linux' },
   ].map(t => Object.assign(t, { tool: true, category: 'Built in', way: wayIn(t.run), url: wayIn(t.run) ? 'https://machines.techrealm.online/?run=' + t.run : '' }));
   IDX = IDX.concat(TOOLS);
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };

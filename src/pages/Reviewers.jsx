@@ -43,7 +43,7 @@ export default function Reviewers() {
           <p className="mt-4 max-w-[44rem] text-[15px] text-ink">{R.time}</p>
         </div>
         <div hidden={tab !== 'security'}>
-          <h2 style={serif} className={h2}>Review machine security</h2>
+          <h2 style={serif} className={h2}>Review workspace security</h2>
           <p className="mt-4 max-w-[44rem] text-[15px] leading-relaxed text-muted">{R.security.lead} Same sign-up and reviewer ID as for packs.</p>
           <h3 className="mt-6 text-[17px] text-ink">What to test</h3>
           <ul data-testid="security-areas" className="mt-3 grid max-w-[52rem] gap-3 text-[15px] leading-relaxed text-muted">

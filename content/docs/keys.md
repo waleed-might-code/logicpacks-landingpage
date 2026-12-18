@@ -64,6 +64,6 @@ lp keys cap OPENAI_API_KEY @ahmed --usd 5                           # spend cap 
 lp calls --who @ahmed --today                                       # the call log: names only, never values
 ```
 
-Rules and caps are signed by your machine; a file that does not verify refuses every call with that key. Your agent can set
+Rules and caps are signed by your workspace; a file that does not verify refuses every call with that key. Your agent can set
 them through the MCP tools (`overlay_rule_add`, `set_cap`). Dollar caps are estimates from provider prices: keep a spending
 limit at the provider too.
