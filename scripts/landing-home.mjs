@@ -32,7 +32,7 @@ function routes() {
   for (const f of files) {
     const top = f.split('/')[0];
     if (f === 'index.html') continue;
-    if (f.includes('/')) ex.add(`/${top}/*`);
+    if (f.includes('/')) { ex.add(`/${top}/*`); if (f === `${top}/index.html`) ex.add(`/${top}`); }   // a landing folder page (/grants, /research): "/x/*" does not cover "/x" in practice
     else if (!MEDIA.some((e) => f.endsWith(`.${e}`))) ex.add(`/${f}`);
   }
   const exclude = [...ex].sort();
