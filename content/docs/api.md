@@ -126,7 +126,8 @@ To launch a GPU with the API, ask for the download and upload limit first, then 
 
 Launches without `shown_limit_gb` work for 7 days after the first `lp` release that asks about the limit. After that the answer
 is 426, and nothing is rented or charged. While a GPU runs, `traffic` in `GET /v1/gpu/launch/<id>` shows `gb`, `limit_gb` and,
-from 50%, a `note`. 1 GB is 1,000,000,000 bytes; downloads and uploads count together.
+from 50%, a `note`. 1 GB is 1,000,000,000 bytes; downloads and uploads count
+together. At 150% of the limit the machine ends at once.
 
 A workspace or GPU that a key started is stopped when that key's daily credit limit is used up. Deleting a key starts nothing
 new; what it already started runs until its own stop or deadline.
