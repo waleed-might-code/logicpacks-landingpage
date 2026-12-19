@@ -3,7 +3,9 @@ import Email from '../components/Email';
 import { OPERATOR_SENTENCE } from '../spacesMd';
 import { Link } from 'react-router-dom';
 import { container } from '../components/Section';
-import { COMPANY, DEVELOPER, LEGAL_EFFECTIVE, LINKS } from '../site';
+import { useEffect, useState } from 'react';
+import { COMPANY, DEVELOPER, LEGAL_EFFECTIVE, LINKS, PRIVACY_EFFECTIVE } from '../site';
+import MEASURE from '../../measure.config.json';
 
 // Plain, short privacy policy and terms. Both name the operator and are also
 // prerendered to static HTML at build time (scripts/prerender.mjs), so they read
@@ -35,11 +37,11 @@ function Operator() {
   );
 }
 
-function Page({ title, children, other }) {
+function Page({ title, children, other, effective = LEGAL_EFFECTIVE }) {
   return (
     <article className={`${container} max-w-[760px] pb-24 pt-14 sm:pt-20`}>
       <h1 className="text-[28px] font-normal leading-[1.15] tracking-[-0.02em] sm:text-[34px]">{title}</h1>
-      <p className="mt-2 font-mono text-[12px] text-faint">Effective {LEGAL_EFFECTIVE}</p>
+      <p className="mt-2 font-mono text-[12px] text-faint">Effective {effective}</p>
       <div className="legal mt-10 space-y-8 text-[14px] leading-[1.65] text-muted">{children}</div>
       <p className="mt-12 text-[13px] text-faint">
         See also <Link to={other.to} className="text-ink underline decoration-line underline-offset-4">{other.label}</Link>.
@@ -48,18 +50,42 @@ function Page({ title, children, other }) {
   );
 }
 
-function Part({ title, children }) {
+function Part({ title, children, id }) {
   return (
-    <section>
+    <section id={id} className={id ? 'scroll-mt-24' : undefined}>
       <h2 className="text-[15px] font-medium text-ink">{title}</h2>
       <div className="mt-2 space-y-2">{children}</div>
     </section>
   );
 }
 
+// This browser's answer (localStorage lp-ads = yes | no). The script on the page (scripts/measure/measure.js) does the rest.
+function AdChoice() {
+  const [v, setV] = useState(null);
+  useEffect(() => {
+    try { setV(navigator.globalPrivacyControl ? 'gpc' : localStorage.getItem('lp-ads') || ''); } catch { setV(''); }
+    if (window.location.hash === '#ads') document.getElementById('ads')?.scrollIntoView();
+  }, []);
+  if (v === null) return null;
+  if (v === 'gpc') return <p data-md-skip="true" role="status" className="text-ink">Your browser sends Global Privacy Control, so the pixel is off here.</p>;
+  const set = (n) => {
+    try { localStorage.setItem('lp-ads', n); } catch { return; }
+    window.dispatchEvent(new CustomEvent('lp-ads', { detail: n }));
+    setV(n);
+  };
+  const btn = 'mr-2 border border-line px-3 py-2 text-ink';
+  return (
+    <p data-md-skip="true">
+      <button type="button" className={btn} onClick={() => set('no')}>Turn off</button>
+      <button type="button" className={btn} onClick={() => set('yes')}>Allow</button>
+      <span role="status">{v === 'no' ? 'The pixel is off in this browser.' : v === 'yes' ? 'You allowed the pixel in this browser.' : 'You have not chosen in this browser.'}</span>
+    </p>
+  );
+}
+
 export function Privacy() {
   return (
-    <Page title="Privacy" other={{ to: LINKS.terms, label: 'the terms' }}>
+    <Page title="Privacy" effective={PRIVACY_EFFECTIVE} other={{ to: LINKS.terms, label: 'the terms' }}>
       <Part title="Who we are">
         <Operator />
       </Part>
@@ -93,6 +119,35 @@ export function Privacy() {
           stays on your machine.
         </p>
       </Part>
+      {MEASURE.on && (
+        <Part title="Ads and the Meta pixel" id="ads">
+          <p>
+            We use the Meta pixel, a script from Meta (Facebook and Instagram), to learn whether our ads work. It runs on the public pages of
+            logicpacks.io: the home page, pricing, grants, docs, the course, packs and similar pages.
+          </p>
+          <p>It tells Meta three things:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>that a page was opened;</li>
+            <li>that a button that opens a workspace was clicked;</li>
+            <li>that a grant or waitlist form was sent, and for which program.</li>
+          </ul>
+          <p>
+            With that, Meta receives your IP address, your browser and screen details, and the address of the page. If you came from an ad,
+            it also gets the ad&rsquo;s click code. The pixel keeps two cookies on logicpacks.io, _fbp and _fbc. We never send Meta your email, your @handle, your name or
+            anything you type, and we turned off the pixel&rsquo;s automatic reading of forms and buttons. Meta uses what it receives under its own
+            privacy policy.
+          </p>
+          <p>
+            The pixel is not in the launcher or in workspaces, and not on sign-in, account, admin or reviewer pages. It does not load on people&rsquo;s space pages, or on
+            an address that carries a code or other details.
+          </p>
+          <p>
+            In the EU, the EEA, the UK and Switzerland, or when we cannot tell the country, nothing loads unless you say yes. If your browser sends Global
+            Privacy Control, it never loads. Anyone can change their choice here, for this browser. Turning it off also deletes the two cookies.
+          </p>
+          <AdChoice />
+        </Part>
+      )}
       <Part title="Your choices">
         <p>
           Remove LogicPacks from your machine with logicpacks uninstall. To delete your @handle and everything the registry holds for it, or to ask

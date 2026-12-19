@@ -1,3 +1,4 @@
+import { sent } from '../lib/sent';
 import { useEffect, useState } from 'react';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { CopyLine } from '../components/Buttons';
@@ -22,7 +23,7 @@ function Waitlist({ source = 'site', label = 'Join the waitlist', testid = 'wait
   const submit = (e) => {
     e.preventDefault();
     fetch('/api/deploy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source }) })
-      .then((r) => r.json())
+      .then(async (r) => { const d = await r.json(); if (r.ok && !d.error) sent('deploy_waitlist'); return d; })
       .then((d) => setMsg(d.message || d.error || 'Saved.'))
       .catch(() => setMsg('Could not reach the waitlist. Try again later.'));
   };

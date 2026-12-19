@@ -1,3 +1,4 @@
+import { sent } from '../lib/sent';
 import { useEffect, useRef, useState } from 'react';
 import { MinimalShell } from '../components/LabShell';
 import { Sprite } from '../components/Pixel';
@@ -157,7 +158,7 @@ function Waitlist() {
     setState({ s: 'sending', msg: 'Adding you...' });
     try {
       const r = await fetch(WAITLIST_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim(), source: WAITLIST_SOURCE }) });
-      if (r.ok) { setState({ s: 'ok', msg: "You're on the list. We store your email only and write when the cluster opens." }); return; }
+      if (r.ok) { setState({ s: 'ok', msg: "You're on the list. We store your email only and write when the cluster opens." }); sent('compute_waitlist'); return; }
       if (r.status === 429) { setState({ s: 'error', msg: 'Too many tries from here. Wait a minute and try again.' }); return; }
       if (r.status === 400) { setState({ s: 'error', msg: 'That email does not look right.' }); return; }
       setState({ s: 'error', msg: `The cluster is napping (power cut?). Try again later, or write to ${SUPPORT_EMAIL}.` });

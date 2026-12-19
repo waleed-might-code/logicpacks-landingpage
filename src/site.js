@@ -174,6 +174,7 @@ export const COMPANY = {
 export { DEVELOPER };
 
 export const LEGAL_EFFECTIVE = '4 December 2026';
+export const PRIVACY_EFFECTIVE = '19 December 2026';   // the Meta pixel on the public pages
 
 // Brands we've built for, from src/confirm.js.
 export const BRANDS = BRANDS_CONFIRMED;

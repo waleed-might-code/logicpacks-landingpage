@@ -1,3 +1,4 @@
+import { sent } from '../lib/sent';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
@@ -76,6 +77,7 @@ function GrantForm() {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
       setState({ busy: false, err: null, done: d });
+      sent('gpu_grant');
     } catch (err) {
       setState({ busy: false, err: String(err.message || err), done: null });
     }

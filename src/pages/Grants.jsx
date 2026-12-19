@@ -1,3 +1,4 @@
+import { sent } from '../lib/sent';
 import { useEffect, useRef, useState } from 'react';
 import { MinimalShell, Copy } from '../components/LabShell';
 import { Sprite } from '../components/Pixel';
@@ -136,6 +137,7 @@ function RequestForm({ program, setProgram }) {
         return;
       }
       setState({ s: 'done' });
+      sent('grant_request');
     } catch {
       setState({ s: 'error', msg: 'Could not reach the server. Check your connection and try again, or email hello@logicpacks.io.' });
     }
