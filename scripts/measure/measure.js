@@ -29,7 +29,7 @@
     let from = ''; try { from = document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch { /* none */ }
     try { Object.defineProperty(document, 'referrer', { configurable: true, get: () => from }); } catch { live = false; return; }
     const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
-    window._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = []; q.disablePushState = true;
+    window._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = []; q.disablePushState = true; q.allowDuplicatePageViews = true;   // we say when a page changed
     q('set', 'autoConfig', false, ID); q('init', ID); view();
     const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s);
     // pages that change without a reload
@@ -64,7 +64,8 @@ a{color:inherit}button{font:inherit;font-weight:600;min-width:56px;padding:7px 1
     if (v === 'yes') { if (window.fbq && live) { window.fbq('consent', 'grant'); view(); } else load(); }
     else {
       if (window.fbq && live) window.fbq('consent', 'revoke');
-      for (const c of ['_fbp', '_fbc']) for (const d of ['', '; domain=.logicpacks.io']) document.cookie = `${c}=; path=/; max-age=0${d}`;
+      const h = location.hostname.split('.');   // Meta's script sets them on the widest domain the browser allows
+      for (const c of ['_fbp', '_fbc']) for (const d of ['', ...h.slice(1).map((_, i) => `; domain=.${h.slice(i).join('.')}`)]) document.cookie = `${c}=; path=/; max-age=0${d}`;
     }
   }
   addEventListener('lp-ads', (e) => { if ((e.detail === 'yes' && !navigator.globalPrivacyControl) || e.detail === 'no') choose(e.detail); });

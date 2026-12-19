@@ -3,7 +3,7 @@
 // page still open or cached from before stops as well.
 // Not on the list, on purpose: /access/*, /reviewers, /spaces/review, /u, /@handle, /j/<code>, /a/<id>, /gpu/status?id=, the
 // repo pages (/<owner>/<repo>), the not-found page and the shell for packs published after a build (any address can end up there).
-import { appendFileSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,7 +38,6 @@ export function add(dist, cfg) {
   writeFileSync(join(dist, 'measure.js'), on
     ? readFileSync('scripts/measure/measure.js', 'utf8').replace('__ID__', cfg.pixel).replace('__PATHS__', () => JSON.stringify(list))
     : '/* off */\n');
-  appendFileSync(join(dist, '_headers'), '\n/measure.js\n  Content-Type: text/javascript; charset=utf-8\n  Cache-Control: public, max-age=300\n');
   const r = join(dist, '_routes.json');   // a static file: no Function runs for it
   if (existsSync(r)) { const j = JSON.parse(readFileSync(r, 'utf8')); if (!j.exclude.includes('/measure.js')) j.exclude.push('/measure.js'); if (j.exclude.length > 99) throw new Error('measure: too many routes'); writeFileSync(r, `${JSON.stringify(j, null, 1)}\n`); }
   return { on, pages: paths.length, list };
