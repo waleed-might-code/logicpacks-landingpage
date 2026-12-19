@@ -242,7 +242,11 @@
       btn('Cap', () => ask('Daily cap for @' + x.handle, [{ name: 'day_tokens', label: 'Tokens a day. Empty = the tier’s cap', type: 'number', value: x.cap_from === 'own' ? x.day_cap_tokens : '', req: false }], 'Set',
         async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'cap', day_tokens: num(v.day_tokens) }); go('AI'); })),
       x.tokens_left > 0 ? btn('Take back', () => ask('Take the unused AI tokens back from @' + x.handle + '? (a starter: only its unspent part)', [{ name: 'reason' }], 'Take back',
-        async (v) => { await ops('ai-user', { who: '@' + x.handle, action: 'revoke', reason: v.reason }); go('AI'); })) : null);
+        async (v) => {
+          const r = await ops('ai-user', { who: '@' + x.handle, action: 'revoke', reason: v.reason });
+          if (r.ok === false) throw new Error(r.note || 'Nothing was taken back. Try again.');   // stays in the dialog
+          await go('AI'); if (r.note) { out.hidden = false; out.textContent = r.note; }
+        })) : null);
     const q = el('input', { type: 'search', placeholder: 'handle', value: aiq, 'aria-label': 'Search AI accounts' });
     const ts = el('select', { 'aria-label': 'Tier' }, [['', 'all tiers'], ...d.tiers.filter((x) => x.tier).map((x) => [x.tier, x.name])].map(([v, n]) => el('option', { value: v, text: n, selected: v === aitier })));
     const find = (e) => { if (e) e.preventDefault(); aiq = q.value.trim(); aitier = ts.value; go('AI'); };
