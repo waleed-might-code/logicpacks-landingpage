@@ -27,7 +27,7 @@ export const BUYS = [
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
-export const REBALANCE = 'Rebalance moves unused Free plan credits between the four types, as often as you like. 1 creative credit becomes 4,500 coding tokens. 4 creative credits become 1 GPU credit or 2 workspace hours. Credits from grants stay in the type they were given for.';
+export const REBALANCE = 'Rebalance moves unused Free plan credits between the four types, as often as you like. 1 creative credit becomes 4,500 coding tokens. 4 creative credits become 1 GPU credit or 2 workspace hours. It does not move credits from grants. Without the Free plan, coding tokens and creative credits from grants share one balance, so coding, images and video all use it.';
 
 export const ZERO = [
   ['Workspaces', 'They stop. Your files are kept. Start again when free time comes back.'],
@@ -44,7 +44,7 @@ export const GIVES = [
   ['GPU credits', '60 by default', `About 1 hour 15 minutes on an RTX 4090, or 7 hours on an RTX 3060 (prices on ${CHECKED}).`, 'One GPU at a time, up to 2 hours a run.'],
   ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after your free daily time.', 'No daily limit. We set the amount for each request.'],
 ];
-export const GIVES_NOTE = 'AI and GPUs also have a daily limit shared by everyone. If it is reached, they open again at 00:00 UTC and you keep your credits.';
+export const GIVES_NOTE = 'AI and GPUs also have a daily limit shared by everyone. If it is reached, they open again at 00:00 UTC and you keep your credits. Without the Free plan, coding tokens and creative credits from grants share one balance, so coding, images and video all use it.';
 export const NEED = [
   'A LogicPacks account with a verified email. Sign in with Google or an email code.',
   'A sentence about what you will use it for.',
@@ -55,7 +55,7 @@ export const CAN = [
   'One account per mailbox.',
 ];
 export const CANNOT = [
-  'Guests. Sign in first.',
+  'Guests, except on the GPU form. You need an account to use the GPU credits.',
   'Throwaway or unverified email addresses.',
   'Paused accounts. Send an unblock request first.',
   'Crypto mining, spam or attacks on other people\'s systems.',
@@ -66,7 +66,7 @@ export const STEPS = [
   ['Decision', 'It shows on your access page. GPU form requests have their own status link. We do not email you.'],
   ['Credits arrive', 'Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.'],
   ['Use them', 'Workspaces and apps use your free daily time first, then credits.'],
-  ['Rebalance', 'This moves unused Free plan credits between types. Grant credits stay in their own type.'],
+  ['Rebalance', 'This moves unused Free plan credits between types. It does not move grant credits.'],
 ];
 export const EXPIRES = [
   ['Grant credits', 'No expiry date today.'],
