@@ -12,17 +12,17 @@ export function spaceCommands(v122) {
   if (v122)
     return [
       ['Make a space', ['logicpacks login --handle youragency', 'logicpacks space new agency-clients --private', 'logicpacks push ./client-onboarding --space agency-clients']],
-      ['Invite people (they accept)', ['logicpacks space invite agency-clients @ahmed --role editor', 'logicpacks space invite agency-clients @sara --role viewer', 'logicpacks space members agency-clients']],
-      ['Join, as Ahmed or Sara', ['logicpacks invites', 'logicpacks accept <invite-id>', 'logicpacks pack use agency-clients/client-onboarding']],
+      ['Invite people, on your space page', ['# logicpacks.io/u, signed in: Manage apps and shelves, the space, Share', 'logicpacks space members agency-clients   # who is in it']],
+      ['Join, as Ahmed or Sara', ['# accept the invite on your own space page: logicpacks.io/u', 'logicpacks pack use agency-clients/client-onboarding']],
       ['Share a key they can use but not see', ['logicpacks key add STRIPE_SECRET_KEY --hosts api.stripe.com', 'logicpacks key give @sara STRIPE_SECRET_KEY --for 7d', 'logicpacks host up', 'logicpacks run --keys STRIPE_SECRET_KEY -- <command>   # on Sara\'s machine']],
-      ['Leave or remove', ['logicpacks space leave agency-clients   # as a member', 'logicpacks space remove agency-clients @ahmed', 'logicpacks revoke STRIPE_SECRET_KEY --from ahmed', 'logicpacks offboard @ahmed   # everything of yours at once']],
+      ['Leave or remove', ['logicpacks space leave agency-clients   # as a member', 'logicpacks revoke STRIPE_SECRET_KEY --from ahmed', 'logicpacks offboard @ahmed   # everything of yours at once']],
     ];
   return [
     ['Make a space (your first push creates it)', ['logicpacks login --handle youragency', 'logicpacks push ./client-onboarding --space agency-clients']],
-    ['Invite people (they accept)', ['logicpacks share agency-clients @ahmed --role write', 'logicpacks share agency-clients @sara --role read']],
-    ['Join, as Ahmed or Sara', ['logicpacks invites', 'logicpacks invite accept <invite-id>', 'logicpacks pack use agency-clients/client-onboarding']],
+    ['Invite people, on your space page', ['# logicpacks.io/u, signed in: Manage apps and shelves, the space, Share']],
+    ['Join, as Ahmed or Sara', ['# accept the invite on your own space page: logicpacks.io/u', 'logicpacks pack use agency-clients/client-onboarding']],
     ['Share a key they can use but not see', ['logicpacks key add STRIPE_SECRET_KEY --hosts api.stripe.com', 'logicpacks share STRIPE_SECRET_KEY @sara --ttl 7d', 'logicpacks host up', 'logicpacks run --keys STRIPE_SECRET_KEY -- <command>   # on Sara\'s machine']],
-    ['Remove someone', ['logicpacks unshare agency-clients @ahmed', 'logicpacks revoke STRIPE_SECRET_KEY --from ahmed']],
+    ['Remove someone', ['logicpacks revoke STRIPE_SECRET_KEY --from ahmed', 'logicpacks offboard @ahmed   # everything of yours at once']],
   ];
 }
 

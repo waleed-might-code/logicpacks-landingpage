@@ -461,6 +461,7 @@
         el('label', null, 'Labels'), el('ul', { class: 'chips edit' }, labelsOf(k).map((x) => el('li', null, x, el('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => setL({ remove: [x] }, 'Label removed.') }, icon('i-x'))))),
         el('form', { class: 'inv-row', onsubmit: (e) => { e.preventDefault(); if (inp.value.trim()) setL({ add: [inp.value.trim()] }, 'Label added.'); } }, inp, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Add' }))), err,
         el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', disabled: !pinned && full ? true : null, onclick: async () => { await setPin(sid, name, !pinned); draw(); } }, pinned ? 'Take out of ' + pinRow().title : (full ? pinRow().title + ' is full (12)' : 'Add to ' + pinRow().title)), el('span', { class: 'sp' }),
+          el('button', { class: 'tb', type: 'button', onclick: () => shareSheet({ space: sid, pack: name, title: name, people: [] }) }, 'Share'),
           el('a', { class: 'tb', href: '/@' + S.handle + '/' + name, text: 'Open its page' })));
     };
     const card = el('div', { class: 'card', role: 'dialog', 'aria-label': 'Edit ' + name });
@@ -585,7 +586,9 @@
 
   function packsSection(m) {
     const taken = inCats();
-    const base = m.shelves.map((sh) => ({ ...sh, packs: sh.packs.filter((p) => !taken.has(keyOf(sh.id, p.name))) })).filter((sh) => sh.packs.length);
+    // the owner manages every shelf here, also an empty one and one whose packs sit in categories (it is where a shelf is shared)
+    const base = isOwner() ? S.own.shelves.filter((sh) => !sh.packs.length || sh.packs.some((p) => !p.app)).map((sh) => ({ ...sh, packs: sh.packs.filter((p) => !p.app) }))
+      : m.shelves.map((sh) => ({ ...sh, packs: sh.packs.filter((p) => !taken.has(keyOf(sh.id, p.name))) })).filter((sh) => sh.packs.length);
     if (!base.length) return null;
     const list = el('div', { class: 'shelves' });
     const more = el('button', { class: 'go more', type: 'button' });
@@ -850,6 +853,7 @@
     const target = t.pack ? t.space + '/' + t.pack : t.space;
     const err = el('p', { class: 'err' });
     const input = el('input', { class: 'in mono', placeholder: '@handle', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Their handle' });
+    const role = el('select', { class: 'in', 'aria-label': 'What they can do' }, el('option', { value: 'viewer', text: 'Can open it' }), el('option', { value: 'editor', text: 'Can change it' }));
     const list = el('ul', { class: 'people' });
     const linkbox = el('div', { class: 'linkbox', hidden: true });
     const body = { space: t.space, ...(t.pack ? { pack: t.pack } : {}) };
@@ -869,7 +873,7 @@
       const h = input.value.trim().replace(/^@/, '').toLowerCase();
       if (!HANDLE.test(h)) { err.textContent = 'Type their LogicPacks handle, like @sara.'; return; }
       try {
-        await authed('/v1/web/space/invite', { ...body, handle: h, role: 'viewer' });
+        await authed('/v1/web/space/invite', { ...body, handle: h, role: role.value });
         input.value = '';
         await loadOwn(); render(); drawPeople();
         toast('@' + h + ' is invited. They see it once they accept.');
@@ -877,16 +881,16 @@
     };
     const mkLink = async () => {
       try {
-        const r = await authed('/v1/web/space/link', body);
+        const r = await authed('/v1/web/space/link', { ...body, role: role.value });
         linkbox.hidden = false;
-        linkbox.replaceChildren(r.url, ' ', el('button', { class: 'tb', type: 'button', onclick: () => copy(r.url, 'Link copied') }, icon('i-copy'), 'Copy'));
+        linkbox.replaceChildren(r.url, ' ', el('span', { class: 'lead', text: role.value === 'editor' ? 'Who joins can change it. ' : 'Who joins can open it. ' }), el('button', { class: 'tb', type: 'button', onclick: () => copy(r.url, 'Link copied') }, icon('i-copy'), 'Copy'));
         await loadOwn(); render();
       } catch (x) { err.textContent = x.message; }
     };
     drawPeople();
     openSheet(el('div', { class: 'card', role: 'dialog', 'aria-label': 'Share ' + t.title },
       el('h2', { text: 'Share ' + t.title }),
-      el('form', { class: 'inv-row', onsubmit: invite }, input, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Invite' }))),
+      el('form', { class: 'inv-row who', onsubmit: invite }, input, role, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Invite' }))),
       err, list,
       el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', onclick: mkLink }, icon('g-link'), 'Make a join link'), el('span', { class: 'sp' }),
         sh && sh.url ? el('button', { class: 'tb', type: 'button', onclick: () => copy(sh.url, 'Page link copied') }, icon('i-copy'), 'Copy page link') : null),

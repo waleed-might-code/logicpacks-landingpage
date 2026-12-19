@@ -35,22 +35,23 @@ Good to know:
 ## Packs, spaces and keys (lp)
 
 ```sh
-lp share invoice-reconciliation @ahmed            # a pack (name or space/pack); role read (default) or --role write
-lp share waleed-packs @ahmed --role write         # a whole space
 lp share OPENAI_API_KEY @ahmed --ttl 7d           # a key (use only, never the value; see keys.md)
-lp share invoice-reconciliation @ahmed --notify team-discord   # also post the invite to a channel
 ```
 
-The person invited sees a notice on their next `lp` command (`lp: 1 invite from @waleed: pack ... Run lp invites.`), then:
+Packs and spaces are shared on your space page, https://logicpacks.io/u, signed in. One pack: Edit, then Share. A whole space:
+Manage apps and shelves, the space, Share. Pick "Can open it" (viewer) or "Can change it" (editor), then invite by @handle
+or make a join link. An `lp` sign-in can be copied from a computer, so it can't change who gets into your account's packs.
+
+The person invited accepts a pack or space on their own space page. `lp invites` shows what is waiting. For a key or a ledger:
 
 ```sh
 lp invites                      # incoming and sent (--json)
-lp invite accept i_0123456789   # packs/spaces are downloaded; key grants start now and last --ttl
+lp invite accept i_0123456789   # key grants start now and last --ttl
 lp invite reject i_0123456789
 ```
 
-The sender can `lp invite cancel <id>` while it is pending. `lp unshare <thing> @ahmed` removes access immediately
-(and cancels pending invites for it). A rejected or cancelled invite gives no access and can't be accepted later.
+The sender can `lp invite cancel <id>` while a key or ledger invite is pending. To take back a pack or space, open Share on your
+space page and remove the person; access ends at once and a pending invite is cancelled. A rejected or cancelled invite gives no access and can't be accepted later.
 
 Roles: `read` (see, download, run checks), `write` (also push to the space), `use` (keys only).
 

@@ -224,6 +224,8 @@ img { display: block; max-width: 100%; }
 .people li span.r { flex: 1; font: 400 13px var(--f); color: var(--navy2); }
 .people button { border: 0; background: none; padding: 4px; color: var(--navy2); } .people button svg { width: 14px; height: 14px; }
 .inv-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.inv-row.who { grid-template-columns: minmax(0, 1fr) auto auto; } .linkbox .lead { font-family: var(--f); }
+@media (max-width: 480px) { .inv-row.who { grid-template-columns: minmax(0, 1fr) auto; } .inv-row.who input { grid-column: 1 / -1; } }
 .linkbox { margin-top: 16px; padding: 12px 14px; border-radius: 11px; background: var(--sky); font: 500 13px var(--mono); overflow-wrap: anywhere; }
 .cli { margin: 18px 0 0; padding: 12px 14px; border-radius: 11px; background: var(--void); color: var(--leaf); font: 500 12.5px/1.5 var(--mono); overflow-x: auto; white-space: pre; }
 .invites { background: var(--pine); color: #eaf3ff; padding: 14px var(--pad); display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font: 500 14px var(--f); }
