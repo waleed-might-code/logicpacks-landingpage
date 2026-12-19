@@ -117,6 +117,17 @@ Only these routes (and the same for your own apps: list, start, stop, deploy, si
 LogicPacks key can't do it. To start a GPU, the simplest way is `lp gpu launch` inside a workspace (below), or see
 [/gpu](https://logicpacks.io/gpu).
 
+To launch a GPU with the API, ask for the download and upload limit first, then say that you saw it:
+
+1. Send `POST /v1/gpu/launch` with your launch and `"preview": true`. Nothing is rented. The answer has `limit_gb` and what
+   happens at the limit.
+2. Send the launch again without `preview` and with `"shown_limit_gb": <limit_gb>`. If only machines with a lower limit are
+   left, the answer is 409 with the new `limit_gb`, and nothing is rented.
+
+Launches without `shown_limit_gb` work for 7 days after the first `lp` release that asks about the limit. After that the answer
+is 426, and nothing is rented or charged. While a GPU runs, `traffic` in `GET /v1/gpu/launch/<id>` shows `gb`, `limit_gb` and,
+from 50%, a `note`. 1 GB is 1,000,000,000 bytes; downloads and uploads count together.
+
 A workspace or GPU that a key started is stopped when that key's daily credit limit is used up. Deleting a key starts nothing
 new; what it already started runs until its own stop or deadline.
 
