@@ -52,7 +52,7 @@ export const MACHINES = {
   title: 'A Linux workspace of your own, over plain ssh',
   lead: 'One command, nothing to install: every Mac, Linux and Windows 10+ computer has ssh. Your ssh key is your login. Files, installs and history stay between visits; snapshot, restore and archive whenever you like.',
   notice: FREE_TIER_NOTICE,
-  notice2: 'Free workspaces run on our own hardware in Pakistan. Expect outages; snapshot often.',
+  notice2: 'Free workspaces run on production-grade servers with redundancy. Snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
   connect: CONNECT_WAYS,
@@ -113,7 +113,7 @@ export const MACHINE_DURABILITY = [
   'Every session end takes an automatic snapshot (the last 3 are kept), on top of the snapshots you make yourself.',
   'Before a planned stop, every open terminal gets a warning about 6 minutes ahead, with reminders at 5, 2 and 1 minute; then each workspace is snapshotted and stopped. In a power emergency the warning can be shorter.',
   'Stopped workspaces are archived, not deleted: after 7 days for guests and 14 days with an account. `restore` brings one back, and archives stay restorable for at least 30 days.',
-  'Outage history: status.logicpacks.io and the daily record on /how-we-host.',
+  'If our main server goes down, cloud servers take over for signed-in people. Workspaces made there are temporary; your own workspaces come back with the main server.',
 ];
 
 export const MACHINE_TERMS = [

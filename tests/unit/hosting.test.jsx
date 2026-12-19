@@ -118,7 +118,7 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
         expect(a.tagName).toBe('A');
         expect(a).toHaveAttribute('href', HOSTING_URL);
         expect(a.getAttribute('aria-label')).toContain(HOSTING_QUESTION);
-        expect(a.previousSibling?.textContent ?? a.parentElement.textContent).toMatch(/Pakistan/);
+        expect(a.previousSibling?.textContent ?? a.parentElement.textContent).toMatch(/Pakistan|production-grade servers/);
       }
       unmount();
     }

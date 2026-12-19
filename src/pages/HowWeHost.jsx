@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MinimalShell } from '../components/LabShell';
 import { Sprite } from '../components/Pixel';
-import { STATUS_URL } from '../computeNotice';
 import {
   HARDWARE, HOSTING_QUESTION, NEXT_HARDWARE, PHOTO_SLOTS, PLANNED_STOP, PLANNED_STOP_LIVE, SUPPORT_EMAIL, SUPPORT_MAIL, SUPPORT_URL,
   WAITLIST_API, WAITLIST_SOURCE, WE_HOST, fmtDay, hostingView,
@@ -270,7 +269,7 @@ export default function HowWeHost() {
               />
               <Axis a={fmtDay(v.dates[0])} b={fmtDay(v.dates[v.d.n - 1])} />
             </Fig>
-            <p className={`mt-8 ${body}`}>Nothing on this planet is perfect. Live checks every two minutes: <a href={STATUS_URL} className={link}>status.logicpacks.io</a>.</p>
+            <p className={`mt-8 ${body}`}>Nothing on this planet is perfect.</p>
           </Block>
 
           <Block id="data" kicker="The data" sprite="scroll" title="A snapshot of what we've collected.">

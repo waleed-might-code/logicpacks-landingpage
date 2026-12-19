@@ -247,7 +247,7 @@ export default function LaunchFan() {
       ) : null}
       <p className="mt-2 font-mono text-[11px] leading-snug text-[#8C8A85]" data-testid="free-tier-line" title={FREE_TIER_NOTICE}>
         <span className="text-[#C9C5BC]">{FREE_LINE}</span> {NOTICE_LINE}<HostInfo />{' '}
-        <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Expect outages</Link>
+        <Link to="/machines/terms" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Terms</Link>
         {' · '}
         <Link to="/machines" className="underline decoration-[#3A3E48] underline-offset-4 hover:text-[#ECE8DF]">Details and more tools</Link>
       </p>

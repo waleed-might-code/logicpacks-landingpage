@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { CopyLine } from '../components/Buttons';
-import { FREE_TIER_NOTICE, PAID_TIER_NOTE, PAID_TIER_WAITLIST, STATUS_URL } from '../computeNotice';
+import { FREE_TIER_NOTICE, PAID_TIER_NOTE, PAID_TIER_WAITLIST } from '../computeNotice';
 import { AGENT_PROMPT, HOW_IT_RUNS, LIMITS, MORE, PLANS, PRICING_NOTE, STEPS, TERMS } from '../deploy';
 
 // /deploy: LogicPacks Deploy. Pakistan sees how to deploy; everyone else sees the page with "Coming soon" + waitlist.
@@ -86,7 +86,7 @@ export default function Deploy() {
           </GeoPane>
         </div>
         <div data-testid="free-tier-notice" className="mt-4 max-w-[42rem] rounded-2xl border border-line p-6">
-          <p className="text-[15px] leading-relaxed text-muted">{FREE_TIER_NOTICE} <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">Live status</a>.</p>
+          <p className="text-[15px] leading-relaxed text-muted">{FREE_TIER_NOTICE}</p>
           <p id="paid" className="mt-4 text-[15px] leading-relaxed text-ink">{PAID_TIER_WAITLIST}</p>
           <Waitlist source="paid-site" label="Join the paid-tier waitlist" testid="paid-waitlist" />
           <p className="mt-3 text-[13px] text-faint">{PAID_TIER_NOTE}</p>

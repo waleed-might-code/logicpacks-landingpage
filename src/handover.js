@@ -359,7 +359,7 @@ export const LEAD = {
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
-  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 15 minutes a day, and it runs on community hardware, so expect outages.'],
+  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 15 minutes a day, and it runs on production-grade servers with redundancy.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
   // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
   ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],

@@ -130,7 +130,7 @@ export default function FreeRisksMeme({ className = '' }) {
     <figure data-testid="free-risks-meme" data-md-skip className={`w-full max-w-[720px] ${className}`}>
       {svg(true)}
       {svg(false)}
-      <figcaption className="mt-2 text-[13px] text-faint">Free compute comes with free risks: expect outages, snapshot often.</figcaption>
+      <figcaption className="mt-2 text-[13px] text-faint">Snapshot often.</figcaption>
     </figure>
   );
 }

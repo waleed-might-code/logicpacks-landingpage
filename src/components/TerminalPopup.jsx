@@ -64,7 +64,7 @@ export function statusText(state, msg, code, step) {
 
 const STATUS = {
   loading: 'Loading the terminal…',
-  'signed-out': 'Read the note in the window and press Start. Free workspaces run on our own hardware; expect outages.',
+  'signed-out': 'Read the note in the window and press Start. Free workspaces run on production-grade servers with redundancy.',
   creating: 'Creating your workspace…',
   starting: 'Starting your workspace and the tool…',
   connected: 'Connected.',

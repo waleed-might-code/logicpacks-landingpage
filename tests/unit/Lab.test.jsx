@@ -629,7 +629,7 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
     expect(within(line).getByRole('link', { name: 'Details and more tools' })).toHaveAttribute('href', '/machines');
     expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);
-    expect(within(line).getByRole('link', { name: 'Expect outages' })).toHaveAttribute('href', '/machines/terms');
+    expect(within(line).getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/machines/terms');
   });
 });
 
