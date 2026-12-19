@@ -4,6 +4,7 @@ import { Sprite } from '../components/Pixel';
 import {
   BY_REQUEST, FORM, GRANT_API, GRANT_OPTIONS, GRANTS_BY, GRANTS_HERO, LIVE_NOW, MEDIA, MODELS, MODEL_COUNT, NOTE_MAX, PROGRAMS, sourceFor,
 } from '../grants';
+import { CAN, CANNOT, EXPIRES, GIVES, GIVES_NOTE, NEED, RENEWS, STEPS, ZERO } from '../hosted';
 
 // /grants: free compute (live) and the grant programs (by request), in the pixel theme (--px-* in src/index.css).
 // The markdown twin (/grants.md) is this render: videos drop out there, stills stay as images with their model names.
@@ -84,6 +85,32 @@ function ModelList({ title, group, n }) {
         </div>
       ))}
     </div>
+  );
+}
+
+// How grants work: the same words as landing/grants/index.html (src/hosted.js).
+const H = ({ children }) => <h3 className="px-font mt-12 text-[24px] text-[#ece8df]">{children}</h3>;
+const Pairs = ({ rows, ordered }) => {
+  const L = ordered ? 'ol' : 'ul';
+  return <L className={`mt-4 max-w-[48rem] space-y-3 pl-5 text-[16px] leading-relaxed text-[#ece8df] ${ordered ? 'list-decimal' : 'list-disc'}`}>{rows.map(([t, b]) => <li key={t}><strong>{t}{/[?]$/.test(t) ? '' : ':'}</strong> {b}</li>)}</L>;
+};
+const Lines = ({ rows }) => <ul className="mt-4 max-w-[48rem] list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-[#ece8df]">{rows.map((t) => <li key={t}>{t}</li>)}</ul>;
+function HowGrantsWork() {
+  return (
+    <section id="grants" data-testid="how-grants" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
+      <h2 className="px-font text-[30px] leading-tight text-[#ece8df] sm:text-[40px]">How grants work</h2>
+      <p className={`mt-3 text-[16px] ${muted}`}><a href="/access" className={link}>Apply for a grant</a> · <a href="/gpu#apply" className={link}>GPU form</a> · <a href="/pricing" className={link}>Pricing</a></p>
+      <H>What you get</H>
+      <Pairs rows={GIVES.map(([t, n, b, d]) => [t, `${n}. ${b} ${d}`])} />
+      <p className={`mt-4 max-w-[48rem] text-[15px] ${muted}`}>{GIVES_NOTE}</p>
+      <H>What you need</H><Lines rows={NEED} />
+      <H>Who can apply</H><Lines rows={CAN} />
+      <H>Who can't</H><Lines rows={CANNOT} />
+      <H>Step by step</H><Pairs rows={STEPS} ordered />
+      <H>When credits expire</H><Pairs rows={EXPIRES} />
+      <H>When credits run out</H><Pairs rows={ZERO} />
+      <H>Renewals</H><Pairs rows={RENEWS} />
+    </section>
   );
 }
 
@@ -179,6 +206,8 @@ export default function Grants() {
           ))}
         </ul>
       </section>
+
+      <HowGrantsWork />
 
       <section id="programs" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
         <p className="px-kicker">Grant programs</p>

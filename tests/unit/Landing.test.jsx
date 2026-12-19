@@ -245,9 +245,11 @@ describe('Story, research and pricing', () => {
   it('/pricing: only what is live, self-host free and enterprise via WhatsApp (no managed tier, no "soon")', async () => {
     const { container } = renderAt('/pricing');
     expect(screen.getByRole('heading', { level: 1, name: 'Free to use.' })).toBeInTheDocument();
-    expect(screen.getByTestId('plan-free')).toHaveTextContent('$0');
+    expect(screen.getByTestId('plan-free')).toHaveTextContent('Free');
     expect(screen.queryByTestId('plan-managed')).toBeNull();
-    expect(container.textContent).not.toMatch(/launching soon|coming|\$2/i);
+    // Waleed 2026-12-19: the plan table has Pro as "Coming soon" (no price, no date); nothing else on the page is
+    expect(container.textContent.match(/Coming soon/g)).toHaveLength(1);
+    expect(container.textContent.replace('Coming soon', '')).not.toMatch(/launching soon|coming|\$2/i);
     expect(screen.getByTestId('compute-price')).toHaveTextContent("Optional rented GPUs: provider's price");
     expect(within(screen.getByTestId('plan-enterprise')).getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/17136322262');
     expect(container.textContent).not.toMatch(/\$99|checkout|buy now/i);

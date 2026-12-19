@@ -30,7 +30,7 @@ export const LIVE_NOW = [
     id: 'gpu',
     sprite: 'gpu',
     title: 'A GPU grant',
-    body: 'About 1 hour of a GPU for your idea. Every request is reviewed; we aim to answer within 24 hours.',
+    body: 'GPU credits for your idea, 60 by default. A person reads every request.',
     links: [['Apply for a GPU', '/gpu#apply'], ['GPU prices', '/gpu']],
   },
 ];
