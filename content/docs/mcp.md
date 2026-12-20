@@ -73,7 +73,8 @@ ChatGPT: Settings > Connectors > Create, developer mode). The client discovers s
   rotating refresh tokens (reuse revokes the whole sign-in), revocation (RFC 7009). Access tokens last 1 hour.
 
 Sign-in page: type your @handle. A new handle is created for you right away. For a handle that already exists, the page
-shows a code; approve it on a computer where you use LogicPacks: `logicpacks device approve <code>`. The page continues by
+shows a code; type it on [logicpacks.io/access/confirm](https://logicpacks.io/access/confirm/) and confirm it there. `logicpacks device approve <code>`
+on a computer where you use LogicPacks prints a link to the same page. The page continues by
 itself. Nobody can sign in as you by typing your handle.
 
 Remote tools: `search_packs`, `get_pack`, `my_packs`, `list_invites`, `accept_invite`, `reject_invite`, `share`, and the

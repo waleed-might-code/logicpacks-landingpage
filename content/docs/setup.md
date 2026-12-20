@@ -167,7 +167,7 @@ entry and the small `logicpacks` skill to that agent. Remove everything: `logicp
 
 Handles: lowercase, 3-30 characters, `a-z 0-9 _`, starting with a letter; words like `admin` and `logicpacks` are reserved.
 Your profile is `logicpacks.io/@<handle>`. Signing in on a second workspace with the same handle prints a code; approve it from the
-first workspace with `lp device approve <code>`.
+first workspace with `lp device approve <code>`, then open the link it prints and confirm in your browser.
 
 Registry API: `https://api.logicpacks.io` (override with `LP_REGISTRY` or `lp login --registry <url>`).
 
