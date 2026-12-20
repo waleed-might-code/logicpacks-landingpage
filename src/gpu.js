@@ -1,4 +1,4 @@
-import { MAIL } from './talk.js';
+import { MAIL, TALK } from './talk.js';
 // /gpu: live GPU prices, the three honest ways to get a GPU, the grant form and the GPU terms.
 // Waleed 2026-12-05: community-served GPUs, provider prices shown hourly; grants (up to about 1 hour) for selected people,
 // reviewed in under 24 hours as a target; pay your provider directly with your own account; or no GPU (Deploy).
@@ -77,7 +77,7 @@ export const SAFETY = [
   'Our provider key never leaves our server. Grant launches go through our server, which holds it as an infrastructure secret; it is never sent to you or to the box.',
   'Grant GPUs log usage: who launched, which GPU, price, start, end and credits used. Nothing inside your box is read.',
   'Daily caps: the total grant spend per day has a hard ceiling. When it is reached, new launches wait until 00:00 UTC.',
-  MAIL ? 'Your status and our messages are on the status page. We mail you only if you confirm an email.' : 'We do not email or message applicants. Your status is on the status page and in the CLI.',
+  MAIL ? 'Your status and our messages are on the status page. We mail you only if you confirm an email.' : TALK ? 'Your status and our messages are on the status page.' : 'We do not email or message applicants. Your status is on the status page and in the CLI.',
 ];
 
 export const GPU_TERMS = [
