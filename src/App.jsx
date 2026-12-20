@@ -28,6 +28,7 @@ import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
 import DeployTerms from './pages/DeployTerms';
+import Request from './pages/Request';
 import Gpu, { GpuStatus, GpuTerms } from './pages/Gpu';
 import Machines from './pages/Machines';
 import HowWeHost from './pages/HowWeHost';
@@ -83,6 +84,7 @@ const TITLES = {
   '/deploy/terms': 'Terms for deploy · LogicPacks',
   '/gpu': 'GPUs for builders: live prices and grants · LogicPacks',
   '/gpu/status': 'GPU grant status · LogicPacks',
+  '/request': 'Your grant request · LogicPacks',
   '/gpu/terms': 'Terms for GPUs · LogicPacks',
   '/machines': 'Workspaces: a Linux computer in the cloud, over plain ssh · LogicPacks',
   '/machines/terms': 'Terms for workspaces · LogicPacks',
@@ -145,6 +147,7 @@ export default function App() {
   if (pathname === '/deploy/terms') return <DeployTerms />;
   if (pathname === '/gpu' || pathname === '/gpu/') return <Gpu />;
   if (pathname === '/gpu/status') return <GpuStatus />;
+  if (pathname === '/request') return <Request />;
   if (pathname === '/gpu/terms') return <GpuTerms />;
   if (pathname === '/machines') return <Machines />;
   if (pathname === '/machines/terms') return <Machines termsOnly />;

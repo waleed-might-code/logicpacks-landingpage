@@ -387,6 +387,29 @@
       }) : el('p', { class: 'empty', text: 'No ' + (sst === 'all' ? '' : sst + ' ') + 'questions.' })];
   };
 
+  // every grant request: GPU, credits from /access, the form on /grants. What people wrote is shown as text, never as markup.
+  V.Grants = async () => {
+    const d = await ops('grants');
+    return [warn(d.grants_error), el('div', { class: 'tools' }, el('span', { class: 'dim', text: d.waiting + ' waiting. The person sees replies and decisions on the request\u2019s page, and by mail if they confirmed an email.' })),
+      d.grants.length ? d.grants.map((g) => {
+        const a = el('textarea', { placeholder: 'Reply', 'aria-label': 'Reply to the ' + g.what + ' request', maxlength: 4000 });
+        const usd = g.type === 'creative', amt = (v) => (v == null ? '' : usd ? Math.round(v * 100) : v);
+        const decide = (yes) => () => ask((yes ? 'Approve' : 'Reject') + ' this ' + g.what + ' request', [
+          ...(yes && g.type !== 'tier' && g.type !== 'unblock' && g.type !== 'ai' && (g.kind !== 'form' || g.type) ? [{ name: 'amount', label: 'Credits', type: 'number', step: '1', value: g.kind === 'gpu' ? '60' : String(amt(g.asks) || '') }] : []),
+          { name: 'note', label: 'Note (they see it on their page)', area: true, req: false }], yes ? 'Approve' : 'Reject',
+        async (v) => { const r = await ops('grant-decide', { ref: g.ref, approve: yes, amount: v.amount ? Number(v.amount) / (usd ? 100 : 1) : undefined, note: v.note }); show(r); go('Grants'); });
+        const state = g.late ? tag('older than 24 hours', 'no') : g.unanswered ? tag('unanswered', 'wait') : null;
+        return el('article', { class: 'ticket' }, el('div', { class: 'tools' }, el('b', { text: g.what }), tag(g.status, g.status === 'pending' ? 'wait' : ''), state,
+          el('span', { class: 'dim', text: [g.who ? '@' + g.who : 'no account', g.email, 'mails: ' + g.mails, when(g.created)].filter(Boolean).join(' \u00b7 ') })),
+        el('p', { text: g.text || '' }), el('p', { class: 'dim' }, g.kind === 'gpu' ? g.asks + ' ' : '', g.link ? el('a', { href: /^https:\/\/github\.com\//.test(g.link) ? g.link : null, rel: 'noreferrer noopener', target: '_blank', text: g.link }) : null, ' ', el('a', { href: g.url, text: 'Their page' }),
+          g.status === 'approved' && g.kind !== 'access' ? (g.claimed ? ' Claimed.' : ' Not claimed yet.') : '', g.note ? ' Note: ' + g.note : ''),
+        g.messages.map((m) => el('p', { class: m.from === 'LogicPacks' ? 'msg us' : 'msg' }, el('small', { text: (m.by || 'Applicant') + ' ' + when(m.ts) }), m.body)),
+        a, el('div', { class: 'tools' }, btn('Reply', async () => { try { show(await ops('grant-reply', { ref: g.ref, body: a.value })); go('Grants'); } catch (x) { fail(x); } }, 'solid'),
+          g.status === 'pending' ? btn('Approve', decide(true)) : null, g.status === 'pending' ? btn('Reject', decide(false)) : null,
+          btn('Mark as seen', async () => { try { await ops('grant-seen', { ref: g.ref }); show({ seen: true }); } catch (x) { fail(x); } })));
+      }) : el('p', { class: 'empty', text: 'No grant requests.' })];
+  };
+
   V.Applications = async () => {
     const d = await ops('applications'), L = d.launcher || {};
     const box = el('div'), st = el('select', { 'aria-label': 'Status', onchange: () => queue(box, st.value) }, ['pending', 'approved', 'denied'].map((s) => el('option', { text: s })));

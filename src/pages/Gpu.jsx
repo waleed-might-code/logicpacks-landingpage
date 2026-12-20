@@ -1,4 +1,6 @@
 import { sent } from '../lib/sent';
+import Talk from '../components/Talk';
+import { EMAIL_LINE, MAIL, NO_MAIL, REG } from '../talk';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
@@ -72,7 +74,7 @@ function GrantForm() {
       const r = await fetch(`${GPU_API}/grants`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')) }),
+        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
@@ -87,7 +89,7 @@ function GrantForm() {
     return (
       <div data-testid="grant-done" className="rounded-2xl border border-line p-6">
         <p className="text-[16px] text-ink">Application received. We aim to review within 24 hours.</p>
-        <p className="mt-3 text-[14px] text-muted">Keep this link: it is how you check your status and claim the grant. We do not email you.</p>
+        <p className="mt-3 text-[14px] text-muted">Keep this link: it is how you check your status and claim the grant. {NO_MAIL}</p>
         <p className="mt-3 break-all"><Link to={url} className="text-ink underline decoration-line underline-offset-4">{`logicpacks.io${url}`}</Link></p>
       </div>
     );
@@ -101,6 +103,11 @@ function GrantForm() {
       <label className="block text-[14px] text-muted">GitHub link (your profile or the repo)
         <input name="github" required type="url" pattern="https://github\.com/.+" className={field} placeholder="https://github.com/you/project" />
       </label>
+      {MAIL && (
+        <label className="block text-[14px] text-muted">Email (optional). {EMAIL_LINE}
+          <input name="email" type="email" maxLength={200} autoComplete="email" className={field} placeholder="you@example.com" />
+        </label>
+      )}
       <div className="grid gap-5 sm:grid-cols-3">
         <label className="block text-[14px] text-muted">GPU
           <select name="gpu" className={field} defaultValue="any">
@@ -230,11 +237,10 @@ export function GpuTerms() {
   );
 }
 
-const REG = 'https://api.logicpacks.io';
 const session = () => { try { return JSON.parse(localStorage.getItem('lp-review-session') || 'null')?.token || null; } catch { return null; } };
 
 // An approved grant goes to the account signed in here; without a sign-in, /access and back to this page.
-function ClaimButton({ id, onClaimed }) {
+export function ClaimButton({ id, onClaimed, claim: own }) {
   const [tok, setTok] = useState(null);
   const [who, setWho] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -256,6 +262,7 @@ function ClaimButton({ id, onClaimed }) {
   const claim = async () => {
     setBusy(true); setErr(null);
     try {
+      if (own) { onClaimed(await own(tok).catch((e) => { if (e.status === 401) signIn(); throw e; })); return; }
       let code;
       try { ({ code } = await post(`${REG}/v1/web/link-code`, { token: tok, aud: 'gpu' })); } catch (e) { if (e.status === 401) { signIn(); return; } throw e; }
       onClaimed(await post(`${GPU_API}/grants/${encodeURIComponent(id)}/claim`, { code }));
@@ -301,7 +308,7 @@ export function GpuStatus() {
           {s.err && <p>{s.err}</p>}
           {g && (
             <>
-              {g.status === 'pending' && <p>We aim to review within 24 hours. This page checks again every minute. We do not email you.</p>}
+              {g.status === 'pending' && <p>We aim to review within 24 hours. This page checks again every minute. {NO_MAIL}</p>}
               {g.status === 'approved' && <p>{`${g.credits} GPU credits (${CREDIT_UNIT}).`}{g.balance != null ? ` Balance now: ${g.balance} credits.` : ''}</p>}
               {g.note && <p>Note from the reviewer: {g.note}</p>}
               {g.web_claim && <ClaimButton id={g.id} onClaimed={(d) => setS({ loading: false, g: d, mine: true })} />}
@@ -312,6 +319,7 @@ export function GpuStatus() {
             </>
           )}
         </div>
+        {g && <Talk id={g.id} />}
         <p className="mt-10 text-[13px] text-faint"><Link to="/gpu" className="underline decoration-line underline-offset-4 hover:text-muted">GPU prices and grants</Link></p>
       </section>
     </LabShell>

@@ -4,6 +4,7 @@ import { OPERATOR_SENTENCE } from '../spacesMd';
 import { Link } from 'react-router-dom';
 import { container } from '../components/Section';
 import { useEffect, useState } from 'react';
+import { MAIL, TALK } from '../talk';
 import { COMPANY, DEVELOPER, LEGAL_EFFECTIVE, LINKS, PRIVACY_EFFECTIVE } from '../site';
 import MEASURE from '../../measure.config.json';
 
@@ -146,6 +147,13 @@ export function Privacy() {
             Privacy Control, it never loads. Anyone can change their choice here, for this browser. Turning it off also deletes the two cookies.
           </p>
           <AdChoice />
+        </Part>
+      )}
+      {TALK && (
+        <Part title="Grant requests" id="grants">
+          <p>When you ask for a grant, we keep your request, the messages you and we write about it, and our decision. Anyone who has the request&rsquo;s link can read the messages and write there, so keep it private. The link never shows an email or an account.</p>
+          {MAIL && <p>Leaving an email on a request is optional. We mail you once to confirm it, and after that only when we reply or decide. Every mail has a link to stop. We use the address for nothing else.</p>}
+          <p>We delete the messages{MAIL ? ' and the email' : ''} 180 days after the last message or the decision.{MAIL ? ' An email that is never confirmed is deleted after 14 days.' : ''} You can remove your email on the request&rsquo;s page at any time.</p>
         </Part>
       )}
       <Part title="Your choices">

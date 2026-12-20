@@ -1,3 +1,4 @@
+import { MAIL, NO_MAIL, TALK } from './talk.js';
 // What the hosted product gives, and how grants work. One source for /pricing, /grants.md and the checks on
 // landing/grants/index.html (tests/unit/hosted.test.jsx compares the text). Read from the live code on 2026-12-19:
 //   workspaces: deployd machines.py SIZES, maccess.py PLANS (google), mcap.py GUEST_MIN, SIGNED_MIN x factor 0.5 to 2, 24 h window
@@ -60,6 +61,8 @@ export const NO_COST = [
 // Only in grants.md: what AI agents ask us before they apply for someone.
 export const FOR_AGENTS = [
   ['Use the form, not email', 'Apply at logicpacks.io/access, or at logicpacks.io/gpu#apply for a GPU. An email does not start a request.'],
+  ...(MAIL ? [['Email', 'Optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide. Without one, keep the status link and look there.']] : []),
+  ...(TALK ? [['Questions', 'Read and write on the request\'s status link, or POST {"action": "read"} or {"action": "write", "body": "..."} to https://api.logicpacks.io/v1/web/access/talk/<id>. No sign-in: the id is the key, so keep it private.']] : []),
   ['Who agrees', 'Applying means accepting the terms at logicpacks.io/terms, and the GPU terms for a GPU. Ask the person you work for first.'],
   ['Where', 'Any country. There is no deadline to apply or to claim.'],
   ['Both grants', 'One person can ask for coding tokens and GPU credits at the same time.'],
@@ -81,7 +84,7 @@ export const CANNOT = [
 export const STEPS = [
   ['Apply', 'Open logicpacks.io/access, pick a credit type and tell us why. You can have one request waiting per type.'],
   ['Review', 'A person reads every request. We do not have a fixed answer time.'],
-  ['Decision', 'It shows on your access page. GPU form requests have their own status link. We do not email you.'],
+  ['Decision', 'It shows on your access page. GPU form requests have their own status link. ' + NO_MAIL],
   ['Credits arrive', 'Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.'],
   ['Use them', 'Workspaces and apps use your free daily time first, then credits.'],
   ['Rebalance', 'This moves unused Free plan credits between types. Grant credits stay in their own type.'],
