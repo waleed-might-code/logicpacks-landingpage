@@ -284,9 +284,11 @@ export function ClaimButton({ id, onClaimed, claim: own }) {
 
 export function GpuStatus() {
   const [s, setS] = useState({ loading: true });
-  const id = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('id') : null;
+  const [id, setId] = useState(null);       // read after the first render: the prerendered page has no id
+  useEffect(() => setId(new URLSearchParams(window.location.search).get('id')), []);
   useEffect(() => {
     if (!browser() || !id) { setS({ loading: false }); return undefined; }
+    setS({ loading: true });
     let alive = true;
     const load = () => fetch(`${GPU_API}/grants/${encodeURIComponent(id)}`).then(async (r) => {
       const d = await r.json();
