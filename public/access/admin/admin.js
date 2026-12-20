@@ -388,10 +388,10 @@
   };
 
   // every grant request: GPU, credits from /access, the form on /grants. What people wrote is shown as text, never as markup.
-  const MAILED = { sent: 'mailed.', 'no-email': 'not mailed: they left no email.', 'not-confirmed': 'not mailed: they haven\u2019t confirmed their email.', stopped: 'not mailed: they stopped the mails.',
+  const MAILED = { sent: 'mailed.', 'no-email': 'not mailed: they left no email.', 'not-confirmed': 'not mailed: they haven\u2019t confirmed their email.', stopped: 'not mailed: they stopped the mails.', old: 'not mailed: this request is from before we had mails.',
     skipped: 'not mailed again: they haven\u2019t opened the page since the last mail.', off: 'not mailed: mails are switched off.', 'daily-limit': 'not mailed: today\u2019s mail limit is reached.' };
-  const mailed = (what, st) => (what === 'decided' ? 'Decision ' : 'Reply ') + (MAILED[st] || 'not mailed: sending failed.') + (st === 'sent' ? '' : ' They see it when they open their page.');
-  const BEFORE = { none: 'No email: a reply is only on their page.', 'not confirmed': 'Email not confirmed: a reply is only on their page.', stopped: 'They stopped the mails: a reply is only on their page.' };
+  const mailed = (what, st) => (what === 'decided' ? 'Decision ' : 'Reply ') + (MAILED[st] || 'not mailed: sending failed.') + (st === 'sent' ? '' : ' They see it when they open their page.').replace(/(before we had mails\.).*/, '$1 They don\u2019t have the link to their page.');
+  const BEFORE = { none: 'No email: a reply is only on their page.', 'not confirmed': 'Email not confirmed: a reply is only on their page.', stopped: 'They stopped the mails: a reply is only on their page.', old: 'Old request: we send no mails about it, and they don\u2019t have the link to their page. Write to them by hand.' };
   const span = (t) => { const s = Math.max(0, Date.now() / 1000 - t), n = s < 3600 ? [Math.max(1, Math.round(s / 60)), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day']; return n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's'); };
   const said = (t) => { out.hidden = false; out.textContent = t; };
   V.Grants = async () => {
