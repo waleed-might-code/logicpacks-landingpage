@@ -28,7 +28,6 @@ const MORE = [
   ['/learn', 'Free course'],
   ['/about', 'About'],
   ['/packs', 'Packs'],
-  ['/spaces', 'Spaces'],
   ['/docs', 'Docs'],
   ['/deploy/terms', 'Deploy terms'],
   ['/thesis', 'Thesis'],
