@@ -130,9 +130,9 @@ lp machine up chrome                      # headless Chrome + CDP + Playwright  
 lp machine up media                       # ffmpeg, yt-dlp, faster-whisper, ImageMagick (your own server, free)
 lp machine up dev                         # node, python, bun, git, gh, docker          (your own server, free)
 lp machine up android                     # fresh Android 11 emulator + adb + Chrome    (your own server, free)
-lp machine up blender-gpu --gpu any --max-price 0.30 --max-hours 1      # Blender + Cycles on a rented GPU (Vast)
-lp machine up comfyui --gpu 4090 --max-price 0.50 --max-hours 1         # ComfyUI + Wan 2.2 (Vast)
-lp machine up davinci --gpu any --max-price 0.30 --max-hours 2          # DaVinci Resolve free on a GPU (Vast; see DaVinci below)
+lp machine up blender-gpu --gpu any --max-price 0.30 --max-hours 1      # Blender + Cycles on a rented GPU
+lp machine up comfyui --gpu 4090 --max-price 0.50 --max-hours 1         # ComfyUI + Wan 2.2 on a rented GPU
+lp machine up davinci --gpu any --max-price 0.30 --max-hours 2          # DaVinci Resolve free on a GPU (see DaVinci below)
 ```
 
 `up` picks the machine, installs the image, runs the image's **health check** (its outcome), and prints an id.
@@ -160,7 +160,7 @@ lp machine ls | status <id> | spend | images | offers --gpu 4090
 2. **your own machines over ssh** (`lp machine add NAME --ssh user@host [--jump j] [--key k] [--port p]`), in the
    order you added them. Uses your ssh config and keys; a container when the box has docker/podman, else bare.
 3. your own Proxmox node or sandbox VM (non-GPU images, when configured).
-4. **a rented GPU (Vast)** only if BOTH: the owner ran `lp machine config allow_rent true` at a terminal (agents
+4. **a rented GPU** only if BOTH: the owner ran `lp machine config allow_rent true` at a terminal (agents
    cannot set it), and the job passes `--allow-rent` (a pack declares it). Otherwise `up` fails and lists why each
    own machine could not run the image.
 
@@ -188,7 +188,7 @@ cached for an hour; `--fix` starts Colima on a Mac.
 | `ssh` | a container (or folder) on your own machine over ssh | free |
 | Proxmox node | Proxmox LXC container cloned from a per-image template | free |
 | sandbox VM | a locked-down docker container inside the sandbox VM `lp-sandbox` | free |
-| `vast` | a rented GPU on Vast.ai, opt-in only, on-demand by default (`--spot` for interruptible) | $/h, capped |
+| `vast` | a rented GPU from a GPU cloud provider, opt-in only, on-demand by default (`--spot` for interruptible) | $/h, capped |
 | `android` | a fresh Android 11 emulator (KVM) per task | free |
 
 Local/ssh containers: caps dropped, no-new-privileges, CPU and memory capped (memory at most 75% of the host), the
@@ -221,14 +221,14 @@ shows `needs-zip` in `lp machine images` until it is verified end to end: bring 
   default 4, hard ceiling 12). At the deadline the machine destroys itself.
 - **Idle = destroyed**: no CPU/GPU/network activity for 15 min, **or** no `lp` heartbeat for 15 min while no `lp` job is running.
   Every `lp machine` call is a heartbeat; `exec` and `--detach` jobs keep the machine alive while they run; a busy GPU counts as activity.
-  This runs **on the machine** (`lp-guard`), so it works even if your computer or the agent is gone. On Vast it destroys the instance
-  with Vast's per-instance key; the account key is never on the box.
+  This runs **on the machine** (`lp-guard`), so it works even if your computer or the agent is gone. On a rented GPU it destroys the instance
+  with the provider's per-instance key; the account key is never on the box.
 - A **reaper** on your computer (every `lp machine` call + every 5 min: `lp machine reaper install`) destroys past-deadline and orphaned
   `lp-*` instances and records machines that ended themselves.
 - **Daily cap** (default $20/day UTC): today's spend + the worst case of every live machine + the new one must fit.
-- **Vast credit floor** (default $5): no rental if credit minus the new machine's worst case would drop below it.
+- **Provider credit floor** (default $5): no rental if credit minus the new machine's worst case would drop below it.
 - Every rental, destroy and self-end goes to the ledger: `lp machine spend` (also `~/.logicpacks/machines/SPEND.md`).
-  The ledger counts $/h x time. Vast also bills bandwidth per GB and disk, so big model downloads cost extra; the credit floor
+  The ledger counts $/h x time. The provider also bills bandwidth per GB and disk, so big model downloads cost extra; the credit floor
   check uses the real credit, so that is still capped.
 - Caps can be tightened by anyone; **loosening a cap needs a person at a terminal** (`lp machine config daily_cap_usd 30`); agents get
   `refused` (exit 3).
@@ -249,7 +249,7 @@ lp machine down $id
 Machines never get key values. `lp machine exec <id> --keys GITHUB_TOKEN,OPENAI_API_KEY -- <cmd>` gives the command
 `lp_sealed_*` placeholders plus an HTTPS proxy that reaches **your** LogicPacks keys through the ssh connection (`ssh -R`); LogicPacks keys swaps the
 real value in on the way out (same policy: allowed hosts, packs, rate). When the command ends, the session closes.
-The Vast account key itself comes from the vault (`lp key add VAST_API_KEY --hosts console.vast.ai`) through LogicPacks keys; it is never printed.
+The provider account key itself comes from the vault (`lp key add VAST_API_KEY --hosts console.vast.ai`) through LogicPacks keys; it is never printed.
 
 ## Isolation
 
@@ -276,7 +276,7 @@ Measured: tunnel registered and the hostname answered with the Cloudflare Access
 ## DaVinci Resolve (free): headless vs streamed
 
 - Resolve has no true headless mode. The image runs it on a virtual X display (Xvfb :99) with OpenGL sent to the NVIDIA GPU through
-  VirtualGL/EGL, so it needs a GPU box (Vast) even when nobody watches.
+  VirtualGL/EGL, so it needs a GPU box even when nobody watches.
 - **Scripted** (`lp-resolve render IN OUT`): external scripting (`DaVinciResolveScript` from outside the app) is a Studio feature;
   on the free version the image triggers its Lua script from inside the app (Workspace > Scripts > lp_render), which builds a
   timeline from the clips and renders DNxHR .mov. The free Linux build cannot decode/encode H.264/AAC: give it DNxHR/ProRes + PCM.
@@ -299,13 +299,13 @@ Measured: tunnel registered and the hostname answered with the Cloudflare Access
 
 | image | where | result |
 |---|---|---|
-| blender-gpu | Vast RTX 3090 ($0.195/h); GTX 1070 via the pack check ($0.005 total) | OptiX render 960x540 / 128 samples in 5.5 s (3090), 11.2 s (1070) |
-| comfyui | Vast RTX 4090 ($0.408/h) | Wan 2.2 TI2V 5B, 49 frames 640x352 in 22.5 s (after 21 GB of model downloads) |
+| blender-gpu | Rented RTX 3090 ($0.195/h); GTX 1070 via the pack check ($0.005 total) | OptiX render 960x540 / 128 samples in 5.5 s (3090), 11.2 s (1070) |
+| comfyui | Rented RTX 4090 ($0.408/h) | Wan 2.2 TI2V 5B, 49 frames 640x352 in 22.5 s (after 21 GB of model downloads) |
 | chrome | own server (LXC) | Chrome 158 via CDP opened example.com and screenshotted it (also the pack check) |
 | dev | own server (LXC) | node 22.12, bun 1.4.5, python 3.11, uv, docker hello-world |
 | android | own server (emulator) | Android 11 booted in ~64 s, Chrome opened a page; adb worked through the tunnel |
 | media | sandbox VM and own server | espeak -> ffmpeg -> faster-whisper tiny transcribed "hello from the logic packs media machine" |
-| idle guard | Vast | an idle machine destroyed itself through the Vast API ~15 min after the last activity (verified: instance gone); a box `lp` could not reach also ended itself after 15 min ($0.014) |
+| idle guard | Rented GPU | an idle machine destroyed itself through the provider's API ~15 min after the last activity (verified: instance gone); a box `lp` could not reach also ended itself after 15 min ($0.014) |
 
 GPU notes: images based on `nvidia/cuda` register CUDA "compat" libraries that break `cuInit` on GeForce cards with an older
 host driver; `lib.sh` (`gpu_fix`) removes them on consumer GPUs. The comfyui image upgrades torch to >= 2.7 (cu126 wheels,

@@ -1,4 +1,4 @@
-// Live hourly GPU prices from Vast.ai's public offer search (no key needed). Used by functions/api/gpu-prices.js
+// Live hourly GPU prices from the provider's public offer search (no key needed). Used by functions/api/gpu-prices.js
 // (Cloudflare edge, cached ~20 min, so visitors never trigger provider calls) and by scripts/sync-gpu-prices.mjs
 // (the build-time snapshot the prerendered /gpu page and /gpu.md show). Provider prices as-is, no markup.
 export const MODELS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX 5090', 'RTX A5000', 'RTX A6000', 'L40S', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H200'];
@@ -55,7 +55,7 @@ export async function fetchPrices(fetchImpl = fetch) {
   return {
     updated: Math.floor(now.getTime() / 1000),
     updated_iso: now.toISOString().replace(/\.\d+Z$/, 'Z'),
-    source: 'Vast.ai public offers (community GPU providers)',
+    source: 'Public offers from independent GPU cloud providers',
     currency: 'USD',
     filter: FILTER,
     refresh_seconds: REFRESH_SECONDS,

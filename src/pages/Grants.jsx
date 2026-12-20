@@ -5,7 +5,7 @@ import { Sprite } from '../components/Pixel';
 import {
   BY_REQUEST, FORM, GRANT_API, GRANT_OPTIONS, GRANTS_BY, GRANTS_HERO, LIVE_NOW, MEDIA, MODELS, MODEL_COUNT, NOTE_MAX, PROGRAMS, sourceFor,
 } from '../grants';
-import { CAN, CANNOT, EXPIRES, GIVES, GIVES_NOTE, NEED, RENEWS, STEPS, ZERO } from '../hosted';
+import { CAN, CANNOT, EXPIRES, GIVES, GIVES_NOTE, NEED, RENEWS, STEPS, ZERO, NO_COST, FOR_AGENTS } from '../hosted';
 
 // /grants: free compute (live) and the grant programs (by request), in the pixel theme (--px-* in src/index.css).
 // The markdown twin (/grants.md) is this render: videos drop out there, stills stay as images with their model names.
@@ -104,6 +104,7 @@ function HowGrantsWork() {
       <H>What you get</H>
       <Pairs rows={GIVES.map(([t, n, b, d]) => [t, `${n}. ${b} ${d}`])} />
       <p className={`mt-4 max-w-[48rem] text-[15px] ${muted}`}>{GIVES_NOTE}</p>
+      <H>No card, no bill</H><Pairs rows={NO_COST} />
       <H>What you need</H><Lines rows={NEED} />
       <H>Who can apply</H><Lines rows={CAN} />
       <H>Who can't</H><Lines rows={CANNOT} />
@@ -111,6 +112,7 @@ function HowGrantsWork() {
       <H>When credits expire</H><Pairs rows={EXPIRES} />
       <H>When credits run out</H><Pairs rows={ZERO} />
       <H>Renewals</H><Pairs rows={RENEWS} />
+      <H>For AI agents applying for someone</H><Pairs rows={FOR_AGENTS} />
     </section>
   );
 }

@@ -37,7 +37,7 @@
   {
     "date": "2026-12-04",
     "version": "1.0.7",
-    "summary": "bring your own compute (local + ssh machines, doctor, routing; renting is opt-in), train-llm + train-diffusion, key service scrub fix (Vast offers"
+    "summary": "bring your own compute (local + ssh machines, doctor, routing; renting is opt-in), train-llm + train-diffusion, key service scrub fix (GPU offers"
   },
   {
     "date": "2026-12-04",

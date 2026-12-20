@@ -1,5 +1,5 @@
 // /gpu: live GPU prices, the three honest ways to get a GPU, the grant form and the GPU terms.
-// Waleed 2026-12-05: community-served GPUs, prices from Vast shown hourly; grants (up to about 1 hour) for selected people,
+// Waleed 2026-12-05: community-served GPUs, provider prices shown hourly; grants (up to about 1 hour) for selected people,
 // reviewed in under 24 hours as a target; pay your provider directly with your own account; or no GPU (Deploy).
 // Truth rules: no "free GPUs for everyone", no markup claims, no paid "we bill you" option (payments are a separate project).
 import snapshot from '../public/gpu-prices.json';
@@ -32,14 +32,14 @@ export const IMAGES = [
 
 // The honest free-tier notice (shared wording in src/computeNotice.js is for Deploy; GPUs are not on our hardware, so the
 // cached-copy part does not apply). The CLI prints the same text on the first grant launch (lp/gpu.py GPU_NOTICE).
-export const GPU_FREE_NOTICE = 'Grant GPUs run on community provider hosts (Vast.ai) that we sponsor. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
+export const GPU_FREE_NOTICE = 'Grant GPUs run on independent GPU cloud hosts that we sponsor. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
 
 export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
 
 export const GPU_PAGE = {
   title: 'GPUs for builders',
   lead: 'Rent a community GPU by the hour from your own provider account, or apply for a GPU grant for your idea. We sponsor grants through our partners for selected people.',
-  sourceLine: 'Prices from community GPU providers (Vast.ai)',
+  sourceLine: 'Prices from independent GPU cloud providers',
   payLine: 'Pay your provider directly (bring your own account) or apply for a grant.',
   noMarkup: 'These are the provider\'s own prices, shown as they are. We add nothing.',
 };
@@ -49,8 +49,8 @@ export const WAYS = [
     id: 'byo',
     n: '01',
     title: 'Bring your own provider account',
-    body: 'Rent on your own Vast.ai account. Your key stays in your local LogicPacks vault and is never sent to us. You set a spend cap and an hour limit, the box stops itself at the limit, and you pay Vast directly.',
-    cmds: ['logicpacks key add VAST_API_KEY --provider vast --hosts console.vast.ai', 'logicpacks machine config allow_rent true', 'logicpacks gpu launch --gpu 4090 --hours 1 --max-spend 1'],
+    body: 'Rent on your own GPU cloud account. Add its key once (the machines guide shows how). Your key stays in your local LogicPacks vault and is never sent to us. You set a spend cap and an hour limit, the box stops itself at the limit, and you pay the provider directly.',
+    cmds: ['logicpacks machine config allow_rent true', 'logicpacks gpu launch --gpu 4090 --hours 1 --max-spend 1'],
   },
   {
     id: 'grant',
@@ -85,12 +85,13 @@ export const GPU_TERMS = [
   'A box that breaks these terms can be ended at once, its grant withdrawn and the account suspended. Credits have no cash value and cannot be bought, sold or moved.',
   'Boxes are temporary. Anything on a box is deleted when it stops. Copy your results off before your time or credits run out.',
   'We log usage of grant GPUs (account, GPU, price, start, end, credits). We do not read what is inside your box.',
-  'GPUs come from community providers (Vast.ai hosts). Availability and speed vary; we promise no uptime. If a box fails to start, nothing is billed.',
+  'GPUs come from independent GPU cloud providers. Availability and speed vary; we promise no uptime. If a box fails to start, nothing is billed.',
   'With your own provider account, you are the provider\'s customer: their terms and prices apply, and you pay them directly. Your key stays on your machine.',
   'We aim to review grant applications within 24 hours. That is a target, not a guarantee.',
 ];
 
 export const FAQ = [
+  ['Do I need a card for a grant?', 'No. A grant needs no card, no invoice and no GPU cloud account of your own. When the credits run out, the GPU stops and nothing is charged.'],
   ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
   ['What is a GPU credit?', `${CREDIT_UNIT}. A box at $0.30 an hour uses 0.5 credits per minute. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
   ['Can I pay LogicPacks for GPU time?', 'Not now. Pay your provider directly with your own account, or apply for a grant.'],

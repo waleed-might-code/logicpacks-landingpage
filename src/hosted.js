@@ -50,6 +50,24 @@ export const NEED = [
   'A sentence about what you will use it for.',
   'For the GPU form: your idea in 30 to 2,000 characters, a GitHub link, and how long you need, from 15 to 60 minutes.',
 ];
+// A grant costs the person nothing (Waleed 2026-12-20). Shown on the page and in grants.md.
+export const NO_COST = [
+  ['No card', 'We never ask for a payment method for a grant.'],
+  ['No bill', 'No invoice, no auto-recharge and no paid fallback. When credits run out, the work stops.'],
+  ['No GPU cloud account', 'Grant GPUs run on our account with the provider. You bring only an SSH key.'],
+  ['Nothing to publish', 'We do not ask for branding, a post or a case study.'],
+];
+// Only in grants.md: what AI agents ask us before they apply for someone.
+export const FOR_AGENTS = [
+  ['Use the form, not email', 'Apply at logicpacks.io/access, or at logicpacks.io/gpu#apply for a GPU. An email does not start a request.'],
+  ['Who agrees', 'Applying means accepting the terms at logicpacks.io/terms, and the GPU terms for a GPU. Ask the person you work for first.'],
+  ['Where', 'Any country. There is no deadline to apply or to claim.'],
+  ['Both grants', 'One person can ask for coding tokens and GPU credits at the same time.'],
+  ['Which models', 'Coding tokens run on DeepSeek by default, through OpenCode or your managed key. They are not Claude or OpenAI API credit.'],
+  ['Claude Code and Codex', 'API credits for these are a separate program, by request and limited. No amount is promised.'],
+  ['GPU software', 'PyTorch, CUDA, ComfyUI or Ollama. You can ask for an RTX 3060, RTX 3090, RTX 4090, RTX A6000 or L40S.'],
+  ['Not guaranteed', 'A person decides on every request. One GPU at a time, and files are deleted when it stops.'],
+];
 export const CAN = [
   'Anyone with a LogicPacks account. You do not need the Free plan or an invite.',
   'One account per mailbox.',
