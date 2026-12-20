@@ -16,14 +16,14 @@ export default function Talk({ id, onView }) {
   useEffect(() => {
     if (!TALK || !id || navigator.userAgent.includes('jsdom')) return undefined;
     let alive = true;
-    const load = () => document.hidden || talkCall(encodeURIComponent(id), { action: 'read' }).then((d) => { if (alive) { take(d); setErr(null); } }).catch((e) => alive && setErr(e.message));
+    const load = () => document.hidden || talkCall('', { id, action: 'read' }).then((d) => { if (alive) { take(d); setErr(null); } }).catch((e) => alive && setErr(e.message));
     load();
     const t = setInterval(load, 60000);
     return () => { alive = false; clearInterval(t); };
   }, [id, take]);
   const act = (what, body, after) => async (e) => {
     e?.preventDefault(); setBusy(what); setErr(null);
-    try { take(await talkCall(encodeURIComponent(id), body)); after?.(); } catch (x) { setErr(x.message); }
+    try { take(await talkCall('', { id, ...body })); after?.(); } catch (x) { setErr(x.message); }
     setBusy('');
   };
   if (!TALK || !id) return null;
