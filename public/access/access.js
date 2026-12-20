@@ -28,8 +28,12 @@
   };
   const icon = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
 
-  async function call(path, body, method = 'POST') {
-    const r = await fetch(API + path, method === 'GET' ? {} : { method, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body || {}) });
+  async function call(path, body, method = 'POST', ms = 0) {   // ms: give up after that long (status 0, "slow")
+    const ac = ms ? new AbortController() : null, t = ms ? setTimeout(() => ac.abort(), ms) : 0;
+    let r;
+    try { r = await fetch(API + path, Object.assign(method === 'GET' ? {} : { method, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body || {}) }, ac ? { signal: ac.signal } : {})); }
+    catch (x) { const e = new Error(ac && ac.signal.aborted ? 'LogicPacks is taking too long to answer.' : 'We could not reach LogicPacks.'); e.status = 0; e.slow = !!(ac && ac.signal.aborted); throw e; }
+    finally { clearTimeout(t); }
     let d = {}; try { d = await r.json(); } catch { /* */ }
     if (!r.ok) { const e = new Error(d.error || ('Error ' + r.status)); e.status = r.status; throw e; }
     return d;
@@ -44,7 +48,7 @@
   function nav() {
     const r = document.getElementById('navR'); r.textContent = '';
     r.append(el('a', { class: 'quiet', href: '/docs', text: 'Docs' }));
-    if (S.me) r.append(el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }),
+    if (S.me) r.append(S.me.handle ? el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }) : '',
       el('a', { class: 'quiet', href: '/access/support/', text: 'Support' }),
       el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); render(); } }));
   }
@@ -445,17 +449,40 @@
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get('g')) return viewJoin(h.get('g'), h.get('h'));
     if (!S.me) return viewOut();
-    if (!S.prof) { $app.innerHTML = ''; return; }
+    if (!S.prof) return S.trouble ? viewTrouble() : viewLoading();   // never an empty page
     if (!(S.prof.onboarded != null ? S.prof.onboarded : S.prof.building)) return viewJoin(null);   // signed in, setup not finished
     return viewProfile();
   }
 
+  function viewLoading() {
+    $app.replaceChildren(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'access list' }), el('h1', { class: 'a-big', text: 'Loading…' }),
+      el('p', { class: 'a-lede', text: 'Getting your account.' })));
+  }
+
+  function viewTrouble() {   // the profile did not load: say so, a way to try again, and what comes next for someone new
+    $app.replaceChildren(el('section', { class: 'a-hero' },
+      el('p', { class: 'a-k', text: 'access list' }),
+      el('h1', { class: 'a-big', text: 'Your account did not load.' }),
+      el('p', { class: 'err', role: 'alert', text: S.trouble + ' You are still signed in.' }),
+      el('div', { class: 'a-row' }, el('button', { class: 'go big', type: 'button', text: 'Try again', onclick: () => load() })),
+      el('p', { class: 'a-note', text: 'New here? Next you pick your handle. You get free workspace time every day and credits to start. Have an invite code? You can enter it there. No code: join the waitlist there.' }),
+      el('p', { class: 'a-note' }, 'Still stuck? ', el('a', { href: '/access/support/', text: 'Write to support' }), '.')));
+  }
+
   async function load() {
     if (!S.me) return render();
-    try { S.prof = await call('/v1/web/access/me', { token: S.me.token }); if (S.prof.handle !== S.me.handle) save({ token: S.me.token, handle: S.prof.handle }); }
-    catch (x) { if (x.status === 401) { forget(); S.msg = 'Your sign-in expired. Sign in again.'; } else S.msg = x.message; return render(); }
+    S.prof = null; S.trouble = null; render();   // a line at once, never a blank page
+    for (let i = 0; ; i++) {
+      try { S.prof = await call('/v1/web/access/me', { token: S.me.token }, 'POST', 5000); break; }
+      catch (x) {
+        if (x.status === 401) { forget(); S.msg = 'Your sign-in expired. Sign in again.'; return render(); }
+        if (i === 0 && x.status === 0 && !x.slow) { await new Promise((ok) => setTimeout(ok, 800)); continue; }   // a dropped connection: once more
+        S.trouble = x.message; return render();
+      }
+    }
+    if (S.prof.handle !== S.me.handle) save({ token: S.me.token, handle: S.prof.handle });
     try {
-      const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token } });
+      const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token }, signal: AbortSignal.timeout(5000) });   // optional: never holds the page
       S.ai = r.ok ? await r.json() : null;
     } catch { S.ai = null; }
     if (S.prof && S.prof.plan && S.prof.plan.toast) { S.msg = 'You\'re in: Free plan unlocked.'; planCall({ action: 'seen' }).catch(() => {}); }
