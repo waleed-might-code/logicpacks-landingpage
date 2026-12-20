@@ -49,17 +49,18 @@ export default function Talk({ id, onView }) {
           <button type="submit" disabled={!!busy} className={`${button} mt-3`}>{busy === 'write' ? 'Sending' : 'Send'}</button>
         </form>
       )}
-      {MAIL && v?.mails && v.email === 'none' && (
-        <form onSubmit={act('email', { action: 'email', email }, () => setEmail(''))} className="mt-8">
+      {MAIL && v?.mails && (v.email === 'none' || v.email === 'unsent') && (
+        <form onSubmit={act('email', { action: 'email', email })} className="mt-8">
+          {v.email === 'unsent' && <p data-testid="talk-unsent" role="status" className="mb-4 text-[14px] text-ink">No mail went to that address, so we can&rsquo;t mail you there yet. Try again later or use another one. Our reply is on this page either way.</p>}
           <label className="block text-[14px] text-muted">Email (optional). We mail you when we reply or decide.
             <input data-testid="talk-email" type="email" required maxLength={200} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} placeholder="you@example.com" />
           </label>
           <button type="submit" disabled={!!busy} className={`${button} mt-3`}>{busy === 'email' ? 'Saving' : 'Save email'}</button>
         </form>
       )}
-      {MAIL && v?.mails && v.email !== 'none' && (
+      {MAIL && v?.mails && ['waiting', 'on', 'stopped'].includes(v.email) && (
         <p data-testid="talk-mail" className="mt-8 text-[14px] text-muted">
-          {v.email === 'on' ? 'We mail you when we reply or decide.' : 'Open the mail we sent you and confirm your email. Until then we send nothing else. An address gets one such mail in 30 days.'}{' '}
+          {v.email === 'on' ? 'We mail you when we reply or decide.' : v.email === 'stopped' ? 'You stopped our mails to this address. Our reply is on this page.' : 'Open the mail we sent you and confirm your email. Until then we send nothing else. An address gets one such mail in 30 days.'}{' '}
           <button type="button" disabled={!!busy} onClick={act('remove', { action: 'email-remove' })} className="underline decoration-line underline-offset-4 hover:text-ink">Remove my email</button>
         </p>
       )}

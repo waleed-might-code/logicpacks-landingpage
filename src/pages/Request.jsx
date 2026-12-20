@@ -15,12 +15,16 @@ function MailLink({ act, token }) {
     try { setS({ done: await talkCall('email', { action: act, token }) }); } catch (e) { setS({ err: e.message }); }
   };
   if (s.done) {
-    return act === 'stop' ? <p data-testid="mail-done">Done. You get no more mails about this request.</p>
-      : <p data-testid="mail-done">Your email is confirmed. We mail you when we reply or decide. <a href={s.done.url} className="text-ink underline decoration-line underline-offset-4">Open your request</a></p>;
+    return act === 'stop' ? <p data-testid="mail-done">Done. You get no more mails about LogicPacks grants.</p>
+      : (
+        <p data-testid="mail-done">Your email is confirmed. We mail you when we reply or decide.{' '}
+          {(s.done.urls || []).map((u, i, all) => <a key={u} href={u} className="mr-3 text-ink underline decoration-line underline-offset-4">{all.length > 1 ? `Open request ${i + 1}` : 'Open your request'}</a>)}
+        </p>
+      );
   }
   return (
     <>
-      <p>{act === 'stop' ? 'Stop all mails about this grant request?' : 'Confirm that we may mail you when we reply to your grant request or decide on it.'}</p>
+      <p>{act === 'stop' ? 'Stop all mails about LogicPacks grants?' : 'Confirm that we may mail you when we reply to your grant request or decide on it.'}</p>
       <button type="button" disabled={s.busy} onClick={go} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">{act === 'stop' ? 'Stop the mails' : 'Confirm my email'}</button>
       {s.err && <p role="alert" className="text-ink">{s.err}</p>}
     </>

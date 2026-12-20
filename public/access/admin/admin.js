@@ -391,7 +391,8 @@
   const MAILED = { sent: 'mailed.', 'no-email': 'not mailed: they left no email.', 'not-confirmed': 'not mailed: they haven\u2019t confirmed their email.', stopped: 'not mailed: they stopped the mails.', old: 'not mailed: this request is from before we had mails.',
     skipped: 'not mailed again: they haven\u2019t opened the page since the last mail.', off: 'not mailed: mails are switched off.', 'daily-limit': 'not mailed: today\u2019s mail limit is reached.' };
   const mailed = (what, st) => (what === 'decided' ? 'Decision ' : 'Reply ') + (MAILED[st] || 'not mailed: sending failed.') + (st === 'sent' ? '' : ' They see it when they open their page.').replace(/(before we had mails\.).*/, '$1 They don\u2019t have the link to their page.');
-  const BEFORE = { none: 'No email: a reply is only on their page.', 'not confirmed': 'Email not confirmed: a reply is only on their page.', stopped: 'They stopped the mails: a reply is only on their page.', old: 'Old request: we send no mails about it, and they don\u2019t have the link to their page. Write to them by hand.' };
+  const BEFORE = { none: 'No email: a reply is only on their page.', 'not confirmed': 'Email not confirmed: a reply is only on their page.', stopped: 'They stopped the mails: a reply is only on their page.', 'confirm mail not sent': 'Our confirm mail didn\u2019t go out: a reply is only on their page.', old: 'Old request: we send no mails about it, and they don\u2019t have the link to their page. Write to them by hand.' };
+  const once = (text, f, c) => { const b = btn(text, async () => { b.disabled = true; try { await f(); } catch (x) { fail(x); } b.disabled = false; }, c); return b; };     // no second click while it sends
   const span = (t) => { const s = Math.max(0, Date.now() / 1000 - t), n = s < 3600 ? [Math.max(1, Math.round(s / 60)), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day']; return n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's'); };
   const said = (t) => { out.hidden = false; out.textContent = t; };
   V.Grants = async () => {
@@ -413,9 +414,9 @@
         g.messages.map((m) => el('p', { class: m.from === 'LogicPacks' ? 'msg us' : 'msg' }, el('small', { text: (m.by || 'Applicant') + ' ' + when(m.ts) }), m.body)),
         last[1] ? el('p', { class: last[1] === 'sent' || last[1] === 'skipped' ? 'dim' : 'warn', text: mailed(last[0], last[1]) }) : null,
         a, BEFORE[g.mails] ? el('p', { class: 'dim', text: BEFORE[g.mails] }) : null,
-        el('div', { class: 'tools' }, btn('Reply', async () => { try { const r = await ops('grant-reply', { ref: g.ref, body: a.value }); go('Grants'); said(mailed('replied', r.mail)); } catch (x) { fail(x); } }, 'solid'),
+        el('div', { class: 'tools' }, once('Reply', async () => { const r = await ops('grant-reply', { ref: g.ref, body: a.value }); go('Grants'); said(mailed('replied', r.mail)); }, 'solid'),
           g.status === 'pending' ? btn('Approve', decide(true)) : null, g.status === 'pending' ? btn('Reject', decide(false)) : null,
-          btn('Mark as seen', async () => { try { await ops('grant-seen', { ref: g.ref }); said('Marked as seen. You hear about this request again when they write.'); } catch (x) { fail(x); } })));
+          once('Mark as seen', async () => { await ops('grant-seen', { ref: g.ref }); said('Marked as seen. You hear about this request again when they write.'); })));
       }) : el('p', { class: 'empty', text: 'No grant requests.' })];
   };
 
