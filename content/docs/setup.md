@@ -98,13 +98,13 @@ Every command takes `--json`. Never put key values in notes: they are refused; w
 | The user says | You run |
 |---|---|
 | "save / push this as a pack" | `lp push [folder]` (default: current folder). One line back, e.g. `Pushed @waleed/invoice-reconciliation v0.1.0 (private). 2 checks passed. Level L2 test-verified.` |
-| "push it publicly" | `lp push [folder] --space <new-space-id>`, then the user sets that space to Public on https://logicpacks.io/u (listed after review) |
+| "push it publicly" | `lp push [folder] --space <new-space-id> --public` (listed after review) |
 | "update the pack" (after editing files) | `lp push [folder]` again: patch bump + a CHANGELOG.md line, checks re-run |
-| "share X with @ahmed" | A key: `lp share <KEY_NAME> @ahmed [--ttl 7d]`. A pack or space: the user does it on https://logicpacks.io/u (Share). Nothing is shared until @ahmed accepts. |
+| "share X with @ahmed" | `lp share <pack or space or KEY_NAME> @ahmed [--role read\|write] [--ttl 7d]`. Nothing is shared until @ahmed accepts. If `lp` answers that this is done in the browser, tell the user to open https://logicpacks.io/u (Share). |
 | "what was shared with me / any invites?" | `lp invites` (`--json` for workspaces) |
-| "accept / reject that invite" | A key or ledger: `lp invite accept <id>` / `lp invite reject <id>`. A pack or space: the user answers on https://logicpacks.io/u |
-| "cancel the invite I sent" | A key or ledger: `lp invite cancel <id>`. A pack or space: the user removes the person under Share on https://logicpacks.io/u |
-| "stop sharing with @ahmed" | A key or ledger: `lp unshare <name> @ahmed` (immediate). A pack or space: the user removes the person under Share on https://logicpacks.io/u. Everything at once: `lp offboard @ahmed` |
+| "accept / reject that invite" | `lp invite accept <id>` / `lp invite reject <id>` |
+| "cancel the invite I sent" | `lp invite cancel <id>` |
+| "stop sharing with @ahmed" | `lp unshare <thing> @ahmed` (immediate) |
 | "what packs do I have?" | `lp packs` (`--json`). The first number is your own packs; packs shared with you are counted separately ("1 space shared with you (1 pack)"). |
 | "make pack X a skill" / "Super Skill" | `logicpacks superskill export <space/pack> --to ~/.claude/skills` |
 | "find a pack for X" | `lp pack find <words>`, `lp spaces search <words> [--category <slug>]` |

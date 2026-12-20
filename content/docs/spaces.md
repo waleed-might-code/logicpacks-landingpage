@@ -8,7 +8,8 @@ A space is a folder of packs (a Git repo when you want one) with a `space.yaml`.
 README, key NAMES it finds in the code, checks it can infer: `npm test`, `python -m unittest`, compile checks, files present).
 It then scans for secrets (stops on any), lints, runs the checks, records the result, and pushes to your default private
 space `<handle>-packs` (shown as `@handle/packs`). `--space <id>` pushes to another space you own or can write to;
-to list a space publicly, set it to Public on your space page (https://logicpacks.io/u); it is reviewed first.
+`--public` asks for public listing, which an admin approves first. Once your space page is open, set the space to Public there
+instead: https://logicpacks.io/u.
 
 Pushing again after changes bumps the patch version and adds a `CHANGELOG.md` line listing the changed files.
 
