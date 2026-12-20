@@ -1,4 +1,4 @@
-import { MAIL, TALK } from '../talk';
+import { MAIL, TALK, once } from '../talk';
 import { sent } from '../lib/sent';
 import { useEffect, useRef, useState } from 'react';
 import { MinimalShell, Copy } from '../components/LabShell';
@@ -123,14 +123,16 @@ function RequestForm({ program, setProgram }) {
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
   const [state, setState] = useState({ s: 'idle' });
+  const key = useRef(null);
   const submit = async (e) => {
     e.preventDefault();
     if (!note.trim()) { setState({ s: 'error', msg: 'Add one line about your project.' }); return; }
+    key.current ||= once();
     setState({ s: 'sending' });
     try {
       const r = await fetch(GRANT_API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(TALK ? { program, text: note.trim(), email: email.trim() || undefined } : { email: email.trim(), source: sourceFor(program), note: note.trim().slice(0, NOTE_MAX) }),
+        body: JSON.stringify(TALK ? { program, text: note.trim(), email: email.trim() || undefined, once: key.current } : { email: email.trim(), source: sourceFor(program), note: note.trim().slice(0, NOTE_MAX) }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) {
@@ -157,7 +159,7 @@ function RequestForm({ program, setProgram }) {
   }
   const field = 'mt-2 block w-full border border-[#2a2f38] bg-[#0b0d10] px-3 py-3 text-[16px] text-[#ece8df] placeholder:text-[#5e636c] focus:border-[#efb548] focus:outline-none';
   return (
-    <form data-testid="grant-form" onSubmit={submit} className="mt-8 max-w-[40rem] space-y-5" noValidate={false}>
+    <form data-testid="grant-form" onSubmit={submit} onChange={() => { key.current = null; }} className="mt-8 max-w-[40rem] space-y-5" noValidate={false}>
       {(!TALK || MAIL) && (
       <label className="block text-[14px] text-[#ece8df]">{TALK ? "Email (optional)" : "Email"}
         <input data-testid="grant-email" type="email" required={!TALK} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field} />
@@ -181,7 +183,7 @@ function RequestForm({ program, setProgram }) {
 }
 
 // The twin cannot show a form: it says how to send the same request (the API the form uses).
-const MD_FORM = TALK ? `To request a grant, POST JSON {"program": "<program>", "text": "<what you will use it for, 10 to 2000 characters>"${MAIL ? ', "email": "<optional>"' : ''}} to ${GRANT_API}. Programs: ${PROGRAMS.map((p) => `${p.id} (${p.title})`).join(', ')}, other. The answer has a status_url: keep it private, our reply and the decision are there.${MAIL ? ' The email is optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide.' : ''}`
+const MD_FORM = TALK ? `To request a grant, POST JSON {"program": "<program>", "text": "<what you will use it for, 10 to 2000 characters>"${MAIL ? ', "email": "<optional>"' : ''}} to ${GRANT_API}. Programs: ${PROGRAMS.map((p) => `${p.id} (${p.title})`).join(', ')}, other. Optional: "once", a random string of 32 characters; send the same one again if you got no answer, and no second request is made. The answer has a status_url: keep it private, our reply and the decision are there.${MAIL ? ' The email is optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide.' : ''}`
   : `To request a grant, send your email, the program and one line about your project with the form on https://logicpacks.io/grants#apply, or POST JSON {"email": "you@example.com", "source": "<program>", "note": "<one line>"} to ${GRANT_API}. Programs: ${PROGRAMS.map((p) => `${p.source} (${p.title}${p.status === 'soon' ? ', coming soon' : ''})`).join(', ')}. ${FORM.stored}`;
 
 export default function Grants() {

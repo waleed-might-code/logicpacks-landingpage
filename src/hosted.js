@@ -62,7 +62,7 @@ export const NO_COST = [
 export const FOR_AGENTS = [
   ['Use the form, not email', 'Apply at logicpacks.io/access, or at logicpacks.io/gpu#apply for a GPU. An email does not start a request.'],
   ...(MAIL ? [['Email', 'Optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide. Without one, keep the status link and look there.']] : []),
-  ...(TALK ? [['Questions', 'Read and write on the request\'s status link, or POST {"action": "read"} or {"action": "write", "body": "..."} to https://api.logicpacks.io/v1/web/access/talk/<id>. No sign-in: the id is the key, so keep it private.']] : []),
+  ...(TALK ? [['Questions', 'Read and write on the request\'s status link, or POST {"id": "<id>", "action": "read"} or {"id": "<id>", "action": "write", "body": "..."} to https://api.logicpacks.io/v1/web/access/talk. No sign-in: the id is the key, so keep it private.']] : []),
   ['Who agrees', 'Applying means accepting the terms at logicpacks.io/terms, and the GPU terms for a GPU. Ask the person you work for first.'],
   ['Where', 'Any country. There is no deadline to apply or to claim.'],
   ['Both grants', 'One person can ask for coding tokens and GPU credits at the same time.'],

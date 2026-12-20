@@ -1,7 +1,7 @@
 import { sent } from '../lib/sent';
 import Talk from '../components/Talk';
-import { EMAIL_LINE, MAIL, NO_MAIL, REG } from '../talk';
-import { useEffect, useState } from 'react';
+import { EMAIL_LINE, MAIL, NO_MAIL, REG, once } from '../talk';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
 import {
@@ -63,18 +63,20 @@ export function PriceTable({ data }) {
 
 function GrantForm() {
   const [state, setState] = useState({ busy: false, err: null, done: null });
+  const key = useRef(null);
   if (!GPU_LIVE.grants) {
     return <p data-testid="grant-form-soon" className="text-[14px] text-muted">The web form opens here once grant reviews start. The same application works from the CLI and MCP in the next logicpacks release.</p>;
   }
   const submit = async (e) => {
     e.preventDefault();
+    key.current ||= once();
     const f = new FormData(e.currentTarget);
     setState({ busy: true, err: null, done: null });
     try {
       const r = await fetch(`${GPU_API}/grants`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined }),
+        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined, once: key.current }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
@@ -96,7 +98,7 @@ function GrantForm() {
   }
   const field = 'mt-2 w-full rounded-xl border border-line bg-[#141413] px-4 py-3 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none';
   return (
-    <form data-testid="grant-form" onSubmit={submit} className="space-y-5">
+    <form data-testid="grant-form" onSubmit={submit} onChange={() => { key.current = null; }} className="space-y-5">
       <label className="block text-[14px] text-muted">Your project idea (what you will build, and why a GPU)
         <textarea name="idea" required minLength={30} maxLength={2000} rows={5} className={field} placeholder="A speech model for crop advice in Urdu, fine-tuned on open data..." />
       </label>
