@@ -18,7 +18,7 @@ function MailLink({ act, token }) {
     return act === 'stop' ? <p data-testid="mail-done">Done. You get no more mails about LogicPacks grants.</p>
       : (
         <p data-testid="mail-done">Your email is confirmed. We mail you when we reply or decide.{' '}
-          {(s.done.urls || []).map((u, i, all) => <a key={u} href={u} className="mr-3 text-ink underline decoration-line underline-offset-4">{all.length > 1 ? `Open request ${i + 1}` : 'Open your request'}</a>)}
+          {(s.done.requests || []).map((x, i, all) => <a key={x.url} href={x.url} className="mr-3 text-ink underline decoration-line underline-offset-4">{all.length > 1 ? `Open the request of ${new Date(x.sent * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'Open your request'}</a>)}
         </p>
       );
   }
