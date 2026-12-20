@@ -68,7 +68,7 @@ export const FOR_AGENTS = [
   ['Both grants', 'One person can ask for coding tokens and GPU credits at the same time.'],
   ['Which models', 'Coding tokens run on DeepSeek by default, through OpenCode or your managed key. They are not Claude or OpenAI API credit.'],
   ['Claude Code and Codex', 'API credits for these are a separate program, by request and limited. No amount is promised.'],
-  ['GPU software', 'PyTorch, CUDA, ComfyUI or Ollama. You can ask for an RTX 3060, RTX 3090, RTX 4090, RTX A6000 or L40S.'],
+  ['GPU software', 'PyTorch, CUDA, ComfyUI or Ollama. You can ask for an RTX 3060, RTX A4000, RTX 4060 Ti, RTX 3090, RTX 4090, RTX A6000 or L40S. Bigger or newer cards are assigned per account.'],
   ['Not guaranteed', 'A person decides on every request. One GPU at a time, and files are deleted when it stops.'],
 ];
 export const CAN = [

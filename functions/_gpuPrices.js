@@ -2,7 +2,7 @@
 // (Cloudflare edge, cached ~20 min, so visitors never trigger provider calls) and by scripts/sync-gpu-prices.mjs
 // (the build-time snapshot the prerendered /gpu page and /gpu.md show). Provider prices as-is, no markup.
 export const MODELS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX 5090', 'RTX A5000', 'RTX A6000', 'L40S', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H200'];
-export const GRANT_GPUS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
+export const GRANT_GPUS = ['RTX 3060', 'RTX A4000', 'RTX 4060 Ti', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
 export const DISK_GB = 20;
 export const REFRESH_SECONDS = 1200;
 export const FILTER = `on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. ${DISK_GB} GB disk; provider price as-is, no markup`;

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
 import {
-  CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
+  ASK_GPUS, askedGpu, CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
   SAFETY, WAYS, fmtUsd, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST,
 } from '../gpu';
 
@@ -64,6 +64,8 @@ export function PriceTable({ data }) {
 function GrantForm() {
   const [state, setState] = useState({ busy: false, err: null, done: null });
   const key = useRef(null);
+  const [gpu, setGpu] = useState('any');
+  useEffect(() => setGpu(askedGpu(window.location.search)), []); // after the first paint: the page is prerendered without it
   if (!GPU_LIVE.grants) {
     return <p data-testid="grant-form-soon" className="text-[14px] text-muted">The web form opens here once grant reviews start. The same application works from the CLI and MCP in the next logicpacks release.</p>;
   }
@@ -112,9 +114,10 @@ function GrantForm() {
       )}
       <div className="grid gap-5 sm:grid-cols-3">
         <label className="block text-[14px] text-muted">GPU
-          <select name="gpu" className={field} defaultValue="any">
+          <select name="gpu" className={field} value={gpu} onChange={(e) => setGpu(e.target.value)}>
             <option value="any">Any</option>
             {GRANT_GPUS.map((g) => <option key={g} value={g}>{g}</option>)}
+            <optgroup label="Assigned per account">{ASK_GPUS.map((g) => <option key={g} value={g}>{g}</option>)}</optgroup>
           </select>
         </label>
         <label className="block text-[14px] text-muted">How long
@@ -129,6 +132,7 @@ function GrantForm() {
           </select>
         </label>
       </div>
+      {ASK_GPUS.includes(gpu) && <p data-testid="gpu-ask" className="text-[14px] text-muted">We assign the {gpu} per account. Say in your idea why you need it.</p>}
       <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, link{MAIL ? ', email' : ''} and a hash of your IP address.{MAIL && <> How long, and how to remove it: <Link to="/privacy#grants" className="underline decoration-line underline-offset-4 hover:text-muted">Privacy</Link>.</>}</p>
       {state.err && <p role="alert" className="text-[14px] text-ink">Could not apply: {state.err}</p>}
       <button type="submit" disabled={state.busy} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">

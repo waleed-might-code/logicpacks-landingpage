@@ -22,7 +22,11 @@ export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: true, depl
 
 export const CREDIT_UNIT = '1 GPU credit = $0.01 of provider cost';
 export const DEFAULT_CREDITS = 60;
-export const GRANT_GPUS = ['RTX 3060', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
+export const GRANT_GPUS = ['RTX 3060', 'RTX A4000', 'RTX 4060 Ti', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
+// Not for everyone: these can be asked for, and we assign them per account (ask_gpus in the launcher's GET /v1/gpu/config).
+export const ASK_GPUS = ['RTX 3080', 'RTX 4080', 'RTX 5060 Ti', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090', 'RTX A5000', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H100 NVL', 'H200', 'H200 NVL', 'B200'];
+// /gpu?gpu=RTX%205090#apply opens the form with that card; anything that is not on the lists stays "any".
+export const askedGpu = (search) => { const g = new URLSearchParams(search).get('gpu'); return GRANT_GPUS.includes(g) || ASK_GPUS.includes(g) ? g : 'any'; };
 export const MAX_USD_H = 0.8;
 export const IMAGES = [
   ['pytorch', 'PyTorch 2.5.1, CUDA 12.4, cuDNN 9'],
@@ -97,7 +101,7 @@ export const FAQ = [
   ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
   ['What is a GPU credit?', `${CREDIT_UNIT}. A box at $0.30 an hour uses 0.5 credits per minute. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
   ['Can I pay LogicPacks for GPU time?', 'Not now. Pay your provider directly with your own account, or apply for a grant.'],
-  ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, on offers up to $${MAX_USD_H.toFixed(2)} an hour from verified hosts with reliability of at least 98%.`],
+  ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, on offers up to $${MAX_USD_H.toFixed(2)} an hour from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],
 ];
 
 export const fmtUsd = (x) => (x == null ? '-' : `$${Number(x).toFixed(2)}`);
