@@ -132,7 +132,11 @@ export async function onRequest(ctx) {
   }
 }
 
+// /computer: the launcher's "Connect this computer" page. Nothing after the ? goes along, so nobody can send a link with a code in it; not cached, the target may change.
+const COMPUTER = 'https://machines.techrealm.online/computer';
+
 async function route({ request, next, env }) {
+  if (/^\/computer\/?$/.test(new URL(request.url).pathname)) return new Response(null, { status: 302, headers: { Location: COMPUTER, 'Cache-Control': 'no-store' } });
   const inst = await installerRoute(request, env);
   if (inst) return inst;
   const ac = await accessRoute(request, env); // /a/<supportID>: access-list share card (+ .png preview)
