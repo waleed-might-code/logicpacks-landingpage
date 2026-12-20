@@ -138,7 +138,7 @@ function RequestForm({ program, setProgram }) {
         setState({ s: 'error', msg });
         return;
       }
-      setState({ s: 'done' });
+      setState({ s: 'done', url: j.status_url });
       sent('grant_request');
     } catch {
       setState({ s: 'error', msg: 'Could not reach the server. Check your connection and try again, or email hello@logicpacks.io.' });
@@ -149,6 +149,7 @@ function RequestForm({ program, setProgram }) {
       <div data-testid="grant-done" role="status" className="px-frame mt-8 max-w-[40rem] bg-[#12151a] p-6">
         <p className="px-font text-[22px] text-[#7ed9a8]">Thanks.</p>
         <p className="mt-2 text-[16px] text-[#ece8df]">{FORM.done}</p>
+        {state.url && <p className="mt-2 break-all text-[16px] text-[#ece8df]">Keep this link, our answer is there: <a href={state.url} className="underline">{state.url.replace('https://', '')}</a></p>}
         <p className={`mt-2 text-[14px] ${muted}`}>{FORM.stored}</p>
       </div>
     );

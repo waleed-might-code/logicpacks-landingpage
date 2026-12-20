@@ -177,21 +177,22 @@
       extra || null,
       el('div', { class: 'act' },
         pend ? el('span', { class: 'tag wait', text: 'Request waiting' }) : asked ? null : el('button', { class: 'btn', type: 'button', text: v ? 'Ask for more' : 'Request', onclick: () => ask(key, name, c.offer) })),
-      asks.length ? el('ul', { class: 'hist' }, asks.slice(0, 5).map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'request' ? 'asked' : h.name || h.kind) }), el('span', { text: (h.amount != null ? num(h.amount) + (key === 'ai' ? ' tokens ' : ' ') : '') + (h.status || '') })))) : null);
+      asks.length ? el('ul', { class: 'hist' }, asks.slice(0, 5).map((h) => el('li', {}, el('span', {}, day(h.ts) + ' ', h.url ? el('a', { href: h.url, text: 'asked' }) : h.kind === 'request' ? 'asked' : h.name || h.kind), el('span', { text: (h.amount != null ? num(h.amount) + (key === 'ai' ? ' tokens ' : ' ') : '') + (h.status || '') })))) : null);
   }
 
   function ask(type, name, offer) {
     const d = el('dialog');
     const reason = el('textarea', { required: true, placeholder: 'What will you use it for?', style: 'width:100%;min-height:90px' });
     const amt = el('input', { type: 'number', min: '0', step: 'any', placeholder: type === 'creative' ? 'Credits, e.g. 500' : type === 'email' ? 'New daily limit, e.g. 300' : 'Amount (optional)', style: 'width:100%' });
+    const mail = el('input', { type: 'email', maxlength: '200', autocomplete: 'email', placeholder: 'you@example.com', style: 'width:100%' });
     const err = el('p', { class: 'err' });
     d.append(el('form', { class: 'form', method: 'dialog', onsubmit: async (e) => {
       e.preventDefault();
-      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? (type === 'creative' ? Number(amt.value) / 100 : Number(amt.value)) : undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
+      try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? (type === 'creative' ? Number(amt.value) / 100 : Number(amt.value)) : undefined, email: mail.value.trim() || undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
       catch (x) { err.textContent = x.message; }
     } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : type === 'ai' ? 'Ask for AI tokens (DeepSeek)' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }),
     type === 'ai' ? el('p', { text: 'An approved request gives ' + (offer || 'AI tokens (DeepSeek)') + ' for your managed key, OpenCode and your apps.' }) : type === 'unblock' ? null : el('label', {}, 'How much', amt),
-    el('label', {}, 'Why', reason), err,
+    el('label', {}, 'Why', reason), S.prof && S.prof.grant_mail ? el('label', {}, 'Email (optional). Leave an email and we can reply to you.', mail) : null, err,
     el('div', { class: 'act', style: 'display:flex;gap:10px' }, el('button', { class: 'btn solid', type: 'submit', text: 'Send' }), el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
     document.body.append(d); d.showModal(); reason.focus();
   }
@@ -435,7 +436,7 @@
     if (n === 'machines' && S.prof && (S.prof.tier !== 'guest' || S.prof.review)) { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
     if (n === 'device' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-device-code') || ''; location.href = '/access/device/' + (c ? '?code=' + encodeURIComponent(c) : ''); return true; }
     if (n === 'confirm' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-confirm') || ''; sessionStorage.removeItem('lp-confirm'); location.href = '/access/confirm/' + (c ? '?c=' + encodeURIComponent(c) : ''); return true; }
-    if (n === 'gpu' && S.me) { sessionStorage.removeItem('lp-access-next'); const g = sessionStorage.getItem('lp-gpu-grant') || ''; sessionStorage.removeItem('lp-gpu-grant'); if (/^gg_[\w-]{10,40}$/.test(g)) { location.href = '/gpu/status?id=' + g; return true; } }
+    if (n === 'gpu' && S.me) { sessionStorage.removeItem('lp-access-next'); const g = sessionStorage.getItem('lp-gpu-grant') || ''; sessionStorage.removeItem('lp-gpu-grant'); if (/^g[gr]_[\w-]{10,40}$/.test(g)) { location.href = (g[1] === 'g' ? '/gpu/status?id=' : '/request?id=') + g; return true; } }
     return false;
   }
 
