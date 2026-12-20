@@ -3,12 +3,13 @@ import { FUNDERS } from './team';
 // markdown twin. Rules: only compute is live; no invented numbers, users or partners; no place names, no hosting-location
 // words; short copy. Numbers come from src/machines.js (GUEST_FREE) and src/gpu.js (the grant form on /gpu).
 import { GUEST_FREE, FRONT } from './machines';
-import { MAIL } from './talk';
+import { MAIL, TALK } from './talk';
 
 // Requests go to the deploy API's waitlist (CORS open, rate-limited there): {email, source: 'grant-<program>', note}.
 // The node stores email, country, source and the one-line note (deployd waitlist.note, 2026-12-06), nothing is sent.
 // Admin on the node: lpdeploy.py admin waitlist-grants | waitlist-rm <email>.
-export const GRANT_API = 'https://deploy.logicpacks.io/v1/waitlist';
+// With TALK: {program, text, email?} to the queue people get an answer from; the old address files into the same queue.
+export const GRANT_API = TALK ? 'https://deploy.logicpacks.io/v1/grants' : 'https://deploy.logicpacks.io/v1/waitlist';
 export const NOTE_MAX = 300;
 
 export const GRANTS_HERO = {
@@ -131,9 +132,9 @@ export const MEDIA = {
 
 export const FORM = {
   title: 'Request a grant',
-  lead: 'Your email, the grant, and one line about what you are building. We read every request.',
+  lead: TALK ? 'The grant, and one line about what you are building. We read every request.' : 'Your email, the grant, and one line about what you are building. We read every request.',
   done: 'Request received. We review every grant request by hand; it may take a while.',
-  stored: MAIL ? 'We mail you once to confirm your email, then when we reply or decide.' : 'We store your email and your project line only. Nothing is sent to you until we answer.',
+  stored: TALK && !MAIL ? 'You get a private link with our answer.' : MAIL ? 'We mail you once to confirm your email, then when we reply or decide.' : 'We store your email and your project line only. Nothing is sent to you until we answer.',
 };
 
 // Coordinator 2026-12-06: one spelling everywhere (src/team.js FUNDERS).

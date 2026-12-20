@@ -127,7 +127,7 @@ function GrantForm() {
           </select>
         </label>
       </div>
-      <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, link and a hash of your IP address.</p>
+      <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, link{MAIL ? ', email' : ''} and a hash of your IP address.{MAIL && <> How long, and how to remove it: <Link to="/privacy#grants" className="underline decoration-line underline-offset-4 hover:text-muted">Privacy</Link>.</>}</p>
       {state.err && <p role="alert" className="text-[14px] text-ink">Could not apply: {state.err}</p>}
       <button type="submit" disabled={state.busy} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">
         {state.busy ? 'Sending' : 'Apply for a GPU grant'}
