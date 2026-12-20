@@ -137,7 +137,7 @@ function RequestForm({ program, setProgram }) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) {
         const msg = r.status === 429 ? 'Too many requests from your network. Try again in a minute.'
-          : r.status === 400 ? 'That email does not look right.' : 'We could not save your request. Try again, or email hello@logicpacks.io.';
+          : r.status === 400 ? (!TALK ? 'That email does not look right.' : note.trim().length < 10 ? 'Write at least 10 characters about your project.' : j.error || 'Something in the form does not look right.') : 'We could not save your request. Try again, or email hello@logicpacks.io.';
         setState({ s: 'error', msg });
         return;
       }

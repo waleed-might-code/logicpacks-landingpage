@@ -44,26 +44,26 @@ describe('/grants', () => {
     }
   });
 
-  it('the form posts email, grant-<program> and the one line, then shows success; errors show a message', async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true }) });
+  it('the form asks for no email while mails are off, posts the program and the one line, and shows the status link', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true, id: 'gr_test', status_url: 'https://logicpacks.io/request?id=gr_test' }) });
     vi.stubGlobal('fetch', fetchMock);
     at('/grants');
-    fireEvent.change(screen.getByTestId('grant-email'), { target: { value: 'a@example.com' } });
+    expect(screen.queryByTestId('grant-email')).toBeNull();
     fireEvent.change(screen.getByTestId('grant-program'), { target: { value: 'media' } });
     fireEvent.change(screen.getByTestId('grant-note'), { target: { value: 'Short films for a school' } });
     fireEvent.submit(screen.getByTestId('grant-form'));
     await waitFor(() => expect(screen.getByTestId('grant-done')).toBeInTheDocument());
     expect(fetchMock.mock.calls[0][0]).toBe(GRANT_API);
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ email: 'a@example.com', source: 'grant-media', note: 'Short films for a school' });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ program: 'media', text: 'Short films for a school', once: expect.any(String) });
+    expect(screen.getByTestId('grant-done').innerHTML).toContain('/request?id=gr_test');
   });
 
   it('shows the server error instead of success', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: false, status: 400, json: async () => ({ error: 'a valid email is needed' }) }));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: false, status: 400, json: async () => ({ error: 'text: 10 to 2000 characters' }) }));
     at('/grants');
-    fireEvent.change(screen.getByTestId('grant-email'), { target: { value: 'bad@x' } });
     fireEvent.change(screen.getByTestId('grant-note'), { target: { value: 'x' } });
     fireEvent.submit(screen.getByTestId('grant-form'));
-    await waitFor(() => expect(screen.getByTestId('grant-error')).toHaveTextContent('That email does not look right.'));
+    await waitFor(() => expect(screen.getByTestId('grant-error')).toHaveTextContent('Write at least 10 characters about your project.'));
     expect(screen.queryByTestId('grant-done')).toBeNull();
   });
 });
