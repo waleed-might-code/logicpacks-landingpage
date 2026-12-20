@@ -388,6 +388,12 @@
   };
 
   // every grant request: GPU, credits from /access, the form on /grants. What people wrote is shown as text, never as markup.
+  const MAILED = { sent: 'mailed.', 'no-email': 'not mailed: they left no email.', 'not-confirmed': 'not mailed: they haven\u2019t confirmed their email.', stopped: 'not mailed: they stopped the mails.',
+    skipped: 'not mailed again: they haven\u2019t opened the page since the last mail.', off: 'not mailed: mails are switched off.', 'daily-limit': 'not mailed: today\u2019s mail limit is reached.' };
+  const mailed = (what, st) => (what === 'decided' ? 'Decision ' : 'Reply ') + (MAILED[st] || 'not mailed: sending failed.') + (st === 'sent' ? '' : ' They see it when they open their page.');
+  const BEFORE = { none: 'No email: a reply is only on their page.', 'not confirmed': 'Email not confirmed: a reply is only on their page.', stopped: 'They stopped the mails: a reply is only on their page.' };
+  const span = (t) => { const s = Math.max(0, Date.now() / 1000 - t), n = s < 3600 ? [Math.max(1, Math.round(s / 60)), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day']; return n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's'); };
+  const said = (t) => { out.hidden = false; out.textContent = t; };
   V.Grants = async () => {
     const d = await ops('grants');
     return [warn(d.grants_error), el('div', { class: 'tools' }, el('span', { class: 'dim', text: d.waiting + ' waiting. The person sees replies and decisions on the request\u2019s page, and by mail if they confirmed an email.' })),
@@ -397,16 +403,19 @@
         const decide = (yes) => () => ask((yes ? 'Approve' : 'Reject') + ' this ' + g.what + ' request', [
           ...(yes && g.type !== 'tier' && g.type !== 'unblock' && g.type !== 'ai' && (g.kind !== 'form' || g.type) ? [{ name: 'amount', label: 'Credits', type: 'number', step: '1', value: g.kind === 'gpu' ? '60' : String(amt(g.asks) || '') }] : []),
           { name: 'note', label: 'Note (they see it on their page)', area: true, req: false }], yes ? 'Approve' : 'Reject',
-        async (v) => { const r = await ops('grant-decide', { ref: g.ref, approve: yes, amount: v.amount ? Number(v.amount) / (usd ? 100 : 1) : undefined, note: v.note }); show(r); go('Grants'); });
-        const state = g.late ? tag('older than 24 hours', 'no') : g.unanswered ? tag('unanswered', 'wait') : null;
+        async (v) => { const r = await ops('grant-decide', { ref: g.ref, approve: yes, amount: v.amount ? Number(v.amount) / (usd ? 100 : 1) : undefined, note: v.note }); go('Grants'); said((yes ? 'Approved. ' : 'Rejected. ') + mailed('decided', r.mail)); });
+        const state = [g.unanswered ? tag('unanswered for ' + span(g.since), g.late ? 'no' : 'wait') : tag(span(g.created) + ' old', g.late ? 'no' : ''), g.late ? tag('past 24 hours', 'no') : null];
+        const last = (g.lastmail || '').split(' ');
         return el('article', { class: 'ticket' }, el('div', { class: 'tools' }, el('b', { text: g.what }), tag(g.status, g.status === 'pending' ? 'wait' : ''), state,
           el('span', { class: 'dim', text: [g.who ? '@' + g.who : 'no account', g.email, 'mails: ' + g.mails, when(g.created)].filter(Boolean).join(' \u00b7 ') })),
         el('p', { text: g.text || '' }), el('p', { class: 'dim' }, g.kind === 'gpu' ? g.asks + ' ' : '', g.link ? el('a', { href: /^https:\/\/github\.com\//.test(g.link) ? g.link : null, rel: 'noreferrer noopener', target: '_blank', text: g.link }) : null, ' ', el('a', { href: g.url, text: 'Their page' }),
           g.status === 'approved' && g.kind !== 'access' ? (g.claimed ? ' Claimed.' : ' Not claimed yet.') : '', g.note ? ' Note: ' + g.note : ''),
         g.messages.map((m) => el('p', { class: m.from === 'LogicPacks' ? 'msg us' : 'msg' }, el('small', { text: (m.by || 'Applicant') + ' ' + when(m.ts) }), m.body)),
-        a, el('div', { class: 'tools' }, btn('Reply', async () => { try { show(await ops('grant-reply', { ref: g.ref, body: a.value })); go('Grants'); } catch (x) { fail(x); } }, 'solid'),
+        last[1] ? el('p', { class: last[1] === 'sent' || last[1] === 'skipped' ? 'dim' : 'warn', text: mailed(last[0], last[1]) }) : null,
+        a, BEFORE[g.mails] ? el('p', { class: 'dim', text: BEFORE[g.mails] }) : null,
+        el('div', { class: 'tools' }, btn('Reply', async () => { try { const r = await ops('grant-reply', { ref: g.ref, body: a.value }); go('Grants'); said(mailed('replied', r.mail)); } catch (x) { fail(x); } }, 'solid'),
           g.status === 'pending' ? btn('Approve', decide(true)) : null, g.status === 'pending' ? btn('Reject', decide(false)) : null,
-          btn('Mark as seen', async () => { try { await ops('grant-seen', { ref: g.ref }); show({ seen: true }); } catch (x) { fail(x); } })));
+          btn('Mark as seen', async () => { try { await ops('grant-seen', { ref: g.ref }); said('Marked as seen. You hear about this request again when they write.'); } catch (x) { fail(x); } })));
       }) : el('p', { class: 'empty', text: 'No grant requests.' })];
   };
 
