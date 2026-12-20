@@ -132,9 +132,10 @@ img { display: block; max-width: 100%; }
 .pin-m { margin: 0; font: 400 12px/1.5 var(--mono); color: rgba(234,243,255,.42); overflow-wrap: anywhere; }
 .pin .acts { margin-top: auto; padding-top: 6px; }
 .pin .tb { color: rgba(234,243,255,.72); } .pin .tb:hover { color: #fff; }
-.rows.own li { grid-template-columns: minmax(120px, 280px) minmax(0, 1fr) auto auto; }
+.rows.own { display: block; }
+.rows.own li { grid-template-columns: minmax(120px, 280px) minmax(0, 1fr) auto auto auto; }
 .rows .pinb { font: 500 12.5px var(--mono); } .rows .pinb.on { color: var(--mint); } .rows .pinb:disabled { opacity: .35; cursor: default; }
-@media (max-width: 820px) { .rows.own li { grid-template-columns: 1fr auto auto; } .pin { min-height: 0; } }
+@media (max-width: 820px) { .rows.own li { grid-template-columns: auto auto 1fr; justify-items: start; } .rows.own .pn, .rows.own .ps { grid-column: 1 / -1; order: 0; } .pin { min-height: 0; } }
 
 /* one pack: /@handle/<pack> */
 .packp { background: var(--void); color: #eaf3ff; min-height: 86vh; padding: clamp(110px, 14vh, 170px) var(--pad) 56px; }
