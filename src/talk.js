@@ -1,6 +1,6 @@
-// The conversation on a grant request (registry/granttalk.py). Two switches, off until the servers have them: TALK shows the conversation and the
+// The conversation on a grant request (registry/granttalk.py). Two switches, on since 2026-12-20 (VITE_GRANT_TALK=0 or VITE_GRANT_MAIL=0 in the build turns them off): TALK shows the conversation and the
 // request pages; MAIL shows the email field and replaces "We do not email you" everywhere (src/hosted.js, src/gpu.js, landing/grants, the md files).
-const env = (k) => (import.meta.env?.[k] ?? globalThis.process?.env?.[k] ?? '0') === '1';
+const env = (k) => (import.meta.env?.[k] ?? globalThis.process?.env?.[k] ?? '1') === '1';
 export const TALK = env('VITE_GRANT_TALK');
 export const MAIL = TALK && env('VITE_GRANT_MAIL');
 export const REG = 'https://api.logicpacks.io';
