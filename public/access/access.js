@@ -50,8 +50,8 @@
   }
 
   // New people finish sign-up in the launcher's onboarding (machines.techrealm.online), unless something waits on this page:
-  // an invite or credits code, `lp login` (next=device), a change to confirm (next=confirm) or a request. Then the old form here makes the account.
-  const stay = () => { try { return !!(savedCode() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
+  // an invite or credits code, `lp login` (next=device), a change to confirm (next=confirm), a GPU grant to claim (next=gpu) or a request. Then the old form here makes the account.
+  const stay = () => { try { return !!(savedCode() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm', 'gpu'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
   function googleUrl(next) { return API + '/v1/web/google/start?next=' + (stay() ? 'stay' : next || 'access'); }
   const onboard = (url, ticket, handle) => { location.href = url.split('#')[0] + '#g=' + encodeURIComponent(ticket) + '&h=' + encodeURIComponent(handle || ''); };
 
@@ -435,6 +435,7 @@
     if (n === 'machines' && S.prof && (S.prof.tier !== 'guest' || S.prof.review)) { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
     if (n === 'device' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-device-code') || ''; location.href = '/access/device/' + (c ? '?code=' + encodeURIComponent(c) : ''); return true; }
     if (n === 'confirm' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-confirm') || ''; sessionStorage.removeItem('lp-confirm'); location.href = '/access/confirm/' + (c ? '?c=' + encodeURIComponent(c) : ''); return true; }
+    if (n === 'gpu' && S.me) { sessionStorage.removeItem('lp-access-next'); const g = sessionStorage.getItem('lp-gpu-grant') || ''; sessionStorage.removeItem('lp-gpu-grant'); if (/^gg_[\w-]{10,40}$/.test(g)) { location.href = '/gpu/status?id=' + g; return true; } }
     return false;
   }
 

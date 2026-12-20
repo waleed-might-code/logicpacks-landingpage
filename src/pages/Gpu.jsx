@@ -230,6 +230,49 @@ export function GpuTerms() {
   );
 }
 
+const REG = 'https://api.logicpacks.io';
+const session = () => { try { return JSON.parse(localStorage.getItem('lp-review-session') || 'null')?.token || null; } catch { return null; } };
+
+// An approved grant goes to the account signed in here; without a sign-in, /access and back to this page.
+function ClaimButton({ id, onClaimed }) {
+  const [tok, setTok] = useState(null);
+  const [who, setWho] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const signIn = () => {
+    try { localStorage.removeItem('lp-review-session'); sessionStorage.setItem('lp-access-next', 'gpu'); sessionStorage.setItem('lp-gpu-grant', id); } catch { /* the link still works by hand */ }
+    window.location.href = '/access?next=gpu';
+  };
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error || `HTTP ${r.status}`), { status: r.status });
+    return d;
+  };
+  useEffect(() => { // whose account it is, before the button is there; an ended sign-in counts as none
+    const t = session();
+    if (t && browser()) post(`${REG}/v1/web/me`, { token: t }).then((d) => { setWho(d.handle); setTok(t); }).catch((e) => (e.status === 401 ? null : setErr(String(e.message || e))));
+  }, []);
+  const claim = async () => {
+    setBusy(true); setErr(null);
+    try {
+      let code;
+      try { ({ code } = await post(`${REG}/v1/web/link-code`, { token: tok, aud: 'gpu' })); } catch (e) { if (e.status === 401) { signIn(); return; } throw e; }
+      onClaimed(await post(`${GPU_API}/grants/${encodeURIComponent(id)}/claim`, { code }));
+    } catch (e) { setErr(String(e.message || e)); setBusy(false); }
+  };
+  return (
+    <div data-testid="grant-claim" className="py-2">
+      {tok && <p className="mb-4">The credits go to <span className="text-ink">@{who}</span>. <button type="button" onClick={signIn} className="underline decoration-line underline-offset-4 hover:text-ink">Use another account</button></p>}
+      {!tok && <p className="mb-4">Claiming needs a LogicPacks account: sign in or create one, and you come back to this page.</p>}
+      <button type="button" disabled={busy} onClick={tok ? claim : signIn} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">
+        {busy ? 'Claiming' : tok ? 'Claim your credits' : 'Sign in to claim'}
+      </button>
+      {err && <p role="alert" className="mt-3 text-[14px] text-ink">Could not claim: {err}</p>}
+    </div>
+  );
+}
+
 export function GpuStatus() {
   const [s, setS] = useState({ loading: true });
   const id = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('id') : null;
@@ -238,7 +281,7 @@ export function GpuStatus() {
     let alive = true;
     const load = () => fetch(`${GPU_API}/grants/${encodeURIComponent(id)}`).then(async (r) => {
       const d = await r.json();
-      if (alive) setS(r.ok ? { loading: false, g: d } : { loading: false, err: d.error || `HTTP ${r.status}` });
+      if (alive) setS((was) => (r.ok ? { loading: false, g: d, mine: was.mine } : { loading: false, err: d.error || `HTTP ${r.status}` }));
     }).catch((e) => alive && setS({ loading: false, err: String(e) }));
     load();
     const t = setInterval(load, 60000);
@@ -261,6 +304,9 @@ export function GpuStatus() {
               {g.status === 'pending' && <p>We aim to review within 24 hours. This page checks again every minute. We do not email you.</p>}
               {g.status === 'approved' && <p>{`${g.credits} GPU credits (${CREDIT_UNIT}).`}{g.balance != null ? ` Balance now: ${g.balance} credits.` : ''}</p>}
               {g.note && <p>Note from the reviewer: {g.note}</p>}
+              {g.web_claim && <ClaimButton id={g.id} onClaimed={(d) => setS({ loading: false, g: d, mine: true })} />}
+              {s.mine && <p data-testid="grant-claimed" className="text-ink">The credits are in your account.</p>}
+              {g.web_claim && <p className="text-[13px] text-faint">Or with the command line:</p>}
               {g.next && <Cmd text={g.next.replace(/^(claim it|launch): /, '').replace(/ \(.*\)$/, '')} />}
               <p className="text-[13px] text-faint">{`Grant ${g.id} · asked for ${g.minutes} min on ${g.gpu === 'any' ? 'any GPU' : g.gpu} · applied ${new Date(g.created * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`}</p>
             </>
