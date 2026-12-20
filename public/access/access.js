@@ -39,7 +39,7 @@
     return d;
   }
   const save = (v) => { S.me = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* */ } };
-  const forget = () => { S.me = null; S.prof = null; try { localStorage.removeItem(KEY); } catch { /* */ } };
+  const forget = () => { S.me = null; S.prof = null; S.trouble = null; try { localStorage.removeItem(KEY); } catch { /* */ } };
   const savedCode = () => { try { return sessionStorage.getItem(CODE_KEY) || ''; } catch { return ''; } };
   const keepCode = (c) => { try { c ? sessionStorage.setItem(CODE_KEY, c) : sessionStorage.removeItem(CODE_KEY); } catch { /* */ } };
   const day = (t) => t ? new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
@@ -465,7 +465,7 @@
       el('h1', { class: 'a-big', text: 'Your account did not load.' }),
       el('p', { class: 'err', role: 'alert', text: S.trouble + ' You are still signed in.' }),
       el('div', { class: 'a-row' }, el('button', { class: 'go big', type: 'button', text: 'Try again', onclick: () => load() })),
-      el('p', { class: 'a-note', text: 'New here? Next you pick your handle. You get free workspace time every day and credits to start. Have an invite code? You can enter it there. No code: join the waitlist there.' }),
+      el('p', { class: 'a-note', text: 'New here? Next you pick your handle.' }),
       el('p', { class: 'a-note' }, 'Still stuck? ', el('a', { href: '/access/support/', text: 'Write to support' }), '.')));
   }
 
@@ -473,7 +473,7 @@
     if (!S.me) return render();
     S.prof = null; S.trouble = null; render();   // a line at once, never a blank page
     for (let i = 0; ; i++) {
-      try { S.prof = await call('/v1/web/access/me', { token: S.me.token }, 'POST', 5000); break; }
+      try { S.prof = await call('/v1/web/access/me', { token: S.me.token }, 'POST', 12000); break; }
       catch (x) {
         if (x.status === 401) { forget(); S.msg = 'Your sign-in expired. Sign in again.'; return render(); }
         if (i === 0 && x.status === 0 && !x.slow) { await new Promise((ok) => setTimeout(ok, 800)); continue; }   // a dropped connection: once more

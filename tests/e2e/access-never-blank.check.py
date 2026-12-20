@@ -11,8 +11,9 @@ BASE = "http://127.0.0.1:%d/access/" % s.server_port
 NEW = {"handle": "newbie", "onboarded": False, "building": None, "state": "active", "tier": "signed", "credits": {}}
 OLD = {"handle": "sara", "onboarded": True, "building": "a salon page", "state": "active", "tier": "signed", "credits": {}, "support_id": "LP-7K3Q", "links": []}
 
-def run(pw, name, frag, me, expect, after=None, wait=1500):
+def run(pw, name, frag, me, expect, after=None, wait=1500, init=None):
     b = pw.chromium.launch(); p = b.new_page(viewport={"width": 1100, "height": 800}); calls = []; errs = []
+    if init: p.add_init_script(init)
     p.on("pageerror", lambda e: errs.append(str(e)))
     def api(route):
         u = route.request.url; calls.append(u.split("logicpacks.io")[-1])
@@ -39,14 +40,20 @@ with sync_playwright() as pw:
     run(pw, "new-google-ticket", "#g=lpg_test&h=newbie", J(NEW), lambda t: "Create my account" in t and "Your handle" in t)
     run(pw, "new-google-session", "#t=lpw_test", J(NEW), lambda t: "Finish setup" in t)
     run(pw, "known", "#t=lpw_test", J(OLD), lambda t: "Loading" not in t and "did not load" not in t)
-    # the profile never answers: after 5 s a message, Try again works
+    # the profile never answers: after 12 s a message, Try again works
     def hang(r, n):
         if n == 1: return None            # never answered
         return J(OLD)(r, n)
     def again(p, calls):
         p.click("text=Try again"); p.wait_for_timeout(1200); t = p.text_content("#app")
         ok("did not load" not in t and calls.count("/v1/web/access/me") == 2, "slow: Try again loads the account")
-    run(pw, "slow", "#t=lpw_test", hang, lambda t: "did not load" in t and "taking too long" in t and "Try again" in t and "invite code" in t, again, wait=5600)
+    run(pw, "slow", "#t=lpw_test", hang, lambda t: "did not load" in t and "taking too long" in t and "Try again" in t and "Try again" in t, again, wait=12600)
+    # a slow answer (8 s) that still ends in the profile: Loading, then the account, no message
+    def slow8(p, calls):
+        t = p.text_content("#app"); ok("Loading" in t and "did not load" not in t, "slow-8s: still Loading at 3 s, no message")
+        p.wait_for_timeout(7000); t = p.text_content("#app"); ok("supportID" in t and "did not load" not in t, "slow-8s: the account after 8 s")
+    late = "const f0 = window.fetch; window.fetch = (u, o) => String(u).endsWith('/v1/web/access/me') ? new Promise((ok) => setTimeout(() => ok(new Response(%s, { status: 200 })), 8000)) : f0(u, o);" % json.dumps(json.dumps(OLD))
+    run(pw, "slow-8s", "#t=lpw_test", J(OLD), lambda t: "Loading" in t, slow8, wait=2700, init=late)
     # the connection drops once: tried again by itself, no message
     def drop_once(r, n):
         return r.abort() if n == 1 else J(OLD)(r, n)
