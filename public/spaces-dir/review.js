@@ -31,7 +31,7 @@
     const scan = Array.isArray(i.secret_scan) ? 'FOUND: ' + i.secret_scan.join(', ') : i.secret_scan;
     const runs = i.app ? JSON.stringify(i.app.run || {}, null, 1) : 'Not an app (no run block).';
     return el('article', { class: 'rv-item', 'data-k': i.space + '/' + i.pack },
-      el('header', {}, el('h2', {}, el('a', { href: i.page, target: '_blank', rel: 'noopener', text: '@' + i.owner + ' / ' + i.pack + ' ' + i.version })),
+      el('header', {}, el('h2', {}, i.page ? el('a', { href: i.page, target: '_blank', rel: 'noopener', text: '@' + i.owner + ' / ' + i.pack + ' ' + i.version }) : '@' + i.owner + ' / ' + i.pack + ' ' + i.version),
         el('p', { class: 'addr', text: (i.previous ? 'update; listed now: ' + i.previous : 'new') + ' · shelf ' + i.shelf + (i.authored_by ? ' · by ' + i.authored_by : '') })),
       el('p', { text: i.summary || '' }),
       el('dl', {},

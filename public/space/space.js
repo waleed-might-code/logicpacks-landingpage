@@ -312,7 +312,7 @@
     const rows = Object.entries(S.own.listing).filter(([, v]) => v.state !== 'approved');
     if (!rows.length) return null;
     return el('section', { class: 'listing' }, el('h2', { text: 'Listing in Spaces' }),
-      el('p', { class: 'sub', text: 'Your pages and links work now. A pack shows in logicpacks.io/spaces and search after LogicPacks reviews it.' }),
+      el('p', { class: 'sub', text: 'LogicPacks reviews a pack before it shows in logicpacks.io/spaces and search.' }),
       el('ul', {}, ...rows.map(([k, v]) => el('li', { 'data-state': v.state },
         el('strong', { text: k.split('/').pop() + ' ' + v.version }),
         el('span', { text: v.state === 'rejected' ? 'Not listed: ' + (v.reason || 'no reason given') : v.listed_version ? 'In review. ' + v.listed_version + ' stays listed meanwhile.' : 'In review.' })))));
@@ -854,6 +854,7 @@
     const err = el('p', { class: 'err' });
     const input = el('input', { class: 'in mono', placeholder: '@handle', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Their handle' });
     const role = el('select', { class: 'in', 'aria-label': 'What they can do' }, el('option', { value: 'viewer', text: 'Can open it' }), el('option', { value: 'editor', text: 'Can change it' }));
+    const whole = !t.pack;   // changing packs is for editors of a whole space; one shared pack can only be opened
     const list = el('ul', { class: 'people' });
     const linkbox = el('div', { class: 'linkbox', hidden: true });
     const body = { space: t.space, ...(t.pack ? { pack: t.pack } : {}) };
@@ -873,7 +874,7 @@
       const h = input.value.trim().replace(/^@/, '').toLowerCase();
       if (!HANDLE.test(h)) { err.textContent = 'Type their LogicPacks handle, like @sara.'; return; }
       try {
-        await authed('/v1/web/space/invite', { ...body, handle: h, role: role.value });
+        await authed('/v1/web/space/invite', { ...body, handle: h, role: whole ? role.value : 'viewer' });
         input.value = '';
         await loadOwn(); render(); drawPeople();
         toast('@' + h + ' is invited. They see it once they accept.');
@@ -881,16 +882,16 @@
     };
     const mkLink = async () => {
       try {
-        const r = await authed('/v1/web/space/link', { ...body, role: role.value });
+        const r = await authed('/v1/web/space/link', { ...body, role: whole ? role.value : 'viewer' });
         linkbox.hidden = false;
-        linkbox.replaceChildren(r.url, ' ', el('span', { class: 'lead', text: role.value === 'editor' ? 'Who joins can change it. ' : 'Who joins can open it. ' }), el('button', { class: 'tb', type: 'button', onclick: () => copy(r.url, 'Link copied') }, icon('i-copy'), 'Copy'));
+        linkbox.replaceChildren(r.url, ' ', el('span', { class: 'lead', text: whole && role.value === 'editor' ? 'Who joins can change it. ' : 'Who joins can open it. ' }), el('button', { class: 'tb', type: 'button', onclick: () => copy(r.url, 'Link copied') }, icon('i-copy'), 'Copy'));
         await loadOwn(); render();
       } catch (x) { err.textContent = x.message; }
     };
     drawPeople();
     openSheet(el('div', { class: 'card', role: 'dialog', 'aria-label': 'Share ' + t.title },
       el('h2', { text: 'Share ' + t.title }),
-      el('form', { class: 'inv-row who', onsubmit: invite }, input, role, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Invite' }))),
+      el('form', { class: 'inv-row' + (whole ? ' who' : ''), onsubmit: invite }, input, whole ? role : null, el('button', { class: 'go ink', type: 'submit' }, el('span', { text: 'Invite' }))),
       err, list,
       el('div', { class: 'foot-r' }, el('button', { class: 'tb', type: 'button', onclick: mkLink }, icon('g-link'), 'Make a join link'), el('span', { class: 'sp' }),
         sh && sh.url ? el('button', { class: 'tb', type: 'button', onclick: () => copy(sh.url, 'Page link copied') }, icon('i-copy'), 'Copy page link') : null),

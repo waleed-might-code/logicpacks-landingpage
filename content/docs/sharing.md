@@ -35,8 +35,8 @@ Good to know:
 ## Packs, spaces and keys (lp)
 
 Space pages are opening in stages. Once yours is open, you share packs and spaces there, signed in: https://logicpacks.io/u. One pack:
-Edit, then Share. A whole space: Manage apps and shelves, the space, Share. Pick "Can open it" (viewer) or "Can change it"
-(editor), then invite by @handle or make a join link. You also accept invites to packs and spaces there. The `lp` commands
+Edit, then Share. A whole space: Manage apps and shelves, the space, Share. For a whole space, pick "Can open it"
+(viewer) or "Can change it" (editor). Then invite by @handle or make a join link. You also accept invites to packs and spaces there. The `lp` commands
 below then say so and change nothing for packs and spaces. Keys and ledgers are always shared with `lp`.
 
 ```sh
