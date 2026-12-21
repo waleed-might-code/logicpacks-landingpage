@@ -1,6 +1,6 @@
-// The conversation on a grant request (registry/granttalk.py). Two switches. TALK is on since 2026-12-20; MAIL is off until Waleed approves the mail texts, then MAIL_ON = true, together with LP_GRANT_MAIL=1 in the registry: TALK shows the conversation and the
+// The conversation on a grant request (registry/granttalk.py). Two switches. TALK is on since 2026-12-20, MAIL since 2026-12-21, together with LP_GRANT_MAIL=1 in the registry (switch both off together too): TALK shows the conversation and the
 // request pages; MAIL shows the email field and replaces "We do not email you" everywhere (src/hosted.js, src/gpu.js, landing/grants, the md files).
-const MAIL_ON = false;
+const MAIL_ON = true;
 const env = (k, on) => { const v = import.meta.env?.[k] ?? globalThis.process?.env?.[k]; return v == null ? on : v === '1'; };
 export const TALK = env('VITE_GRANT_TALK', true);
 export const MAIL = TALK && env('VITE_GRANT_MAIL', MAIL_ON);
