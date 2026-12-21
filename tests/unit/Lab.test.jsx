@@ -108,7 +108,7 @@ describe('/deploy', () => {
     expect(panes).toHaveLength(3);
     expect(panes.filter((p) => p.getAttribute('aria-hidden') === 'true')).toHaveLength(2);
     expect(panes[0]).not.toHaveAttribute('aria-hidden');
-    expect(geo).toHaveTextContent('Open in Pakistan first');
+    expect(geo).toHaveTextContent('Open globally');
   });
 });
 

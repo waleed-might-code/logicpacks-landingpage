@@ -8,7 +8,7 @@ export const TERMS = [
   'You are responsible for your app and its data. /data is snapshotted daily on the same server (the last 7 days are kept); that is not an off-site backup, so keep anything important in a real database too.',
   'We store your email, handle, credit balance and use, deploy logs and the env values you set for your app. We never receive your Cloudflare token.',
   'Waitlist: we store your email only and send nothing until deploy opens in your country.',
-  'Early access is open in Pakistan first; everyone else can join the waitlist.',
+  'Early access is open globally.',
   'Backends run on compute credits: a free monthly allowance (no rollover) and grants you can apply for. Credits cannot be bought and have no cash value. At zero credits your apps sleep until the monthly reset or a grant; nothing is deleted.',
   'Early access: features, limits, credit amounts and burn rates can change.',
   'Contact: hello@logicpacks.io or WhatsApp +1 713 632 2262.',

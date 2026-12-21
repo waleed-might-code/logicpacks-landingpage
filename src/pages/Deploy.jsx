@@ -62,7 +62,7 @@ export default function Deploy() {
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-16 pt-32 sm:px-8 md:pt-40">
         <Label>Deploy · early access</Label>
-        <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Deploy from your agent. Pakistan first.</h1>
+        <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Deploy from your agent. Open globally.</h1>
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">
           LogicPacks Deploy puts your frontend on your own Cloudflare account and runs your backend API on our own hardware. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Backends run on free monthly compute credits, more for students.
         </p>
@@ -70,10 +70,10 @@ export default function Deploy() {
             country answer (after hydration) swaps the view without moving the page. Inactive views are hidden and inert. */}
         <div data-testid="geo" data-view={view} className="mt-8 grid max-w-[42rem] rounded-2xl border border-line p-6">
           <GeoPane on={view === 'unknown'}>
-            <p className="text-[15px] text-muted">Open in Pakistan first. Elsewhere: coming soon, with a waitlist.</p>
+            <p className="text-[15px] text-muted">Open globally.</p>
           </GeoPane>
           <GeoPane on={view === 'open'}>
-            <div className={`${mono} text-ink`}>Open in Pakistan</div>
+            <div className={`${mono} text-ink`}>Open globally</div>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               {geo?.capacity === 'open'
                 ? 'You can deploy frontends and backends now.'
@@ -81,8 +81,8 @@ export default function Deploy() {
             </p>
           </GeoPane>
           <GeoPane on={view === 'elsewhere'}>
-            <div className={`${mono} text-ink`}>Coming soon{geo?.country ? ` in your country (${geo.country})` : ''}</div>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">Deploy opens in Pakistan first. Leave your email and we will tell you when it opens where you are. We store your email only and send nothing before then.</p>
+            <div className={`${mono} text-ink`}>Open globally</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">Sign in at logicpacks.io/access to deploy. Want updates? Leave your email. We store your email only.</p>
             <Waitlist />
           </GeoPane>
         </div>
