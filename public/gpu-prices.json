@@ -1,106 +1,106 @@
 {
- "updated": 1797726320,
- "updated_iso": "2026-12-20T00:25:20Z",
+ "updated": 1797820825,
+ "updated_iso": "2026-12-21T02:40:25Z",
  "source": "Public offers from independent GPU cloud providers",
  "currency": "USD",
- "filter": "on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. 20 GB disk; provider price as-is, no markup",
+ "filter": "on-demand, 1 GPU, verified hosts, reliability >= 0.98; price incl. 20 GB disk",
  "refresh_seconds": 1200,
  "complete": true,
  "models": [
   {
    "gpu": "RTX 3060",
    "vram_gb": 12,
-   "available": 30,
+   "available": 33,
    "lowest_usd_h": 0.059,
-   "median_usd_h": 0.087,
+   "median_usd_h": 0.112,
    "grant_ok": true
   },
   {
    "gpu": "RTX 3090",
    "vram_gb": 24,
-   "available": 33,
-   "lowest_usd_h": 0.157,
-   "median_usd_h": 0.253,
+   "available": 40,
+   "lowest_usd_h": 0.178,
+   "median_usd_h": 0.256,
    "grant_ok": true
   },
   {
    "gpu": "RTX 4090",
    "vram_gb": 24,
-   "available": 61,
-   "lowest_usd_h": 0.371,
-   "median_usd_h": 0.485,
+   "available": 63,
+   "lowest_usd_h": 0.357,
+   "median_usd_h": 0.474,
    "grant_ok": true
   },
   {
    "gpu": "RTX 5090",
    "vram_gb": 32,
-   "available": 52,
-   "lowest_usd_h": 0.47,
-   "median_usd_h": 0.734,
+   "available": 62,
+   "lowest_usd_h": 0.453,
+   "median_usd_h": 0.761,
    "grant_ok": false
   },
   {
    "gpu": "RTX A5000",
    "vram_gb": 24,
-   "available": 8,
+   "available": 9,
    "lowest_usd_h": 0.192,
-   "median_usd_h": 0.245,
+   "median_usd_h": 0.23,
    "grant_ok": false
   },
   {
    "gpu": "RTX A6000",
    "vram_gb": 48,
-   "available": 8,
-   "lowest_usd_h": 0.411,
-   "median_usd_h": 0.524,
+   "available": 7,
+   "lowest_usd_h": 0.406,
+   "median_usd_h": 0.51,
    "grant_ok": true
   },
   {
    "gpu": "L40S",
    "vram_gb": 45,
    "available": 8,
-   "lowest_usd_h": 0.607,
-   "median_usd_h": 0.738,
+   "lowest_usd_h": 0.604,
+   "median_usd_h": 0.725,
    "grant_ok": true
   },
   {
    "gpu": "A100 PCIE",
-   "vram_gb": 40,
-   "available": 24,
-   "lowest_usd_h": 0.33,
-   "median_usd_h": 0.745,
+   "vram_gb": 64,
+   "available": 29,
+   "lowest_usd_h": 0.541,
+   "median_usd_h": 0.85,
    "grant_ok": false
   },
   {
    "gpu": "A100 SXM4",
    "vram_gb": 80,
-   "available": 21,
-   "lowest_usd_h": 0.491,
-   "median_usd_h": 0.979,
+   "available": 24,
+   "lowest_usd_h": 0.539,
+   "median_usd_h": 0.961,
    "grant_ok": false
   },
   {
    "gpu": "H100 PCIE",
    "vram_gb": 80,
-   "available": 4,
-   "lowest_usd_h": 2.539,
-   "median_usd_h": 2.639,
+   "available": 6,
+   "lowest_usd_h": 2.006,
+   "median_usd_h": 2.675,
    "grant_ok": false
   },
   {
    "gpu": "H100 SXM",
    "vram_gb": 80,
-   "available": 5,
+   "available": 7,
    "lowest_usd_h": 1.792,
-   "median_usd_h": 3.006,
+   "median_usd_h": 2.312,
    "grant_ok": false
   },
   {
    "gpu": "H200",
    "vram_gb": 140,
-   "available": 4,
-   "lowest_usd_h": 3.374,
-   "median_usd_h": 5.07,
+   "available": 5,
+   "lowest_usd_h": 4.294,
+   "median_usd_h": 4.677,
    "grant_ok": false
   }
  ]

@@ -265,7 +265,7 @@ const SITE_BANNED = [
   ['VPS', /\bVPS\b/, null],
   ['solar', /\bsolar\b/i, /^\/(build|llms-full\.txt)/],
   // Waleed 2026-12-21: no funders, own costs, own spending limits, hardware models or internal counts in public. Ask him first.
-  ['oversharing', /DSM Ventures|sister company|\bAJT\b|funded by al jash|we raised|provider cost|sponsor account|hard ceiling of|PowerEdge|\bXeon\b|registered machine keys/i, /^\/(packs|changelog)/],
+  ['oversharing', /DSM Ventures|sister company|\bAJT\b|funded by al jash|we raised|provider cost|no markup|sponsor account|hard ceiling of|PowerEdge|\bXeon\b|registered machine keys/i, /^\/(packs|changelog)/],
   // Shipped features never described as planned or missing (trust plan S1). Each phrase maps to a CHANGELOG release:
   // spend caps, endpoint rules, call log, agent-set rules, CLI invite (1.0.22); Windows (1.0.23); library crypto (1.0.22).
   // Add a phrase here whenever a release ships something the site used to call "not built".

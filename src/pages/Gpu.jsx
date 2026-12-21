@@ -28,7 +28,7 @@ export function PriceTable({ data }) {
   return (
     <div>
       <p data-testid="gpu-source" className="text-[14px] text-muted">
-        {GPU_PAGE.sourceLine}, updated <time dateTime={data?.updated_iso}>{fmtTime(data?.updated_iso)}</time>. {GPU_PAGE.noMarkup}
+        {GPU_PAGE.sourceLine}, updated <time dateTime={data?.updated_iso}>{fmtTime(data?.updated_iso)}</time>.
       </p>
       <div className="mt-6 overflow-x-auto">
         <table data-testid="gpu-prices" data-md-table="" className="lp-gpu-table w-full sm:min-w-[560px] border-collapse text-left text-[14px]">
