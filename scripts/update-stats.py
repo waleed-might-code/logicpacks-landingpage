@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate public/site-stats.json: Cloudflare traffic for our own apps + tokens processed by our agents.
+"""Regenerate src/data/site-stats.json: Cloudflare traffic for our own apps + tokens processed by our agents.
 
 Usage (no token is stored anywhere; read-only API calls only):
   lp run --keys CLOUDFLARE_API_TOKEN_X -- python3 scripts/update-stats.py   # a token with Zone Analytics: Read
@@ -16,7 +16,7 @@ import argparse, datetime as dt, json, os, re, subprocess, sys, urllib.error, ur
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'public', 'site-stats.json')
+OUT = os.path.join(ROOT, 'src', 'data', 'site-stats.json')
 ACCOUNT = 'cd153184b3d265676b33a1fe926bc315'  # our own Cloudflare account (not a client's)
 
 # Our public apps and the exact hostnames that serve them. `repo` ties an app to a "From us, with love" card.
@@ -208,7 +208,9 @@ def main():
     out = {'updated': str(today),
            'cloudflare': cur.get('cloudflare') if a.skip_cloudflare else cloudflare(today, a.private_report),
            'tokens': cur.get('tokens') if a.skip_tokens else tokens(today)}
-    json.dump(out, open(OUT, 'w'), indent=1)
+    # only what the site shows is kept: visits per app; no machines, no token usage, no totals
+    apps = [{'repo': a['repo'], 'visits': a['visits']} for a in (out.get('cloudflare') or {}).get('apps', []) if a.get('repo')]
+    json.dump({'updated': out['updated'], 'cloudflare': {'apps': apps}}, open(OUT, 'w'), indent=1)
     open(OUT, 'a').write('\n')
     print(json.dumps({'cloudflare': out['cloudflare'] and out['cloudflare']['totals'],
                       'tokens': out['tokens'] and {k: out['tokens']['combined'].get(k) for k in ('total_with_cache_reads', 'total_without_cache_reads', 'measured_at', 'rate_per_sec', 'rate_window')}}, indent=1))

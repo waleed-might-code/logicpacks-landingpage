@@ -1,3 +1,7 @@
+# Waleed 2026-12-21: no public funding page
+/funding.md /about.md 301
+/funding /about 301
+/funding/ /about 301
 /why          /why.md        302
 /why-logicpacks /why.md     302
 /compare      /compare.md    302

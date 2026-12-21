@@ -3,33 +3,33 @@ import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
-import { TEAM, ROLE, FUNDING } from '../../src/team';
+import { TEAM, ROLE } from '../../src/team';
 import { aboutMarkdown, jsonLd, llmsTxt, safetyMarkdown, LP_VERSION } from '../../src/agent';
 import { TRUST_FACTS, PQ_LIVE, PROOF, SECURITY_PROOF } from '../../src/handover';
 
 const renderAt = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
 describe('team, funding and accountability (Waleed 2026-12-06)', () => {
-  it('/about shows the four people with pixel avatars, no invented roles, a contact line and who funds it', () => {
+  it('/about shows the four people with pixel avatars, no invented roles, a contact line and no funders', () => {
     renderAt('/about');
     const team = screen.getByTestId('team');
     for (const n of ['Huzaifa Shafi', 'Ahad Ather', 'Waleed Ajmal', 'Haroon Ajmal']) expect(team).toHaveTextContent(n);
     expect(ROLE).toBe('');
     expect(team.querySelectorAll('[data-testid="team-avatar"]').length).toBe(TEAM.filter((p) => !p.photo).length);
     expect(screen.getByTestId('accountable')).toHaveTextContent('hello@logicpacks.io');
-    expect(screen.getByTestId('funding')).toHaveTextContent('Funded by Al Jash Trading (AJT) / DSM Ventures, with TechRealm');
+    expect(screen.queryByTestId('funding')).toBeNull();
   });
 
   it('about.md, llms.txt and JSON-LD carry the same facts', () => {
     const md = aboutMarkdown();
     expect(md).toContain('## Team');
-    expect(md).toContain(FUNDING);
+    expect(md).not.toMatch(/DSM Ventures|Funded by|## Funding/);
     expect(md).not.toContain('standard library only');
-    expect(llmsTxt()).toContain(FUNDING);
+    expect(llmsTxt()).not.toMatch(/DSM Ventures|Funded by|\/funding/);
     const g = jsonLd('/about')['@graph'] ?? jsonLd('/about');
     const nodes = JSON.stringify(g);
     for (const p of TEAM) expect(nodes).toContain(`"name":"${p.name}"`);
-    expect(nodes).toContain('"funder"');
+    expect(nodes).not.toContain('"funder"');
     expect(nodes).not.toContain('jobTitle');
     expect(JSON.stringify(jsonLd('/'))).toContain(`"softwareVersion":"${LP_VERSION}"`);
   });
@@ -65,19 +65,14 @@ describe('security copy matches lp 1.0.23 (verified in logicpacks-spaces 39865df
 });
 
 describe('trust plan batch 2 (Waleed-approved 2026-12-06)', () => {
-  it('/funding names the funders, the $10/day GPU grant cap, no investors, no data sale', () => {
-    renderAt('/funding');
-    const f = screen.getByTestId('funding-facts');
-    for (const t of ['Al Jash Trading (AJT) / DSM Ventures', '$10 a day', 'no outside investors', 'do not sell']) expect(f).toHaveTextContent(t);
-  });
   it('/numbers shows the newest snapshot with a definition and source per metric', async () => {
     const { LATEST } = await import('../../src/numbers');
     expect(LATEST.month).toBe('2026-12');
     for (const m of LATEST.metrics) expect(m.definition && m.source).toBeTruthy();
-    expect(LATEST.metrics.find((m) => m.id === 'external_packs').value).toBe(0);
+    expect(LATEST.metrics.map((m) => m.id).join()).not.toMatch(/machine_keys|external/);
     expect(LATEST.metrics.find((m) => m.id === 'pypi_downloads_30d').definition).toMatch(/Includes mirrors/);
     renderAt('/numbers');
-    expect(screen.getByTestId('numbers')).toHaveTextContent('Packs by people outside our team');
+    expect(screen.getByTestId('numbers')).toHaveTextContent('Public packs in the registry');
   });
   it('/trust has real report counts and the continuity pledge', () => {
     renderAt('/trust');

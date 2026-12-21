@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { FUNDING } from '../team';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
 import { BUYS, PLAN_NOTE, PLAN_ROWS, PLANS, REBALANCE, ZERO, ZERO_NEXT } from '../hosted';
@@ -107,7 +106,6 @@ export default function PricingLab() {
           </div>
         </div>
         <p data-testid="compute-price" className="mx-auto max-w-site px-4 pb-4 text-[14px] text-muted sm:px-8">Your own machines are free. Optional rented GPUs: provider's price, with a spend cap.{GPU_GRANTS_LIVE ? <> <Link to="/gpu" className={a}>Live GPU prices</Link>.</> : null}</p>
-        <p data-testid="funding" className="mx-auto max-w-site px-4 pb-12 text-[14px] text-muted sm:px-8">Who pays for the free tier: {FUNDING.replace(' They pay for the free tier.', '').replace(/\.+$/, '')}. <Link to="/funding" className={a}>Funding</Link> · <Link to="/about#team" className={a}>Who we are</Link>.</p>
       </section>
       <section className="border-t border-line">
         <div className="mx-auto max-w-site px-4 py-12 pb-20 sm:px-8">

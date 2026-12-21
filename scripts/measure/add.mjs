@@ -8,7 +8,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PAGES = ['index', 'grants/index', 'research/index', 'value/index', 'about', 'build', 'changelog', 'deploy', 'deploy/terms', 'docs', 'download', 'for-everyone',
-  'funding', 'gpu', 'gpu/terms', 'how-it-works', 'how-we-host', 'install', 'learn', 'machines', 'machines/terms', 'numbers', 'packs', 'packs/contribute',
+  'gpu', 'gpu/terms', 'how-it-works', 'how-we-host', 'install', 'learn', 'machines', 'machines/terms', 'numbers', 'packs', 'packs/contribute',
   'pricing', 'privacy', 'protocol', 'spaces/all', 'start', 'status', 'templates', 'terms', 'thesis', 'trust'];
 const FOLDERS = /^(docs|learn|install|build)\/(?!media\/).+$|^packs\/[^/]+\/[^/_][^/]*$/;
 const SERVED = { 'spaces-dir/index': '/spaces', 'spaces-dir/start': '/spaces/start' };   // served by functions/_directory.js

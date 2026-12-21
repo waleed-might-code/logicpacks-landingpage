@@ -77,7 +77,6 @@ export const PAGES = [
   { path: '/start', md: '/start.md', title: 'Start on any repo with AI', og: 'docs', summary: 'One line: curl -fsSL https://logicpacks.io/install | sh -s -- github.com/owner/repo installs LogicPacks, an AI agent if you have none (OpenCode with its free model, no key), and opens it in the repo on local mocks.', description: 'Start on any GitHub repo with AI in one line: installs LogicPacks and, if you have no agent, OpenCode with its free model; clones the repo, runs it on local mocks and opens the agent with a first prompt.' },
   { path: '/status', md: '/status.md', title: 'Status', og: 'docs', summary: 'Live checks of the registry, the remote MCP connector, release downloads and PyPI.', description: 'LogicPacks status: live checks of the registry, the remote MCP connector, release downloads and the PyPI package.' },
   { path: '/deploy', md: '/deploy.md', title: 'Deploy', og: 'docs', summary: 'LogicPacks Deploy (early access, Pakistan first): frontends to your own Cloudflare Pages, backends on our own hardware (no uptime promise), driven by your agent. Backends run on free monthly compute credits (more for students, grants for more).', description: 'LogicPacks Deploy: your agent deploys the frontend to your own Cloudflare and the backend API to our own hardware (early access, no uptime promise), with branch previews, domains and push-to-deploy. Pakistan first; free monthly compute credits, more for students.' },
-  { path: '/funding', md: '/funding.md', title: 'Who pays for LogicPacks', og: 'trust', summary: 'Funded by Al Jash Trading (AJT) / DSM Ventures, with TechRealm. What the money pays for, the GPU grant cap, no investors, no data sale.', description: 'Who pays for LogicPacks: Al Jash Trading (AJT) / DSM Ventures, with TechRealm. No investors, no data sale.' },
   { path: '/numbers', md: '/numbers.md', title: 'Numbers', og: 'trust', summary: 'Monthly, reproducible metrics with definitions and sources: registry packs and verified outcomes, PyPI downloads (includes mirrors), machine keys, external packs.', description: 'LogicPacks numbers: monthly metrics with definitions and sources you can re-run.' },
   { path: '/packs/contribute', md: '/packs/contribute.md', title: 'Write one of the first 30 packs', og: 'learn', summary: 'How to write and publish a pack: template, checks (L2 = 3 of 3), review, and good first packs.', description: 'Contribute a LogicPacks pack: the template, the commands, review and good first packs.' },
   { path: '/trust', md: '/trust.md', title: 'Why trust it', og: 'trust', summary: 'TechRealm takes responsibility: verified listing, signed packs and releases, permissions, a public setup file, disclosure and revocation. What is true today.', description: 'Why trust LogicPacks: only packs verified by LogicPacks are listed, signed packs and releases, permissions your agent asks about first, a public setup file, disclosure and revocation.' },
@@ -279,7 +278,7 @@ Planned: people and agents share the host machine's apps (for example Blender an
 
 ## Shipped with LogicPacks
 
-${SHIPPED.map((s) => `- ${s.title} (${s.kind})${s.client === 'Our own product' ? ', our own product' : s.client ? ` for ${s.client}${s.client === 'Digital Software Market' ? ' (a sister company of Al Jash Trading)' : ''}` : ''}: ${s.body}`).join('\n')}
+${SHIPPED.map((s) => `- ${s.title} (${s.kind})${s.client === 'Our own product' ? ', our own product' : s.client ? ` for ${s.client}` : ''}: ${s.body}`).join('\n')}
 
 ## Safety
 
@@ -417,9 +416,8 @@ export function jsonLd(path = '/') {
       provider: { '@id': `${SITE_URL}/#org` },
     },
   ];
-  // /about: the people accountable for LogicPacks and who funds it (Waleed 2026-12-06). No invented job titles.
+  // /about: the people accountable for LogicPacks (Waleed 2026-12-06). No invented job titles.
   if (path === '/about') {
-    graph.find((n) => n['@id'] === `${SITE_URL}/#logicpacks`).funder = [{ '@id': `${SITE_URL}/#org` }, { '@type': 'Organization', name: 'DSM Ventures' }, { '@id': `${SITE_URL}/#developer` }];
     for (const p of TEAM)
       graph.push({ '@type': 'Person', '@id': `${SITE_URL}/about#${p.slug}`, name: p.name, ...(p.role ? { jobTitle: p.role } : {}), ...(p.photo ? { image: `${SITE_URL}/team/${p.slug}.webp` } : {}), worksFor: { '@id': `${SITE_URL}/#logicpacks` } });
   }

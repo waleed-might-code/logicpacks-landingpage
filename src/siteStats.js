@@ -1,8 +1,8 @@
-// "By the numbers" (Waleed 2026-12-05): real usage, read from public/site-stats.json, which
+// "By the numbers" (Waleed 2026-12-05): real usage, read from src/data/site-stats.json (not published), which
 // scripts/update-stats.py writes (Cloudflare analytics for our own apps + token usage from our agents' logs).
 // Rules: no file or no number, nothing shown; numbers are rounded DOWN ("k" formatting), never up; only our own apps
 // (no client sites, stores, bringit or sevenarts.media); tokens are "processed by our AI agents", not served to users.
-const files = import.meta.glob('../public/site-stats.json', { import: 'default', eager: true });
+const files = import.meta.glob('./data/site-stats.json', { import: 'default', eager: true });
 export const SITE_STATS = Object.values(files)[0] ?? null;
 // Machine labels from scripts/update-stats.py; never "homelab" or "VPS" on the site (Waleed 2026-12-06): it is our cluster.
 const machineLabel = (m) => String(m).replace(/^home\s?lab\b/i, 'Cluster').replace(/^VPS$/, 'Global compute');

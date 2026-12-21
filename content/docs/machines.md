@@ -108,7 +108,7 @@ lp gpu launch --gpu 3060      # a GPU box; lp gpu --help for the options
 lp gpu status                 # check nothing is still running
 ```
 
-1 GPU credit = $0.01 of provider cost, used per started minute while the box runs. The box stops at zero credits or at
+GPU credits are GPU time: a bigger card uses them faster, per started minute while the box runs. The box stops at zero credits or at
 its time limit, and everything on it is deleted: copy results off first. Apply for a grant at https://logicpacks.io/access.
 More: [/gpu](https://logicpacks.io/gpu).
 

@@ -1,4 +1,3 @@
-import { FUNDERS } from './team';
 // /grants (Waleed 2026-12-06): free compute now, the other grant programs by request. Single source for the page and its
 // markdown twin. Rules: only compute is live; no invented numbers, users or partners; no place names, no hosting-location
 // words; short copy. Numbers come from src/machines.js (GUEST_FREE) and src/gpu.js (the grant form on /gpu).
@@ -136,9 +135,6 @@ export const FORM = {
   done: 'Request received. We review every grant request by hand; it may take a while.',
   stored: TALK && !MAIL ? 'You get a private link with our answer.' : MAIL ? 'We mail you once to confirm your email, then when we reply or decide.' : 'We store your email and your project line only. Nothing is sent to you until we answer.',
 };
-
-// Coordinator 2026-12-06: one spelling everywhere (src/team.js FUNDERS).
-export const GRANTS_BY = `Grants by ${FUNDERS}.`;
 
 export const GRANT_OPTIONS = PROGRAMS.map((p) => [p.id, p.status === 'soon' ? `${p.title} (coming soon)` : p.title]);
 export const sourceFor = (id) => (PROGRAMS.find((p) => p.id === id) || PROGRAMS[0]).source;

@@ -1,6 +1,6 @@
 import { FROM_US, TEAM_LINE } from './fromUs';
 import { appStat } from './siteStats';
-import { CONTACT_EMAIL, FUNDING, TEAM, teamMarkdown } from './team';
+import { CONTACT_EMAIL, TEAM, teamMarkdown } from './team';
 import { MISSION, COURSE, LESSONS, lessonPath } from './course';
 import { BUILD, FOCUS, goalPath } from './build';
 import { GUIDES, INSTALL, guidePath } from './install';
@@ -405,7 +405,7 @@ ${previewTop}> ${SPACES_DESCRIPTION}
 ${hostHere ? `${hostHere}\n\n` : ''}${leadMarkdown()}
 ${MISSION.title}: ${MISSION.line}
 
-${FUNDING} Team: ${TEAM.map((p) => p.name).join(', ')} ([/about](/about.md#team)). Contact: ${CONTACT_EMAIL}.
+Team: ${TEAM.map((p) => p.name).join(', ')} ([/about](/about.md#team)). Contact: ${CONTACT_EMAIL}.
 
 ${statusLine()}
 

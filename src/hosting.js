@@ -16,7 +16,7 @@ const photoUrl = (slot) => {
 export { HOSTING_URL as HOSTING_PATH, HOSTING_QUESTION } from './computeNotice';
 
 export const PHOTO_SLOTS = [
-  { slot: 'server-tower', label: 'Main server photo: coming', alt: 'The main server, a Dell PowerEdge T430 tower.' },
+  { slot: 'server-tower', label: 'Main server photo: coming', alt: 'The main server.' },
   { slot: 'gateway-pi', label: 'Community gateway photo: coming', alt: 'The community gateway that stays on during a power cut.' },
 ].map((p) => ({ ...p, src: photoUrl(p.slot) }));
 
@@ -166,16 +166,9 @@ export const WAITLIST_API = 'https://deploy.logicpacks.io/v1/waitlist';
 export const WAITLIST_SOURCE = 'cluster';
 
 export const HARDWARE = [
-  ['Server', 'Dell PowerEdge T430: two Xeon E5-2683 v3 (28 cores, 56 threads), 78 GB of memory, four SSDs in a ZFS pool.'],
+  ['Server', 'Our own bare-metal server, in Pakistan.'],
   ['Community gateway', 'Stays on through power cuts. It holds the tunnel, watches the power and shuts the server down cleanly.'],
   ['Power', 'Supported by clean energy, with the grid as backup.'],
-];
-
-// Planned, not live (Waleed 2026-12-06).
-export const NEXT_HARDWARE = [
-  'Two 300 Mbps internet links, bonded.',
-  'A Dell PowerEdge R740 with about 300 GB of RAM, plus more compute in the cluster.',
-  'Our retired Dell T3500 and T7500, back in service.',
 ];
 
 // What runs on it: raw bare-metal compute, virtualised. Each item is marked live or planned.

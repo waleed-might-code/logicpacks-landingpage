@@ -20,7 +20,7 @@ export const GPU_API = 'https://deploy.logicpacks.io/v1/gpu';
 //   deploy: /deploy is live (link it then)
 export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: true, deploy: true }; // cli: lp 1.0.22 on PyPI; deploy: /deploy live (2026-12-06)
 
-export const CREDIT_UNIT = '1 GPU credit = $0.01 of provider cost';
+export const CREDIT_UNIT = 'GPU credits are GPU time: a bigger card uses them faster';
 export const DEFAULT_CREDITS = 60;
 export const GRANT_GPUS = ['RTX 3060', 'RTX A4000', 'RTX 4060 Ti', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
 // Not for everyone: these can be asked for, and we assign them per account (ask_gpus in the launcher's GET /v1/gpu/config).
@@ -37,13 +37,13 @@ export const IMAGES = [
 
 // The honest free-tier notice (shared wording in src/computeNotice.js is for Deploy; GPUs are not on our hardware, so the
 // cached-copy part does not apply). The CLI prints the same text on the first grant launch (lp/gpu.py GPU_NOTICE).
-export const GPU_FREE_NOTICE = 'Grant GPUs run on independent GPU cloud hosts that we sponsor. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
+export const GPU_FREE_NOTICE = 'Grant GPUs run on independent GPU cloud hosts. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
 
 export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
 
 export const GPU_PAGE = {
   title: 'GPUs for builders',
-  lead: 'Rent a community GPU by the hour from your own provider account, or apply for a GPU grant for your idea. We sponsor grants through our partners for selected people.',
+  lead: 'Rent a community GPU by the hour from your own provider account, or apply for a GPU grant for your idea. Grants go to selected people.',
   sourceLine: 'Prices from independent GPU cloud providers',
   payLine: 'Pay your provider directly (bring your own account) or apply for a grant.',
   noMarkup: 'These are the provider\'s own prices, shown as they are. We add nothing.',
@@ -61,7 +61,7 @@ export const WAYS = [
     id: 'grant',
     n: '02',
     title: 'Apply for a GPU grant',
-    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is about 1 hour of a mid-range GPU at today's prices). The GPU runs on our sponsor account through our server, uses credits per started minute, and stops at zero or at your time limit.`,
+    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is about 1 hour of a mid-range GPU at today's prices). The GPU runs through our server, uses credits per started minute, and stops at zero or at your time limit.`,
     cmds: ['logicpacks gpu grant apply --idea "..." --github https://github.com/<you>', 'logicpacks gpu grant status', 'logicpacks gpu launch --grant <id> --gpu 3090 --hours 1'],
   },
   {
@@ -80,12 +80,12 @@ export const SAFETY = [
   'You bring your own SSH key. We never see your private key.',
   'Our provider key never leaves our server. Grant launches go through our server, which holds it as an infrastructure secret; it is never sent to you or to the box.',
   'Grant GPUs log usage: who launched, which GPU, price, start, end and credits used. Nothing inside your box is read.',
-  'Daily caps: the total grant spend per day has a hard ceiling. When it is reached, new launches wait until 00:00 UTC.',
+  'Daily caps: grants share a daily limit. When it is reached, new launches wait until 00:00 UTC.',
   MAIL ? 'Your status and our messages are on the status page. We mail you only if you confirm an email.' : TALK ? 'Your status and our messages are on the status page.' : 'We do not email or message applicants. Your status is on the status page and in the CLI.',
 ];
 
 export const GPU_TERMS = [
-  'GPU grants are for building: learning, research, open-source and products you are making. They are sponsored through our partners and given to selected people at our discretion.',
+  'GPU grants are for building: learning, research, open-source and products you are making. They are given to selected people at our discretion.',
   'Not allowed on any GPU we provide: crypto mining or any proof-of-work, password or hash cracking, attacks on other systems, scanning, spam, content that is illegal where you or the provider are, or content that sexualises minors.',
   'A box that breaks these terms can be ended at once, its grant withdrawn and the account suspended. Credits have no cash value and cannot be bought, sold or moved.',
   'Boxes are temporary. Anything on a box is deleted when it stops. Copy your results off before your time or credits run out.',
@@ -99,7 +99,7 @@ export const GPU_TERMS = [
 export const FAQ = [
   ['Do I need a card for a grant?', 'No. A grant needs no card, no invoice and no GPU cloud account of your own. When the credits run out, the GPU stops and nothing is charged.'],
   ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
-  ['What is a GPU credit?', `${CREDIT_UNIT}. A box at $0.30 an hour uses 0.5 credits per minute. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
+  ['What is a GPU credit?', `${CREDIT_UNIT}. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
   ['Can I pay LogicPacks for GPU time?', 'Not now. Pay your provider directly with your own account, or apply for a grant.'],
   ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, on offers up to $${MAX_USD_H.toFixed(2)} an hour from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],
 ];

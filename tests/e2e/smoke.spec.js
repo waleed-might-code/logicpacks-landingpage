@@ -422,7 +422,7 @@ test.describe('LogicPacks landing: smoke', () => {
     });
   }
 
-  for (const path of ['/', '/funding', '/numbers', '/packs/contribute', '/machines/terms', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
+  for (const path of ['/', '/numbers', '/packs/contribute', '/machines/terms', '/build', '/build/clean-energy', '/install', '/install/git', '/install/claude-code', '/thesis', '/protocol', '/learn', '/learn/skills', '/learn/share-safely', '/learn/remix', '/about', '/how-it-works', '/spaces', '/docs', '/docs/setup', '/docs/keys', '/docs/mcp', '/overview', '/download', '/new', '/privacy', '/terms', '/story', '/research', '/pricing']) {
     test(`no horizontal scroll at phone width on ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

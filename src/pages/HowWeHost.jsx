@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MinimalShell } from '../components/LabShell';
 import { Sprite } from '../components/Pixel';
 import {
-  HARDWARE, HOSTING_QUESTION, NEXT_HARDWARE, PHOTO_SLOTS, PLANNED_STOP, PLANNED_STOP_LIVE, SUPPORT_EMAIL, SUPPORT_MAIL, SUPPORT_URL,
+  HARDWARE, HOSTING_QUESTION, PHOTO_SLOTS, PLANNED_STOP, PLANNED_STOP_LIVE, SUPPORT_EMAIL, SUPPORT_MAIL, SUPPORT_URL,
   WAITLIST_API, WAITLIST_SOURCE, WE_HOST, fmtDay, hostingView,
 } from '../hosting';
 
@@ -308,9 +308,6 @@ export default function HowWeHost() {
       ) : null}
 
       <Block id="next" kicker="Next · planned" sprite="gpu" title="GPUs made people forget about cheap raw compute. We're bringing it back.">
-        <ul data-testid="host-next" className={`mt-6 space-y-2 ${body}`}>
-          {NEXT_HARDWARE.map((t) => <li key={t} className="border-l-2 border-[#efb548] pl-4">{t}<Tag live={false} /></li>)}
-        </ul>
         <h3 className="px-font mt-10 text-[22px] text-[#ece8df]">Raw bare-metal compute, virtualised</h3>
         <ul data-testid="host-we-host" className={`mt-4 space-y-2 ${body}`}>
           {WE_HOST.map(([t, s, href]) => <li key={t} className="border-l-2 border-[#2a2f38] pl-4">{href ? <a href={href} className={link}>{t}</a> : t}<Tag live={s === 'live'} /></li>)}

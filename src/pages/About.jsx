@@ -5,7 +5,7 @@ import { COURSE, LESSONS, MISSION, lessonPath } from '../course';
 import { COMPANY } from '../site';
 import Email from '../components/Email';
 import TeamAvatar from '../components/TeamAvatar';
-import { CONTACT_EMAIL, FUNDING, TEAM } from '../team';
+import { CONTACT_EMAIL, TEAM } from '../team';
 
 // /about (Waleed 2026-12-05): the mission, under the concrete product. The markdown twin is /about.md
 // (src/spacesMd.js aboutMarkdown), which carries the same mission section after the product facts.
@@ -76,7 +76,6 @@ export default function About() {
         <p data-testid="accountable" className="mt-6 max-w-[40rem] text-[16px] leading-relaxed text-muted">
           The people above answer for LogicPacks. Write to <Email address={CONTACT_EMAIL} className={linkCls} />; security reports to <Email address="security@logicpacks.io" className={linkCls} />.
         </p>
-        <p data-testid="funding" className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-ink">{FUNDING}</p>
         <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-muted">
           Developed by TechRealm, our AI development arm. Operated by {COMPANY.name}, {COMPANY.city}, since {COMPANY.since}. {HISTORY}
         </p>

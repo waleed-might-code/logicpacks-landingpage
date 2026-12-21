@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MinimalShell, Copy } from '../components/LabShell';
 import { Sprite } from '../components/Pixel';
 import {
-  BY_REQUEST, FORM, GRANT_API, GRANT_OPTIONS, GRANTS_BY, GRANTS_HERO, LIVE_NOW, MEDIA, MODELS, MODEL_COUNT, NOTE_MAX, PROGRAMS, sourceFor,
+  BY_REQUEST, FORM, GRANT_API, GRANT_OPTIONS, GRANTS_HERO, LIVE_NOW, MEDIA, MODELS, MODEL_COUNT, NOTE_MAX, PROGRAMS, sourceFor,
 } from '../grants';
 import { CAN, CANNOT, EXPIRES, GIVES, GIVES_NOTE, NEED, RENEWS, STEPS, ZERO, NO_COST, FOR_AGENTS } from '../hosted';
 
@@ -286,7 +286,6 @@ export default function Grants() {
         <p className={`mt-3 max-w-[40rem] text-[16px] leading-relaxed ${muted}`}>{FORM.lead} Free workspaces and GPU grants need no form here: <a href="/m" className={link}>start a machine</a> or <a href="/gpu#apply" className={link}>apply for a GPU</a>.</p>
         <p hidden data-md={MD_FORM}>{MD_FORM}</p>
         <div data-md-skip="true"><RequestForm program={program} setProgram={setProgram} /></div>
-        <p data-testid="grants-by" className={`mt-14 font-mono text-[13px] ${muted}`}>{GRANTS_BY}</p>
       </section>
     </MinimalShell>
   );

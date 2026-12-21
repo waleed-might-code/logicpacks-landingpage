@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { TAG, add, addressOf } from '../../scripts/measure/add.mjs';
 
 const ID = '1234567890123';
-const PUBLIC = ['index', 'grants/index', 'research/index', 'value/index', 'about', 'build', 'changelog', 'deploy', 'deploy/terms', 'docs', 'download', 'for-everyone', 'funding', 'gpu', 'gpu/terms',
+const PUBLIC = ['index', 'grants/index', 'research/index', 'value/index', 'about', 'build', 'changelog', 'deploy', 'deploy/terms', 'docs', 'download', 'for-everyone', 'gpu', 'gpu/terms',
   'how-it-works', 'how-we-host', 'install', 'learn', 'machines', 'machines/terms', 'numbers', 'packs', 'packs/contribute', 'pricing', 'privacy', 'protocol', 'spaces/all', 'start', 'status',
   'templates', 'terms', 'thesis', 'trust', 'docs/setup', 'learn/cyber/one', 'packs/a/b', 'spaces-dir/index', 'spaces-dir/start'];
 const NEVER = ['404', 'home-classic', 'access/index', 'access/admin/index', 'access/device/index', 'access/confirm/index', 'access/support/index', 'space/index', 'spaces-dir/review', 'reviewers', 'gpu/status', 'request', 'packs/_pack', 'try', 'try/open', 'new-page'];

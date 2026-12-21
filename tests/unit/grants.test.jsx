@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import App from '../../src/App';
-import { GRANT_API, MEDIA, MODELS, MODEL_COUNT, PROGRAMS, BY_REQUEST, GRANTS_BY } from '../../src/grants';
+import { GRANT_API, MEDIA, MODELS, MODEL_COUNT, PROGRAMS, BY_REQUEST } from '../../src/grants';
 import { GUEST_FREE } from '../../src/machines';
 
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
@@ -23,7 +23,7 @@ describe('/grants', () => {
     expect(screen.getByTestId('program-ads')).toHaveTextContent(BY_REQUEST);
     expect(PROGRAMS.map((p) => p.status).every((s) => s === 'live' || s === 'request')).toBe(true);
     expect(document.body.textContent).not.toMatch(/coming soon/i);
-    expect(screen.getByTestId('grants-by')).toHaveTextContent(GRANTS_BY);
+    expect(screen.queryByTestId('grants-by')).toBeNull();
   });
 
   it('never names a reseller, a place or hosting-location words, in copy, models or media names', () => {

@@ -20,7 +20,6 @@ import { BuildIndex, Goal } from './pages/Build';
 import { Guide, InstallIndex } from './pages/Install';
 import Leaderboard from './pages/Leaderboard';
 import { BOARD_PUBLIC } from './leaderboard';
-import Funding from './pages/Funding';
 import NumbersPage from './pages/NumbersPage';
 import Contribute from './pages/Contribute';
 import { goalBySlug } from './build';
@@ -92,7 +91,6 @@ const TITLES = {
   '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/reviewers': 'Review with us · LogicPacks',
-  '/funding': 'Who pays for LogicPacks · LogicPacks',
   '/numbers': 'Numbers · LogicPacks',
   '/packs/contribute': 'Write one of the first 30 packs · LogicPacks',
   '/status': 'Status · LogicPacks',
@@ -155,7 +153,6 @@ export default function App() {
   if (pathname === '/grants') return <Grants />;
   if (pathname === '/trust') return <Trust />;
   if (pathname === '/reviewers') return <Reviewers />;
-  if (pathname === '/funding') return <Funding />;
   if (pathname === '/numbers') return <NumbersPage />;
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;

@@ -52,8 +52,7 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     expect(document.body).not.toHaveTextContent(/we know exactly/i);
     expect(screen.getAllByTestId('host-photo')).toHaveLength(PHOTO_SLOTS.length);
     for (const id of ['uptime-days', 'uptime-hours', 'grid-days']) expect(screen.getByTestId(id).querySelector('svg[role=img]')).toHaveAttribute('aria-label');
-    for (const t of ['T3500', 'R740', '300 Mbps']) expect(screen.getByTestId('host-next')).toHaveTextContent(t);
-    expect(screen.getByTestId('host-next').textContent.match(/planned/g)).toHaveLength(3);
+    expect(document.body.textContent).not.toMatch(/PowerEdge|Xeon|T3500|R740|300 Mbps/);
     expect(screen.getByTestId('host-we-host')).toHaveTextContent(/Android workspacesplanned/);
   });
 
