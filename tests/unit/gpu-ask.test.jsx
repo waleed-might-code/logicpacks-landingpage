@@ -26,11 +26,15 @@ describe('the form with a card in the link', () => {
     vi.stubGlobal('fetch', (u, o) => { if (o?.method === 'POST') calls.push([String(u), JSON.parse(o.body)]); return Promise.resolve(new Response(JSON.stringify({ id: 'gg_test', models: [] }), { status: 200 })); });
     fireEvent.change(document.querySelector('[name="idea"]'), { target: { value: 'A speech model for crop advice in Urdu, on open data.' } });
     fireEvent.change(document.querySelector('[name="github"]'), { target: { value: 'https://github.com/example/project' } });
+    fireEvent.change(document.querySelector('[name="email"]'), { target: { value: 'qa@example.com' } });
+    fireEvent.change(document.querySelector('[name="linkedin"]'), { target: { value: 'https://www.linkedin.com/in/example' } });
     fireEvent.submit(screen.getByTestId('grant-form'));
     await screen.findByTestId('grant-done');
     const sent = calls.filter(([u]) => u.endsWith('/grants'));
     expect(sent.length).toBe(1);
     expect(sent[0][1].gpu).toBe('RTX 5090');
+    expect(sent[0][1].email).toBe('qa@example.com');
+    expect(sent[0][1].idea).toMatch(/on open data\.\nLinkedIn: https:\/\/www\.linkedin\.com\/in\/example$/);
   });
   it('an unknown name stays Any, and a normal card shows no extra line', () => {
     const sel = open('?gpu=GTX%201080');

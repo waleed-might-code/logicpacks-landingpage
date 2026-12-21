@@ -12,6 +12,10 @@ export const talkCall = async (path, body) => {
   return d;
 };
 export const EMAIL_LINE = 'Leave an email and we can reply to you.';
+// Optional on both request forms, whatever MAIL says. While mails are off an address is only in the admin list and no mail leaves by itself.
+export const CHANCE = 'Requests with an email and a LinkedIn profile have a better chance.';
+export const LINKEDIN_RE = 'https://([a-z]+\\.)?linkedin\\.com/.+';
+export const withLinkedIn = (text, url, max = 2000) => { const l = String(url || '').trim(); return l ? `${text.slice(0, max - l.length - 11)}\nLinkedIn: ${l}` : text; };
 export const NO_MAIL = MAIL ? 'With a confirmed email you get a mail when we reply or decide. Without one, look at your status link.' : TALK ? 'Our answer and messages are on the request\'s status page.' : 'We do not email you.';
 // One random number per form: a double click or a retry after a lost answer is the same request; changing the form makes a new one.
 export const once = () => globalThis.crypto.randomUUID();

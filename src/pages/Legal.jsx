@@ -152,6 +152,7 @@ export function Privacy() {
       {TALK && (
         <Part title="Grant requests" id="grants">
           <p>When you ask for a grant, we keep your request, the messages you and we write about it, and our decision. Anyone who has the request&rsquo;s link can read the messages and write there, so keep it private. The link never shows an email or an account.</p>
+          {!MAIL && <p>An email and a LinkedIn link are optional. We use them only to see who is asking, to decide, and to reach you about the request.</p>}
           {MAIL && <p>Leaving an email on a request is optional. We mail you once to confirm it, and after that only when we reply or decide. Every mail has a link to stop all of them. After that we keep a scrambled form of the address, only so that we never mail it again. We use the address for nothing else.</p>}
           <p>We delete the messages{MAIL ? ' and the email' : ''} 180 days after the last message or the decision. A request that still waits for a decision is kept until then.{!MAIL ? ' An email you sent with a request is kept as long as that request.' : ' An email that is never confirmed is deleted 14 days after you typed it. An email sent with a request before we had mails is kept as long as that request.'}{MAIL ? ' You can remove your email on the request\u2019s page at any time.' : ''}</p>
         </Part>

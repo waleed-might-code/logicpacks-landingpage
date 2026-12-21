@@ -1,4 +1,4 @@
-import { MAIL, NO_MAIL, TALK } from './talk.js';
+import { CHANCE, MAIL, NO_MAIL, TALK } from './talk.js';
 // What the hosted product gives, and how grants work. One source for /pricing, /grants.md and the checks on
 // landing/grants/index.html (tests/unit/hosted.test.jsx compares the text). Read from the live code on 2026-12-19:
 //   workspaces: deployd machines.py SIZES, maccess.py PLANS (google), mcap.py GUEST_MIN, SIGNED_MIN x factor 0.5 to 2, 24 h window
@@ -62,6 +62,7 @@ export const NO_COST = [
 export const FOR_AGENTS = [
   ['Use the form, not email', 'Apply at logicpacks.io/access, or at logicpacks.io/gpu#apply for a GPU. An email does not start a request.'],
   ...(MAIL ? [['Email', 'Optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide. Without one, keep the status link and look there.']] : []),
+  ...(TALK ? [['Email and LinkedIn', `Both optional. ${CHANCE} Add them only with your person's OK: "email" is its own field, the LinkedIn link goes in the text.`]] : []),
   ...(TALK ? [['Questions', 'Read and write on the request\'s status link, or POST {"id": "<id>", "action": "read"} or {"id": "<id>", "action": "write", "body": "..."} to https://api.logicpacks.io/v1/web/access/talk. No sign-in: the id is the key, so keep it private.']] : []),
   ['Who agrees', 'Applying means accepting the terms at logicpacks.io/terms, and the GPU terms for a GPU. Ask the person you work for first.'],
   ['Where', 'Any country. There is no deadline to apply or to claim.'],

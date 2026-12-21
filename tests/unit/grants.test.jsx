@@ -44,11 +44,12 @@ describe('/grants', () => {
     }
   });
 
-  it('the form asks for no email while mails are off, posts the program and the one line, and shows the status link', async () => {
+  it('email and LinkedIn are optional, it posts the program and the one line, and shows the status link', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true, id: 'gr_test', status_url: 'https://logicpacks.io/request?id=gr_test' }) });
     vi.stubGlobal('fetch', fetchMock);
     at('/grants');
-    expect(screen.queryByTestId('grant-email')).toBeNull();
+    expect(screen.getByTestId('grant-email').required).toBe(false);
+    expect(screen.getByTestId('grant-chance').textContent).toContain('better chance');
     fireEvent.change(screen.getByTestId('grant-program'), { target: { value: 'media' } });
     fireEvent.change(screen.getByTestId('grant-note'), { target: { value: 'Short films for a school' } });
     fireEvent.submit(screen.getByTestId('grant-form'));

@@ -1,6 +1,6 @@
 import { sent } from '../lib/sent';
 import Talk from '../components/Talk';
-import { EMAIL_LINE, MAIL, NO_MAIL, REG, once } from '../talk';
+import { CHANCE, LINKEDIN_RE, MAIL, NO_MAIL, REG, once, withLinkedIn } from '../talk';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
@@ -78,7 +78,7 @@ function GrantForm() {
       const r = await fetch(`${GPU_API}/grants`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea: f.get('idea'), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined, once: key.current }),
+        body: JSON.stringify({ idea: withLinkedIn(f.get('idea'), f.get('linkedin')), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined, once: key.current }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
@@ -107,11 +107,15 @@ function GrantForm() {
       <label className="block text-[14px] text-muted">GitHub link (your profile or the repo)
         <input name="github" required type="url" pattern="https://github\.com/.+" className={field} placeholder="https://github.com/you/project" />
       </label>
-      {MAIL && (
-        <label className="block text-[14px] text-muted">Email (optional). {EMAIL_LINE}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block text-[14px] text-muted">Email (optional)
           <input name="email" type="email" maxLength={200} autoComplete="email" className={field} placeholder="you@example.com" />
         </label>
-      )}
+        <label className="block text-[14px] text-muted">LinkedIn (optional)
+          <input name="linkedin" type="url" pattern={LINKEDIN_RE} maxLength={200} className={field} placeholder="https://www.linkedin.com/in/you" />
+        </label>
+      </div>
+      <p data-testid="grant-chance" className="text-[14px] text-muted">{CHANCE}</p>
       <div className="grid gap-5 sm:grid-cols-3">
         <label className="block text-[14px] text-muted">GPU
           <select name="gpu" className={field} value={gpu} onChange={(e) => setGpu(e.target.value)}>
@@ -133,7 +137,7 @@ function GrantForm() {
         </label>
       </div>
       {ASK_GPUS.includes(gpu) && <p data-testid="gpu-ask" className="text-[14px] text-muted">We assign the {gpu} per account. Say in your idea why you need it.</p>}
-      <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, link{MAIL ? ', email' : ''} and a hash of your IP address.{MAIL && <> How long, and how to remove it: <Link to="/privacy#grants" className="underline decoration-line underline-offset-4 hover:text-muted">Privacy</Link>.</>}</p>
+      <p className="text-[13px] text-faint">By applying you accept the <Link to="/gpu/terms" className="underline decoration-line underline-offset-4 hover:text-muted">GPU terms</Link>. We store your idea, links, email and a hash of your IP address. How long, and how to remove it: <Link to="/privacy#grants" className="underline decoration-line underline-offset-4 hover:text-muted">Privacy</Link>.</p>
       {state.err && <p role="alert" className="text-[14px] text-ink">Could not apply: {state.err}</p>}
       <button type="submit" disabled={state.busy} className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white disabled:opacity-60">
         {state.busy ? 'Sending' : 'Apply for a GPU grant'}
