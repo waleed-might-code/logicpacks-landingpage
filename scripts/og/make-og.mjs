@@ -13,7 +13,7 @@ const CARDS = {
   spaces: ['Spaces any agent can use.', 'Public packs by category, free, no sign-up.'],
   docs: ['Docs, written for agents first.', 'Setup, packs, keys, sharing, MCP, machines.'],
   trust: ['Why trust it.', 'Verified by LogicPacks. Signed. Only what it declares.'],
-  pricing: ['Free to access.', 'Your own machines: free. Optional rented GPUs: provider price.'],
+  pricing: ['Free to access.', 'Your own machines: free. Renting a GPU is optional.'],
 };
 const html = (title, sub) => `<!doctype html><html><head><style>
 @font-face{font-family:F;src:url(${font('fraunces-opsz.woff2')})}@font-face{font-family:G;src:url(${font('geist.woff2')})}@font-face{font-family:M;src:url(${font('geist-mono.woff2')})}

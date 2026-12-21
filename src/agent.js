@@ -350,7 +350,7 @@ export const FAQ = [
   ['How do I use LogicPacks?', `Tell the agent you already use "use logicpacks.io to <task>". It reads ${SITE_URL}/setup.md, installs the small lp CLI itself (or uses MCP), finds a pack, runs it and reports done when the pack's checks pass.`],
   ['Do I need an account, an API key or credits?', 'No. There is no registration, no LogicPacks API key, no credits and no subscription. An @handle is only needed to push, share or review packs.'],
   ['How is a pack different from a skill or an MCP server?', 'A skill gives an agent know-how, an MCP server gives it tools and compute gives it somewhere to work. A pack gives it everything needed to finish one outcome (knowledge, code, files, references, tools, compute, environment) plus checks that prove it worked. Skills and MCP servers can live inside a pack.'],
-  ['What does it cost?', `LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys at the provider price; rented GPUs are optional.${GPU_GRANTS_LIVE ? ` ${GPU_LINE}` : ''}`],
+  ['What does it cost?', `LogicPacks is free to access. Packs run on your own machines; third-party APIs use your own keys and you pay them directly; rented GPUs are optional.${GPU_GRANTS_LIVE ? ` ${GPU_LINE}` : ''}`],
   ['Is LogicPacks a collaboration workspace?', 'No. LogicPacks is not a shared workspace or IDE for teams; that describes an earlier, separate product (the LogicPacks workspace app).'],
   ['Which agents does it work with?', 'Any agent that can run shell commands or speak MCP. Pack Mode is live in Claude Code, Codex and OpenCode, supported in Cursor and Gemini CLI, and a remote connector serves any MCP client: public tools need no account, private tools sign in with OAuth.'],
 ];
