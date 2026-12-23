@@ -122,6 +122,24 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
 .cred{display:block;margin-top:10px;font-size:11px;opacity:.45}
 @media (max-width:640px){.shade{background:radial-gradient(ellipse 100% 36% at 50% 48%,rgba(5,7,10,.5) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 34%)!important}.bg{filter:none}.ishade{background:radial-gradient(ellipse 100% 40% at 50% 48%,rgba(5,7,10,.6) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 30%)}}
 @media (prefers-reduced-motion:reduce){.bg{display:block}.wrap{background:none}}
+
+/* Both calls to action open the same email form. */
+.btn:focus-visible{box-shadow:inset 0 0 0 4px #fff}
+#waitlist{width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;background:#101414;color:#f2f4ef;border:1px solid #ffffff29;border-radius:19px;box-shadow:0 28px 100px #0009}
+#waitlist::backdrop{background:#020506b8;backdrop-filter:blur(9px)}
+#waitlist section{padding:clamp(22px,6vw,34px)}
+#waitlist h2{font:600 clamp(26px,6vw,32px)/1.12 Geist,Arial,sans-serif;letter-spacing:-.045em;margin:0 20px 10px 0}
+#waitlist p{text-wrap:balance;font:400 16px/1.48 Geist,Arial,sans-serif;letter-spacing:0;opacity:1;color:#c7cdc8;margin:0}
+#waitlist label{display:block;font-size:13px;font-weight:500;margin:24px 0 8px}
+#waitlist input{display:block;width:100%;padding:14px;font:400 17px/1.3 Geist,Arial,sans-serif;border-radius:9px;color:#fff;background:#070a0b;border:1px solid #505954;color-scheme:dark}
+#waitlist :focus-visible{outline:2px solid #79df83;outline-offset:3px}
+#waitlist .close{position:absolute;right:8px;top:8px;background:none;border:0;border-radius:50%;color:#bdc6c0;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+#waitlist .close:hover{color:white;background:#ffffff0f}
+#waitlist .btn{display:flex;justify-content:center;width:100%;margin-top:18px;font-size:16px}
+#waitlist .btn:disabled{opacity:.7;cursor:wait}
+#waitlist .failure{font-size:14px;color:#ffbcb4;margin-top:10px}
+#waitlist .failure:empty{display:none}
+@media(max-width:420px){.go{gap:10px}.go .btn{padding:14px 18px;font-size:15px}}
 </style>
 <link rel="alternate" type="text/markdown" href="https://logicpacks.io/index.md" title="LogicPacks for agents">
 </head>
@@ -139,7 +157,7 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
     <h1 aria-label="Ready-to-use workspaces for the agentic era."><span aria-hidden="true"><span class="slot" id="w1"><span class="lay">Ready-to-use</span></span> <span class="slot" id="w2"><span class="lay">workspaces</span></span> <span class="tail">for the <em>agentic era</em>.</span></span></h1>
     <div class="go">
       <a class="btn ghost" href="/research/">Research</a>
-      <a class="btn" href="https://machines.techrealm.online/">Start now</a>
+      <button type="button" class="btn" data-join aria-haspopup="dialog" aria-controls="waitlist">Join the waitlist</button>
     </div>
     <a class="cue" href="#inside">What's inside a workspace</a>
   </main>
@@ -158,7 +176,7 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
     <div class="ishade" aria-hidden="true"></div><script>[].forEach.call(document.querySelectorAll(".il[data-n]"),function(v){var b="assets/loops/"+(window.LPO||"d")+"/"+v.dataset.n;v.poster=b+".jpg";v.dataset.src=b+".mp4"})</script>
     <span class="kick ktop">Inside every workspace</span>
     <div class="icol"><div class="rail"><ol class="chap"><li data-i="0"><button type="button">Agentic coding</button></li><li data-i="1"><button type="button">Collaborative</button></li><li data-i="2"><button type="button">Frontier GPUs</button></li><li data-i="3"><button type="button">Creative Studio</button></li><li data-i="4"><button type="button">Access you control</button></li></ol></div></div>
-    <div class="itext"><div class="ct" data-i="0"><h2>Agentic coding</h2><p>Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready. Open a folder and give it a task.</p></div><div class="ct" data-i="1"><h2>Collaborative</h2><p>Invite anyone with a link and work in the same project, live. Crazy fast: a chat turn lands in under 2 seconds.</p><small class="cred">Earth textures: Solar System Scope, CC BY 4.0</small></div><div class="ct" data-i="2"><h2>Frontier GPUs</h2><p>H200, H100, A100 and the RTX line. Attach one when the work needs it, by the hour.</p></div><div class="ct" data-i="3"><h2>Creative Studio</h2><p>Images and video in the same workspace: Nano Banana, Seedance, Seedream, GPT Image and more.</p></div><div class="ct" data-i="4"><h2>Access you control</h2><p>Add people by email, handle or link. Pick the projects they see, share AI credits, take access back any time.</p></div><a class="btn" href="https://machines.techrealm.online/">Start now</a></div>
+    <div class="itext"><div class="ct" data-i="0"><h2>Agentic coding</h2><p>Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready. Open a folder and give it a task.</p></div><div class="ct" data-i="1"><h2>Collaborative</h2><p>Invite anyone with a link and work in the same project, live. Crazy fast: a chat turn lands in under 2 seconds.</p><small class="cred">Earth textures: Solar System Scope, CC BY 4.0</small></div><div class="ct" data-i="2"><h2>Frontier GPUs</h2><p>H200, H100, A100 and the RTX line. Attach one when the work needs it, by the hour.</p></div><div class="ct" data-i="3"><h2>Creative Studio</h2><p>Images and video in the same workspace: Nano Banana, Seedance, Seedream, GPT Image and more.</p></div><div class="ct" data-i="4"><h2>Access you control</h2><p>Add people by email, handle or link. Pick the projects they see, share AI credits, take access back any time.</p></div><button type="button" class="btn" data-join aria-haspopup="dialog" aria-controls="waitlist">Join the waitlist</button></div>
     <div class="ibar" aria-hidden="true"><i></i></div>
   </div>
 </section>
@@ -214,6 +232,79 @@ set(0);
 var hb=document.getElementById('bg'),hero=document.querySelector('.hero');if(hb&&hero)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!rm&&!save){var p=hb.play();if(p&&p.catch)p.catch(function(){})}}else hb.pause()}).observe(hero);
 })();
 (function(){var b=document.getElementById('ownBtn');if(!b)return;b.addEventListener('click',function(){if(innerWidth>640)return;var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();
+</script>
+<dialog id="waitlist" aria-labelledby="join-title" aria-describedby="join-note">
+  <section>
+    <button type="button" aria-label="Close" class="close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 id="join-title">Join the waitlist</h2>
+    <p id="join-note">We’ll email you a LogicPacks invite when a spot opens.</p>
+    <form method="post" action="/api/deploy">
+      <label for="join-email">Email address</label>
+      <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required autofocus aria-describedby="join-error">
+      <p class="failure" role="alert" id="join-error"></p>
+      <button class="btn" type="submit">Join the waitlist</button>
+    </form>
+  </section>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('waitlist');
+  const form = dialog.querySelector('form');
+  const email = form.elements.email;
+  const submit = form.querySelector('[type="submit"]');
+  const error = document.getElementById('join-error');
+  const title = document.getElementById('join-title');
+  const close = dialog.querySelector('.close');
+  const triggers = document.querySelectorAll('[data-join]');
+  triggers.forEach(button => button.addEventListener('click', () => dialog.showModal()));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  email.addEventListener('input', () => {
+    error.textContent = '';
+    email.removeAttribute('aria-invalid');
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled || form.hidden) return;
+    error.textContent = '';
+    submit.disabled = true;
+    submit.textContent = 'Joining…';
+    email.readOnly = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({email: email.value.trim(), source: 'home-invite'}),
+        signal: controller.signal
+      });
+      if (response.status === 400) {
+        error.textContent = 'Enter a valid email address.';
+        email.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      if (response.status === 429) {
+        error.textContent = 'Too many attempts. Please try again in a minute.';
+        return;
+      }
+      if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      form.reset();
+      form.hidden = true;
+      title.textContent = 'You’re on the waitlist';
+      title.tabIndex = -1;
+      triggers.forEach(button => { button.textContent = 'On the waitlist ✓'; });
+      if (dialog.open) title.focus();
+    } catch {
+      error.textContent = 'We couldn’t confirm your signup. Please try again.';
+    } finally {
+      clearTimeout(timer);
+      submit.disabled = false;
+      submit.textContent = 'Join the waitlist';
+      email.readOnly = false;
+      if (dialog.open && email.hasAttribute('aria-invalid')) email.focus();
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // /api/deploy: who can deploy (Cloudflare's country for the visitor) + live backend capacity from the deploy API.
-// POST {email, source?} joins the waitlist, or the paid-tier waitlist with source 'paid' (stored only; nothing is sent).
+// POST {email, source?} records email requests. Homepage invites are separate from deploy and paid-tier interest.
 const API = 'https://deploy.logicpacks.io';
 const OPEN = new Set(['PK']);
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -22,17 +22,21 @@ export async function onRequestPost({ request }) {
   let source = 'site';
   try {
     const b = await request.json();
-    email = String(b.email || '').trim().slice(0, 254);
-    if (String(b.source || '').startsWith('paid')) source = 'paid-site';
+    email = typeof b.email === 'string' ? b.email.trim() : '';
+    if (b.source === 'home-invite') source = 'home-invite';
+    else if (String(b.source || '').startsWith('paid')) source = 'paid-site';
   } catch {}
-  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return json({ error: 'A valid email is needed.' }, 400);
+  if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return json({ error: 'A valid email is needed.' }, 400);
   try {
     const r = await fetch(`${API}/v1/waitlist`, {
       method: 'POST', signal: AbortSignal.timeout(8000),
       headers: { 'Content-Type': 'application/json', 'User-Agent': 'logicpacks-site' },
       body: JSON.stringify({ email, country: request.cf?.country || '', source }),
     });
-    return json(await r.json(), r.status);
+    const data = await r.json();
+    // The default backend message describes regional deploy availability.
+    if (source === 'home-invite' && r.ok && data.ok === true) return json({ ok: true });
+    return json(data, r.status);
   } catch {
     return json({ error: 'The waitlist is not reachable right now. Try again later.' }, 502);
   }
