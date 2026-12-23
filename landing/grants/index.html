@@ -28,7 +28,8 @@
 .gw .gw-d { padding: 4px 18px; } .gw-d > div { padding: 14px 0; } .gw-d > div + div { border-top: 1px solid rgba(10,28,68,.1); } .gw dd { margin-top: 3px; }
 .gw-r { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; } .gw-r > div:nth-child(2) { border-top: 0; }
 .gw dd a, .gw p a { color: #1559c7; text-decoration: underline; text-underline-offset: 3px; } .gw a:focus-visible, .gw-nav:focus-visible { outline: 2px solid #1f6fe8; outline-offset: 2px; }
-.gw-nav { font: 600 14px/1 var(--f); }
+.gw-nav { font: 600 14px/1 var(--f); } .gw-nav[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+#grants { padding-top: 120px; } .nav-r a { white-space: nowrap; } @media (max-width: 600px) { .nav-r .gw-nav:not([href="/access/"]) { display: none; } .nav-r { gap: 12px; } }
 /* the solid white bar needs dark text, also after the dark top */
 body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
 @media (max-width: 1000px) { .gw-c { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -45,113 +46,22 @@ body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
 </defs></svg>
 
 <header class="nav" id="nav">
-  <a class="brand" href="/grants#top" aria-label="LogicPacks home"><svg class="spinmark"><use href="/grants#mark"/></svg><span>logicpacks</span></a>
-  <div class="nav-r">
-    <a class="gw-nav" href="/grants/#grants">Grants</a>
-    <button class="snd" id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 28 36" aria-hidden="true"><defs><clipPath id="dclip"><path d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></clipPath></defs>
-      <g clip-path="url(#dclip)"><path class="fill" d="M0 23 L28 23 L28 36 L0 36Z"/></g><path class="shell" d="M14 2.5C10 8 3.5 15.5 3.5 23a10.5 10.5 0 0 0 21 0C24.5 15.5 18 8 14 2.5Z"/></svg></button>
-    <a class="go" href="https://machines.techrealm.online/" aria-label="Start: log in or use as guest"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="/grants#mark"/></svg><span>Start</span></a>
-  </div>
+  <a class="brand" href="/" aria-label="LogicPacks home"><svg class="spinmark"><use href="/grants#mark"/></svg><span>logicpacks</span></a>
+  <!-- one header for every logicpacks.io page (fresh eyes #22): Workspaces · Pricing · Docs · Grants, then Sign in and Start free -->
+  <nav class="nav-r" aria-label="Main">
+    <a class="gw-nav hide-s" href="https://machines.techrealm.online/">Workspaces</a><a class="gw-nav" href="/pricing">Pricing</a><a class="gw-nav" href="/docs">Docs</a><a class="gw-nav hide-s" href="/grants/" aria-current="page">Grants</a><a class="gw-nav" href="/access/">Sign in</a>
+    <a class="go" href="https://machines.techrealm.online/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="/grants#mark"/></svg><span>Start free</span></a>
+  </nav>
 </header>
 
 <main id="top">
-<section class="show" id="show" aria-label="LogicPacks">
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <h1 class="sr">Outcomes, and everything needed to reach them, for people and AI agents. <span lang="ar">كل تطبيق، ملكك لتعدّله</span></h1>
-    <i class="thread" id="thread" aria-hidden="true"></i>
-    <p class="hero-say" id="heroSay">And everything needed to reach them.</p>
-    <div class="scroll-ind" id="scrollInd"><span>Scroll</span><i></i></div>
-    <svg class="edit" id="edit" aria-hidden="true"><path id="eP"/><line id="eH"/><circle id="eA0" r="5"/><circle id="eA1" r="5.5"/><circle id="eA2" r="4.5"/></svg>
-    <div class="shapes" id="shapes" role="group" aria-label="Pack shape">
-      <button class="on" aria-label="Fullerene"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 11 28.6 17.2 25.3 27.3H14.7L11.4 17.2Z M20 11V4 M28.6 17.2l6.6-2.2 M25.3 27.3l4.1 5.7 M14.7 27.3l-4.1 5.7 M11.4 17.2 4.8 15"/><circle cx="20" cy="20" r="16"/></g><g class="at"><circle cx="20" cy="11" r="2.4"/><circle cx="28.6" cy="17.2" r="2.4"/><circle cx="25.3" cy="27.3" r="2.4"/><circle cx="14.7" cy="27.3" r="2.4"/><circle cx="11.4" cy="17.2" r="2.4"/><circle cx="20" cy="4" r="1.8"/><circle cx="35.2" cy="15" r="1.8"/><circle cx="29.4" cy="33" r="1.8"/><circle cx="10.6" cy="33" r="1.8"/><circle cx="4.8" cy="15" r="1.8"/></g></svg></button>
-      <button aria-label="Cube"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 5 33 12.5v15L20 35 7 27.5v-15Z M7 12.5 20 20l13-7.5 M20 20v15"/></g><g class="at"><circle cx="20" cy="5" r="2.4"/><circle cx="33" cy="12.5" r="2.4"/><circle cx="33" cy="27.5" r="2.4"/><circle cx="20" cy="35" r="2.4"/><circle cx="7" cy="27.5" r="2.4"/><circle cx="7" cy="12.5" r="2.4"/><circle cx="20" cy="20" r="2.4"/></g></svg></button>
-      <button aria-label="Pyramid"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 4 35 32H5Z M20 4 23.5 32"/></g><g class="at"><circle cx="20" cy="4" r="2.4"/><circle cx="35" cy="32" r="2.4"/><circle cx="5" cy="32" r="2.4"/><circle cx="23.5" cy="32" r="2.4"/></g></svg></button>
-      <button aria-label="Octahedron"><svg viewBox="0 0 40 40"><g class="sk"><path d="M20 3 34 20 20 37 6 20Z M6 20h28 M20 3l4.5 17L20 37"/></g><g class="at"><circle cx="20" cy="3" r="2.4"/><circle cx="34" cy="20" r="2.4"/><circle cx="20" cy="37" r="2.4"/><circle cx="6" cy="20" r="2.4"/><circle cx="24.5" cy="20" r="2.4"/></g></svg></button>
-    </div>
-    <i class="ghost-hand" id="ghostHand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2v17l4.5-4 3 7 3-1.4-3-6.8h6Z"/></svg></i>
-    <button class="fly-x" id="flyX" aria-label="Leave the flight"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="fly-hint"><span>Scroll to fly</span><span>Click a window to open it</span><button class="chip" id="flyFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button></div>
-    <div class="ride" id="rideA" aria-hidden="true"></div>
-    <div class="ride" id="rideB" aria-hidden="true"></div>
-  </div>
-</section>
-
-<section class="apps" id="apps" data-nav="light" aria-label="Your apps">
-  <div class="apps-top">
-    <button class="av-name" id="avName"><small><i>15 minutes free.</i> <em>No sign-in.</em></small><s class="pr" hidden></s><i class="an-r"><b>Python</b><span>Start</span></i></button>
-  </div>
-  <div class="av" id="av">
-    <canvas class="av-wire" id="avBack" aria-hidden="true"></canvas>
-    <div class="av-rig" id="avRig"></div>
-    <canvas class="av-wire front" id="avFront" aria-hidden="true"></canvas>
-    <button class="av-arrow prev" id="avPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="av-arrow next" id="avNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <div class="av-foot">
-    <button class="chip" id="avFind" aria-label="Search apps"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search apps</span><kbd>/</kbd></button>
-    <button class="vm-go" id="avMore" type="button" data-vm aria-haspopup="dialog" aria-controls="vm"><span>View more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <div class="av-state" id="avState" aria-live="polite"></div>
-  </div>
-</section>
-
-
-<section class="packs" id="packs" data-nav="dark">
-  <div class="wrap">
-    <h2 class="h2 rv"><span class="ln">The best open software.</span> <span class="ln muted"><span class="slot" id="outSlot"><b>Ranking you on Google</b></span></span></h2>
-  </div>
-  <div class="wrap"><div class="shelf" id="shelf" aria-label="What you get: rank on Google, track every customer, automate the busywork, sketch it together, dashboards for any data, send the newsletter"><canvas class="shelf-gl" aria-hidden="true"></canvas></div></div>
-</section>
-
-<section class="wall" id="start" data-nav="light">
-  <div class="wall-st" id="wallSt">
-  <div class="proof-bg" aria-hidden="true"></div>
-  <div class="wall-in">
-    <div class="cut" dir="rtl" lang="ar" aria-hidden="true">عدّل</div>
-    <div class="wall-copy">
-      <h2 class="h2 rv">The editable<br>internet.</h2>
-      <div class="row"><a class="go big" href="https://machines.techrealm.online/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="/grants#mark"/></svg><span>Start with an app</span></a><a class="talk" href="mailto:hello@logicpacks.io"><span>Talk to us</span><svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q100 16 196 16"/><line class="hb" x1="70" y1="16" x2="130" y2="16"/><circle cx="4" cy="16" r="3.5"/><circle class="mh" cx="100" cy="16" r="4"/><circle cx="196" cy="16" r="3.5"/></svg></a></div>
-      <div class="proof-slot" id="proofSlot" aria-hidden="true"></div>
-    </div>
-  </div>
-  <figure class="proof" id="proof"><video id="proofV" muted loop playsinline preload="none" width="1280" height="720" aria-label="Screen recording: one request to the agent changes a running app"></video></figure>
-  </div>
-</section>
-
-<section class="modes" id="build" data-nav="light">
-  <svg class="tide" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path id="tideP" d="M0 60 Q360 20 720 60 T1440 60 V120 H0Z"/></svg>
-  <div class="wrap">
-    <div class="modes-grid">
-      <div class="modes-copy">
-        <h2 class="h2 feat"><span class="ln">You know that feature in</span> <span class="ln"><span class="slot" id="slot"><b>Salesforce</b></span><i>?</i></span> <span class="ln muted">Now it's yours.</span></h2>
-      </div>
-      <div class="coin-w" id="coinW">
-        <div class="coin" id="coin">
-          <div class="cf cf-a"><div class="c-day" id="coinLogo"></div><div class="c-night"><button id="coinCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg><span>Copy prompt</span></button></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
-          <div class="cf cf-b"><div class="c-day"><p>Run anything<br>for free</p><small>Your data stays yours.</small></div><div class="c-night"><p>SDK</p><nav><a href="https://logicpacks.io/docs">docs</a><a href="https://api.logicpacks.io">api</a><a href="https://mcp.logicpacks.io">mcp</a><a href="https://logicpacks.io/install">cli</a></nav></div><svg class="hedge" viewBox="0 0 100 115.47" aria-hidden="true"><path d="M50 1.5 98.5 29.4V86.1L50 114 1.5 86.1V29.4Z"/><g><circle cx="50" cy="1.5" r="3.2"/><circle cx="98.5" cy="29.4" r="3.2"/><circle cx="98.5" cy="86.1" r="3.2"/><circle cx="50" cy="114" r="3.2"/><circle cx="1.5" cy="86.1" r="3.2"/><circle cx="1.5" cy="29.4" r="3.2"/></g></svg></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="comm" id="comm" data-nav="light" aria-label="Community packs" hidden>
-  <div class="wrap">
-    <h2 class="h2 rv">By the community.</h2>
-    <div class="comm-feat" id="commFeat" hidden></div>
-    <div class="comm-cats" id="commCats" role="group" aria-label="Categories"></div>
-    <div class="comm-grid" id="commGrid" aria-live="polite"></div>
-    <div class="comm-foot"><button class="chip" id="commMore" type="button">View more</button><a class="comm-all" href="https://logicpacks.io/spaces">Browse all Spaces<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-  </div>
-</section>
-
 <section class="comm gw" id="grants" data-nav="light" aria-label="How grants work">
   <div class="wrap">
     <h2 class="h2 rv">How grants work.</h2>
     <div class="gw-go"><a class="cc on" href="/access">Apply for a grant</a><a class="cc" href="/gpu#apply">GPU form</a><a class="cc" href="/pricing">Pricing</a></div>
     <div class="comm-grid">
-      <div class="cg"><h3>What you get</h3><ul class="gw-c"><li><b>Coding tokens</b><strong>450,000</strong><p>For OpenCode, your managed key and your apps.</p><small>Once per account.</small></li><li><b>Creative credits</b><strong>Up to 2,000</strong><p>An image uses about 5. A 5 second video uses about 36.</p><small>Up to 500 a day. We set the amount for each request.</small></li><li><b>GPU credits</b><strong>60 by default</strong><p>About 1 hour 15 minutes on an RTX 4090, or 7 hours on an RTX 3060 (prices on 19 December 2026).</p><small>One GPU at a time, up to 2 hours a run.</small></li><li><b>Workspace credits</b><strong>1 credit = 1 hour</strong><p>A small workspace or a small app, after your free daily time.</p><small>No daily limit. We set the amount for each request.</small></li></ul><p class="gw-n">With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. AI and GPUs also have a daily limit shared by everyone. If it is reached, they open again at 00:00 UTC and you keep your credits.</p></div>
-      <div class="cg"><h3>No card, no bill</h3><ul class="gw-c"><li><b>No card</b><p>We never ask for a payment method for a grant.</p></li><li><b>No bill</b><p>No invoice, no auto-recharge and no paid fallback. When credits run out, the work stops.</p></li><li><b>No GPU cloud account</b><p>Grant GPUs run on our account with the provider. You bring only an SSH key.</p></li><li><b>Nothing to publish</b><p>We do not ask for branding, a post or a case study.</p></li></ul></div>
+      <div class="cg"><h3>What you get</h3><ul class="gw-c"><li><b>Coding tokens</b><strong>450,000</strong><p>For OpenCode, your managed key and your apps.</p><small>Once per account.</small></li><li><b>Creative credits</b><strong>Up to 2,000</strong><p>An image uses about 5. A 5 second video uses about 36.</p><small>Up to 500 a day. We set the amount for each request.</small></li><li><b>GPU credits</b><strong>60 by default</strong><p>About an hour on a fast GPU. The GPU tab shows the price per hour before you start.</p><small>One GPU at a time, up to 2 hours a run.</small></li><li><b>Workspace credits</b><strong>1 credit = 1 hour</strong><p>A small workspace or a small app, after your free daily time.</p><small>No daily limit. We set the amount for each request.</small></li></ul><p class="gw-n">With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.</p></div>
+      <div class="cg"><h3>No card, no bill</h3><ul class="gw-c"><li><b>No card</b><p>We never ask for a payment method for a grant.</p></li><li><b>No bill</b><p>No invoice, no auto-recharge and no paid fallback. When credits run out, the work stops.</p></li><li><b>No GPU cloud account</b><p>Grant GPUs run on our account. You bring only an SSH key.</p></li><li><b>Nothing to publish</b><p>We do not ask for branding, a post or a case study.</p></li></ul></div>
       <div class="cg gw-3"><div><h3>What you need</h3><ul class="gw-l"><li>A LogicPacks account with a verified email. Sign in with Google or an email code.</li><li>A sentence about what you will use it for.</li><li>For the GPU form: your idea in 30 to 2,000 characters, a GitHub link, and how long you need, from 15 to 60 minutes.</li></ul></div><div><h3>Who can apply</h3><ul class="gw-l"><li>Anyone with a LogicPacks account. You do not need the Free plan or an invite.</li><li>One account per mailbox.</li></ul></div><div><h3>Who can't</h3><ul class="gw-l"><li>Guests, except on the GPU form. You need an account to use the GPU credits.</li><li>Throwaway or unverified email addresses.</li><li>Paused accounts. Send an unblock request first.</li><li>Crypto mining, spam or attacks on other people's systems.</li></ul></div></div>
       <div class="cg"><h3>Step by step</h3><ol class="gw-c gw-s"><li><i>1</i><b>Apply</b><p>Open <a href="/access">logicpacks.io/access</a>, pick a credit type and tell us why. You can have one request waiting per type.</p></li><li><i>2</i><b>Review</b><p>A person reads every request. We do not have a fixed answer time.</p></li><li><i>3</i><b>Decision</b><p>It shows on your access page. GPU form requests have their own status link. With a confirmed email you get a mail when we reply or decide. Without one, look at your status link.</p></li><li><i>4</i><b>Credits arrive</b><p>Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.</p></li><li><i>5</i><b>Use them</b><p>Workspaces and apps use your free daily time first, then credits.</p></li><li><i>6</i><b>Rebalance</b><p>This moves unused Free plan credits between types. Grant credits stay in their own type.</p></li></ol></div>
       <div class="cg gw-2"><div><h3>When credits expire</h3><dl class="gw-d"><div><dt>Grant credits</dt><dd>No expiry date today.</dd></div><div><dt>Free plan credits</dt><dd>After 30 days without use, the unspent part goes back.</dd></div><div><dt>Free daily time</dt><dd>Counted over the last 24 hours. Unused time does not carry over.</dd></div><div><dt>Signed-in workspace</dt><dd>Renew it every 7 days with one click. If you miss it, it stops and your files are kept.</dd></div></dl></div><div><h3>When credits run out</h3><dl class="gw-d"><div><dt>Workspaces</dt><dd>They stop. Your files are kept. Start again when free time comes back.</dd></div><div><dt>Apps</dt><dd>They sleep. Nothing is deleted. They can wake when you have free time or credits again.</dd></div><div><dt>Coding, images and video</dt><dd>New requests are refused until you have credits.</dd></div><div><dt>GPUs</dt><dd>The GPU server is deleted, with the files on it. Copy your results off first.</dd></div></dl></div></div>
@@ -160,48 +70,15 @@ body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
   </div>
 </section>
 
-<section class="back" id="backers" data-nav="dark" aria-label="Grants and backers">
-  <div class="wrap">
-    <a class="grant" href="/access" aria-label="Grants: apply now"><span class="fit grant-num" data-fit="1"><span id="grantNum">$20,000</span><i class="grant-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><u>Apply now</u></i></span></a>
-  </div>
-</section>
-
 </main>
-<div class="hold-ring" id="holdRing" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="p" cx="32" cy="32" r="27"/></svg></div>
-
-<div class="appp" id="appp" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="appp-bar"><b id="apppName"></b><i id="apppState"></i><a id="apppOpen" target="_blank" rel="noopener">Open app</a><a id="apppMachine" target="_blank" rel="noopener" hidden>Open machine</a><button id="apppPrompt" class="t" hidden>Copy agent prompt</button><button id="apppX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="appp-body" id="apppBody"></div>
-</div>
-<div class="find" id="find" aria-hidden="true">
-  <div class="find-box" role="dialog" aria-label="Search apps"><label class="find-s"><span>Run a free version of</span><input id="findIn" type="text" placeholder="Hostinger" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A product you pay for today"></label><div class="find-chips" id="findChips"></div><ul id="findList"></ul></div>
-</div>
-
-<div class="vm" id="vm" aria-hidden="true">
-  <div class="vm-box" role="dialog" aria-modal="true" aria-label="All apps and community packs">
-    <div class="vm-top"><label class="vm-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="vmIn" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search apps and community packs"></label><button class="vm-x" id="vmX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="vm-body">
-      <h3 class="vm-h">Apps <small id="vmAppsN"></small></h3>
-      <ul class="vm-apps" id="vmApps"></ul>
-      <h3 class="vm-h vm-sp">From Spaces <a class="comm-all" href="https://logicpacks.io/spaces">Browse all Spaces<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
-      <ul class="vm-packs vm-sp" id="vmPacks"></ul>
-      <button class="chip vm-more" id="vmMore" type="button" hidden>View more</button>
-    </div>
-  </div>
-</div>
-
 <footer class="foot" data-nav="dark">
   <div class="wrap">
     <div class="foot-word fit" data-fit="1">logicpacks</div>
-    <div class="foot-base"><p class="ar-foot" dir="rtl" lang="ar">كل تطبيق، ملكك لتعدّله</p><nav><a href="https://github.com/Tech-Realm/logicpacks">GitHub</a><a href="https://logicpacks.io/setup.md">Docs</a><a href="value/">Value</a><a href="mailto:hello@logicpacks.io">Contact</a></nav></div>
+    <div class="foot-base"><nav><a href="https://github.com/Tech-Realm/logicpacks">GitHub</a><a href="https://logicpacks.io/setup.md">Docs</a><a href="value/">Value</a><a href="mailto:hello@logicpacks.io">Contact</a></nav></div>
   </div>
   <a class="ostrich" href="https://ostrich.logicpacks.io" target="_blank" rel="noopener" aria-label="meet ostrich"><img src="assets/img/ostrich-cut.png" alt="" loading="lazy"><span>meet ostrich.</span></a>
 </footer>
 
-<script type="module" src="show.js?v=1211c"></script>
-<script src="logos.js?v=1211c" defer></script>
-<script src="apps.js?v=1211c" defer></script>
 <script src="main.js?v=1211c" defer></script>
-<script src="community.js?v=1211c" defer></script>
 </body>
 </html>
