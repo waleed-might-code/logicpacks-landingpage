@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
 import { BUYS, PLAN_NOTE, PLAN_ROWS, PLANS, REBALANCE, ZERO, ZERO_NEXT } from '../hosted';
 import { GPU_GRANTS_LIVE, freeCommitment } from '../release';
+import { PAID } from '../paidPlan';
 
 // /pricing: what the hosted product gives (src/hosted.js), then the local tools, free with your own keys.
 // Compute prices appear only once the compute layer ships (LIVE.compute).
@@ -56,7 +58,20 @@ function PlanTable() {
   );
 }
 
+// A crossed-out "was" price shows only when the server has one set (LP_PAY_REFERENCE_PRICE: off; Waleed has not decided).
+function useReference() {
+  const [ref, setRef] = useState(null);
+  useEffect(() => {
+    if (typeof fetch !== 'function' || typeof window === 'undefined') return undefined;
+    let on = true;
+    fetch('https://api.logicpacks.io/v1/web/access/price').then((r) => (r.ok ? r.json() : null)).then((d) => { if (on && d && d.reference) setRef(d.reference); }).catch(() => {});
+    return () => { on = false; };
+  }, []);
+  return ref;
+}
+
 export default function PricingLab() {
+  const ref = useReference();
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
@@ -65,8 +80,17 @@ export default function PricingLab() {
         <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">LogicPacks Workspaces run on our servers, with free time every day. The local tools run on your own computer.</p>
         <PlanTable />
         <p className="mt-4 max-w-[48rem] text-[14px] leading-relaxed text-muted">{PLAN_NOTE}</p>
+        <div data-testid="paid-plan" className="mt-8 max-w-[44rem] rounded-2xl border border-muted bg-[#141413] p-6">
+          <div className={`${mono} text-muted`}>{PAID.label}</div>
+          <div className="mt-4 flex items-baseline gap-3">
+            {ref ? <s data-testid="reference" className="text-[22px] text-faint">${ref.replace(/\.00$/, '')}</s> : null}
+            <span style={serif} className="text-[48px] leading-none text-ink">{PAID.price}</span>
+            <span className="text-[15px] text-muted">{PAID.per}</span>
+          </div>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted">{PAID.line}</p>
+        </div>
         <p className="mt-6 flex flex-wrap gap-3">
-          <a href="/access" data-testid="waitlist" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Join the waitlist</a>{' '}
+          <a href="/access/?plan=1" data-testid="get-plan" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Get the {PAID.name}</a>{' '}
           <a href="/grants/#grants" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">How grants work</a>
         </p>
       </section>

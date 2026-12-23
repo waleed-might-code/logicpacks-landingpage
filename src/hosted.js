@@ -1,29 +1,30 @@
 import { CHANCE, MAIL, NO_MAIL, TALK } from './talk.js';
+import { PAID } from './paidPlan.js';
 // What the hosted product gives, and how grants work. One source for /pricing, /grants.md and the checks on
 // landing/grants/index.html (tests/unit/hosted.test.jsx compares the text). Read from the live code on 2026-12-19:
 //   workspaces: deployd machines.py SIZES, maccess.py PLANS (google), mcap.py GUEST_MIN, SIGNED_MIN x factor 0.5 to 2, 24 h window
 //   apps: lpdeploy.py TIERS; sign-up credits: registry access_defaults; Free plan: aibudget ai_tiers, freeplan.py, pool.py
 //   grants: registry access.py access_request / _decide / _grant, deployd gpu.py (apply, launch, check_caps)
 //   example prices: gateway ledger (Nano Banana Lite 4.4, Seedance Mini 7.27 a second at 480p), GPU median prices of that day
-// No dollars here, and no review times: there is no rule for them in the code.
+// No dollars here (the $1 plan's price lives in paidPlan.js), and no review times: there is no rule for them in the code.
 export const CHECKED = '19 December 2026';
 export const ACCESS = 'https://logicpacks.io/access';
 
-export const PLANS = ['Guest', 'Signed in', 'Free plan', 'Pro'];
+export const PLANS = ['Guest', 'Signed in', PAID.name, 'Grant'];
 export const PLAN_ROWS = [
-  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', 'Invite only. Join the waitlist.', 'Coming soon'],
-  ['Workspace time', '15 minutes in 24 hours', '1.5 to 6 hours in 24 hours, depending on how busy we are. Plus 30 workspace credits, once.', 'Same as signed in', 'Not set yet'],
-  ['Workspaces', '1', '1', '1', 'Not set yet'],
-  ['Sizes', 'Small', 'Small or medium', 'Small or medium', 'Not set yet'],
-  ['Coding tokens', 'None', 'With a grant', '150,000, up to 50,000 a day', 'Not set yet'],
-  ['Creative credits', 'None', 'With a grant', '280, up to 140 a day', 'Not set yet'],
-  ['GPU credits', 'None', 'With a grant', 'With Rebalance or a grant', 'Not set yet'],
-  ['Deployed apps', 'None', '3', '3', 'Not set yet'],
+  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', PAID.how, 'Apply on your access page. A person decides.'],
+  ['Workspace time', '15 minutes in 24 hours', '1.5 to 6 hours in 24 hours, depending on how busy we are. Plus 30 workspace credits, once.', 'Same as signed in', 'Same as signed in, plus workspace credits'],
+  ['Workspaces', '1', '1', '1', '1'],
+  ['Sizes', 'Small', 'Small or medium', 'Small or medium', 'Small or medium'],
+  ['Coding tokens', 'None', 'With a grant', '150,000 a month, up to 50,000 a day', '450,000, once'],
+  ['Creative credits', 'None', 'With a grant', '280 a month, up to 140 a day', 'Up to 2,000'],
+  ['GPU credits', 'None', 'With a grant', 'With a grant', '60 by default'],
+  ['Deployed apps', 'None', '3', '3', '3'],
 ];
-export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk. No card for any of these. The Free plan is given once. If many people join at once, new plans can start smaller.';
+export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk. No card for guests, sign-in or grants.';
 
 export const BUYS = [
-  ['Coding tokens', 'AI coding with OpenCode, your managed key and your apps.', 'The Free plan\'s 150,000 tokens last three days at the daily limit.'],
+  ['Coding tokens', 'AI coding with OpenCode, your managed key and your apps.', 'A month of 150,000 tokens lasts three days at the daily limit.'],
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
@@ -36,7 +37,7 @@ export const ZERO = [
   ['Coding, images and video', 'New requests are refused until you have credits.'],
   ['GPUs', 'The GPU server is deleted, with the files on it. Copy your results off first.'],
 ];
-export const ZERO_NEXT = 'What to do next: wait for your free time, use Rebalance on the Free plan, enter a code, or ask for a grant.';
+export const ZERO_NEXT = 'What to do next: wait for your free time or next month, use Rebalance on the Free plan, enter a code, or ask for a grant.';
 
 // ---- grants
 export const GIVES = [

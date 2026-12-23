@@ -140,3 +140,12 @@ dialog.rebal .act { position: sticky; bottom: 0; background: #fff; margin: 8px -
 @media (max-height: 760px) { dialog.rebal .rrow small { display: block; line-height: 1.25; } dialog.rebal h2 { font-size: 22px; } }
 .cf-list { margin: 14px 0 0; padding: 0; list-style: none; max-height: 40vh; overflow: auto; font: 400 16px/1.7 var(--f); overflow-wrap: anywhere; }
 .cf-list b { display: inline-block; min-width: 72px; font-weight: 400; color: rgba(234,243,255,.62); }
+/* the $1 plan: checkout box and receipts */
+dialog.paydlg .prows { margin: 14px 0 6px; border-top: 1px solid #e5e7eb; }
+dialog.paydlg .prow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e5e7eb; font-size: 14.5px; }
+dialog.paydlg .prow.tot { font-size: 16px; }
+dialog.paydlg .prow b { font-weight: 600; font-variant-numeric: tabular-nums; }
+dialog.paydlg .k-dim { font-size: 13px; color: var(--navy2); }
+.acard ul.receipts { list-style: none; margin: 6px 0 0; padding: 0; }
+.acard ul.receipts li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(127,127,127,.18); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+dialog.paydlg .plabel { margin: 0 0 4px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--navy2); }

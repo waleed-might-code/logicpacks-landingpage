@@ -207,7 +207,10 @@
     const pl = p.plan || {}, it = pl.items || {};
     const full = num(it.ai_tokens) + ' AI tokens for coding · ' + num(it.creative_credits) + ' creative credits (images & video) · free daily compute · ' + num(it.compute_credits) + ' compute credits';
     const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
-    const pro = el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
+    const pd = p.paid;
+    if (pd && ['active', 'canceling', 'past_due'].includes(pd.state)) return paidCard(pd, grant);
+    const pro = pd && pd.on ? el('button', { class: 'btn' + (pl.state === 'active' || pl.pool ? '' : ' solid'), type: 'button', text: 'Get the $1 plan', onclick: () => payDlg(pd) })
+      : el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
     if (pl.state === 'active' || pl.pool) return poolCard(pl, grant, pro);
     if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
     const wl = pl.waitlist;
@@ -218,8 +221,46 @@
       codeField({ light: true }),
       wl ? el('p', {}, el('span', { class: 'tag ok', text: wl.text })) : null,
       el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
-        wl ? null : el('button', { class: 'btn solid', type: 'button', text: 'Join the waitlist', onclick: async (e) => { e.target.disabled = true; try { const r = await planCall({ action: 'waitlist' }); S.prof.plan = r; S.msg = (r.waitlist || {}).text || null; render(); } catch (x) { S.msg = x.message; render(); } } }),
+        wl ? null : el('button', { class: pd && pd.on ? 'btn' : 'btn solid', type: 'button', text: 'Join the waitlist', onclick: async (e) => { e.target.disabled = true; try { const r = await planCall({ action: 'waitlist' }); S.prof.plan = r; S.msg = (r.waitlist || {}).text || null; render(); } catch (x) { S.msg = x.message; render(); } } }),
         grant, pro));
+  }
+  // ------------------------------------------------------------------ the $1 plan (registry/paidplan.py; Whop checkout, card fee on top)
+  const payCall = (b) => call('/v1/web/access/pay', Object.assign({ token: S.me.token }, b));
+  const money = (v) => '$' + String(v).replace(/\.00$/, '');
+  const longDay = (t) => t ? new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const payItems = (it) => num(it.ai_tokens) + ' coding tokens (up to ' + num(it.ai_day_tokens) + ' a day) · ' + num(it.creative_credits) + ' creative credits (up to ' + num(it.creative_day_credits) + ' a day) · free daily compute';
+  function payDlg(pd) {
+    const pr = pd.price || {}, it = pd.items || {};
+    const d = el('dialog', { class: 'paydlg' }), err = el('p', { class: 'err' });
+    const go = el('button', { class: 'btn solid', type: 'submit', text: 'Pay ' + money(pr.total) + ' with Whop' });
+    const row = (a, b, cls) => el('div', { class: 'prow' + (cls ? ' ' + cls : '') }, el('span', { text: a }), el('b', { text: b }));
+    d.append(el('form', { class: 'form', onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = ''; go.disabled = true; go.textContent = 'Opening checkout…';
+      try { const r = await payCall({ action: 'checkout' }); location.href = r.url; }
+      catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'Pay ' + money(pr.total) + ' with Whop'; }
+    } }, el('p', { class: 'plabel', text: pr.label || 'Launch price' }),
+    el('h2', { style: 'margin:0' }, pr.reference ? el('s', { class: 'k-dim', text: money(pr.reference) + ' ' }) : null, '$1 plan'),
+    el('p', { text: 'Every month: ' + payItems(it) + '.' }),
+    el('div', { class: 'prows' }, row('$1 plan, monthly', money(pr.price)), row('Card fee', money(pr.fee)), row('Total each month', money(pr.total), 'tot')),
+    el('p', { class: 'k-dim', text: 'Renews each month until you cancel here. Unused tokens and credits do not carry over. Payment by Whop.' }), err,
+    el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, go, el('button', { class: 'btn', type: 'button', text: 'Not now', onclick: () => { d.close(); d.remove(); } }))));
+    document.body.append(d); d.showModal();
+  }
+  function paidCard(pd, grant) {
+    const it = pd.items || {}, end = longDay(pd.period_end);
+    const status = pd.state === 'canceling' ? 'Ends on ' + end + '. It will not renew.' : pd.state === 'past_due' ? 'The renewal payment did not go through. Your plan runs until ' + end + '; Whop will try again.' : 'Renews on ' + end + ' for ' + money((pd.price || {}).total) + '.';
+    const ch = async (e, action) => { e.target.disabled = true; try { const r = await payCall({ action }); S.prof.paid = r; S.msg = action === 'cancel' ? 'Done: your $1 plan ends on ' + end + '.' : 'Done: your $1 plan renews again.'; render(); } catch (x) { S.msg = x.message; render(); } };
+    const rec = (pd.receipts || []).map((r) => el('li', {}, el('span', { text: longDay(r.ts) }), el('span', { text: money(r.total) + (r.refunded ? ' · refunded' : '') }),
+      el('button', { class: 'quiet', type: 'button', text: 'Receipt', onclick: async (e) => { e.target.disabled = true; try { const x = await payCall({ action: 'receipt', id: r.id }); window.open(x.url, '_blank', 'noopener'); } catch (y) { S.msg = y.message; render(); } e.target.disabled = false; } })));
+    return el('div', { class: 'acard paid' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: '$1 plan' }),
+      el('p', {}, el('span', { class: 'tag ' + (pd.state === 'active' ? 'ok' : 'wait'), text: status })),
+      el('p', { text: 'Every month: ' + payItems(it) + '.' }),
+      pd.market && pd.market.left ? el('p', { class: 'a-k', text: 'AI left this month: ' + pd.market.left }) : null,
+      rec.length ? el('div', {}, el('p', { class: 'a-k', text: 'Receipts' }), el('ul', { class: 'receipts' }, rec)) : null,
+      el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
+        pd.state === 'canceling' ? el('button', { class: 'btn', type: 'button', text: 'Keep my plan', onclick: (e) => ch(e, 'resume') })
+          : el('button', { class: 'btn', type: 'button', text: 'Cancel plan', onclick: (e) => { if (confirm('Cancel your $1 plan? It stays on until ' + end + ', then it ends.')) ch(e, 'cancel'); } }),
+        grant));
   }
   // The plan's pool: four buckets at our cost, moved with Rebalance (the server works in "units"; never shown as money)
   const POOL_KEYS = ['coding', 'creative', 'gpu', 'compute'];
@@ -485,6 +526,11 @@
       const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token }, signal: AbortSignal.timeout(5000) });   // optional: never holds the page
       S.ai = r.ok ? await r.json() : null;
     } catch { S.ai = null; }
+    if (S.paidBack && S.prof && S.prof.paid) {   // back from Whop's checkout: the webhook may take a few seconds
+      if (['active', 'canceling'].includes(S.prof.paid.state)) { S.paidBack = 0; S.msg = 'Payment received. Your $1 plan is on.'; }
+      else if (S.paidBack++ < 10) { S.msg = 'Thanks. We are confirming your payment…'; setTimeout(load, 3000); }
+      else { S.paidBack = 0; S.msg = 'We have not seen your payment yet. If you paid, it shows here within a few minutes. Whop also emailed you a receipt.'; }
+    }
     if (S.prof && S.prof.plan && S.prof.plan.toast) { S.msg = 'You\'re in: Free plan unlocked.'; planCall({ action: 'seen' }).catch(() => {}); }
     if (S.prof && S.prof.onboarded && savedCode() && !S.codeTried) {   // a code from a link (?code= or #code=), used once signed in
       S.codeTried = true;
@@ -493,6 +539,7 @@
       keepCode('');
     }
     render();
+    if (S.wantPay && S.prof && S.prof.paid && S.prof.paid.on && !['active', 'canceling', 'past_due'].includes(S.prof.paid.state) && S.prof.onboarded) { S.wantPay = false; payDlg(S.prof.paid); }
     if (afterNext()) return;
     let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
     if (want && S.prof && S.prof.building && S.prof.state === 'active') {
@@ -508,6 +555,8 @@
   const qs = new URLSearchParams(location.search);
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
+  if (qs.get('paid')) { S.paidBack = 1; history.replaceState(null, '', location.pathname); }
+  if (qs.get('plan')) S.wantPay = true;   // /pricing "Get the $1 plan": the checkout box opens once signed in
   { const hc = new URLSearchParams(location.hash.slice(1)).get('code'); if (hc) { keepCode(hc); history.replaceState(null, '', location.pathname + location.search); } }
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }

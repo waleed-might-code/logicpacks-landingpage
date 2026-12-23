@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { readFileSync } from 'node:fs';
 import App from '../../src/App';
 import * as H from '../../src/hosted';
+import { PAID } from '../../src/paidPlan';
 
 const flat = (x) => (Array.isArray(x) ? x.flatMap(flat) : [x]);
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>).container.textContent;
@@ -24,9 +25,14 @@ describe('what the hosted product gives', () => {
   it('/pricing shows every row, credit and zero rule', () => {
     const page = at('/pricing');
     for (const t of flat([H.PLANS, H.PLAN_ROWS, H.PLAN_NOTE, H.BUYS, H.REBALANCE, H.ZERO, H.ZERO_NEXT])) expect(page).toContain(t);
-    expect(page).not.toMatch(/\$\d/);
+    // dollars only for the $1 plan's own price, fee and total (Waleed 2026-12-23); never a crossed-out "was" price
+    expect([...new Set(page.match(/\$\d+(\.\d+)?/g))].sort()).toEqual(['$0.38', '$1', '$1.38']);
+    expect(page).toContain(PAID.line);
+    expect(page).not.toMatch(/\$300|was \$/i);
   });
   it('credits only: no dollars, multipliers, promised review times or em dashes', () => {
-    expect(JSON.stringify(H)).not.toMatch(/\$|multiplier|within \d+ hours|within a day|uptime|end-to-end|\u2014/i);
+    const { PLANS, PLAN_ROWS, ...credits } = H;   // the plan table names the $1 plan; everything else is credits only
+    expect(JSON.stringify([PLANS, PLAN_ROWS]).match(/\$[\d.]+/g)).toEqual(['$1', '$1', '$0.38']);
+    expect(JSON.stringify(credits)).not.toMatch(/\$|multiplier|within \d+ hours|within a day|uptime|end-to-end|\u2014/i);
   });
 });
