@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     ok("Switch account" in t and "signed out of both" in t and any(x.endswith("/v1/web/logout") for x in calls), "Switch account: signed out of both, asked for the other account")
     if OUT: p.screenshot(path=OUT + "/switch-account.png")
     p.evaluate("localStorage.clear(); sessionStorage.clear()"); p.goto(BASE); p.wait_for_timeout(1200)
-    ok("Get a workspace" in p.text_content("#app"), "a new visitor without next= still sees the access list")
+    ok("Sign in to LogicPacks." in p.text_content("#app"), "a new visitor without next= sees the plain sign-in (Free is compute only, AI with the $1 plan)")
     ok(not errs, "no page errors %s" % errs[:2])
     b.close()
 print("bad:", bad); sys.exit(1 if bad else 0)

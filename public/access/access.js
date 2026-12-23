@@ -55,7 +55,9 @@
 
   // New people finish sign-up in the launcher's onboarding (machines.techrealm.online), unless something waits on this page:
   // an invite or credits code, `lp login` (next=device), a change to confirm (next=confirm), a GPU grant to claim (next=gpu) or a request. Then the old form here makes the account.
-  const stay = () => { try { return !!(savedCode() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm', 'gpu'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
+  // the $1 plan from /pricing (?plan=1) also waits here: the checkout box opens once signed in, through Google, an email code or a new account
+  const wantsPlan = () => { try { return sessionStorage.getItem('lp-access-plan') === '1'; } catch { return false; } };
+  const stay = () => { try { return !!(savedCode() || wantsPlan() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm', 'gpu'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
   function googleUrl(next) { return API + '/v1/web/google/start?next=' + (stay() ? 'stay' : next || 'access'); }
   const onboard = (url, ticket, handle) => { location.href = url.split('#')[0] + '#g=' + encodeURIComponent(ticket) + '&h=' + encodeURIComponent(handle || ''); };
 
@@ -131,10 +133,17 @@
   function viewOut() {
     $app.textContent = '';
     const back = signingIn(), sw = new URLSearchParams(location.search).get('switch') === '1';
+    const plan = wantsPlan(), pr = S.price;
+    if (plan && S.price === undefined) {   // the price as the server says it, never a number of our own
+      S.price = null;
+      call('/v1/web/access/price', null, 'GET').then((p) => { S.price = p && p.on !== false ? p : null; if (!S.me) render(); }).catch(() => {});
+    }
     $app.append(el('section', { class: 'a-hero' },
-      el('p', { class: 'a-k', text: back ? 'sign in' : 'access list' }),
-      el('h1', { class: 'a-big', text: back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Get a workspace.' }),
-      el('p', { class: 'a-lede', text: back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.') : 'Sign in and say what you are building. You get free workspace time every day, plus usage credits to start.' }),
+      el('p', { class: 'a-k', text: plan ? '$1 plan' : 'sign in' }),
+      el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
+      el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
+        : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
+        : 'New here? Signing in makes your account. Free: workspaces, terminal, editor and deploys, every day. AI comes with the $1 plan.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -161,6 +170,7 @@
         const r = await call('/v1/web/access/join', body);
         if (r.token) save({ token: r.token, handle: r.handle });
         keepCode(''); S.prof = r.profile; if (r.code_error) S.msg = r.code_error; history.replaceState(null, '', location.pathname); render();
+        if (payNow()) return;
         if (afterNext()) return;
       } catch (x) { err.textContent = x.message; btn.disabled = false; }
     } },
@@ -512,6 +522,14 @@
       el('p', { class: 'a-note' }, 'Still stuck? ', el('a', { href: '/access/support/', text: 'Write to support' }), '.')));
   }
 
+  // ?plan=1 (or the plan carried through sign-in): the checkout box, once, when signed in and set up; nothing is charged before the card page
+  function payNow() {
+    if (!(S.wantPay || wantsPlan()) || !S.prof || !S.prof.paid || !S.prof.onboarded) return false;
+    S.wantPay = false; try { sessionStorage.removeItem('lp-access-plan'); } catch { /* */ }
+    if (!S.prof.paid.on || ['active', 'canceling', 'past_due'].includes(S.prof.paid.state)) return false;
+    payDlg(S.prof.paid); return true;
+  }
+
   async function load() {
     if (!S.me) return render();
     S.prof = null; S.trouble = null; render();   // a line at once, never a blank page
@@ -541,7 +559,7 @@
       keepCode('');
     }
     render();
-    if (S.wantPay && S.prof && S.prof.paid && S.prof.paid.on && !['active', 'canceling', 'past_due'].includes(S.prof.paid.state) && S.prof.onboarded) { S.wantPay = false; payDlg(S.prof.paid); }
+    payNow();
     if (afterNext()) return;
     let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
     if (want && S.prof && S.prof.building && S.prof.state === 'active') {
@@ -558,7 +576,7 @@
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
   if (qs.get('paid')) { S.paidBack = 1; history.replaceState(null, '', location.pathname); }
-  if (qs.get('plan')) S.wantPay = true;   // /pricing "Get the $1 plan": the checkout box opens once signed in
+  if (qs.get('plan')) { S.wantPay = true; try { sessionStorage.setItem('lp-access-plan', '1'); } catch { /* */ } }   // /pricing "Get the $1 plan": kept through sign-in, the checkout box opens once signed in
   { const hc = new URLSearchParams(location.hash.slice(1)).get('code'); if (hc) { keepCode(hc); history.replaceState(null, '', location.pathname + location.search); } }
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
