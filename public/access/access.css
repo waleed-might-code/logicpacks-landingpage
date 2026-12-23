@@ -149,3 +149,4 @@ dialog.paydlg .k-dim { font-size: 13px; color: var(--navy2); }
 .acard ul.receipts { list-style: none; margin: 6px 0 0; padding: 0; }
 .acard ul.receipts li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(127,127,127,.18); font-size: 13.5px; font-variant-numeric: tabular-nums; }
 dialog.paydlg .plabel { margin: 0 0 4px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--navy2); }
+@media (max-width: 600px) { #navR .wide { display: none; } }   /* phones: Docs, the account links and Sign out (fresh eyes #22) */

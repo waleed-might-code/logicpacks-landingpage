@@ -47,7 +47,9 @@
 
   function nav() {
     const r = document.getElementById('navR'); r.textContent = '';
-    r.append(el('a', { class: 'quiet', href: '/docs', text: 'Docs' }));
+    // one header for every logicpacks.io page (fresh eyes #22): Workspaces · Pricing · Docs · Grants, then the account's own links
+    r.append(el('a', { class: 'quiet wide', href: MACHINES, text: 'Workspaces' }), el('a', { class: 'quiet wide', href: '/pricing', text: 'Pricing' }),
+      el('a', { class: 'quiet', href: '/docs', text: 'Docs' }), el('a', { class: 'quiet wide', href: '/grants/', text: 'Grants' }));
     if (S.me) r.append(S.me.handle ? el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }) : '',
       el('a', { class: 'quiet', href: '/access/support/', text: 'Support' }),
       el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); location.href = MACHINES + '?signout=1'; } }));   // the launcher's session ends too, then it sends you back here
