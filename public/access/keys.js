@@ -38,11 +38,20 @@ window.LPKeys = (() => {
         lim[id] = el('input', { type: 'number', min: '0.01', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
         return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') })), lim[id]);
       });
-      // zones inside an area: only some AI models, only some GPU types (empty = all); the gateway refuses the rest
-      const only = {}, zones = [['models', 'Only these AI models', 'All models, e.g. deepseek-flash'], ['gpus', 'Only these GPU types', 'All GPUs, e.g. RTX 4090']].map(([id, label, ph]) => {
-        const v = k && k.limits && k.limits[id];
-        only[id] = el('input', { maxlength: 600, value: v ? v.join(', ') : '', placeholder: ph, autocapitalize: 'off', spellcheck: 'false' });
-        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label }), el('small', { text: 'Separate with commas. Empty: all.' })), only[id]);
+      // zones inside an area: only some AI models, only some GPU types (none = all); the gateway refuses the rest. Tick lists (fresh-eyes
+      // #5: nobody should have to guess an id): the models of the price list below, the GPU types of /gpu-prices.json (asked once, when a
+      // form opens); anything else, or an id the lists don't have yet, goes in the box under them.
+      const only = {}, zones = [['models', 'Only these AI models'], ['gpus', 'Only these GPU types']].map(([id, label]) => {
+        const cur = (k && k.limits && k.limits[id]) || [], list = el('div', { class: 'k-ticks' });
+        const other = el('input', { maxlength: 600, placeholder: id === 'models' ? 'Other model ids, separated with commas' : 'Other GPU types, separated with commas', autocapitalize: 'off', spellcheck: 'false', 'aria-label': label + ': others' });
+        const fill = (names) => {
+          list.replaceChildren(...names.map((n) => el('label', { class: 'k-tick' }, el('input', { type: 'checkbox', value: n, checked: cur.includes(n) }), ' ' + n)));
+          other.value = cur.filter((n) => !names.includes(n)).join(', ');
+        };
+        fill(id === 'models' ? MODEL_IDS : GPUS || []);
+        if (id === 'gpus' && !GPUS) gpuTypes().then((g) => { const now = only.gpus.read(); cur.splice(0, cur.length, ...now); fill(g); });
+        only[id] = { read: () => [...list.querySelectorAll('input:checked')].map((x) => x.value).concat(other.value.split(',').map((x) => x.trim()).filter(Boolean)) };
+        return el('div', { class: 'k-row k-zone' }, el('span', {}, el('b', { text: label }), el('small', { text: 'Tick some to allow only those. None ticked: all.' })), el('div', {}, list, other));
       });
       const err = el('p', { class: 'err', role: 'alert' });
       const ok = el('button', { class: 'btn solid', type: 'submit', text: k ? 'Save' : 'Make the key' });
@@ -51,7 +60,7 @@ window.LPKeys = (() => {
         const services = Object.keys(sel).filter((id) => sel[id].value);
         if (!services.length) { err.textContent = Object.values(sel).every((x) => x.disabled) ? 'You need a grant first. Request one under Grants.' : 'Turn on at least one service.'; return; }
         const limits = Object.fromEntries(LIMITS.map(([id]) => [id, lim[id].value === '' ? null : Number(lim[id].value)]));
-        for (const id of Object.keys(only)) limits[id] = only[id].value.split(',').map((x) => x.trim()).filter(Boolean);
+        for (const id of Object.keys(only)) limits[id] = [...new Set(only[id].read())];
         ok.disabled = true;
         try {
           const r = await post(k ? 'update' : 'create', Object.assign({ name: name.value.trim(), services, limits }, k ? { id: k.id } : {}));
@@ -159,6 +168,8 @@ Give me one small task at a time. Wait for my output before the next one. If I g
 For security, only use the practice targets inside my own workspace. Never scan or test anything that is not mine.`],
   ];
 
+  let GPUS = null, gpuAsk = null;
+  const gpuTypes = () => gpuAsk || (gpuAsk = fetch('/gpu-prices.json').then((r) => r.json()).then((d) => (GPUS = d.models.map((m) => m.gpu).filter(Boolean))).catch(() => (GPUS = [])));
   // What people pay, read from the gateway on the date shown. The live list is GET /ai/v1/models.
   const PRICED = '17 Dec 2026';
   const PRICES = [
@@ -166,6 +177,8 @@ For security, only use the practice targets inside my own workspace. Never scan 
     ['Video, per second', [['seedance-2.0-mini-YH', '480p $0.07 · 720p $0.11'], ['seedance-2.0-fast-YH', '480p $0.10 · 720p $0.12'], ['seedance-2.5-flash-YH', '480p $0.13 · 720p $0.18'], ['seedance-2.0-YH', '480p $0.13 · 720p $0.21 · 1080p $0.42'], ['seedance-2.5-YH', '480p $0.21 · 720p $0.27 · 1080p $0.69']]],
     ['Chat, per million tokens', [['deepseek-flash', 'in $1.20 · out $4.80'], ['deepseek-v4-pro', 'in $5.28 · out $15.84']]],
   ];
+
+  const MODEL_IDS = PRICES.flatMap(([, rows]) => rows.map(([id]) => id));
 
   function prompts(box, { el }) {
     box.replaceChildren(
