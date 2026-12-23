@@ -13,7 +13,7 @@ export const ACCESS = 'https://logicpacks.io/access';
 // Workspace time, one source. The launcher counts active hours per calendar month (deployd/mlimits.py DEFAULT) once its
 // LPM_MONTHLY switch is on for everyone; until then the 24 hour window (mcap.py) is what people get. Flip MONTHLY_LIVE with that
 // release, never before: the page must say what the product does today.
-export const MONTHLY_LIVE = false;
+export const MONTHLY_LIVE = true;
 export const MONTHLY_HOURS = { guest: 10, free: 40, paid: 200, grant: 160 };   // active hours a month (an idle, asleep workspace does not count)
 const hours = (t) => `${MONTHLY_HOURS[t]} active hours a month`;
 export const TIME = MONTHLY_LIVE
