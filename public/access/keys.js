@@ -38,6 +38,12 @@ window.LPKeys = (() => {
         lim[id] = el('input', { type: 'number', min: '0.01', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
         return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') })), lim[id]);
       });
+      // zones inside an area: only some AI models, only some GPU types (empty = all); the gateway refuses the rest
+      const only = {}, zones = [['models', 'Only these AI models', 'All models, e.g. deepseek-flash'], ['gpus', 'Only these GPU types', 'All GPUs, e.g. RTX 4090']].map(([id, label, ph]) => {
+        const v = k && k.limits && k.limits[id];
+        only[id] = el('input', { maxlength: 600, value: v ? v.join(', ') : '', placeholder: ph, autocapitalize: 'off', spellcheck: 'false' });
+        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label }), el('small', { text: 'Separate with commas. Empty: all.' })), only[id]);
+      });
       const err = el('p', { class: 'err', role: 'alert' });
       const ok = el('button', { class: 'btn solid', type: 'submit', text: k ? 'Save' : 'Make the key' });
       return el('form', { class: 'acard k-form', onsubmit: async (e) => {
@@ -45,19 +51,22 @@ window.LPKeys = (() => {
         const services = Object.keys(sel).filter((id) => sel[id].value);
         if (!services.length) { err.textContent = Object.values(sel).every((x) => x.disabled) ? 'You need a grant first. Request one under Grants.' : 'Turn on at least one service.'; return; }
         const limits = Object.fromEntries(LIMITS.map(([id]) => [id, lim[id].value === '' ? null : Number(lim[id].value)]));
+        for (const id of Object.keys(only)) limits[id] = only[id].value.split(',').map((x) => x.trim()).filter(Boolean);
         ok.disabled = true;
         try {
           const r = await post(k ? 'update' : 'create', Object.assign({ name: name.value.trim(), services, limits }, k ? { id: k.id } : {}));
           ui.open = null; ui.secret = r.secret ? { id: r.key.id, text: r.secret } : null; ui.msg = k ? 'Saved.' : ''; load();
         } catch (x) { err.textContent = x.message; ok.disabled = false; }
       } }, el('h2', { text: k ? 'Change this key' : 'New key' }), el('label', { class: 'k-name' }, 'Name', name),
-      el('fieldset', {}, el('legend', { text: 'What it can use' }), svc), el('fieldset', {}, el('legend', { text: 'Limits' }), lims), err,
+      el('fieldset', {}, el('legend', { text: 'What it can use' }), svc), el('fieldset', {}, el('legend', { text: 'Limits' }), lims, zones), err,
       el('div', { class: 'act' }, ok, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { ui.open = null; draw(); } })));
     }
 
     function row(k) {
       const u = k.used || {}, l = k.limits || {};
       const use = LIMITS.filter(([id]) => l[id] != null || u[id]).map(([id, label, unit]) => label + ': ' + unit + num(u[id] || 0) + (l[id] != null ? ' of ' + unit + num(l[id]) : ''));
+      const zl = [['models', 'Only models'], ['gpus', 'Only GPUs']].filter(([id]) => l[id]).map(([id, t]) => t + ': ' + l[id].join(', '));
+      const tries = Object.values(k.blocked || {}).reduce((n, x) => n + x.tries, 0);
       const act = (a, ask) => async () => {
         if (!window.confirm(ask)) return;
         try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
@@ -66,6 +75,8 @@ window.LPKeys = (() => {
         el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint })),
         el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
         use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
+        zl.length ? el('p', { text: zl.join(' · ') }) : null,
+        tries ? el('p', { class: 'k-dim', text: tries + (tries === 1 ? ' blocked try' : ' blocked tries') + ' this week, outside what this key may use. Change it to allow more.' }) : null,
         el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
         el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Change', onclick: () => { ui.open = k.id; draw(); } }),
           k.machine ? null : el('button', { class: 'btn', type: 'button', text: 'New secret', onclick: act('rotate', 'Make a new secret for "' + k.name + '"? The old one stops working.') }),
