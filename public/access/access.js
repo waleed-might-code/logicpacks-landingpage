@@ -50,7 +50,7 @@
     r.append(el('a', { class: 'quiet', href: '/docs', text: 'Docs' }));
     if (S.me) r.append(S.me.handle ? el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }) : '',
       el('a', { class: 'quiet', href: '/access/support/', text: 'Support' }),
-      el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); render(); } }));
+      el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); location.href = MACHINES + '?signout=1'; } }));   // the launcher's session ends too, then it sends you back here
   }
 
   // New people finish sign-up in the launcher's onboarding (machines.techrealm.online), unless something waits on this page:
@@ -134,6 +134,7 @@
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
+      S.note ? el('p', { class: 'a-note', role: 'status', text: S.note }) : null,
       S.msg ? el('p', { class: 'err', role: 'alert', text: S.msg }) : null,
       el('p', { class: 'a-note' }, 'Already have a space? ', el('a', { href: '/u', text: 'Sign in with your passkey' }), ', then come back here.')));
   }
@@ -568,5 +569,14 @@
   if (hp.get('t')) { save({ token: hp.get('t'), handle: '' }); history.replaceState(null, '', location.pathname + location.search); }
   if (hp.get('err')) { S.msg = hp.get('err'); history.replaceState(null, '', location.pathname + location.search); }
   if (hp.get('linked')) { S.msg = 'Google is connected.'; history.replaceState(null, '', location.pathname + location.search); }
-  if (hp.get('g')) render(); else load();
+  // Signed out on the launcher (?signout=1) or here and back from it (?signed_out=1): this session ends too, so the next Sign in shows
+  // Google's account chooser or an empty email box instead of going straight back into the same account (Waleed 2026-12-23).
+  const out = qs.get('signout') === '1', outDone = qs.get('signed_out') === '1';
+  if (out || outDone) {
+    qs.delete('signout'); qs.delete('signed_out'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
+    (async () => {
+      if (S.me) { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } }
+      forget(); S.note = 'You are signed out. Sign in with any account.'; render();
+    })();
+  } else if (hp.get('g')) render(); else load();
 })();
