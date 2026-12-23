@@ -210,25 +210,20 @@
   const planCall = (b) => call('/v1/web/access/plan', Object.assign({ token: S.me.token }, b));
   function planCard(p) {
     const pl = p.plan || {}, it = pl.items || {};
-    const full = num(it.ai_tokens) + ' AI tokens for coding · ' + num(it.creative_credits) + ' creative credits (images & video) · free daily compute · ' + num(it.compute_credits) + ' compute credits';
     const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
     const pd = p.paid;
     if (pd && ['active', 'canceling', 'past_due'].includes(pd.state)) return paidCard(pd, grant);
-    const pro = pd && pd.on ? el('button', { class: 'btn' + (pl.state === 'active' || pl.pool ? '' : ' solid'), type: 'button', text: 'Get the $1 plan', onclick: () => payDlg(pd) })
+    const pro = pd && pd.on ? el('button', { class: 'btn' + (pl.state === 'active' || pl.pool ? '' : ' solid'), type: 'button', text: 'Upgrade for $1', onclick: () => payDlg(pd) })
       : el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
     if (pl.state === 'active' || pl.pool) return poolCard(pl, grant, pro);
     if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
-    const wl = pl.waitlist;
-    return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free' }),
+    // Plans (Waleed 2026-12-23): Free = compute only; AI (coding, images & video) is on the $1 plan
+    return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free · compute only' }),
       pd && pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
-      el('p', { text: 'Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
-      el('p', { text: (pl.text || 'The Free plan is invite-only. Have an invite code? Enter it here. Or request a grant.') }),
-      el('p', { class: 'a-k', text: 'Free plan: ' + full + '.' }),
+      el('p', { text: 'Workspaces, terminal, editor and deploys. Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
+      el('p', { text: 'AI is on the $1 plan: coding AI, creative credits for images & video, and more.' }),
       codeField({ light: true }),
-      wl ? el('p', {}, el('span', { class: 'tag ok', text: wl.text })) : null,
-      el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
-        wl ? null : el('button', { class: pd && pd.on ? 'btn' : 'btn solid', type: 'button', text: 'Join the waitlist', onclick: async (e) => { e.target.disabled = true; try { const r = await planCall({ action: 'waitlist' }); S.prof.plan = r; S.msg = (r.waitlist || {}).text || null; render(); } catch (x) { S.msg = x.message; render(); } } }),
-        grant, pro));
+      el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, pro, grant));
   }
   // ------------------------------------------------------------------ the $1 plan (registry/paidplan.py; card fee on top)
   const payCall = (b) => call('/v1/web/access/pay', Object.assign({ token: S.me.token }, b));
