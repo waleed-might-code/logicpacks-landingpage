@@ -16,7 +16,7 @@ window.LPKeys = (() => {
 
   function keys(box, { el, call, token, num, day }) {
     const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
-    const ui = { open: null, secret: null, msg: '' };
+    const ui = { open: null, secret: null, msg: '', focus: null };
     let data = null;
 
     const copy = (text) => async (e) => { const b = e.currentTarget, t = b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy it'; } setTimeout(() => { b.textContent = t; }, 1600); };
@@ -58,7 +58,8 @@ window.LPKeys = (() => {
           ui.open = null; ui.secret = r.secret ? { id: r.key.id, text: r.secret } : null; ui.msg = k ? 'Saved.' : ''; load();
         } catch (x) { err.textContent = x.message; ok.disabled = false; }
       } }, el('h2', { text: k ? 'Change this key' : 'New key' }), el('label', { class: 'k-name' }, 'Name', name),
-      el('fieldset', {}, el('legend', { text: 'What it can use' }), svc), el('fieldset', {}, el('legend', { text: 'Limits' }), lims, zones), err,
+      el('fieldset', {}, el('legend', { text: 'What it can use' }), svc), el('fieldset', {}, el('legend', { text: 'Limits' }), lims),
+      el('fieldset', { class: 'k-zones' }, el('legend', { text: 'Only some models or GPUs' }), zones), err,
       el('div', { class: 'act' }, ok, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { ui.open = null; draw(); } })));
     }
 
@@ -79,6 +80,7 @@ window.LPKeys = (() => {
         tries ? el('p', { class: 'k-dim', text: tries + (tries === 1 ? ' blocked try' : ' blocked tries') + ' this week, outside what this key may use. Change it to allow more.' }) : null,
         el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : ' · not used yet') + (k.expires ? ' · ends ' + day(k.expires) : '') }),
         el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Change', onclick: () => { ui.open = k.id; draw(); } }),
+          el('button', { class: 'btn', type: 'button', text: zl.length ? 'Change limits' : 'Limit this key', 'aria-label': (zl.length ? 'Change limits of ' : 'Limit ') + k.name + ': only some AI models or GPU types', onclick: () => { ui.open = k.id; ui.focus = 'zones'; draw(); } }),
           k.machine ? null : el('button', { class: 'btn', type: 'button', text: 'New secret', onclick: act('rotate', 'Make a new secret for "' + k.name + '"? The old one stops working.') }),
           el('button', { class: 'btn', type: 'button', text: 'Delete', onclick: act('revoke', 'Delete "' + k.name + '"? Anything using it stops working.') })));
     }
@@ -99,6 +101,10 @@ window.LPKeys = (() => {
           el('p', { text: 'For workspaces and GPUs, send the same key as "Authorization: Bearer" to these addresses. Starting a GPU uses heavy compute credits.' }),
           el('pre', { class: 'k-code', text: 'GET  ' + HOST + '/machines\nPOST ' + HOST + '/machines/<name>/start\nPOST ' + HOST + '/machines/<name>/stop\nGET  ' + HOST + '/gpu/launch\nPOST ' + HOST + '/gpu/launch/<id>/stop' })),
       ].filter(Boolean));
+      if (ui.focus) {   // "Limit this key": straight to the model and GPU fields of that key's form
+        ui.focus = null; const z = box.querySelector('.k-zones');
+        if (z) { if (z.scrollIntoView) z.scrollIntoView({ block: 'center', behavior: 'smooth' }); const f = z.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
+      }
     }
     async function load() {
       try { data = await post('list', {}); draw(); }
