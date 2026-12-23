@@ -125,12 +125,16 @@
   }
 
   // ------------------------------------------------------------------ views
+  // Fresh eyes #17: coming to sign in (Log in or Switch account on the launcher, next=machines, or just signed out) shows sign-in words, not
+  // the access list's sign-up ones. The same buttons make an account for someone new.
+  const signingIn = () => { const q = new URLSearchParams(location.search); return q.get('next') === 'machines' || q.get('switch') === '1' || !!S.note; };
   function viewOut() {
     $app.textContent = '';
+    const back = signingIn(), sw = new URLSearchParams(location.search).get('switch') === '1';
     $app.append(el('section', { class: 'a-hero' },
-      el('p', { class: 'a-k', text: 'access list' }),
-      el('h1', { class: 'a-big', text: 'Get a workspace.' }),
-      el('p', { class: 'a-lede', text: 'Sign in and say what you are building. You get free workspace time every day, plus usage credits to start.' }),
+      el('p', { class: 'a-k', text: back ? 'sign in' : 'access list' }),
+      el('h1', { class: 'a-big', text: back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Get a workspace.' }),
+      el('p', { class: 'a-lede', text: back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.') : 'Sign in and say what you are building. You get free workspace time every day, plus usage credits to start.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -576,7 +580,7 @@
     qs.delete('signout'); qs.delete('signed_out'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
     (async () => {
       if (S.me) { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } }
-      forget(); S.note = 'You are signed out. Sign in with any account.'; render();
+      forget(); S.note = qs.get('switch') === '1' ? 'You are signed out of both. Now sign in with the other one.' : 'You are signed out. Sign in with any account.'; render();
     })();
   } else if (hp.get('g')) render(); else load();
 })();
