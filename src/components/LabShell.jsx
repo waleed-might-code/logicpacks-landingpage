@@ -60,15 +60,17 @@ export function Cmd({ text, prompt = '$' }) {
   );
 }
 
-const NAV = [
-  ['/packs', 'Packs'],
-  ['/learn', 'Learn'],
-  ['/install', 'Install'],
-  ['/protocol', 'Protocol'],
-  ['/docs', 'Docs'],
-];
-const NAV_WIDE = new Set(['/learn', '/install', '/protocol']);   // phones keep Packs, Docs and Start
+// One header for every logicpacks.io page (fresh eyes #22): the same items as the home page, /grants and /access, then Sign in
+// and Start free. Packs, Learn, Install and Protocol stay in the footer.
 const START_URL = 'https://machines.techrealm.online/';
+export const SITE_NAV = [
+  [START_URL, 'Workspaces'],
+  ['/pricing', 'Pricing'],
+  ['/docs', 'Docs'],
+  ['/grants/', 'Grants'],
+];
+const NAV = SITE_NAV;
+const NAV_WIDE = new Set([START_URL, '/docs', '/grants/']);   // phones keep Pricing, Sign in and Start free
 
 // The landing's mark (landing/index.html #mark): a ring of the fullerene, atoms and bonds.
 export function Mark() {
@@ -161,11 +163,12 @@ export default function LabShell({ children, bare = false }) {
           {/* A plain link: "/" is the static landing, not a page of this app (a router Link would show the old home). */}
           <a href="/" aria-label="LogicPacks home" className="lp-brand mr-auto"><Mark /><span>logicpacks</span></a>
           {NAV.map(([to, label]) => (
-            <Link key={to} to={to} aria-label={label} className={`lp-bar__l whitespace-nowrap ${NAV_WIDE.has(to) ? 'hidden md:inline' : ''}`}>
-              {label}
-            </Link>
+            /^https:|^\/grants\//.test(to)   // other sites and the static pages: plain links, not router links
+              ? <a key={to} href={to} className={`lp-bar__l whitespace-nowrap ${NAV_WIDE.has(to) ? 'hidden md:inline' : ''}`}>{label}</a>
+              : <Link key={to} to={to} className={`lp-bar__l whitespace-nowrap ${NAV_WIDE.has(to) ? 'hidden md:inline' : ''}`}>{label}</Link>
           ))}
-          <a href={START_URL} className="lp-bar__go" aria-label="Start: log in or use as guest"><Mark /><span>Start</span></a>
+          <a href="/access/" className="lp-bar__l whitespace-nowrap">Sign in</a>
+          <a href={START_URL} className="lp-bar__go"><Mark /><span>Start free</span></a>
         </nav>
       </header>
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>
@@ -174,8 +177,10 @@ export default function LabShell({ children, bare = false }) {
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-[12px] text-faint sm:px-8">
           <p><span style={serif} className="mr-3 block text-[15px] italic text-muted sm:inline">{BUNDLE_LINE}</span>© LogicPacks · TechRealm · {COMPANY.name}, {COMPANY.city}</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
+            <Link to="/packs" className="hover:text-ink">Packs</Link>
             <Link to="/learn" className="hover:text-ink">Learn</Link>
             <Link to="/install" className="hover:text-ink">Install</Link>
+            <Link to="/protocol" className="hover:text-ink">Protocol</Link>
             <Link to="/build" className="hover:text-ink">Build</Link>
             <Link to="/grants" className="hover:text-ink">Grants</Link>
             <Link to="/about" className="hover:text-ink">About</Link>

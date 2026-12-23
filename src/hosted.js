@@ -55,10 +55,10 @@ export const ZERO_NEXT = 'What to do next: wait for your free time or next month
 export const GIVES = [
   ['Coding tokens', '450,000', 'For OpenCode, your managed key and your apps.', 'Once per account.'],
   ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 36.', 'Up to 500 a day. We set the amount for each request.'],
-  ['GPU credits', '60 by default', `About 1 hour 15 minutes on an RTX 4090, or 7 hours on an RTX 3060 (prices on ${CHECKED}).`, 'One GPU at a time, up to 2 hours a run.'],
+  ['GPU credits', '60 by default', 'About an hour on a fast GPU. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run.'],
   ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after your free daily time.', 'No daily limit. We set the amount for each request.'],
 ];
-export const GIVES_NOTE = 'With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. AI and GPUs also have a daily limit shared by everyone. If it is reached, they open again at 00:00 UTC and you keep your credits.';
+export const GIVES_NOTE = 'With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.';
 export const NEED = [
   'A LogicPacks account with a verified email. Sign in with Google or an email code.',
   'A sentence about what you will use it for.',
@@ -68,7 +68,7 @@ export const NEED = [
 export const NO_COST = [
   ['No card', 'We never ask for a payment method for a grant.'],
   ['No bill', 'No invoice, no auto-recharge and no paid fallback. When credits run out, the work stops.'],
-  ['No GPU cloud account', 'Grant GPUs run on our account with the provider. You bring only an SSH key.'],
+  ['No GPU cloud account', 'Grant GPUs run on our account. You bring only an SSH key.'],
   ['Nothing to publish', 'We do not ask for branding, a post or a case study.'],
 ];
 // Only in grants.md: what AI agents ask us before they apply for someone.
