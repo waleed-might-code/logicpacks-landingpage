@@ -215,6 +215,7 @@
     if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
     const wl = pl.waitlist;
     return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free' }),
+      pd && pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
       el('p', { text: 'Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
       el('p', { text: (pl.text || 'The Free plan is invite-only. Have an invite code? Enter it here. Or request a grant.') }),
       el('p', { class: 'a-k', text: 'Free plan: ' + full + '.' }),
@@ -248,17 +249,18 @@
   }
   function paidCard(pd, grant) {
     const it = pd.items || {}, end = longDay(pd.period_end);
-    const status = pd.state === 'canceling' ? 'Ends on ' + end + '. It will not renew.' : pd.state === 'past_due' ? 'The renewal payment did not go through. Your plan runs until ' + end + '; the card is tried again.' : 'Renews on ' + end + ' for ' + money((pd.price || {}).total) + '.';
-    const ch = async (e, action) => { e.target.disabled = true; try { const r = await payCall({ action }); S.prof.paid = r; S.msg = action === 'cancel' ? 'Done: your $1 plan ends on ' + end + '.' : 'Done: your $1 plan renews again.'; render(); } catch (x) { S.msg = x.message; render(); } };
+    const status = pd.state === 'past_due' && pd.cancel_at_period_end ? 'The renewal payment did not go through, and you cancelled. Your plan ends on ' + end + '.' : pd.state === 'canceling' ? 'Ends on ' + end + '. It will not renew.' : pd.state === 'past_due' ? 'The renewal payment did not go through. Your plan runs until ' + end + '; the card is tried again. If your card changed or ran out, check it with your bank or write to support; nothing is lost until ' + end + '.' : 'Renews on ' + end + ' for ' + money((pd.price || {}).total) + '.';
+    const ch = async (e, action) => { e.target.disabled = true; try { const r = await payCall({ action }); S.prof.paid = r; S.msg = action === 'cancel' ? 'Done: your $1 plan ends on ' + end + '.' : r.state === 'past_due' ? 'Done: your plan will renew once the card payment goes through.' : 'Done: your $1 plan renews again.'; render(); } catch (x) { S.msg = x.message; render(); } };
     const rec = (pd.receipts || []).map((r) => el('li', {}, el('span', { text: longDay(r.ts) }), el('span', { text: money(r.total) + (r.refunded ? ' · refunded' : '') }),
       el('button', { class: 'quiet', type: 'button', text: 'Receipt', onclick: async (e) => { e.target.disabled = true; try { const x = await payCall({ action: 'receipt', id: r.id }); window.open(x.url, '_blank', 'noopener'); } catch (y) { S.msg = y.message; render(); } e.target.disabled = false; } })));
     return el('div', { class: 'acard paid' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: '$1 plan' }),
       el('p', {}, el('span', { class: 'tag ' + (pd.state === 'active' ? 'ok' : 'wait'), text: status })),
+      pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
       el('p', { text: 'Every month: ' + payItems(it) + '.' }),
       pd.market && pd.market.left ? el('p', { class: 'a-k', text: 'AI left this month: ' + pd.market.left }) : null,
       rec.length ? el('div', {}, el('p', { class: 'a-k', text: 'Receipts' }), el('ul', { class: 'receipts' }, rec)) : null,
       el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' },
-        pd.state === 'canceling' ? el('button', { class: 'btn', type: 'button', text: 'Keep my plan', onclick: (e) => ch(e, 'resume') })
+        pd.cancel_at_period_end ? el('button', { class: 'btn', type: 'button', text: 'Keep my plan', onclick: (e) => ch(e, 'resume') })
           : el('button', { class: 'btn', type: 'button', text: 'Cancel plan', onclick: (e) => { if (confirm('Cancel your $1 plan? It stays on until ' + end + ', then it ends.')) ch(e, 'cancel'); } }),
         grant));
   }
@@ -529,7 +531,7 @@
     if (S.paidBack && S.prof && S.prof.paid) {   // back from the card page: the webhook may take a few seconds
       if (['active', 'canceling'].includes(S.prof.paid.state)) { S.paidBack = 0; S.msg = 'Payment received. Your $1 plan is on.'; }
       else if (S.paidBack++ < 10) { S.msg = 'Thanks. We are confirming your payment…'; setTimeout(load, 3000); }
-      else { S.paidBack = 0; S.msg = 'We have not seen your payment yet. If you paid, it shows here within a few minutes. A receipt was also emailed to you.'; }
+      else { S.paidBack = 0; S.msg = 'We have not seen a payment yet. If you paid, it shows here within a few minutes and the card page emails you a receipt. If you did not finish paying, nothing was charged.'; }
     }
     if (S.prof && S.prof.plan && S.prof.plan.toast) { S.msg = 'You\'re in: Free plan unlocked.'; planCall({ action: 'seen' }).catch(() => {}); }
     if (S.prof && S.prof.onboarded && savedCode() && !S.codeTried) {   // a code from a link (?code= or #code=), used once signed in
