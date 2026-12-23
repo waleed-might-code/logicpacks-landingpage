@@ -16,7 +16,7 @@ for (const width of [375, 1440]) {
     await page.goto('/', {waitUntil: 'domcontentloaded'});
     const buttons = page.locator('[data-join]');
     await expect(page.getByText('Start now', {exact: true})).toHaveCount(0);
-    await expect(buttons).toHaveText(['Join the waitlist','Join the waitlist']);
+    await expect(buttons).toHaveText(['Workspaces','Join the waitlist','Join the waitlist']);
     const dialog = page.getByRole('dialog');
     const email = page.getByLabel('Email address');
     const submit = dialog.getByRole('button', {name:'Join the waitlist'});
@@ -25,6 +25,10 @@ for (const width of [375, 1440]) {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(buttons.first()).toBeFocused();
+    await buttons.nth(1).click();
+    await expect(email).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(buttons.nth(1)).toBeFocused();
     await buttons.last().click();
     await email.fill('broken');
     await submit.click();
