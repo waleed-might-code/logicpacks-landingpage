@@ -21,7 +21,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 async function page(keys) {
   new Function(src)();                              // sets window.LPKeys
-  const sent = [], box = document.createElement('div');
+  const sent = [], box = document.createElement('div'); document.body.append(box);
   const call = async (path, body) => {
     sent.push([path, body]);
     if (path.endsWith('/list')) return { keys, services: ['models', 'creative', 'gpu', 'compute'].map((id) => ({ id, ready: true })) };
@@ -56,5 +56,17 @@ describe('API keys: zones inside an area', () => {
     const { box } = await page([key()]);
     expect(box.textContent).not.toContain('Only models');
     expect(box.textContent).not.toContain('blocked');
+  });
+  it('every key has a clear Limit this key button that opens the model and GPU fields', async () => {
+    const { box } = await page([key(), key({ id: 'k2', name: 'Other', limits: { gpus: ['RTX 4090'] } })]);
+    const btns = [...box.querySelectorAll('button')].filter((b) => /^(Limit this key|Change limits)$/.test(b.textContent));
+    expect(btns.map((b) => b.textContent)).toEqual(['Limit this key', 'Change limits']);
+    btns[0].click(); await tick();
+    const z = box.querySelector('form .k-zones');
+    expect(z).toBeTruthy();
+    expect(z.textContent).toContain('Only these AI models');
+    expect(z.textContent).toContain('Only these GPU types');
+    expect(document.activeElement).toBe(z.querySelector('input'));
+    expect(box.querySelector('form input').value).toBe('Bot');           // the form of that key, not a new one
   });
 });
