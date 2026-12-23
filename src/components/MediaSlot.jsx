@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // A media frame that is ready for a video before the video exists. The image
 // (or, without one, a plain placeholder) always renders; if `video` loads, it
@@ -21,9 +21,22 @@ export default function MediaSlot({
 }) {
   const [videoReady, setVideoReady] = useState(false);
   const [withSound, setWithSound] = useState(false);
+  const [paused, setPaused] = useState(false);
   const videoRef = useRef(null);
 
-  // The film autoplays muted; one click restarts it with its voiceover.
+  // Moving pictures that start by themselves can be stopped (WCAG 2.2.2): a looping clip has no controls of its own.
+  const togglePause = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {});
+    else el.pause();
+  };
+  // With the OS asking for less motion, the film waits on its first frame until Play is pressed.
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) videoRef.current?.pause();
+  }, []);
+
+  // The film autoplays muted; one click restarts it with its sound.
   const playWithSound = () => {
     const el = videoRef.current;
     if (!el) return;
@@ -75,11 +88,24 @@ export default function MediaSlot({
           aria-label={label}
           aria-hidden={videoReady ? undefined : 'true'}
           onCanPlay={() => setVideoReady(true)}
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
           onError={() => setVideoReady(false)}
         >
           {webm && <source src={webm} type="video/webm" />}
           <source src={video} type="video/mp4" onError={() => setVideoReady(false)} />
         </video>
+      )}
+      {video && videoReady && (
+        <button
+          type="button"
+          data-testid="media-pause"
+          onClick={togglePause}
+          aria-label={paused ? 'Play the video' : 'Pause the video'}
+          className="absolute bottom-3 left-3 min-h-[32px] rounded-full border border-[#3a3a3a] bg-page/85 px-3 py-1.5 text-[12px] text-ink backdrop-blur hover:bg-raised"
+        >
+          {paused ? 'Play' : 'Pause'}
+        </button>
       )}
       {video && soundToggle && videoReady && (
         <button
@@ -87,7 +113,7 @@ export default function MediaSlot({
           data-testid="media-sound"
           onClick={playWithSound}
           aria-pressed={withSound}
-          className="absolute bottom-3 right-3 rounded-full border border-[#3a3a3a] bg-page/85 px-3 py-1.5 text-[12px] text-ink backdrop-blur hover:bg-raised"
+          className="absolute bottom-3 right-3 min-h-[32px] rounded-full border border-[#3a3a3a] bg-page/85 px-3 py-1.5 text-[12px] text-ink backdrop-blur hover:bg-raised"
         >
           {withSound ? 'Mute' : 'Play with sound'}
         </button>

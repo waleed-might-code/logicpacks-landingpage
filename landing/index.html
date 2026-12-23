@@ -56,7 +56,8 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .band{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:4px}
 .marq{width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .track{display:flex;gap:10px;width:max-content;animation:mq 70s linear infinite}
-.marq:hover .track{animation-play-state:paused}
+.marq:hover .track,.still .track{animation-play-state:paused}
+.still-b{background:none;border:0;color:inherit;opacity:.62;font:500 12px/1 Geist,Arial,sans-serif;padding:8px 12px;min-height:32px;cursor:pointer}.still-b:hover,.still-b:focus-visible{opacity:1}
 @keyframes mq{to{transform:translateX(-50%)}}
 .chip{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px;padding:10px 16px;background:rgba(242,244,239,.07);border:1px solid rgba(242,244,239,.12);color:rgba(242,244,239,.88)}
 .chip svg{width:22px;height:22px;flex:none}.mono{width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:800;border-radius:5px}
@@ -122,7 +123,7 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
 .ct h2{font-size:clamp(40px,6vw,96px)}
 .cred{display:block;margin-top:10px;font-size:11px;opacity:.45}
 @media (max-width:640px){.shade{background:radial-gradient(ellipse 100% 36% at 50% 48%,rgba(5,7,10,.5) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 34%)!important}.bg{filter:none}.ishade{background:radial-gradient(ellipse 100% 40% at 50% 48%,rgba(5,7,10,.6) 25%,rgba(5,7,10,0) 100%),linear-gradient(0deg,rgba(5,7,10,.92) 0,rgba(5,7,10,0) 30%)}}
-@media (prefers-reduced-motion:reduce){.bg{display:block}.wrap{background:none}}
+@media (prefers-reduced-motion:reduce){.bg{display:block}.wrap{background:none}.track{animation:none}.still-b{display:none}}
 
 /* Both calls to action open the same email form. */
 .btn:focus-visible{box-shadow:inset 0 0 0 4px #fff}
@@ -168,7 +169,8 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
       <button type="button" class="lbl" id="ownBtn" aria-expanded="false" aria-controls="ownCp"><span class="lbl-d">Already have a coding agent? </span><span class="lbl-m0">Using a coding agent?</span> <span class="lbl-d">Paste this into it:</span><span class="lbl-m">Get the prompt</span></button>
       <div class="cp" id="ownCp"><code id="agentPrompt">Read https://logicpacks.io/setup.md and set me up on LogicPacks: sign in with lp login, then open a workspace for this project.</code><button id="cpBtn" type="button">Copy</button></div>
     </div>
-  </section>
+  <button type="button" class="still-b" id="stillB" aria-pressed="false">Pause motion</button>
+</section>
 </div>
 </div>
 <section class="inside" id="inside" aria-label="What's inside a workspace" style="--n:5">
@@ -183,7 +185,12 @@ h1 em,h1 em .ch,.slot.hot .lay:not(.out),.slot.hot .lay:not(.out) .ch{background
 </section>
 <script>
 (function(){var v=document.getElementById('bg');var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))){v.removeAttribute('autoplay');v.preload='none';return}
-document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else v.play().catch(function(){})});})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.removeAttribute('loop');v.pause();v.preload='metadata';return}
+document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(!document.documentElement.classList.contains('still'))v.play().catch(function(){})});})();
+/* Pause motion: the film, the logo band and the changing headline stop (WCAG 2.2.2); kept for the next visit */
+(function(){var b=document.getElementById('stillB'),v=document.getElementById('bg'),h=document.documentElement,auto=v.hasAttribute('autoplay');if(!b)return;
+function set(on){h.classList.toggle('still',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Play motion':'Pause motion';if(on){v.removeAttribute('autoplay');v.pause()}else if(auto){v.setAttribute('autoplay','');if(!document.hidden)v.play().catch(function(){})}try{localStorage.setItem('lp.still',on?'1':'')}catch(e){}}
+b.addEventListener('click',function(){set(!h.classList.contains('still'))});try{if(localStorage.getItem('lp.still'))set(true)}catch(e){}})();
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var A=document.getElementById('w1'),B=document.getElementById('w2');if(!A||!A.animate)return;
 var seq=[['Ready-to-use','workspaces'],['Collaborative','workspaces'],['Instant','workspaces'],['Instant','projects'],['Shareable','apps'],['Ready-to-use','packs']];
@@ -200,7 +207,7 @@ for(var j=0;j<n.length;j++)n[j].animate([{transform:'translateY(105%)',opacity:0
 requestAnimationFrame(function(){slot.style.width=w1+'px'});
 slot.classList.remove('hot');void slot.offsetWidth;slot.classList.add('hot');
 setTimeout(function(){oldL.remove();nl.classList.remove('in');slot.style.width='';setTimeout(function(){slot.classList.remove('hot')},50)},140+n.length*26+560)}
-var k=0;function step(){if(document.hidden)return;k=(k+1)%seq.length;roll(A,seq[k][0]);setTimeout(function(){roll(B,seq[k][1])},A.textContent===seq[k][0]?0:160)}
+var k=0;function step(){if(document.hidden||document.documentElement.classList.contains('still'))return;k=(k+1)%seq.length;roll(A,seq[k][0]);setTimeout(function(){roll(B,seq[k][1])},A.textContent===seq[k][0]?0:160)}
 setTimeout(function(){step();setInterval(step,2800)},3200);})();
 (function(){var c=document.getElementById('cpBtn');if(!c)return;c.addEventListener('click',function(){var t=document.getElementById('agentPrompt').textContent;var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)};
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)});})();
@@ -220,7 +227,7 @@ if(!d||!d.models)return;var g=d.models.filter(function(m){return m.gpu&&m.availa
 if(g.length){seen={};build(g)}}).catch(function(){});})();
 (function(){var sec=document.getElementById('inside');if(!sec)return;
 var L=[].slice.call(sec.querySelectorAll('.il')),T=[].slice.call(sec.querySelectorAll('.ct')),C=[].slice.call(sec.querySelectorAll('.chap li')),bar=sec.querySelector('.ibar i'),n=T.length,cur=-1,near=false,save=navigator.connection&&navigator.connection.saveData,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function vid(k,play){var v=L[k];if(!v||v.tagName!=='VIDEO')return;if(play){if(save||rm)return;if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()}
+function vid(k,play){var v=L[k];if(!v||v.tagName!=='VIDEO')return;if(play){if(save||rm)return;if(!v.src)v.src=v.dataset.src;if(document.documentElement.classList.contains('still'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()}
 function warm(k){var v=L[k];if(v&&v.tagName==='VIDEO'&&!v.src&&!save){v.preload='auto';v.src=v.dataset.src}}
 var chap=sec.querySelector('.chap'),rail=sec.querySelector('.rail');function slide(){var li=C[cur];if(!li||!rail)return;chap.style.transform='translateX('+(rail.clientWidth/2-(li.offsetLeft+li.offsetWidth/2))+'px)'}addEventListener('resize',slide);
 function set(k){if(k===cur)return;var prev=cur;cur=k;setTimeout(slide,0);L.forEach(function(x,i){x.classList.toggle('on',i===k)});T.forEach(function(x,i){x.classList.toggle('on',i===k)});C.forEach(function(x,i){x.classList.toggle('on',i===k)});if(prev>=0)vid(prev,false);if(near){vid(k,true);warm(k+1)}}
@@ -230,7 +237,7 @@ new IntersectionObserver(function(e){near=e[0].isIntersecting;if(near){on();vid(
 C.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){var top=sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+(i+0.5)/n*(sec.offsetHeight-innerHeight),behavior:rm?'auto':'smooth'})})});
 document.addEventListener('visibilitychange',function(){if(document.hidden)vid(cur,false);else if(near)vid(cur,true)});
 set(0);
-var hb=document.getElementById('bg'),hero=document.querySelector('.hero');if(hb&&hero)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!rm&&!save){var p=hb.play();if(p&&p.catch)p.catch(function(){})}}else hb.pause()}).observe(hero);
+var hb=document.getElementById('bg'),hero=document.querySelector('.hero');if(hb&&hero)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!rm&&!save&&!document.documentElement.classList.contains('still')){var p=hb.play();if(p&&p.catch)p.catch(function(){})}}else hb.pause()}).observe(hero);
 })();
 (function(){var b=document.getElementById('ownBtn');if(!b)return;b.addEventListener('click',function(){if(innerWidth>640)return;var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();
 </script>
