@@ -39,18 +39,35 @@ describe('API keys: zones inside an area', () => {
     expect(box.textContent).toContain('Only GPUs: RTX 4090');
     expect(box.textContent).toContain('3 blocked tries this week');
   });
-  it('sends the lists from the form, empty for all', async () => {
-    const { box, sent } = await page([key({ limits: { models: ['deepseek-flash'] } })]);
+  it('sends the ticked models and the other ids, none for all', async () => {
+    const { box, sent } = await page([key({ limits: { models: ['deepseek-flash', 'my-own-model'] } })]);
     [...box.querySelectorAll('button')].find((b) => b.textContent === 'Change').click();
     await tick();
-    const inputs = [...box.querySelectorAll('form input')];
-    const models = inputs.find((i) => i.value === 'deepseek-flash'), gpus = inputs.find((i) => (i.placeholder || '').startsWith('All GPUs'));
-    models.value = 'deepseek-flash, deepseek-pro ,'; gpus.value = '';
+    const tickOf = (v) => [...box.querySelectorAll('.k-tick input')].find((i) => i.value === v);
+    expect(tickOf('deepseek-flash').checked).toBe(true);
+    expect(tickOf('deepseek-v4-pro').checked).toBe(false);
+    const other = box.querySelector('input[aria-label="Only these AI models: others"]');
+    expect(other.value).toBe('my-own-model');                          // an id the list doesn't have stays, in the box
+    tickOf('deepseek-v4-pro').checked = true; other.value = '';
     box.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
     await tick();
     const up = sent.find(([p]) => p.endsWith('/update'))[1];
-    expect(up.limits.models).toEqual(['deepseek-flash', 'deepseek-pro']);
+    expect(up.limits.models).toEqual(['deepseek-flash', 'deepseek-v4-pro']);
     expect(up.limits.gpus).toEqual([]);
+  });
+  it('GPU types are ticks from the GPU price list', async () => {
+    const was = globalThis.fetch;
+    globalThis.fetch = async () => ({ json: async () => ({ models: [{ gpu: 'RTX 3060' }, { gpu: 'RTX 4090' }] }) });
+    try {
+      const { box, sent } = await page([key({ limits: { gpus: ['RTX 4090'] } })]);
+      [...box.querySelectorAll('button')].find((b) => b.textContent === 'Change').click();
+      await tick(); await tick();
+      const g = [...box.querySelectorAll('.k-tick input')].filter((i) => /^RTX/.test(i.value));
+      expect(g.map((i) => i.value + ':' + i.checked)).toEqual(['RTX 3060:false', 'RTX 4090:true']);
+      box.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
+      await tick();
+      expect(sent.find(([p]) => p.endsWith('/update'))[1].limits.gpus).toEqual(['RTX 4090']);
+    } finally { globalThis.fetch = was; }
   });
   it('a key without lists or tries shows neither', async () => {
     const { box } = await page([key()]);
@@ -66,6 +83,7 @@ describe('API keys: zones inside an area', () => {
     expect(z).toBeTruthy();
     expect(z.textContent).toContain('Only these AI models');
     expect(z.textContent).toContain('Only these GPU types');
+    expect(z.querySelectorAll('.k-tick input').length).toBeGreaterThan(3);
     expect(document.activeElement).toBe(z.querySelector('input'));
     expect(box.querySelector('form input').value).toBe('Bot');           // the form of that key, not a new one
   });
