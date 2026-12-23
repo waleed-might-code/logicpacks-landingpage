@@ -14,9 +14,9 @@ test.describe('LogicPacks landing: smoke', () => {
   test('/overview (workspace app) is the hero, the launch film, every-app, three rows and a closing line', async ({ page }) => {
     await page.goto('/overview');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Agents and people, one workspace.');
-    // The launch film loads over its poster and offers its voiceover.
+    // The launch film loads over its poster. It has no sound for now (its old audio carried a stray voice), so no sound button.
     await expect(page.getByTestId('media-video').first()).toHaveCSS('opacity', '1', { timeout: 15_000 });
-    await expect(page.getByRole('button', { name: 'Play with sound' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Play with sound' })).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'Work together.',
       'How it compares. Built only for people and agents working together.',

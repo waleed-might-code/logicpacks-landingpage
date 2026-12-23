@@ -101,7 +101,7 @@ export const AGENT_PROMPT = `Install LogicPacks on this computer and set this pr
 export const LAUNCH_MEDIA = {
   image: '/launch.jpg',
   imageWebp: '/launch.webp',
-  video: '/launch.mp4',
+  video: '/launch.mp4?v=nosound1',
   alt: 'The LogicPacks launch film: two people and their agents working side by side in one synced project.',
 };
 

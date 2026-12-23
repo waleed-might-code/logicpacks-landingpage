@@ -21,7 +21,6 @@ function AppShot() {
       label="LogicPacks launch video"
       width={1920}
       height={1080}
-      soundToggle
       priority
     />
   );
