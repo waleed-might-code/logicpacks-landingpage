@@ -20,20 +20,21 @@ export const TIME = MONTHLY_LIVE
   ? { guest: hours('guest'), free: hours('free') + '. Plus 30 workspace credits, once.', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
   : { guest: '15 minutes in 24 hours', free: '1.5 to 6 hours in 24 hours, depending on how busy we are. Plus 30 workspace credits, once.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
 // Free = compute only, the $1 plan = everything (Waleed 2026-12-23): no AI tokens or credits on Free or for guests.
-export const PLANS = ['Guest', 'Free', PAID.name, 'Grant'];
+export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder code)', 'Grant'];   // invite-only during launch (Waleed 2026-12-24)
 // The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
 // the defaults (Default model, Creative Studio's preselected image and video, an RTX 4090, a small workspace). No money, no suppliers.
 export const POOL_EQ = { tokens: '880 million', images: 67, video_seconds: 55, gpu_minutes: 82, compute_hours: 150 };
 export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Mix them any way with Rebalance.`;
 export const PLAN_ROWS = [
-  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', PAID.how, 'Apply on your access page. A person decides.'],
+  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', 'With a founder invite code, during launch. ' + PAID.how, 'Apply on your access page. A person decides.'],
   ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or months of the paid plan'],
   ['Workspace time', TIME.guest, TIME.free, TIME.paid, TIME.grant],
   ['Workspaces', '1', '1', '1', '1'],
   ['Sizes', 'Small', 'Small or medium', 'Small or medium', 'Small or medium'],
-  ['AI, images and video', 'None', 'Your own key', POOL_LINE, 'What the grant gives'],
-  ['GPU credits', 'None', 'With a grant', 'With a grant', '60 by default'],
-  ['Deployed apps', 'None', '3', '3', '3'],
+  ['AI, images and video', 'None', 'Your own key, or pay as you go', POOL_LINE, 'What the grant gives'],
+  ['GPU credits', 'None', 'With a grant, or pay as you go', 'From the month\'s balance, a grant, or pay as you go', '60 by default'],
+  // deploy rule (a0604, 6bd2e7a): apps sleep when idle and wake on visit; the paid plan has one always-on app included
+  ['Deployed apps', 'None', '3, wake on visit (always-on by spending hours)', '3 apps, 1 always-on (included)', '3'],
 ];
 // deployd/machines.py SIZES: medium has the same CPU and memory as small and more disk, and uses 2 workspace credits an hour.
 export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, Free or grants.';

@@ -91,8 +91,9 @@ export default function PricingLab() {
         </div>
         {PAYG.live ? <p data-testid="payg" className="mt-4 max-w-[44rem] text-[15px] leading-relaxed text-muted">{PAYG.line} {PAYG.free}</p> : null}
         <p className="mt-6 flex flex-wrap gap-3">
-          <a href="/access/?plan=1" data-testid="get-plan" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Get the {PAID.name}</a>{' '}
-          {PAYG.live ? <><a href={PAYG.href} data-testid="add-credits" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">Add credits</a>{' '}</> : null}
+          {/* invite-only launch (Waleed 2026-12-24): pay as you go is the main way up; the $1 plan takes a founder code */}
+          {PAYG.live ? <><a href={PAYG.href} data-testid="add-credits" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Add credits (pay as you go)</a>{' '}</> : null}
+          <a href="/access/?plan=1" data-testid="get-plan" className={`inline-flex h-10 items-center rounded-full px-5 text-[14px] ${PAYG.live ? 'border border-line text-ink hover:border-muted' : 'bg-ink font-medium text-page hover:bg-white'}`}>Have an invite code?</a>{' '}
           <a href="/grants/#grants" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">How grants work</a>
         </p>
       </section>

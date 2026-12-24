@@ -74,11 +74,13 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
   last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
   Guests get no key.
 - Free (Google or an email code on https://logicpacks.io/access): compute only. More time each day, workspaces, the
-  terminal, the editor and your own apps. No AI tokens or credits.
+  terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
 - $1 plan (launch price): \$1 a month plus a \$0.38 card fee (\$1.38 a month), paid by card on https://logicpacks.io/access.
   Everything in Free, plus the coding AI in Multiplayer Coding (Default and Smarter) and Creative Studio, from one balance each
   month: up to 880 million AI tokens on Default, or up to 67 images, or up to 55 seconds of video, or up to 82 GPU minutes, or
-  up to 150 extra workspace hours. Mix them any way with Rebalance. Cancel any time.
+  up to 150 extra workspace hours. Mix them any way with Rebalance. 3 apps, 1 always-on included. Cancel any time.
+  Invite only during launch: you need a founder invite code.
+- Pay as you go (Free too): add credits on https://logicpacks.io/access for AI, images, video, GPUs and extra workspace hours.
 - Grants for more: Grants on https://logicpacks.io/access.
 
 ## On your own computer

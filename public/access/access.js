@@ -148,7 +148,7 @@
       el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
         : add ? 'Then add $5, $25 or any amount on a secure card page. Credits never expire.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
-        : 'New here? Signing in makes your account. Free: workspaces, terminal, editor and deploys, every day. AI comes with the $1 plan.' }),
+        : 'New here? Signing in makes your account. Free: workspaces, terminal, editor and deploys, every day, and AI with your own key or pay as you go.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -229,7 +229,13 @@
     const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
     const pd = p.paid;
     if (pd && ['active', 'canceling', 'past_due'].includes(pd.state)) return paidCard(pd, grant);
-    const pro = pd && pd.on ? el('button', { class: 'btn' + (pl.state === 'active' || pl.pool ? '' : ' solid'), type: 'button', text: 'Upgrade for $1', onclick: () => payDlg(pd) })
+    // invite-only launch (Waleed 2026-12-24): without a founder code, "Have an invite code?" and pay as you go is the way up
+    const gated = !!(pd && pd.invite_only && !pd.invited), pg = (p.payg || {}).on;
+    const toCredits = () => { const c = document.getElementById('credits'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); const i = c.querySelector('input, button'); if (i) i.focus(); } };
+    const pro = pd && pd.on ? (gated
+      ? el('span', { style: 'display:contents' }, pg ? el('button', { class: 'btn solid', type: 'button', text: 'Add credits (pay as you go)', onclick: toCredits }) : null,
+        el('button', { class: 'btn', type: 'button', text: 'Have an invite code?', onclick: () => payDlg(pd) }))
+      : el('button', { class: 'btn' + (pl.state === 'active' || pl.pool ? '' : ' solid'), type: 'button', text: 'Upgrade for $1', onclick: () => payDlg(pd) }))
       : el('button', { class: 'btn', type: 'button', disabled: true, text: 'Pro: coming soon' });
     if (pl.state === 'active' || pl.pool) return poolCard(pl, grant, pro);
     if (pl.state === 'pending') return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free plan' }), el('p', { text: pl.text || '' }));
@@ -237,7 +243,8 @@
     return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free · compute only' }),
       pd && pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
       el('p', { text: 'Workspaces, terminal, editor and deploys. Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
-      el('p', { text: 'AI is on the $1 plan: coding AI, creative credits for images & video, and more.' }),
+      el('p', { text: gated ? 'AI: use your own key' + (pg ? ', or add credits (pay as you go)' : '') + '. The $1 plan is invite only (founder code) during launch.'
+        : 'AI is on the $1 plan: coding AI, images & video in Creative Studio, and more.' }),
       codeField({ light: true }),
       el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, pro, grant));
   }
@@ -245,8 +252,9 @@
   const payCall = (b) => call('/v1/web/access/pay', Object.assign({ token: S.me.token }, b));
   const money = (v) => '$' + String(v).replace(/\.00$/, '');
   const longDay = (t) => t ? new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  const payItems = (it) => num(it.ai_tokens) + ' coding tokens (up to ' + num(it.ai_day_tokens) + ' a day) · ' + num(it.creative_credits) + ' creative credits (up to ' + num(it.creative_day_credits) + ' a day) · free daily compute';
+  const payItems = (it) => it.pool && it.pool.text ? it.pool.text.replace(/^Your \$1 month: /, '').replace(/\.$/, '') : num(it.ai_tokens) + ' coding tokens (up to ' + num(it.ai_day_tokens) + ' a day) · ' + num(it.creative_credits) + ' creative credits (up to ' + num(it.creative_day_credits) + ' a day) · free daily compute';
   function payDlg(pd) {
+    if (pd.invite_only && !pd.invited) return inviteDlg(pd);
     const pr = pd.price || {}, it = pd.items || {};
     const d = el('dialog', { class: 'paydlg' }), err = el('p', { class: 'err' });
     const go = el('button', { class: 'btn solid', type: 'submit', text: 'Pay ' + money(pr.total) + '' });
@@ -259,9 +267,24 @@
     el('h2', { style: 'margin:0' }, pr.reference ? el('s', { class: 'k-dim', text: money(pr.reference) + ' ' }) : null, '$1 plan'),
     el('p', { text: 'Every month: ' + payItems(it) + '.' }),
     el('div', { class: 'prows' }, row('$1 plan, monthly', money(pr.price)), row('Card fee', money(pr.fee)), row('Total each month', money(pr.total), 'tot')),
-    el('p', { class: 'k-dim', text: 'Renews each month until you cancel here. Unused tokens and credits do not carry over. You pay on a secure card page next.' }), err,
+    el('p', { class: 'k-dim', text: 'Renews each month until you cancel here. What is left of the month does not carry over. You pay on a secure card page next.' }), err,
     el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, go, el('button', { class: 'btn', type: 'button', text: 'Not now', onclick: () => { d.close(); d.remove(); } }))));
     document.body.append(d); d.showModal();
+  }
+  // the $1 plan is invite-only during launch: a founder code first (registry pay {action: code}), then the usual checkout box
+  function inviteDlg(pd) {
+    const d = el('dialog', { class: 'paydlg' }), err = el('p', { class: 'err', role: 'alert' });
+    const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'Invite code', 'aria-label': 'Invite code', required: true });
+    const go = el('button', { class: 'btn solid', type: 'submit', text: 'Use code' });
+    const shut = () => { d.close(); d.remove(); };
+    d.append(el('form', { class: 'form', onsubmit: async (e) => {
+      e.preventDefault(); err.textContent = ''; go.disabled = true;
+      try { const r = await payCall({ action: 'code', code: inp.value }); S.prof.paid = r; shut(); payDlg(r); }
+      catch (x) { err.textContent = x.message; go.disabled = false; }
+    } }, el('h2', { style: 'margin:0' }, '$1 plan · invite only'),
+    el('p', { text: 'The $1 plan is invite-only during launch. Have a founder code? Enter it here.' }), inp, err,
+    el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, go, el('button', { class: 'btn', type: 'button', text: 'Not now', onclick: shut }))));
+    document.body.append(d); d.showModal(); inp.focus();
   }
   function paidCard(pd, grant) {
     const it = pd.items || {}, end = longDay(pd.period_end);
