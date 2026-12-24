@@ -27,7 +27,7 @@ export const POOL_EQ = { tokens: '880 million', images: 67, video_seconds: 55, g
 export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Mix them any way with Rebalance.`;
 export const PLAN_ROWS = [
   ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', PAID.how, 'Apply on your access page. A person decides.'],
-  ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or the $1 plan'],
+  ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or months of the paid plan'],
   ['Workspace time', TIME.guest, TIME.free, TIME.paid, TIME.grant],
   ['Workspaces', '1', '1', '1', '1'],
   ['Sizes', 'Small', 'Small or medium', 'Small or medium', 'Small or medium'],
@@ -60,7 +60,7 @@ export const GIVES = [
   ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 36.', 'Up to 500 a day. We set the amount for each request.'],
   ['GPU credits', '60 by default', 'About an hour on a fast GPU. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run.'],
   ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after your free daily time.', 'No daily limit. We set the amount for each request.'],
-  ['The $1 plan', '1 to 12 months', 'Everything in the $1 plan, its monthly balance included, without paying.', 'We set the months for each request.'],
+  ['The paid plan', '1 to 12 months', 'Everything in the paid plan, its monthly balance included, without paying.', 'We set the months for each request.'],
 ];
 export const GIVES_NOTE = 'With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.';
 export const NEED = [
