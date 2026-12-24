@@ -113,67 +113,37 @@ describe('/deploy', () => {
 });
 
 describe('/packs', () => {
-  it('lists every public pack with level, install line and "new" when there is no usage', () => {
+  // No public packs since 24 Dec 2026 (Waleed: the old packs stay archived). The list, rows and install lines come back
+  // with the first new public pack; until then /packs is one calm block.
+  it('says packs are coming back soon, with no table, tabs or install lines', () => {
+    expect(PACKS.packs).toHaveLength(0);
     renderAt('/packs');
-    const rows = screen.getAllByTestId('pack-row');
-    expect(rows).toHaveLength(PACKS.packs.length);
-    expect(rows[0]).toHaveTextContent(/logicpacks pack use [a-z0-9-]+\/[a-z0-9-]+/);
-    expect(rows[0]).toHaveTextContent(/L[12]/);
-    if (!Object.keys(PACKS.usage?.packs || {}).length) expect(rows[0]).toHaveTextContent('new');
-    for (const t of ['All time', 'Trending (24h)', 'Hot']) expect(screen.getByRole('tab', { name: new RegExp(t.replace(/[()]/g, '.')) })).toBeInTheDocument();
+    const box = screen.getByTestId('packs-empty');
+    expect(box).toHaveTextContent('Packs are coming back soon.');
+    expect(within(box).getByRole('link', { name: 'Open your workspaces' })).toHaveAttribute('href', 'https://machines.techrealm.online/');
+    expect(within(box).getByRole('link', { name: 'Read the docs' })).toHaveAttribute('href', '/docs');
+    expect(screen.queryByTestId('pack-row')).toBeNull();
+    expect(screen.queryByRole('tab', { name: /Trending/ })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/logicpacks pack use|0 public packs/);
   });
 
-  it('shows the Crazy packs first (star, saves, insight, level) and the rest behind View more', () => {
+  it('/packs?gone= names the old pack after hydration', async () => {
+    window.history.pushState({}, '', '/packs?gone=old-space%2Fold-pack');
     renderAt('/packs');
-    const featured = PACKS.packs.filter((p) => p.featured === true);
-    const section = screen.getByTestId('crazy-packs');
-    expect(within(section).getByRole('heading', { name: /Crazy packs/ })).toBeInTheDocument();
-    const cards = within(section).getAllByTestId('crazy-pack');
-    expect(cards).toHaveLength(featured.length);
-    featured.forEach((p, i) => {
-      expect(cards[i]).toHaveTextContent(p.name);
-      if (p.saves) expect(cards[i]).toHaveTextContent(p.saves);
-      if (p.insight) expect(cards[i]).toHaveTextContent(p.insight);
-      expect(cards[i]).toHaveTextContent(p.level);
-      expect(within(cards[i]).getByRole('img', { name: 'Featured' })).toBeInTheDocument();
-    });
-    // Every row is still in the HTML (agents, search); the list opens on View more.
-    const list = screen.getByTestId('packs-list');
-    expect(list).toHaveAttribute('data-open', 'false');
-    fireEvent.click(screen.getByTestId('packs-more'));
-    expect(list).toHaveAttribute('data-open', 'true');
-    fireEvent.click(screen.getByRole('tab', { name: 'Featured' }));
-    expect(screen.getAllByTestId('pack-row')).toHaveLength(featured.length);
+    expect(await screen.findByText('old-space/old-pack')).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
   });
 
-  it('search and repo filter narrow the list', () => {
-    renderAt('/packs');
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search packs' }), { target: { value: 'blender' } });
-    const n = screen.getAllByTestId('pack-row').length;
-    expect(n).toBeGreaterThan(0);
-    expect(n).toBeLessThan(PACKS.packs.length);
-    const repo = PACKS.packs[0].repoName;
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search packs' }), { target: { value: '' } });
-    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by repository' }), { target: { value: repo } });
-    expect(screen.getAllByTestId('pack-row').length).toBe(PACKS.packs.filter((p) => p.repoName === repo).length);
+  it('an old pack address says it is no longer listed', () => {
+    renderAt('/packs/3d-blender-animation-public/3d-printing');
+    expect(document.body.textContent).toContain('This pack is no longer listed. Packs are coming back soon.');
   });
 
   it('ranks by real counts and never invents a number', () => {
-    const [a, b] = PACKS.packs;
+    const a = { id: 's/a', name: 'a', space: 's', level: 'L1' }, b = { id: 's/b', name: 'b', space: 's', level: 'L1' };
     const usage = { packs: { [b.id]: { total: 5, '24h': 1, '7d': 3, prev_7d: 1, daily: [] } } };
     expect(rank([a, b], usage, { tab: 'all' })[0].id).toBe(b.id);
     expect(rank([a, b], null, { tab: 'all' }).every((p) => p.u === null)).toBe(true);
-  });
-
-  it('a pack page shows install, key names, playbooks and usage', () => {
-    const p = PACKS.packs.find((x) => x.env?.length) || PACKS.packs[0];
-    renderAt(`/packs/${p.id}`);
-    const page = screen.getByTestId('pack-page');
-    expect(page).toHaveTextContent(`logicpacks pack use ${p.id}`);
-    expect(page).toHaveTextContent(`get_pack ${p.id}`);
-    for (const e of p.env) expect(page).toHaveTextContent(e);
-    expect(page).toHaveTextContent('Playbooks included');
-    expect(page).toHaveTextContent('Usage, last 8 weeks');
   });
 });
 

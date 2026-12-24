@@ -180,6 +180,16 @@ async function route({ request, next, env }) {
     }
     const res = await next();
     if (res.status !== 404) return res;
+    // Not in this build: a pack the registry lists now gets the client-side shell; any other (the packs archived on 24 Dec)
+    // goes to /packs, which says it is no longer listed. If the registry doesn't answer, the shell as before.
+    try {
+      const r = await fetch(`https://api.logicpacks.io/v1/packs?space=${encodeURIComponent(pk[1])}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(3000) });
+      if (r.ok) {
+        const d = await r.json();
+        if (!(d.packs || []).some((x) => x.name === pk[2] && x.visibility === 'public-approved'))
+          return new Response(null, { status: 302, headers: { Location: `/packs?gone=${encodeURIComponent(`${pk[1]}/${pk[2]}`)}`, 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' } });
+      }
+    } catch { /* registry slow or down: fall through to the shell */ }
     const shell = await env.ASSETS.fetch(new URL('/packs/_pack', home));
     return new Response(shell.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' } });
   }
