@@ -305,7 +305,7 @@ test.describe('LogicPacks landing: smoke', () => {
     await ctx.close();
   });
 
-  test('/how-we-host: real data, pixel charts, photo frames, no overflow on a phone; the (i) on the home line goes there', async ({ browser }) => {
+  test('/how-we-host: host-neutral uptime page, pixel charts, no overflow on a phone; the (i) on the home line goes there', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
     const page = await ctx.newPage();
     const errors = [];
@@ -313,33 +313,19 @@ test.describe('LogicPacks landing: smoke', () => {
     await page.addInitScript(() => sessionStorage.setItem('lp-open', '1'));
     await page.goto('/');
     const info = page.getByTestId('free-tier-line').getByTestId('host-info');
-    await expect(info).toHaveAttribute('aria-label', /What\? Pakistan\? How did you do that\?/);
+    await expect(info).toHaveAttribute('aria-label', 'How we host');
     const hit = await info.boundingBox();
     expect(hit.width).toBeGreaterThanOrEqual(24);
     await info.tap();
     await expect(page).toHaveURL(/\/how-we-host$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What? Pakistan? How did you do that?');
-    await expect(page.getByTestId('host-stamp')).toContainText('Pakistan time');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hosted by LogicPacks.');
+    await expect(page.getByTestId('host-stamp')).toContainText('Uptime data:');
     await expect(page.getByTestId('uptime-days').locator('svg rect').first()).toBeAttached();
-    await expect(page.getByTestId('host-photo')).toHaveCount(2);
     // A tap on a chart shows that day's value.
-    await page.getByTestId('grid-days').locator('svg').tap({ position: { x: 300, y: 40 } });
-    await expect(page.getByTestId('grid-days')).toContainText(/without grid|no record/);
-    // Support: a dialog with the email and a prefilled mail; Escape closes it.
-    await page.getByTestId('support-open').click();
-    await expect(page.getByRole('dialog')).toContainText('hello@logicpacks.io');
-    await expect(page.getByTestId('support-mail')).toHaveAttribute('href', /^mailto:hello@logicpacks\.io\?subject=/);
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    // Waitlist: the real POST is mocked here (tested once on prod by hand); it sends email + source "cluster".
-    let sent = null;
-    await page.route('https://deploy.logicpacks.io/v1/waitlist', (r) => { sent = r.request().postDataJSON(); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
-    await page.getByTestId('cluster-waitlist').getByLabel('Email').fill('e2e@example.com');
-    await page.getByTestId('cluster-waitlist').getByRole('button').click();
-    await expect(page.getByTestId('cluster-waitlist-msg')).toContainText("You're on the list");
-    expect(sent).toEqual({ email: 'e2e@example.com', source: 'cluster' });
+    await page.getByTestId('uptime-days').locator('svg').tap({ position: { x: 300, y: 40 } });
+    await expect(page.getByTestId('uptime-days')).toContainText(/up .* h|no record/);
+    await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|gateway/i);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    for (const f of ['summary.json', 'daily.csv', 'hourly.csv', 'incidents.csv']) expect((await page.request.get(`/hosting/${f}`)).status()).toBe(200);
     // Loaded directly it hydrates the prerendered page with no mismatch.
     await page.goto('/how-we-host');
     await page.waitForLoadState('networkidle');

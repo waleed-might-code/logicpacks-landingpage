@@ -1,24 +1,11 @@
-// /how-we-host: how the free compute is hosted, told with our own telemetry (Waleed 2026-12-06: "what? pakistan? how did
-// you do that?"; rewritten the same day: short, confident, fun, every number real). Every number comes from
-// public/hosting/summary.json, which scripts/update-hosting.py writes from a read-only export on our server; the page
-// never queries it (no file, no numbers). Rules (kept in the pipeline, not narrated on the page): nothing invented,
-// "Pakistan" is the only place named, newest hours held back. Never "home-hosted", "homelab" or "in a home": it is
-// "our own hardware" / "our cluster" (Waleed 2026-12-06).
+// /how-we-host: uptime only, told with our own monitoring. Host-neutral (coordinator 2026-12-24): no place, no hardware, no
+// power or setup details on the page, its twin or in the page titles. Every number comes from public/hosting/summary.json,
+// which scripts/update-hosting.py writes from a read-only export; the page never queries it (no file, no numbers).
 const files = import.meta.glob('../public/hosting/summary.json', { import: 'default', eager: true });
 export const HOSTING = Object.values(files)[0] ?? null;
-// Real photos drop in by filename: public/hosting/photos/<slot>.webp (or .jpg). Until a file exists the slot is a frame.
-const photoFiles = import.meta.glob('../public/hosting/photos/*.{webp,jpg}', { query: '?url', import: 'default', eager: true });
-const photoUrl = (slot) => {
-  const hit = Object.keys(photoFiles).find((k) => k.endsWith(`/${slot}.webp`) || k.endsWith(`/${slot}.jpg`));
-  return hit ? `/hosting/photos/${hit.split('/').pop()}` : null;
-};
-
 export { HOSTING_URL as HOSTING_PATH, HOSTING_QUESTION } from './computeNotice';
-
-export const PHOTO_SLOTS = [
-  { slot: 'server-tower', label: 'Main server photo: coming', alt: 'The main server.' },
-  { slot: 'gateway-pi', label: 'Community gateway photo: coming', alt: 'The community gateway that stays on during a power cut.' },
-].map((p) => ({ ...p, src: photoUrl(p.slot) }));
+export const HOSTING_TITLE = 'Hosted by LogicPacks.';
+export const HOSTING_LEAD = 'Workspaces, apps and packs are hosted by LogicPacks, on production-grade servers with redundancy: cloud servers take over if the main server goes down. Your data is snapshotted and apps fall back to a cached copy.';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtDay = (iso) => (iso ? `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}` : '');
@@ -151,27 +138,11 @@ export function hostingView(h = HOSTING) {
   };
 }
 
-// Planned power-cut stops: live 2026-12-06 (Machines agent tested; coordinator confirmed the sentence). Counts come from
-// the node's planned-events log via scripts/update-hosting.py (summary.planned_stops).
+// Planned stops: live 2026-12-06 (Machines agent tested). Host-neutral wording 2026-12-24.
 export const PLANNED_STOP_LIVE = true;
-export const PLANNED_STOP = 'When a cut is predicted, running workspaces get a 6-minute warning, are saved and paused, and start again by themselves once power is stable.';
+export const PLANNED_STOP = 'Before a planned stop, running workspaces get a 6-minute warning, are saved and paused, and start again by themselves.';
 
-// A donation or sponsor link for "Support the initiative". Empty = no link (the dialog shows the email only).
-export const SUPPORT_URL = '';
-export const SUPPORT_EMAIL = 'hello@logicpacks.io';
-export const SUPPORT_MAIL = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('I want to support the LogicPacks cluster')}&body=${encodeURIComponent('Hi LogicPacks team,\n\nI want to support the cluster with: (RAM / a machine / a link / money / something else)\n\nName:\nWhere I am:\n')}`;
-
-// The cluster waitlist: the deploy API's waitlist (email only, stored, nothing sent), tagged source "cluster".
-export const WAITLIST_API = 'https://deploy.logicpacks.io/v1/waitlist';
-export const WAITLIST_SOURCE = 'cluster';
-
-export const HARDWARE = [
-  ['Server', 'Our own bare-metal server, in Pakistan.'],
-  ['Community gateway', 'Stays on through power cuts. It holds the tunnel, watches the power and shuts the server down cleanly.'],
-  ['Power', 'Supported by clean energy, with the grid as backup.'],
-];
-
-// What runs on it: raw bare-metal compute, virtualised. Each item is marked live or planned.
+// What runs on it. Each item is marked live or planned.
 export const WE_HOST = [
   ['Linux workspaces', 'live', '/machines'],
   ['Sandboxes and set environments (python, node, data, ai, cyber)', 'live', '/machines#images'],

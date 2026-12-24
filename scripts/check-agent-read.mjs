@@ -68,13 +68,13 @@ const CHECKS = [
   ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'production-grade servers', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client', 'uvx logicpacks@latest machine up']],
   ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'production-grade servers with redundancy', 'logicpacks deploy waitlist --paid'], NOT_HOME],
   ['/machines/terms.md', 'text/markdown', ['Terms for workspaces', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
-  // /how-we-host: real telemetry only; "Pakistan" is the only place named (no city, no addresses) on the page, its twin and its data files
-  ['/how-we-host', 'text/html', ['What? Pakistan? How did you do that?', 'predict what your dog is saying', 'data points', 'grid cuts we saw coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'Nothing on this planet is perfect', 'GPUs made people forget about cheap raw compute', 'Contribute your RAM and make Sam Altman jealous', 'Support the initiative', 'cluster-waitlist', 'Android workspaces', 'planned', 'Our own bare-metal server', '/hosting/daily.csv', 'photo: coming', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out', 'We do not show a cost', 'devices are secured']],
-  ['/how-we-host.md', 'text/markdown', ['# What? Pakistan? How did you do that?', 'data points', 'cuts coming', 'Electricity goes out every', 'Nothing on this planet is perfect', 'Contribute your RAM', 'hello@logicpacks.io', 'Android workspaces', '/hosting/summary.json'], [...NOT_HOME, '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter', 'What we leave out']],
+  // /how-we-host: host-neutral (2026-12-24): uptime only; no place, hardware, power or setup details on the page or its twin
+  ['/how-we-host', 'text/html', ['Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Off cleanly, back on by itself.', 'Android workspaces', 'planned', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, ' Pakistan', '>Pakistan', 'power cut', 'Power cut', 'grid power', 'bare-metal', 'community gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
+  ['/how-we-host.md', 'text/markdown', ['# Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Android workspaces'], [...NOT_HOME, ' Pakistan', 'power cut', 'grid', 'bare-metal', 'gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
   ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"forecast"', 'community gateway'], ['Lahore', '192.168.', '@', 'VPS', 'gateway Pi', 'homelab']],
   ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min']],
-  ['/machines-page.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
-  ['/index.md', 'text/markdown', ['[What? Pakistan? How did you do that?](https://logicpacks.io/how-we-host']],
+  ['/machines-page.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
+  ['/index.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
   ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'production-grade servers'], NOT_HOME],
   ['/deploy/terms', 'text/html', ['No uptime promise', 'production-grade servers'], NOT_HOME],
   ['/machines', 'text/html', ['production-grade servers'], NOT_HOME],
@@ -254,7 +254,7 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
 }
 // Site-wide negative needles (Waleed 2026-12-06): public copy never says where the hardware sits or what it is called
 // internally. No "homelab"/"home lab"/"home-hosted"/"in a home", no city or area name, no "VPS" (say "global compute"),
-// no "solar" (say "supported by clean energy"). "Pakistan" stays only in the terms and the /how-we-host notice.
+// no "solar" (say "supported by clean energy"). "Pakistan" stays only in the terms (and /deploy's own pages).
 // Skipped: /hosting/* data files (field names) and /grants (being written by its own agent under the same rule;
 // drop it from SITE_SKIP once it is live and clean). Pack pages and llms-full.txt carry pack text from the registry, so the
 // homelab and city needles skip them (osm-business-leads uses a Lahore example) until the registry packs are renamed; /build ideas are about users' solar, not ours.

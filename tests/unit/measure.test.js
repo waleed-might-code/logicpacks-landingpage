@@ -43,6 +43,6 @@ describe('the Meta pixel', () => {
   });
   it('forms say only which program', () => {
     const calls = walk('src').filter((f) => /\.jsx$/.test(f)).flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/\bsent\(([^)]*)\)/g)].map((m) => m[1]));
-    expect(calls.sort()).toEqual(["'compute_waitlist'", "'deploy_waitlist'", "'gpu_grant'", "'grant_request'"]);
+    expect(calls.sort()).toEqual(["'deploy_waitlist'", "'gpu_grant'", "'grant_request'"]);
   });
 });

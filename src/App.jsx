@@ -87,7 +87,7 @@ const TITLES = {
   '/gpu/terms': 'Terms for GPUs · LogicPacks',
   '/machines': 'Workspaces: a Linux computer in the cloud, over plain ssh · LogicPacks',
   '/machines/terms': 'Terms for workspaces · LogicPacks',
-  '/how-we-host': 'How we host: our own hardware in Pakistan, with the data · LogicPacks',
+  '/how-we-host': 'How we host: hosted by LogicPacks, with uptime · LogicPacks',
   '/grants': 'Grants: free compute for everyone · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/reviewers': 'Review with us · LogicPacks',
