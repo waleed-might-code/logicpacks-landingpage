@@ -10,5 +10,5 @@ export const PAID = {
   fee: '$0.38',
   total: '$1.38',
   how: '$1 a month, plus a $0.38 card fee. Cancel any time.',
-  line: 'Launch price: $1 a month. A card fee of $0.38 is added when you pay, so the total is $1.38 a month. It renews monthly until you cancel on your account page. What is left of the month's balance does not carry over to the next month.',
+  line: 'Launch price: $1 a month. A card fee of $0.38 is added when you pay, so the total is $1.38 a month. It renews monthly until you cancel on your account page. What is left of the month\'s balance does not carry over to the next month.',
 };
