@@ -186,7 +186,9 @@ export function PacksIndex({ initialTab = 'all' }) {
 // No public packs (Waleed, 24 Dec 2026: the old packs were archived). One calm block, no empty tables or install lines.
 // ?gone=<space/pack>: an old pack address sent here by functions/_middleware.js.
 export function PacksEmpty() {
-  const gone = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('gone') : null;
+  // read after hydration: the prerendered /packs has no note, so the first client render must not have one either
+  const [gone, setGone] = useState(null);
+  useEffect(() => { setGone(new URLSearchParams(window.location.search).get('gone')); }, []);
   return (
     <LabShell>
       <section data-testid="packs-empty" className="mx-auto w-full max-w-[44rem] px-4 pb-24 pt-28 sm:px-8">

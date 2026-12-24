@@ -127,6 +127,13 @@ describe('/packs', () => {
     expect(document.body.textContent).not.toMatch(/logicpacks pack use|0 public packs/);
   });
 
+  it('/packs?gone= names the old pack after hydration', async () => {
+    window.history.pushState({}, '', '/packs?gone=old-space%2Fold-pack');
+    renderAt('/packs');
+    expect(await screen.findByText('old-space/old-pack')).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
   it('an old pack address says it is no longer listed', () => {
     renderAt('/packs/3d-blender-animation-public/3d-printing');
     expect(document.body.textContent).toContain('This pack is no longer listed. Packs are coming back soon.');
