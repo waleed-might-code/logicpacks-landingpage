@@ -23,7 +23,7 @@ export const TIME = MONTHLY_LIVE
 export const PLANS = ['Guest', 'Free', PAID.name, 'Grant'];
 // The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
 // the defaults (Default model, Creative Studio's preselected image and video, an RTX 4090, a small workspace). No money, no suppliers.
-export const POOL_EQ = { tokens: '1 billion', images: 76, video_seconds: 46, gpu_minutes: 93, compute_hours: 169 };
+export const POOL_EQ = { tokens: '880 million', images: 67, video_seconds: 55, gpu_minutes: 82, compute_hours: 150 };
 export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Mix them any way with Rebalance.`;
 export const PLAN_ROWS = [
   ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', PAID.how, 'Apply on your access page. A person decides.'],
@@ -39,7 +39,7 @@ export const PLAN_ROWS = [
 export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, Free or grants.';
 
 export const BUYS = [
-  ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the $1 plan, part of the month\'s one balance: up to 1 billion on Default. No daily limit.'],
+  ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the $1 plan, part of the month\'s one balance: up to 880 million on Default. No daily limit.'],
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
