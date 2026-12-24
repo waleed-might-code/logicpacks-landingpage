@@ -71,7 +71,7 @@
     const find = el('input', { class: 'find big', type: 'search', placeholder: 'Search people and packs', 'aria-label': 'Search people and packs', value: S.q,
       oninput: (e) => { S.q = e.target.value; clearTimeout(S.t); S.t = setTimeout(() => { draw(); const f = root.querySelector('.find'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 160); } });
     const head = el('section', { class: 'd-hero' }, el('p', { class: 'addr', text: 'logicpacks.io/spaces' }), el('h1', { text: 'Spaces' }),
-      el('p', { class: 'd-sub', text: 'People who make packs and apps for AI agents, and what they made. Every pack here was reviewed before it was listed.' }),
+      el('p', { class: 'd-sub', text: d.creators.length ? 'People who make packs and apps for AI agents, and what they made. Every pack here was reviewed before it was listed.' : 'People who make packs and apps for AI agents, and what they made.' }),
       d.creators.length ? find : null,
       d.creators.length ? el('div', { class: 'filters' }, chips(cats, S.cat, (v) => { S.cat = v; }),
         el('label', { class: 'tog' }, el('input', { type: 'checkbox', checked: S.app || null, onchange: (e) => { S.app = e.target.checked; draw(); } }), 'Has an app that runs')) : null,
@@ -85,7 +85,8 @@
     }
     const grid = el('section', { class: 'crs' }, el('div', { class: 'crs-h' }, el('h2', { text: f ? 'People' : 'Creators' }), el('span', { class: 'addr', text: shown.length + (shown.length === 1 ? ' creator' : ' creators') })),
       shown.length ? el('div', { class: 'cr-grid' }, shown) : d.creators.length ? el('p', { class: 'none', text: 'Nobody here matches. Try fewer words.' })
-        : el('p', { class: 'none' }, 'No public spaces right now. Spaces are in beta: turn them on in your workspace, Settings, Beta features. ', el('a', { href: 'https://machines.techrealm.online/', text: 'Open your workspaces' })));
+        : el('div', null, el('p', { class: 'none', text: 'No public spaces right now.' }),
+          el('p', { class: 'd-sub' }, 'Spaces are in beta inside your workspaces: Settings, Beta features. ', el('a', { href: 'https://machines.techrealm.online/', text: 'Open your workspaces' }))));
     let list = null;
     if (f) {
       const hits = all.filter(([p, c]) => packMatches(p, c));
