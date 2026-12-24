@@ -21,14 +21,17 @@ export const TIME = MONTHLY_LIVE
   : { guest: '15 minutes in 24 hours', free: '1.5 to 6 hours in 24 hours, depending on how busy we are. Plus 30 workspace credits, once.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
 // Free = compute only, the $1 plan = everything (Waleed 2026-12-23): no AI tokens or credits on Free or for guests.
 export const PLANS = ['Guest', 'Free', PAID.name, 'Grant'];
+// The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
+// the defaults (Default model, Creative Studio's preselected image and video, an RTX 4090, a small workspace). No money, no suppliers.
+export const POOL_EQ = { tokens: '1 billion', images: 76, video_seconds: 46, gpu_minutes: 93, compute_hours: 169 };
+export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Mix them any way with Rebalance.`;
 export const PLAN_ROWS = [
   ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', PAID.how, 'Apply on your access page. A person decides.'],
-  ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys', 'Everything: coding AI, Creative Studio and more time', 'Credits a person gives for a project'],
+  ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or the $1 plan'],
   ['Workspace time', TIME.guest, TIME.free, TIME.paid, TIME.grant],
   ['Workspaces', '1', '1', '1', '1'],
   ['Sizes', 'Small', 'Small or medium', 'Small or medium', 'Small or medium'],
-  ['Coding AI', 'None', 'None', 'Default and Smarter models in Multiplayer Coding. 150,000 tokens a month, up to 50,000 a day', '450,000 tokens, once'],
-  ['Creative credits', 'None', 'None', '280 a month, up to 140 a day', 'Up to 2,000'],
+  ['AI, images and video', 'None', 'Your own key', POOL_LINE, 'What the grant gives'],
   ['GPU credits', 'None', 'With a grant', 'With a grant', '60 by default'],
   ['Deployed apps', 'None', '3', '3', '3'],
 ];
@@ -36,12 +39,12 @@ export const PLAN_ROWS = [
 export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, Free or grants.';
 
 export const BUYS = [
-  ['Coding tokens', 'AI coding with OpenCode, your managed key and your apps.', 'A month of 150,000 tokens lasts three days at the daily limit.'],
+  ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the $1 plan, part of the month\'s one balance: up to 1 billion on Default. No daily limit.'],
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
-export const REBALANCE = 'Rebalance (for credits from the older Free plan) moves unused credits between the four types, as often as you like. 1 creative credit becomes 4,500 coding tokens. 4 creative credits become 1 GPU credit or 2 workspace hours. Credits from grants stay in the type they were given for.';
+export const REBALANCE = 'Rebalance moves what you have not used of your $1 month between AI tokens, images and video, GPU and workspace hours, up to 10 times a day. The month starts mostly as AI, with some images and video so Creative Studio works right away. What is left ends with the month. Credits from grants stay in the type they were given for.';
 
 export const ZERO = [
   ['Workspaces', 'They stop. Your files are kept. Start again when free time comes back.'],
@@ -57,6 +60,7 @@ export const GIVES = [
   ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 36.', 'Up to 500 a day. We set the amount for each request.'],
   ['GPU credits', '60 by default', 'About an hour on a fast GPU. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run.'],
   ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after your free daily time.', 'No daily limit. We set the amount for each request.'],
+  ['The $1 plan', '1 to 12 months', 'Everything in the $1 plan, its monthly balance included, without paying.', 'We set the months for each request.'],
 ];
 export const GIVES_NOTE = 'With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.';
 export const NEED = [

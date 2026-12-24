@@ -34,7 +34,9 @@
   const show = (d) => { out.hidden = false; out.textContent = JSON.stringify(d, null, 2); };
   const fail = (x) => { out.hidden = false; out.textContent = 'Error: ' + x.message; };
 
-  const GN = { compute: 'Compute credits', app: 'Compute credits', creative: 'Creative grant ($)', video: 'Creative grant ($)', llm: 'Creative grant ($)', gpu: 'Heavy compute (GPU)', email: 'Email daily limit', domain: 'Domain' };
+  // grants give exactly what they say (Waleed 2026-12-24): GPU, workspace hours, coding AI, images & video, or the whole $1 plan
+  const GN = { compute: 'Workspace credits (hours)', app: 'Workspace credits (hours)', creative: 'Images & video ($ at price)', video: 'Images & video ($ at price)', llm: 'Coding AI ($ at price)', ai: 'Coding AI ($ at price)', gpu: 'Heavy compute (GPU credits)', plan: '$1 plan (months, 1-12)', email: 'Email daily limit', domain: 'Domain' };
+  const GA = { compute: 'hours', creative: '$ at price', ai: '$ at price', gpu: 'GPU credits', plan: 'months', email: 'per day', domain: 'count' };
   const GRANTABLE = ['compute', 'app', 'creative', 'video', 'llm', 'gpu'];
   async function queue(box, status) {
     box.textContent = 'Loading…';
@@ -61,9 +63,10 @@
 
   function person() {
     const who = el('input', { placeholder: 'LP-7K3Q, @handle or email', style: 'width:240px' });
-    const type = el('select', { 'aria-label': 'Grant type' }, ['compute', 'creative', 'gpu', 'email', 'domain'].map((t) => el('option', { value: t, text: GN[t] })));
+    const type = el('select', { 'aria-label': 'Grant type' }, ['compute', 'gpu', 'ai', 'creative', 'plan', 'email', 'domain'].map((t) => el('option', { value: t, text: GN[t] })));
     const gname = el('input', { placeholder: 'grant name they see (anything)', style: 'width:220px' });
-    const amount = el('input', { type: 'number', step: 'any', placeholder: 'amount', style: 'width:110px' });
+    const amount = el('input', { type: 'number', step: 'any', placeholder: 'hours', 'aria-label': 'amount', style: 'width:110px' });
+    type.onchange = () => { amount.placeholder = GA[type.value] || 'amount'; amount.step = type.value === 'plan' ? '1' : 'any'; };
     const reason = el('input', { placeholder: 'reason (shown to them for ban/slow)', style: 'width:300px' });
     const mem = el('input', { type: 'number', step: '0.5', placeholder: 'GB', style: 'width:80px' });
     const go = (a, b) => async () => { try { show(await call(a, { who: who.value, reason: reason.value, ...b() })); } catch (x) { fail(x); } };
