@@ -64,7 +64,7 @@ export default function Deploy() {
         <Label>Deploy · early access</Label>
         <h1 style={serif} className="mt-8 max-w-[18ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Deploy from your agent. Open globally.</h1>
         <p className="mt-6 max-w-[42rem] text-[17px] leading-relaxed text-muted">
-          LogicPacks Deploy puts your frontend on your own Cloudflare account and runs your backend API on our own hardware. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Backends run on free monthly compute credits, more for students.
+          LogicPacks Deploy puts your frontend on your own Cloudflare account and hosts your backend API on LogicPacks. Your coding agent does all of it: the Cloudflare link, the deploy, the domain and push-to-deploy. Backends run on free monthly compute credits, more for students.
         </p>
         {/* All three views share one grid cell, so the box is as tall as the tallest from the first paint and the
             country answer (after hydration) swaps the view without moving the page. Inactive views are hidden and inert. */}

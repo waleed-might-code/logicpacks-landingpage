@@ -17,81 +17,16 @@ export const fmtDur = (min) => {
   if (min < 48 * 60) return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
   return `${(min / 1440).toFixed(1)} days`;
 };
-export const fmtBytes = (b) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : b >= 1e6 ? `${Math.round(b / 1e6)} MB` : `${Math.round(b / 1e3)} kB`);
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const sum = (a) => a.reduce((x, y) => x + (y ?? 0), 0);
-const r1 = (n) => Math.round(n * 10) / 10;
 
-export const CAUSES = {
-  grid_cut: 'Grid power cut',
-  battery_guard: 'Grid cut, reserve low: the guard shut the servers down cleanly',
-  load_guard: 'Circuit near its limit: the guard shut the servers down cleanly',
-  guard_false_alarm: 'Guard false alarm: it shut the servers down while the grid was up',
-  monitor_dead: 'The monitoring host died: nothing was recorded, for either state',
-  no_record: 'Not recorded (the monitor ran on the servers it watched)',
-  down: 'Server did not answer',
-};
-
-// The table names in our telemetry database, in plain words.
-const TABLES = {
-  host_up: 'Server reachability (one ping a minute)',
-  solar_metrics: 'Power: clean energy, reserve, grid voltage',
-  power_metrics: 'Power: one-line summary per minute',
-  server_power: 'Server input power',
-  net_ping: 'Internet checks from the gateway',
-  net_speedtest: 'Speed tests',
-  job_status: 'Background job states on the server',
-};
-
-// Everything the page shows, derived once. Returns null with no data file.
+// Everything the page shows, derived once: uptime only (the data file holds nothing else). Returns null with no data file.
 export function hostingView(h = HOSTING) {
   if (!h?.days?.n) return null;
   const d = h.days;
   const dates = Array.from({ length: d.n }, (_, i) => addDays(d.start, i));
   const u = h.uptime;
-
-  // Month table (collapsible on the page, a table in the markdown twin).
-  const months = [];
-  dates.forEach((day, i) => {
-    const key = day.slice(0, 7);
-    let m = months[months.length - 1];
-    if (!m || m.key !== key) months.push((m = { key, label: `${MONTHS[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`, days: 0, up: 0, down: 0, norec: 0, cuts: 0, gridMin: 0, solar: 0, solarDays: 0, server: 0, serverDays: 0 }));
-    m.days += 1; m.up += d.up_min[i]; m.down += d.down_min[i]; m.norec += d.norecord_min[i];
-    m.cuts += d.grid_cuts[i] ?? 0; m.gridMin += d.grid_out_min[i] ?? 0;
-    if (d.solar_kwh[i] != null) { m.solar += d.solar_kwh[i]; m.solarDays += 1; }
-    if (d.server_kwh[i] != null) { m.server += d.server_kwh[i]; m.serverDays += 1; }
-  });
-  const monthRows = months.map((m) => {
-    const all = m.up + m.down + m.norec;
-    return [m.label, `${((100 * m.up) / all).toFixed(1)}%`, `${r1(m.down / 60)} h`, `${r1(m.norec / 60)} h`, String(m.cuts), `${r1(m.gridMin / 60)} h`,
-      m.solarDays ? `${Math.round(m.solar)} kWh (${m.solarDays} d)` : 'no data', m.serverDays ? `${r1(m.server)} kWh (${m.serverDays} d)` : 'not metered'];
-  });
-
-  // Days where both the panels and the server have a full day of readings.
-  const both = dates.map((_, i) => i).filter((i) => d.server_hours[i] === 24 && (d.solar_cov_min[i] ?? 0) >= 1380);
-  const solarBoth = sum(both.map((i) => d.solar_kwh[i]));
-  const serverBoth = sum(both.map((i) => d.server_kwh[i]));
-  const fullServer = dates.map((_, i) => i).filter((i) => d.server_hours[i] === 24);
-  const fullSolar = dates.map((_, i) => i).filter((i) => (d.solar_cov_min[i] ?? 0) >= 1380);
-  const best = fullSolar.reduce((b, i) => (d.solar_kwh[i] > (d.solar_kwh[b] ?? -1) ? i : b), fullSolar[0]);
-  const socLow = d.soc_min.reduce((b, v, i) => (v != null && (b == null || v < d.soc_min[b]) ? i : b), null);
-  const cutDays = d.grid_cuts.filter((c) => c > 0).length;
-  const gridDays = d.grid_cuts.filter((c) => c != null).length;
-  const net = dates.map((_, i) => i).filter((i) => d.net_loss_pct[i] != null);
-
-  // The lead: every row we hold in the tables behind the page (server checks, inverter, server power, internet checks).
-  const POINT_TABLES = ['host_up', 'solar_metrics', 'server_power', 'net_ping'];
-  const dataPoints = sum(h.dataset.tables.filter((t) => POINT_TABLES.includes(t.table)).map((t) => t.rows));
-  // How often the grid goes: hours with inverter readings per recorded cut (gaps in the record are not counted).
-  const recordedHours = sum(d.solar_cov_min.map((x) => x ?? 0)) / 60;
-  const cutEvery = h.grid.cuts ? Math.round(recordedHours / h.grid.cuts) : null;
-  const f = h.forecast;
-  const leadText = (hrs) => (hrs >= 48 ? `${Math.round(hrs / 24)} days` : `${Math.floor(hrs)} hours`);
-
   return {
-    h, d, dates, months, monthRows, dataPoints, cutEvery,
-    forecast: f && f.cuts ? { ...f, sinceDay: fmtDay(f.since), minLead: leadText(f.min_lead_h), maxLead: leadText(f.max_lead_h) } : null,
-    guardTotal: h.guard ? h.guard.battery + h.guard.load : null,
+    h, d, dates,
     stamp: { from: fmtDayYear(h.from), through: fmtStamp(h.data_through), delay: h.delay_hours, generated: h.generated_at.slice(0, 10) },
     uptime: {
       ...u,
@@ -99,42 +34,7 @@ export function hostingView(h = HOSTING) {
       newHours: Math.round(u.since_new_monitor.up_hours + u.since_new_monitor.down_hours + u.since_new_monitor.norecord_hours),
       streak: u.current_streak_hours >= 48 ? `${(u.current_streak_hours / 24).toFixed(1)} days` : `${Math.round(u.current_streak_hours)} h`,
     },
-    grid: { ...h.grid, cutDays, gridDays, longest: fmtDur(h.grid.longest_min), longestDay: fmtDayYear(h.grid.longest_day), from: fmtDayYear(h.grid.from) },
-    solar: {
-      ...h.solar,
-      total: Math.round(sum(d.solar_kwh)), days: d.solar_kwh.filter((v) => v != null).length, fullDays: fullSolar.length,
-      avgFull: fullSolar.length ? r1(sum(fullSolar.map((i) => d.solar_kwh[i])) / fullSolar.length) : null,
-      best: best != null ? { kwh: d.solar_kwh[best], day: fmtDayYear(dates[best]) } : null,
-      peakKw: h.solar.peak_w_p999 ? (h.solar.peak_w_p999 / 1000).toFixed(1) : null,
-      socLow: socLow != null ? { soc: d.soc_min[socLow], day: fmtDayYear(dates[socLow]) } : null,
-      both: both.length ? { days: both.length, solar: r1(solarBoth), server: r1(serverBoth), pct: Math.round((100 * serverBoth) / solarBoth), solarWins: both.filter((i) => d.solar_kwh[i] > d.server_kwh[i]).length } : null,
-    },
-    power: {
-      ...h.server_power,
-      from: fmtDayYear(h.server_power.from),
-      kwhDay: fullServer.length ? r1(sum(fullServer.map((i) => d.server_kwh[i])) / fullServer.length) : null,
-      fullDays: fullServer.length,
-      total: r1(sum(d.server_kwh)),
-    },
-    internet: {
-      ...h.internet,
-      days: net.length,
-      loss: net.length ? (sum(net.map((i) => d.net_loss_pct[i])) / net.length).toFixed(2) : null,
-      downMin: sum(net.map((i) => d.net_down_min[i])),
-      from: net.length ? fmtDayYear(dates[net[0]]) : null,
-    },
-    guard: h.guard ? {
-      ...h.guard,
-      batteryDays: h.guard.battery_days.length, loadDays: h.guard.load_days.length,
-      lastBattery: fmtDayYear(h.guard.last_battery_day), firstFalse: fmtDayYear(h.guard.false_alarm_days[0]),
-      falseIncident: h.incidents.filter((x) => x.cause === 'guard_false_alarm').map((x) => ({ day: fmtDayYear(x.start.slice(0, 10)), length: fmtDur(x.minutes) })).pop() ?? null,
-    } : null,
-    dataset: {
-      total: fmtBytes(h.dataset.database_bytes), forecast: fmtBytes(h.dataset.forecast_bytes), used: fmtBytes(h.dataset.used_tables_bytes), other: fmtBytes(h.dataset.other_bytes),
-      rows: sum(h.dataset.tables.map((t) => t.rows)),
-      tables: h.dataset.tables.map((t) => [TABLES[t.table] ?? t.table, t.rows.toLocaleString('en-US'), `${fmtDay(t.from)} to ${fmtDayYear(t.to)}`, fmtBytes(t.bytes), t.on_page ? 'yes' : 'no']),
-    },
-    incidents: h.incidents.map((x) => ({ ...x, when: fmtStamp(x.start), length: fmtDur(x.minutes), why: CAUSES[x.cause] ?? x.cause })),
+    incidents: h.incidents.map((x) => ({ ...x, when: fmtStamp(x.start), length: fmtDur(x.minutes) })),
   };
 }
 
