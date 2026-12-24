@@ -4,7 +4,7 @@ import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
 import { BUYS, PLAN_NOTE, PLAN_ROWS, PLANS, REBALANCE, ZERO, ZERO_NEXT } from '../hosted';
 import { GPU_GRANTS_LIVE, freeCommitment } from '../release';
-import { PAID } from '../paidPlan';
+import { PAID, PAYG } from '../paidPlan';
 
 // /pricing: what the hosted product gives (src/hosted.js), then the local tools, free with your own keys.
 // Compute prices appear only once the compute layer ships (LIVE.compute).
@@ -89,8 +89,10 @@ export default function PricingLab() {
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{PAID.line}</p>
         </div>
+        {PAYG.live ? <p data-testid="payg" className="mt-4 max-w-[44rem] text-[15px] leading-relaxed text-muted">{PAYG.line} {PAYG.free}</p> : null}
         <p className="mt-6 flex flex-wrap gap-3">
           <a href="/access/?plan=1" data-testid="get-plan" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Get the {PAID.name}</a>{' '}
+          {PAYG.live ? <><a href={PAYG.href} data-testid="add-credits" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">Add credits</a>{' '}</> : null}
           <a href="/grants/#grants" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">How grants work</a>
         </p>
       </section>

@@ -59,7 +59,9 @@
   // an invite or credits code, `lp login` (next=device), a change to confirm (next=confirm), a GPU grant to claim (next=gpu) or a request. Then the old form here makes the account.
   // the $1 plan from /pricing (?plan=1) also waits here: the checkout box opens once signed in, through Google, an email code or a new account
   const wantsPlan = () => { try { return sessionStorage.getItem('lp-access-plan') === '1'; } catch { return false; } };
-  const stay = () => { try { return !!(savedCode() || wantsPlan() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm', 'gpu'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
+  // Add credits (?credits=1, the link in every "out of credits" refusal) waits here the same way: the box is brought into view once signed in
+  const wantsCredits = () => { try { return sessionStorage.getItem('lp-access-credits') === '1'; } catch { return false; } };
+  const stay = () => { try { return !!(savedCode() || wantsPlan() || wantsCredits() || sessionStorage.getItem('lp-access-request') || ['device', 'confirm', 'gpu'].includes(sessionStorage.getItem('lp-access-next'))); } catch { return false; } };
   function googleUrl(next) { return API + '/v1/web/google/start?next=' + (stay() ? 'stay' : next || 'access'); }
   const onboard = (url, ticket, handle) => { location.href = url.split('#')[0] + '#g=' + encodeURIComponent(ticket) + '&h=' + encodeURIComponent(handle || ''); };
 
@@ -135,15 +137,16 @@
   function viewOut() {
     $app.textContent = '';
     const back = signingIn(), sw = new URLSearchParams(location.search).get('switch') === '1';
-    const plan = wantsPlan(), pr = S.price;
+    const plan = wantsPlan(), pr = S.price, add = !plan && wantsCredits();
     if (plan && S.price === undefined) {   // the price as the server says it, never a number of our own
       S.price = null;
       call('/v1/web/access/price', null, 'GET').then((p) => { S.price = p && p.on !== false ? p : null; if (!S.me) render(); }).catch(() => {});
     }
     $app.append(el('section', { class: 'a-hero' },
-      el('p', { class: 'a-k', text: plan ? '$1 plan' : 'sign in' }),
-      el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
+      el('p', { class: 'a-k', text: plan ? '$1 plan' : add ? 'add credits' : 'sign in' }),
+      el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
       el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
+        : add ? 'Then add $5, $25 or any amount on a secure card page. Credits never expire.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
         : 'New here? Signing in makes your account. Free: workspaces, terminal, editor and deploys, every day. AI comes with the $1 plan.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
@@ -173,6 +176,7 @@
         if (r.token) save({ token: r.token, handle: r.handle });
         keepCode(''); S.prof = r.profile; if (r.code_error) S.msg = r.code_error; history.replaceState(null, '', location.pathname); render();
         if (payNow()) return;
+        creditsNow();
         if (afterNext()) return;
       } catch (x) { err.textContent = x.message; btn.disabled = false; }
     } },
@@ -276,7 +280,7 @@
           : el('button', { class: 'btn', type: 'button', text: 'Cancel plan', onclick: (e) => { if (confirm('Cancel your $1 plan? It stays on until ' + end + ', then it ends.')) ch(e, 'cancel'); } }),
         grant));
   }
-  // The plan's pool: four buckets at our cost, moved with Rebalance (the server works in "units"; never shown as money)
+  // The plan's pool: four buckets, moved with Rebalance (the server works in "units"; never shown as money)
   const POOL_KEYS = ['coding', 'creative', 'gpu', 'compute'];
   function poolAbout(k, n, ab) {
     ab = ab || {};
@@ -355,6 +359,104 @@
     document.body.append(d); d.showModal();
   }
 
+  // ------------------------------------------------------------------ pay as you go (registry/payg.py): dollars of credits, card fee on top, never expire
+  // Free and $1 plan accounts alike. Shown only when /me carries payg.on. The price list is asked for only when "What a call costs" opens.
+  const usd = (v) => (Number(v) < 0 ? '-$' : '$') + Math.abs(Number(v) || 0).toFixed(2);
+  const listPrice = (v) => { const n = Number(v), t = String(+n.toPrecision(6)); return '$' + ((t.split('.')[1] || '').length < 2 ? n.toFixed(2) : t); };   // $0.30, $0.105, $0.0336
+  const about = (v) => num(+Number(v).toPrecision(2));   // "about 4,000,000 tokens": no false precision
+  async function paygGo(amount, btn, err) {
+    err.textContent = ''; const kids = [...btn.childNodes]; btn.disabled = true; btn.textContent = 'Opening checkout…';
+    try {
+      const r = await payCall({ action: 'payg_checkout', amount });
+      if (!/^https:\/\//.test(r.url || '')) throw new Error('Checkout did not open. Nothing was charged. Try again in a minute.');
+      location.href = r.url;   // the card page, in this tab (as the $1 plan does); it sends people back to /access/?credits=done
+    } catch (x) {
+      if (x.status === 404) { S.prof.payg = { on: false }; S.msg = x.message; render(); return; }   // switched off: no box
+      err.textContent = x.message; btn.disabled = false; btn.replaceChildren(...kids);
+    }
+  }
+  function paygPrices(box, pr) {
+    const row = (...c) => el('tr', {}, c.map((t) => el('td', { text: t })));
+    const chat = (pr.chat || []).map((r) => row(r.label, 'about ' + about(r.tokens_per_usd) + ' tokens per $1',
+      listPrice(r.in_per_m) + ' in · ' + listPrice(r.out_per_m) + ' out per 1M tokens' + (r.note ? ' · ' + r.note : '') +
+      (r.until && r.next ? ' · from ' + r.next.from + ': ' + listPrice(r.next.in_per_m) + ' / ' + listPrice(r.next.out_per_m) : r.until ? ' · until ' + r.until : '')));
+    const media = (pr.media || []).map((r) => {
+      const t = Object.entries(r.tiers || {}), unit = r.unit || 'image';
+      return row(r.label, (t.length > 1 ? 'up to about ' : 'about ') + about(r.per_usd) + ' ' + unit + 's per $1',
+        t.map(([k, v]) => (k === '*' ? '' : k + ' ') + listPrice(v)).join(' · ') + ' per ' + unit);
+    });
+    box.replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ['Model', 'For $1', 'List price'].map((t) => el('th', { text: t })))), el('tbody', {}, chat, media)),
+      pr.gpu ? el('p', { class: 'k-dim' }, 'GPUs: ', el('a', { href: '/gpu', text: pr.gpu }), '.') : null);
+  }
+  function paygCard(pg) {
+    const err = el('p', { class: 'err', role: 'alert' }), quote = el('p', { class: 'k-dim pq', 'aria-live': 'polite' });
+    const left = pg.left_usd != null ? pg.left_usd : pg.balance_usd;
+    const lo = pg.min || 5, hi = pg.max || 500;
+    const amt = el('input', { type: 'number', inputmode: 'decimal', min: String(lo), max: String(hi), step: '0.01', placeholder: lo + ' to ' + hi, 'aria-label': 'Other amount in dollars' });
+    let qt = 0, qn = 0;
+    amt.addEventListener('input', () => {   // the server's own total for the typed amount, a moment after typing stops
+      clearTimeout(qt); const v = Number(amt.value), n = ++qn; quote.textContent = '';
+      if (!amt.value) return;
+      if (!(v >= lo && v <= hi)) { quote.textContent = 'Add from $' + lo + ' to $' + hi + '.'; return; }
+      qt = setTimeout(async () => {
+        try { const q = await payCall({ action: 'payg_quote', amount: v }); if (n === qn) quote.textContent = usd(q.credits) + ' credits + ' + usd(q.fee) + ' card fee = ' + usd(q.total); }
+        catch (x) { if (n === qn) quote.textContent = x.message; }
+      }, 250);
+    });
+    const add = el('button', { class: 'btn solid', type: 'submit', text: 'Add' });
+    const costs = el('div', { class: 'k-dim', text: 'Loading…' });
+    const hist = (pg.history || []).slice(0, 20);
+    const what = { credit: 'Added', claw: 'Taken back', charge: 'Call', resolved: 'Settled', refund: 'Refund' };
+    return el('div', { class: 'acard payg', id: 'credits' },
+      el('h2', { text: 'Add credits' }),
+      S.paygNote ? el('p', { class: 'tag ok pnote', role: 'status', text: S.paygNote }) : null,
+      pg.balance_unknown || left == null ? el('p', { class: 'v', text: '–' }) : el('p', { class: 'v' }, usd(left), el('small', { text: pg.negative ? 'credits' : 'credits left · never expire' })),
+      pg.negative ? el('p', { class: 'pneg', text: 'Below zero because a payment was refunded or disputed. Add credits to use it again.' }) : null,
+      pg.order ? el('p', { text: pg.order }) : null,
+      (pg.pending || []).map((x) => el('p', {}, el('span', { class: 'tag wait', text: usd(x.credits) + (x.state === 'review' ? ': payment being checked' : ': on the way') }))),
+      el('div', { class: 'act pgo' }, (pg.presets || []).map((x) => el('button', { class: 'btn', type: 'button', onclick: (e) => paygGo(x.amount, e.currentTarget, err) },
+        'Add ' + money(x.amount), el('small', { text: usd(x.total) + ' with card fee' })))),
+      el('form', { class: 'pcustom', onsubmit: (e) => { e.preventDefault(); if (amt.reportValidity()) paygGo(Number(amt.value), add, err); } },
+        el('label', {}, el('b', { text: '$' }), amt), add),
+      quote,
+      pg.new_account_text ? el('p', { class: 'k-dim', text: pg.new_account_text + (pg.new_account_room != null ? ' You can add ' + usd(pg.new_account_room) + ' more today.' : '') }) : null,
+      err,
+      el('details', { class: 'pmore', ontoggle: (e) => {
+        if (!e.target.open || costs.dataset.done) return;
+        costs.dataset.done = '1';
+        (S.paygPrices ? Promise.resolve(S.paygPrices) : payCall({ action: 'payg' }).then((r) => (S.paygPrices = r.prices || {})))
+          .then((pr) => paygPrices(costs, pr)).catch((x) => { costs.textContent = x.message; delete costs.dataset.done; });
+      } }, el('summary', { text: 'What a call costs' }), costs),
+      hist.length ? el('details', { class: 'pmore' }, el('summary', { text: 'History' }),
+        pg.day_max_usd ? el('p', { class: 'k-dim', text: 'Used today: ' + usd(pg.today_usd) + ' of ' + usd(pg.day_max_usd) + ' a day.' }) : null,
+        el('ul', { class: 'hist' }, hist.map((h) => el('li', {}, el('span', { text: day(h.ts) + ' ' + (h.kind === 'charge' && h.model ? h.model : what[h.kind] || h.kind) + (h.status && h.status !== 'ok' && h.status !== 'applied' ? ' · ' + h.status : '') }),
+          el('span', { text: (h.usd > 0 ? '+' : '') + usd(h.usd) }))))) : null);
+  }
+  // ?credits=1 (kept through sign-in) or back from the card page: the box in view, once
+  function creditsNow() {
+    if (!(S.wantCredits || wantsCredits()) || !S.prof || !S.prof.onboarded) return false;
+    S.wantCredits = false; try { sessionStorage.removeItem('lp-access-credits'); } catch { /* */ }
+    if (!(S.prof.payg && S.prof.payg.on)) { S.msg = 'Pay as you go is not open yet.'; render(); return false; }
+    if (S.tab !== 'grants') { S.tab = 'grants'; render(); }
+    const b = document.getElementById('credits'); if (!b) return false;
+    b.scrollIntoView({ block: 'start' }); const f = b.querySelector('.pgo button'); if (f) f.focus({ preventScroll: true });
+    return true;
+  }
+  async function pollCredits() {   // back from the card page: the webhook may take a moment; ask a few times until the balance moves
+    if (!S.me || !S.prof || S.creditsBack > 8) { S.creditsBack = 0; return; }
+    S.creditsBack++;
+    try {
+      const r = await payCall({ action: 'payg' });
+      if (r.prices) S.paygPrices = r.prices;
+      const moved = r.balance_usd != null && r.balance_usd !== S.creditsFrom;
+      const pend = JSON.stringify(r.pending || []) !== JSON.stringify((S.prof.payg || {}).pending || []);
+      if (moved || pend) S.prof.payg = Object.assign({}, S.prof.payg, r);
+      if (moved) { S.creditsBack = 0; S.paygNote = 'Credits added: ' + usd(r.left_usd != null ? r.left_usd : r.balance_usd) + ' credits left.'; render(); return; }
+      if (pend) render();
+    } catch { /* the next try */ }
+    setTimeout(pollCredits, 4000);
+  }
+
   function viewProfile() {
     const p = S.prof;
     $app.textContent = '';
@@ -382,6 +484,7 @@
     const tierReq = (p.requests || []).find((r) => r.type === 'tier' && r.status === 'pending');
     const cards = el('div', { class: 'grid' });
     cards.append(planCard(p));
+    if (p.payg && p.payg.on) cards.append(paygCard(p.payg));
     // tier + machine
     const m = p.machine || {};
     cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Your access' }),
@@ -553,6 +656,9 @@
       else if (S.paidBack++ < 10) { S.msg = 'Thanks. We are confirming your payment…'; setTimeout(load, 3000); }
       else { S.paidBack = 0; S.msg = 'We have not seen a payment yet. If you paid, it shows here within a few minutes and the card page emails you a receipt. If you did not finish paying, nothing was charged.'; }
     }
+    if (S.creditsBack === 1 && S.prof && S.prof.payg && S.prof.payg.on) {   // back from the card page with ?credits=done
+      S.creditsFrom = S.prof.payg.balance_usd; S.creditsBack = 2; S.paygNote = 'Payment received: your credits show here within a few minutes.'; setTimeout(pollCredits, 4000);
+    }
     if (S.prof && S.prof.plan && S.prof.plan.toast) { S.msg = 'You\'re in: Free plan unlocked.'; planCall({ action: 'seen' }).catch(() => {}); }
     if (S.prof && S.prof.onboarded && savedCode() && !S.codeTried) {   // a code from a link (?code= or #code=), used once signed in
       S.codeTried = true;
@@ -561,7 +667,7 @@
       keepCode('');
     }
     render();
-    payNow();
+    if (!payNow()) creditsNow();
     if (afterNext()) return;
     let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
     if (want && S.prof && S.prof.building && S.prof.state === 'active') {
@@ -578,6 +684,8 @@
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
   if (qs.get('code')) keepCode(qs.get('code'));
   if (qs.get('paid')) { S.paidBack = 1; history.replaceState(null, '', location.pathname); }
+  if (qs.get('credits') === 'done') { S.creditsBack = 1; S.wantCredits = true; S.tab = 'grants'; history.replaceState(null, '', location.pathname); }
+  else if (qs.get('credits')) { S.wantCredits = true; S.tab = 'grants'; try { sessionStorage.setItem('lp-access-credits', '1'); } catch { /* */ } }   // "Add credits" links (gateway refusals): kept through sign-in
   if (qs.get('plan')) { S.wantPay = true; try { sessionStorage.setItem('lp-access-plan', '1'); } catch { /* */ } }   // /pricing "Get the $1 plan": kept through sign-in, the checkout box opens once signed in
   { const hc = new URLSearchParams(location.hash.slice(1)).get('code'); if (hc) { keepCode(hc); history.replaceState(null, '', location.pathname + location.search); } }
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }

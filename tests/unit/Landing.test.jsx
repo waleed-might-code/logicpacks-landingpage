@@ -248,7 +248,7 @@ describe('Story, research and pricing', () => {
     expect(screen.getByTestId('plan-free')).toHaveTextContent('Free');
     expect(screen.queryByTestId('plan-managed')).toBeNull();
     // Waleed 2026-12-23: Pro became the $1 plan (launch price); nothing on the page is "coming soon"
-    expect(container.textContent).not.toMatch(/launching soon|coming soon|\$2/i);
+    expect(container.textContent).not.toMatch(/launching soon|coming soon|\$2(?![\d.])/i);
     expect(screen.getByTestId('get-plan')).toHaveAttribute('href', '/access/?plan=1');
     expect(screen.queryByTestId('reference')).toBeNull();
     expect(screen.getByTestId('compute-price')).toHaveTextContent("Optional rented GPUs: provider's price");

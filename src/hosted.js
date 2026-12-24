@@ -52,7 +52,7 @@ export const ZERO = [
   ['Coding, images and video', 'New requests are refused until you have credits.'],
   ['GPUs', 'The GPU server is deleted, with the files on it. Copy your results off first.'],
 ];
-export const ZERO_NEXT = 'What to do next: wait for your free time or next month, get the paid plan for AI, enter a code, or ask for a grant.';
+export const ZERO_NEXT = 'What to do next: wait for your free time or next month, add pay as you go credits, get the paid plan for AI, enter a code, or ask for a grant.';
 
 // ---- grants
 export const GIVES = [
