@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/install-sums.mjs && node scripts/sync-packs.mjs && node scripts/sync-gpu-prices.mjs && vite build && node scripts/prerender.mjs && node scripts/landing-home.mjs && node scripts/check-lineup.mjs && node scripts/measure/add.mjs",
+    "build": "node scripts/install-sums.mjs && node scripts/sync-packs.mjs && node scripts/sync-gpu-prices.mjs && node scripts/sync-plan-pool.mjs && vite build && node scripts/prerender.mjs && node scripts/landing-home.mjs && node scripts/check-lineup.mjs && node scripts/measure/add.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -3,6 +3,7 @@
 // (scripts/sync-release.mjs), these are the interim docs written from the release
 // spec, and each carries the "coming in this release" banner while its part is not live.
 import { marked } from 'marked';
+import { POOL_EQ } from './hosted.js';
 import { CONNECT_AGENT, DOCS, INSTALL_REPO_LINE, LIVE, LP_SH, UVX, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
 import { trustMarkdown } from './spacesMd';
 import { teamSpacesMarkdown } from './teamSpaces';
@@ -77,8 +78,8 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
   terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
 - $1 plan (launch price): \$1 a month plus a \$0.38 card fee (\$1.38 a month), paid by card on https://logicpacks.io/access.
   Everything in Free, plus the coding AI in Multiplayer Coding (Default and Smarter) and Creative Studio, from one balance each
-  month: up to 940 million AI tokens on Default, or up to 67 images, or up to 55 seconds of video, or up to 90 GPU minutes, or
-  up to 150 extra workspace hours. Use it on any mix of them. 3 apps, 1 always-on included. Cancel any time.
+  month: up to ${POOL_EQ.tokens} AI tokens on Default, or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or
+  up to ${POOL_EQ.compute_hours} extra workspace hours. Use it on any mix of them. 3 apps, 1 always-on included. Cancel any time.
   Invite only during launch: you need a founder invite code.
 - Pay as you go (Free too): add credits on https://logicpacks.io/access for AI, images, video, GPUs and extra workspace hours.
 - Grants for more: Grants on https://logicpacks.io/access.

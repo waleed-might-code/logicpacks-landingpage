@@ -46,7 +46,7 @@ const CHECKS = [
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
   ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
-  ['/pricing.md', 'text/markdown', ['Free to use.', '| AI, images and video | None | Your own key, or pay as you go | One balance each month: up to 940 million AI tokens on Default', 'When you reach zero', 'Optional rented GPUs', ...OPERATOR]],
+  ['/pricing.md', 'text/markdown', ['Free to use.', '| AI, images and video | None | Your own key, or pay as you go | One balance each month: up to ', 'When you reach zero', 'Optional rented GPUs', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Label, Soon, mono, serif } from '../components/LabShell';
 import { COMPANY } from '../site';
-import { BUYS, PLAN_NOTE, PLAN_ROWS, PLANS, REBALANCE, ZERO, ZERO_NEXT } from '../hosted';
+import { BUYS, PLAN_NOTE, PLAN_ROWS, PLANS, POOL_LINE, REBALANCE, ZERO, ZERO_NEXT } from '../hosted';
+import { PRICE_URL, poolFromLive, poolLine } from '../planPoolLive';
 import { GPU_GRANTS_LIVE, freeCommitment } from '../release';
 import { PAID, PAYG } from '../paidPlan';
 
@@ -36,6 +37,13 @@ const a = 'underline decoration-line underline-offset-4 hover:text-ink';
 
 // Four columns on a wide screen. On a phone each row stacks, with the plan's name in front of its value.
 function PlanTable() {
+  // the build's numbers, then the registry's live plan on load (the GPU price moves daily; always rounded down)
+  const [line, setLine] = useState(POOL_LINE);
+  useEffect(() => {
+    const ac = new AbortController();
+    fetch(PRICE_URL, { signal: ac.signal }).then((r) => (r.ok ? r.json() : null)).then((d) => { const e = d && poolFromLive((d.items || {}).pool); if (e) setLine(poolLine(e)); }).catch(() => {});
+    return () => ac.abort();
+  }, []);
   return (
     <table data-testid="plan-table" data-md-table="" className="mt-8 block w-full border-collapse text-left text-[15px] leading-relaxed md:table md:table-fixed">
       <thead className="hidden md:table-header-group">
@@ -48,9 +56,9 @@ function PlanTable() {
         {PLAN_ROWS.map(([name, ...cells]) => (
           <tr key={name} className="block border-b border-line py-4 md:table-row md:py-0">
             <th scope="row" className="block pb-1 font-medium text-ink md:table-cell md:py-3 md:pr-4 md:align-top md:font-normal md:text-muted">{name}</th>
-            {cells.map((c, i) => (
+            {cells.map((c0, i) => { const c = c0 === POOL_LINE ? line : c0; return (
               <td key={PLANS[i]} data-plan={PLANS[i]} className={`flex gap-3 py-0.5 before:w-[84px] before:shrink-0 before:text-faint before:content-[attr(data-plan)] md:table-cell md:py-3 md:pr-4 md:align-top md:before:hidden ${i === 3 ? 'text-muted' : 'text-ink'}`}>{c}</td>
-            ))}
+            ); })}
           </tr>
         ))}
       </tbody>
