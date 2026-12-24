@@ -9,12 +9,12 @@ export const DEPLOY_API = 'https://deploy.logicpacks.io';
 export const PLANS = [
   { id: 'frontend', name: 'Frontends', price: 'Free', per: 'always', points: ['Hosted by LogicPacks behind Cloudflare\'s cache, no Cloudflare account needed', 'One URL with your backend, a preview URL for every branch', 'Instant rollback to any of the last 5 releases', 'Up to 25 MB per site and 2 GB of traffic a day (free plan)'] },
   { id: 'everyone', name: 'Backends', price: 'Credits', per: 'invite code or add credits', points: ['1 credit = 1 hour of a small backend while it is awake', 'Sleeping is free: an app that sleeps when idle often uses a few credits a day', 'Up to 3 backends + 4 branch previews'] },
-  { id: 'students', name: 'Students', price: '500', per: 'compute credits a month, free', points: ['Sign up with your .edu.pk email (or show your GitHub Student Pack); confirmed by hand', 'Up to 5 backends + 10 branch previews'] },
+  { id: 'students', name: 'Students', price: 'Invite code', per: '', points: ['Students: ask for a student invite code.'] },
   { id: 'sizes', name: 'Sizes', price: 'S · M · L', per: 'pick one per app', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data', 'Medium: 0.5 vCPU · 512 MB · 1 GB', 'Large: 1 vCPU · 1 GB · 2 GB', 'Asleep uses nothing'] },
   { id: 'full-day', name: '24-hour deployments', price: 'Coming soon', per: '', points: ['Until then an app wakes when someone opens its link'] },
 ];
 
-export const PRICING_NOTE = 'Early-access numbers; they can change. Credits reset on the 1st of every month (no rollover); granted credits carry over. At zero your apps sleep until the reset or a grant, and nothing is deleted. Need more? Apply for a grant: logicpacks deploy credits --apply 500 --reason "what you are building". Credits cannot be bought yet.';
+export const PRICING_NOTE = 'Early-access numbers; they can change. At zero your apps sleep until you add credits or get a grant, and nothing is deleted. Need more? Apply for a grant: logicpacks deploy credits --apply 500 --reason "what you are building".';
 
 export const STEPS = [
   ['Sign in', 'lp login', 'Opens logicpacks.io in your browser; sign in with Google or email and press Allow. This computer gets its own LogicPacks key, kept in your local vault. Inside a LogicPacks machine you skip this step.'],
