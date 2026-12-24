@@ -101,6 +101,18 @@
             c.redeemed.length ? c.redeemed.map((r) => '@' + r.handle + ' · ' + when(r.ts)).join(', ') : '']), 'No founder codes yet.'));
       } catch (x) { fail(x); }
     };
+    // end a $1 plan an admin gave (plan-grant-end, coordinator 2026-12-24): founder and QA accounts; a paid plan is never touched
+    const gwho = el('input', { placeholder: '@handle', 'aria-label': 'whose $1 plan grant to end' }), gout = el('p', { class: 'mute', style: 'margin:0 0 22px' });
+    const gend = async () => {
+      const who = gwho.value.trim().replace(/^@?/, '@');
+      if (who.length < 2) return fail(new Error('Say whose grant to end (@handle).'));
+      if (!window.confirm('End the $1 plan grant of ' + who + ' now?\n\nWhat is left of this month ends with it. A paid plan is not touched.')) return;
+      try {
+        const r = await ops('plan-grant-end', { who });
+        gout.textContent = 'Ended the $1 plan grant of @' + r.handle + ' at ' + when(Math.floor(Date.now() / 1000)) + (r.until_was ? ' (it ran until ' + when(r.until_was) + ')' : '') + '. Ledger #' + r.ledger + '.';
+        gwho.value = '';
+      } catch (x) { gout.textContent = ''; fail(x); }
+    };
     const label = el('input', { placeholder: 'token label, e.g. haroon-agent' });
     const scopes = ['read', 'approve', 'grant', 'ban'].map((s) => el('label', { style: 'display:inline-flex;gap:4px' }, el('input', { type: 'checkbox', value: s, checked: s === 'read' || s === 'approve' }), s));
     const email = el('input', { placeholder: 'verified Google email' });
@@ -110,6 +122,7 @@
       el('div', { class: 'tools' }, 'Credits codes:', cn, 'uses each', cu, 'compute', cc, 'creative $', ca, 'heavy compute', cg, 'days', cd, cnote, el('button', { class: 'btn', text: 'Make credits codes', onclick: async () => { try { show(await call('codes', { kind: 'credits', count: Number(cn.value), uses: Number(cu.value), expires_days: Number(cd.value) || undefined, note: cnote.value, name: cnote.value, grants: { compute: Number(cc.value), creative: Number(ca.value), gpu: Number(cg.value) } })); } catch (x) { fail(x); } } })),
       el('div', { class: 'tools' }, '$1 plan invites (founder codes):', fn, 'uses each', fu, fd, fnote, el('button', { class: 'btn', text: 'Make founder codes', onclick: async () => { try { show(await call('codes', { kind: 'founder', count: Number(fn.value), uses: Number(fu.value), expires_days: Number(fd.value) || undefined, note: fnote.value })); fload(); } catch (x) { fail(x); } } }),
         el('button', { class: 'btn', text: 'List founder codes', onclick: fload })), flist,
+      el('div', { class: 'tools' }, 'End a $1 plan grant:', gwho, el('button', { class: 'btn', text: 'End grant', onclick: gend })), gout,
       el('div', { class: 'tools' }, 'Agent token:', label, ...scopes, el('button', { class: 'btn', text: 'Make token', onclick: async () => { try { show(await call('tokens', { label: label.value, scopes: scopes.map((l) => l.firstChild).filter((c) => c.checked).map((c) => c.value) })); } catch (x) { fail(x); } } }),
         el('button', { class: 'btn', text: 'List tokens', onclick: async () => { try { show(await call('tokens/list')); } catch (x) { fail(x); } } })),
       el('div', { class: 'tools' }, 'Link Google email to an existing handle:', email, handle, el('button', { class: 'btn', text: 'Link', onclick: async () => { try { show(await call('link-email', { email: email.value, handle: handle.value })); } catch (x) { fail(x); } } })),
