@@ -36,8 +36,8 @@ const MORE = [
 ];
 
 // Home h1 (Waleed 2026-12-05): visible "[Skills] for AI agents." (rotating word, src/components/HeroWord.jsx); real text
-// "Skills, tools and compute for AI agents.". "Free compute for ambitious people." is now the title of the launch cards.
-export const CARDS_TITLE = 'Free compute for ambitious people.';
+// "Skills, tools and compute for AI agents.". "Compute for ambitious people." is now the title of the launch cards.
+export const CARDS_TITLE = 'Compute for ambitious people.';
 
 export default function Lab() {
   return (

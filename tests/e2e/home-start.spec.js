@@ -8,7 +8,7 @@ for (const width of [375, 1440]) {
     await expect(page.getByText(/waitlist/i)).toHaveCount(0);
     await expect(page.locator('[data-join]')).toHaveCount(0);
     const start = page.locator('main [data-start]');
-    await expect(start).toHaveText('Start free');
+    await expect(start).toHaveText('Start');
     await expect(start).toHaveAttribute('href', 'https://machines.techrealm.online/');
     await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/access/');
     await expect(page.locator('header nav').getByRole('link', {name: 'Sign in'})).toBeVisible();

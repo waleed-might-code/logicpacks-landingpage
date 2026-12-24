@@ -74,8 +74,8 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
 - Guest, no account: a workspace in the browser at https://machines.techrealm.online, 15 minutes a day (counted over the
   last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
   Guests get no key.
-- Free (Google or an email code on https://logicpacks.io/access): compute only. More time each day, workspaces, the
-  terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
+- Free (Google or an email code on https://logicpacks.io/access): compute only. Workspaces (invite code or add credits),
+  the terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
 - $1 plan (launch price): \$1 a month plus a \$0.38 card fee (\$1.38 a month), paid by card on https://logicpacks.io/access.
   Everything in Free, plus the coding AI in Multiplayer Coding (Default and Smarter) and Creative Studio, from one balance each
   month: up to ${POOL_EQ.tokens} AI tokens on Default, or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or

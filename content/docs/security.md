@@ -75,7 +75,7 @@ Threat model in full: https://github.com/Tech-Realm/logicpacks-cli/blob/main/doc
 - **We can read workspace disks.** Workspaces are not encrypted against us: the people who run the server could read them.
   Do not keep anything there you could not afford to have seen; keep your own keys in your local vault.
 - **gVisor is a sandbox, not a separate computer.** It narrows what a program can reach on the server; it is not a VM.
-- **Cloud servers take over, but they start empty.** Free workspaces run on production-grade servers. If the main server goes
+- **Cloud servers take over, but they start empty.** Workspaces run on production-grade servers. If the main server goes
   down, a cloud server takes over for signed-in people only; workspaces made there are deleted when it goes, and your own
   come back with the main server. Snapshot often.
 - **What you type is not recorded,** but the launcher logs the address and path of web requests to workspaces and keeps

@@ -347,7 +347,7 @@ test.describe('LogicPacks landing: smoke', () => {
     page.on('request', (r) => { if (/\/grants\/media\/.+\.(webm|mp4)$/.test(r.url())) media.push(r.url()); });
     await page.goto('/grants');
     await page.waitForLoadState('networkidle');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free compute for everyone. Instant.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compute for your idea.');
     await expect(page.getByTestId('program-compute').getByTestId('badge-live')).toBeVisible();
     await expect(page.getByTestId('program-ads')).toContainText('By request, limited');
     // No video bytes before the visitor gets near the clips; on a phone without Wi-Fi they wait for a tap.

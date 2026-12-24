@@ -88,7 +88,7 @@ const TITLES = {
   '/machines': 'Workspaces: a Linux computer in the cloud, over plain ssh · LogicPacks',
   '/machines/terms': 'Terms for workspaces · LogicPacks',
   '/how-we-host': 'How we host: hosted by LogicPacks, with uptime · LogicPacks',
-  '/grants': 'Grants: free compute for everyone · LogicPacks',
+  '/grants': 'Grants: compute for your idea · LogicPacks',
   '/trust': 'Why trust it · LogicPacks',
   '/reviewers': 'Review with us · LogicPacks',
   '/numbers': 'Numbers · LogicPacks',

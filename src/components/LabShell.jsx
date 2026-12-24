@@ -61,7 +61,7 @@ export function Cmd({ text, prompt = '$' }) {
 }
 
 // One header for every logicpacks.io page (fresh eyes #22): the same items as the home page, /grants and /access, then Sign in
-// and Start free. Packs, Learn, Install and Protocol stay in the footer.
+// and Start. Packs, Learn, Install and Protocol stay in the footer.
 const START_URL = 'https://machines.techrealm.online/';
 export const SITE_NAV = [
   [START_URL, 'Workspaces'],
@@ -70,7 +70,7 @@ export const SITE_NAV = [
   ['/grants/', 'Grants'],
 ];
 const NAV = SITE_NAV;
-const NAV_WIDE = new Set([START_URL, '/docs', '/grants/']);   // phones keep Pricing, Sign in and Start free
+const NAV_WIDE = new Set([START_URL, '/docs', '/grants/']);   // phones keep Pricing, Sign in and Start
 
 // The landing's mark (landing/index.html #mark): a ring of the fullerene, atoms and bonds.
 export function Mark() {
@@ -168,7 +168,7 @@ export default function LabShell({ children, bare = false }) {
               : <Link key={to} to={to} className={`lp-bar__l whitespace-nowrap ${NAV_WIDE.has(to) ? 'hidden md:inline' : ''}`}>{label}</Link>
           ))}
           <a href="/access/" className="lp-bar__l whitespace-nowrap">Sign in</a>
-          <a href={START_URL} className="lp-bar__go"><Mark /><span>Start free</span></a>
+          <a href={START_URL} className="lp-bar__go"><Mark /><span>Start</span></a>
         </nav>
       </header>
       <main id="main" className={bare ? 'flex flex-1 flex-col' : ''}>{children}</main>

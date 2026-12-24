@@ -14,7 +14,7 @@ describe('/grants', () => {
 
   it('leads with live compute, real machine numbers, and one card per program', () => {
     at('/grants');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Free compute for everyone. Instant.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Compute for your idea.');
     expect(screen.getByTestId('grants-live')).toHaveTextContent(`${GUEST_FREE.minutes} minutes a day`);
     for (const p of PROGRAMS) expect(screen.getByTestId(`program-${p.id}`)).toHaveTextContent(p.title);
     expect(PROGRAMS.filter((p) => p.status === 'live').map((p) => p.id)).toEqual(['compute']);

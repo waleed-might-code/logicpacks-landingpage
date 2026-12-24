@@ -31,7 +31,7 @@ export const REVIEWERS = {
   cli: 'Prefer your own terminal? The CLI still works: uvx logicpacks@latest review <space>/<pack>@<version> --verdict approve (details in /docs).',
   contact: HELLO_CONTACT,
   security: {
-    lead: 'Try to break our free workspaces, inside the rules below. A live workspace of your own opens next to the report form.',
+    lead: 'Try to break our workspaces, inside the rules below. A live workspace of your own opens next to the report form.',
     areas: [
       ['sandbox', 'Sandbox escape', 'Workspaces run under gVisor (runtime runsc-lpmvps). Try to reach the host or another workspace from inside yours.'],
       ['network', 'Network', 'Anti-spoofing, outbound rules, the mail and LAN blocks, ping limits. Test from your workspace at low rates.'],

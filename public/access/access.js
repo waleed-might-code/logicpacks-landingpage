@@ -148,7 +148,7 @@
       el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
         : add ? 'Then add $5, $25 or any amount on a secure card page. Credits never expire.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
-        : 'New here? Signing in makes your account. Free: workspaces, terminal, editor and deploys, every day, and AI with your own key or pay as you go.' }),
+        : 'New here? Signing in makes your account. Workspaces: invite code or add credits. AI with your own key or pay as you go.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
       el('div', { class: 'a-row' }, emailField()),
       el('div', { class: 'a-row' }, codeField()),
@@ -242,7 +242,7 @@
     // Plans (Waleed 2026-12-23): Free = compute only; AI (coding, images & video) is on the $1 plan
     return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free · compute only' }),
       pd && pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
-      el('p', { text: 'Workspaces, terminal, editor and deploys. Free daily compute + ' + num(it.compute_credits) + ' compute credits.' }),
+      el('p', { text: 'Workspaces, terminal, editor and deploys. No workspace time on your account? Use an invite code or add credits.' }),
       el('p', { text: gated ? 'AI: use your own key' + (pg ? ', or add credits (pay as you go)' : '') + '. The $1 plan is invite only (founder code) during launch.'
         : 'AI is on the $1 plan: coding AI, images & video in Creative Studio, and more.' }),
       codeField({ light: true }),
@@ -318,7 +318,7 @@
     const box = el('div', { class: 'acard pool' }, el('h2', { text: pl.state === 'active' ? 'Your plan' : 'Your credits' }),
       el('p', { class: 'v', text: pl.state === 'active' ? 'Free plan' : 'Credits from LogicPacks' }),
       el('div', { class: 'pbars' }, POOL_KEYS.map((k) => el('div', { class: 'pbar skel' }, el('b', { text: { coding: 'Coding', creative: 'Images & video', gpu: 'GPU', compute: 'Workspaces' }[k] }), el('i', {}, el('span', {})), el('em', { text: '…' })))));
-    const foot = el('div', { class: 'pfoot' }, el('span', { text: 'Free daily compute is always on top. Need more? ' }), grant, pro);
+    const foot = el('div', { class: 'pfoot' }, el('span', { text: 'Need more? ' }), grant, pro);
     box.append(foot);
     planCall({ action: 'pool' }).then((v) => {
       S.pool = v;
@@ -520,7 +520,7 @@
         p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     if ((p.plan || {}).state !== 'none') cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a code' }), codeField({ light: true })));   // without the plan, the code box is in the plan card
     const c = p.credits || {};
-    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after your free daily minutes. 1 credit = 1 hour of a small workspace.' })));
+    cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after any time your plan includes. 1 credit = 1 hour of a small workspace.' })));
     const cr = c.creative || {};
     cards.append(credit('Creative credits', 'creative', cr, el('div', {},
       cr.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: cr.notice }) : null,

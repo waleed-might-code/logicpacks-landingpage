@@ -13,8 +13,8 @@ export const NOTE_MAX = 300;
 
 export const GRANTS_HERO = {
   kicker: 'Grants',
-  title: 'Free compute for everyone. Instant.',
-  lead: 'Live today: a free Linux workspace with no card, and GPU grants for your idea. More grant programs open by request.',
+  title: 'Compute for your idea.',
+  lead: 'Live today: GPU grants for your idea, and a Linux workspace to try. Workspaces: invite code or add credits. More grant programs open by request.',
 };
 
 // What is live right now (compute only).
@@ -49,7 +49,7 @@ export const PROGRAMS = [
     byUrl: '/',
     sprite: 'server',
     status: 'live',
-    body: 'Free Linux workspaces, in your browser or over ssh, and GPU grants for your idea.',
+    body: 'Linux workspaces in your browser or over ssh (invite code or add credits), and GPU grants for your idea.',
     links: [['Get a workspace', '/m'], ['Apply for a GPU', '/gpu#apply']],
   },
   {

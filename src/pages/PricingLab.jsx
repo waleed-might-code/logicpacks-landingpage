@@ -85,7 +85,7 @@ export default function PricingLab() {
       <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
         <Label>Pricing</Label>
         <h1 style={serif} className="mt-8 max-w-[16ch] text-[48px] leading-[0.98] text-ink sm:text-[80px]">Free to use.</h1>
-        <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">LogicPacks Workspaces run on our servers, with free time every day. The local tools run on your own computer.</p>
+        <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted">LogicPacks Workspaces run on our servers. Workspaces: invite code or add credits. The local tools run on your own computer.</p>
         <PlanTable />
         <p className="mt-4 max-w-[48rem] text-[14px] leading-relaxed text-muted">{PLAN_NOTE}</p>
         <div data-testid="paid-plan" className="mt-8 max-w-[44rem] rounded-2xl border border-muted bg-[#141413] p-6">

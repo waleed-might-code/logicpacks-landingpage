@@ -19,8 +19,8 @@ export const MONTHLY_LIVE = true;
 export const MONTHLY_HOURS = { guest: 10, free: 40, paid: 200, grant: 160 };   // active hours a month (an idle, asleep workspace does not count)
 const hours = (t) => `${MONTHLY_HOURS[t]} active hours a month`;
 export const TIME = MONTHLY_LIVE
-  ? { guest: hours('guest'), free: hours('free') + '. Plus 30 workspace credits, once.', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
-  : { guest: '15 minutes in 24 hours', free: '1.5 to 6 hours in 24 hours, depending on how busy we are. Plus 30 workspace credits, once.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
+  ? { guest: hours('guest'), free: 'Workspaces: invite code or add credits.', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
+  : { guest: '15 minutes in 24 hours', free: 'Workspaces: invite code or add credits.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
 // Free = compute only, the $1 plan = everything (Waleed 2026-12-23): no AI tokens or credits on Free or for guests.
 export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder code)', 'Grant'];   // invite-only during launch (Waleed 2026-12-24)
 // The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
@@ -31,7 +31,7 @@ export const POOL_FALLBACK = { tokens: '940 million', images: 67, video_seconds:
 export const POOL_EQ = snapOk(LIVE_POOL) ? { tokens: LIVE_POOL.tokens, images: LIVE_POOL.images, video_seconds: LIVE_POOL.video_seconds, gpu_minutes: LIVE_POOL.gpu_minutes, compute_hours: LIVE_POOL.compute_hours } : POOL_FALLBACK;
 export const POOL_LINE = poolLine(POOL_EQ);
 export const PLAN_ROWS = [
-  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', 'With a founder invite code, during launch. ' + PAID.how, 'Apply on your access page. A person decides.'],
+  ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code, then use an invite code or add credits.', 'With a founder invite code, during launch. ' + PAID.how, 'Apply on your access page. A person decides.'],
   ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or months of the paid plan'],
   ['Workspace time', TIME.guest, TIME.free, TIME.paid, TIME.grant],
   ['Workspaces', '1', '1', '1', '1'],
@@ -42,30 +42,30 @@ export const PLAN_ROWS = [
   ['Deployed apps', 'None', '3, wake on visit (always-on by spending hours)', '3 apps, 1 always-on (included)', '3'],
 ];
 // deployd/machines.py SIZES: medium has the same CPU and memory as small and more disk, and uses 2 workspace credits an hour.
-export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, Free or grants.';
+export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, invite codes or grants.';
 
 export const BUYS = [
   ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the paid plan, part of the month\'s one balance: up to 940 million on Default. No daily limit.'],
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
-  ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
+  ['Workspace credits', 'Time for workspaces and apps, after any time your plan includes.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
 export const REBALANCE = 'On the paid plan, AI, images and video use the month\'s one balance as you go. Rebalance moves what you have not used to GPU or extra workspace hours, up to 10 times a day. What is left ends with the month. Credits from grants stay in the type they were given for.';
 
 export const ZERO = [
-  ['Workspaces', 'They stop. Your files are kept. Start again when free time comes back.'],
-  ['Apps', 'They sleep. Nothing is deleted. They can wake when you have free time or credits again.'],
+  ['Workspaces', 'They stop. Your files are kept. Start again when your plan\'s time comes back, or add credits.'],
+  ['Apps', 'They sleep. Nothing is deleted. They can wake when you have time or credits again.'],
   ['Coding, images and video', 'New requests are refused until you have credits.'],
   ['GPUs', 'The GPU server is deleted, with the files on it. Copy your results off first.'],
 ];
-export const ZERO_NEXT = 'What to do next: wait for your free time or next month, add pay as you go credits, get the paid plan for AI, enter a code, or ask for a grant.';
+export const ZERO_NEXT = 'What to do next: wait for your plan\'s time to come back, add pay as you go credits, get the paid plan for AI, enter a code, or ask for a grant.';
 
 // ---- grants
 export const GIVES = [
   ['Coding tokens', '450,000', 'For OpenCode, your managed key and your apps.', 'Once per account.'],
   ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 36.', 'Up to 500 a day. We set the amount for each request.'],
   ['GPU credits', '60 by default', 'About an hour on a fast GPU. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run.'],
-  ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after your free daily time.', 'No daily limit. We set the amount for each request.'],
+  ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after any time your plan includes.', 'No daily limit. We set the amount for each request.'],
   ['The paid plan', '1 to 12 months', 'Everything in the paid plan, its monthly balance included, without paying.', 'We set the months for each request.'],
 ];
 export const GIVES_NOTE = 'With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.';
@@ -110,18 +110,18 @@ export const STEPS = [
   ['Review', 'A person reads every request. We do not have a fixed answer time.'],
   ['Decision', 'It shows on your access page. GPU form requests have their own status link. ' + NO_MAIL],
   ['Credits arrive', 'Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.'],
-  ['Use them', 'Workspaces and apps use your free daily time first, then credits.'],
+  ['Use them', 'Workspaces and apps use any time your plan includes first, then credits.'],
   ['Rebalance', 'This moves unused Free plan credits between types. Grant credits stay in their own type.'],
 ];
 export const EXPIRES = [
   ['Grant credits', 'No expiry date today.'],
   ['Free plan credits', 'After 30 days without use, the unspent part goes back.'],
-  ['Free daily time', 'Counted over the last 24 hours. Unused time does not carry over.'],
+  ['Plan time', 'Workspace time your plan includes. Unused time does not carry over.'],
   ['Signed-in workspace', 'Renew it every 7 days with one click. If you miss it, it stops and your files are kept.'],
 ];
 export const RENEWS = [
   ['Does a grant renew?', 'No. Grants do not renew by themselves, and there is no monthly top-up.'],
-  ['What comes back?', 'Workspace time, as the last 24 hours pass. The Free plan\'s daily limits reset at 00:00 UTC, but its total does not refill.'],
+  ['What comes back?', 'Only the workspace time your plan includes. The Free plan\'s daily limits reset at 00:00 UTC, but its total does not refill.'],
   ['When can I ask again?', 'As soon as your last request of that type is answered. The form gives coding tokens once per account. For more, write to hello@logicpacks.io.'],
   ['What do you look at?', 'Your reason and the amount. For the GPU form, your idea and your GitHub.'],
 ];

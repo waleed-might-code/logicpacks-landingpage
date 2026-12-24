@@ -511,7 +511,7 @@ describe('Home rotating hero word', () => {
     expect(HERO_WORDS.map((w) => w.word)).toEqual(['Skills', 'Tools', 'Compute', 'Environments', 'Keys', 'Templates']);
     HERO_WORDS.forEach((w) => expect(w.to).toMatch(/^\/(packs|install|machines|machines#images|docs\/keys|templates)$/));
     expect(HERO_WORDS.some((w) => /gpu|course/i.test(w.word + w.to))).toBe(false);
-    expect(screen.getByTestId('cards-title')).toHaveTextContent('Free compute for ambitious people.');
+    expect(screen.getByTestId('cards-title')).toHaveTextContent('Compute for ambitious people.');
     // Order: headline -> what you get (mission line) -> try it (cards) -> prompt bar.
     const order = ['headline', 'mission', 'cards-title', 'free-tier-line'].map((id) => screen.getByTestId(id));
     for (let k = 1; k < order.length; k++) expect(order[k - 1].compareDocumentPosition(order[k]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

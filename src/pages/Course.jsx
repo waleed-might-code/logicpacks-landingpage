@@ -447,7 +447,7 @@ function MachineBox({ lab }) {
         <SshGuide className="mt-4" />
         <p className="mt-3 text-[13px] leading-relaxed text-faint">
           {MACHINES.launcherLive && <>All your machines in the browser: <a href={launchUrl()} className={linkCls}>{launchUrl().replace('https://', '')}</a>. </>}
-          A guest key gets one machine: if you already use it for something else, <code className="font-mono text-[12px] text-muted">rm</code> that one or link a free account (3 machines). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
+          A guest key gets one machine: if you already use it for something else, <code className="font-mono text-[12px] text-muted">rm</code> that one or sign in for more machines (invite code or add credits). How machines work, credits and terms: <Link to="/machines" className={linkCls}>logicpacks.io/machines</Link>
         </p>
       </div>
     </section>

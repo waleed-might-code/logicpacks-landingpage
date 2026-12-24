@@ -26,10 +26,9 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
 
 - Guests get 15 minutes per 24 hours. A bar in the terminal shows the minutes left and when they come back; a reminder
   shows after 5 minutes and at 2 minutes left.
-- Signed-in people get more minutes per rolling 24 hours, and full access more again. The exact number moves with how
-  busy the servers are; the Billing page shows yours.
-- After the free minutes, compute credits are used: 1 credit is 1 hour of a small workspace. Everyone gets 30 at sign-up,
-  full access 300.
+- Signed-in workspaces: invite code or add credits. If your account already has workspace time, it stays; the Billing
+  page shows yours.
+- After that time, compute credits are used: 1 credit is 1 hour of a small workspace.
 - Only awake time counts. A workspace stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
   the servers are full).
 
@@ -68,7 +67,7 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
 
 ### Billing & grants
 
-The **Billing** link in the workspaces page shows: free minutes left and when they come back; your credits (Compute,
+The **Billing** link in the workspaces page shows: workspace time left (if your account has some) and when it comes back; your credits (Compute,
 GPU, AI tokens, video generation); the grants you received; your limits; which of your workspaces hold an API key; your
 email sending account and invite codes. **Request a grant** opens https://logicpacks.io/access, where all requests are
 made and answered. API keys: [api.md](api.md).

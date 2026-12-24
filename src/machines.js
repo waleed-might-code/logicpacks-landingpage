@@ -52,7 +52,7 @@ export const MACHINES = {
   title: 'A Linux workspace of your own, over plain ssh',
   lead: 'One command, nothing to install: every Mac, Linux and Windows 10+ computer has ssh. Your ssh key is your login. Files, installs and history stay between visits; snapshot, restore and archive whenever you like.',
   notice: FREE_TIER_NOTICE,
-  notice2: 'Free workspaces run on production-grade servers with redundancy. Snapshot often.',
+  notice2: 'Workspaces run on production-grade servers with redundancy. Snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
   connect: CONNECT_WAYS,
@@ -92,7 +92,7 @@ export const MACHINES = {
   credits: [
     'Same credits as LogicPacks Deploy. A workspace uses credits only while it runs; a stopped workspace costs nothing.',
     'A workspace stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
-    'A new key starts as a guest: 1 small workspace, 15 minutes a day (counted over the last 24 hours), no public ports, and it stops after 5 idle minutes. Signing in (Google or an email code on logicpacks.io/access) gives more time each day, more workspaces and public ports; the Free plan is invite only, with a waitlist and grants.',
+    'A new key starts as a guest: 1 small workspace, 15 minutes a day (counted over the last 24 hours), no public ports, and it stops after 5 idle minutes. Signing in (Google or an email code on logicpacks.io/access) gives more workspaces and public ports. Workspaces: invite code or add credits.',
     'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
     'At zero credits workspaces stop and are never deleted.',
   ],
