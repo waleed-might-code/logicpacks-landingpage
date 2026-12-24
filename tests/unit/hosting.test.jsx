@@ -26,6 +26,27 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     expect(JSON.stringify(HOSTING)).not.toMatch(/tariff|cost|price|rupee|pkr/i);
   });
 
+  it('the published files are uptime only (2026-12-24): no place, time zone, power, hardware, network, causes or forecast', () => {
+    expect(Object.keys(HOSTING).sort()).toEqual(['data_through', 'days', 'delay_hours', 'from', 'generated_at', 'hourly', 'incidents', 'uptime']);
+    expect(Object.keys(HOSTING.days).sort()).toEqual(['down_min', 'n', 'norecord_min', 'start', 'up_min']);
+    expect(Object.keys(HOSTING.hourly).sort()).toEqual(['n', 'start', 'up']);
+    for (const x of HOSTING.incidents) expect(Object.keys(x).sort()).toEqual(['minutes', 'start']);
+    const head = (f) => readFileSync(`public/hosting/${f}`, 'utf8').split('\n')[0];
+    expect(head('daily.csv')).toBe('day,up_min,down_min,norecord_min');
+    expect(head('hourly.csv')).toBe('hour_utc,server_answered_share');
+    expect(head('incidents.csv')).toBe('start_hour_utc,minutes');
+    expect(readdirSync('public/hosting').sort()).toEqual(['daily.csv', 'hourly.csv', 'incidents.csv', 'summary.json']);
+    const text = ['summary.json', 'daily.csv', 'hourly.csv', 'incidents.csv'].map((f) => readFileSync(`public/hosting/${f}`, 'utf8')).join('\n');
+    expect(text).not.toMatch(/pakistan|utc\+|grid|solar|inverter|battery|guard|gateway|forecast|watt|kwh|power|cause|internet|speedtest|bare.?metal/i);
+  });
+
+  it('/deploy names no place or hardware and no power cuts', () => {
+    at('/deploy');
+    expect(document.body.textContent).not.toMatch(/own hardware|power cut|data cent(er|re)|bare-metal/i);
+    const line = readFileSync('src/agent.js', 'utf8').split('\n').find((l) => l.includes("path: '/deploy'"));
+    expect(line).not.toMatch(/own hardware|power cut|pakistan/i);
+  });
+
   it('nothing published names a place below the country, an address, a person or another service', () => {
     const dir = 'public/hosting';
     const text = readdirSync(dir).filter((f) => /\.(json|csv)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
@@ -39,7 +60,7 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     const v = hostingView();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(HOSTING_TITLE);
     expect(screen.getByTestId('host-lead')).toHaveTextContent(HOSTING_LEAD);
-    expect(screen.getByTestId('host-stamp')).toHaveTextContent(`Uptime data: ${v.stamp.from} to ${v.stamp.through}.`);
+    expect(screen.getByTestId('host-stamp')).toHaveTextContent(`Uptime data: ${v.stamp.from} to ${v.stamp.through} UTC.`);
     expect(screen.getByTestId('host-stats')).toHaveTextContent(String(v.uptime.since_new_monitor.up_pct));
     for (const id of ['uptime-days', 'uptime-hours']) expect(screen.getByTestId(id).querySelector('svg[role=img]')).toHaveAttribute('aria-label');
     expect(screen.getByTestId('host-we-host')).toHaveTextContent(/Android workspacesplanned/);

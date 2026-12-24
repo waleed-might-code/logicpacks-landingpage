@@ -38,14 +38,14 @@ export const HOW_IT_RUNS = [
   "Frontends are built on your computer (or in your GitHub Action) and the build output is uploaded to LogicPacks. Every upload is a release; the last 5 are kept, so a rollback is instant. Hashed files (assets/app-1a2b3c.js) are cached by Cloudflare, pages are checked on every view so a new release shows at once.",
   'Every upload is checked: pages that copy another company\'s sign-in or payment form, wallet recovery-phrase forms, coin miners and programs (.exe, .apk, ...) are refused.',
   'Your LogicPacks key is the only credential. Our Cloudflare tokens stay on our servers; you never need a Cloudflare account (unless you pick --cloudflare).',
-  'Backends run on our own hardware, each app in its own container with CPU, memory and process limits, a read-only system, no access to our network or other apps, and outbound internet only (no outbound email port 25).',
+  'Backends are hosted by LogicPacks, each app in its own container with CPU, memory and process limits, a read-only system, no access to our network or other apps, and outbound internet only (no outbound email port 25).',
   'Your app lives at <app>-<you>.techrealm.online (previews at <branch>--<app>-<you>.techrealm.online). Files of the frontend are answered from the site; every other path goes to your backend, so /api/... needs no CORS.',
   'With --cloudflare, a custom domain on a backend creates a tunnel in YOUR Cloudflare account from your machine; only that one tunnel\'s run token goes to your app\'s box.',
   'Env values you set with `logicpacks deploy env set` are your app\'s runtime secrets: they are stored on the server that runs your app and passed to it as environment variables.',
 ];
 
 export const LIMITS = [
-  'Our own hardware, not a data center. A long power cut can pause backends; they shut down cleanly and start again by themselves when power returns.',
+  'Backends may pause briefly during maintenance; they shut down cleanly and start again by themselves.',
   'No uptime number is promised in early access. Do not host anything that must never go down, or payments.',
   '/data survives deploys and is snapshotted daily on the same server (7 days kept); that is not an off-site backup, so keep anything important in a real database too.',
   'Backends sleep after 10 minutes without requests; the next request wakes them (about 3 s) and nothing is lost on disk, but anything kept only in memory is gone, and websockets are not supported.',

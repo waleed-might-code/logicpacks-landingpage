@@ -5,7 +5,7 @@ const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 // production (logicpacks.io or a main/live-* build) hides parts that are not live yet; staged previews show them
 const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_CHECK_PROD === '1';
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
-// Waleed 2026-12-06: our compute is "our own hardware" / "our cluster", never home-hosted / homelab / in a home; only "Pakistan".
+// Host-neutral (2026-12-24): "hosted by LogicPacks"; no place, hardware, power or setup words (never home-hosted / homelab / in a home).
 const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', 'Lahore', 'Karachi', 'Islamabad', 'data centre', 'data center'];
 // Never on /grants or its twin (Waleed 2026-12-06): a reseller's name, the hosting place, or hosting-location words.
 // (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
@@ -71,12 +71,15 @@ const CHECKS = [
   // /how-we-host: host-neutral (2026-12-24): uptime only; no place, hardware, power or setup details on the page or its twin
   ['/how-we-host', 'text/html', ['Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Off cleanly, back on by itself.', 'Android workspaces', 'planned', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, ' Pakistan', '>Pakistan', 'power cut', 'Power cut', 'grid power', 'bare-metal', 'community gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
   ['/how-we-host.md', 'text/markdown', ['# Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Android workspaces'], [...NOT_HOME, ' Pakistan', 'power cut', 'grid', 'bare-metal', 'gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
-  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"forecast"', 'community gateway'], ['Lahore', '192.168.', '@', 'VPS', 'gateway Pi', 'homelab']],
-  ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min']],
+  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"uptime"'], ['Lahore', 'Pakistan', 'UTC+', '192.168.', '@', 'VPS', 'gateway', 'homelab', 'grid', 'solar', 'guard', 'forecast', 'cause', 'server_w', 'kwh', 'internet', 'dataset']],
+  ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min\n'], ['grid', 'solar', 'soc', 'server_', 'net_']],
+  ['/hosting/hourly.csv', 'text/csv', ['hour_utc,server_answered_share\n'], ['pakistan', 'watts']],
+  ['/hosting/incidents.csv', 'text/csv', ['start_hour_utc,minutes\n'], ['cause', 'guard', 'grid', 'pakistan']],
   ['/machines-page.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
   ['/index.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
   ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'production-grade servers'], NOT_HOME],
   ['/deploy/terms', 'text/html', ['No uptime promise', 'production-grade servers'], NOT_HOME],
+  ['/deploy.md', 'text/markdown', ['Backends may pause briefly during maintenance', 'hosted by LogicPacks'], [...NOT_HOME, 'own hardware', 'power cut', 'Pakistan']],
   ['/machines', 'text/html', ['production-grade servers'], NOT_HOME],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
   // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md stays the React page's text.
@@ -270,7 +273,7 @@ const SITE_BANNED = [
   // Add a phrase here whenever a release ships something the site used to call "not built".
   ['shipped-as-missing', /no spend cap|spend cap per key yet|per-key spend caps are not there yet|a call log you can (view|browse) per person|allow or block specific endpoints per person \(today|changing the rules by asking your agent\.|windows support for the cli \(today|HMAC-SHA256 keystream|standard library only|tested by independent security researchers/i, /^\/(changelog|packs|llms-full\.txt)/], // packs: pack text; llms-full: a course video transcript (lesson share-safely) still says "no spend cap per key yet" until it is re-recorded
 ];
-const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/*.json and .csv use "solar" as a data field name
+const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/* data files are checked by their own needles above
 const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi', 'CHASE/HIS solar H-alpha'];   // enCHASE pack: the Sun's spectra, not our power
 let siteFails = 0;
 const sitePaths = [...new Set([...CHECKS.map((c) => c[0]), '/machines/terms', '/deploy/terms', '/deploy/terms.md', '/docs/machines', '/machines.md', '/changelog.md', '/build', '/llms-full.txt', '/sitemap.xml'])];

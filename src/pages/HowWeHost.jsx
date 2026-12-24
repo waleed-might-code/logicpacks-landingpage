@@ -136,7 +136,7 @@ export default function HowWeHost() {
           <div className="flex items-end gap-4"><Sprite name="server" scale={4} /><p className="px-kicker pb-1">How we host</p></div>
           <h1 data-testid="host-title" className="px-font mt-8 max-w-[16ch] text-[40px] leading-[1.04] text-[#ece8df] sm:text-[64px]">{HOSTING_TITLE}</h1>
           <p data-testid="host-lead" className="mt-6 max-w-[42rem] text-[18px] leading-relaxed text-[#ece8df]">{HOSTING_LEAD}</p>
-          {v ? <p data-testid="host-stamp" className="mt-4 font-mono text-[12px] text-[#9a978f]">Uptime data: {v.stamp.from} to {v.stamp.through}.</p>
+          {v ? <p data-testid="host-stamp" className="mt-4 font-mono text-[12px] text-[#9a978f]">Uptime data: {v.stamp.from} to {v.stamp.through} UTC.</p>
             : <p className="mt-4 font-mono text-[12px] text-[#9a978f]">The data file is missing from this build, so no numbers are shown.</p>}
           <nav aria-label="On this page" data-md-skip="true" className="mt-8 flex flex-wrap gap-x-5 gap-y-3 font-mono text-[13px] text-[#9a978f]">
             {[...(v ? [['#uptime', 'Uptime']] : []), ['#how', 'Stops'], ['#what', 'What we host']].map(([h, t]) => <a key={h} href={h} className={`${link} inline-flex min-h-[32px] items-center`}>{t}</a>)}
@@ -171,7 +171,7 @@ export default function HowWeHost() {
             <Axis a={fmtDay(v.dates[0])} b={fmtDay(v.dates[v.d.n - 1])} />
             <Legend items={[[C.mint, 'answered'], [C.rose, 'no answer'], ['#3a404b', 'no record']]} />
           </Fig>
-          <Fig title="The last 14 days, hour by hour" caption="Green: every check answered. Amber: some. Red: none. Grey: no record.">
+          <Fig title="The last 14 days, hour by hour" caption="Hours in UTC. Green: every check answered. Amber: some. Red: none. Grey: no record.">
             <HourGrid start={v.h.hourly.start} up={v.h.hourly.up} label="Share of checks the main server answered in each of the last 336 hours" />
           </Fig>
         </Block>
