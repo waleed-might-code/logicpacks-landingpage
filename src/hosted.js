@@ -39,12 +39,12 @@ export const PLAN_ROWS = [
 export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. No card for guests, Free or grants.';
 
 export const BUYS = [
-  ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the $1 plan, part of the month\'s one balance: up to 880 million on Default. No daily limit.'],
+  ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the paid plan, part of the month\'s one balance: up to 880 million on Default. No daily limit.'],
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
-export const REBALANCE = 'Rebalance moves what you have not used of your $1 month between AI tokens, images and video, GPU and workspace hours, up to 10 times a day. The month starts mostly as AI, with some images and video so Creative Studio works right away. What is left ends with the month. Credits from grants stay in the type they were given for.';
+export const REBALANCE = 'Rebalance moves what you have not used of your month on the paid plan between AI tokens, images and video, GPU and workspace hours, up to 10 times a day. The month starts mostly as AI, with some images and video so Creative Studio works right away. What is left ends with the month. Credits from grants stay in the type they were given for.';
 
 export const ZERO = [
   ['Workspaces', 'They stop. Your files are kept. Start again when free time comes back.'],
