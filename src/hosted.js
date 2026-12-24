@@ -24,7 +24,7 @@ export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder cod
 // The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
 // the defaults (Default model, Creative Studio's preselected image and video, an RTX 4090, a small workspace). No money, no suppliers.
 export const POOL_EQ = { tokens: '940 million', images: 67, video_seconds: 55, gpu_minutes: 90, compute_hours: 150 };
-export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Mix them any way with Rebalance.`;
+export const POOL_LINE = `One balance each month: up to ${POOL_EQ.tokens} AI tokens on Default (fewer on Smarter), or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or up to ${POOL_EQ.compute_hours} extra workspace hours. Use it on any mix of them.`;
 export const PLAN_ROWS = [
   ['How you get it', 'Open a workspace. No sign-in.', 'Sign in with Google or an email code.', 'With a founder invite code, during launch. ' + PAID.how, 'Apply on your access page. A person decides.'],
   ['What it is', 'A quick try', 'Compute only: workspaces, terminal, editor and deploys. Or use your own AI key', 'Everything: coding AI, Creative Studio and more time', 'What a person gives for a project: GPU, workspace hours, AI, images and video, or months of the paid plan'],
@@ -45,7 +45,7 @@ export const BUYS = [
   ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
   ['Workspace credits', 'More time after your free daily time, for workspaces and apps.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
-export const REBALANCE = 'Rebalance moves what you have not used of your month on the paid plan between AI tokens, images and video, GPU and workspace hours, up to 10 times a day. The month starts mostly as AI, with some images and video so Creative Studio works right away. What is left ends with the month. Credits from grants stay in the type they were given for.';
+export const REBALANCE = 'On the paid plan, AI, images and video use the month\'s one balance as you go. Rebalance moves what you have not used to GPU or extra workspace hours, up to 10 times a day. What is left ends with the month. Credits from grants stay in the type they were given for.';
 
 export const ZERO = [
   ['Workspaces', 'They stop. Your files are kept. Start again when free time comes back.'],
