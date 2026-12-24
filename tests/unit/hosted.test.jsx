@@ -26,7 +26,7 @@ describe('what the hosted product gives', () => {
     const page = at('/pricing');
     for (const t of flat([H.PLANS, H.PLAN_ROWS, H.PLAN_NOTE, H.BUYS, H.REBALANCE, H.ZERO, H.ZERO_NEXT])) expect(page).toContain(t);
     // dollars only for the $1 plan's own price, fee and total (Waleed 2026-12-23) and the pay as you go amounts (2026-12-24); never a crossed-out "was" price
-    expect([...new Set(page.match(/\$\d+(\.\d+)?/g))].sort()).toEqual(['$0.38', '$1', '$1.38', '$25', '$5']);
+    expect([...new Set(page.match(/\$\d+(\.\d+)?/g))].sort()).toEqual(['$0.38', '$1', '$1.38', '$25', '$5', '$500']);
     expect(page).toContain(PAID.line);
     expect(page).toContain(PAYG.line);
     expect(page).toContain(PAYG.free);

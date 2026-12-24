@@ -17,7 +17,7 @@ export const PAID = {
 // ships before the registry's LP_PAYG switch is on: the page says what the product does today.
 export const PAYG = {
   live: true,
-  line: 'Pay as you go: add $5, $25 or any amount. Credits never expire and are used after your monthly plan; each call costs the model maker\'s public price.',
-  free: 'It works on Free too: AI, images, video and GPUs, paid per call. A card fee is added when you pay.',
+  line: 'Pay as you go: add $5, $25 or any amount up to $500. Credits never expire and are used after your monthly plan; each call costs the model maker\'s public price.',
+  free: 'It works on Free too: AI, images, video, GPUs and extra workspace hours (20 hours per $1), paid as you use them. A card fee is added when you pay.',
   href: '/access/?credits=1',
 };
