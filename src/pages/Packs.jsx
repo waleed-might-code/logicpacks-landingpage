@@ -83,6 +83,7 @@ export function PacksIndex({ initialTab = 'all' }) {
   const key = (ALL_TABS.find((t) => t.id === tab) || TABS[0]).key;
   const open = more || !!q || !!repo || tab !== initialTab || !featured.length;
   const totalUses = Object.values(usage?.packs || {}).reduce((s, u) => s + (u.total || 0), 0);
+  if (!packs.length) return <PacksEmpty />;
   return (
     <LabShell>
       <section className="mx-auto w-full max-w-[64rem] px-4 pb-24 pt-28 sm:px-8">
@@ -182,6 +183,26 @@ export function PacksIndex({ initialTab = 'all' }) {
   );
 }
 
+// No public packs (Waleed, 24 Dec 2026: the old packs were archived). One calm block, no empty tables or install lines.
+// ?gone=<space/pack>: an old pack address sent here by functions/_middleware.js.
+export function PacksEmpty() {
+  const gone = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('gone') : null;
+  return (
+    <LabShell>
+      <section data-testid="packs-empty" className="mx-auto w-full max-w-[44rem] px-4 pb-24 pt-28 sm:px-8">
+        <h1 style={serif} className="text-[40px] leading-none text-ink sm:text-[64px]">Packs</h1>
+        {gone ? <p className="mt-6 text-[15px] text-muted">The pack <code className="font-mono text-[13px] text-ink">{gone}</code> is no longer listed.</p> : null}
+        <p className="mt-6 text-[20px] leading-snug text-ink sm:text-[24px]">Packs are coming back soon.</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">Meanwhile, your workspaces have a Spaces beta: turn it on in Settings, Beta features.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="https://machines.techrealm.online/" className="rounded-full bg-ink px-5 py-2 text-[14px] text-[#141413]">Open your workspaces</a>
+          <Link to="/docs" className="rounded-full border border-line px-5 py-2 text-[14px] text-ink hover:border-muted">Read the docs</Link>
+        </div>
+      </section>
+    </LabShell>
+  );
+}
+
 function Section({ title, children }) {
   return (
     <section className="mt-10">
@@ -216,7 +237,7 @@ export function PackPage({ id }) {
       <LabShell>
         <section className="mx-auto max-w-[48rem] px-4 pb-24 pt-32 sm:px-8">
           <h1 style={serif} className="text-[40px] text-ink">{id}</h1>
-          <p className="mt-4 text-muted">Looking this pack up in the registry. If it does not appear, it is not public. <Link to="/packs" className="underline">All packs</Link></p>
+          <p className="mt-4 text-muted">{packs.length ? 'Looking this pack up in the registry. If it does not appear, it is not public.' : 'This pack is no longer listed. Packs are coming back soon.'} <Link to="/packs" className="underline">Packs</Link></p>
         </section>
       </LabShell>
     );

@@ -15,12 +15,11 @@ const CHECKS = [
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
   ['/how-it-works', 'text/html', ['Public posts, quoted as published. These people are not affiliated with LogicPacks.', '/flood/mitchellh.webp', 'twitter-tweet', 'https://hachyderm.io/@mitchellh/115940600863860342', 'Give them your real keys', 'How the developer gets started']],
   ['/index.md', 'text/markdown', ['LogicPacks: skills, tools and compute for AI agents.', '### Let someone work on your app without giving them your keys.', 'GPUs are never free by default', 'Share access, not keys.', "Only the owner's agent can change the rules", '## LogicPacks in brief', '**Trust and legal:**', 'A pack is everything the next agent or developer needs', 'Why not just ask your agent?', 'https://logicpacks.io/flood.md', 'https://logicpacks.io/setup.md', '…***', ...OPERATOR]],
-  ['/packs', 'text/html', ['Packs', 'logicpacks pack use', 'Trending (24h)', ...OPERATOR]],
-  ['/packs.md', 'text/markdown', ['# LogicPacks public packs', 'logicpacks pack use <space>/<pack>', '| Pack |']],
-  ['/packs.json', 'application/json', ['"packs"', '"install"', '"usage"']],
+  // No public packs since 24 Dec 2026 (Waleed: the old packs stay archived): /packs and its twins say they are coming back soon.
+  ['/packs', 'text/html', ['Packs', 'Packs are coming back soon.', ...OPERATOR]],
+  ['/packs.md', 'text/markdown', ['# LogicPacks public packs', 'Packs are coming back soon.']],
+  ['/packs.json', 'application/json', ['"packs"', '"usage"']],
   ['/flood.md', 'text/markdown', ['# The flood', 'Daniel Stenberg', 'https://x.com/tldraw/status/2011911073834672138']],
-  ['/packs/3d-blender-animation-public/3d-printing', 'text/html', ['3d-printing', 'logicpacks pack use 3d-blender-animation-public/3d-printing', 'Playbooks included', ...OPERATOR]],
-  ['/packs/3d-blender-animation-public/3d-printing.md', 'text/markdown', ['# 3d-printing', 'get_pack 3d-blender-animation-public/3d-printing']],
   ['/thesis', 'text/html', ['Bridging the gaps.', 'Built with LogicPacks', 'bringit', 'doless.work', 'An answer is not an outcome.', 'Human intent', 'Foundation models', 'Verified real-world outcome', 'Launch a startup.', ...OPERATOR]],
   ['/thesis.md', 'text/markdown', ['An answer is not an outcome.', 'No agent should have to rediscover', ...OPERATOR]],
   ['/how-it-works', 'text/html', ['Existing ecosystem', 'Test-verified', 'Reproducible', 'Measured cost', 'Reliability runs (ok / total)', 'Proven ways of doing work', 'Evidence improves it', 'Give your agent capabilities, not just tools.', '…***', 'run its checks and share it with @ahmed', 'use his Stripe key without seeing it', 'MCP, API and CLI access for any agent', 'LLM fine-tuning', 'A verified outcome is a unique outcome at level L2 or higher', 'type="text/markdown" href="https://logicpacks.io/how-it-works.md"', ...OPERATOR]],

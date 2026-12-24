@@ -37,7 +37,10 @@ export const SPACES_DESCRIPTION = `${LEAD.h1} ${LEAD.what} ${CODEBASE_ACCESS} ${
 // are written by agents reading these files, so it states the definition, how to use it, no onboarding, how a
 // pack differs from a skill or MCP server, and that the old collaborative-workspace description is out of date.
 // One number, one definition (2026-12-05 blind eval): public packs = packs listed in the public registry (/v1/packs).
-export const PACKS_COUNT_LINE = `Public packs: ${PACKS.packs.length} starter packs by the LogicPacks team in ${PACKS.spaces} spaces, listed at ${SITE_URL}/packs (live count: https://api.logicpacks.io/v1/stats, field "packs").`;
+// No public packs (Waleed, 24 Dec 2026: the old ones were archived): every line says so plainly instead of "0 packs".
+export const NO_PACKS = !PACKS.packs.length;
+export const NO_PACKS_LINE = 'Public packs: none listed right now; packs are coming back soon. Workspaces have a Spaces beta (Settings, Beta features).';
+export const PACKS_COUNT_LINE = NO_PACKS ? NO_PACKS_LINE : `Public packs: ${PACKS.packs.length} starter packs by the LogicPacks team in ${PACKS.spaces} spaces, listed at ${SITE_URL}/packs (live count: https://api.logicpacks.io/v1/stats, field "packs").`;
 
 export function leadMarkdown() {
   return [
@@ -63,7 +66,7 @@ export function leadMarkdown() {
     `- **What a pack is:** ${PACK_DEF} Packs are guardrails for agentic programming. Also described as ${SECONDARY_LINE.charAt(0).toLowerCase()}${SECONDARY_LINE.slice(1).replace(/\.$/, '')}: share working skills, notes and packs with your team and their agents, free, with no sign-up.`,
     `- **Why:** ${PROBLEM.points.map(([t]) => t).join('; ')}. ${BELIEF.title} Maintainers are closing their projects to drive-by AI contributions (sources: ${SITE_URL}/flood.md).`,
     `- **Open source:** ${OPEN.title} ${OPEN.text} Spec: ${OPEN.protocolRepo}. Three ways in: ${OPEN.cards.map((c) => `${c.title} (${c.text})`).join('; ')}`,
-    `- **${PACKS_COUNT_LINE}** Machine-readable: ${SITE_URL}/packs.json. Each has its level, required key names, usage and a one-line install (\`logicpacks pack use <space>/<pack>\`).`,
+    NO_PACKS ? `- **${NO_PACKS_LINE}**` : `- **${PACKS_COUNT_LINE}** Machine-readable: ${SITE_URL}/packs.json. Each has its level, required key names, usage and a one-line install (\`logicpacks pack use <space>/<pack>\`).`,
     `- **Setup (once):** You can ask your own agent (Claude Code, Cursor, Codex and others) to set it up; it runs the commands for you. It runs \`${LP_SH}\` on macOS or Linux (already have uv? \`${UVX} ...\` works too, or \`${PIPX}\`), then \`${CONNECT_AGENT}\` (or codex, opencode, cursor, gemini).${LIVE.macApp ? ` On a Mac you can install the LogicPacks app instead (\`${MAC_APP_BREW}\`).` : ''} In Claude.ai or ChatGPT, add the connector ${MCP_CONNECTOR} in Settings > Connectors, with no terminal. Guide: ${SITE_URL}/setup.md.`,
     `- **Then:** ask your agent for a task as usual, for example: "${TELL_EXAMPLES[0]}". A small built-in skill installed on your machine (a markdown file you can read, edit or delete) has it read your preferences, check your notes and look for a verified pack first. The pack runs on your computer and the job counts as done only when the pack's checks pass. This website sends your agent no instructions.`,
     '- **No onboarding:** no registration, no LogicPacks API key, no credits, no subscription. An @handle is only needed to push, share or review. Third-party APIs use your own keys; packs run on your own machines (renting a GPU is optional).',
@@ -150,7 +153,7 @@ export function homeFactsMarkdown(catalogue = null) {
     `- **The flood (public posts, quoted word for word, checked ${FLOOD[0] ? '2026-12-05' : ''}):** ${FLOOD.map((f) => `${f.author} (${f.date}, ${f.url})`).join('; ')}. Quotes: ${SITE_URL}/flood.md.`,
     `- **Digest vs pack:** ${DIGEST.line} ${DIGEST.rows.filter((r) => r.url).map((r) => `${r.name} (${r.url}, ${r.swap}): "${r.own}"`).join('; ')} (checked ${DIGEST.checked}).`,
     ...(CONVERTER.live ? [`- **From a GitHub link to a pack (${CONVERTER.label}):** ${HOW.map(([t, d]) => `${t}: ${d}`).join(' ')}`] : []),
-    `- **Public packs:** ${PACKS.packs.length} starter packs by the LogicPacks team, in ${PACKS.spaces} spaces: ${SITE_URL}/packs (JSON ${SITE_URL}/packs.json, markdown ${SITE_URL}/packs.md). Levels as the registry reports them (L1 executed, L2 checks passed 3 of 3 runs); usage is the registry's count of unique people per pack per day.`,
+    NO_PACKS ? `- **${NO_PACKS_LINE}**` : `- **Public packs:** ${PACKS.packs.length} starter packs by the LogicPacks team, in ${PACKS.spaces} spaces: ${SITE_URL}/packs (JSON ${SITE_URL}/packs.json, markdown ${SITE_URL}/packs.md). Levels as the registry reports them (L1 executed, L2 checks passed 3 of 3 runs); usage is the registry's count of unique people per pack per day.`,
     '- **Use cases:** share a working AI project with a friend so their agent can use it (keys stay in your vault, never seen); share an approach that works for you, as a note or skill, straight from Claude Code or any MCP agent.',
     `- **What it does for you:** you install it once (${PIPX}, the Mac app, or the Claude.ai/ChatGPT connector). After that your agent (Claude Code, Codex, Cursor and others) reads how you like things done, checks your notes and looks for a verified, reusable pack before improvising: a recipe for one job with its code, tools and checks. The pack runs on your own computer and the job counts as done only when the checks pass. Free, no sign-up.`,
     "- **Packs:** your agent uses packs from public spaces or your own private ones.",
@@ -519,6 +522,13 @@ ${f.map((p) => `- **[${p.name}](${u(`/packs/${p.id}`)})** (${p.level}).${p.saves
 }
 
 export function packsMarkdown() {
+  if (NO_PACKS) return `# LogicPacks public packs
+
+None listed right now. Packs are coming back soon.
+
+- Workspaces have a Spaces beta: ${'https://machines.techrealm.online/'} (Settings, Beta features).
+- Docs: ${u('/docs')}
+`;
   const usage = PACKS.usage;
   const n = (id) => usage?.packs?.[id]?.total || 0;
   return `# LogicPacks public packs
