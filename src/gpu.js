@@ -66,7 +66,7 @@ export const WAYS = [
     id: 'cpu',
     n: '03',
     title: 'No GPU needed',
-    body: 'Most web apps and APIs do not need a GPU. LogicPacks Deploy runs backends on bare-metal CPUs, free for students.',
+    body: 'Most web apps and APIs do not need a GPU. LogicPacks Deploy runs backends without one: invite code or add credits. Students: ask for a student invite code.',
     cmds: [],
   },
 ];
