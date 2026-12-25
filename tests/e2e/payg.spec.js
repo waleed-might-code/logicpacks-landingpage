@@ -197,7 +197,7 @@ test.describe('/pricing', () => {
       await page.route('https://api.logicpacks.io/**', (r) => r.fulfill({ status: 404, headers: CORS, body: '{}' }));
       await page.goto('/pricing');
       const line = page.getByTestId('payg');
-      await expect(line).toContainText('Pay as you go: add $5, $25 or any amount. Credits never expire and are used after your monthly plan');
+      await expect(line).toContainText('Pay as you go: add $5, $25 or any amount up to $500. Credits never expire and are used after your monthly plan');
       await expect(line).toContainText('It works on Free too');
       await expect(page.getByTestId('add-credits')).toHaveAttribute('href', '/access/?credits=1');
       await line.scrollIntoViewIfNeeded();
