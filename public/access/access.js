@@ -146,7 +146,7 @@
       el('p', { class: 'a-k', text: plan ? '$1 plan' : add ? 'add credits' : 'sign in' }),
       el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
       el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
-        : add ? 'Then add $5, $25 or any amount on a secure card page. Credits never expire.'
+        : add ? 'Then add $5, $25 or any amount up to $500 on a secure card page. The card fee is shown before you pay. Credits never expire.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
         : 'New here? Signing in makes your account. Workspaces: invite code or add credits. AI with your own key or pay as you go.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
@@ -432,6 +432,7 @@
     const what = { credit: 'Added', claw: 'Taken back', charge: 'Call', resolved: 'Settled', refund: 'Refund' };
     return el('div', { class: 'acard payg', id: 'credits' },
       el('h2', { text: 'Add credits' }),
+      el('p', { class: 'k-dim', text: 'Pay as you go, on any plan: AI, images, video, GPUs and extra workspace hours (20 hours per $1), at the model makers\' public prices.' }),
       S.paygNote ? el('p', { class: 'tag ok pnote', role: 'status', text: S.paygNote }) : null,
       pg.balance_unknown || left == null ? el('p', { class: 'v', text: '–' }) : el('p', { class: 'v' }, usd(left), el('small', { text: pg.negative ? 'credits' : 'credits left · never expire' })),
       pg.negative ? el('p', { class: 'pneg', text: 'Below zero because a payment was refunded or disputed. Add credits to use it again.' }) : null,

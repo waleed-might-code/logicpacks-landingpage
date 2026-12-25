@@ -14,7 +14,8 @@ same prices and the same credits.
 ## Models and prices
 
 Prices are in credits, per picture or per second of video. They follow the provider's price, so they can change; 70mm
-lite and its API panel always show the current one before you start.
+lite and its API panel always show the current one before you start. With pay as you go credits, a call costs the model
+maker's public list price in dollars (Billing, **What a call costs**).
 
 | Model | id | Kind | Price (credits) | Takes |
 |---|---|---|---|---|
@@ -124,8 +125,9 @@ takes a separate negative prompt). Without `--model` it picks the first model on
 ## Limits and running out of credits
 
 - Every call is checked against your balance first. Out of credits answers `402 out_of_credits` and **nothing is
-  charged**; ask for more on [logicpacks.io/access](https://logicpacks.io/access) (Grants tab). In 70mm lite the
-  Generate button pauses with that message until credits arrive.
+  charged**. Add pay as you go credits ($5, $25 or any amount up to $500; they never expire) at
+  [logicpacks.io/access/?credits=1](https://logicpacks.io/access/?credits=1), or ask for a grant on the Grants tab. In
+  70mm lite the Generate button pauses with that message until credits arrive.
 - Your key's own limits (spend per day and in total) and a daily limit per account apply; the error names the limit
   and when it resets (`resets_at`).
 - A provider failure on a picture is not charged. A failed video is given back.

@@ -232,10 +232,10 @@ export const DOCS = [
   { slug: 'mcp', title: 'Agents (MCP, lp agent)', summary: 'lp mcp for Claude Code, Codex, OpenCode, Cursor or Gemini CLI, the remote connector, and lp agent, the agent built into lp.' },
   { slug: 'ledgers', title: 'Ledgers', summary: 'logicpacks note / ledger / comment / inbox: shared markdown notebooks for you, your agents and the people you invite.' },
   { slug: 'deploys', title: 'Deploy your app', summary: 'lp login, then lp deploy: frontend and backend at one URL, previews per branch, instant rollback, GitHub Actions with one key, limits.' },
-  { slug: 'machines', title: 'Machines', summary: 'Hosted machines in your browser (guests, sign-in, time, stop, snapshots, billing, GPUs, email) and lp machine on your own computers.' },
+  { slug: 'machines', title: 'Machines', summary: 'Hosted machines in your browser (guests, sign-in, time, stop, snapshots, billing and pay as you go, GPUs, email) and lp machine on your own computers.' },
   { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
   { slug: 'security', title: 'Security', summary: 'Sandboxed machines, keys agents never see, managed keys, your local vault, and what is not covered.' },
-  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet (subscriptions, more apps, always-on deploys), each with what works today.' },
+  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet (more apps, always-on deploys), each with what works today.' },
 ];
 
 // The /docs index: which page answers what (people and agents).

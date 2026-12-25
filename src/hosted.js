@@ -115,6 +115,7 @@ export const STEPS = [
 ];
 export const EXPIRES = [
   ['Grant credits', 'No expiry date today.'],
+  ['Pay as you go credits', 'They never expire. Your monthly plan is used first, then these credits.'],
   ['Free plan credits', 'After 30 days without use, the unspent part goes back.'],
   ['Plan time', 'Workspace time your plan includes. Unused time does not carry over.'],
   ['Signed-in workspace', 'Renew it every 7 days with one click. If you miss it, it stops and your files are kept.'],

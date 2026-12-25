@@ -2,7 +2,6 @@
 
 Planned work that is not built yet. Everything else on this site describes what works today.
 
-- **Subscriptions.** Today AI, video, GPU and compute come from grants and invite codes; paid plans are "coming soon".
 - **More apps on hosted workspaces.** n8n, WordPress, VS Code and others show "Coming soon"; today: Terminal, Cyber, Python,
   Jupyter, Excalidraw, and OpenCode when signed in.
 - **Always-on deployments.** Today an app link sleeps with its workspace and wakes when opened (`lpm-serve`).

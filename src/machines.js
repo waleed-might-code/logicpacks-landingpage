@@ -122,6 +122,6 @@ export const MACHINE_TERMS = [
   `${FREE_TIER_NOTICE} No uptime promise. Snapshot often and keep anything important somewhere else too.`,
   'Each workspace is an isolated sandbox (gVisor) on its own network. We can stop or suspend any workspace at any time to protect the service or others.',
   'We store your handle, your ssh public keys, your workspaces, snapshots and archives, credit use and the IP address of new sign-ups (to limit abuse). Your LogicPacks token inside your workspace is yours and is revoked when the workspace is deleted.',
-  'Credits cannot be bought and have no cash value. Early access: limits, sizes and credit amounts can change.',
+  'Credits have no cash value. Pay as you go credits are bought in Billing and never expire; a refunded or disputed payment takes its credits back. Early access: limits, sizes and credit amounts can change.',
   'Contact: hello@logicpacks.io or WhatsApp +1 713 632 2262.',
 ];

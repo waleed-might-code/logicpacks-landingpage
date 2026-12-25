@@ -44,7 +44,7 @@ export const GPU_PAGE = {
   title: 'GPUs for builders',
   lead: 'Rent a community GPU by the hour from your own provider account, or apply for a GPU grant for your idea. Grants go to selected people.',
   sourceLine: 'Prices from independent GPU cloud providers',
-  payLine: 'Pay your provider directly (bring your own account) or apply for a grant.',
+  payLine: 'Pay your provider directly (bring your own account), apply for a grant, or add pay as you go credits.',
 };
 
 export const WAYS = [
@@ -85,7 +85,7 @@ export const SAFETY = [
 export const GPU_TERMS = [
   'GPU grants are for building: learning, research, open-source and products you are making. They are given to selected people at our discretion.',
   'Not allowed on any GPU we provide: crypto mining or any proof-of-work, password or hash cracking, attacks on other systems, scanning, spam, content that is illegal where you or the provider are, or content that sexualises minors.',
-  'A box that breaks these terms can be ended at once, its grant withdrawn and the account suspended. Credits have no cash value and cannot be bought, sold or moved.',
+  'A box that breaks these terms can be ended at once, its grant withdrawn and the account suspended. Grant credits have no cash value and cannot be bought, sold or moved.',
   'Boxes are temporary. Anything on a box is deleted when it stops. Copy your results off before your time or credits run out.',
   'Each grant GPU launch includes 100 GB of traffic, or 25 GB on some machines. Downloads and uploads count together. You see the limit of the machine before you confirm the launch, and a warning at 50% and 80%. At the limit billing stops. Where we save your results, the job stops, the results are saved and the box ends. Elsewhere you have 30 minutes to copy your files off; then the box ends and everything on it is deleted. Saving and copying count too: at 150% of the limit the box ends at once, even within those 30 minutes or when not everything is saved yet.',
   'We log usage of grant GPUs (account, GPU, price, start, end, credits). We do not read what is inside your box.',
@@ -98,7 +98,7 @@ export const FAQ = [
   ['Do I need a card for a grant?', 'No. A grant needs no card, no invoice and no GPU cloud account of your own. When the credits run out, the GPU stops and nothing is charged.'],
   ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
   ['What is a GPU credit?', `${CREDIT_UNIT}. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
-  ['Can I pay LogicPacks for GPU time?', 'Not now. Pay your provider directly with your own account, or apply for a grant.'],
+  ['Can I pay LogicPacks for GPU time?', 'Yes. Sign in and add pay as you go credits at logicpacks.io/access/?credits=1: $5, $25 or any amount up to $500, with the card fee shown before you pay. They never expire, and a GPU uses them per started minute while it runs. Or pay your provider directly, or apply for a grant.'],
   ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],
 ];
 

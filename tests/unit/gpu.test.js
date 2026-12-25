@@ -26,7 +26,7 @@ describe('gpu copy', () => {
     expect(all).not.toMatch(/free GPUs for everyone(?!\?)/i);
     expect(all).toMatch(/Is this free GPUs for everyone\?/);
     expect(all).not.toMatch(/\bmarkup of\b|we charge/i);
-    expect(GPU_PAGE.payLine).toBe('Pay your provider directly (bring your own account) or apply for a grant.');
+    expect(GPU_PAGE.payLine).toBe('Pay your provider directly (bring your own account), apply for a grant, or add pay as you go credits.');
     expect(all).toMatch(/aim to review within 24 hours/);
     expect(all).not.toMatch(/guaranteed within 24/i);
   });

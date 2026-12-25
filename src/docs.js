@@ -74,14 +74,18 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
 - Guest, no account: a workspace in the browser at https://machines.techrealm.online, 15 minutes a day (counted over the
   last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
   Guests get no key.
-- Free (Google or an email code on https://logicpacks.io/access): compute only. Workspaces (invite code or add credits),
-  the terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
+- Free (Google or an email code on https://logicpacks.io/access): compute only. Workspaces (new accounts: invite code or
+  add credits; older accounts keep their daily time), the terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
 - $1 plan (launch price): \$1 a month plus a \$0.38 card fee (\$1.38 a month), paid by card on https://logicpacks.io/access.
   Everything in Free, plus the coding AI in Multiplayer Coding (Default and Smarter) and Creative Studio, from one balance each
   month: up to ${POOL_EQ.tokens} AI tokens on Default, or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or
   up to ${POOL_EQ.compute_hours} extra workspace hours. Use it on any mix of them. 3 apps, 1 always-on included. Cancel any time.
   Invite only during launch: you need a founder invite code.
-- Pay as you go (Free too): add credits on https://logicpacks.io/access for AI, images, video, GPUs and extra workspace hours.
+- Pay as you go (Free too): in Billing on https://machines.techrealm.online/?view=billing (or https://logicpacks.io/access/?credits=1)
+  add \$5, \$25 or any amount from \$5 to \$500. The card fee is shown on top before you pay (\$5 is \$5.60). Credits never
+  expire and are used after your monthly plan. They pay for AI, images, video, GPUs and extra workspace hours (20 hours per
+  \$1) at the model makers' public list prices. New accounts can add up to \$25 a day in their first week. A refund or
+  dispute takes the credits back.
 - Grants for more: Grants on https://logicpacks.io/access.
 
 ## On your own computer

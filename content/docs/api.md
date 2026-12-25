@@ -16,12 +16,14 @@ A key looks like `lpk_<16 characters>_<43 characters>`. You can have up to 10 ke
 
 | Service | What it can do | Paid from |
 |---|---|---|
-| AI models | chat and code models | your AI tokens |
-| Images and video | image and video models | your video generation (creative) credit |
-| GPUs | launch, check and stop a GPU box | GPU credits |
-| Workspaces and apps | list, start and stop your own workspaces and apps | compute credits |
+| AI models | chat and code models | your AI tokens, then pay as you go credits |
+| Images and video | image and video models | your video generation (creative) credit, then pay as you go credits |
+| GPUs | launch, check and stop a GPU box | GPU credits, then pay as you go credits |
+| Workspaces and apps | list, start and stop your own workspaces and apps | compute credits, then pay as you go credits |
 
-A service you have no grant for is greyed out, with the reason. Ask for a grant on the **Grants** tab of the same page.
+A service you have no grant for is greyed out, with the reason. Ask for a grant on the **Grants** tab of the
+same page, or add pay as you go credits (https://logicpacks.io/access/?credits=1; see [machines.md](machines.md#pay-as-you-go)).
+With pay as you go credits, each call costs the model maker's public list price (Billing, **What a call costs**).
 
 Limits per key (leave empty for no limit; the key then stops when your own balance runs out):
 
@@ -177,7 +179,15 @@ Every refusal keeps the OpenAI error shape. Out of allowance, it adds these fiel
 
 - `limit` is `balance` (allowance used up), `daily` (a daily limit; `resets_at` and `resets_in_s` say when it resets, and
   the answer has a `Retry-After` header), `key_total` (the key's total limit) or `no_grant` (no grant for this service).
-- `request_grant_url` is where to ask for more. Subscriptions are not on sale yet (`"subscription": "coming_soon"`).
+- `request_grant_url` is where to ask for a grant. You can also add pay as you go credits at
+  https://logicpacks.io/access/?credits=1. The `subscription` field is left over from before the $1 plan; ignore it.
+
+Pay as you go answers carry `add_url` (where to add credits):
+
+- `402 payg_used_up`: not enough pay as you go credits for this call. `balance_usd` and `needed_usd` say how much.
+- `402 payg_negative`: the balance is below zero because a payment was refunded or disputed. Add credits to use it again.
+- `429 payg_day_max`: today's pay as you go limit for your account is reached; it opens again at 00:00 UTC (`Retry-After`).
+- `400 payg_not_priced`: that model is not on pay as you go. Pick another model.
 
 Other answers: 401 bad or deleted key, 403 service off for this key or no grant, 400 model not allowed, 413 request too
 large, 429 too fast or a limit reached, 503 the daily limit for everyone is reached (try after the reset time).

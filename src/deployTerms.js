@@ -9,7 +9,7 @@ export const TERMS = [
   'We store your email, handle, credit balance and use, deploy logs and the env values you set for your app. We never receive your Cloudflare token.',
   'Waitlist: we store your email only and send nothing until deploy opens in your country.',
   'Early access is open globally.',
-  'Backends run on compute credits: a free monthly allowance (no rollover) and grants you can apply for. Credits cannot be bought and have no cash value. At zero credits your apps sleep until the monthly reset or a grant; nothing is deleted.',
+  'Backends run on compute credits: your plan\'s hours, an invite code, a grant, or pay as you go credits bought in Billing. Credits have no cash value. At zero credits your apps sleep until you have time or credits again; nothing is deleted.',
   'Early access: features, limits, credit amounts and burn rates can change.',
   'Contact: hello@logicpacks.io or WhatsApp +1 713 632 2262.',
 ];

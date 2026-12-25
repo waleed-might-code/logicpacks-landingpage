@@ -26,9 +26,10 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
 
 - Guests get 15 minutes per 24 hours. A bar in the terminal shows the minutes left and when they come back; a reminder
   shows after 5 minutes and at 2 minutes left.
-- Signed-in workspaces: invite code or add credits. If your account already has workspace time, it stays; the Billing
-  page shows yours.
-- After that time, compute credits are used: 1 credit is 1 hour of a small workspace.
+- Signed-in workspaces: new accounts need an invite code or credits. Older accounts keep their daily workspace time; the
+  Billing page shows yours.
+- After that time, workspace credits are used: 1 credit is 1 hour of a small workspace. Pay as you go credits pay for
+  extra hours too: 20 hours of a small workspace per $1 (medium uses them twice as fast).
 - Only awake time counts. A workspace stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
   the servers are full).
 
@@ -72,6 +73,21 @@ GPU, AI tokens, video generation); the grants you received; your limits; which o
 email sending account and invite codes. **Request a grant** opens https://logicpacks.io/access, where all requests are
 made and answered. API keys: [api.md](api.md).
 
+### Pay as you go
+
+Anyone signed in can add credits, on Free too (guests sign in first).
+
+- Open **Billing** (https://machines.techrealm.online/?view=billing) or https://logicpacks.io/access/?credits=1 and
+  press **Add $5**, **Add $25**, or type any amount from $5 to $500.
+- A card fee is added on top and shown before you pay ($5 of credits is $5.60).
+- Credits never expire. Your monthly plan is used first, then these credits.
+- They pay for AI, images, video, GPUs and extra workspace hours (20 hours per $1), at the model makers' public list
+  prices. **What a call costs** in Billing lists them.
+- New accounts can add up to $25 a day in their first week.
+- A declined card shows in Billing as "didn't go through, nothing was charged". Try again or use another card.
+- If a payment is refunded or disputed, its credits are taken back. A balance below zero has to be topped up before it
+  can be used again.
+
 ### Ways in
 
 - Browser: https://machines.techrealm.online, then Start.
@@ -98,7 +114,7 @@ Share it with chosen people instead: [sharing.md](sharing.md). Always-on deploym
 
 ### GPUs
 
-With a GPU grant (or GPU credits), from inside a workspace:
+With a GPU grant, GPU credits or pay as you go credits, from inside a workspace:
 
 ```sh
 lp gpu prices                 # what each GPU costs now
@@ -108,7 +124,7 @@ lp gpu status                 # check nothing is still running
 ```
 
 GPU credits are GPU time: a bigger card uses them faster, per started minute while the box runs. The box stops at zero credits or at
-its time limit, and everything on it is deleted: copy results off first. Apply for a grant at https://logicpacks.io/access.
+its time limit, and everything on it is deleted: copy results off first. Apply for a grant or add credits at https://logicpacks.io/access.
 More: [/gpu](https://logicpacks.io/gpu).
 
 ### Email sending
