@@ -76,11 +76,11 @@
       e.preventDefault(); err.textContent = '';
       const v = inp.value.trim(); if (!v) return;
       try {
-        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.plan ? (r.redeemed.plan === 'pending' ? 'Invite accepted: your Free plan unlocks when your sign-up is approved.' : 'You\'re in: Free plan unlocked.') : r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : 'Code accepted. You have full access.'; render(); }
+        if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.plan ? (r.redeemed.plan === 'pending' ? 'Invite accepted: your Free plan unlocks when your sign-up is approved.' : 'You\'re in: Free plan unlocked.') : r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : r.redeemed.invited ? '$1 plan invite accepted. Get the $1 plan below.' : 'Code accepted. You have full access.'; render(); if (r.redeemed.invited && !r.redeemed.already && S.prof && S.prof.paid && !['active', 'granted', 'canceling', 'past_due'].includes(S.prof.paid.state)) payDlg(S.prof.paid); }
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
           if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
-          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'plan' ? 'Free plan invite.' : r.kind === 'event' ? 'Free plan event code.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
+          keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'founder' ? '$1 plan invite.' : r.kind === 'plan' ? 'Free plan invite.' : r.kind === 'event' ? 'Free plan event code.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
       } catch (x) { err.textContent = x.message; }
@@ -145,7 +145,7 @@
     $app.append(el('section', { class: 'a-hero' },
       el('p', { class: 'a-k', text: plan ? '$1 plan' : add ? 'add credits' : 'sign in' }),
       el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
-      el('p', { class: 'a-lede', text: plan ? 'Sign in first, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours.'
+      el('p', { class: 'a-lede', text: plan ? 'The $1 plan is invite-only during launch. Sign in, enter your founder code, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours. No code? Free works, with pay as you go.'
         : add ? 'Then add $5, $25 or any amount up to $500 on a secure card page. The card fee is shown before you pay. Credits never expire.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
         : 'New here? Signing in makes your account. Workspaces: invite code or add credits. AI with your own key or pay as you go.' }),
