@@ -346,20 +346,20 @@ export const VIBE = () =>
 // The pitch block (Waleed 2026-12-05): the same words in /index.md, llms.txt, the JSON-LD FAQ and the visible
 // "For AI agents & details" <details> at the bottom of the home page. No hidden text anywhere.
 // The lead (Waleed 2026-12-05). Free facts from /machines and /machines/terms as of 2026-12-05: a new ssh key is a
-// guest with 1 small machine, 15 minutes a day (rolling 24 hours), 3 GB storage (server values 2026-12-18); the Free plan
+// guest with 1 small machine, 10 active hours a month (UTC calendar month, LPM_MONTHLY 2026-12-25; hosted.js MONTHLY_HOURS), 3 GB storage; the Free plan
 // is invite only (not claimed as open). GPU grants: web form at /gpu (live, checked 2026-12-05; the gpu CLI is 1.0.22).
 export const LEAD = {
   h1: 'Skills, tools and compute for AI agents.',
   what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. It also teaches how to share a codebase properly: who should get access, how licences work, how to share with the right keys, and how to take access back. An initiative to close the AI gap in emerging countries.',
-  free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 15 minutes a day, in the browser at machines.techrealm.online or `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
+  free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 10 active hours a month, in the browser at machines.techrealm.online or `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
 // Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
-// as live on 2026-12-18: guest = 1 small machine, 15 minutes a day; web/jupyter/code sign-in link;
+// as live on 2026-12-18 (guest time updated 2026-12-25): guest = 1 small machine, 10 active hours a month; web/jupyter/code sign-in link;
 // images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 14 lessons +
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
-  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 15 minutes a day, and it runs on production-grade servers with redundancy.'],
+  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 10 active hours a month, and it runs on production-grade servers with redundancy.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
   // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
   ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],

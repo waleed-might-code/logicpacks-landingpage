@@ -595,7 +595,7 @@ describe('Home launch cards (Waleed 2026-12-05: free compute, machines provision
     renderAt('/');
     const line = screen.getByTestId('free-tier-line');
     expect(line).toHaveTextContent(FREE_LINE);
-    expect(FREE_LINE).toMatch(/15 minutes a day/);
+    expect(FREE_LINE).toMatch(/10 active hours a month/);
     expect(line).toHaveTextContent(FREE_TIER_NOTICE.split('. ')[0]);
     expect(within(line).getByRole('link', { name: 'Details and more tools' })).toHaveAttribute('href', '/machines');
     expect(line).toHaveAttribute('title', FREE_TIER_NOTICE);

@@ -3,7 +3,7 @@
 // (scripts/sync-release.mjs), these are the interim docs written from the release
 // spec, and each carries the "coming in this release" banner while its part is not live.
 import { marked } from 'marked';
-import { POOL_EQ } from './hosted.js';
+import { MONTHLY_HOURS, POOL_EQ } from './hosted.js';
 import { CONNECT_AGENT, DOCS, INSTALL_REPO_LINE, LIVE, LP_SH, UVX, MAC_APP_BREW, MAC_APP_SH, MCP_CONNECTOR, PIPX } from './release';
 import { trustMarkdown } from './spacesMd';
 import { teamSpacesMarkdown } from './teamSpaces';
@@ -71,11 +71,13 @@ LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows wh
 
 ## Plans and limits
 
-- Guest, no account: a workspace in the browser at https://machines.techrealm.online, 15 minutes a day (counted over the
-  last 24 hours) of Terminal, Python, Jupyter, the cyber lab or Excalidraw. An idle guest workspace stops after 5 minutes.
-  Guests get no key.
+- Workspace time is active hours per calendar month (UTC): guests ${MONTHLY_HOURS.guest}, Free ${MONTHLY_HOURS.free}, the \$1 plan ${MONTHLY_HOURS.paid}, a grant
+  ${MONTHLY_HOURS.grant}. Asleep time does not count (an idle tab sleeps after 15 quiet minutes). At the limit the workspace pauses, nothing
+  is lost, until the 1st at 00:00 UTC; with pay as you go credits you get extra hours instead.
+- Guest, no account: a workspace in the browser at https://machines.techrealm.online of Terminal, Python, Jupyter, the
+  cyber lab or Excalidraw. Guests get no key.
 - Free (Google or an email code on https://logicpacks.io/access): compute only. Workspaces (new accounts: invite code or
-  add credits; older accounts keep their daily time), the terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
+  add credits; older accounts keep their monthly hours), the terminal, the editor and 3 apps that wake on visit (always-on by spending hours). AI with your own key or pay as you go.
 - $1 plan (launch price): \$1 a month plus a \$0.38 card fee (\$1.38 a month), paid by card on https://logicpacks.io/access.
   Everything in Free, plus the coding AI in Multiplayer Coding (Default and Smarter) and Creative Studio, from one balance each
   month: up to ${POOL_EQ.tokens} AI tokens on Default, or up to ${POOL_EQ.images} images, or up to ${POOL_EQ.video_seconds} seconds of video, or up to ${POOL_EQ.gpu_minutes} GPU minutes, or

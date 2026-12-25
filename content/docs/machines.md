@@ -24,14 +24,15 @@ Sign in with Google or an email code at https://logicpacks.io/access. The same a
 
 ### Time
 
-- Guests get 15 minutes per 24 hours. A bar in the terminal shows the minutes left and when they come back; a reminder
-  shows after 5 minutes and at 2 minutes left.
-- Signed-in workspaces: new accounts need an invite code or credits. Older accounts keep their daily workspace time; the
-  Billing page shows yours.
+- Workspace time is counted in active hours per calendar month (UTC): guests 10, Free 40, the $1 plan 200, a grant 160.
+  Guests need no sign-in.
+- Signed-in workspaces: new accounts need an invite code or credits. Older accounts keep their monthly hours; the Billing
+  page shows yours.
+- At your monthly hours the workspace pauses (nothing is lost) until the 1st at 00:00 UTC. With pay as you go credits a
+  signed-in account gets extra hours instead.
 - After that time, workspace credits are used: 1 credit is 1 hour of a small workspace. Pay as you go credits pay for
   extra hours too: 20 hours of a small workspace per $1 (medium uses them twice as fast).
-- Only awake time counts. A workspace stops itself when idle: guests after 5 minutes, others after about 30 (sooner when
-  the servers are full).
+- Only awake time counts. An idle tab sleeps after 15 quiet minutes, and asleep time does not count.
 
 ### Stop, snapshots, delete
 

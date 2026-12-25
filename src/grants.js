@@ -23,7 +23,7 @@ export const LIVE_NOW = [
     id: 'machine',
     sprite: 'terminal',
     title: 'A free Linux workspace',
-    body: `1 ${GUEST_FREE.size} workspace, ${GUEST_FREE.minutes} minutes a day. No card, no form.`,
+    body: `1 ${GUEST_FREE.size} workspace, ${GUEST_FREE.hours} active hours a month. No card, no form.`,
     cmd: FRONT,
     links: [['Open in browser', '/m'], ['How it works', '/machines']],
   },

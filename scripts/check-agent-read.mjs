@@ -83,8 +83,8 @@ const CHECKS = [
   ['/machines', 'text/html', ['production-grade servers'], NOT_HOME],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
   // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md stays the React page's text.
-  ['/grants', 'text/html', ['15 minutes free.', 'Apply now', 'How grants work.', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
-  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 15 minutes a day', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
+  ['/grants', 'text/html', ['10 hours a month free.', 'Apply now', 'How grants work.', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
+  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
   ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],

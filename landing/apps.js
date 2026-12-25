@@ -20,7 +20,7 @@
   // the machines: no product to compare with, so the first line says how they start
   const CARDS = (window.LPflags && window.LPflags.cards) || null, HIDE = new Set(((window.LPflags && window.LPflags.hide) || []).filter(k => k !== 'n8n'));   // n8n stays below the hero, as before
   for (const k of HIDE) delete DB[k];
-  for (const [k, name, glyph] of [['python', 'Python', '>>>'], ['cyber', 'Cyber', '#'], ['terminal', 'Terminal', '$']]) if (CARDS && CARDS.includes(k)) DB[k] = { name, glyph, alt: '', say: ['15 minutes free.', 'No sign-in.'], img: 'assets/apps/' + k + '.png', app: true, launch: 'https://machines.techrealm.online/?run=' + k };
+  for (const [k, name, glyph] of [['python', 'Python', '>>>'], ['cyber', 'Cyber', '#'], ['terminal', 'Terminal', '$']]) if (CARDS && CARDS.includes(k)) DB[k] = { name, glyph, alt: '', say: ['10 hours a month free.', 'No sign-in.'], img: 'assets/apps/' + k + '.png', app: true, launch: 'https://machines.techrealm.online/?run=' + k };
   // what is really running: instances (apps.live.json) and the verified catalog (catalog.json). Neither has to exist.
   let hostUp = false, hostAt = 0, pnTok = null;
   const REACH = {}; const reach = u => REACH[u] || (REACH[u] = (() => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 5000); return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }).then(() => true, () => false).finally(() => clearTimeout(to)); })());
@@ -181,7 +181,7 @@
     res.forEach((e, i) => { const a = DB[e.key] || {}, li = document.createElement('li'); if (i === fdSel) li.className = 'on';
       if (e.tool) { li.classList.add('tool'); const t = document.createElement('div'); t.className = 't tg'; t.textContent = e.glyph; const s = document.createElement('span'); s.innerHTML = '<b></b><small></small>'; s.firstChild.textContent = e.name;
         const GEN = ['code', 'github', 'google'], qw = q.split(/\s+/).filter(w => w.length > 2), hit = e.alt_to.find(n => n.toLowerCase().startsWith(q)) || e.alt_to.find(n => n.toLowerCase().split(/[^a-z0-9]+/).some(x => !GEN.includes(x) && qw.some(w => w === x || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.length >= 5 && lev(w, x) <= 1))));   /* the product is named only when it is what was typed */
-        s.lastChild.textContent = [e.way === 'Start' ? '15 minutes free, no sign-in' : e.way || NOTYET, e.outcome, hit ? 'in place of ' + hit : ''].filter(Boolean).join(' · '); li.append(t, s);
+        s.lastChild.textContent = [e.way === 'Start' ? '10 hours a month free, no sign-in' : e.way || NOTYET, e.outcome, hit ? 'in place of ' + hit : ''].filter(Boolean).join(' · '); li.append(t, s);
         li.addEventListener('click', () => pick(e.key, li)); li.addEventListener('pointermove', () => { if (fdSel !== i) { fdSel = i; [...fdList.children].forEach((c, j) => c.classList.toggle('on', j === i)); } }); fdList.appendChild(li); return; }
       let t; const src = a.img && !a.noimg ? a.img : ''; if (src) { t = new Image(); t.loading = 'lazy'; t.src = src; t.alt = ''; t.onerror = () => { const d = document.createElement('div'); d.className = 't'; t.replaceWith(d); }; } else { t = document.createElement('div'); t.className = 't'; }
       const s = document.createElement('span'); s.innerHTML = '<b>' + mark(e.key) + '</b><small></small>'; s.firstChild.append(e.name);   /* a real mark or none, never a letter in a ring */

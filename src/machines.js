@@ -1,6 +1,7 @@
 // /machines: LogicPacks Machines (persistent dev machines over plain ssh). Single source for the page, its markdown twin
 // and the terms (/machines/terms). Numbers match deployd/machines.py on hand/machines (logicpacks-spaces).
 import { FREE_TIER_NOTICE, PAID_TIER_WAITLIST, PAID_TIER_NOTE } from './computeNotice';
+import { MONTHLY_HOURS } from './hosted.js';
 
 // The ssh front door. Change the port here only (2200 today; plain 22 once the second IPv4 lands).
 export const MACHINE_HOST = 'm.logicpacks.io';
@@ -27,10 +28,10 @@ const FRONT_T = `ssh -t ${MACHINE_PORT_ARGS} ${MACHINE_HOST}`;
 // cyber, claude, codex, jupyter, python; opencode (2026-12-06, the terminal app in 12 s).
 // Held: T3 Code (no card). OpenCode: starts over ssh; a chat with its free model is not yet confirmed, so no model claim.
 const BROWSER_VIA_SSH = `In the browser: ${FRONT} web prints a one-time sign-in link.`;
-// What "free" means for a visitor who clicks a card (live server values 2026-12-18: machines.py PLANS guest = 1 small
-// workspace, 5 idle minutes; mcap GUEST_MIN = 15 minutes per rolling 24 hours, then sign in). Keep in step with setup.md.
-export const GUEST_FREE = { minutes: 15, size: 'small' };
-export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux workspace, ${GUEST_FREE.minutes} minutes a day, no card, no sign-up form.`;
+// What "free" means for a visitor who clicks a card (live 2026-12-25: deployd/mlimits.py, LPM_MONTHLY=1: guest = 1 small
+// workspace, active hours per UTC calendar month from hosted.js MONTHLY_HOURS). Keep in step with setup.md.
+export const GUEST_FREE = { hours: MONTHLY_HOURS.guest, size: 'small' };
+export const FREE_LINE = `Free: a ${GUEST_FREE.size} Linux workspace, ${GUEST_FREE.hours} active hours a month, no card, no sign-up form.`;
 // Pop-up terminal (Waleed 2026-12-05: "when u click it opens terminal in browser right there as a pop up"). It uses the
 // Machines agent's embed (<lp-machine run=… source="home"> from EMBED_SCRIPT; the embed draws the terms, the outage note
 // and the Start button itself). Flip `popupLive` per tool only when the Machines agent confirms that tool works for a
@@ -92,7 +93,7 @@ export const MACHINES = {
   credits: [
     'Same credits as LogicPacks Deploy. A workspace uses credits only while it runs; a stopped workspace costs nothing.',
     'A workspace stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
-    'A new key starts as a guest: 1 small workspace, 15 minutes a day (counted over the last 24 hours), no public ports, and it stops after 5 idle minutes. Signing in (Google or an email code on logicpacks.io/access) gives more workspaces and public ports. Workspaces: invite code or add credits.',
+    `A new key starts as a guest: 1 small workspace, ${MONTHLY_HOURS.guest} active hours a month (UTC calendar month; asleep time does not count), no public ports. Signing in (Google or an email code on logicpacks.io/access) gives more workspaces and public ports. Workspaces: invite code or add credits.`,
     'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
     'At zero credits workspaces stop and are never deleted.',
   ],
