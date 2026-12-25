@@ -21,7 +21,7 @@ describe('always-on deploys are live, not roadmap', () => {
 describe('pricing table, Free workspace time', () => {
   it('says where the hours come from, not the tagline', () => {
     expect(TIME.free).not.toMatch(/^Workspaces:/);
-    expect(TIME.free).toMatch(/invite code or credits/);
+    expect(TIME.free).toMatch(/invite code, or pay as you go credits/);
     expect(PLAN_ROWS.find((r) => r[0] === 'Workspace time')[2]).toBe(TIME.free);
   });
 });
