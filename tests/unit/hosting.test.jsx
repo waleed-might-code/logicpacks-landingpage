@@ -100,10 +100,11 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
   });
 
   it('the (i) next to the servers line is a labelled link to the page on /, /machines, /machines/terms and /deploy/terms', () => {
+    let seen = 0;
     for (const path of ['/', '/machines', '/machines/terms', '/deploy/terms']) {
       const { unmount } = at(path);
-      const links = screen.getAllByTestId('host-info');
-      expect(links.length).toBeGreaterThanOrEqual(1);
+      const links = screen.queryAllByTestId('host-info');   // only where a line still names our servers (the free notice no longer does: fresh eyes 25)
+      seen += links.length;
       for (const a of links) {
         expect(a.tagName).toBe('A');
         expect(a).toHaveAttribute('href', HOSTING_URL);
@@ -113,5 +114,6 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
       }
       unmount();
     }
+    expect(seen).toBeGreaterThanOrEqual(1);
   });
 });
