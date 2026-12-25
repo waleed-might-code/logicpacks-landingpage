@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PLAN_ROWS, TIME } from '../../src/hosted.js';
 
-const doc = (n) => readFileSync(new URL(`../../content/docs/${n}.md`, import.meta.url), 'utf8');
+const doc = (n) => readFileSync(`content/docs/${n}.md`, 'utf8');
 
 describe('always-on deploys are live, not roadmap', () => {
   it('roadmap and machines.md no longer call them planned', () => {
