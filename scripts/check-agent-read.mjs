@@ -41,12 +41,12 @@ const CHECKS = [
   ['/protocol', 'text/html', ['An open protocol for agent capabilities.', 'Works with any MCP client.', 'The knowledge is free.']],
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
-  ['/pricing', 'text/html', ['Free to use.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
+  ['/pricing', 'text/html', ['Free to start.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
   ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
   ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
-  ['/pricing.md', 'text/markdown', ['Free to use.', '| AI, images and video | None | Your own key, or pay as you go | One balance each month: up to ', 'When you reach zero', 'Optional rented GPUs', ...OPERATOR]],
+  ['/pricing.md', 'text/markdown', ['Free to start.', '| AI, images and video | None | Your own key, or pay as you go | One balance each month: up to ', 'When you reach zero', 'Optional rented GPUs', ...OPERATOR]],
   ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
@@ -151,7 +151,7 @@ const CHECKS = [
   ['/numbers/2026-12.json', 'application/json', ['"month": "2026-12"', 'pypi_downloads_30d']],
   ['/trust', 'text/html', ['Reports received through GitHub private reporting: 0', "90 days", 'open source', '/numbers']],
   ['/trust.md', 'text/markdown', ['Reports received through GitHub private reporting', '90 days']],
-  ['/pricing', 'text/html', ['Free to use.', 'What will never cost money', 'For companies: Enterprise'], ['Launching soon']],
+  ['/pricing', 'text/html', ['Free to start.', 'What will never cost money', 'For companies: Enterprise'], ['Launching soon']],
   ['/machines/terms', 'text/html', ['never deleted because you ran out of credits', 'about 6 minutes ahead', 'after 7 days for guests and 14 days with an account', 'at least 30 days', 'main server']],
   ['/packs/contribute', 'text/html', ['Write one of the first 30 packs.', 'pack new', '--runs 3', 'examples/valid', 'Good first packs'], ['$50']],
   ['/build', 'text/html', ['Shipped', 'Nothing here yet']],
@@ -309,7 +309,7 @@ if (!base.includes('localhost')) {
 if (!base.includes('localhost')) {
   const res = await fetch(base + '/pricing', { headers: { Accept: 'text/markdown' } });
   const body = await res.text();
-  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to use.');
+  const ok = (res.headers.get('content-type') || '').includes('text/markdown') && body.includes('Free to start.');
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} Accept: text/markdown on /pricing -> ${res.headers.get('content-type')}`);
   for (const [path, needle] of [['/index.md', '## LogicPacks in brief'], ['/docs/setup', '# LogicPacks setup guide'], ['/learn', 'Learn to build with AI agents.'], ['/learn/skills', '# What are skills and Super Skills?'], ['/about', "## Why it's called LogicPacks"]]) {

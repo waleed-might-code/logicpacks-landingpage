@@ -244,7 +244,7 @@ describe('Story, research and pricing', () => {
 
   it('/pricing: only what is live, self-host free and enterprise via WhatsApp (no managed tier, no "soon")', async () => {
     const { container } = renderAt('/pricing');
-    expect(screen.getByRole('heading', { level: 1, name: 'Free to use.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Free to start.' })).toBeInTheDocument();
     expect(screen.getByTestId('plan-free')).toHaveTextContent('Free');
     expect(screen.queryByTestId('plan-managed')).toBeNull();
     // Waleed 2026-12-23: Pro became the $1 plan (launch price); nothing on the page is "coming soon"
