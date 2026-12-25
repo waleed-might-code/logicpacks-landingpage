@@ -166,7 +166,7 @@ Every refusal keeps the OpenAI error shape. Out of allowance, it adds these fiel
 
 ```json
 {"error": {
-  "message": "out of credits: your AI allowance is used up. Ask for a grant at logicpacks.io/access (subscriptions are coming soon)",
+  "message": "out of credits: your AI allowance is used up. Add pay as you go credits at logicpacks.io/access/?credits=1, or ask for a grant at logicpacks.io/access",
   "type": "insufficient_quota",
   "code": "out_of_credits",
   "limit": "balance",
