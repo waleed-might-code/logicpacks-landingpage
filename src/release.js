@@ -235,7 +235,7 @@ export const DOCS = [
   { slug: 'machines', title: 'Machines', summary: 'Hosted machines in your browser (guests, sign-in, time, stop, snapshots, billing and pay as you go, GPUs, email) and lp machine on your own computers.' },
   { slug: 'repo', title: 'Repo packs', summary: 'A pack inside your repo: logicpacks init --repo, logicpacks up (real keys or local mocks, no account), rules checked on every PR, contributor access, badge.' },
   { slug: 'security', title: 'Security', summary: 'Sandboxed machines, keys agents never see, managed keys, your local vault, and what is not covered.' },
-  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet (more apps, always-on deploys), each with what works today.' },
+  { slug: 'roadmap', title: 'Roadmap', summary: 'Planned work that is not built yet (more apps, an always-on key host), each with what works today.' },
 ];
 
 // The /docs index: which page answers what (people and agents).

@@ -103,7 +103,8 @@ lpm-serve 8080 -- python3 app.py        # prints https://<machine>-8080-<you>.te
 ```
 
 The app must listen on 0.0.0.0. The workspace sleeps when idle and wakes when someone opens the link (a few seconds).
-Share it with chosen people instead: [sharing.md](sharing.md). Always-on deployments are coming soon.
+Share it with chosen people instead: [sharing.md](sharing.md). For an app that stays up, deploy it ([deploys.md](deploys.md)):
+the $1 plan includes 1 always-on app, and on Free an app stays on by spending workspace hours.
 
 ### When the server is full or down
 

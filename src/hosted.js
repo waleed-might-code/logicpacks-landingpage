@@ -19,7 +19,7 @@ export const MONTHLY_LIVE = true;
 export const MONTHLY_HOURS = { guest: 10, free: 40, paid: 200, grant: 160 };   // active hours a month (an idle, asleep workspace does not count)
 const hours = (t) => `${MONTHLY_HOURS[t]} active hours a month`;
 export const TIME = MONTHLY_LIVE
-  ? { guest: hours('guest'), free: 'Workspaces: invite code or add credits.', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
+  ? { guest: hours('guest'), free: 'From an invite code or credits: 1 credit is 1 hour', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
   : { guest: '15 minutes in 24 hours', free: 'Workspaces: invite code or add credits.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
 // Free = compute only, the $1 plan = everything (Waleed 2026-12-23): no AI tokens or credits on Free or for guests.
 export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder code)', 'Grant'];   // invite-only during launch (Waleed 2026-12-24)

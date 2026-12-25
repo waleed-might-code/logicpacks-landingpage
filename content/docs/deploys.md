@@ -70,7 +70,8 @@ On a server over SSH: `lp login --no-browser` prints the link.
 | Deploys | 30 an hour |
 
 Sites are free. Backends use compute credits while awake: from an invite code, a grant, your plan's hours or pay as you go
-credits (see [machines.md](machines.md)).
+credits (see [machines.md](machines.md)). A backend sleeps when idle and wakes when someone opens it. To keep one always on,
+deploy it with `lp deploy --always-on`: the $1 plan includes 1 always-on app; on Free its awake time uses workspace hours.
 
 Uploads are checked. Pages that copy another company's sign-in or payment form, ask for a wallet recovery phrase, mine
 coins, or send form data to a chat bot are refused, and so are programs (`.exe`, `.apk`, `.msi`, ...). If a real page is
