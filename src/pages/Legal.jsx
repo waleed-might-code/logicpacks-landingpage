@@ -163,6 +163,20 @@ export function Privacy() {
           anything about your data, write to <Email address="hello@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" />. We confirm when it is done.
         </p>
       </Part>
+      <Part title="Copies of your cloud workspaces on the $1 plan" id="copies">
+        <p>
+          While you are on the $1 plan, the files in your running cloud workspaces are copied a few seconds after each save to a backup store
+          in the EU. Each workspace&rsquo;s copy is encrypted with a key for that workspace alone. This is so your work can carry on on
+          another of our servers if one fails.
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Folders that can be rebuilt (installed packages and caches) are not copied; they are installed again from your project&rsquo;s files.</li>
+          <li>A copy is deleted 7 days after its workspace stops being copied, for example when you leave the plan.</li>
+          <li>A workspace that was first made on one of the other servers is kept for up to 30 days after its last save.</li>
+          <li>Free and guest workspaces are not copied.</li>
+          <li>Deleting your account deletes all of these copies.</li>
+        </ul>
+      </Part>
       <Part title="The workspace app">
         <p>
           The LogicPacks workspace app (an earlier, separate product, still available to download) keeps projects on your machine and never stores
