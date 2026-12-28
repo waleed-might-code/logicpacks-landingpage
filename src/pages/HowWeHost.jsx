@@ -149,7 +149,7 @@ export default function HowWeHost() {
           <ul data-testid="host-stats" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             <Stat value={v.uptime.since_new_monitor.up_pct} unit="%" color={C.mint} label="uptime" note={`since ${v.uptime.newFrom}`} />
             <Stat value={v.uptime.newHours.toLocaleString('en-US')} unit="h" color={C.amber} label="hours checked, one check a minute" note={`since ${v.uptime.newFrom}`} />
-            <Stat value={v.uptime.streak} color={C.sky} label="up without a break, right now" />
+            <Stat value={v.uptime.streak} color={C.sky} label="up without a break" note={`as of ${v.stamp.through} UTC`} />
           </ul>
         </section>
       ) : null}

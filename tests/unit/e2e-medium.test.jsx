@@ -1,6 +1,12 @@
 // E2E round 1 medium site bugs (28 Dec). Each block fails on c6d8680 and passes with its fix.
 import { describe, it, expect } from 'vitest';
+import { render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import App from '../../src/App';
 import { DOCS, docHtml } from '../../src/docs';
+import { hostingView } from '../../src/hosting';
+
+const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
 describe('r1-site-docs-relative-md-links-404: /docs/* links work', () => {
   it('no doc page has a relative .md link (it would resolve under /docs/ and 404)', () => {
@@ -41,5 +47,15 @@ describe('r1-site-gpu-md-stale-prices: /gpu.md shows the live prices', () => {
     const mw = readFileSync('functions/_middleware.js', 'utf8');
     expect(mw).toMatch(/'\/gpu\.md'\) return withLiveGpu/);
     expect(mw).toMatch(/twin === '\/gpu\.md'\) md = await withLiveGpu/);
+  });
+});
+
+describe('r1-site-how-we-host-stale-uptime: no "right now" claim from baked data', () => {
+  it('the unbroken-run number is dated with the data, never "right now"', () => {
+    const { container } = at('/how-we-host');
+    const text = container.textContent;
+    expect(text).not.toMatch(/right now/i);
+    expect(text).toContain(`up without a break`);
+    expect(text).toContain(`as of ${hostingView().stamp.through} UTC`);
   });
 });
