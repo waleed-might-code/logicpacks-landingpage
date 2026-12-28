@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { beforeAll, describe, it, expect, vi } from 'vitest';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
 import { COMING, DOCS, LIVE, LP_PS1, LP_SH, SPACES, TELL_EXAMPLES, TRUST } from '../../src/release';
@@ -519,6 +519,8 @@ describe('Home rotating hero word', () => {
 });
 
 describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser right there as a pop up")', () => {
+  // TerminalPopup is lazy (LaunchFan): load it up front so its on-demand transform is not inside the wait.
+  beforeAll(() => import('../../src/components/TerminalPopup'), 30_000);
   afterEach(() => localStorage.removeItem('lp-popup-preview'));
   it('is gated per tool, loads nothing before a click, keeps the command, closes back to the card', async () => {
     // Gate: only tools the Machines agent confirmed; today none, so cards keep the command panel.
@@ -529,8 +531,15 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
     expect(document.querySelector('script[src*="machines.techrealm.online"]')).toBeNull();
     expect(document.querySelector('lp-machine, iframe')).toBeNull();
     const card = screen.getByRole('button', { name: /^OpenCode:/ });
-    fireEvent.click(card);
-    const dlg = await screen.findByRole('dialog', { name: 'OpenCode' }, { timeout: 5000 });
+    // The pop-up is lazy: the first click suspends. Click inside an awaited act() that also waits for the module, so React
+    // retries the suspended render before act returns. A bare click sometimes left the Suspense fallback up for good on a
+    // loaded box (card picked, pop-up never rendered: 1 failure in 1-14 runs at load 27-34).
+    await act(async () => {
+      fireEvent.click(card);
+      await import('../../src/components/TerminalPopup');
+    });
+    // Wait on the pop-up's test id (a cheap lookup), then check the dialog inside it.
+    const dlg = within(await screen.findByTestId('term-popup', {}, { timeout: 20_000 })).getByRole('dialog', { name: 'OpenCode' });
     expect(within(dlg).getByTestId('term-cmd')).toHaveTextContent(LAUNCH_TOOLS.find((t) => t.id === 'opencode').cmd);
     expect(within(dlg).getByRole('button', { name: 'Copy the OpenCode command' })).toBeInTheDocument();
     expect(within(dlg).getByTestId('term-fulltab')).toHaveAttribute('href', 'https://logicpacks.io/m?run=opencode');
@@ -541,10 +550,12 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
     // GPU never opens a terminal.
     fireEvent.click(screen.getByRole('button', { name: /^GPU:/ }));
     expect(screen.queryByRole('dialog')).toBeNull();
-  });
+  }, 40_000);
 });
 
 describe('Home pop-up live per tool (Machines agent confirmations, 2026-12-05)', () => {
+  // TerminalPopup is lazy (LaunchFan): load it up front so its on-demand transform is not inside the wait.
+  beforeAll(() => import('../../src/components/TerminalPopup'), 30_000);
   it('confirmed tools open the pop-up; held tools keep the command panel; GPU never opens one', async () => {
     expect(LAUNCH_TOOLS.filter((t) => t.popupLive).map((t) => t.id).sort()).toEqual(['cyber', 'jupyter', 'python', 'terminal']);
     renderAt('/');
@@ -552,11 +563,14 @@ describe('Home pop-up live per tool (Machines agent confirmations, 2026-12-05)',
     expect(LAUNCH_TOOLS.filter((t) => t.run && !t.popupLive).map((t) => t.id)).toEqual(['opencode']);
     const term = screen.getByRole('button', { name: /^Terminal:/ });
     expect(term).toHaveAttribute('aria-haspopup', 'dialog');
-    fireEvent.click(term);
-    expect(await screen.findByRole('dialog', { name: 'Terminal' }, { timeout: 5000 })).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(term);
+      await import('../../src/components/TerminalPopup');
+    });
+    expect(within(await screen.findByTestId('term-popup', {}, { timeout: 20_000 })).getByRole('dialog', { name: 'Terminal' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Close the terminal' }));
     expect(screen.queryByRole('dialog')).toBeNull();
-  });
+  }, 40_000);
 });
 
 describe('Home launch cards (Waleed 2026-12-05: free compute, machines provisioned from the hero)', () => {
