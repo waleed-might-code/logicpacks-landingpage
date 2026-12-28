@@ -32,7 +32,9 @@ describe('/docs/gpu own provider keys', () => {
       expect(text).toContain(`provider="${p.slug}", max_usd=`);
       expect(text).toContain(`lpc.gpu.keys.add("${p.slug}")`);
       expect(text).toContain('lp gpu run --provider');
-      expect(text).toContain('Add --yes to start');
+      expect(text).toContain('--max-usd 2 --yes');
+      expect(text).toContain(`lp gpu prices --provider ${p.slug}`);
+      expect(text).toContain('Leave out --yes to see the price first');
       expect(screen.getByTestId('billing')).toHaveTextContent('never charged');
       expect(screen.getByTestId('billing')).toHaveTextContent('auto-stop');
       expect(text).not.toMatch(FORBIDDEN);
@@ -46,7 +48,7 @@ describe('/docs/gpu own provider keys', () => {
       const md = gpuKeyMarkdown(p.slug);
       expect(md).toContain(`lp gpu keys add ${p.slug}`);
       expect(md).toContain('never charged');
-      expect(md).toContain('Add `--yes` to start');
+      expect(md).toContain('Leave out `--yes` to see the price first');
       expect(md).not.toContain('undefined');
       expect(md).not.toMatch(FORBIDDEN);
     });
@@ -55,7 +57,7 @@ describe('/docs/gpu own provider keys', () => {
   it('Modal says plainly it is free and asks for the token id and secret', () => {
     at('/docs/gpu/modal');
     expect(screen.getByTestId('free')).toHaveTextContent('free monthly allowance');
-    expect(document.body.textContent).toContain('token id (ak-...), then the secret (as-...)');
+    expect(document.body.textContent).toContain('Modal token id (ak-...), then the token secret (as-...)');
   });
 
   it('has markdown twins and an unknown provider is a 404', () => {
