@@ -111,18 +111,18 @@ export const STEPS = [
   ['Decision', 'It shows on your access page. GPU form requests have their own status link. ' + NO_MAIL],
   ['Credits arrive', 'Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.'],
   ['Use them', 'Workspaces and apps use any time your plan includes first, then credits.'],
-  ['Rebalance', 'This moves unused Free plan credits between types. Grant credits stay in their own type.'],
+  ['Rebalance', 'On the paid plan, this moves what you have not used of the month\'s balance to GPU or extra workspace hours. Grant credits stay in their own type.'],
 ];
 export const EXPIRES = [
   ['Grant credits', 'No expiry date today.'],
   ['Pay as you go credits', 'They never expire. Your monthly plan is used first, then these credits.'],
-  ['Free plan credits', 'After 30 days without use, the unspent part goes back.'],
+  ['Paid plan balance', 'What is left ends with the month. The Free plan is compute only and has no credit balance.'],
   ['Plan time', 'Workspace time your plan includes. Unused time does not carry over.'],
   ['Signed-in workspace', 'Renew it every 7 days with one click. If you miss it, it stops and your files are kept.'],
 ];
 export const RENEWS = [
   ['Does a grant renew?', 'No. Grants do not renew by themselves, and there is no monthly top-up.'],
-  ['What comes back?', 'Only the workspace time your plan includes. The Free plan\'s daily limits reset at 00:00 UTC, but its total does not refill.'],
+  ['What comes back?', 'Only what your plan includes, each month: workspace time, and on the paid plan the month\'s balance. Grants do not refill.'],
   ['When can I ask again?', 'As soon as your last request of that type is answered. The form gives coding tokens once per account. For more, write to hello@logicpacks.io.'],
   ['What do you look at?', 'Your reason and the amount. For the GPU form, your idea and your GitHub.'],
 ];

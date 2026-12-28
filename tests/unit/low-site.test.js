@@ -13,3 +13,14 @@ describe('r1-site-install-fallback-manifest-404: the installers only try manifes
     });
   }
 });
+
+import { STEPS, EXPIRES, RENEWS, REBALANCE } from '../../src/hosted.js';
+describe('r1-site-grants-vs-pricing-free-credits: /grants says what /pricing says (Free = compute only, Rebalance = paid plan)', () => {
+  it('no Free plan credits, Free plan Rebalance or Free plan daily limits on /grants', () => {
+    const text = [...STEPS, ...EXPIRES, ...RENEWS].flat().join('\n');
+    expect(text).not.toMatch(/Free plan credits|Free plan's daily limits/);
+    const rb = STEPS.find(([t]) => t === 'Rebalance')[1];
+    expect(rb).toMatch(/paid plan/);
+    expect(REBALANCE).toMatch(/^On the paid plan/);
+  });
+});
