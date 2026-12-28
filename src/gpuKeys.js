@@ -19,7 +19,7 @@ export const GPU_PROVIDERS = [
       { text: 'In the Settings menu, open **API tokens**.', img: 'modal-2-api-tokens.webp', w: 960, h: 561, alt: 'Modal Settings with API tokens marked in the menu' },
       { text: 'Click **New token**. Modal shows the token id and the secret only once, so copy both.', img: 'modal-3-new-token.webp', w: 960, h: 306, alt: 'The New token button on Modal\'s API tokens page' },
     ],
-    add: 'lp asks for the token id, then the secret.',
+    add: 'lp asks for the token id (`ak-...`), then the secret (`as-...`). Both stay hidden, and lp tests the key after saving it.',
   },
   {
     slug: 'vast',
@@ -62,16 +62,28 @@ export const GPU_PROVIDERS = [
 export const gpuProvider = (slug) => GPU_PROVIDERS.find((p) => p.slug === slug);
 export const gpuKeyPath = (p) => `/docs/gpu/${p.slug}`;
 
-export const gpuKeyCmds = (p) => ({
-  add: `lp gpu keys add ${p.slug}`,
-  test: `lp gpu keys test ${p.slug}`,
-  launch: `lp gpu launch --provider ${p.slug}`,
-  run: `lp gpu run --provider ${p.slug} -- python train.py`,
-  sdk: `lpc.gpu.launch(provider="${p.slug}")`,
-});
+// lp 1.0.46: Modal runs a command (a job); Vast, RunPod and Lambda give a box with SSH (launch) or run one command on a
+// box that is removed after (run). Every launch and run shows the price first and starts only with --yes.
+export const gpuKeyCmds = (p) => {
+  const job = p.slug === 'modal';
+  const box = `--provider ${p.slug} --gpu <gpu> --minutes 60 --max-usd 2`;
+  return {
+    add: `lp gpu keys add ${p.slug}`,
+    launch: job
+      ? ['lp gpu launch --provider modal --gpu T4 --minutes 30 --max-usd 2 -- python train.py']
+      : [`lp gpu prices --provider ${p.slug}`, `lp gpu launch ${box}`, `lp gpu run ${box} -- python train.py`],
+    launchNote: job
+      ? '`lp gpu run --provider modal ...` does the same. `--notebook nb.ipynb` runs a notebook, `--up PATH` uploads files first and `--out DIR` brings results back.'
+      : 'Pick a GPU from the prices list. `launch` gives you a box with SSH. `run` starts a box, uploads `--up` files, runs the command with live output, copies `./out` back and removes the box.',
+    sdk: [`lpc.gpu.keys.add("${p.slug}")`, `lpc.gpu.launch(provider="${p.slug}", max_usd=2)`],
+  };
+};
 
-export const GPU_KEYS_BILLING = 'On your own key, the provider bills your account and LogicPacks credits are never charged. Your spend cap and auto-stop still apply, so a box you forget stops on its own.';
-export const GPU_KEYS_MANAGE = '`lp gpu keys ls` lists your keys (masked), and `lp gpu keys rm <provider>` removes one.';
+export const GPU_KEYS_YES = 'Without `--yes`, lp only shows the price and starts nothing. Add `--yes` to start.';
+export const GPU_KEYS_ADD = 'lp asks for the key. It stays hidden, and lp tests it after saving.';
+export const GPU_KEYS_BILLING = 'On your own key, the provider bills your account and LogicPacks credits are never charged. Your spend cap (`--max-usd`) and auto-stop (`--minutes`) still apply, so a box you forget stops on its own.';
+export const GPU_KEYS_MANAGE = '`lp gpu keys ls` lists your keys (masked), `lp gpu keys test <provider>` checks one again and `lp gpu keys rm <provider>` removes one. For scripts, `--stdin` reads the values one per line.';
+export const GPU_KEYS_STATUS = '`lp gpu status` shows what is running and `lp gpu stop <id>` stops it.';
 
 export function gpuKeyMarkdown(slug, site = 'https://logicpacks.io') {
   const p = gpuProvider(slug);
@@ -89,23 +101,23 @@ ${steps}
 
 \`\`\`sh
 ${c.add}
-${c.test}
 \`\`\`
 
-${p.add ?? 'lp asks for the key.'} ${GPU_KEYS_MANAGE}
+${p.add ?? GPU_KEYS_ADD} ${GPU_KEYS_MANAGE}
 
 ## First launch
 
 \`\`\`sh
-${c.launch}
-${c.run}
+${c.launch.join('\n')}
 \`\`\`
+
+${GPU_KEYS_YES} ${c.launchNote} ${GPU_KEYS_STATUS}
 
 Python SDK:
 
 \`\`\`python
 import logicpacks as lpc
-${c.sdk}
+${c.sdk.join('\n')}
 \`\`\`
 
 ## Billing
