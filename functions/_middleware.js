@@ -105,6 +105,8 @@ import { accessRoute } from './_access.js';
 import { dirRoute } from './_directory.js';
 import { leaderboardRoute } from './_leaderboard.js';
 import { BOARD_PUBLIC } from '../src/leaderboard.js';
+import { withLiveGpu } from './_gpuMd.js';
+import { gpuPricesResponse } from './api/gpu-prices.js';
 
 // One-line installer: `curl -fsSL logicpacks.io/install | sh` (and /start) gets the script; a browser asking for HTML
 // gets the page (/start: what it does, the checksum, how to undo; /install: the install guides). Same file as /install.sh and /lp.sh.
@@ -135,7 +137,8 @@ export async function onRequest(ctx) {
 // /computer: the launcher's "Connect this computer" page. Nothing after the ? goes along, so nobody can send a link with a code in it; not cached, the target may change.
 const COMPUTER = 'https://machines.techrealm.online/computer';
 
-async function route({ request, next, env }) {
+async function route(ctx) {
+  const { request, next, env } = ctx;
   if (/^\/computer\/?$/.test(new URL(request.url).pathname)) return new Response(null, { status: 302, headers: { Location: COMPUTER, 'Cache-Control': 'no-store' } });
   const inst = await installerRoute(request, env);
   if (inst) return inst;
@@ -158,6 +161,7 @@ async function route({ request, next, env }) {
   // A missing agent file (*.md, *.txt, *.json, *.yaml) is a 404, never the SPA home page: agents read a 200 as "this exists".
   if (/\.(md|txt|json|ya?ml)$/i.test(home.pathname)) {
     if (/^\/(index\.md|llms-full\.txt)$/.test(home.pathname)) return withLiveCount(await next());
+    if (home.pathname === '/gpu.md') return withLiveGpu(await next(), ctx, gpuPricesResponse);
     const res = await next();
     // Pack twins (/packs/<space>/<pack>.md) are not listed one by one in _headers: label them here.
     if (res.status === 200 && home.pathname.startsWith('/packs/') && home.pathname.endsWith('.md') && !(res.headers.get('Content-Type') || '').includes('text/html')) {
@@ -202,6 +206,7 @@ async function route({ request, next, env }) {
   let md = await env.ASSETS.fetch(new URL(twin, url));
   if (!md.ok) return next();
   if (twin === '/index.md') md = await withLiveCount(md);
+  if (twin === '/gpu.md') md = await withLiveGpu(md, ctx, gpuPricesResponse);
   return new Response(md.body, {
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',
