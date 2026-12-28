@@ -12,14 +12,14 @@ test.describe('LogicPacks landing: smoke', () => {
   });
 
   // The home page is the static landing (landing/index.html, scripts/landing-home.mjs) since 2026-12; /overview 301s to /how-it-works in production.
-  test('home: the hero, the five workspace chapters, Start and Sign in, and nothing private in the text', async ({ page }) => {
+  test('home: the hero, the five workspace chapters, Research and Start, and nothing private in the text', async ({ page }) => {
     await page.goto('/');
     // The h1's visible words rotate; its accessible name stays fixed.
     await expect(page.getByRole('heading', { level: 1, name: 'Ready-to-use workspaces for the agentic era.' })).toBeVisible();
     // One chapter heading shows at a time; the chapter buttons name all five.
     await expect(page.locator('#inside .chap li button')).toHaveText(['Agentic coding', 'Collaborative', 'Frontier GPUs', 'Creative Studio', 'Access you control']);
     await expect(page.locator('main [data-start]')).toHaveAttribute('href', 'https://machines.techrealm.online/');
-    await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/access/');
+    await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/research/');
     await expect(page.locator('#bg')).toHaveAttribute('aria-hidden', 'true');
     // Public-text rules: no funders, own costs, spending limits, hardware or places.
     await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|funded by|funder|our costs|Dell|PowerEdge|Xeon|spending limit/i);
