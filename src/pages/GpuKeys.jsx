@@ -35,7 +35,7 @@ export function GpuKeysIndex() {
 function Shot({ s }) {
   return (
     <figure className="mt-4">
-      <img src={`/gpu-keys/${s.img}`} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" className="h-auto w-full max-w-full rounded-xl border border-line" style={{ maxWidth: `${s.w}px` }} />
+      <a href={`/gpu-keys/${s.img}`} aria-label={`${s.alt} (full size)`}><img src={`/gpu-keys/${s.img}`} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" className="h-auto w-full max-w-full rounded-xl border border-line" style={{ maxWidth: `${s.w}px` }} /></a>
       {s.from && <figcaption className="mt-2 text-[12px] text-faint">Picture: {s.from}</figcaption>}
     </figure>
   );
