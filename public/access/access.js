@@ -728,6 +728,30 @@
     }
   }
 
+  async function tokenLink(t) {
+    const cur = S.me;
+    if (!cur || !cur.token || cur.token === t) return save({ token: t, handle: '' });
+    const who = async (tok) => { try { return await call('/v1/web/access/me', { token: tok }, 'POST', 12000); } catch (x) { return x.status === 401 ? null : { failed: true }; } };
+    const [mine, theirs] = await Promise.all([who(cur.token), who(t)]);
+    if (theirs === null) { S.msg = 'That sign-in link was used or has expired. You are still signed in here.'; return; }
+    if (mine === null) return save({ token: t, handle: '' });                        // the session here had ended: nothing to keep
+    if (!mine.failed && !theirs.failed && mine.handle && mine.handle === theirs.handle) return save({ token: t, handle: theirs.handle });   // your own link
+    const a = mine.handle || cur.handle, b = theirs.handle;
+    const ok = await new Promise((done) => {
+      const d = el('dialog', { class: 'switchdlg', 'aria-labelledby': 'swt' });
+      const stay = el('button', { class: 'btn solid', type: 'button', text: 'Stay here', onclick: () => { d.close(); d.remove(); done(false); } });
+      d.append(el('h2', { id: 'swt', style: 'margin:0', text: 'Switch accounts?' }),
+        el('p', { text: 'This browser is signed in as ' + (a ? '@' + a : 'another LogicPacks account') + '. The link you opened signs in as ' + (b ? '@' + b : 'a different account') + '.' }),
+        el('p', { class: 'k-dim', text: 'If someone sent you this link and you did not ask for it, stay here.' }),
+        el('div', { class: 'act', style: 'display:flex;gap:10px;flex-wrap:wrap' }, stay,
+          el('button', { class: 'btn', type: 'button', text: b ? 'Switch to @' + b : 'Switch accounts', onclick: () => { d.close(); d.remove(); done(true); } })));
+      d.addEventListener('cancel', (e) => { e.preventDefault(); d.close(); d.remove(); done(false); });   // Esc = Stay here
+      document.body.append(d); d.showModal(); stay.focus();
+    });
+    if (ok) save({ token: t, handle: b || '' });
+    else S.msg = 'You stayed signed in as ' + (a ? '@' + a : 'before') + '.';
+  }
+
   // ------------------------------------------------------------------ start
   const qs = new URLSearchParams(location.search);
   if (['keys', 'ai'].includes(qs.get('tab'))) S.tab = qs.get('tab');
@@ -743,7 +767,11 @@
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('next')) try { sessionStorage.setItem('lp-access-next', hp.get('next')); } catch { /* */ }
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.token) S.me = s; } catch { /* */ }
-  if (hp.get('t')) { save({ token: hp.get('t'), handle: '' }); history.replaceState(null, '', location.pathname + location.search); }
+  // A sign-in link (#t=, the Google callback and `lp space web`) never silently swaps one account for another (e2e 28 Dec, login CSRF):
+  // signed in to a different account here -> "Switch accounts?" with Stay here first, as the launcher asks for ?lp= links.
+  // No session here, the same account, or a session that has already expired -> straight in.
+  let gate = Promise.resolve();
+  if (hp.get('t')) { const t = hp.get('t'); history.replaceState(null, '', location.pathname + location.search); gate = tokenLink(t); }
   if (hp.get('err')) { S.msg = hp.get('err'); history.replaceState(null, '', location.pathname + location.search); }
   if (hp.get('linked')) { S.msg = 'Google is connected.'; history.replaceState(null, '', location.pathname + location.search); }
   // Signed out on the launcher (?signout=1) or here and back from it (?signed_out=1): this session ends too, so the next Sign in shows
@@ -755,5 +783,5 @@
       if (S.me) { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } }
       forget(); S.note = qs.get('switch') === '1' ? 'You are signed out of both. Now sign in with the other one.' : 'You are signed out. Sign in with any account.'; render();
     })();
-  } else if (hp.get('g')) render(); else load();
+  } else if (hp.get('g')) render(); else gate.then(load);
 })();
