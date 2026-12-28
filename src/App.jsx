@@ -32,6 +32,8 @@ import Gpu, { GpuStatus, GpuTerms } from './pages/Gpu';
 import Machines from './pages/Machines';
 import HowWeHost from './pages/HowWeHost';
 import Grants from './pages/Grants';
+import { GpuKeyGuide, GpuKeysIndex } from './pages/GpuKeys';
+import { gpuProvider } from './gpuKeys';
 import PricingLab from './pages/PricingLab';
 import Trust from './pages/Trust';
 import Reviewers from './pages/Reviewers';
@@ -107,7 +109,7 @@ const TITLES = {
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && resolveLearn(pathname) ? `${(resolveLearn(pathname).lesson ?? resolveLearn(pathname).track).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && resolveLearn(pathname) ? `${(resolveLearn(pathname).lesson ?? resolveLearn(pathname).track).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.replace(/\/$/, '') === '/docs/gpu' ? 'Your own GPU key · LogicPacks docs' : pathname.startsWith('/docs/gpu/') && gpuProvider(pathname.slice(10).replace(/\/$/, '')) ? `${gpuProvider(pathname.slice(10).replace(/\/$/, '')).name}: your own GPU key · LogicPacks docs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }
@@ -162,6 +164,8 @@ export default function App() {
   if (pathname === '/thesis') return <Thesis />;
   if (pathname === '/spaces/all') return <Spaces />;   // /spaces is the creators directory (functions/_directory.js)
   if (pathname === '/docs') return <DocsIndex />;
+  if (pathname === '/docs/gpu' || pathname === '/docs/gpu/') return <GpuKeysIndex />;
+  if (pathname.startsWith('/docs/gpu/')) return <GpuKeyGuide slug={pathname.slice(10).replace(/\/$/, '')} />;
   if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;
   if (pathname === '/v2') return <V2 />;
   if (!LEGACY.has(pathname.replace(/\/$/, '') || '/')) return <NotFound />;

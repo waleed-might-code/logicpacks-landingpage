@@ -197,6 +197,7 @@ export default function Gpu() {
             <Label n="03">Grant</Label>
             <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">Apply for a GPU grant</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-muted">{DEFAULT_CREDITS} GPU credits by default. {GRANT_RUN_LIMIT}. We aim to review within 24 hours. {CREDIT_UNIT}.</p>
+            <p data-testid="modal-key" className="mt-3 text-[14px] text-muted">No GPU credits? <Link to="/docs/gpu/modal" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Add your free Modal key</Link></p>
           </div>
           <div className="md:col-span-8 md:pt-10"><GrantForm /></div>
         </div>

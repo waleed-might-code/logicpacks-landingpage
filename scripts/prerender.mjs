@@ -106,6 +106,7 @@ try {
     const homeH1 = agent.HOME_TITLE.replace(/^LogicPacks: /, '');
     if (page.path === '/') mdBody = mdBody.replace(/^# [^\n]*\n/m, `# ${homeH1.charAt(0).toUpperCase()}${homeH1.slice(1)}.\n\n${agent.homeFactsMarkdown(catalogue)}`);
     if (page.path === '/packs') mdBody = agent.packsMarkdown();
+    if (page.markdown) mdBody = page.markdown();
     // The home twin opens with the category line (Waleed 2026-12-05), then the page's own H1.
     if (page.path === '/') mdBody = `${agent.HOME_TITLE}.\n\n${mdBody}`;
     const md = `${mdBody}${mdFooter(canonical)}`.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
