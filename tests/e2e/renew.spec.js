@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// /access?renew=1&next=machines, the launcher's "Renew licence (one click)" (public/access/access.js renewNow, Waleed 2026-12-28).
+// /access/?renew=1&next=machines (logicpacks.io/access?... answers 308 to it, query kept), the launcher's "Renew licence (one click)" (public/access/access.js renewNow, Waleed 2026-12-28).
 // Before: next=machines sent a signed-in person straight back to the launcher before anything was renewed (a loop with its 402).
 // Now: signed in with the weekly workspace -> renew, then the launcher's hand-off; signed out -> sign in first; not renewable -> the
 // page stays, says why, and sends nobody away. The registry and the launcher are faked in the browser: nothing leaves this computer.
@@ -30,20 +30,20 @@ async function fake(page, { me = ME(), renew = () => [200, { machine_until: 1798
 test('signed in with a weekly workspace: renewed, then straight back to the launcher', async ({ page }) => {
   await page.addInitScript(SIGNED);
   const calls = await fake(page);
-  await page.goto('/access?renew=1&next=machines');
+  await page.goto('/access/?renew=1&next=machines');
   await page.waitForURL(/machines\.techrealm\.online\/\?lp=lc_test123/);
   expect(calls.filter((c) => !c.startsWith('google'))).toEqual(['renew', 'link-code', 'launcher https://machines.techrealm.online/?lp=lc_test123']);
 });
 
 test('signed out: sign-in words for renewing, Google asked with next=machines; after sign-in it renews and goes back', async ({ page }) => {
   const calls = await fake(page);
-  await page.goto('/access?renew=1&next=machines');
+  await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByRole('heading', { name: 'Sign in to renew.' })).toBeVisible();
   await expect(page.getByText('renews for 7 more days as soon as you are signed in')).toBeVisible();
   expect(await page.locator('a.gbtn').getAttribute('href')).toContain('/v1/web/google/start?next=machines');
   expect(calls).not.toContain('renew');
   // back from Google in the same tab (the registry's callback: /access#t=<token>&next=machines); the renew wish is kept in this tab
-  await page.goto('/access#t=lpw_test&next=machines');
+  await page.goto('/access/#t=lpw_test&next=machines');
   await page.waitForURL(/machines\.techrealm\.online\/\?lp=lc_test123/);
   expect(calls).toContain('renew');
   expect(calls.indexOf('renew')).toBeLessThan(calls.indexOf('link-code'));
@@ -52,7 +52,7 @@ test('signed out: sign-in words for renewing, Google asked with next=machines; a
 test('full access: nothing to renew, the page stays and says so (no loop)', async ({ page }) => {
   await page.addInitScript(SIGNED);
   const calls = await fake(page, { me: ME({ tier: 'access', machine: { renew: false } }) });
-  await page.goto('/access?renew=1&next=machines');
+  await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByText('Full access has no weekly licence')).toBeVisible();
   await page.waitForTimeout(800);
   expect(page.url()).toContain('logicpacks');
@@ -63,7 +63,7 @@ test('full access: nothing to renew, the page stays and says so (no loop)', asyn
 test('the registry refuses the renewal: its words on the page, nobody sent away', async ({ page }) => {
   await page.addInitScript(SIGNED);
   const calls = await fake(page, { renew: () => [400, { error: 'Join the access list first.' }] });
-  await page.goto('/access?renew=1&next=machines');
+  await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByText('Join the access list first.')).toBeVisible();
   await page.waitForTimeout(800);
   expect(calls).toContain('renew');
@@ -73,7 +73,7 @@ test('the registry refuses the renewal: its words on the page, nobody sent away'
 test('plain next=machines (no renew=1) still goes back without renewing, as before', async ({ page }) => {
   await page.addInitScript(SIGNED);
   const calls = await fake(page);
-  await page.goto('/access?next=machines');
+  await page.goto('/access/?next=machines');
   await page.waitForURL(/machines\.techrealm\.online\/\?lp=/);
   expect(calls).not.toContain('renew');
 });
