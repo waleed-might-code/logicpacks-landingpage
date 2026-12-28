@@ -12,9 +12,11 @@ export default function HostInfo({ className = '', newTab = false }) {
   );
 }
 
-// A sentence that mentions our servers, with the (i) right after that phrase. Text without it is returned as is.
+// A sentence about where your work runs, with the (i) right after that phrase. Text without one is returned as is.
+// No hosting claims we can't back (coordinator 2026-12-28): the hooks are the plain lines, not a server grade.
+export const HOST_INFO_HOOK = /your work is kept and you can come back\.|hosted by LogicPacks\./;
 export function WithHostInfo({ text }) {
-  const m = /production-grade servers(?: with redundancy)?[.:,]?/.exec(text);
+  const m = HOST_INFO_HOOK.exec(text);
   if (!m) return text;
   const cut = m.index + m[0].length;
   return <>{text.slice(0, cut)}<HostInfo />{text.slice(cut)}</>;

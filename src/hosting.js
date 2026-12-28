@@ -5,7 +5,7 @@ const files = import.meta.glob('../public/hosting/summary.json', { import: 'defa
 export const HOSTING = Object.values(files)[0] ?? null;
 export { HOSTING_URL as HOSTING_PATH, HOSTING_QUESTION } from './computeNotice';
 export const HOSTING_TITLE = 'Hosted by LogicPacks.';
-export const HOSTING_LEAD = 'Workspaces, apps and packs are hosted by LogicPacks, on production-grade servers with redundancy: cloud servers take over if the main server goes down. Your data is snapshotted and apps fall back to a cached copy.';
+export const HOSTING_LEAD = 'Workspaces, apps and packs are hosted by LogicPacks. If the main server goes down, cloud servers take over. Your data is snapshotted and apps fall back to a cached copy.';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtDay = (iso) => (iso ? `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}` : '');

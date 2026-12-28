@@ -52,7 +52,7 @@ const CHECKS = [
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Documentation', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', '…***', ...OPERATOR]],
   ['/AGENTS.md', 'text/markdown', ['shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', '/setup.md']],
-  ['/setup.md', 'text/markdown', ['https://api.logicpacks.io/ai/v1', 'lp login', 'Free plan: invite only', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
+  ['/setup.md', 'text/markdown', ['https://api.logicpacks.io/ai/v1', 'lp login', 'Invite only during launch: you need a founder invite code.', 'pipx install logicpacks', 'needs your yes, enforced by lp']],
   ['/setup.md', 'text/markdown', ['You install LogicPacks yourself', 'pipx install logicpacks', 'mcp.logicpacks.io/mcp', 'brew install --cask tech-realm/tap/logicpacks', 'logicpacks pack allow', 'typing RUN', 'What protects you', 'Command reference'], ['majboor/tap', 'cherry', 'lp.ps1', 'You are an AI agent', 'your user', 'Run these steps yourself', 'Rules for agents', 'for AI agents)']],
   ['/llms.txt', 'text/plain', ['Setup (once)', '## Documentation'], ['Ask first:', 'The agent reads', 'Docs for agents', 'All pages for agents', 'Install (the agent does this)']],
   ['/index.md', 'text/markdown', ['Who does the typing', 'Key values never reach the agent'], ['Ask first:', 'The agent reads', 'All pages for agents']],
@@ -65,26 +65,26 @@ const CHECKS = [
   ['/status', 'text/html', ['Registry (api.logicpacks.io)', '/api/status']],
   ['/terms', 'text/html', ['Publishing packs', 'Operated by Al Jash Trading (Establishment), Abu Dhabi, since 1994']],
   // lp 1.0.22 is on PyPI (2026-12-06, LIVE.machinesCli = true): the `machine up` CLI line is now shown everywhere
-  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'production-grade servers', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client', 'uvx logicpacks@latest machine up']],
+  ['/machines', 'text/html', ['A Linux machine of your own', 'ssh -p 2200 m.logicpacks.io', 'your work is kept and you can come back.', 'Snapshot often', 'Do I have ssh?', 'ssh -V', 'logicpacks.io/m', 'openssh-client', 'uvx logicpacks@latest machine up']],
   ['/machines-page.md', 'text/markdown', ['ssh -V', 'openssh-client', 'ssh -p 2200 m.logicpacks.io', 'logicpacks deploy waitlist --paid'], NOT_HOME],
   ['/machines/terms.md', 'text/markdown', ['Terms for workspaces', '25, 465, 587, 2525', 'No uptime promise'], NOT_HOME],
   // /how-we-host: host-neutral (2026-12-24): uptime only; no place, hardware, power or setup details on the page or its twin
-  ['/how-we-host', 'text/html', ['Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Off cleanly, back on by itself.', 'Android workspaces', 'planned', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, ' Pakistan', '>Pakistan', 'power cut', 'Power cut', 'grid power', 'bare-metal', 'community gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
-  ['/how-we-host.md', 'text/markdown', ['# Hosted by LogicPacks.', 'production-grade servers', 'uptime', 'Android workspaces'], [...NOT_HOME, ' Pakistan', 'power cut', 'grid', 'bare-metal', 'gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
+  ['/how-we-host', 'text/html', ['Hosted by LogicPacks.', 'cloud servers take over', 'uptime', 'Off cleanly, back on by itself.', 'Android workspaces', 'planned', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, ' Pakistan', '>Pakistan', 'power cut', 'Power cut', 'grid power', 'bare-metal', 'community gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
+  ['/how-we-host.md', 'text/markdown', ['# Hosted by LogicPacks.', 'cloud servers take over', 'uptime', 'Android workspaces'], [...NOT_HOME, ' Pakistan', 'power cut', 'grid', 'bare-metal', 'gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
   ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"uptime"'], ['Lahore', 'Pakistan', 'UTC+', '192.168.', '@', 'VPS', 'gateway', 'homelab', 'grid', 'solar', 'guard', 'forecast', 'cause', 'server_w', 'kwh', 'internet', 'dataset']],
   ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min\n'], ['grid', 'solar', 'soc', 'server_', 'net_']],
   ['/hosting/hourly.csv', 'text/csv', ['hour_utc,server_answered_share\n'], ['pakistan', 'watts']],
   ['/hosting/incidents.csv', 'text/csv', ['start_hour_utc,minutes\n'], ['cause', 'guard', 'grid', 'pakistan']],
   ['/machines-page.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
   ['/index.md', 'text/markdown', ['[How we host](https://logicpacks.io/how-we-host']],
-  ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'production-grade servers'], NOT_HOME],
-  ['/deploy/terms', 'text/html', ['No uptime promise', 'production-grade servers'], NOT_HOME],
+  ['/llms.txt', 'text/plain', ['[How we host](/how-we-host.md)', 'planned stops with a warning'], NOT_HOME],
+  ['/deploy/terms', 'text/html', ['No uptime promise', 'Apps are hosted by LogicPacks.', 'data-testid="host-info"'], [...NOT_HOME, 'illegal in Pakistan']],
   ['/deploy.md', 'text/markdown', ['Backends may pause briefly during maintenance', 'hosted by LogicPacks'], [...NOT_HOME, 'own hardware', 'power cut', 'Pakistan']],
-  ['/machines', 'text/html', ['production-grade servers'], NOT_HOME],
+  ['/machines', 'text/html', ['data-testid="host-info"'], [...NOT_HOME, 'illegal in Pakistan']],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
   // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md stays the React page's text.
-  ['/grants', 'text/html', ['10 hours a month free.', 'Apply now', 'How grants work.', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
-  ['/grants.md', 'text/markdown', ['# Free compute for everyone. Instant.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'grant-agents', 'https://deploy.logicpacks.io/v1/waitlist', '## 27 video and 38 image models', 'Seedance'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
+  ['/grants/', 'text/html', ['How grants work.', 'What you get', 'Apply for a grant', 'No card, no bill', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
+  ['/grants.md', 'text/markdown', ['# Compute for your idea.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'apply-agents', 'https://deploy.logicpacks.io/v1/grants', '## 27 video and 38 image models', 'Seedance'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
   ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
@@ -262,6 +262,8 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
 // drop it from SITE_SKIP once it is live and clean). Pack pages and llms-full.txt carry pack text from the registry, so the
 // homelab and city needles skip them (osm-business-leads uses a Lahore example) until the registry packs are renamed; /build ideas are about users' solar, not ours.
 const SITE_BANNED = [
+  // Coordinator 2026-12-28: no hosting claims we can't back (the old 'production-grade servers with redundancy' line).
+  ['hosting-claim', /production-grade|with redundancy/i, /^\/(packs|changelog)/],
   ['homelab/home-hosted', /home[ -]?lab|home-hosted|in a home\b/i, /^\/(packs|llms-full\.txt)/],
   ['city', /\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|gulberg)\b/i, /^\/packs/],
   ['VPS', /\bVPS\b/, null],

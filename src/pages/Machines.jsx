@@ -47,7 +47,7 @@ export default function Machines({ termsOnly = false }) {
             </div>
             <SshGuide className="mt-3 max-w-[44rem]" />
             <p data-testid="machines-notice" className="mt-6 max-w-[44rem] border-l border-line pl-4 text-[15px] leading-relaxed text-muted">
-              <WithHostInfo text={M.notice} /> Snapshot often.
+              <WithHostInfo text={M.notice} />
             </p>
             <p className="mt-3 max-w-[44rem] text-[13px] text-faint">{M.paid} {M.paidNote}</p>
 

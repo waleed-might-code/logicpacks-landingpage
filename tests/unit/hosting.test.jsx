@@ -99,6 +99,11 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     expect(JSON.stringify(HOSTING)).not.toMatch(/homelab|\bVPS\b|\bPi\b|raspberry/i);
   });
 
+  it('makes no hosting claim we cannot back and names no country in the terms (coordinator 2026-12-28)', () => {
+    const texts = [HOSTING_LEAD, ...TERMS, ...MACHINE_TERMS, MACHINES.notice2, readFileSync('src/agent.js', 'utf8'), readFileSync('src/components/TerminalPopup.jsx', 'utf8'), readFileSync('content/docs/security.md', 'utf8')];
+    for (const t of texts) expect(t).not.toMatch(/production-grade|with redundancy|illegal in pakistan/i);
+  });
+
   it('the (i) next to the servers line is a labelled link to the page on /, /machines, /machines/terms and /deploy/terms', () => {
     let seen = 0;
     for (const path of ['/', '/machines', '/machines/terms', '/deploy/terms']) {
@@ -109,7 +114,7 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
         expect(a.tagName).toBe('A');
         expect(a).toHaveAttribute('href', HOSTING_URL);
         expect(a.getAttribute('aria-label')).toContain(HOSTING_QUESTION);
-        expect(a.previousSibling?.textContent ?? a.parentElement.textContent).toMatch(/production-grade servers|your work is kept/);
+        expect(a.previousSibling?.textContent ?? a.parentElement.textContent).toMatch(/your work is kept|hosted by LogicPacks/);
         expect(a.getAttribute('aria-label')).not.toMatch(/pakistan/i);
       }
       unmount();

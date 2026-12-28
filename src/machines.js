@@ -53,7 +53,7 @@ export const MACHINES = {
   title: 'A Linux workspace of your own, over plain ssh',
   lead: 'One command, nothing to install: every Mac, Linux and Windows 10+ computer has ssh. Your ssh key is your login. Files, installs and history stay between visits; snapshot, restore and archive whenever you like.',
   notice: FREE_TIER_NOTICE,
-  notice2: 'Workspaces run on production-grade servers with redundancy. Snapshot often.',
+  notice2: 'If the main server goes down, cloud servers take over. Snapshot often.',
   paid: PAID_TIER_WAITLIST,
   paidNote: PAID_TIER_NOTE,
   connect: CONNECT_WAYS,
@@ -118,7 +118,7 @@ export const MACHINE_DURABILITY = [
 ];
 
 export const MACHINE_TERMS = [
-  'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal in Pakistan.',
+  'No crypto mining, spam or bulk email, phishing, malware, open proxies or VPNs, scanning or attacking systems you do not own or have written permission to test, or anything illegal.',
   'Outbound limits per workspace: about 10 Mbit/s each way and a cap on new connections per second; mail ports (25, 465, 587, 2525), IRC and known mining-pool ports are blocked; workspaces from the cyber image reach only the web, DNS and ping. Abuse ends your account.',
   `${FREE_TIER_NOTICE} No uptime promise. Snapshot often and keep anything important somewhere else too.`,
   'Each workspace is an isolated sandbox (gVisor) on its own network. We can stop or suspend any workspace at any time to protect the service or others.',
