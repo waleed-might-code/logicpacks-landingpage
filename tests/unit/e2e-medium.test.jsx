@@ -59,3 +59,22 @@ describe('r1-site-how-we-host-stale-uptime: no "right now" claim from baked data
     expect(text).toContain(`as of ${hostingView().stamp.through} UTC`);
   });
 });
+
+describe('r1-site-legacy-pages-dead-nav-links: no link to a removed page', () => {
+  it('the legacy header and footer on /terms, /privacy, /download and /about link only to live pages', () => {
+    for (const path of ['/terms', '/privacy', '/download', '/about']) {
+      const { container, unmount } = at(path);
+      const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+      for (const dead of ['/new', '/story', '/overview', '/whats-new', '/releases']) expect(hrefs, `${path} -> ${dead}`).not.toContain(dead);
+      unmount();
+    }
+  });
+  it('the middleware 301s the old URLs (Cloudflare stopped reading those dist/_redirects lines)', async () => {
+    const { onRequest } = await import('../../functions/_middleware.js');
+    for (const [from, to] of [['/new', '/how-it-works'], ['/story', '/thesis'], ['/overview', '/how-it-works'], ['/hosting', '/how-we-host'], ['/pack/x/y', '/spaces']]) {
+      const res = await onRequest({ request: new Request(`https://logicpacks.io${from}`), env: {}, next: async () => new Response('static 404', { status: 404 }), waitUntil() {} });
+      expect(res.status, from).toBe(301);
+      expect(res.headers.get('Location'), from).toBe(to);
+    }
+  });
+});

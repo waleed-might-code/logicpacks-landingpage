@@ -45,7 +45,7 @@ describe('Landing', () => {
     expect(nav.getByRole('link', { name: 'Open source' })).toHaveAttribute('href', 'https://github.com/Tech-Realm/logicpacks');
     // Motion backgrounds: the launch band and the closing line.
     expect(document.querySelectorAll('[data-testid="motion-bg"]')).toHaveLength(2);
-    expect(nav.getByRole('link', { name: 'What’s new' })).toHaveAttribute('href', '/new');
+    expect(nav.getByRole('link', { name: 'What’s new' })).toHaveAttribute('href', '/changelog');
   });
 
   it('has the every-app demo, three rows and a closing line, nothing else', () => {
@@ -63,7 +63,7 @@ describe('Landing', () => {
     expect(screen.getAllByRole('link', { name: 'Get the app' })[0]).toHaveAttribute('href', '/download');
     expect(screen.getByTestId('goal-diagram')).toHaveTextContent('Drifting');
     expect(document.body.textContent).not.toMatch(/freelancer|outside team/i);
-    expect(screen.getByRole('link', { name: /See what’s new/ })).toHaveAttribute('href', '/new');
+    expect(screen.getByRole('link', { name: /See what’s new/ })).toHaveAttribute('href', '/changelog');
   });
 
   it('keeps Request assistance, every-app and expert cards off the main page', () => {
@@ -205,7 +205,7 @@ describe('Story, research and pricing', () => {
     const { container } = renderAt('/overview');
     const hints = screen.getAllByTestId('hint');
     // /research is the static report page since 6d990c1 (landing/research/index.html): links point at its folder URL.
-    expect(hints.map((h) => h.getAttribute('href'))).toEqual(['/story', '/research/', '/pricing', '/new']);
+    expect(hints.map((h) => h.getAttribute('href'))).toEqual(['/thesis', '/research/', '/pricing', '/changelog']);
     expect(container.textContent).not.toMatch(/testimonial|Virtual sizing|Benchmark running|\$99|access code|waitlist|invite-only/i);
     expect(screen.queryByText(/freelancer vetted by LogicPacks/)).not.toBeInTheDocument();
   });

@@ -120,7 +120,7 @@ const docsList = () => DOCS.map((d) => `- [${d.slug}.md](${u(`/${d.slug}.md`)}):
 
 const workspaceSection = (level = '##') => `${level} Workspace app (earlier product)
 
-Before Spaces, LogicPacks shipped a workspace app where people and their own AI agents (Claude Code or Codex) work on one shared project. It is still available: version ${CURRENT_VERSION} for Mac (${DOWNLOADS.mac.requires}) and Windows (${DOWNLOADS.windows.requires}), open source under ${OPEN_SOURCE.license} (${OPEN_SOURCE.repo}), ${PRICING.individual.price.toLowerCase()} for individuals. Install: \`${INSTALL_COMMAND}\` (macOS) or \`${INSTALL_COMMAND_WINDOWS}\` (Windows). Its \`lp\` helper is a different program from the Spaces \`lp\` tool. Details: ${u('/overview')}, setup ${u('/workspace-setup.md')}, safety ${u('/workspace-safety.md')}, download ${u('/download.md')}.`;
+Before Spaces, LogicPacks shipped a workspace app where people and their own AI agents (Claude Code or Codex) work on one shared project. It is still available: version ${CURRENT_VERSION} for Mac (${DOWNLOADS.mac.requires}) and Windows (${DOWNLOADS.windows.requires}), open source under ${OPEN_SOURCE.license} (${OPEN_SOURCE.repo}), ${PRICING.individual.price.toLowerCase()} for individuals. Install: \`${INSTALL_COMMAND}\` (macOS) or \`${INSTALL_COMMAND_WINDOWS}\` (Windows). Its \`lp\` helper is a different program from the Spaces \`lp\` tool. Setup ${u('/workspace-setup.md')}, safety ${u('/workspace-safety.md')}, download ${u('/download.md')}.`;
 
 export function homeFactsMarkdown(catalogue = null) {
   return [

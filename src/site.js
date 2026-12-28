@@ -37,9 +37,9 @@ export const HAS_SETUP = typeof __HAS_SETUP__ !== 'undefined' && __HAS_SETUP__;
 export const LINKS = {
   docs: HAS_SETUP ? '/workspace-setup.md' : 'https://github.com/Tech-Realm/logicpacks/tree/main/docs',
   download: '/download',
-  whatsNew: '/new',
+  whatsNew: '/changelog',   // /new and /story were removed (they 301 to /how-it-works and /thesis)
   privacy: '/privacy',
-  story: '/story',
+  story: '/thesis',
   research: '/research/',
   pricing: '/pricing',
   terms: '/terms',

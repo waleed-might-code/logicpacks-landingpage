@@ -106,6 +106,7 @@ import { dirRoute } from './_directory.js';
 import { leaderboardRoute } from './_leaderboard.js';
 import { BOARD_PUBLIC } from '../src/leaderboard.js';
 import { withLiveGpu } from './_gpuMd.js';
+import { oldRedirect } from '../src/oldRedirects.js';
 import { gpuPricesResponse } from './api/gpu-prices.js';
 
 // One-line installer: `curl -fsSL logicpacks.io/install | sh` (and /start) gets the script; a browser asking for HTML
@@ -140,6 +141,9 @@ const COMPUTER = 'https://machines.techrealm.online/computer';
 async function route(ctx) {
   const { request, next, env } = ctx;
   if (/^\/computer\/?$/.test(new URL(request.url).pathname)) return new Response(null, { status: 302, headers: { Location: COMPUTER, 'Cache-Control': 'no-store' } });
+  // Old URLs (src/oldRedirects.js): Cloudflare does not reach them in dist/_redirects, so they 301 here.
+  const moved = ['GET', 'HEAD'].includes(request.method) ? oldRedirect(new URL(request.url).pathname) : null;
+  if (moved) return new Response(null, { status: 301, headers: { Location: `${moved}${moved.includes('#') ? '' : new URL(request.url).search}`, 'Cache-Control': 'public, max-age=3600' } });
   const inst = await installerRoute(request, env);
   if (inst) return inst;
   const ac = await accessRoute(request, env); // /a/<supportID>: access-list share card (+ .png preview)

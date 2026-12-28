@@ -131,7 +131,7 @@ function GetIt() {
 }
 
 const QUIET = [
-  ['Story', '/story'],
+  ['Story', '/thesis'],
   ['Research', '/research'],
   ['Pricing', '/pricing'],
   ['Compare', '/compare.md'],
@@ -263,7 +263,7 @@ export default function V2() {
               <Link to="/v2" aria-label="LogicPacks">
                 <Logo className="text-[15px]" />
               </Link>
-              <Link to="/overview" className="text-[13px] text-muted hover:text-ink">
+              <Link to="/download" className="text-[13px] text-muted hover:text-ink">
                 View more
               </Link>
             </header>
@@ -310,7 +310,7 @@ export default function V2() {
         </div>
         <GetIt />
         <section className={`${wrap} pb-20`}>
-          <Link to="/overview" className="inline-flex items-center gap-2 text-[13px] text-ink hover:underline">
+          <Link to="/download" className="inline-flex items-center gap-2 text-[13px] text-ink hover:underline">
             View more: how it works, how it compares, safety and pricing <span aria-hidden="true">→</span>
           </Link>
         </section>

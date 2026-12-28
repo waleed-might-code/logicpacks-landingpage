@@ -96,20 +96,8 @@ export const PAGES = [
   { path: '/terms', md: '/terms.md', title: 'Terms', summary: 'Terms of use, Beta features, liability and governing law.', description: 'LogicPacks by TechRealm terms of use. Operated by Al Jash Trading, Abu Dhabi, under UAE law.' },
 ];
 
-// Old URLs from earlier eras (marketplace, store, workspace app pages) that 301 to the closest current page
-// (written to dist/_redirects by the prerender, ahead of the SPA fallback). No old URL returns 404.
-export const OLD_REDIRECTS = [
-  ['/v2', '/'], ['/v2.md', '/index.md'],
-  ['/overview', '/how-it-works'], ['/overview.md', '/how-it-works.md'],
-  ['/story', '/thesis'], ['/story.md', '/thesis.md'],
-  ['/new', '/how-it-works'], ['/new.md', '/how-it-works.md'], ['/whats-new', '/how-it-works'], ['/releases', '/how-it-works'],
-  ['/cli', '/docs/setup'], ['/stack', '/how-it-works'],
-  ['/pack/*', '/spaces'], ['/product/*', '/'], ['/shop', '/'], ['/store', '/'], ['/payments', '/pricing'],
-  ['/ambassadors', '/'], ['/ambassador-apply', '/'], ['/beta', '/'], ['/founders', '/thesis'], ['/investors', '/thesis'],
-  ['/ventures', '/'], ['/courses', '/learn'], ['/legal', '/terms'], ['/security', '/docs/security'], ['/review', '/reviewers'], ['/review.md', '/reviewers.md'], ['/roadmap', '/docs/roadmap'], ['/everyone', '/for-everyone'],
-  ...(BOARD_PUBLIC ? [] : [['/leaderboard', '/build#share'], ['/leaderboard.md', '/build.md'], ['/leaderboard.json', '/build.md']]),
-  ['/hosting', '/how-we-host'], ['/hosting.md', '/how-we-host.md'], ['/infrastructure', '/how-we-host'], ['/infrastructure.md', '/how-we-host.md'],
-];
+// Old URLs: src/oldRedirects.js (also used by functions/_middleware.js).
+export { OLD_REDIRECTS } from './oldRedirects';
 
 
 // Preview builds (any Cloudflare Pages branch but main, or LP_PREVIEW=1) say so at the

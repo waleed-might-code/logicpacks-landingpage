@@ -190,7 +190,7 @@ export default function LabShell({ children, bare = false }) {
             <a href="https://pypi.org/project/logicpacks/" className="hidden hover:text-ink sm:inline">PyPI</a>
             <a href="https://github.com/Tech-Realm/pack-protocol" className="hidden hover:text-ink sm:inline">Pack Protocol</a>
             <a href="/llms.txt" className="hover:text-ink">llms.txt</a>
-            <Link to="/overview" className="hidden hover:text-ink sm:inline">Workspace app</Link>
+            <Link to="/download" className="hidden hover:text-ink sm:inline">Workspace app</Link>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
             <Email address="hello@logicpacks.io" className="hover:text-ink" />
