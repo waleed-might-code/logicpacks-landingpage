@@ -11,9 +11,13 @@ for (const width of [375, 1440]) {
     await expect(start).toHaveText('Start');
     await expect(start).toHaveAttribute('href', 'https://machines.techrealm.online/');
     await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/access/');
-    await expect(page.locator('header nav').getByRole('link', {name: 'Sign in'})).toBeVisible();
+    const nav = page.locator('header nav');
+    await expect(nav.getByRole('link', {name: 'Sign in'})).toBeVisible();
+    await expect(nav.getByRole('link', {name: 'Research'})).toHaveAttribute('href', '/research/');
+    if (width >= 900) await expect(nav.getByRole('link', {name: 'Research'})).toBeVisible();
+    await expect(nav.locator('a.nstart')).toHaveCount(0);   // Waleed 28 Dec: the header is Research ... Sign in, no green Start
     const foot = page.locator('footer.foot');
     for (const name of ['Pricing', 'Docs', 'Terms', 'Privacy']) await expect(foot.getByRole('link', {name})).toBeVisible();
-    await expect(page.locator('main .free')).toContainText('$1 plan');
+    await expect(page.locator('main .free')).toHaveCount(0);   // Waleed 28 Dec: no plans line on the home page
   });
 }
