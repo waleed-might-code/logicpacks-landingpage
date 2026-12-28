@@ -51,6 +51,12 @@ describe('the space page', () => {
     expect(r.headers.get('X-Robots-Tag')).toContain('noindex');
     expect((await spaceRoute(req('/u'), env)).status).toBe(200);
   });
+  it('r1-site-u-md-alternate-404: the markdown alternate is only on pages that have a twin (/@handle.md), not on /u or a pack page', async () => {
+    stubApi({ '/v1/web/space/lpqa_sp': [200, SPACE] });
+    expect(await (await spaceRoute(req('/u'), env)).text()).not.toContain('text/markdown');
+    expect(await (await spaceRoute(req('/@lpqa_sp/blog'), env)).text()).not.toContain('text/markdown');
+    expect(await (await spaceRoute(req('/@lpqa_sp'), env)).text()).toContain('<link rel="alternate" type="text/markdown" href="https://logicpacks.io/@lpqa_sp.md">');
+  });
   it('falls back to the plain profile when spaces pages are off for the handle', async () => {
     stubApi({ '/v1/users/lpqa_sp/profile': [200, { handle: 'lpqa_sp', since: 1, public_spaces: [{ id: 'a', title: 'A', packs: [{ name: 'p1', summary: 's' }] }, { id: 'e', packs: [] }] }] });
     const html = await (await spaceRoute(req('/@lpqa_sp'), env)).text();

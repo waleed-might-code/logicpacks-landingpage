@@ -76,7 +76,7 @@ export function structured(data, pack, canonical, image) {
     hasPart: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map(([n, t], i) => ({ '@type': 'ListItem', position: i + 1, name: t, url: `${SITE}/@${data.handle}/${n}` })) } };
 }
 
-async function shell(env, url, { status = 200, title, description, embed, canonical, noindex, cache, image, ld, body }) {
+async function shell(env, url, { status = 200, title, description, embed, canonical, noindex, cache, image, ld, body, md }) {
   const res = await env.ASSETS.fetch(new URL('/space/', url));
   if (!res.ok) return null;
   const rw = new HTMLRewriter()
@@ -88,7 +88,8 @@ async function shell(env, url, { status = 200, title, description, embed, canoni
       (image ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(image)}">` : '') +
       (canonical ? `<meta property="og:url" content="${esc(canonical)}"><meta property="og:type" content="profile">` : '') +
       (ld ? `<script type="application/ld+json">${jsonForScript(ld)}</script>` : '') +
-      (canonical ? `<link rel="alternate" type="text/markdown" href="${esc(canonical)}.md">` : ''), { html: true }) })
+      // only where a markdown twin exists (/@handle.md, _identity.js); /u.md and /@handle/<pack>.md are 404s
+      (md ? `<link rel="alternate" type="text/markdown" href="${esc(md)}">` : ''), { html: true }) })
     .on('main#space', { element: (e) => { if (embed) e.before(`<script id="lp-space-data" type="application/json">${jsonForScript(embed)}</script>`, { html: true }); if (body) e.setInnerContent(body, { html: true }); } });
   const out = rw.transform(res);
   return new Response(out.body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin',
@@ -156,6 +157,6 @@ export async function spaceRoute(request, env) {
       image, ld: found && !hidden ? structured(data, pack, canonical, image) : null, body: found ? snapshot(data, pack) : '' });
   }
   const canonical = `${SITE}/@${data.handle}`, image = seo.image || `${SITE}/api/og/space/${data.handle}`;
-  return shell(env, url, { title: seo.title || title, description: seo.description || description, embed: { handle: data.handle, alias, data }, canonical,
+  return shell(env, url, { title: seo.title || title, description: seo.description || description, embed: { handle: data.handle, alias, data }, canonical, md: `${canonical}.md`,
     noindex: hidden, cache: door || shelf ? 'no-store' : 'public, max-age=120', image, ld: hidden ? null : structured(data, null, canonical, image), body: snapshot(data, null) });
 }
