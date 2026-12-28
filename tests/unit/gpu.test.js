@@ -39,6 +39,11 @@ describe('gpu prices', () => {
     const next = html.slice(html.indexOf(line)).split('\n')[1];
     expect(next).toContain('median_credits_h');
   });
+  it('r1-gpu-web-max-spend-undocumented: the page uses the documented --max-credits (credits), not the hidden --max-spend (dollars)', () => {
+    const cmds = WAYS.flatMap((w) => w.cmds).join('\n');
+    expect(cmds).not.toContain('--max-spend');
+    expect(cmds).toContain('logicpacks gpu launch --gpu 4090 --hours 1 --max-credits 100');
+  });
   it('r1-gpu-web-table-missing-cards: the price table has every card a grant can use, the same list as the page', async () => {
     for (const g of GRANT_GPUS) expect(MODELS).toContain(g);
     const page = await import('../../src/gpu.js');

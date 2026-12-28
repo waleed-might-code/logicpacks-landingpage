@@ -57,7 +57,7 @@ export const WAYS = [
     n: '01',
     title: 'Bring your own provider account',
     body: 'Rent on your own GPU cloud account. Add its key once (the machines guide shows how). Your key stays in your local LogicPacks vault and is never sent to us. You set a spend cap and an hour limit, the box stops itself at the limit, and you pay the provider directly.',
-    cmds: ['logicpacks machine config allow_rent true', 'logicpacks gpu launch --gpu 4090 --hours 1 --max-spend 1'],
+    cmds: ['logicpacks machine config allow_rent true', 'logicpacks gpu launch --gpu 4090 --hours 1 --max-credits 100'],
   },
   {
     id: 'grant',
