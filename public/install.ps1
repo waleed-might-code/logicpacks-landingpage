@@ -128,7 +128,8 @@ $Work = Join-Path ([IO.Path]::GetTempPath()) ('lp-' + [guid]::NewGuid().ToString
 New-Item -ItemType Directory -Force -Path $Work | Out-Null
 try {
   $Man = $null; $Release = $null
-  $urls = @($env:LP_MANIFEST, 'https://downloads.logicpacks.io/lp/latest.json', 'https://logicpacks.io/lp/latest.json') | Where-Object { $_ }
+  # one manifest: the release (pyz and latest.json) is only on downloads.logicpacks.io; a second URL there 404ed and protected nothing
+  $urls = @($env:LP_MANIFEST, 'https://downloads.logicpacks.io/lp/latest.json') | Where-Object { $_ }
   foreach ($u in $urls) {
     try { $r = Invoke-RestMethod -UseBasicParsing -TimeoutSec 20 -Uri $u; if ($r.sha256 -and $r.url) { $Release = $r; $Man = $u; break } } catch { }
   }

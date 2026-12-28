@@ -135,10 +135,11 @@ say "Python: $PY ($("$PY" -c 'import platform; print(platform.python_version())'
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 MAN=""
-for u in ${LP_MANIFEST:-} https://downloads.logicpacks.io/lp/latest.json https://logicpacks.io/lp/latest.json; do
+# one manifest: the release (pyz and latest.json) is only on downloads.logicpacks.io; a second URL there 404ed and protected nothing
+for u in ${LP_MANIFEST:-} https://downloads.logicpacks.io/lp/latest.json; do
   if curl -fsSL --max-time 20 "$u" -o "$WORK/latest.json" 2>/dev/null && grep -q '"sha256"' "$WORK/latest.json"; then MAN="$u"; break; fi
 done
-[ -n "$MAN" ] || fail "could not download the lp release manifest (tried ${LP_MANIFEST:-} downloads.logicpacks.io, logicpacks.io)."
+[ -n "$MAN" ] || fail "could not download the lp release manifest (tried ${LP_MANIFEST:+$LP_MANIFEST, }downloads.logicpacks.io). Check your connection and run this again."
 field() { "$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$WORK/latest.json" "$1"; }
 VERSION="$(field version)"; URL="$(field url)"; SHA="$(field sha256)"
 say "Downloading lp $VERSION ($URL)..."
