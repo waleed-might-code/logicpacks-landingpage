@@ -55,7 +55,7 @@ test('full access: nothing to renew, the page stays and says so (no loop)', asyn
   await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByText('Full access has no weekly licence')).toBeVisible();
   await page.waitForTimeout(800);
-  expect(page.url()).toContain('logicpacks');
+  expect(new URL(page.url()).pathname).toBe('/access/');   // still on the access page
   expect(calls).not.toContain('renew');
   expect(calls.filter((c) => c.startsWith('launcher') || c === 'link-code')).toEqual([]);
 });
