@@ -144,9 +144,10 @@
     }
     $app.append(el('section', { class: 'a-hero' },
       el('p', { class: 'a-k', text: plan ? '$1 plan' : add ? 'add credits' : 'sign in' }),
-      el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
+      el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : renewWanted() ? 'Sign in to renew.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
       el('p', { class: 'a-lede', text: plan ? 'The $1 plan is invite-only during launch. Sign in, enter your founder code, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours. No code? Free works, with pay as you go.'
         : add ? 'Then add $5, $25 or any amount up to $500 on a secure card page. The card fee is shown before you pay. Credits never expire.'
+        : renewWanted() ? 'Your weekly workspace renews for 7 more days as soon as you are signed in, and you go straight back to it. Your files are kept.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
         : 'New here? Signing in makes your account. Workspaces: invite code or add credits. AI with your own key or pay as you go.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
@@ -177,6 +178,7 @@
         keepCode(''); S.prof = r.profile; if (r.code_error) S.msg = r.code_error; history.replaceState(null, '', location.pathname); render();
         if (payNow()) return;
         creditsNow();
+        if (await renewNow()) return;
         if (afterNext()) return;
       } catch (x) { err.textContent = x.message; btn.disabled = false; }
     } },
@@ -617,6 +619,28 @@
     location.href = url;
   }
 
+  // /access?renew=1&next=machines (the launcher's "Renew licence (one click)", Waleed 2026-12-28): signed in, or once signed in, the weekly
+  // workspace is renewed and the person goes straight back to the launcher, which reopens where they were (its own lpm-back). Without this,
+  // next=machines sent a signed-in person back before Renew showed: the launcher's 402 again, a loop. Not renewable (full access, or the
+  // registry says no): the page as always, with what it said, and nothing sends them away. Kept 30 minutes through sign-in (sessionStorage).
+  const renewWanted = () => { try { const t = +sessionStorage.getItem('lp-access-renew') || 0; return t && Date.now() - t < 18e5; } catch { return false; } };
+  async function renewNow() {
+    if (!renewWanted() || !S.me || !S.prof) return false;
+    if (S.prof.tier === 'guest') return false;   // setup not finished: that first, the renewal waits (renewNow runs again after it)
+    const drop = (k) => { try { sessionStorage.removeItem(k); } catch { /* */ } };
+    drop('lp-access-renew');
+    if (S.prof.tier !== 'signed' || !(S.prof.machine || {}).renew) {
+      drop('lp-access-next');
+      S.msg = S.prof.tier === 'access' ? 'Full access has no weekly licence: there is nothing to renew. Your workspaces start as they are.' : 'This account has no weekly workspace to renew.';
+      render(); return true;
+    }
+    S.msg = 'Renewing your weekly workspace…'; render();
+    try { await call('/v1/web/access/renew', { token: S.me.token }); }
+    catch (x) { drop('lp-access-next'); S.msg = x.message; render(); return true; }
+    drop('lp-access-next'); S.msg = 'Renewed for 7 more days. Taking you back to your workspace…'; render();
+    openMachine(); return true;
+  }
+
   function afterNext() {
     const n = sessionStorage.getItem('lp-access-next');
     if (n === 'machines' && S.prof && (S.prof.tier !== 'guest' || S.prof.review)) { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
@@ -692,6 +716,7 @@
     }
     render();
     if (!payNow()) creditsNow();
+    if (await renewNow()) return;
     if (afterNext()) return;
     let want = null; try { want = sessionStorage.getItem('lp-access-request'); } catch { /* */ }
     if (want && S.prof && S.prof.building && S.prof.state === 'active') {
@@ -714,6 +739,7 @@
   { const hc = new URLSearchParams(location.hash.slice(1)).get('code'); if (hc) { keepCode(hc); history.replaceState(null, '', location.pathname + location.search); } }
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
+  if (qs.get('renew') === '1') try { sessionStorage.setItem('lp-access-renew', String(Date.now())); } catch { /* */ }   // renewNow
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('next')) try { sessionStorage.setItem('lp-access-next', hp.get('next')); } catch { /* */ }
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.token) S.me = s; } catch { /* */ }
