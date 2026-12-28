@@ -9,7 +9,9 @@ export const HERO = {
   previousHeadline: "Your agent can explain your code. It can't hand over the keys.",
   // Category line (Waleed 2026-12-05): <title>, first line of the twins, meta/OG lead, a short line under the hero.
   // Waleed 2026-12-05 (settled): the site leads with skills, tools and compute; the keys product block follows intact.
-  category: 'Skills, tools and compute for AI agents.',
+  // Waleed 2026-12-28: the home page now leads with workspaces; the twins, titles and llms.txt follow it.
+  category: 'Ready-to-use workspaces for the agentic era.',
+  previousSkillsCategory: 'Skills, tools and compute for AI agents.',
   keysCategory: 'Let someone work on your app without giving them your keys.',
   previousCategory: 'Deterministic sharing for agentic codebases.',
   categoryLine: 'Same environment, same rules, same access, every time, whichever agent opens it.',
@@ -349,8 +351,9 @@ export const VIBE = () =>
 // guest with 1 small machine, 10 active hours a month (UTC calendar month, LPM_MONTHLY 2026-12-25; hosted.js MONTHLY_HOURS), 3 GB storage; the Free plan
 // is invite only (not claimed as open). GPU grants: web form at /gpu (live, checked 2026-12-05; the gpu CLI is 1.0.22).
 export const LEAD = {
-  h1: 'Skills, tools and compute for AI agents.',
-  what: 'LogicPacks gives an AI agent what it needs to finish real work: packs of skills and tools, keys it can use without ever seeing them, and a machine to run on. It also teaches how to share a codebase properly: who should get access, how licences work, how to share with the right keys, and how to take access back. An initiative to close the AI gap in emerging countries.',
+  h1: 'Ready-to-use workspaces for the agentic era.',
+  // The five chapters of the static home page (landing/index.html), same facts.
+  what: 'Every LogicPacks workspace comes with agentic coding (Claude Code, Codex, Gemini CLI and our own Multiplayer Coding, installed and ready), live collaboration (invite anyone with a link and work in the same project), frontier GPUs by the hour when the work needs them (H200, H100 and A100 on request), a Creative Studio for images and video with the $1 plan, and access you control (pick the projects people see, share AI credits, take access back any time). LogicPacks also gives an AI agent packs of skills and tools and keys it can use without ever seeing them, and teaches how to share a codebase properly: who should get access, how licences work, how to share with the right keys, and how to take access back. An initiative to close the AI gap in emerging countries.',
   free: "Free to start: packs, the course, private sharing and self-hosting are free, and a guest Linux machine (1 small machine, 10 active hours a month, in the browser at machines.techrealm.online or `ssh -p 2200 m.logicpacks.io`) needs no account. GPUs are never free by default: rent one by the hour at the provider's price, or apply for a grant at logicpacks.io/gpu.",
 };
 // Who it is for (coordinator 2026-12-06), true today. Facts from /machines, /machines/terms, /learn and /templates
@@ -359,7 +362,7 @@ export const LEAD = {
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
   ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
-  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 10 active hours a month, and it runs on production-grade servers with redundancy.'],
+  ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 10 active hours a month.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
   // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
   ['People learning to share code properly', 'The free course teaches what proper access to a codebase is and how to share it with the right keys (logicpacks.io/learn/share-safely), how to add someone and take access back (logicpacks.io/learn/add-a-contributor), and how to license your own code (logicpacks.io/learn/license-your-code). It also explains GitHub and Cloudflare in plain words (logicpacks.io/learn/github-and-cloudflare).'],
