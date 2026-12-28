@@ -102,7 +102,9 @@ try {
     const main = body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? body;
     let mdBody = toMd(main).replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
     // The homepage twin carries the facts right after its H1; the workspace pages carry the workspace brief.
-    if (page.path === '/') mdBody = mdBody.replace(/^(# [^\n]*\n)/m, `$1\n${agent.homeFactsMarkdown(catalogue)}`);
+    // The served home is the static landing page (landing/index.html), not the old React hero: its H1 is the category line.
+    const homeH1 = agent.HOME_TITLE.replace(/^LogicPacks: /, '');
+    if (page.path === '/') mdBody = mdBody.replace(/^# [^\n]*\n/m, `# ${homeH1.charAt(0).toUpperCase()}${homeH1.slice(1)}.\n\n${agent.homeFactsMarkdown(catalogue)}`);
     if (page.path === '/packs') mdBody = agent.packsMarkdown();
     // The home twin opens with the category line (Waleed 2026-12-05), then the page's own H1.
     if (page.path === '/') mdBody = `${agent.HOME_TITLE}.\n\n${mdBody}`;
