@@ -13,7 +13,7 @@ for (const width of [375, 1440]) {
     await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/access/');
     const nav = page.locator('header nav');
     await expect(nav.getByRole('link', {name: 'Sign in'})).toBeVisible();
-    await expect(nav.getByRole('link', {name: 'Research'})).toHaveAttribute('href', '/research/');
+    await expect(nav.locator('a[href="/research/"]')).toHaveCount(1);   // phones hide it (hide-s), as before 24 Dec
     if (width >= 900) await expect(nav.getByRole('link', {name: 'Research'})).toBeVisible();
     await expect(nav.locator('a.nstart')).toHaveCount(0);   // Waleed 28 Dec: the header is Research ... Sign in, no green Start
     const foot = page.locator('footer.foot');
