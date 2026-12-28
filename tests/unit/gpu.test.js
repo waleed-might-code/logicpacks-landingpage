@@ -39,6 +39,11 @@ describe('gpu prices', () => {
     const next = html.slice(html.indexOf(line)).split('\n')[1];
     expect(next).toContain('median_credits_h');
   });
+  it('r1-gpu-web-table-missing-cards: the price table has every card a grant can use, the same list as the page', async () => {
+    for (const g of GRANT_GPUS) expect(MODELS).toContain(g);
+    const page = await import('../../src/gpu.js');
+    expect(page.GRANT_GPUS).toEqual(GRANT_GPUS);
+  });
 });
 
 describe('gpu copy', () => {

@@ -16,6 +16,22 @@
    "grant_ok": true
   },
   {
+   "gpu": "RTX A4000",
+   "vram_gb": 16,
+   "available": 13,
+   "lowest_credits_h": 8.5,
+   "median_credits_h": 9.9,
+   "grant_ok": true
+  },
+  {
+   "gpu": "RTX 4060 Ti",
+   "vram_gb": 16,
+   "available": 18,
+   "lowest_credits_h": 10.7,
+   "median_credits_h": 13.4,
+   "grant_ok": true
+  },
+  {
    "gpu": "RTX 3090",
    "vram_gb": 24,
    "available": 40,
