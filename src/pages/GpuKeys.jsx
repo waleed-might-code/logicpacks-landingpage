@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, mono, serif } from '../components/LabShell';
 import { Inline } from './Course';
-import { GPU_KEYS_BILLING, GPU_KEYS_LEAD, GPU_KEYS_MANAGE, GPU_PROVIDERS, gpuKeyCmds, gpuKeyPath, gpuProvider } from '../gpuKeys';
+import { GPU_KEYS_ADD, GPU_KEYS_BILLING, GPU_KEYS_LEAD, GPU_KEYS_MANAGE, GPU_KEYS_STATUS, GPU_KEYS_YES, GPU_PROVIDERS, gpuKeyCmds, gpuKeyPath, gpuProvider } from '../gpuKeys';
 import NotFound from './NotFound';
 
 // /docs/gpu and /docs/gpu/<provider>: get a provider key, add it to lp, launch. Data in src/gpuKeys.js;
@@ -74,14 +74,16 @@ export function GpuKeyGuide({ slug }) {
 
         <section className="mt-14">
           <h2 className="text-[22px] text-ink">Add it to lp</h2>
-          <div className="mt-4 space-y-2"><Cmd text={c.add} /><Cmd text={c.test} /></div>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={`${p.add ?? 'lp asks for the key.'} ${GPU_KEYS_MANAGE}`} /></p>
+          <div className="mt-4 space-y-2"><Cmd text={c.add} /></div>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={`${p.add ?? GPU_KEYS_ADD} ${GPU_KEYS_MANAGE}`} /></p>
         </section>
 
         <section className="mt-14">
           <h2 className="text-[22px] text-ink">First launch</h2>
-          <div className="mt-4 space-y-2"><Cmd text={c.launch} /><Cmd text={c.run} /><Cmd text={c.sdk} prompt=">>>" /></div>
-          <p data-testid="billing" className="mt-4 text-[15px] leading-relaxed text-muted">{GPU_KEYS_BILLING}</p>
+          <div className="mt-4 space-y-2">{c.launch.map((t) => <Cmd key={t} text={t} />)}</div>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted"><strong className="font-medium text-ink"><Inline text={GPU_KEYS_YES} /></strong> <Inline text={`${c.launchNote} ${GPU_KEYS_STATUS}`} /></p>
+          <div className="mt-4 space-y-2">{c.sdk.map((t) => <Cmd key={t} text={t} prompt=">>>" />)}</div>
+          <p data-testid="billing" className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={GPU_KEYS_BILLING} /></p>
         </section>
 
         <p className="mt-14 text-[14px] leading-relaxed text-faint">
