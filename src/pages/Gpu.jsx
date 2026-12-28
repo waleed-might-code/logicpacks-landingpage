@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
 import {
-  ASK_GPUS, askedGpu, CREDIT_UNIT, DEFAULT_CREDITS, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
+  ASK_GPUS, askedGpu, CREDIT_UNIT, DEFAULT_CREDITS, GRANT_RUN_LIMIT, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
   SAFETY, WAYS, fmtUsd, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST,
 } from '../gpu';
 
@@ -126,7 +126,7 @@ function GrantForm() {
         </label>
         <label className="block text-[14px] text-muted">How long
           <select name="minutes" className={field} defaultValue="60">
-            {[15, 30, 45, 60].map((m) => <option key={m} value={m}>{m === 60 ? '1 hour' : `${m} minutes`}</option>)}
+            {[15, 30, 60, 120].map((m) => <option key={m} value={m}>{m === 60 ? '1 hour' : m === 120 ? '2 hours' : `${m} minutes`}</option>)}
           </select>
         </label>
         <label className="block text-[14px] text-muted">UN SDG (optional)
@@ -196,7 +196,7 @@ export default function Gpu() {
           <div className="md:col-span-4">
             <Label n="03">Grant</Label>
             <h2 style={serif} className="mt-6 text-[36px] leading-[1.05] text-ink sm:text-[48px]">Apply for a GPU grant</h2>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted">Up to 1 hour by default. We aim to review within 24 hours. {CREDIT_UNIT}.</p>
+            <p className="mt-6 text-[15px] leading-relaxed text-muted">{DEFAULT_CREDITS} GPU credits by default. {GRANT_RUN_LIMIT}. We aim to review within 24 hours. {CREDIT_UNIT}.</p>
           </div>
           <div className="md:col-span-8 md:pt-10"><GrantForm /></div>
         </div>

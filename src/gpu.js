@@ -22,6 +22,10 @@ export const GPU_LIVE = { prices: true, grants: GPU_GRANTS_LIVE, cli: true, depl
 
 export const CREDIT_UNIT = 'GPU credits are GPU time: a bigger card uses them faster';
 export const DEFAULT_CREDITS = 60;
+// One wording for the grant everywhere (e2e 28 Dec: pages said 1 hour vs 2 hours a run, 'fast' vs 'mid-range' GPU).
+// The server: one grant GPU at a time, one launch never longer than 120 minutes (deployd LPD_GPU_MAX_MINUTES).
+export const GRANT_RUN_LIMIT = 'One GPU at a time, up to 2 hours a run';
+export const GRANT_TIME = 'over an hour on an RTX 4090 at today\'s prices, longer on a smaller card';
 export const GRANT_GPUS = ['RTX 3060', 'RTX A4000', 'RTX 4060 Ti', 'RTX 3090', 'RTX 4090', 'RTX A6000', 'L40S'];
 // Not for everyone: these can be asked for, and we assign them per account (ask_gpus in the launcher's GET /v1/gpu/config).
 export const ASK_GPUS = ['RTX 3080', 'RTX 4080', 'RTX 5060 Ti', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090', 'RTX A5000', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H100 NVL', 'H200', 'H200 NVL', 'B200'];
@@ -38,7 +42,7 @@ export const IMAGES = [
 // cached-copy part does not apply). The CLI prints the same text on the first grant launch (lp/gpu.py GPU_NOTICE).
 export const GPU_FREE_NOTICE = 'Grant GPUs run on independent GPU cloud hosts. Free compute comes with free risks: a host can fail to start or drop mid-run, and a box keeps nothing after it stops, so copy your results off as you go.';
 
-export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (up to 1 hour) or bring your own provider account.';
+export const COMPUTE_LINE = 'Free to start: apply for a GPU grant (60 GPU credits by default) or bring your own provider account.';
 
 export const GPU_PAGE = {
   title: 'GPUs for builders',
@@ -59,7 +63,7 @@ export const WAYS = [
     id: 'grant',
     n: '02',
     title: 'Apply for a GPU grant',
-    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is about 1 hour of a mid-range GPU at today's prices). The GPU runs through our server, uses credits per started minute, and stops at zero or at your time limit.`,
+    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is ${GRANT_TIME}). ${GRANT_RUN_LIMIT}. The GPU runs through our server, uses credits per started minute, and stops at zero or at your time limit.`,
     cmds: ['logicpacks gpu grant apply --idea "..." --github https://github.com/<you>', 'logicpacks gpu grant status', 'logicpacks gpu launch --grant <id> --gpu 3090 --hours 1'],
   },
   {
@@ -96,7 +100,7 @@ export const GPU_TERMS = [
 
 export const FAQ = [
   ['Do I need a card for a grant?', 'No. A grant needs no card, no invoice and no GPU cloud account of your own. When the credits run out, the GPU stops and nothing is charged.'],
-  ['Is this free GPUs for everyone?', 'No. It is free to start: a grant gives selected people about an hour of a GPU, and anyone can rent with their own provider account at the provider\'s price.'],
+  ['Is this free GPUs for everyone?', `No. It is free to start: a grant gives selected people GPU credits (${DEFAULT_CREDITS} by default, ${GRANT_TIME}), and anyone can rent with their own provider account at the provider's price.`],
   ['What is a GPU credit?', `${CREDIT_UNIT}. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
   ['Can I pay LogicPacks for GPU time?', 'Yes. Sign in and add pay as you go credits at logicpacks.io/access/?credits=1: $5, $25 or any amount up to $500, with the card fee shown before you pay. They never expire, and a GPU uses them per started minute while it runs. Or pay your provider directly, or apply for a grant.'],
   ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],

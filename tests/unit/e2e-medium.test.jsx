@@ -95,3 +95,26 @@ describe('r1-site-home-mobile-video-weight: the phone home page stays light', ()
     expect(html).toMatch(/function warm\(k\)\{var v=L\[k\];if\(window\.LPO==='m'\)return;/);
   });
 });
+
+describe('r1-site-gpu-grant-limits-contradict: one GPU grant description everywhere', () => {
+  it('no page says "up to 1 hour", "mid-range" or "fast GPU" for the grant, and the run limit is 2 hours everywhere', async () => {
+    const { readFileSync } = await import('node:fs');
+    const files = ['src/gpu.js', 'src/gpuMd.js', 'src/release.js', 'src/agent.js', 'src/hosted.js', 'src/pages/Gpu.jsx', 'landing/grants/index.html'];
+    for (const f of files) {
+      const t = readFileSync(f, 'utf8');
+      expect(t, f).not.toMatch(/GPU grant \(up to 1 hour\)|Up to 1 hour by default|about 1 hour of a mid-range GPU|an hour on a fast GPU|about an hour of a GPU/);
+    }
+    const { GRANT_RUN_LIMIT, COMPUTE_LINE, WAYS } = await import('../../src/gpu');
+    expect(GRANT_RUN_LIMIT).toBe('One GPU at a time, up to 2 hours a run');
+    expect(COMPUTE_LINE).toContain('60 GPU credits by default');
+    expect(WAYS.find((w) => w.id === 'grant').body).toContain(GRANT_RUN_LIMIT);
+    expect(readFileSync('landing/grants/index.html', 'utf8')).toContain('up to 2 hours a run');
+  });
+  it('/gpu: the grant box and the form agree with the 2-hour run limit', () => {
+    const { container } = at('/gpu');
+    expect(container.textContent).not.toMatch(/Up to 1 hour by default/);
+    expect(container.textContent).toContain('One GPU at a time, up to 2 hours a run');
+    const opts = [...container.querySelectorAll('select[name="minutes"] option')].map((o) => Number(o.value));
+    if (opts.length) expect(Math.max(...opts)).toBe(120);
+  });
+});
