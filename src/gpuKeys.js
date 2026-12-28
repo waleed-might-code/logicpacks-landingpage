@@ -83,7 +83,7 @@ export const gpuKeyCmds = (p) => {
       : [`lpc.gpu.keys.add("${p.slug}")`, `lpc.gpu.price("RTX 4090", minutes=60, provider="${p.slug}")`, `lpc.gpu.launch("RTX 4090", minutes=60, provider="${p.slug}", max_usd=2, confirm=True)`],
     sdkNote: job
       ? 'Without `confirm=True` the job only shows the price. With it, the job stops at `minutes` or at `max_usd`.'
-      : 'Use any GPU name from `lp gpu prices`. Without `confirm=True`, `launch` only prints the price. With it, `max_usd` is required and the box stops at `minutes` or at `max_usd`.',
+      : 'Use any GPU name from `lp gpu prices`. Without `confirm=True`, `launch` only prints the price and the exact call that starts it. With it, `max_usd` is required and must cover all of `minutes`; the box stops at `minutes`. If your own box is already running, `launch` reuses it.',
   };
 };
 
