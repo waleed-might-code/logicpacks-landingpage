@@ -101,7 +101,7 @@ function HowGrantsWork() {
   return (
     <section id="grants" data-testid="how-grants" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
       <h2 className="px-font text-[30px] leading-tight text-[#ece8df] sm:text-[40px]">How grants work</h2>
-      <p className={`mt-3 text-[16px] ${muted}`}><a href="/access" className={link}>Apply for a grant</a> · <a href="/gpu#apply" className={link}>GPU form</a> · <a href="/pricing" className={link}>Pricing</a></p>
+      <p className={`mt-3 text-[16px] ${muted}`}><a href="/access" className={link}>Apply for a grant</a> · <a href="/gpu#apply" className={link}>GPU form</a> · <a href="/docs/gpu/modal" className={link}>Add your free Modal key</a> · <a href="/pricing" className={link}>Pricing</a></p>
       <H>What you get</H>
       <Pairs rows={GIVES.map(([t, n, b, d]) => [t, `${n}. ${b} ${d}`])} />
       <p className={`mt-4 max-w-[48rem] text-[15px] ${muted}`}>{GIVES_NOTE}</p>

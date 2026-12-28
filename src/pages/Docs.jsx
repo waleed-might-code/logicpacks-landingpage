@@ -111,6 +111,7 @@ export function DocsIndex() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-[14px] text-muted">GPUs on your own provider key: <Link to="/docs/gpu" className="underline decoration-line underline-offset-4 hover:text-ink">Modal (free monthly allowance), Vast.ai, RunPod, Lambda</Link>.</p>
           <h2 className="mt-12 text-[20px] text-ink">All pages</h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {DOCS.map((d) => (
