@@ -172,6 +172,15 @@ export function docMarkdown(slug) {
     .replace(/\n{3,}/g, '\n\n');
 }
 
-export const docHtml = (slug) => marked.parse(docMarkdown(slug), { gfm: true });
+// The rendered page lives at /docs/<slug>, so a relative "keys.md" in the markdown would resolve to /docs/keys.md (404).
+// Point each relative .md link at the doc's own page, or at the root .md file when it has no page (e2e 28 Dec).
+export function docLinks(html) {
+  return html.replace(/href="(?:\.\/)?([a-z0-9][a-z0-9-]*)\.md(#[^"]*)?"/g, (m, name, hash = '') => {
+    const slug = name === 'pack-format' ? 'packs' : name;
+    return DOCS.some((d) => d.slug === slug) ? `href="/docs/${slug}${hash}"` : `href="/${name}.md${hash}"`;
+  });
+}
+
+export const docHtml = (slug) => docLinks(marked.parse(docMarkdown(slug), { gfm: true }));
 export const docBySlug = (slug) => DOCS.find((d) => d.slug === slug);
 export { DOCS };
