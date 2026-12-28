@@ -192,10 +192,10 @@ Pay as you go answers carry `add_url` (where to add credits):
 Other answers: 401 bad or deleted key, 403 service off for this key or no grant, 400 model not allowed, 413 request too
 large, 429 too fast or a limit reached, 503 the daily limit for everyone is reached (try after the reset time).
 
-## AI tokens
+## AI credits
 
-AI is shown in tokens, not money. Invited people and approved requests get an AI tokens grant (450,000 AI tokens for
-DeepSeek). Ask for one at https://logicpacks.io/access?request=ai. Your tokens left show on the Grants tab, on the
+AI is shown in credits and tokens, not money. Invited people and approved requests get an AI credits grant; it works with
+Default, Smarter and DeepSeek. Ask for one at https://logicpacks.io/access?request=ai. Your tokens left show on the Grants tab, on the
 Billing page of your workspaces, and in `lp agent` (`/usage`).
 
 ## Prompts

@@ -217,8 +217,8 @@
       e.preventDefault();
       try { await call('/v1/web/access/request', { token: S.me.token, type, reason: reason.value, amount: amt.value ? (type === 'creative' ? Number(amt.value) / 100 : Number(amt.value)) : undefined, email: mail.value.trim() || undefined }); d.close(); d.remove(); S.msg = 'Sent. A person on our team looks at it, usually within a day.'; load(); }
       catch (x) { err.textContent = x.message; }
-    } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : type === 'ai' ? 'Ask for AI tokens (DeepSeek)' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }),
-    type === 'ai' ? el('p', { text: 'An approved request gives ' + (offer || 'AI tokens (DeepSeek)') + ' for your managed key, OpenCode and your apps.' }) : type === 'unblock' ? null : el('label', {}, 'How much', amt),
+    } }, el('h2', { text: type === 'unblock' ? 'Tell us what happened' : type === 'ai' ? 'Ask for AI credits' : 'Ask for ' + name.toLowerCase(), style: 'margin:0' }),
+    type === 'ai' ? el('p', { text: 'An approved request gives ' + (offer || 'AI credits') + ' for your managed key, OpenCode and your apps.' }) : type === 'unblock' ? null : el('label', {}, 'How much', amt),
     el('label', {}, 'Why', reason), S.prof && S.prof.grant_mail ? el('label', {}, 'Email (optional). Leave an email and we can reply to you.', mail) : null, err,
     el('div', { class: 'act', style: 'display:flex;gap:10px' }, el('button', { class: 'btn solid', type: 'submit', text: 'Send' }), el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { d.close(); d.remove(); } }))));
     document.body.append(d); d.showModal(); reason.focus();
@@ -228,7 +228,7 @@
   const planCall = (b) => call('/v1/web/access/plan', Object.assign({ token: S.me.token }, b));
   function planCard(p) {
     const pl = p.plan || {}, it = pl.items || {};
-    const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI tokens (DeepSeek)', ((p.credits || {}).ai || {}).offer) });
+    const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI credits', ((p.credits || {}).ai || {}).offer) });
     const pd = p.paid;
     if (pd && ['active', 'canceling', 'past_due'].includes(pd.state)) return paidCard(pd, grant);
     // invite-only launch (Waleed 2026-12-24): without a founder code, "Have an invite code?" and pay as you go is the way up
@@ -532,10 +532,10 @@
       null)));
     const at = c.ai || {};
     const st = at.starter && at.starter.state !== 'expired' && at.starter.state !== 'revoked' ? at.starter : null;   // the sign-up AI starter
-    cards.append(credit('AI tokens (DeepSeek)', 'ai', at, el('div', {},
+    cards.append(credit('AI credits', 'ai', at, el('div', {},
       at.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: at.notice }) : null,   // AI budget: new starters in line, or free AI paused for a while
       at.left != null ? el('p', { text: num(at.left) + ' tokens left' + (st && st.day_tokens ? ' · up to ' + num(st.day_tokens) + ' a day' : '') }) : null,
-      el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI tokens') + ' for your managed key, OpenCode and your apps.' }))));
+      el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI credits') + ' for your managed key, OpenCode and your apps.' }))));
     const gpu = c.gpu || {};
     const em = c.email || {};
     if (em.state && em.state !== 'off') {
@@ -722,9 +722,9 @@
     if (want && S.prof && S.prof.building && S.prof.state === 'active') {
       try { sessionStorage.removeItem('lp-access-request'); } catch { /* */ }
       const c = (S.prof.credits || {})[want] || {};
-      const names = { ai: 'AI tokens (DeepSeek)', creative: 'Creative grant', gpu: 'Heavy compute', compute: 'Compute credits', email: 'email limit' };
+      const names = { ai: 'AI credits', creative: 'Creative grant', gpu: 'Heavy compute', compute: 'Compute credits', email: 'email limit' };
       if (names[want] && !(c.pending || []).length && !(want === 'ai' && c.have)) ask(want, names[want], c.offer);
-      else if (want === 'ai' && c.have) { S.msg = 'You already have AI tokens.'; render(); }
+      else if (want === 'ai' && c.have) { S.msg = 'You already have AI credits.'; render(); }
     }
   }
 
