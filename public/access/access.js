@@ -499,7 +499,8 @@
         el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'Post on X' }),
         el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share), target: '_blank', rel: 'noopener', text: 'LinkedIn' })),
       S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null,
-      p.tier !== 'guest' && p.mail ? el('p', { class: 'a-k', text: 'Check spam if our email doesn\'t arrive.' }) : null);
+      // the spam hint only while a reply by email can come (a request still open); before, every profile showed it with no email sent
+      p.mail && (p.requests || []).some((r) => r.status === 'pending') ? el('p', { class: 'a-k', text: 'Check spam if our email doesn\'t arrive.' }) : null);
     const sheet = el('section', { class: 'sheet' });
     if (p.state !== 'active') {
       const unb = (p.requests || []).find((r) => r.type === 'unblock' && r.status === 'pending');
@@ -520,7 +521,7 @@
       rv ? el('p', { text: rv.text }) : tierReq ? el('p', {}, el('span', { class: 'tag wait', text: 'Approving…' })) : null,
       p.tier === 'guest' && !rv && !tierReq ? el('div', { class: 'act' }, el('button', { class: 'btn solid', type: 'button', text: 'Finish setup', onclick: () => viewJoin(null) })) : null,
       el('div', { class: 'act' },
-        p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { const r = await call('/v1/web/access/renew', { token: S.me.token }); S.msg = r.note || 'Renewed for 7 more days.'; load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
+        p.tier === 'signed' ? el('button', { class: 'btn', type: 'button', text: 'Renew', onclick: async () => { try { S.msg = renewed(await call('/v1/web/access/renew', { token: S.me.token })); load(); } catch (x) { S.msg = x.message; render(); } } }) : null)));
     if ((p.plan || {}).state !== 'none') cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Enter a code' }), codeField({ light: true })));   // without the plan, the code box is in the plan card
     const c = p.credits || {};
     cards.append(credit('Compute credits', 'compute', c.compute || {}, el('p', { text: 'Workspaces and apps, after any time your plan includes. 1 credit = 1 hour of a small workspace.' })));
@@ -593,7 +594,8 @@
       el('ul', {}, gs.map((g) => el('li', {}, el('b', { text: g.name }), el('span', { text: [g.amount == null ? '' : g.unit === 'usd' ? num(cc(g.amount)) + ' credits' : g.unit === 'tokens' ? num(g.amount) + ' tokens' : g.unit === 'recipients/day' ? num(g.amount) + ' recipients a day' : num(g.amount) + ' credits', g.name !== g.for ? g.for : '', g.ready ? '' : 'being set up'].filter(Boolean).join(' · ') }), el('time', { text: day(g.ts) }))))));
     const ctx = { el, call, token: S.me.token, num, day };
     const panes = { grants: ['Grants', cards], keys: ['API keys', el('div', { class: 'k-list' })], ai: ['Ask your AI', el('div', { class: 'k-list' })] };
-    if (p.tier !== 'guest' && p.state === 'active' && window.LPKeys) {
+    // every active account gets the tabs, guests too: the registry makes and takes keys by grant, not by tier, so a guest must be able to list and revoke them
+    if (p.state === 'active' && window.LPKeys) {
       const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Your account' });
       const show = (id) => {
         S.tab = id;
@@ -623,6 +625,8 @@
   // workspace is renewed and the person goes straight back to the launcher, which reopens where they were (its own lpm-back). Without this,
   // next=machines sent a signed-in person back before Renew showed: the launcher's 402 again, a loop. Not renewable (full access, or the
   // registry says no): the page as always, with what it said, and nothing sends them away. Kept 30 minutes through sign-in (sessionStorage).
+  // what a renewal answer means: {note} = nothing renewed (the registry says why); else {machine_until} = kept until then (now + 7 days, not 7 more)
+  const renewed = (r) => (r && r.note) || ('Renewed. Your workspace is kept until ' + (r && r.machine_until ? new Date(r.machine_until * 1000).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : '7 days from now') + '.');
   const renewWanted = () => { try { const t = +sessionStorage.getItem('lp-access-renew') || 0; return t && Date.now() - t < 18e5; } catch { return false; } };
   async function renewNow() {
     if (!renewWanted() || !S.me || !S.prof) return false;
@@ -638,9 +642,11 @@
     let r;
     try { r = await call('/v1/web/access/renew', { token: S.me.token }); }
     catch (x) { drop('lp-access-next'); S.msg = x.message; render(); return true; }
-    // 200 with a note ('You can renew in the last 3 days.') renewed nothing: say that and stay (e2e r2-signin-renew-false-success)
-    if (r && r.note) { drop('lp-access-next'); S.msg = r.note; render(); return true; }
-    drop('lp-access-next'); S.msg = 'Renewed for 7 more days. Taking you back to your workspace…'; render();
+    drop('lp-access-next');
+    // 200 with a note ('You can renew in the last 3 days.') renewed nothing: say that and stay (e2e r2-signin-renew-false-success,
+    // r1-signin-renew-false-renewed-message); a real renewal says the date the workspace is kept until
+    if (r && r.note) { S.msg = r.note; render(); return true; }
+    S.msg = renewed(r) + ' Taking you back to your workspace…'; render();
     openMachine(); return true;
   }
 
@@ -767,6 +773,15 @@
   if (qs.get('request')) try { sessionStorage.setItem('lp-access-request', qs.get('request')); } catch { /* */ }
   if (qs.get('next')) try { sessionStorage.setItem('lp-access-next', qs.get('next')); } catch { /* */ }
   if (qs.get('renew') === '1') try { sessionStorage.setItem('lp-access-renew', String(Date.now())); } catch { /* */ }   // renewNow
+  // #err= comes from the registry's Google sign-in (registry/access.py google_callback, google/start), but anyone can write a link with
+  // their own text in it. Only the registry's own sentences are shown; anything else gets one plain line of ours (no spoofed notices).
+  const SIGNIN_ERRS = [
+    'Google sign-in was cancelled or took too long. Try again.', 'Google did not answer. Try again.', 'Google did not say who you are. Try again.',
+    'This account was removed.', 'This email already has another LogicPacks account.', 'This email already has a LogicPacks account: sign in instead.',
+    'Your email is not verified. Verify it with Google, or sign in with an email code.', 'Please use a lasting email address, not a throwaway one.',
+    'Google sign-in opens very soon. Have a space already? Sign in with your passkey.',
+  ];
+  const signinErr = (t) => SIGNIN_ERRS.includes(t) || /^That Google account already signs in as @[a-z][a-z0-9_]{2,29}\.$/.test(t) ? t : 'Sign-in did not finish. Try again.';
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('next')) try { sessionStorage.setItem('lp-access-next', hp.get('next')); } catch { /* */ }
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.token) S.me = s; } catch { /* */ }
@@ -775,7 +790,7 @@
   // No session here, the same account, or a session that has already expired -> straight in.
   let gate = Promise.resolve();
   if (hp.get('t')) { const t = hp.get('t'); history.replaceState(null, '', location.pathname + location.search); gate = tokenLink(t); }
-  if (hp.get('err')) { S.msg = hp.get('err'); history.replaceState(null, '', location.pathname + location.search); }
+  if (hp.get('err')) { S.msg = signinErr(hp.get('err')); history.replaceState(null, '', location.pathname + location.search); }
   if (hp.get('linked')) { S.msg = 'Google is connected.'; history.replaceState(null, '', location.pathname + location.search); }
   // Signed out on the launcher (?signout=1) or here and back from it (?signed_out=1): this session ends too, so the next Sign in shows
   // Google's account chooser or an empty email box instead of going straight back into the same account (Waleed 2026-12-23).

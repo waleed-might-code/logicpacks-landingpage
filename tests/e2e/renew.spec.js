@@ -79,14 +79,14 @@ test('plain next=machines (no renew=1) still goes back without renewing, as befo
 });
 
 // e2e r2-signin-renew-false-success: the registry answers 200 with a note when the licence still has more than 3 days left;
-// nothing was renewed, so the page says the note and does not say 'Renewed' or send anyone away.
+// nothing was renewed, so the page says the note and does not say 'Renewed' or send anyone away (also r1-signin-renew-false-renewed-message).
 test('not yet renewable (200 + note): the note on the page, no "Renewed", nobody sent away', async ({ page }) => {
   await page.addInitScript(SIGNED);
   const calls = await fake(page, { renew: () => [200, { machine_until: 1798065533, note: 'You can renew in the last 3 days.' }] });
   await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByText('You can renew in the last 3 days.').first()).toBeVisible();
   await page.waitForTimeout(800);
-  await expect(page.getByText('Renewed for 7 more days')).toHaveCount(0);
+  await expect(page.getByText('Renewed')).toHaveCount(0);
   expect(calls).toContain('renew');
   expect(calls.filter((c) => c.startsWith('launcher') || c === 'link-code')).toEqual([]);
 });
