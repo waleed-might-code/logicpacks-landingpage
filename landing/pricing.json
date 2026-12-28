@@ -2,7 +2,7 @@
  "checked_at": "2026-12-10",
  "basis": "Lowest paid plan on the vendor's own pricing page that roughly matches what the hosted open-source app gives a small team; per-seat products priced for 5 seats; yearly figure uses the annual-billing price when offered, otherwise monthly x 12; USD list prices only; headline is the higher of the first verified paid alternative and the project's own managed cloud.",
  "caveats": [
-  "All pages were fetched on 2026-12-10 from a Pakistan IP address. Vendors that showed tax-inclusive, local-currency or region-adjusted prices (Wix, Squarespace, Shopify, Hostinger, HubSpot Starter, openai.com) are marked verified:false and are not counted; re-check them from a US connection.",
+  "All pages were fetched on 2026-12-10 from outside the US. Vendors that showed tax-inclusive, local-currency or region-adjusted prices (Wix, Squarespace, Shopify, Hostinger, HubSpot Starter, openai.com) are marked verified:false and are not counted; re-check them from a US connection.",
   "billing 'as_displayed' means the page showed one price without labelling monthly vs annual in the fetched text; usd_per_year is that price x 12.",
   "verified:true means the figure was read on the vendor's own page (or the vendor's own help centre for ChatGPT) on the checked_at date. Prices are list prices before tax and promotions unless the note says otherwise (Mailchimp).",
   "EUR-only prices (n8n Cloud, Kimai Cloud, wallabag.it, Zammad) are recorded in native currency and not converted or counted."
@@ -190,7 +190,7 @@
      "billing": "annual",
      "source": "https://www.wix.com/plans",
      "verified": false,
-     "note": "Page was only readable from a Pakistan IP and showed $17.77/mo 'Price includes GST' (tax-inclusive regional price). US list price not confirmed."
+     "note": "Page was only readable from outside the US and showed $17.77/mo 'Price includes GST' (tax-inclusive regional price). US list price not confirmed."
     },
     {
      "product": "Squarespace",
@@ -1446,7 +1446,7 @@
      "billing": "annual",
      "source": "https://www.shopify.com/pricing",
      "verified": false,
-     "note": "Page as served from Pakistan showed $25/mo monthly, $19/mo yearly, which is a regional price. US list price not confirmed, so not counted."
+     "note": "Page as served outside the US showed $25/mo monthly, $19/mo yearly, which is a regional price. US list price not confirmed, so not counted."
     }
    ],
    "managed": {
