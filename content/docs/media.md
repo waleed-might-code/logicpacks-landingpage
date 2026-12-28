@@ -1,10 +1,10 @@
 # Images and video
 
-Make pictures and short videos with your LogicPacks credits: in **70mm lite** in a workspace (no code), with `lpm-ai`
+Make pictures and short videos with your LogicPacks credits: in **Creative Studio** in a workspace (no code), with `lpm-ai`
 inside a workspace (one command), or by API from anywhere with a LogicPacks key. All three use the same models, the
 same prices and the same credits.
 
-- **70mm lite:** the 70mm hexagon on [machines.techrealm.online](https://machines.techrealm.online) (sign in first).
+- **Creative Studio:** the Creative Studio tile on [machines.techrealm.online](https://machines.techrealm.online) (sign in first).
   Results are saved in the workspace in `~/70mm/images` and `~/70mm/videos`. Its **API** button shows whatever you set
   up there as a ready `curl`, Python, JavaScript or `lpm-ai` command.
 - **By API:** base URL `https://api.logicpacks.io/ai/v1`, header `Authorization: Bearer $LOGICPACKS_API_KEY`. Make a
@@ -13,8 +13,8 @@ same prices and the same credits.
 
 ## Models and prices
 
-Prices are in credits, per picture or per second of video. They follow the provider's price, so they can change; 70mm
-lite and its API panel always show the current one before you start. With pay as you go credits, a call costs the model
+Prices are in credits, per picture or per second of video. They follow the provider's price, so they can change;
+Creative Studio and its API panel always show the current one before you start. With pay as you go credits, a call costs the model
 maker's public list price in dollars (Billing, **What a call costs**).
 
 | Model | id | Kind | Price (credits) | Takes |
@@ -26,7 +26,9 @@ maker's public list price in dollars (Billing, **What a call costs**).
 | Seedance Mini | `seedance-2.0-mini-YH` | video | 7.3/s (480p), 11.3/s (720p) | start + end frame, or references |
 | Seedance Fast | `seedance-2.0-fast-YH` | video | 10.2/s (480p), 12.0/s (720p) | start + end frame, or references |
 | Seedance 2.5 Flash | `seedance-2.5-flash-YH` | video | 12.7/s (480p), 18.0/s (720p) | start + end frame, or references |
-| Seedance 2.0 | `seedance-2.0-YH` | video | 13.3/s (480p), 20.5/s (720p), 41.9/s (1080p) | start + end frame, or references |
+| Seedance 2.0 | `seedance-2.0-YH` | video | 13.3/s (480p), 20.5/s (720p), 41.9/s (1080p), 139.5/s (4k) | start + end frame, or references |
+| Seedance 2.5 Pro | `seedance-2.5-YH` | video | 20.8/s (480p) up to 114.8/s (4k) | start + end frame, or references |
+| Muse Video 2 | `muse-video-2-x-MF` | video | 5.4/s (720p, with sound) | text only (no frames or references); 4 to 15 s |
 
 A 4 second 480p clip on Seedance Mini is about 29 credits; a Nano Banana Lite picture is 4.4. `GET /models` lists
 what is on right now. A model the provider has paused is listed with `"available": false` and the reason, and a call
@@ -88,7 +90,7 @@ back. A `failed` job says why and shows `"refunded": true`. `GET /videos` lists 
 
 ## Asset packs
 
-70mm lite keeps reusable inputs in **packs**: characters, products, logos, backgrounds and style snippets, with
+Creative Studio keeps reusable inputs in **packs**: characters, products, logos, backgrounds and style snippets, with
 thumbnails, tags and the prompt that made them. Every workspace has the read-only **Starter pack** (made for LogicPacks:
 4 characters, 4 products, a logo, 4 backgrounds, 6 styles). In the **Assets** tab:
 
@@ -127,11 +129,11 @@ takes a separate negative prompt). Without `--model` it picks the first model on
 - Every call is checked against your balance first. Out of credits answers `402 out_of_credits` and **nothing is
   charged**. Add pay as you go credits ($5, $25 or any amount up to $500; they never expire) at
   [logicpacks.io/access/?credits=1](https://logicpacks.io/access/?credits=1), or ask for a grant on the Grants tab. In
-  70mm lite the Generate button pauses with that message until credits arrive.
+  Creative Studio the Generate button pauses with that message until credits arrive.
 - Your key's own limits (spend per day and in total) and a daily limit per account apply; the error names the limit
   and when it resets (`resets_at`).
 - A provider failure on a picture is not charged. A failed video is given back.
-- There is no seed and no negative prompt: ask for several (70mm lite **How many**, or several calls) and each comes
+- There is no seed and no negative prompt: ask for several (Creative Studio **How many**, or several calls) and each comes
   out different; put what to keep out into the prompt.
 
 ## Examples
@@ -162,5 +164,5 @@ if job["status"] == "completed":
     open("waves.mp4", "wb").write(requests.get(f"{API}/videos/{job['id']}/content", headers=H).content)
 ```
 
-For anything you set up in 70mm lite (frames, references, packs), press **API** there: it writes the full script,
+For anything you set up in Creative Studio (frames, references, packs), press **API** there: it writes the full script,
 uploads included.
