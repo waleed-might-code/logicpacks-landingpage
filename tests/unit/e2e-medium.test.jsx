@@ -78,3 +78,20 @@ describe('r1-site-legacy-pages-dead-nav-links: no link to a removed page', () =>
     }
   });
 });
+
+describe('r1-site-home-mobile-video-weight: the phone home page stays light', () => {
+  it('phone loops are 540p and small (were 1080p, 2-3 MB each, ~8 MB per visit)', async () => {
+    const { readdirSync, statSync } = await import('node:fs');
+    const dir = 'landing/assets/loops/m';
+    const mp4 = readdirSync(dir).filter((f) => f.endsWith('.mp4'));
+    expect(mp4.length).toBeGreaterThan(0);
+    for (const f of mp4) expect(statSync(`${dir}/${f}`).size, f).toBeLessThan(700 * 1024);
+    const hero = statSync(`${dir}/hero.mp4`).size, two = Math.max(...mp4.filter((f) => f !== 'hero.mp4').map((f) => statSync(`${dir}/${f}`).size));
+    expect(hero + 2 * two).toBeLessThan(2 * 1024 * 1024);   // hero + the chapter in view + one more, after a scroll
+  });
+  it('phones do not fetch the next chapter film ahead of time', async () => {
+    const { readFileSync } = await import('node:fs');
+    const html = readFileSync('landing/index.html', 'utf8');
+    expect(html).toMatch(/function warm\(k\)\{var v=L\[k\];if\(window\.LPO==='m'\)return;/);
+  });
+});
