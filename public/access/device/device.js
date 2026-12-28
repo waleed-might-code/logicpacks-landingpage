@@ -66,7 +66,7 @@
     // The computer name is whatever the computer that started this sent (anybody can start one): plain text, small, labelled, never
     // bold or in a sentence of ours (bug r2-signin-device-page-spoofed-client-name).
     hero('lp login · ' + code, 'Allow lp?',
-      el('p', { class: 'a-lede' }, 'A terminal wants to use LogicPacks as ', el('b', { text: '@' + info.handle }), ': deploy your apps, run your machines and use your AI tokens.'),
+      el('p', { class: 'a-lede' }, 'A terminal wants to use LogicPacks as ', el('b', { text: '@' + info.handle }), ': deploy your apps and run your machines, and use AI models only if your account has them on.'),
       el('p', { class: 'a-note dv-from' }, 'Name given by the computer (not checked): ', el('span', { class: 'dv-client', text: String(info.client || '') }),
         info.country ? el('span', { class: 'dv-country', text: ' · started from ' + String(info.country) }) : null),
       el('p', { class: 'a-note dv-warn', role: 'note', text: 'Only allow this if you just ran lp login on your own computer and it shows ' + code + '. LogicPacks will never ask you to allow a computer to keep your account.' }),
