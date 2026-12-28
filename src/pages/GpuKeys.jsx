@@ -83,6 +83,7 @@ export function GpuKeyGuide({ slug }) {
           <div className="mt-4 space-y-2">{c.launch.map((t) => <Cmd key={t} text={t} />)}</div>
           <p className="mt-3 text-[15px] leading-relaxed text-muted"><strong className="font-medium text-ink"><Inline text={GPU_KEYS_YES} /></strong> <Inline text={`${c.launchNote} ${GPU_KEYS_STATUS}`} /></p>
           <div className="mt-4 space-y-2">{c.sdk.map((t) => <Cmd key={t} text={t} prompt=">>>" />)}</div>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted"><Inline text={c.sdkNote} /></p>
           <p data-testid="billing" className="mt-4 text-[15px] leading-relaxed text-muted"><Inline text={GPU_KEYS_BILLING} /></p>
         </section>
 

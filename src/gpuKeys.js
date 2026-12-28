@@ -78,7 +78,12 @@ export const gpuKeyCmds = (p) => {
     launchNote: job
       ? 'GPU names are Modal\'s own: T4, L4, A10, L40S, A100-40GB, A100-80GB, H100. `launch` also takes `--notebook nb.ipynb`, `--up PATH` and `--out DIR`.'
       : 'Pick a GPU from the prices list. `launch` gives you a box with SSH. `run` uploads `--up` files to /work, runs the command with live output, copies ./out back and removes the box at the end, also on Ctrl-C.',
-    sdk: [`lpc.gpu.keys.add("${p.slug}")`, `lpc.gpu.launch(provider="${p.slug}", max_usd=2)`],
+    sdk: job
+      ? ['lpc.gpu.keys.add("modal")', 'lpc.gpu.job("python train.py", gpu="T4", minutes=10, provider="modal", max_usd=0.5)', 'lpc.gpu.job("python train.py", gpu="T4", minutes=10, provider="modal", max_usd=0.5, confirm=True)']
+      : [`lpc.gpu.keys.add("${p.slug}")`, `lpc.gpu.price("RTX 4090", minutes=60, provider="${p.slug}")`, `lpc.gpu.launch("RTX 4090", minutes=60, provider="${p.slug}", max_usd=2, confirm=True)`],
+    sdkNote: job
+      ? 'Without `confirm=True` the job only shows the price. With it, the job stops at `minutes` or at `max_usd`.'
+      : 'Use any GPU name from `lp gpu prices`. Without `confirm=True`, `launch` only prints the price. With it, `max_usd` is required and the box stops at `minutes` or at `max_usd`.',
   };
 };
 
@@ -122,6 +127,8 @@ Python SDK:
 import logicpacks as lpc
 ${c.sdk.join('\n')}
 \`\`\`
+
+${c.sdkNote}
 
 ## Billing
 

@@ -30,6 +30,9 @@ describe('/docs/gpu own provider keys', () => {
       expect(text).toContain(`lp gpu launch --provider ${p.slug} --gpu`);
       expect(text).toContain('--max-usd');
       expect(text).toContain(`provider="${p.slug}", max_usd=`);
+      expect(text).toContain('confirm=True');
+      // Modal starts through gpu.job; gpu.launch(provider="modal") is refused by the SDK.
+      expect(text.includes('lpc.gpu.launch(')).toBe(p.slug !== 'modal');
       expect(text).toContain(`lpc.gpu.keys.add("${p.slug}")`);
       expect(text).toContain('lp gpu run --provider');
       expect(text).toContain('--max-usd 2 --yes');
