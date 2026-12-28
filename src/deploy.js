@@ -32,7 +32,7 @@ export const MORE = [
   ['logicpacks deploy stop | delete', 'stop a backend or remove a preview / the whole app'],
 ];
 
-export const AGENT_PROMPT = `Deploy this repo with LogicPacks (https://logicpacks.io/docs/deploys). Install the CLI with \`pip install -U logicpacks\` if needed. Inside a LogicPacks machine skip the sign-in. Otherwise run \`lp login --start\`, show me verify_url and user_code, wait until I say I pressed Allow, then run \`lp login --finish\`. Then run \`lp deploy\` and give me the URL. Finally set up push-to-deploy with \`lp deploy ci --set-secrets\` and commit the workflow.`;
+export const AGENT_PROMPT = `Deploy this repo with LogicPacks (https://logicpacks.io/docs/deploys). Install the CLI with \`pip install -U logicpacks\` if needed. Inside a LogicPacks machine skip the sign-in. Otherwise run \`logicpacks login --start\`, show me verify_url and user_code, wait until I say I pressed Allow, then run \`logicpacks login --finish\`. Then run \`logicpacks deploy\` and give me the URL. Finally set up push-to-deploy with \`logicpacks deploy ci --set-secrets\` and commit the workflow.`;
 
 export const HOW_IT_RUNS = [
   "Frontends are built on your computer (or in your GitHub Action) and the build output is uploaded to LogicPacks. Every upload is a release; the last 5 are kept, so a rollback is instant. Hashed files (assets/app-1a2b3c.js) are cached by Cloudflare, pages are checked on every view so a new release shows at once.",

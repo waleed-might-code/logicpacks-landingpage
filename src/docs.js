@@ -65,8 +65,10 @@ A key only reaches what its account has: no grant for a service means a plain re
 
 ## With the lp command
 
-Install it (below), then \`lp login\`: it opens the browser, you press Allow, and lp gets its own key. After that
-\`lp deploy\` puts an app online (https://logicpacks.io/docs/deploys) and \`lp gpu --help\` rents a GPU. Inside a
+Install it (below), then \`logicpacks login\`: it opens the browser, you press Allow, and it gets its own key. After that
+\`logicpacks deploy\` puts an app online (https://logicpacks.io/docs/deploys) and \`logicpacks gpu --help\` rents a GPU.
+The command is \`logicpacks\`; the curl installer also adds the short name \`lp\`, which the rest of this guide uses (pipx and uvx
+install only \`logicpacks\`, and on macOS a plain \`lp\` is the printer command). Inside a
 LogicPacks workspace, lp is already installed and signed in; \`lpm-ai\` shows what the workspace key can use.
 
 ## Plans and limits
@@ -100,7 +102,7 @@ You install LogicPacks yourself, once. No account, licence or API key is needed.
 ${LP_SH}
 \`\`\`
 
-No sudo; it brings its own Python if needed. Read the script, its SHA-256 and how to undo it at https://logicpacks.io/start. Already have uv? \`${UVX} ...\` works too, or \`${PIPX}\`. All of these install the \`logicpacks\` command (also \`lp\`; on macOS and Linux \`/usr/bin/lp\` is the printer command, so use \`logicpacks\` or \`~/.logicpacks/bin/lp\`).
+No sudo; it brings its own Python if needed. Read the script, its SHA-256 and how to undo it at https://logicpacks.io/start. Already have uv? \`${UVX} ...\` works too, or \`${PIPX}\`. All of these install the \`logicpacks\` command. Only the curl installer also adds \`lp\` (\`~/.logicpacks/bin/lp\`, ahead of the printer command \`/usr/bin/lp\`); after pipx or uvx type \`logicpacks\` wherever this guide says \`lp\`.
 
 ${INSTALL_REPO_LINE}
 

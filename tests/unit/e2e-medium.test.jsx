@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../../src/App';
-import { DOCS, docHtml } from '../../src/docs';
+import { DOCS, docHtml, docMarkdown } from '../../src/docs';
 import { hostingView } from '../../src/hosting';
 
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
@@ -116,5 +116,23 @@ describe('r1-site-gpu-grant-limits-contradict: one GPU grant description everywh
     expect(container.textContent).toContain('One GPU at a time, up to 2 hours a run');
     const opts = [...container.querySelectorAll('select[name="minutes"] option')].map((o) => Number(o.value));
     if (opts.length) expect(Math.max(...opts)).toBe(120);
+  });
+});
+
+describe('r1-site-setup-lp-login-no-lp-command: pip/pipx/uvx installs have only `logicpacks`', () => {
+  it('setup.md tells people to run logicpacks login and does not claim pipx/uvx add lp', () => {
+    const md = docMarkdown('setup');
+    expect(md).toContain('then `logicpacks login`');
+    expect(md).not.toMatch(/then `lp login`/);
+    expect(md).not.toMatch(/All of these install the `logicpacks` command \(also `lp`/);
+    expect(md).toMatch(/pipx and uvx\s+install only `logicpacks`/);
+  });
+  it('the home "paste this into your agent" prompt and the deploy agent prompt use logicpacks', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('landing/index.html', 'utf8')).toContain('sign in with logicpacks login');
+    const { AGENT_PROMPT } = await import('../../src/deploy');
+    expect(AGENT_PROMPT).toContain('pip install -U logicpacks');
+    expect(AGENT_PROMPT).not.toMatch(/`lp /);
+    expect(docMarkdown('deploys')).toContain('type `logicpacks login` and `logicpacks deploy`');
   });
 });

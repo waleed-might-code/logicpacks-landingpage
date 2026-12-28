@@ -9,6 +9,9 @@ lp deploy     # in your project folder: builds and deploys, prints your URL
 
 Inside a LogicPacks workspace you skip `lp login`: the workspace already carries your key. Run `lp deploy`.
 
+Installed with pip, pipx or uvx? Those install only the `logicpacks` command (a plain `lp` on macOS is the printer command), so
+type `logicpacks login` and `logicpacks deploy`. The curl installer adds `lp` as well.
+
 ## What happens
 
 `lp deploy` looks for a frontend (Vite, plain HTML, a Next.js static export) in `.`, `frontend/`, `web/`, `client/`, `site/`,
