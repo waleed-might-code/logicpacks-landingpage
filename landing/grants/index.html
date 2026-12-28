@@ -29,7 +29,7 @@
 .gw-r { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; } .gw-r > div:nth-child(2) { border-top: 0; }
 .gw dd a, .gw p a { color: #1559c7; text-decoration: underline; text-underline-offset: 3px; } .gw a:focus-visible, .gw-nav:focus-visible { outline: 2px solid #1f6fe8; outline-offset: 2px; }
 .gw-nav { font: 600 14px/1 var(--f); } .gw-nav[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-#grants { padding-top: 120px; } .nav-r a { white-space: nowrap; } @media (max-width: 600px) { .nav-r .gw-nav:not([href="/access/"]) { display: none; } .nav-r { gap: 12px; } }
+#grants { padding-top: 120px; } .nav-r a { white-space: nowrap; } @media (max-width: 600px) { .nav-r .gw-nav.hide-s { display: none; } .nav-r { gap: 12px; } #nav .brand span { display: none; } }   /* phones: Pricing, Docs, Sign in and Start; the mark alone is the home link */
 /* the solid white bar needs dark text, also after the dark top */
 body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
 @media (max-width: 1000px) { .gw-c { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
