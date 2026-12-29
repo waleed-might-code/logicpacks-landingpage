@@ -107,6 +107,15 @@ export function Privacy() {
           <li>Usage counts: one hashed address per pack per day, never the address itself.</li>
         </ul>
       </Part>
+      <Part title="Workspaces, deployed apps and GPUs" id="hosted">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Your email, @handle and ssh public keys; your workspaces, their snapshots and archives; your plan, credit balance and use.</li>
+          <li>The IP address of new workspace sign-ups, to limit abuse.</li>
+          <li>Deploy logs, and the environment values you set for a deployed app, kept on the server that runs the app.</li>
+          <li>For a GPU grant request: a hash of your IP address, never the address itself.</li>
+          <li>Payments: you enter card details on the payment provider&rsquo;s card page; we receive the payment&rsquo;s state, never your card number.</li>
+        </ul>
+      </Part>
       <Part title="What we never store">
         <p className="mb-3 text-ink">We never store your keys. Your real key never leaves your machine: calls made with a guest's key are made from your machine, so access pauses when your machine is offline.</p>
         <p>
@@ -198,10 +207,24 @@ export function Terms() {
       </Part>
       <Part title="Using LogicPacks">
         <p>
-          {freeCommitment()} LogicPacks is free to access: the registry, public packs, the CLI and Pack Mode. You are responsible for your @handle, for the people you
-          invite and share keys with, and for what you and your agents do with LogicPacks. Paid third-party APIs and rented machines are billed by
-          their providers under their own terms.
+          {freeCommitment()} LogicPacks is free to access: the registry, public packs, the CLI and Pack Mode. Hosted workspaces, deployed apps,
+          AI tokens, creative credits and GPU credits beyond what your plan or a grant includes are paid to us, as set out under{' '}
+          <a href="#paid" className="text-ink underline decoration-line underline-offset-4">Paid plans and credits</a>. You are responsible for your
+          @handle, for the people you invite and share keys with, and for what you and your agents do with LogicPacks. Third-party APIs you call with
+          your own keys, and machines you rent from a provider yourself, are billed by those providers under their own terms.
         </p>
+      </Part>
+      <Part title="Paid plans and credits" id="paid">
+        <p>
+          The <a href="/pricing" className="text-ink underline decoration-line underline-offset-4">pricing page</a> lists what each plan includes and
+          what credits cost. Payments for the $1 plan and for credits are made to us, the operator named above.
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>The $1 plan is a monthly subscription. A card fee is added on top and shown before you pay. It renews each month until you cancel it on your account page; cancelling stops the next renewal.</li>
+          <li>Pay as you go credits are bought on your account page, with the card fee shown before you pay. They never expire and work on any plan.</li>
+          <li>Credits have no cash value. A refunded or disputed payment takes back the credits it bought.</li>
+          <li>To ask about a charge or a refund, write to <Email address="hello@logicpacks.io" className="text-ink underline decoration-line underline-offset-4" />.</li>
+        </ul>
       </Part>
       <Part title="Packs run on your side">
         <p>
@@ -241,7 +264,10 @@ export function Terms() {
         </p>
       </Part>
       <Part title="Ending">
-        <p>You can stop at any time: remove LogicPacks with logicpacks uninstall and ask us to delete your @handle.</p>
+        <p>
+          You can stop at any time: cancel the $1 plan on your account page, remove LogicPacks with logicpacks uninstall and ask us to delete your
+          @handle.
+        </p>
       </Part>
       <Part title="Law">
         <p>

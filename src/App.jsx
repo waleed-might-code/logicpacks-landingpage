@@ -6,6 +6,7 @@ import Download from './pages/Download';
 import Landing from './pages/Landing';
 import WhatsNew from './pages/WhatsNew';
 import { Privacy, Terms } from './pages/Legal';
+import LabShell from './components/LabShell';
 import Pricing from './pages/Pricing';
 import Story from './pages/Story';
 import V2 from './pages/V2';
@@ -164,6 +165,10 @@ export default function App() {
   if (pathname === '/docs') return <DocsIndex />;
   if (pathname.startsWith('/docs/')) return <DocPage slug={pathname.slice(6).replace(/\/$/, '')} />;
   if (pathname === '/v2') return <V2 />;
+  // /terms and /privacy wear the site's one header and footer (Workspaces, Pricing, Docs, Grants, Sign in), not the old workspace app's
+  // (e2e r2-site-terms-privacy-old-app-header: its Docs, Getting started and Open source led to the earlier product).
+  if (pathname === '/terms' || pathname === '/terms/') return <LabShell><div className="pt-16"><Terms /></div></LabShell>;
+  if (pathname === '/privacy' || pathname === '/privacy/') return <LabShell><div className="pt-16"><Privacy /></div></LabShell>;
   if (!LEGACY.has(pathname.replace(/\/$/, '') || '/')) return <NotFound />;
   return (
     <div className="min-h-screen overflow-x-clip bg-page text-ink">

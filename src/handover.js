@@ -1,3 +1,8 @@
+import CHANGES from '../content/changelog.json';
+import { PACKS } from './packsData';
+
+const LP_LATEST = CHANGES[0].version;   // the newest /changelog entry (e2e r2-site-changelog-stops-1014-latest-1023)
+
 // The handover thesis (Waleed, 2026-12-05): packs are guardrails for agentic programming.
 // Every line on the home page, its markdown twin, llms.txt, about.md and why.md reads from here.
 
@@ -281,7 +286,7 @@ export const OPEN = {
   protocolRepo: 'https://github.com/Tech-Realm/pack-protocol',
   cliOpen: true,
   cliRepo: 'https://github.com/Tech-Realm/logicpacks-cli',
-  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v1.0.23), and CHANGELOG.md lists every release. Releases come at most daily, except fixes for broken installs or security. The repo is new because it is the open-source export of 5 December 2026; LogicPacks started in February 2026 and its first app shipped in November 2026.',
+  cliLine: 'The CLI and the keys daemon that hold your keys are open source (Apache-2.0); audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. Releases are published on GitHub with notes and checksums (latest: https://github.com/Tech-Realm/logicpacks-cli/releases/tag/v' + LP_LATEST + '), and CHANGELOG.md lists every release. Releases are batched, each with notes. The repo is new because it is the open-source export of 5 December 2026; LogicPacks started in February 2026 and its first app shipped in November 2026.',
   text: 'The Pack Protocol is open source under Apache-2.0: the spec, the schemas, the registry API and a conformance suite. The lp CLI and LogicPacks keys, the parts that hold your keys, are open source too (Apache-2.0): https://github.com/Tech-Realm/logicpacks-cli. The hosted registry, MCP server and converter service are not open source.',
   cards: [
     { title: 'Use ours', text: 'logicpacks.io and api.logicpacks.io, hosted by us. Free, no sign-up.', href: '/docs/setup', cta: 'Setup guide' },
@@ -332,8 +337,10 @@ export const TRUST_FACTS = [
   ['Security reports so far', DISCLOSURE_LINE],
   ['If the service stops', CONTINUITY],
   ['Encryption', `Your vault uses AES-256-GCM; sharing with a person uses X25519 + HKDF-SHA256; identity and signatures use Ed25519. All from the standard open-source \`cryptography\` library, with no cipher code of our own.${PQ_LIVE ? ` ${PQ_LINE}` : ''}`],
-  ['What we keep', 'Your @handle and your machines\' public keys; the packs and spaces you push and their metadata; invites, grants and masked key details (name, rules, a short hint). We keep these until you delete them or ask us to delete your @handle. Request logs hold only method, path, status and time, for a short time to run the service. Usage counts store one hashed address per pack per day, never the address itself.'],
-  ['What we never keep', 'Key values and environment values. Not in the registry, a log, a ticket or a file we hold.'],
+  // e2e r2-site-trust-vs-stored-data: the registry's list, then what workspaces, deploys and the GPU form keep (as /deploy, /machines
+  // and /gpu say), so this page never claims less than the others.
+  ['What we keep', 'In the registry: your @handle and your machines\' public keys; the packs and spaces you push and their metadata; invites, grants and masked key details (name, rules, a short hint). We keep these until you delete them or ask us to delete your @handle. Registry request logs hold only method, path, status and time, for a short time to run the service. Usage counts store one hashed address per pack per day, never the address itself. For workspaces and deployed apps we also keep your email, your credit balance and use, deploy logs, the IP address of new workspace sign-ups (to limit abuse), and the environment values you set for a deployed app, on the server that runs it. The GPU grant form keeps a hash of your IP address. The privacy policy (/privacy) lists all of it.'],
+  ['What we never keep', 'The key values in your vault: the real keys your agents use through placeholders. Not in the registry, a log, a ticket or a file we hold.'],
   ['Who can see shared code', 'Private by default. A private space or pack is visible only to the @handles you share it with, after they accept, and you can take it back at any time. Nothing is public until you publish it and it passes review.'],
   ['Report a vulnerability', 'Write to security@logicpacks.io (also in /.well-known/security.txt), or privately on GitHub: https://github.com/Tech-Realm/logicpacks-cli/security/advisories/new. We confirm we got it, fix it, and tell you when it is done.'],
   ['Audits', 'No third-party audit yet. We run a private disclosure program (security@logicpacks.io); public bug bounty programs are not set up. The CLI and the keys daemon that hold your keys are open source (Apache-2.0), so you can audit them yourself: https://github.com/Tech-Realm/logicpacks-cli. The code paths that handle keys are described in /security.md.'],
@@ -361,7 +368,8 @@ export const LEAD = {
 // images base (OpenCode free model), python (Jupyter), cyber (learning and authorised testing); course: 14 lessons +
 // Track 2 Cybersecurity hands-on (10 labs); templates run with one command on built-in mocks.
 export const WHO_FOR = [
-  ['People who want their AI to do more', 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.'],
+  // no public packs listed (packs.json empty): say so instead of offering them (e2e r2-site-numbers-stale-pack-counts)
+  ['People who want their AI to do more', PACKS.packs.length ? 'Free packs of skills and tools that Claude Code, Codex, Cursor, OpenCode and other agents can use.' : 'Workspaces where Claude Code, Codex and OpenCode are ready to run. Public packs of skills and tools are coming back soon.'],
   ['People without the hardware', 'A free Linux machine in the browser or over ssh (`ssh -p 2200 m.logicpacks.io`), with Python, Jupyter, a cybersecurity lab image and, once signed in, Multiplayer Coding. A guest gets 1 small machine for 10 active hours a month.'],
   // Waleed 2026-12-06: education is a core purpose. Lessons live at /learn/<slug> (src/course.js); licensing covers what a
   // licence is and how to choose one: /learn/license-your-code (course agent, main 59bd8b9).
