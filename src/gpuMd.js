@@ -5,7 +5,7 @@ import { GPU_LIVE as LIVE_FLAGS, COMPUTE_LINE, CREDIT_UNIT, DEFAULT_CREDITS, GRA
 export function gpuLlmsSection() {
   if (!GPU_LIVE.grants) return '';
   const rows = (PRICES_SNAPSHOT.models || []).filter((m) => m.available)
-    .map((m) => `${m.gpu} from $${m.lowest_usd_h.toFixed(2)}/h (median $${m.median_usd_h.toFixed(2)})`).join('; ');
+    .map((m) => `${m.gpu} from ${m.lowest_credits_h.toFixed(1)} credits/h (typical ${m.median_credits_h.toFixed(1)})`).join('; ');
   return `## GPUs
 
 ${COMPUTE_LINE}

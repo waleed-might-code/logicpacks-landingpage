@@ -27,19 +27,20 @@ describe('r1-site-gpu-md-stale-prices: /gpu.md shows the live prices', () => {
   it('the middleware swaps the build snapshot table and time for the live copy', async () => {
     const { withLiveGpu } = await import('../../functions/_gpuMd.js');
     const md = ['## What a GPU costs right now', '', 'Prices from independent GPU cloud providers, updated 2026-12-28 15:37 UTC.', '',
-      '| GPU | VRAM | Lowest / hour | Median / hour | Available | Grant |', '| --- | --- | --- | --- | --- | --- |',
-      '| A100 SXM4 80 GB | 80 GB | $0.74 | $1.01 | 16 |  |', '| RTX 4090 24 GB | 24 GB | $0.34 | $0.46 | 54 | Yes |', '', 'on-demand, 1 GPU'].join('\n');
+      '| GPU | VRAM | From, credits / hour | Typical, credits / hour | Available | Grant |', '| --- | --- | --- | --- | --- | --- |',
+      '| A100 SXM4 80 GB | 80 GB | 74.0 | 101.0 | 16 |  |', '| RTX 4090 24 GB | 24 GB | 34.0 | 46.0 | 54 | Yes |', '', 'on-demand, 1 GPU'].join('\n');
     const live = { updated_iso: '2026-12-28T20:19:51Z', models: [
-      { gpu: 'A100 SXM4', vram_gb: 40, available: 10, lowest_usd_h: 0.544, median_usd_h: 0.799, grant_ok: false },
-      { gpu: 'RTX 4090', vram_gb: 24, available: 50, lowest_usd_h: 0.38, median_usd_h: 0.5, grant_ok: true },
+      { gpu: 'A100 SXM4', vram_gb: 40, available: 10, lowest_credits_h: 54.4, median_credits_h: 79.9, grant_ok: false },
+      { gpu: 'RTX 4090', vram_gb: 24, available: 50, lowest_usd_h: 0.38, median_usd_h: 0.5, grant_ok: true },   // a copy in the older shape (dollars only)
       { gpu: 'H200', available: 0, grant_ok: false }] };
     const res = new Response(md, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
     const out = await (await withLiveGpu(res, {}, async () => new Response(JSON.stringify(live)))).text();
     expect(out).toContain('updated 2026-12-28 20:19 UTC');
-    expect(out).toContain('| A100 SXM4 40 GB | 40 GB | $0.54 | $0.80 | 10 |  |');
-    expect(out).toContain('| RTX 4090 24 GB | 24 GB | $0.38 | $0.50 | 50 | Yes |');
+    expect(out).toContain('| A100 SXM4 40 GB | 40 GB | 54.4 | 79.9 | 10 |  |');
+    expect(out).toContain('| RTX 4090 24 GB | 24 GB | 38.0 | 50.0 | 50 | Yes |');
     expect(out).toContain('| H200 | - | - | - | none now |  |');
-    expect(out).not.toContain('$0.74');
+    expect(out).not.toContain('74.0');
+    expect(out).not.toMatch(/\$/);   // r1-gpu-api-exposes-provider-cost: credits per hour, never a dollar price
     expect(out).toContain('on-demand, 1 GPU');
   });
   it('/gpu.md goes through the live rewrite in the middleware', async () => {

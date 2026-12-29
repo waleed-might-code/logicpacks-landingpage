@@ -106,5 +106,5 @@ export const FAQ = [
   ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],
 ];
 
-export const fmtUsd = (x) => (x == null ? '-' : `$${Number(x).toFixed(2)}`);
-export const minutesFor = (credits, usdH) => (usdH ? Math.floor(credits / ((usdH * 100) / 60)) : 0);
+export const fmtCredits = (x) => (x == null ? '-' : `${Number(x).toFixed(1)}`);
+export const minutesFor = (credits, creditsH) => (creditsH ? Math.floor(credits / (creditsH / 60)) : 0);

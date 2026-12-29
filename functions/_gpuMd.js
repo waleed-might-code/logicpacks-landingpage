@@ -1,12 +1,15 @@
 // /gpu.md is prerendered at build time with the price snapshot of that build, while /gpu and /gpu.json refresh
 // about every 20 minutes. This swaps the snapshot's "updated" time and price table for the live copy (the same
 // edge-cached answer /gpu.json gives), so agents reading the markdown quote today's prices (e2e 28 Dec).
-const usd = (x) => (x == null ? '-' : `$${Number(x).toFixed(2)}`);
+// GPU credits per hour only, never the provider's dollar price (e2e-swarm/bugs/r1-gpu-api-exposes-provider-cost.md).
+import { creditsH } from './_gpuPrices.js';
+
+const cr = (x) => (x == null ? '-' : Number(x).toFixed(1));
 const when = (iso) => iso.replace('T', ' ').replace(/:\d\dZ$/, ' UTC');
 
 export function gpuRow(m) {
   const vram = m.vram_gb ? `${m.vram_gb} GB` : '';
-  return `| ${m.gpu}${vram ? ` ${vram}` : ''} | ${vram || '-'} | ${m.available ? usd(m.lowest_usd_h) : '-'} | ${m.available ? usd(m.median_usd_h) : '-'} | ${m.available || 'none now'} | ${m.grant_ok ? 'Yes' : ''} |`;
+  return `| ${m.gpu}${vram ? ` ${vram}` : ''} | ${vram || '-'} | ${m.available ? cr(creditsH(m, 'lowest')) : '-'} | ${m.available ? cr(creditsH(m, 'median')) : '-'} | ${m.available || 'none now'} | ${m.grant_ok ? 'Yes' : ''} |`;
 }
 
 export function liveGpuMd(md, data) {

@@ -216,7 +216,7 @@ while(gi<g.length)out.push('<span class="chip">'+nv+lab(g[gi++])+'</span>');
 var h=out.join('');t.innerHTML=h+h;t.style.animationDuration=(out.length*2.6)+'s'}
 build(fallback.slice());seen={};
 fetch('/gpu-prices.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-if(!d||!d.models)return;var g=d.models.filter(function(m){return m.gpu&&m.available!==0}).sort(function(a,b){return (b.median_usd_h||0)-(a.median_usd_h||0)}).map(function(m){return m.gpu});
+if(!d||!d.models)return;var g=d.models.filter(function(m){return m.gpu&&m.available!==0}).sort(function(a,b){var c=function(m){return m.median_credits_h!=null?m.median_credits_h:(m.median_usd_h||0)*100};return c(b)-c(a)}).map(function(m){return m.gpu});
 if(g.length){seen={};build(g)}}).catch(function(){});})();
 (function(){var sec=document.getElementById('inside');if(!sec)return;
 var L=[].slice.call(sec.querySelectorAll('.il')),T=[].slice.call(sec.querySelectorAll('.ct')),C=[].slice.call(sec.querySelectorAll('.chap li')),bar=sec.querySelector('.ibar i'),n=T.length,cur=-1,near=false,save=navigator.connection&&navigator.connection.saveData,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

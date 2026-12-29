@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { summarize, query, MODELS, GRANT_GPUS } from '../../functions/_gpuPrices.js';
 import { GPU_LIVE, WAYS, SAFETY, GPU_TERMS, FAQ, GPU_PAGE, minutesFor } from '../../src/gpu.js';
 import { RESERVED } from '../../functions/_converter.js';
@@ -6,7 +7,7 @@ import { RESERVED } from '../../functions/_converter.js';
 describe('gpu prices', () => {
   it('summarizes offers: lowest, median, vram, count', () => {
     const r = summarize('RTX 3090', [{ dph_total: 0.3, gpu_ram: 24576 }, { dph_total: 0.42, gpu_ram: 24576 }, { dph_total: 0.2, gpu_ram: 24576 }]);
-    expect(r).toEqual({ gpu: 'RTX 3090', vram_gb: 24, available: 3, lowest_usd_h: 0.2, median_usd_h: 0.3, grant_ok: true });
+    expect(r).toEqual({ gpu: 'RTX 3090', vram_gb: 24, available: 3, lowest_credits_h: 20, median_credits_h: 30, grant_ok: true });
     expect(summarize('H200', [])).toEqual({ gpu: 'H200', available: 0, grant_ok: false });
   });
   it('asks only for reliable, verified, on-demand single GPUs', () => {
@@ -17,6 +18,26 @@ describe('gpu prices', () => {
     expect(q.num_gpus.eq).toBe(1);
     expect(MODELS).toEqual(expect.arrayContaining(['RTX 3090', 'RTX 4090', 'A100 SXM4', 'H100 SXM', 'L40S']));
     expect(GRANT_GPUS).not.toContain('H100 SXM');
+  });
+  it('r1-gpu-api-exposes-provider-cost: /gpu.json, the snapshot and the page data carry credits per hour, never dollar prices', async () => {
+    const fake = async () => new Response(JSON.stringify({ offers: [{ dph_total: 0.2, gpu_ram: 24576 }, { dph_total: 0.3, gpu_ram: 24576 }] }), { status: 200 });
+    const { fetchPrices } = await import('../../functions/_gpuPrices.js');
+    const live = await fetchPrices(fake);
+    const snap = JSON.parse(readFileSync('public/gpu-prices.json', 'utf8'));
+    for (const d of [live, snap]) {
+      expect(JSON.stringify(d)).not.toMatch(/usd|USD|\$/);
+      for (const m of d.models.filter((x) => x.available)) { expect(typeof m.lowest_credits_h).toBe('number'); expect(typeof m.median_credits_h).toBe('number'); }
+    }
+    expect(live.models[0].lowest_credits_h).toBe(20);
+    const md = (await import('../../src/gpuMd.js')).gpuLlmsSection();
+    expect(md).not.toMatch(/\$\d/);
+  });
+  it('r1-gpu-api-exposes-provider-cost: the home page ticker orders cards by credits, never reading a dollar field first', () => {
+    const html = readFileSync('landing/index.html', 'utf8');
+    const line = html.split('\n').find((l) => l.includes("fetch('/gpu-prices.json'"));
+    expect(line).toBeTruthy();
+    const next = html.slice(html.indexOf(line)).split('\n')[1];
+    expect(next).toContain('median_credits_h');
   });
 });
 
@@ -31,8 +52,8 @@ describe('gpu copy', () => {
     expect(all).not.toMatch(/guaranteed within 24/i);
   });
   it('credit math', () => {
-    expect(minutesFor(60, 0.55)).toBe(65);
-    expect(minutesFor(60, 0.3)).toBe(120);
+    expect(minutesFor(60, 55)).toBe(65);
+    expect(minutesFor(60, 30)).toBe(120);
   });
   it('keeps /gpu off the repo converter', () => {
     expect(RESERVED.has('gpu')).toBe(true);

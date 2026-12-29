@@ -13,7 +13,16 @@ const median = (a) => {
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
-const r3 = (x) => Math.round(x * 1000) / 1000;
+// Public outputs carry GPU credits per hour only, never the provider's dollar price (no-oversharing rule, e2e-swarm/bugs/
+// r1-gpu-api-exposes-provider-cost.md). 1 GPU credit = 1/100 of the hourly rate unit the launcher bills (lp money.CREDIT_USD).
+export const CREDITS_PER_USD = 100;
+const c1 = (usd) => Math.round(usd * CREDITS_PER_USD * 10) / 10;
+// A price row's credits per hour ('lowest' or 'median'): the *_credits_h field (this file, the launcher's /v1/gpu/prices), or a
+// copy of the older shape with dollars only, converted here so no dollar figure is ever shown. null when the row has none.
+export function creditsH(m, which) {
+  if (m?.[`${which}_credits_h`] != null) return Number(m[`${which}_credits_h`]);
+  return m?.[`${which}_usd_h`] != null ? c1(Number(m[`${which}_usd_h`])) : null;
+}
 
 export function query(gpu) {
   return {
@@ -30,8 +39,8 @@ export function summarize(gpu, offers) {
     gpu,
     vram_gb: Math.round(median(offers.map((o) => Number(o.gpu_ram || 0) / 1024))),
     available: p.length,
-    lowest_usd_h: r3(Math.min(...p)),
-    median_usd_h: r3(median(p)),
+    lowest_credits_h: c1(Math.min(...p)),
+    median_credits_h: c1(median(p)),
     grant_ok: GRANT_GPUS.includes(gpu),
   };
 }
@@ -56,7 +65,7 @@ export async function fetchPrices(fetchImpl = fetch) {
     updated: Math.floor(now.getTime() / 1000),
     updated_iso: now.toISOString().replace(/\.\d+Z$/, 'Z'),
     source: 'Public offers from independent GPU cloud providers',
-    currency: 'USD',
+    unit: 'GPU credits per hour',
     filter: FILTER,
     refresh_seconds: REFRESH_SECONDS,
     complete: models.length === MODELS.length,

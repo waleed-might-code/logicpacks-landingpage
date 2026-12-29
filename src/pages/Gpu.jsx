@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import LabShell, { Cmd, Label, More, mono, serif } from '../components/LabShell';
 import {
   ASK_GPUS, askedGpu, CREDIT_UNIT, DEFAULT_CREDITS, GRANT_RUN_LIMIT, FAQ, GPU_API, GPU_LIVE, GPU_PAGE, GPU_TERMS, GRANT_GPUS, IMAGES, PRICES_SNAPSHOT, PRICES_URL,
-  SAFETY, WAYS, fmtUsd, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST,
+  SAFETY, WAYS, fmtCredits, minutesFor, GPU_FREE_NOTICE, PAID_TIER_WAITLIST,
 } from '../gpu';
 
 const browser = () => typeof window !== 'undefined' && typeof fetch !== 'undefined' && !navigator.userAgent.includes('jsdom');
@@ -36,8 +36,8 @@ export function PriceTable({ data }) {
             <tr className={`${mono} text-[10px] text-faint`}>
               <th className="border-b border-line py-3 pr-4 font-normal">GPU</th>
               <th className="lp-gpu-x border-b border-line py-3 pr-4 font-normal">VRAM</th>
-              <th className="border-b border-line py-3 pr-4 text-right font-normal">Lowest / hour</th>
-              <th className="lp-gpu-x border-b border-line py-3 pr-4 text-right font-normal">Median / hour</th>
+              <th className="border-b border-line py-3 pr-4 text-right font-normal">From, credits / hour</th>
+              <th className="lp-gpu-x border-b border-line py-3 pr-4 text-right font-normal">Typical, credits / hour</th>
               <th className="lp-gpu-x border-b border-line py-3 pr-4 text-right font-normal">Available</th>
               <th className="border-b border-line py-3 font-normal">Grant</th>
             </tr>
@@ -47,8 +47,8 @@ export function PriceTable({ data }) {
               <tr key={r.gpu} className="text-ink">
                 <td className="border-b border-line py-3 pr-4">{r.gpu}<span className="block text-[12px] text-faint sm:hidden">{r.vram_gb ? `${r.vram_gb} GB` : ''}</span></td>
                 <td className="lp-gpu-x border-b border-line py-3 pr-4 text-muted">{r.vram_gb ? `${r.vram_gb} GB` : '-'}</td>
-                <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.lowest_usd_h) : '-'}</td>
-                <td className="lp-gpu-x border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtUsd(r.median_usd_h) : '-'}</td>
+                <td className="border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtCredits(r.lowest_credits_h) : '-'}</td>
+                <td className="lp-gpu-x border-b border-line py-3 pr-4 text-right tabular-nums">{r.available ? fmtCredits(r.median_credits_h) : '-'}</td>
                 <td className="lp-gpu-x border-b border-line py-3 pr-4 text-right tabular-nums text-muted">{r.available || 'none now'}</td>
                 <td className="border-b border-line py-3 text-muted">{r.grant_ok ? 'Yes' : ''}</td>
               </tr>
@@ -148,7 +148,7 @@ function GrantForm() {
 
 export default function Gpu() {
   const data = usePrices();
-  const mid = (data?.models ?? []).find((m) => m.gpu === 'RTX 4090' && m.median_usd_h);
+  const mid = (data?.models ?? []).find((m) => m.gpu === 'RTX 4090' && m.median_credits_h);
   return (
     <LabShell>
       <section className="mx-auto max-w-site px-4 pb-12 pt-32 sm:px-8 md:pt-40">
@@ -177,7 +177,7 @@ export default function Gpu() {
                 <div className={`${mono} text-faint`}>{w.n}</div>
                 <h3 className="mt-3 text-[20px] text-ink">{w.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{w.body}</p>
-                {w.id === 'grant' && mid && <p className="mt-3 text-[13px] text-faint">{`Today: ${DEFAULT_CREDITS} credits = about ${minutesFor(DEFAULT_CREDITS, mid.median_usd_h)} minutes on an RTX 4090 at the median price.`}</p>}
+                {w.id === 'grant' && mid && <p className="mt-3 text-[13px] text-faint">{`Today: ${DEFAULT_CREDITS} credits = about ${minutesFor(DEFAULT_CREDITS, mid.median_credits_h)} minutes on an RTX 4090 at the typical price.`}</p>}
                 {w.id === 'cpu' && <p className="mt-3 text-[13px] text-faint">{GPU_LIVE.deploy ? <Link to="/deploy" className="underline decoration-line underline-offset-4 hover:text-muted">LogicPacks Deploy</Link> : 'LogicPacks Deploy arrives in the next logicpacks release.'}</p>}
                 {w.cmds.length > 0 && (
                   <div className="mt-5 space-y-2">

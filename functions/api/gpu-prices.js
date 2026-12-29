@@ -2,8 +2,9 @@ import { fetchPrices, REFRESH_SECONDS } from '../_gpuPrices.js';
 
 // GET /api/gpu-prices (and /gpu.json): live hourly GPU prices, cached at the edge for ~20 minutes.
 // Only a cache miss calls the provider; visitors never do. On a provider error the last good copy is served.
-const KEY = 'https://logicpacks.io/__cache/gpu-prices-v1';
-const LAST = 'https://logicpacks.io/__cache/gpu-prices-last-v1';
+// v2: credits per hour only (v1 copies held the provider's dollar prices and must never be served again)
+const KEY = 'https://logicpacks.io/__cache/gpu-prices-v2';
+const LAST = 'https://logicpacks.io/__cache/gpu-prices-last-v2';
 
 export async function gpuPricesResponse(context) {
   const cache = caches.default;
