@@ -8,7 +8,8 @@ import { GpuStatus } from '../../src/pages/Gpu';
 const BASE = { id: 'gg_abcdefghijklmnop', status: 'approved', gpu: 'RTX 4090', minutes: 60, credits: 20, created: 1798000000, claimed: true };
 const show = async (answer) => {
   Object.defineProperty(window.navigator, 'userAgent', { value: 'Mozilla/5.0 test', configurable: true });   // the page loads only outside jsdom
-  vi.stubGlobal('fetch', (u) => Promise.resolve(new Response(JSON.stringify(String(u).includes('/v1/gpu/grants/') && !String(u).includes('/talk') ? answer : {}), { status: 200 })));
+  // the grant answer for the launcher; an empty conversation for the request's messages (Talk, registry /v1/web/access/talk)
+  vi.stubGlobal('fetch', (u) => Promise.resolve(new Response(JSON.stringify(String(u).endsWith(`/v1/gpu/grants/${BASE.id}`) ? answer : { messages: [] }), { status: 200 })));
   window.history.pushState({}, '', `/gpu/status?id=${BASE.id}`);
   render(<MemoryRouter><GpuStatus /></MemoryRouter>);
   await screen.findByText('Approved.');
