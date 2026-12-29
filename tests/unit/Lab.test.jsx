@@ -530,7 +530,10 @@ describe('Home pop-up terminal (Waleed 2026-12-05: "opens terminal in browser ri
     expect(document.querySelector('lp-machine, iframe')).toBeNull();
     const card = screen.getByRole('button', { name: /^OpenCode:/ });
     fireEvent.click(card);
-    const dlg = await screen.findByRole('dialog', { name: 'OpenCode' }, { timeout: 5000 });
+    // Not findByRole with a name: on the full home page each try computes accessible names for the whole DOM, and on a slow
+    // Linux box one try outlasted the wait (the dialog was there, named OpenCode, after 4 s). Same checks, cheaper query.
+    const dlg = await waitFor(() => { const d = document.querySelector('[role="dialog"][aria-modal="true"]'); expect(d).not.toBeNull(); return d; }, { timeout: 20000 });
+    expect(document.getElementById(dlg.getAttribute('aria-labelledby'))).toHaveTextContent(/^OpenCode$/);
     expect(within(dlg).getByTestId('term-cmd')).toHaveTextContent(LAUNCH_TOOLS.find((t) => t.id === 'opencode').cmd);
     expect(within(dlg).getByRole('button', { name: 'Copy the OpenCode command' })).toBeInTheDocument();
     expect(within(dlg).getByTestId('term-fulltab')).toHaveAttribute('href', 'https://logicpacks.io/m?run=opencode');
