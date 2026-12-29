@@ -14,13 +14,14 @@ same prices and the same credits.
 ## Models and prices
 
 Prices are in credits, per picture or per second of video. They follow the provider's price, so they can change;
-Creative Studio and its API panel always show the current one before you start. With pay as you go credits, a call costs the model
+Creative Studio and its API panel always show the current one before you start. A price is rounded up to the next tenth
+of a credit, never shown below what a call takes. With pay as you go credits, a call costs the model
 maker's public list price in dollars (Billing, **What a call costs**).
 
 | Model | id | Kind | Price (credits) | Takes |
 |---|---|---|---|---|
-| Nano Banana Lite | `nanobanana-lite-MF` | image | 4.4 per picture (512, 1K) | up to 6 reference pictures |
-| GPT Image 2 | `gpt-image-2-MF` | image | 6.2 (1K), 8.7 (2K), 22.4 (4K) | text in pictures; up to 9 reference pictures |
+| Nano Banana Lite | `nanobanana-lite-MF` | image | 4.5 per picture (512, 1K) | up to 6 reference pictures |
+| GPT Image 2 | `gpt-image-2-MF` | image | 6.3 (1K), 8.7 (2K), 22.4 (4K) | text in pictures; up to 9 reference pictures |
 | Nano Banana 2 | `nanobanana-2-MF` | image | 6.9 (1K), 9.2 (2K), 11.5 (4K) | edits well; up to 9 reference pictures |
 | Seedream 5.5 | `seedream-5.5-MF` | image | 10.3 (always 2K) | 16:9, 9:16, 21:9; up to 9 reference pictures |
 | Seedance Mini | `seedance-2.0-mini-YH` | video | 7.3/s (480p), 11.3/s (720p) | start + end frame, or references |
@@ -30,7 +31,7 @@ maker's public list price in dollars (Billing, **What a call costs**).
 | Seedance 2.5 Pro | `seedance-2.5-YH` | video | 20.8/s (480p) up to 114.8/s (4k) | start + end frame, or references |
 | Muse Video 2 | `muse-video-2-x-MF` | video | 5.4/s (720p, with sound) | text only (no frames or references); 4 to 15 s |
 
-A 4 second 480p clip on Seedance Mini is about 29 credits; a Nano Banana Lite picture is 4.4. `GET /models` lists
+A 4 second 480p clip on Seedance Mini is about 29 credits; a Nano Banana Lite picture is 4.5. `GET /models` lists
 what is on right now. A model the provider has paused is listed with `"available": false` and the reason, and a call
 to it is refused before anything is charged (`503 model_unavailable`).
 

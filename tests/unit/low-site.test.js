@@ -33,6 +33,8 @@ describe('r1-studio-media-docs-out-of-date: the media docs list every model Stud
     expect(md).toMatch(/seedance-2\.0-YH`[^\n]*\(4k\)/);
     expect(md).toContain('Creative Studio');
     expect(md).not.toMatch(/70mm lite|70mm hexagon/);
+    expect(md).toContain('| image | 4.5 per picture (512, 1K) |');   // a153 rule: 4.448 shows 4.5 (rounded up, never below)
+    expect(md).toContain('| image | 6.3 (1K),');                      // GPT Image 2 1K is 6.215
   });
   it('the JSON-LD softwareVersion is not the 1.0.23 of early December', () => {
     const [a, b, c] = LP_VERSION.split('.').map(Number);
