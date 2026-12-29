@@ -306,6 +306,13 @@
       el('button', { class: 'quiet', type: 'button', 'aria-label': 'Dismiss', onclick: () => { try { localStorage.setItem(key, '1'); } catch { /* ignore */ } bar.remove(); }, text: 'Got it' }));
     return bar;
   }
+  // the owner, when the registry has no space page for them yet: its words and where their packs are
+  function notOpenBar() {
+    if (!S.ownNote || !S.me || S.me.handle !== S.handle || S.own) return null;
+    return el('section', { class: 'listing', role: 'status', 'data-testid': 'space-not-open' }, el('h2', { text: 'Your space page is not open yet' }),
+      el('p', { class: 'sub', text: S.ownNote + ' Your packs, keys and sharing are on your account page; this page shows only what is public.' }),
+      el('p', {}, el('a', { href: '/access/', text: 'Open your account page' })));
+  }
   // the owner: what is waiting for review, and why something was not listed
   function listingBar() {
     if (!isOwner() || !S.own.listing) return null;
@@ -814,7 +821,7 @@
     const d = S.own || S.pub;
     document.title = '@' + S.handle + (d.display_name ? ' (' + d.display_name + ')' : '') + ' · LogicPacks';
     const items = S.focus ? [] : allItems(m);
-    root.replaceChildren(...[...(S.focus ? [unreviewedBar(), packPage(m)] : [unreviewedBar(), hero(m), invitesBar(), listingBar(), favSection(m, items), filterBar(items), ...gridSections(m, items),
+    root.replaceChildren(...[...(S.focus ? [unreviewedBar(), packPage(m)] : [unreviewedBar(), notOpenBar(), hero(m), invitesBar(), listingBar(), favSection(m, items), filterBar(items), ...gridSections(m, items),
       isOwner() && !m.apps.length ? appsSection(m) : null, manageSection(m)]),
       el('footer', { class: 'foot' }, el('a', { href: '/', text: 'logicpacks.io' }), el('a', { href: '/@' + S.handle + '.md', text: 'For agents: .md' }), el('a', { href: '/@' + S.handle + '.json', text: '.json' }),
         S.me ? null : el('a', { href: '/u', text: 'Claim your own space' }))].filter(Boolean));
@@ -1117,9 +1124,12 @@
   }
   async function loadOwn() {
     if (!S.me || S.me.handle !== S.handle) { S.own = null; return; }
+    S.ownNote = null;
     try { S.own = await post('/v1/web/space', { token: S.me.token }); } catch (e) {
       S.own = null;
       if (e.status === 401) { S.me = null; try { localStorage.removeItem(KEY); } catch { /* */ } }
+      // 404 'Spaces on the web are not open for @x yet.': say it to the owner instead of an empty space (e2e r1-packs-space-web-empty-page-404)
+      else if (e.status === 404) S.ownNote = e.message;
     }
   }
   // Slots: credits and managed keys live in the gateway (/ai/v1/account/*, docs/managed-keys.md). It is asked with the web

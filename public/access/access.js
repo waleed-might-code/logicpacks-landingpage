@@ -635,8 +635,11 @@
       render(); return true;
     }
     S.msg = 'Renewing your weekly workspace…'; render();
-    try { await call('/v1/web/access/renew', { token: S.me.token }); }
+    let r;
+    try { r = await call('/v1/web/access/renew', { token: S.me.token }); }
     catch (x) { drop('lp-access-next'); S.msg = x.message; render(); return true; }
+    // 200 with a note ('You can renew in the last 3 days.') renewed nothing: say that and stay (e2e r2-signin-renew-false-success)
+    if (r && r.note) { drop('lp-access-next'); S.msg = r.note; render(); return true; }
     drop('lp-access-next'); S.msg = 'Renewed for 7 more days. Taking you back to your workspace…'; render();
     openMachine(); return true;
   }
