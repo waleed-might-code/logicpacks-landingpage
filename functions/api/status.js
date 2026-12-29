@@ -5,7 +5,7 @@ const CHECKS = [
   ['Release downloads (lp.sh manifest)', 'https://downloads.logicpacks.io/lp/latest.json', (r, b) => r.ok && b.includes('"sha256"')],
   ['PyPI package (logicpacks)', 'https://pypi.org/pypi/logicpacks/json', (r, b) => r.ok && b.includes('"version"')],
   // the paid products too (e2e r2-site-status-page-partial-scope): workspaces and deployed apps run on the main servers
-  ['Workspaces (machines.techrealm.online)', 'https://machines.techrealm.online/', (r, b) => r.ok && /<title>Your workspaces/.test(b)]   // the page's own title (its script also holds the maintenance words),
+  ['Workspaces (machines.techrealm.online)', 'https://machines.techrealm.online/', (r, b) => r.ok && /<title>Your workspaces/.test(b)],   // the page's own title (its script also holds the maintenance words)
   ['Deployed apps (deploy.logicpacks.io)', 'https://deploy.logicpacks.io/v1/status', (r, b) => { try { return r.ok && JSON.parse(b).ok === true; } catch { return false; } }],
 ];
 
