@@ -88,3 +88,43 @@ describe('API keys: zones inside an area', () => {
     expect(box.querySelector('form input').value).toBe('Bot');           // the form of that key, not a new one
   });
 });
+
+// r2-keys-expired-keys-look-live: an expired key showed "ends Dec 28" with Change / Limit this key / New secret like a live key, and
+// "New secret" gave a secret that was dead already. Now it is marked Expired, and a new secret comes only with a new end date.
+describe('API keys: an expired key', () => {
+  const past = Math.floor(Date.now() / 1000) - 3600;
+  it('is marked Expired, with no Change or Limit buttons', async () => {
+    const { box } = await page([key({ expires: past, expired: true, limits: { expires: past } })]);
+    expect(box.querySelector('.k-expired').textContent).toBe('Expired');
+    expect(box.textContent).toContain('ended today');
+    expect(box.textContent).not.toContain(' · ends ');
+    const btns = [...box.querySelectorAll('.k-item button')].map((b) => b.textContent);
+    expect(btns).toEqual(['New secret and end date', 'Delete']);
+  });
+  it('an older list without the flag is read from the end date', async () => {
+    const { box } = await page([key({ expires: past })]);
+    expect(box.querySelector('.k-expired')).not.toBeNull();
+  });
+  it('a live key with an end date is not expired', async () => {
+    const { box } = await page([key({ expires: past + 7 * 86400, expired: false })]);
+    expect(box.querySelector('.k-expired')).toBeNull();
+    expect(box.textContent).toContain(' · ends today');
+  });
+  it('a new secret is sent with confirm and the chosen end date', async () => {
+    const { box, sent } = await page([key({ expires: past, expired: true })]);
+    [...box.querySelectorAll('button')].find((b) => b.textContent === 'New secret and end date').click();
+    await tick();
+    const sel = box.querySelector('select[aria-label="New end date"]');
+    sel.value = '30';
+    box.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
+    await tick();
+    const r = sent.find(([p]) => p.endsWith('/rotate'))[1];
+    expect(r.id).toBe('k1');
+    expect(r.confirm).toBe(true);
+    expect(Math.abs(r.expires - (Date.now() / 1000 + 30 * 86400))).toBeLessThan(60);
+  });
+  it('expired keys come after the live ones', async () => {
+    const { box } = await page([key({ id: 'old', name: 'Old', expires: past, expired: true }), key({ id: 'k2', name: 'Live' })]);
+    expect([...box.querySelectorAll('.k-item .k-top b')].map((b) => b.textContent)).toEqual(['Live', 'Old']);
+  });
+});

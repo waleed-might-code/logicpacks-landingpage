@@ -18,6 +18,10 @@ window.LPKeys = (() => {
   // (0.3 credits = $0.003): show it as it is with its credits, and let the form keep and save it (e2e r2-keys-ai-limit-units-mismatch).
   const usd = (n, num) => (n > 0 && n < 0.01 ? String(+Number(n).toFixed(4)) : num(n));
   const credits = (n) => String(+(Number(n) * 100).toFixed(2));
+  // An expired key stays off (r2-keys-expired-keys-look-live): the registry says expired:true, and an older answer is read from the end
+  // date. It gets no Change or Limit buttons, only a new secret with a new end date (registry keys/rotate with confirm) or Delete.
+  const ended = (k) => k.expired === true || (k.expired == null && !!k.expires && k.expires * 1000 <= Date.now());
+  const ENDS = [['30', '30 days from now'], ['90', '90 days from now'], ['365', 'A year from now'], ['', 'No end date']];
 
   function keys(box, { el, call, token, num, day }) {
     const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
@@ -87,6 +91,7 @@ window.LPKeys = (() => {
         if (!window.confirm(ask)) return;
         try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
       };
+      if (ended(k)) return gone(k, act);
       return el('div', { class: 'acard k-item' },
         el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint })),
         el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
@@ -100,8 +105,30 @@ window.LPKeys = (() => {
           el('button', { class: 'btn', type: 'button', text: 'Delete', onclick: act('revoke', 'Delete "' + k.name + '"? Anything using it stops working.') })));
     }
 
+    // an expired key: marked as such, with its old secret off for good; reviving it is a new secret plus a new end date, asked for here
+    function gone(k, act) {
+      const head = el('div', { class: 'k-top' }, el('b', { text: k.name }), el('span', { class: 'tag no k-expired', text: 'Expired' }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint }));
+      const when = el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : '') + ' · ended ' + day(k.expires || (k.limits || {}).expires) });
+      const why = el('p', { text: 'This key has expired and no longer works. Its secret stays off: to use it again, get a new secret with a new end date, or make a new key.' });
+      if (ui.open === 'renew:' + k.id) {
+        const end = el('select', { 'aria-label': 'New end date' }, ENDS.map(([v, t]) => el('option', { value: v, text: t })));
+        const err = el('p', { class: 'err', role: 'alert' });
+        const ok = el('button', { class: 'btn solid', type: 'submit', text: 'Make the new secret' });
+        return el('form', { class: 'acard k-item k-form', onsubmit: async (e) => {
+          e.preventDefault(); err.textContent = ''; ok.disabled = true;
+          const expires = end.value ? Math.floor(Date.now() / 1000) + Number(end.value) * 86400 : null;
+          try { const r = await post('rotate', { id: k.id, confirm: true, expires }); ui.open = null; ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = ''; load(); }
+          catch (x) { err.textContent = x.message; ok.disabled = false; }
+        } }, head, why, el('label', { class: 'k-row' }, el('span', {}, el('b', { text: 'New end date' }), el('small', { text: 'The old secret stays off. You copy the new one once.' })), end), err,
+        el('div', { class: 'act' }, ok, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => { ui.open = null; draw(); } })));
+      }
+      return el('div', { class: 'acard k-item k-gone' }, head, why, when,
+        el('div', { class: 'act' }, k.machine ? null : el('button', { class: 'btn', type: 'button', text: 'New secret and end date', onclick: () => { ui.open = 'renew:' + k.id; ui.msg = ''; draw(); } }),
+          el('button', { class: 'btn', type: 'button', text: 'Delete', onclick: act('revoke', 'Delete "' + k.name + '"? It has expired already.') })));
+    }
+
     function draw() {
-      const live = (data.keys || []).filter((k) => !k.revoked);
+      const all = (data.keys || []).filter((k) => !k.revoked), live = all.filter((k) => !ended(k)).concat(all.filter(ended));
       box.replaceChildren(...[
         ui.secret ? el('div', { class: 'acard k-secret', role: 'status' }, el('h2', { text: 'Copy your key now' }), el('code', { class: 'k-code', text: ui.secret.text }),
           el('p', { text: 'We show it once. Keep it private: whoever has it can spend your credits.' }),
