@@ -82,9 +82,10 @@ const CHECKS = [
   ['/deploy.md', 'text/markdown', ['Backends may pause briefly during maintenance', 'hosted by LogicPacks'], [...NOT_HOME, 'own hardware', 'power cut', 'Pakistan']],
   ['/machines', 'text/html', ['data-testid="host-info"'], [...NOT_HOME, 'illegal in Pakistan']],
   // /grants (Waleed 2026-12-06): compute is the only live grant; never a reseller name, a place, or hosting-location words.
-  // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md stays the React page's text.
+  // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md is the React page's text without what
+  // the landing page does not offer (programs by request, 70mm models, the request API).
   ['/grants/', 'text/html', ['How grants work.', 'What you get', 'Apply for a grant', 'No card, no bill', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
-  ['/grants.md', 'text/markdown', ['# Compute for your idea.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'apply-agents', 'https://deploy.logicpacks.io/v1/grants', '## 27 video and 38 image models', 'Seedance'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash']],
+  ['/grants.md', 'text/markdown', ['# Compute for your idea.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'https://logicpacks.io/access', 'https://logicpacks.io/gpu#apply'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash', '70mm', 'Ads grants', 'apply-ads', 'deploy.logicpacks.io/v1/grants']],   // grants.md = what /grants/ shows (e2e r2-site-grants-md-extra-programs)
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
   ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],

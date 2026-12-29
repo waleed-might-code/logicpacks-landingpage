@@ -1,3 +1,4 @@
+import { PACKS } from './packsData';
 // /how-we-host: uptime only, told with our own monitoring. Host-neutral (coordinator 2026-12-24): no place, no hardware, no
 // power or setup details on the page, its twin or in the page titles. Every number comes from public/hosting/summary.json,
 // which scripts/update-hosting.py writes from a read-only export; the page never queries it (no file, no numbers).
@@ -46,6 +47,6 @@ export const PLANNED_STOP = 'Before a planned stop, running workspaces get a 6-m
 export const WE_HOST = [
   ['Linux workspaces', 'live', '/machines'],
   ['Sandboxes and set environments (python, node, data, ai, cyber)', 'live', '/machines#images'],
-  ['Packs, inside our own ecosystem', 'live', '/packs'],
+  PACKS.packs.length ? ['Packs, inside our own ecosystem', 'live', '/packs'] : ['Packs, inside our own ecosystem (coming back soon)', 'planned', null],
   ['Android workspaces', 'planned', null],
 ];

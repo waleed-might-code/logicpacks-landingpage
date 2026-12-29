@@ -1,5 +1,120 @@
 [
   {
+    "date": "2026-12-29",
+    "version": "1.0.43",
+    "summary": "Spaces: when you were given only some packs of a space, lp invite accept, lp join and lp space sync write that space's INDEX.md, README.md, AGENTS.md and space.yaml from the packs you can read only."
+  },
+  {
+    "date": "2026-12-29",
+    "version": "1.0.42",
+    "summary": "lp agent starts on a model your account can use: Smarter, else Default, else the first model lp ai check lists for you (an account without the $1 plan no longer starts on Smarter and gets a 403)."
+  },
+  {
+    "date": "2026-12-29",
+    "version": "1.0.41",
+    "summary": "New: the Python SDK, import logicpacks as lpc. lpc.login() (browser link and code that never waits for typed input, or LOGICPACKS_API_KEY, or your lp login), lpc.chat() (Smarter by default, streaming, pictures and files, your own Python…"
+  },
+  {
+    "date": "2026-12-29",
+    "version": "1.0.40",
+    "summary": "Everything on the web, from lp too. New commands, each also a tool in lp agent and in lp mcp: lp image \"prompt\" and lp video \"prompt\": Creative Studio's models, prices and credits. --dry-run shows the price and makes nothing."
+  },
+  {
+    "date": "2026-12-29",
+    "version": "1.0.39",
+    "summary": "Security: keyd now scrubs sealed key values out of compressed responses too. A host allowed for a key that compressed its answer even when asked not to, and echoed the request back, could return the real value to the program inside the…"
+  },
+  {
+    "date": "2026-12-28",
+    "version": "1.0.38",
+    "summary": "lp agent: answers are drawn as terminal markdown while they stream: bold, italic, code in a colour, fenced code with light highlighting, headings, lists with a hanging indent, tables with box lines, links as their text plus the address."
+  },
+  {
+    "date": "2026-12-28",
+    "version": "1.0.37",
+    "summary": "lp gpu: one SSH key rule for gpu launch, exec, put, get and the ssh line they show: --key FILE (the private key or its .pub;"
+  },
+  {
+    "date": "2026-12-28",
+    "version": "1.0.36",
+    "summary": "Keys: lp key policy NAME --header X-Api-Key --query key names where a key may go besides Authorization."
+  },
+  {
+    "date": "2026-12-24",
+    "version": "1.0.35",
+    "summary": "lp pack use on a pack that isn't there says so plainly (\"no pack x/y: it isn't listed, or isn't shared with you\") and no longer suggests lp space clone."
+  },
+  {
+    "date": "2026-12-23",
+    "version": "1.0.34",
+    "summary": "Fixed on Windows: lp deploy from 1.0.33 stopped with \"path is on mount 'C:', start on mount 'D:'\" when the project and the current folder were on different drives. It now shows such a folder with its full path."
+  },
+  {
+    "date": "2026-12-23",
+    "version": "1.0.33",
+    "summary": "lp deploy domain add never overwrites a DNS record that is already there. It shows what the host answers now, asks first, and puts the old record back when attaching fails. Without --replace and without a terminal it stops and says why."
+  },
+  {
+    "date": "2026-12-23",
+    "version": "1.0.32",
+    "summary": "lp gpu credits says what GPU credits are: GPU time, and a bigger card uses them faster. unit and the dollar value are no longer part of it, also with --json; balance stays."
+  },
+  {
+    "date": "2026-12-22",
+    "version": "1.0.31",
+    "summary": "New: a GPU from Python and notebooks. from logicpacks import gpu, then g = gpu.start(\"RTX 3060\", minutes=30) shows the price, asks, and starts. g.run(), g.python(), g.put(), g.get(), g.status(), g.cost() and g.stop() use it."
+  },
+  {
+    "date": "2026-12-21",
+    "version": "1.0.30",
+    "summary": "Fixed: after lp login, lp workspace up offered to create a second account. Now it uses the account you are signed in to and starts the workspace you have. New workspaces and ssh keys are added in the launcher, and the command says so."
+  },
+  {
+    "date": "2026-12-20",
+    "version": "1.0.29",
+    "summary": "lp gpu launch with a grant or credits shows the price and the download and upload limit of the machine, and asks before it starts (--yes accepts the limit without the question)."
+  },
+  {
+    "date": "2026-12-20",
+    "version": "1.0.28",
+    "summary": "New: lp deploy ls lists all your apps: URL, state, size, last deploy, and how many of your app slots are used (2 of 3 apps used). --json for tools."
+  },
+  {
+    "date": "2026-12-19",
+    "version": "1.0.27",
+    "summary": "Faster: lp --version and lp --help start in about 30-45 ms (were about 330 ms), a command's --help in about 50 ms, and in a LogicPacks workspace lp --version takes about 0.2 s (was 2.5 s)."
+  },
+  {
+    "date": "2026-12-18",
+    "version": "1.0.26",
+    "summary": "New: lp login signs you in through the browser (a link and an Allow button; no code to copy), and lp deploy then deploys with no other setup."
+  },
+  {
+    "date": "2026-12-17",
+    "version": "1.0.25",
+    "summary": "New: lp agent (also logicpacks agent): a light AI agent in your terminal on your LogicPacks AI tokens. Multi-turn sessions with streaming answers;"
+  },
+  {
+    "date": "2026-12-10",
+    "version": "1.0.24",
+    "summary": "New: managed keys commands (early access: they answer \"not enabled for this account yet\" until your account is turned on)."
+  },
+  {
+    "date": "2026-12-06",
+    "version": "1.0.23",
+    "summary": "Fix: lp-run / lp-mock for a pack added with mock keys only (no real keys) stopped with \"no key -none-\" in 1.0.22; it runs on the mocks again (macOS, Linux, Windows)."
+  },
+  {
+    "date": "2026-12-06",
+    "version": "1.0.22",
+    "summary": "One-line start on any repo, even with no AI agent installed: curl -fsSL https://logicpacks.io/install | sh -s -- github.com/owner/repo"
+  },
+  {
+    "date": "2026-12-05",
+    "version": "1.0.21",
+    "summary": "Open source under Apache-2.0: the CLI, LogicPacks keys (keyd, vault, local CA, relay), the local MCP server and lp machine."
+  },
+  {
     "date": "2026-12-04",
     "version": "1.0.14",
     "summary": "consent cannot be steered to the terminal on a desktop Mac; consent entries carry an HMAC"

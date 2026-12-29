@@ -58,7 +58,7 @@ export const MACHINES = {
   paidNote: PAID_TIER_NOTE,
   connect: CONNECT_WAYS,
   start: [
-    [FRONT, 'First time: pick a handle, type yes, and you are in a fresh workspace (about 5 seconds). Next time: the same workspace.'],
+    [FRONT, 'First time: pick a handle, type yes, and you are in a fresh workspace (about 5 seconds). Sometimes it first asks for a quick check: open the link it shows in a browser and the ssh window carries on by itself. Next time: the same workspace.'],
     [ONE_LINE, 'The fastest way in: straight to a shell in your workspace. It makes an ssh key if you have none and connects through the edge closest to you. Windows PowerShell: ' + ONE_LINE_WINDOWS],
     [`${FRONT} python3 --version`, 'Any command runs in your workspace (same on Mac, Linux and Windows). A command with quotes: wrap it in single quotes on Mac/Linux, e.g. \'python3 -c "print(42)"\'. Add -t for tools that need a terminal: ssh -t -p 2200 m.logicpacks.io htop'],
     [`ssh -p 2200 -L 8000:localhost:8000 m.logicpacks.io`, 'Reach a port of your workspace from your computer (ssh -R works the other way).'],
@@ -86,7 +86,7 @@ export const MACHINES = {
     ['cyber', 'for learning and authorised testing: nmap, sqlmap, nikto, gobuster, ffuf, hydra, John the Ripper (jumbo), tshark, radare2, mitmproxy, pwntools, Metasploit (msfconsole), SecLists. Practice targets on the machine itself after `lab start`: http://dvwa.lab (DVWA, editable in ~/lab/dvwa), http://juice.lab:3000 (Juice Shop), target.lab; practice hashes and a report template in ~/lab. Web, DNS and ping only outbound.'],
   ],
   sizes: [
-    ['small', '0.5 vCPU, 512 MB RAM, 10 GB disk', 'least credits'],
+    ['small', '1 vCPU, 1 GB RAM, 10 GB disk', 'least credits'],   // the server's SIZES (deployd/machines.py) since 12-06 (e2e r2-site-machines-sizes-mismatch)
     ['medium', '1 vCPU, 1 GB RAM, 15 GB disk', 'uses credits 2x as fast'],
     ['large', '2 vCPU, 2 GB RAM, 25 GB disk (students, when capacity allows)', 'uses credits 4x as fast'],
   ],

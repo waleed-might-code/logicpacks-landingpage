@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import LabShell, { Label, mono, serif } from '../components/LabShell';
 
-export const SERVICES = ['Registry (api.logicpacks.io)', 'Remote MCP connector (mcp.logicpacks.io)', 'Release downloads (lp.sh manifest)', 'PyPI package (logicpacks)'];
+import { STATUS_URL } from '../computeNotice';
+
+export const SERVICES = ['Registry (api.logicpacks.io)', 'Remote MCP connector (mcp.logicpacks.io)', 'Release downloads (lp.sh manifest)', 'PyPI package (logicpacks)', 'Workspaces (machines.techrealm.online)', 'Deployed apps (deploy.logicpacks.io)'];
 
 // /status: live checks from /api/status (Cloudflare edge), refreshed every minute.
 export default function Status() {
@@ -24,6 +26,7 @@ export default function Status() {
         </h1>
         <p className="mt-6 max-w-[40rem] text-[16px] text-muted">
           Live checks of each public service, run from Cloudflare&rsquo;s edge. Raw results: <a href="/api/status" className="underline decoration-line underline-offset-4 hover:text-ink">/api/status</a>.
+          Uptime history of the servers that run workspaces and deployed apps: <a href={STATUS_URL} className="underline decoration-line underline-offset-4 hover:text-ink">{STATUS_URL.replace('https://', '')}</a>.
         </p>
         <ul data-testid="services" className="mt-10 divide-y divide-line border-y border-line">
           {SERVICES.map((n) => {

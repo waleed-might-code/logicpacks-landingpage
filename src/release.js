@@ -4,6 +4,7 @@
 // `lp run` against an echo endpoint, `lp spaces search`). Until then every page,
 // md twin and llms.txt label it COMING. Flip a flag here and everything follows.
 import spacesData from '../content/spaces.json';
+import { PACKS } from './packsData';
 
 export const RELEASE_NAME = 'Spaces 1.0';
 export const COMING = 'Coming in this release';
@@ -270,7 +271,7 @@ export const TRUST = [
     title: 'Verified by LogicPacks',
     promise: 'Public packs are scanned for secrets and show only the level their automated checks earned, with the evidence. L3 counts only a signed approval by a reviewer on the LogicPacks team list, confirmed with their passkey; no pack is called human-checked without one.',
     nowTitle: 'Honest levels, with evidence',
-    now: 'A space is public only after a secret scan and lint pass. Levels L0 to L4 show how far each pack is proven, with its evidence; today the public packs sit at their machine level (L1 executed, L2 checks passed 3 of 3 runs). L3 (human-verified) needs a signed approval by a reviewer on the LogicPacks team list (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
+    now: 'A space is public only after a secret scan and lint pass. Levels L0 to L4 show how far each pack is proven, with its evidence; ' + (PACKS.packs.length ? 'today the public packs sit at their machine level (L1 executed, L2 checks passed 3 of 3 runs).' : 'no public packs are listed right now; each one listed shows its machine level (L1 executed, L2 checks passed 3 of 3 runs).') + ' L3 (human-verified) needs a signed approval by a reviewer on the LogicPacks team list (api.logicpacks.io/v1/reviewers); anyone else\'s approval shows as a community approval.',
   },
   {
     flag: 'signedPacks',

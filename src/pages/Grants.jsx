@@ -187,9 +187,10 @@ function RequestForm({ program, setProgram }) {
   );
 }
 
-// The twin cannot show a form: it says how to send the same request (the API the form uses).
-const MD_FORM = TALK ? `To request a grant, POST JSON {"program": "<program>", "text": "<what you will use it for, 10 to 2000 characters>", "email": "<optional>"} to ${GRANT_API}. Programs: ${PROGRAMS.map((p) => `${p.id} (${p.title})`).join(', ')}, other. Optional: "once", a random string of 32 characters; send the same one again if you got no answer, and no second request is made. The answer has a status_url: keep it private, our reply and the decision are there.${MAIL ? ' The email is optional. Give your person\'s email only with their OK: we mail a confirm link, then when we reply or decide.' : ''}`
-  : `To request a grant, send your email, the program and one line about your project with the form on https://logicpacks.io/grants#apply, or POST JSON {"email": "you@example.com", "source": "<program>", "note": "<one line>"} to ${GRANT_API}. Programs: ${PROGRAMS.map((p) => `${p.source} (${p.title}${p.status === 'soon' ? ', coming soon' : ''})`).join(', ')}. ${FORM.stored}`;
+// The twin says what the live /grants page says (landing/grants/index.html): apply on the account page, GPU grants on /gpu. The
+// by-request programs, the 70mm model list and the request API are not on that page, so they stay out of grants.md too
+// (e2e r2-site-grants-md-extra-programs).
+const MD_FORM = 'To apply for a grant (coding tokens, creative credits or workspace time), sign in at https://logicpacks.io/access, pick a credit type and say in a sentence what you will use it for. GPU grants have their own form: https://logicpacks.io/gpu#apply.';
 
 export default function Grants() {
   const [program, setProgram] = useState('agents');
@@ -225,7 +226,7 @@ export default function Grants() {
 
       <HowGrantsWork />
 
-      <section id="programs" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
+      <section id="programs" data-md-skip="true" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
         <p className="px-kicker">Grant programs</p>
         <ul data-testid="grant-programs" className="mt-6 grid gap-4 md:grid-cols-2">
           {PROGRAMS.map((p) => (
@@ -255,7 +256,7 @@ export default function Grants() {
         </ul>
       </section>
 
-      <section id="models" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
+      <section id="models" data-md-skip="true" className="mx-auto max-w-[76rem] scroll-mt-28 px-5 pb-14 sm:px-8">
         <p className="px-kicker">Video & image credits · 70mm</p>
         <h2 className="px-font mt-4 text-[30px] leading-tight text-[#ece8df] sm:text-[40px]">{MODEL_COUNT.video} video and {MODEL_COUNT.image} image models</h2>
         <p className={`mt-3 max-w-[40rem] text-[16px] leading-relaxed ${muted}`}>Made on 70mm. Each clip and still below is our own render, named by the model that made it.</p>

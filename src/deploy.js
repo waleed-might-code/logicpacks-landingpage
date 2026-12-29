@@ -11,7 +11,8 @@ export const PLANS = [
   { id: 'everyone', name: 'Backends', price: 'Credits', per: 'invite code or add credits', points: ['1 credit = 1 hour of a small backend while it is awake', 'Sleeping is free: an app that sleeps when idle often uses a few credits a day', 'Up to 3 backends + 4 branch previews'] },
   { id: 'students', name: 'Students', price: 'Invite code', per: '', points: ['Students: ask for a student invite code.'] },
   { id: 'sizes', name: 'Sizes', price: 'S · M · L', per: 'pick one per app', points: ['Small: 0.25 vCPU · 256 MB RAM · 512 MB /data', 'Medium: 0.5 vCPU · 512 MB · 1 GB', 'Large: 1 vCPU · 1 GB · 2 GB', 'Asleep uses nothing'] },
-  { id: 'full-day', name: '24-hour deployments', price: 'Coming soon', per: '', points: ['Until then an app wakes when someone opens its link'] },
+  // always-on is live (deployd/lpdeploy.py: the $1 plan includes 1, Free spends hours; e2e r2-site-always-on-deploy-contradiction)
+  { id: 'full-day', name: 'Always-on apps', price: '$1 plan: 1 included', per: 'Free: by spending hours', points: ['An always-on app never sleeps: logicpacks deploy settings --always-on', 'Other apps sleep when idle and wake when someone opens their link'] },
 ];
 
 export const PRICING_NOTE = 'Early-access numbers; they can change. At zero your apps sleep until you add credits or get a grant, and nothing is deleted. Need more? Apply for a grant: logicpacks deploy credits --apply 500 --reason "what you are building".';
