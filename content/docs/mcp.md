@@ -103,4 +103,4 @@ lp agent --continue               # pick up the last session in this folder (--r
   account (`logicpacks login`).
 - It reads AGENTS.md, LOGICPACKS.md or CLAUDE.md in the folder. Sessions are saved in `~/.logicpacks/agent/sessions`.
 - `/usage` shows tokens used and left. With no tokens it says so and links to https://logicpacks.io/access?request=ai.
-- Models: `deepseek-flash` (default) and `deepseek-v4-pro` (`--model`, `/model`). Type `/help` for the rest.
+- Models: Smarter (`mistral-5-nano`) when your account has it, else Default (`gpt-oss-20b`); switch with `--model` or `/model`. Type `/help` for the rest.

@@ -34,25 +34,25 @@ async function page(keys) {
 
 describe('API keys: zones inside an area', () => {
   it('shows the allow-lists and the blocked tries on a key', async () => {
-    const { box } = await page([key({ limits: { models: ['deepseek-flash'], gpus: ['RTX 4090'] }, blocked: { 'models:model': { tries: 2, last: 1 }, gpu: { tries: 1, last: 1 } } })]);
-    expect(box.textContent).toContain('Only models: deepseek-flash');
+    const { box } = await page([key({ limits: { models: ['gpt-oss-20b'], gpus: ['RTX 4090'] }, blocked: { 'models:model': { tries: 2, last: 1 }, gpu: { tries: 1, last: 1 } } })]);
+    expect(box.textContent).toContain('Only models: gpt-oss-20b');
     expect(box.textContent).toContain('Only GPUs: RTX 4090');
     expect(box.textContent).toContain('3 blocked tries this week');
   });
   it('sends the ticked models and the other ids, none for all', async () => {
-    const { box, sent } = await page([key({ limits: { models: ['deepseek-flash', 'my-own-model'] } })]);
+    const { box, sent } = await page([key({ limits: { models: ['gpt-oss-20b', 'my-own-model'] } })]);
     [...box.querySelectorAll('button')].find((b) => b.textContent === 'Change').click();
     await tick();
     const tickOf = (v) => [...box.querySelectorAll('.k-tick input')].find((i) => i.value === v);
-    expect(tickOf('deepseek-flash').checked).toBe(true);
-    expect(tickOf('deepseek-v4-pro').checked).toBe(false);
+    expect(tickOf('gpt-oss-20b').checked).toBe(true);
+    expect(tickOf('mistral-5-nano').checked).toBe(false);
     const other = box.querySelector('input[aria-label="Only these AI models: others"]');
     expect(other.value).toBe('my-own-model');                          // an id the list doesn't have stays, in the box
-    tickOf('deepseek-v4-pro').checked = true; other.value = '';
+    tickOf('mistral-5-nano').checked = true; other.value = '';
     box.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
     await tick();
     const up = sent.find(([p]) => p.endsWith('/update'))[1];
-    expect(up.limits.models).toEqual(['deepseek-flash', 'deepseek-v4-pro']);
+    expect(up.limits.models).toEqual(['gpt-oss-20b', 'mistral-5-nano']);
     expect(up.limits.gpus).toEqual([]);
   });
   it('GPU types are ticks from the GPU price list', async () => {

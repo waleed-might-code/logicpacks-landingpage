@@ -52,19 +52,19 @@ Models and current prices:
 curl -s https://api.logicpacks.io/ai/v1/models -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
-Chat (`deepseek-flash` is the default model; `deepseek-v4-pro` is the bigger one):
+Chat (`gpt-oss-20b` is Default; `mistral-5-nano` is Smarter; `/ai/v1/models` lists the ones your key can use):
 
 ```sh
 curl -s https://api.logicpacks.io/ai/v1/chat/completions \
   -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "deepseek-flash", "messages": [{"role": "user", "content": "Say hi in five words"}]}'
+  -d '{"model": "gpt-oss-20b", "messages": [{"role": "user", "content": "Say hi in five words"}]}'
 ```
 
 ```python
 import os
 from openai import OpenAI
 client = OpenAI(base_url="https://api.logicpacks.io/ai/v1", api_key=os.environ["OPENAI_API_KEY"])
-r = client.chat.completions.create(model="deepseek-flash", messages=[{"role": "user", "content": "hi"}])
+r = client.chat.completions.create(model="gpt-oss-20b", messages=[{"role": "user", "content": "hi"}])
 ```
 
 - `max_tokens` is capped at 8192. Without it, the answer is capped to what your balance covers.
@@ -142,7 +142,7 @@ own key. It is a new key at each start and it stops working when the workspace s
 
 ```sh
 lpm-ai                                  # what is ready, and what to ask for when something is not
-lpm-ai ask "explain this error"         # a model answers (--model deepseek-v4-pro for the bigger one)
+lpm-ai ask "explain this error"         # a model answers (--model mistral-5-nano for Smarter)
 lpm-ai image "a red cube" cube.png
 lpm-ai video "waves at sunset" waves.mp4 --seconds 4
 lp gpu launch --gpu 3060                # a GPU box (lp gpu --help, lp gpu prices, lp gpu credits)
@@ -195,7 +195,7 @@ large, 429 too fast or a limit reached, 503 the daily limit for everyone is reac
 ## AI credits
 
 AI is shown in credits and tokens, not money. Invited people and approved requests get an AI credits grant; it works with
-Default, Smarter and DeepSeek. Ask for one at https://logicpacks.io/access?request=ai. Your tokens left show on the Grants tab, on the
+Default and Smarter. Ask for one at https://logicpacks.io/access?request=ai. Your tokens left show on the Grants tab, on the
 Billing page of your workspaces, and in `lp agent` (`/usage`).
 
 ## Prompts

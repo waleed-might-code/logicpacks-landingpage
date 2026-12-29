@@ -14,6 +14,11 @@ window.LPKeys = (() => {
   const MACHINE_KEYS = true;         // a signed-in person's machine gets its own key at every start (it ends when the machine stops)
   const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']].filter(([id]) => !SOON.some((x) => id.startsWith(x)));
 
+  // AI limits are dollars here and credits in the launcher and the CLI (1 credit = $0.01). A limit set there can be under a cent
+  // (0.3 credits = $0.003): show it as it is with its credits, and let the form keep and save it (e2e r2-keys-ai-limit-units-mismatch).
+  const usd = (n, num) => (n > 0 && n < 0.01 ? String(+Number(n).toFixed(4)) : num(n));
+  const credits = (n) => String(+(Number(n) * 100).toFixed(2));
+
   function keys(box, { el, call, token, num, day }) {
     const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
     const ui = { open: null, secret: null, msg: '', focus: null };
@@ -35,8 +40,8 @@ window.LPKeys = (() => {
       });
       const lims = LIMITS.map(([id, label, unit]) => {
         const v = k && k.limits ? k.limits[id] : null;
-        lim[id] = el('input', { type: 'number', min: '0.01', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
-        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') })), lim[id]);
+        lim[id] = el('input', { type: 'number', min: '0.0001', step: 'any', inputmode: 'decimal', value: v == null ? '' : v, placeholder: 'No limit' });
+        return el('label', { class: 'k-row' }, el('span', {}, el('b', { text: label + (unit ? ' (' + unit + ')' : '') }), unit === '$' ? el('small', { text: '$1 = 100 credits, as in the launcher and the CLI' }) : null), lim[id]);
       });
       // zones inside an area: only some AI models, only some GPU types (none = all); the gateway refuses the rest. Tick lists (fresh-eyes
       // #5: nobody should have to guess an id): the models of the price list below, the GPU types of /gpu-prices.json (asked once, when a
@@ -74,7 +79,8 @@ window.LPKeys = (() => {
 
     function row(k) {
       const u = k.used || {}, l = k.limits || {};
-      const use = LIMITS.filter(([id]) => l[id] != null || u[id]).map(([id, label, unit]) => label + ': ' + unit + num(u[id] || 0) + (l[id] != null ? ' of ' + unit + num(l[id]) : ''));
+      const amt = (unit, n) => (unit === '$' ? '$' + usd(n, num) : num(n));
+      const use = LIMITS.filter(([id]) => l[id] != null || u[id]).map(([id, label, unit]) => label + ': ' + amt(unit, u[id] || 0) + (l[id] != null ? ' of ' + amt(unit, l[id]) + (unit === '$' ? ' (' + credits(l[id]) + ' credits)' : '') : ''));
       const zl = [['models', 'Only models'], ['gpus', 'Only GPUs']].filter(([id]) => l[id]).map(([id, t]) => t + ': ' + l[id].join(', '));
       const tries = Object.values(k.blocked || {}).reduce((n, x) => n + x.tries, 0);
       const act = (a, ask) => async () => {
@@ -175,10 +181,12 @@ For security, only use the practice targets inside my own workspace. Never scan 
   const PRICES = [
     ['Images, each', [['nanobanana-lite-MF', '$0.04'], ['gpt-image-2-MF', '1K $0.06 · 2K $0.08 · 4K $0.20'], ['nanobanana-2-MF', '1K $0.07 · 2K $0.09 · 4K $0.11'], ['seedream-5.5-MF', '2K $0.10']]],
     ['Video, per second', [['seedance-2.0-mini-YH', '480p $0.07 · 720p $0.11'], ['seedance-2.0-fast-YH', '480p $0.10 · 720p $0.12'], ['seedance-2.5-flash-YH', '480p $0.13 · 720p $0.18'], ['seedance-2.0-YH', '480p $0.13 · 720p $0.21 · 1080p $0.42'], ['seedance-2.5-YH', '480p $0.21 · 720p $0.27 · 1080p $0.69']]],
-    ['Chat, per million tokens', [['deepseek-flash', 'in $1.20 · out $4.80'], ['deepseek-v4-pro', 'in $5.28 · out $15.84']]],
+    ['Chat', [['gpt-oss-20b', 'Default'], ['mistral-5-nano', 'Smarter']]],
   ];
+  // Listed for the 'Only models' ticks; its price per key comes from /ai/v1/models (e2e r2-keys-web-keys-stale-price-table).
+  const MORE_IDS = ['muse-video-2-x-MF'];
 
-  const MODEL_IDS = PRICES.flatMap(([, rows]) => rows.map(([id]) => id));
+  const MODEL_IDS = [...PRICES.flatMap(([, rows]) => rows.map(([id]) => id)), ...MORE_IDS];
 
   function prompts(box, { el }) {
     box.replaceChildren(
@@ -190,7 +198,7 @@ For security, only use the practice targets inside my own workspace. Never scan 
           el('p', { text: what }), el('details', {}, el('summary', { text: 'Read it' }), el('pre', { class: 'k-code', text: full })), el('div', { class: 'act' }, b));
       }),
       el('div', { class: 'acard' }, el('h2', { text: 'Models and prices' }), PRICES.map(([title, rows]) => el('div', { class: 'k-prices' }, el('h3', { text: title }), el('dl', {}, rows.map(([m, c]) => el('div', {}, el('dt', { text: m }), el('dd', { text: c })))))),
-        el('p', { class: 'k-dim', text: 'Rounded, checked ' + PRICED + '. A 4-second 480p clip is about $0.28. Chat is half price off-peak. Prices can change: your AI sees the exact ones at /ai/v1/models.' })));
+        el('p', { class: 'k-dim', text: 'Images and video: rounded, checked ' + PRICED + '. A 4-second 480p clip is about $0.28. Chat is priced per token from the same balance. Prices can change: your AI sees the exact ones for its key at /ai/v1/models.' })));
   }
   return { keys, prompts };
 })();
