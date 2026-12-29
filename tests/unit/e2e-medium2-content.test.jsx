@@ -82,7 +82,9 @@ describe('r2-site-status-page-partial-scope', () => {
     expect(names).toContain('Deployed apps (deploy.logicpacks.io)');
     const ws = CHECKS.find(([n]) => n.startsWith('Workspaces'))[2];
     expect(ws({ ok: true }, '<title>Your workspaces · LogicPacks')).toBe(true);
-    expect(ws({ ok: true }, 'Updating LogicPacks, back in about a minute')).toBe(false);
+    expect(ws({ ok: true }, '<title>Your workspaces · LogicPacks</title><script>toast("Updating LogicPacks, back in about a minute")</script>')).toBe(true);   // live page (29 Dec)
+    expect(ws({ ok: true }, '<title>Updating LogicPacks</title>Back in about a minute')).toBe(false);
+    expect(ws({ ok: false }, '<title>Your workspaces · LogicPacks')).toBe(false);
     const dep = CHECKS.find(([n]) => n.startsWith('Deployed'))[2];
     expect(dep({ ok: true }, '{"ok": true}')).toBe(true);
     expect(dep({ ok: true }, '{"ok": false}')).toBe(false);
