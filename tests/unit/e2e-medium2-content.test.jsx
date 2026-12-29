@@ -60,7 +60,7 @@ describe('r2-site-machines-sizes-mismatch / r2-site-workspace-sizes-machines-vs-
     expect(small[1]).toBe('1 vCPU, 1 GB RAM, 10 GB disk');
     expect(at('/machines').container.textContent).not.toMatch(/0\.5 vCPU|512 MB RAM/);
     const { PLAN_NOTE } = await import('../../src/hosted');
-    expect(PLAN_NOTE).toMatch(/Large \(students[^)]*\): 2 vCPU, 2 GB RAM, 25 GB disk/);
+    expect(PLAN_NOTE).toMatch(/Large \(students[^)]*\): 4 vCPU, 4 GB RAM, 40 GB disk/);
   });
 });
 

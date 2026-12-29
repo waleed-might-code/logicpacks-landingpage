@@ -41,8 +41,8 @@ export const PLAN_ROWS = [
   // deploy rule (a0604, 6bd2e7a): apps sleep when idle and wake on visit; the paid plan has one always-on app included
   ['Deployed apps', 'None', '3, wake on visit (always-on by spending hours)', '3 apps, 1 always-on (included)', '3'],
 ];
-// deployd/machines.py SIZES: medium has the same CPU and memory as small and more disk, and uses 2 workspace credits an hour.
-export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk. Medium: 1 vCPU, 1 GB RAM, 15 GB disk: more room for files, and it uses 2 workspace credits an hour instead of 1. Large (students, when capacity allows): 2 vCPU, 2 GB RAM, 25 GB disk, 4 credits an hour. No card for guests, invite codes or grants.';
+// deployd/machines.py SIZES (Waleed 29 Dec): 1:2:4 in CPU, memory and disk, like the credits an hour.
+export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk, 1 workspace credit an hour. Medium: 2 vCPU, 2 GB RAM, 20 GB disk, 2 credits an hour. Large (students, when capacity allows): 4 vCPU, 4 GB RAM, 40 GB disk, 4 credits an hour. No card for guests, invite codes or grants.';
 
 export const BUYS = [
   ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the paid plan, part of the month\'s one balance: up to 940 million on Default. No daily limit.'],
