@@ -58,14 +58,18 @@
         const r = await call('/v1/web/access/device/approve', { token: me.token, user_code: code, approve });
         if (!approve) return hero('lp login', 'Cancelled.', el('p', { class: 'a-lede', text: 'Nothing was given to that computer. You can close this tab.' }));
         hero('lp login', 'Done.',
-          el('p', { class: 'a-lede' }, 'Your terminal on ', el('b', { text: info.client }), ' is signed in as @' + r.handle + '. Go back to it; you can close this tab.'),
+          el('p', { class: 'a-lede', text: 'The terminal is signed in as @' + r.handle + '. Go back to it; you can close this tab.' }),
           el('p', { class: 'a-note' }, 'It got its own key ("' + r.key.name + '": ' + r.key.services.join(', ') + '). Switch it off any time under ', el('a', { href: '/access?tab=keys', text: 'API keys' }), '.'));
       } catch (x) { err.textContent = x.message; yes.disabled = no.disabled = false; }
     };
     yes.addEventListener('click', () => answer(true)); no.addEventListener('click', () => answer(false));
+    // The computer name is whatever the computer that started this sent (anybody can start one): plain text, small, labelled, never
+    // bold or in a sentence of ours (bug r2-signin-device-page-spoofed-client-name).
     hero('lp login · ' + code, 'Allow lp?',
-      el('p', { class: 'a-lede' }, 'A terminal on ', el('b', { text: info.client }), info.country ? ' (' + info.country + ')' : '', ' wants to use LogicPacks as ', el('b', { text: '@' + info.handle }), ': deploy your apps, run your machines and use your AI tokens.'),
-      el('p', { class: 'a-note', text: 'Only allow it if you just ran lp login and your terminal shows ' + code + '.' }),
+      el('p', { class: 'a-lede' }, 'A terminal wants to use LogicPacks as ', el('b', { text: '@' + info.handle }), ': deploy your apps, run your machines and use your AI tokens.'),
+      el('p', { class: 'a-note dv-from' }, 'Name given by the computer (not checked): ', el('span', { class: 'dv-client', text: String(info.client || '') }),
+        info.country ? el('span', { class: 'dv-country', text: ' · started from ' + String(info.country) }) : null),
+      el('p', { class: 'a-note dv-warn', role: 'note', text: 'Only allow this if you just ran lp login on your own computer and it shows ' + code + '. LogicPacks will never ask you to allow a computer to keep your account.' }),
       el('div', { class: 'a-row' }, yes, no), err);
   }
   main();
