@@ -51,7 +51,7 @@ A guest opening a viewer link is in after 3.6 s and appears as a name chip in th
 
 | Path | Speed |
 | --- | --- |
-| HTTPS .tar.gz download, home connection | 3.2 MB/s (~8 MB/s of files), home uplink bound |
+| HTTPS .tar.gz download, to a test client | 3.2 MB/s (~8 MB/s of files), client network bound |
 | Archive pipeline on the host, 1 core | ~26 MB/s |
 | SFTP direct port 2200 | 0.17 MB/s |
 | SFTP through the fast route | 2.5 MB/s |

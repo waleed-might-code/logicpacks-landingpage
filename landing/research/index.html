@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
   <figure class="teaser" id="walkthrough">
     <div class="vid"><video src="assets/research/walkthrough.mp4" poster="assets/research/walkthrough.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Walkthrough of the LogicPacks Workspace: a chat turn writes index.html, the file opens in the editor, a terminal runs, a guest joins"></video></div>
     <figcaption><b>Figure 1.</b> One take, real time, no cuts (33 s). The workspace page loads in 1.4 s; one chat turn writes <code>index.html</code> (2 steps · 2.4k in (2.0k cached) · 197 out · 2.5 s); the file opens in the editor; a terminal runs <code>free -m</code> and shows the machine's 1024&nbsp;MB; a guest joins with a viewer link and their name chip appears (3.6 s from opening the link). Recorded with Playwright on our own QA machine and QA account.</figcaption>
-    <div class="measured">Measured on 2026-12-18, 1 vCPU / 1 GB machine (gVisor, QA machine gold-tiger).</div>
+    <div class="measured">Measured on 2026-12-18, 1 vCPU / 1 GB machine (gVisor, our QA machine).</div>
   </figure>
 
   <div class="stats" aria-label="Headline numbers">
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
 <line x1="256" y1="110" x2="282" y2="110" stroke="#191919" stroke-width="1.3" marker-end="url(#ah)"/>
 <!-- host / proxy -->
 <rect x="284" y="40" width="526" height="250" rx="10" fill="url(#hatch)" stroke="#191919" stroke-width="1.3"/>
-<text x="296" y="60" font-size="13.5">Host (T430): machine launcher and proxy</text>
+<text x="296" y="60" font-size="13.5">Host: machine launcher and proxy</text>
 <g><rect x="298" y="72" width="104" height="76" rx="7" fill="#fff" stroke="#191919"/>
 <text x="350" y="98" text-anchor="middle" font-size="14">Proxy</text>
 <text x="350" y="116" text-anchor="middle" font-size="11.5" fill="#666">share role check</text>
@@ -295,7 +295,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
 
     <div class="tw">
     <table>
-      <caption><b>Table 1.</b> The same comparison from the day of the switch (2026-12-17), QA machine calm-moose, small, no boost.</caption>
+      <caption><b>Table 1.</b> The same comparison from the day of the switch (2026-12-17), our QA machine, small, no boost.</caption>
       <thead><tr><th></th><th>T3 Code + OpenCode</th><th>lpws</th></tr></thead>
       <tbody>
         <tr><td>Open to composer</td><td>33.8 s</td><td class="best">3.8 s <span class="src">(reopen of the T3 workspace on lpws, incl. wake + history import)</span></td></tr>
@@ -307,7 +307,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
       </tbody>
     </table>
     </div>
-    <div class="measured">Measured on 2026-12-17, 1 vCPU / 1 GB machine (gVisor). Source: engineering log "Workspace engine lite = lpws".</div>
+    <div class="measured">Measured on 2026-12-17, 1 vCPU / 1 GB machine (gVisor). Source: our measurement notes for the switch to lpws.</div>
 
     <div class="tw">
     <table>
@@ -324,7 +324,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
       </tbody>
     </table>
     </div>
-    <div class="measured">Measured on 2026-12-18, 1 vCPU / 1 GB machine (gVisor), QA machine quick-yak, Playwright + /proc. The later build added a publish panel; its first paint is slower and is being worked on.</div>
+    <div class="measured">Measured on 2026-12-18, 1 vCPU / 1 GB machine (gVisor), our QA machine, Playwright + /proc. The later build added a publish panel; its first paint is slower and is being worked on.</div>
 
     <h3>Token cost of a small ask</h3>
     <figure class="fig">
@@ -339,10 +339,10 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
       <caption><b>Table 3.</b> Downloading a machine's files from a ZFS snapshot (home folder: 22 files, 513 MB raw, 210 MB as .tar.gz; sha256 equal after download).</caption>
       <thead><tr><th>Path</th><th>Speed</th><th>Limit</th></tr></thead>
       <tbody>
-        <tr><td>HTTPS download of .tar.gz (signed 15-min link), Mac on a home connection</td><td>3.2 MB/s (~8 MB/s of files)</td><td>home uplink</td></tr>
+        <tr><td>HTTPS download of .tar.gz (signed 15-min link), to a test client</td><td>3.2 MB/s (~8 MB/s of files)</td><td>client network</td></tr>
         <tr><td>Archive pipeline on the host, incompressible files, 1 core</td><td>~26 MB/s</td><td>CPU cap (tar + pigz)</td></tr>
         <tr><td>SFTP, direct port 2200</td><td>0.17 MB/s</td><td>route</td></tr>
-        <tr><td>SFTP through the fast route (ProxyCommand)</td><td>2.5 MB/s (50 MB in 19.7 s)</td><td>home uplink</td></tr>
+        <tr><td>SFTP through the fast route (ProxyCommand)</td><td>2.5 MB/s (50 MB in 19.7 s)</td><td>client network</td></tr>
         <tr><td>Archived machine: snapshot ready to download</td><td>6 s "Preparing"</td><td>ZFS receive</td></tr>
       </tbody>
     </table>
@@ -365,9 +365,9 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
   <section id="sources" class="narrow">
     <h2>Sources</h2>
     <ul class="plain src" style="font-size:14px">
-      <li>2026-12-18 runs (Figures 1, 3 to 7): Playwright recordings and docker stats on QA machine gold-tiger (QA account), 1 vCPU / 1 GiB, gVisor. Raw run files kept with the recordings.</li>
-      <li>Table 1 and the 148,813-token turn: LogicPacks engineering log, "Workspace engine lite = lpws", 2026-12-17 (QA machine calm-moose; gateway ledger).</li>
-      <li>Table 2: resource gate runs of 2026-12-18 07:52 and 08:50 on QA machine quick-yak (script reads /proc VmRSS and CPU ticks, Playwright first-contentful-paint).</li>
+      <li>2026-12-18 runs (Figures 1, 3 to 7): Playwright recordings and docker stats on our QA machine (QA account), 1 vCPU / 1 GiB, gVisor. Raw run files kept with the recordings.</li>
+      <li>Table 1 and the 148,813-token turn: our measurement notes for the switch to lpws, 2026-12-17 (our QA machine; gateway ledger).</li>
+      <li>Table 2: resource gate runs of 2026-12-18 07:52 and 08:50 on our QA machine (script reads /proc VmRSS and CPU ticks, Playwright first-contentful-paint).</li>
       <li>Table 3: snapshot download log, 2026-12-17 (QA account, machine deleted after).</li>
       <li>Sizes: lpws binary 2,901,152 bytes and T3 bundle 296 MB (du) read on the host on 2026-12-18.</li>
     </ul>

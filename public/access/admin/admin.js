@@ -349,7 +349,7 @@
   const nodeActs = (m) => m.node === 't430'
     ? (m.state === 'archived' ? null : btn('Isolate', () => ask('Isolate ' + m.name + ' (' + m.owner + ')? It stops, is snapshotted and moves to its own rented CubePath node (about $0.18 a day), cut off from our network. It starts there again if it was running; the owner keeps their files and keeps using it.', [{ name: 'reason' }], 'Isolate',
       async (v) => { await ops('isolate', { id: m.id, reason: v.reason }); go('Machines'); })))
-    : onNode(m) ? btn('Bring back', () => ask('Bring ' + m.name + ' back to the T430 with the changes made on ' + m.node + '? It stops for the copy and starts here again if it was running.', [{ name: 'reason' }], 'Bring back',
+    : onNode(m) ? btn('Bring back', () => ask('Bring ' + m.name + ' back to our main host with the changes made on ' + m.node + '? It stops for the copy and starts here again if it was running.', [{ name: 'reason' }], 'Bring back',
       async (v) => { await ops('bring-back', { id: m.id, reason: v.reason }); go('Machines'); })) : null;
   const delNode = (name) => ask('Delete node ' + name + '? A machine still on it is brought back first; if the node does not answer, the machine goes back to its files from the moment it was isolated. Then the server is destroyed.', [{ name: 'reason' }], 'Delete node',
     async (v) => { await ops('node-delete', { name, reason: v.reason }); go('Machines'); });

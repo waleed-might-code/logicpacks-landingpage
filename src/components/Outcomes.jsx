@@ -6,7 +6,7 @@ export const OUTCOMES = [
   {
     id: 'train-llm',
     outcome: 'A small language model fine-tuned on your Mac, in 42 seconds',
-    result: 'Held-out exact match 0.00 → 0.80 after 42 s of LoRA training on a MacBook M3 Pro. Free.',
+    result: 'Held-out exact match 0.00 → 0.80 after 42 s of LoRA training on an Apple Silicon Mac. Free.',
     used: ['MLX LoRA', 'Qwen2.5 0.5B', 'train-llm machine image'],
     how: 'logicpacks machine up train-llm',
   },
