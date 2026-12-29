@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.0.45",
+    "summary": "lp deploy of a static site no longer uploads key or credential files: .npmrc, .netrc, .git-credentials, id_rsa and other SSH keys, *.key, *.pem, *.p12, *.pfx, service-account.json, .env files and dot folders such as .aws/ and .ssh/ stay…"
+  },
+  {
+    "date": "2026-12-29",
+    "version": "1.0.44",
+    "summary": "lp deploy delete without --yes deletes nothing when there is no terminal to ask in (a script, CI job or agent): it exits 2 and prints the --yes command to use. Every delete names the app it deletes in the request."
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.0.43",
     "summary": "Spaces: when you were given only some packs of a space, lp invite accept, lp join and lp space sync write that space's INDEX.md, README.md, AGENTS.md and space.yaml from the packs you can read only."
   },
