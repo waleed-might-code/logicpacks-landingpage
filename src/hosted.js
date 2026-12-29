@@ -26,8 +26,9 @@ export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder cod
 // The $1 month is one balance, moved with Rebalance (Waleed 2026-12-24). Each "or" is the whole month on that one thing, rounded down, at
 // the defaults (Default model, Creative Studio's preselected image and video, an RTX 4090, a small workspace). No money, no suppliers.
 // The numbers come from the registry's live plan at build time (scripts/sync-plan-pool.mjs -> planPool.json) and /pricing
-// refreshes them on load; these are only the fallback (coordinator 2026-12-24: every public number follows the price, rounds down).
-export const POOL_FALLBACK = { tokens: '940 million', images: 67, video_seconds: 55, gpu_minutes: 90, compute_hours: 150 };
+// refreshes them on load; these are only the fallback (coordinator 2026-12-24: every public number follows the price). GPU minutes
+// are exact, as the registry computes them (Waleed 29 Dec): $0.752 at the registry's fallback $0.468 an hour = 96 minutes.
+export const POOL_FALLBACK = { tokens: '940 million', images: 67, video_seconds: 55, gpu_minutes: 96, compute_hours: 150 };
 export const POOL_EQ = snapOk(LIVE_POOL) ? { tokens: LIVE_POOL.tokens, images: LIVE_POOL.images, video_seconds: LIVE_POOL.video_seconds, gpu_minutes: LIVE_POOL.gpu_minutes, compute_hours: LIVE_POOL.compute_hours } : POOL_FALLBACK;
 export const POOL_LINE = poolLine(POOL_EQ);
 export const PLAN_ROWS = [
