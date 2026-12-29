@@ -322,6 +322,7 @@ export function GpuStatus() {
             <>
               {g.status === 'pending' && <p>We aim to review within 24 hours. This page checks again every minute. {NO_MAIL}</p>}
               {g.status === 'approved' && <p>{`${g.credits} GPU credits (${CREDIT_UNIT}).`}{g.balance != null ? ` Balance now: ${g.balance} credits.` : ''}</p>}
+              {g.claimed_note && !s.mine && <p data-testid="grant-claimed-note">{g.claimed_note}</p>}
               {g.note && <p>Note from the reviewer: {g.note}</p>}
               {g.web_claim && <ClaimButton id={g.id} onClaimed={(d) => setS({ loading: false, g: d, mine: true })} />}
               {s.mine && <p data-testid="grant-claimed" className="text-ink">The credits are in your account.</p>}
