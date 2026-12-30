@@ -48,7 +48,7 @@ export const BUYS = [
   ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the paid plan, part of the month\'s one balance: up to 940 million on Default. No daily limit.'],
   // r5-billing-video-estimate-36-vs-31, r2-billing-gpu-credit-rate-three-ways: the registry's plan rates (pool about: video 31, RTX 4090 46-53 an hour, 28-29 Dec); no single GPU figure, it moves daily
   ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 31. Other models can use more.'],
-  ['GPU credits', 'A rented GPU, used per started minute.', 'An RTX 4090 uses about 45 to 55 credits an hour, as GPU prices move from day to day; the GPU tab and Billing show today\'s rate before you start.'],
+  ['GPU credits', 'A rented GPU, used per started minute, rounded up to a whole credit at the end (at least 1 credit a run).', 'An RTX 4090 uses about 45 to 55 credits an hour, as GPU prices move from day to day; the GPU tab and Billing show today\'s rate before you start.'],
   ['Workspace credits', 'Time for workspaces and apps, after any time your plan includes.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
 export const REBALANCE = 'On the paid plan, AI, images and video use the month\'s one balance as you go. Rebalance moves what you have not used to GPU or extra workspace hours, up to 10 times a day. What is left ends with the month. Credits from grants stay in the type they were given for.';

@@ -66,7 +66,7 @@ export const WAYS = [
     id: 'grant',
     n: '02',
     title: 'Apply for a GPU grant',
-    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is ${GRANT_TIME}). ${GRANT_RUN_LIMIT}. The GPU runs through our server, uses credits per started minute, and stops at zero or at your time limit.`,
+    body: `Tell us your idea and link your GitHub. We aim to review within 24 hours. An approved grant adds GPU credits (${CREDIT_UNIT}; the default ${DEFAULT_CREDITS} credits is ${GRANT_TIME}). ${GRANT_RUN_LIMIT}. The GPU runs through our server, uses credits per started minute, rounded up to a whole credit at the end (at least 1 credit a run), and stops at zero or at your time limit.`,
     cmds: ['logicpacks gpu grant apply --idea "..." --github https://github.com/<you>', 'logicpacks gpu grant status', 'logicpacks gpu launch --grant <id> --gpu 3090 --hours 1'],
   },
   {
@@ -105,8 +105,8 @@ export const GPU_TERMS = [
 export const FAQ = [
   ['Do I need a card for a grant?', 'No. A grant needs no card, no invoice and no GPU cloud account of your own. When the credits run out, the GPU stops and nothing is charged.'],
   ['Is this free GPUs for everyone?', `No. It is free to start: a grant gives selected people GPU credits (${DEFAULT_CREDITS} by default, ${GRANT_TIME}), and anyone can rent with their own provider account at the provider's price.`],
-  ['What is a GPU credit?', `${CREDIT_UNIT}. The meter runs per started minute while the box is running, and the box stops when credits reach zero.`],
-  ['Can I pay LogicPacks for GPU time?', 'Yes. Sign in and add pay as you go credits at logicpacks.io/access/?credits=1: $5, $25 or any amount up to $500, with the card fee shown before you pay. They never expire, and a GPU uses them per started minute while it runs. Or pay your provider directly, or apply for a grant.'],
+  ['What is a GPU credit?', `${CREDIT_UNIT}. The meter runs per started minute while the box is running, rounded up to a whole credit at the end (at least 1 credit a run), and the box stops when credits reach zero.`],
+  ['Can I pay LogicPacks for GPU time?', 'Yes. Sign in and add pay as you go credits at logicpacks.io/access/?credits=1: $5, $25 or any amount up to $500, with the card fee shown before you pay. They never expire, and a GPU uses them per started minute while it runs, rounded up to a whole credit at the end (at least 1 credit a run). Or pay your provider directly, or apply for a grant.'],
   ['Which GPUs can a grant use?', `${GRANT_GPUS.join(', ')}, from verified hosts with reliability of at least 98%. You can ask for a bigger or newer card in the same form; we assign those per account.`],
 ];
 
