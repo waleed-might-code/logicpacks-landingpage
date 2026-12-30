@@ -24,6 +24,7 @@ import { BOARD_PUBLIC } from './leaderboard';
 import NumbersPage from './pages/NumbersPage';
 import Contribute from './pages/Contribute';
 import { goalBySlug } from './build';
+import { DOCS } from './release';
 import { guideBySlug } from './install';
 import { lessonBySlug } from './course';
 import Protocol from './pages/Protocol';
@@ -104,11 +105,14 @@ const TITLES = {
   '/v2': 'The best way for teams and AI agents to work together · LogicPacks by TechRealm',
 };
 
+// /docs/<slug>: the doc's own title, the same as the prerendered page ('API and keys · LogicPacks docs'), not '<slug>.md'
+// (r2-site-docs-titles-seo-og); an unknown slug is the 404 page.
+const docTitle = (slug) => { const d = DOCS.find((x) => x.slug === slug.replace(/\/$/, '')); return d ? `${d.title} · LogicPacks docs` : 'Not found · LogicPacks'; };
 // Start each page at the top and give it its own tab title.
 function useRouteChrome() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && resolveLearn(pathname) ? `${(resolveLearn(pathname).lesson ?? resolveLearn(pathname).track).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? `${pathname.slice(6)}.md · LogicPacks docs` : TITLES['/']);
+    document.title = TITLES[pathname] ?? (pathname.startsWith('/build/') && goalBySlug(pathname.slice(7)) ? `Goal ${goalBySlug(pathname.slice(7)).n}: ${goalBySlug(pathname.slice(7)).name} · What to build · LogicPacks` : pathname.startsWith('/install/') && guideBySlug(pathname.slice(9)) ? `${guideBySlug(pathname.slice(9)).h1} · LogicPacks install guides` : pathname.startsWith('/learn/') && resolveLearn(pathname) ? `${(resolveLearn(pathname).lesson ?? resolveLearn(pathname).track).title} · LogicPacks free course` : pathname.startsWith('/packs/') ? `${pathname.slice(7)} · LogicPacks packs` : pathname.startsWith('/docs/') ? docTitle(pathname.slice(6)) : TITLES['/']);
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 }

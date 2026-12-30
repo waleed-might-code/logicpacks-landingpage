@@ -704,3 +704,16 @@ ul.px-fan { list-style: none; margin: 0 auto; padding: 0; }
 .lp-bar__go { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: #f5efe4; color: #15160f; font: 500 14.5px 'Alexandria', system-ui, sans-serif; white-space: nowrap; transition: transform .3s cubic-bezier(.2,.7,.1,1); }
 .lp-bar__go:hover { transform: translateY(-1px); }
 .lp-bar__go .lp-mark { width: 18px; height: 18px; }
+
+/* Phones: the subpage header keeps Docs, Pricing, Sign in and Start inside 320 px (r2-gpu-gpu-page-320-start-clipped,
+   r2-site-mobile-subpage-header-no-menu, r5-billing-mobile-320-pricing-access): the mark alone is the home link, tighter gaps,
+   a smaller Start pill. Links get a 44 px tall tap area (r2-site-mobile-tap-targets-small). */
+@media (max-width: 479px) {
+  .lp-bar nav { gap: 10px; }
+  .lp-brand span { display: none; }
+  .lp-bar__l { display: inline-flex; align-items: center; min-height: 44px; }
+  .lp-bar__l.hidden { display: none; }
+  .lp-bar__go { height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; }
+  .lp-bar__go .lp-mark { width: 16px; height: 16px; }
+}
+

@@ -70,7 +70,7 @@ export const SITE_NAV = [
   ['/grants/', 'Grants'],
 ];
 const NAV = SITE_NAV;
-const NAV_WIDE = new Set([START_URL, '/docs', '/grants/']);   // phones keep Pricing, Sign in and Start
+const NAV_WIDE = new Set([START_URL, '/grants/']);   // phones keep Docs, Pricing, Sign in and Start (r2-site-mobile-subpage-header-no-menu); index.css fits them in 320 px
 
 // The landing's mark (landing/index.html #mark): a ring of the fullerene, atoms and bonds.
 export function Mark() {
@@ -92,7 +92,7 @@ const NAV_MIN = [
   ['/grants', 'Grants'],
   ['/install', 'Install'],
   ['/docs', 'Docs'],
-  ['/download', 'Download'],
+  ['/pricing', 'Pricing'],   // was Download: the earlier desktop app (r3-site-nav-inconsistent-stale-download)
 ];
 
 export function MinimalShell({ children }) {
@@ -118,7 +118,7 @@ export function MinimalShell({ children }) {
             <span className="px-font text-[17px] text-[#ECE8DF]">LogicPacks</span>
           </a>
           {NAV_MIN.map(([to, label]) => (
-            <Link key={to} to={to} className={`px-nav__l ${to === '/install' || to === '/learn' || to === '/download' || to === '/grants' ? 'hidden sm:inline' : ''}`}>
+            <Link key={to} to={to} className={`px-nav__l ${to === '/install' || to === '/learn' || to === '/pricing' || to === '/grants' ? 'hidden sm:inline' : ''}`}>
               {label}
             </Link>
           ))}
@@ -179,6 +179,7 @@ export default function LabShell({ children, bare = false }) {
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             <Link to="/packs" className="hover:text-ink">Packs</Link>
             <Link to="/learn" className="hover:text-ink">Learn</Link>
+            <Link to="/docs" className="hover:text-ink">Docs</Link>
             <Link to="/install" className="hover:text-ink">Install</Link>
             <Link to="/protocol" className="hover:text-ink">Protocol</Link>
             <Link to="/build" className="hover:text-ink">Build</Link>
@@ -190,7 +191,6 @@ export default function LabShell({ children, bare = false }) {
             <a href="https://pypi.org/project/logicpacks/" className="hidden hover:text-ink sm:inline">PyPI</a>
             <a href="https://github.com/Tech-Realm/pack-protocol" className="hidden hover:text-ink sm:inline">Pack Protocol</a>
             <a href="/llms.txt" className="hover:text-ink">llms.txt</a>
-            <Link to="/download" className="hidden hover:text-ink sm:inline">Workspace app</Link>
             <Link to={LINKS.privacy} className="hover:text-ink">Privacy</Link>
             <Link to={LINKS.terms} className="hover:text-ink">Terms</Link>
             <Email address="hello@logicpacks.io" className="hover:text-ink" />

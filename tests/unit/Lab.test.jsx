@@ -44,7 +44,8 @@ describe('Home (2026-12-05 motion redesign: pack opening, hero, initiative, numb
     expect(container.querySelector('main').textContent).not.toMatch(/\bComing\b|\bBeta\b/);
     expect(container.textContent).not.toMatch(/\u2014|human-reviewed|of our apps measured/);
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
-    for (const l of ['Packs', 'Docs', 'Download']) expect(nav.getByRole('link', { name: l })).toBeInTheDocument();
+    for (const l of ['Packs', 'Docs', 'Pricing']) expect(nav.getByRole('link', { name: l })).toBeInTheDocument();
+    expect(nav.queryByRole('link', { name: 'Download' }), 'no link to the earlier desktop app (r3-site-nav-inconsistent-stale-download)').toBeNull();
   });
 
   it('no self-reported headline numbers: one honest "used by us" line and the command (Waleed 2026-12-06)', () => {
