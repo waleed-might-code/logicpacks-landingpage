@@ -35,8 +35,19 @@
     catch (x) { const e = new Error(ac && ac.signal.aborted ? 'LogicPacks is taking too long to answer.' : 'We could not reach LogicPacks.'); e.status = 0; e.slow = !!(ac && ac.signal.aborted); throw e; }
     finally { clearTimeout(t); }
     let d = {}; try { d = await r.json(); } catch { /* */ }
-    if (!r.ok) { const e = new Error(d.error || ('Error ' + r.status)); e.status = r.status; throw e; }
+    if (!r.ok) {
+      const e = new Error(d.error || (r.status >= 500 ? 'LogicPacks did not answer (error ' + r.status + '). Try again in a minute.' : 'That did not work (error ' + r.status + ').')); e.status = r.status;
+      // 401 for this browser's own session: it ended (signed out in another tab, on the launcher, or it ran out). The page goes to
+      // signed out at once instead of showing "sign-in expired" under a signed-in header (r2-signin-signout-other-tab-stale-signed-in).
+      if (r.status === 401 && body && body.token && S.me && body.token === S.me.token) { ended(); e.ended = true; }
+      throw e;
+    }
     return d;
+  }
+  function ended(msg) {
+    forget(); S.msg = msg || 'Your sign-in ended. Sign in again.';
+    document.querySelectorAll('dialog').forEach((d) => { try { d.close(); } catch { /* */ } d.remove(); });
+    setTimeout(() => { if (!S.me) render(); }, 0);   // after the caller's own catch, so every action ends on the sign-in view
   }
   const save = (v) => { S.me = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* */ } };
   const forget = () => { S.me = null; S.prof = null; S.trouble = null; try { localStorage.removeItem(KEY); } catch { /* */ } };
@@ -52,7 +63,13 @@
       el('a', { class: 'quiet', href: '/docs', text: 'Docs' }), el('a', { class: 'quiet wide', href: '/grants/', text: 'Grants' }));
     if (S.me) r.append(S.me.handle ? el('a', { class: 'me', href: '/u/' + S.me.handle, text: '@' + S.me.handle }) : '',
       el('a', { class: 'quiet', href: '/access/support/', text: 'Support' }),
-      el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await call('/v1/web/logout', { token: S.me.token }); } catch { /* */ } forget(); location.href = MACHINES + '?signout=1'; } }));   // the launcher's session ends too, then it sends you back here
+      el('button', { class: 'quiet', type: 'button', text: 'Sign out', onclick: async (e) => {
+        // signed out in this browser at once (and so in every tab), then the server is told, for at most 5 s: a stalled network
+        // never leaves the page signed in with no feedback (r2-signin-signout-stalled-network-no-feedback)
+        const b = e.currentTarget, tok = S.me.token; b.disabled = true; b.textContent = 'Signing out…'; forget();
+        try { await call('/v1/web/logout', { token: tok }, 'POST', 5000); } catch { /* */ }
+        location.href = MACHINES + '?signout=1';   // the launcher's session ends too, then it sends you back here
+      } }));
   }
 
   // New people finish sign-up in the launcher's onboarding (machines.techrealm.online), unless something waits on this page:
@@ -74,16 +91,20 @@
     const err = el('p', { class: 'err' });
     const f = el('form', { class: 'code' + (light ? ' light' : ''), onsubmit: async (e) => {
       e.preventDefault(); err.textContent = '';
-      const v = inp.value.trim(); if (!v) return;
+      const v = inp.value.trim();
+      // r2-site-code-box-no-route-error: a code is letters, digits, '-' and '_' (spaces are dropped). Empty or anything else is answered
+      // here; '/' or '<' in the address got the registry router's raw 'no route' before.
+      if (!v) { err.className = 'err'; err.textContent = 'Type your code first.'; inp.focus(); return; }
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(v.replace(/\s/g, ''))) { err.className = 'err'; err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
       try {
         if (S.me) { const r = await call('/v1/web/access/code', { token: S.me.token, code: v }); keepCode(''); S.prof = r.profile; S.msg = r.redeemed.plan ? (r.redeemed.plan === 'pending' ? 'Invite accepted: your Free plan unlocks when your sign-up is approved.' : 'You\'re in: Free plan unlocked.') : r.redeemed.friend ? 'Added: ' + r.redeemed.names.join(', ') + '.' : r.redeemed.credits ? 'Added: ' + creditText(r.redeemed.credits) + '.' : r.redeemed.already ? (r.redeemed.note || 'That code was already used on your account.') : r.redeemed.invited ? '$1 plan invite accepted. Get the $1 plan below.' : 'Code accepted. You have full access.'; render(); if (r.redeemed.invited && !r.redeemed.already && S.prof && S.prof.paid && !['active', 'granted', 'canceling', 'past_due'].includes(S.prof.paid.state)) payDlg(S.prof.paid); }
         else {
           const r = await call('/v1/web/access/check-code/' + encodeURIComponent(v.replace(/\s/g, '')), null, 'GET');
-          if (!r.valid) { err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
+          if (!r.valid) { err.className = 'err'; err.textContent = 'That code is not valid (or used up). Check it and try again.'; return; }
           keepCode(v); err.textContent = ''; err.className = 'a-note'; err.textContent = (r.kind === 'founder' ? '$1 plan invite.' : r.kind === 'plan' ? 'Free plan invite.' : r.kind === 'event' ? 'Free plan event code.' : r.credits ? 'Good for ' + creditText(r.credits) + '.' : r.gets ? (r.from ? 'Invite from @' + r.from + '. ' : 'Friend invite. ') + 'For a new account: ' + r.gets.join(', ') + '.' : r.from ? 'Invite from @' + r.from + ' works.' : 'Code works.') + ' Sign in to use it.';
         }
         if (onDone) onDone();
-      } catch (x) { err.textContent = x.message; }
+      } catch (x) { err.className = 'err'; err.textContent = x.status === 404 ? 'That code is not valid (or used up). Check it and try again.' : x.message; }
     } }, inp, el('button', { type: 'submit', text: 'Use code' }));
     return el('div', {}, f, err);
   }
@@ -93,15 +114,20 @@
   let tsToken = '', tsId = null;
   function turnstile(box) {
     if (LOCAL) return;   // a local registry has no human check
-    const draw = () => { try { tsId = window.turnstile.render(box, { sitekey: TURNSTILE, theme: 'dark', callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; } }); } catch { /* */ } };
+    const draw = () => { try { tsId = window.turnstile.render(box, { sitekey: TURNSTILE, theme: 'dark', size: window.innerWidth < 360 ? 'compact' : 'normal', callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; } }); } catch { /* */ } };
     if (window.turnstile) return draw();
     const s = el('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true });
     s.onload = draw; document.head.append(s);
   }
+  // r2-signin-email-code-box-lost-on-reload: the emailed code's id and address are kept in this tab (sessionStorage) for 10 minutes
+  const MAIL_KEY = 'lp-access-mailcode';
+  const mailSent = () => { try { const m = JSON.parse(sessionStorage.getItem(MAIL_KEY) || 'null'); return m && m.id && Date.now() - m.t < 6e5 ? m : null; } catch { return null; } };
+  const keepMail = (m) => { try { m ? sessionStorage.setItem(MAIL_KEY, JSON.stringify(m)) : sessionStorage.removeItem(MAIL_KEY); } catch { /* */ } };
   function emailField() {
     const box = el('div', { class: 'mailin' }), ts = el('div');
     const err = el('p', { class: 'err', role: 'alert' });
     const askMail = () => {
+      keepMail(null);
       const inp = el('input', { type: 'email', required: true, autocomplete: 'email', inputmode: 'email', 'aria-label': 'Email', placeholder: 'you@example.com' });
       const btn = el('button', { type: 'submit', text: 'Email me a code' });
       box.replaceChildren(el('form', { class: 'code plain', onsubmit: async (e) => {
@@ -114,19 +140,22 @@
       } }, inp, btn), ts, err);
     };
     const askCode = (id, mail) => {
+      keepMail({ id, mail, t: (mailSent() || {}).id === id ? mailSent().t : Date.now() });
       const inp = el('input', { type: 'text', required: true, inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 7, 'aria-label': '6-digit code', placeholder: '6-digit code' });
       const btn = el('button', { type: 'submit', text: 'Sign in' });
       box.replaceChildren(el('form', { class: 'code plain', onsubmit: async (e) => {
         e.preventDefault(); err.textContent = ''; btn.disabled = true;
         try {
           const r = await call('/v1/web/access/email-verify', { id, code: inp.value });
-          S.msg = null;
+          keepMail(null); S.msg = null;
           if (r.token) { save({ token: r.token, handle: r.handle }); load(); } else if (r.onboard && !stay()) onboard(r.onboard, r.ticket, r.handle); else viewJoin(r.ticket, r.handle);
         } catch (x) { err.textContent = x.message; btn.disabled = false; inp.select(); }
       } }, inp, btn), el('p', { class: 'a-note' }, 'Sent to ' + mail + '. Check spam too. ', el('button', { class: 'quiet', type: 'button', text: 'Use another email', onclick: askMail })), ts, err);
       inp.focus();
     };
-    askMail(); turnstile(ts);
+    const sent = mailSent();
+    if (sent) askCode(sent.id, sent.mail); else askMail();
+    turnstile(ts);
     return box;
   }
 
@@ -147,7 +176,7 @@
       el('h1', { class: 'a-big', text: plan ? 'You\'re getting the $1 plan.' : add ? 'Sign in to add credits.' : renewWanted() ? 'Sign in to renew.' : back ? (sw ? 'Switch account.' : 'Welcome back.') : 'Sign in to LogicPacks.' }),
       el('p', { class: 'a-lede', text: plan ? 'The $1 plan is invite-only during launch. Sign in, enter your founder code, then pay on a secure card page' + (pr && pr.total ? ': ' + money(pr.price) + ' a month + ' + money(pr.fee) + ' card fee = ' + money(pr.total) + '.' : '.') + ' It adds AI to everything Free has: coding AI, creative credits for images & video, more monthly hours. No code? Free works, with pay as you go.'
         : add ? 'Then add $5, $25 or any amount up to $500 on a secure card page. The card fee is shown before you pay. Credits never expire.'
-        : renewWanted() ? 'Your weekly workspace renews for 7 more days as soon as you are signed in, and you go straight back to it. Your files are kept.'
+        : renewWanted() ? 'Once you are signed in, your weekly workspace is renewed if it is in its last 3 days, and you go straight back to it. Your files are kept.'
         : back ? (sw ? 'Sign in with the account you want to use.' : 'Sign in to your workspaces. New here? The same buttons make your account.')
         : 'New here? Signing in makes your account. Workspaces: invite code or add credits. AI with your own key or pay as you go.' }),
       el('div', { class: 'a-row' }, el('a', { class: 'gbtn', href: googleUrl(new URLSearchParams(location.search).get('next')) }, icon('g'), 'Sign in with Google')),
@@ -155,7 +184,8 @@
       el('div', { class: 'a-row' }, codeField()),
       S.note ? el('p', { class: 'a-note', role: 'status', text: S.note }) : null,
       S.msg ? el('p', { class: 'err', role: 'alert', text: S.msg }) : null,
-      el('p', { class: 'a-note' }, 'Already have a space? ', el('a', { href: '/u', text: 'Sign in with your passkey' }), ', then come back here.')));
+      el('p', { class: 'a-note' }, 'Already have a space? ', el('a', { href: '/u', text: 'Sign in with your passkey' }), ', then come back here.'),
+      el('p', { class: 'a-note' }, 'Can\'t sign in? ', el('a', { href: '/access/support/', text: 'Get help' }), '.')));
   }
 
   function viewJoin(ticket, suggested) {
@@ -188,7 +218,8 @@
     el('label', {}, 'Credits or invite code', code),
     el('label', { class: 'chk' }, pub, 'Show what I am building on my share card'),
     err, el('div', {}, btn));
-    $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: ticket ? 'new account' : 'one step left' }), el('h1', { class: 'a-big', text: ticket ? 'Almost in.' : 'Finish setup.' })),
+    $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: ticket ? 'new account' : 'one step left' }), el('h1', { class: 'a-big', text: ticket ? 'Almost in.' : 'Finish setup.' }),
+      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null),
       el('section', { class: 'sheet' }, f));
   }
 
@@ -226,6 +257,7 @@
 
   // ------------------------------------------------------------------ the Free plan (invite only), the waitlist, creative -> coding
   const planCall = (b) => call('/v1/web/access/plan', Object.assign({ token: S.me.token }, b));
+  const computeLeft = (p) => { const c = (p.credits || {}).compute || {}; return Number(c.balance != null ? c.balance : c.granted) || 0; };
   function planCard(p) {
     const pl = p.plan || {}, it = pl.items || {};
     const grant = el('button', { class: 'btn', type: 'button', text: 'Request a grant', onclick: () => ask('ai', 'AI credits', ((p.credits || {}).ai || {}).offer) });
@@ -244,7 +276,7 @@
     // Plans (Waleed 2026-12-23): Free = compute only; AI (coding, images & video) is on the $1 plan
     return el('div', { class: 'acard' }, el('h2', { text: 'Your plan' }), el('p', { class: 'v', text: 'Free · compute only' }),
       pd && pd.text ? el('p', {}, el('span', { class: 'tag wait', text: pd.text })) : null,
-      el('p', { text: 'Workspaces, terminal, editor and deploys. No workspace time on your account? Use an invite code or add credits.' }),
+      el('p', { text: 'Workspaces, terminal, editor and deploys.' + (computeLeft(p) > 0 ? '' : ' No workspace time on your account? Use an invite code or add credits.') }),
       el('p', { text: gated ? 'AI: use your own key' + (pg ? ', or add credits (pay as you go)' : '') + '. The $1 plan is invite only (founder code) during launch.'
         : 'AI is on the $1 plan: coding AI, images & video in Creative Studio, and more.' }),
       codeField({ light: true }),
@@ -487,7 +519,7 @@
     const p = S.prof;
     $app.textContent = '';
     const share = location.origin + '/a/' + p.support_id;
-    const text = `I'm on the LogicPacks access list. ${p.support_id}`;
+    const text = `I'm building on LogicPacks. My supportID: ${p.support_id}`;
     const rv = p.tier === 'guest' ? p.review : null;   // a flag holds this sign-up for a person
     const hero = el('section', { class: 'a-hero' + (p.tier === 'guest' ? '' : ' slim') },
       el('p', { class: 'a-k', text: p.tier === 'access' ? 'full access · supportID' : p.tier === 'signed' ? 'signed in · supportID' : rv ? 'in review · supportID' : 'one step left · supportID' }),
@@ -536,7 +568,7 @@
     cards.append(credit('AI credits', 'ai', at, el('div', {},
       at.notice ? el('p', { style: 'background:#fef3c7;color:#78350f;border-radius:10px;padding:8px 12px', text: at.notice }) : null,   // AI budget: new starters in line, or free AI paused for a while
       at.left != null ? el('p', { text: num(at.left) + ' tokens left' + (st && st.day_tokens ? ' · up to ' + num(st.day_tokens) + ' a day' : '') }) : null,
-      el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI credits') + ' for your managed key, OpenCode and your apps.' }))));
+      el('p', { text: st && !at.have ? (st.name + ', for your managed key, OpenCode and your apps.') : at.have || at.left > 0 ? 'For your managed key, OpenCode and your apps.' : 'Ask for ' + (at.offer || 'AI credits') + ' for your managed key, OpenCode and your apps.' }))));
     const gpu = c.gpu || {};
     const em = c.email || {};
     if (em.state && em.state !== 'off') {
@@ -586,7 +618,7 @@
     // code field
     
     // google
-    if (!p.google) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Sign in with Google' }), el('p', { text: 'Connect Google so you can sign in anywhere without your passkey.' }),
+    if (!p.google) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Sign in with Google' }), el('p', { text: 'Connect Google so you can also sign in with your Google account, on any device.' }),
       el('div', { class: 'act' }, el('button', { class: 'btn', type: 'button', text: 'Connect Google', onclick: async () => { try { location.href = (await call('/v1/web/google/link', { token: S.me.token })).url; } catch (x) { S.msg = x.message; render(); } } }))));
     if (p.admin) cards.append(el('div', { class: 'acard' }, el('h2', { text: 'Team' }), el('div', { class: 'act' }, el('a', { class: 'btn solid', href: '/access/admin', text: 'Open the queue' }))));
     const gs = p.grants || [];
@@ -617,7 +649,8 @@
 
   async function openMachine() {
     let url = MACHINES;
-    try { const r = await call('/v1/web/link-code', { token: S.me.token, aud: 'machines' }); url += '?lp=' + encodeURIComponent(r.code); } catch { /* the launcher's own sign-in still works */ }
+    try { const r = await call('/v1/web/link-code', { token: S.me.token, aud: 'machines' }); url += '?lp=' + encodeURIComponent(r.code); }
+    catch (x) { if (x.ended) return; }   // the session ended: this page shows sign-in (call -> ended); else the launcher's own sign-in still works
     location.href = url;
   }
 
@@ -653,6 +686,7 @@
   function afterNext() {
     const n = sessionStorage.getItem('lp-access-next');
     if (n === 'machines' && S.prof && (S.prof.tier !== 'guest' || S.prof.review)) { sessionStorage.removeItem('lp-access-next'); openMachine(); return true; }
+    if (n === 'support' && S.me) { sessionStorage.removeItem('lp-access-next'); location.href = '/access/support/'; return true; }   // signed in from the support page: back to it
     if (n === 'device' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-device-code') || ''; location.href = '/access/device/' + (c ? '?code=' + encodeURIComponent(c) : ''); return true; }
     if (n === 'confirm' && S.me) { sessionStorage.removeItem('lp-access-next'); const c = sessionStorage.getItem('lp-confirm') || ''; sessionStorage.removeItem('lp-confirm'); location.href = '/access/confirm/' + (c ? '?c=' + encodeURIComponent(c) : ''); return true; }
     if (n === 'gpu' && S.me) { sessionStorage.removeItem('lp-access-next'); const g = sessionStorage.getItem('lp-gpu-grant') || ''; sessionStorage.removeItem('lp-gpu-grant'); if (/^g[gr]_[\w-]{10,40}$/.test(g)) { location.href = (g[1] === 'g' ? '/gpu/status?id=' : '/request?id=') + g; return true; } }
@@ -670,17 +704,16 @@
   }
 
   function viewLoading() {
-    $app.replaceChildren(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'access list' }), el('h1', { class: 'a-big', text: 'Loading…' }),
+    $app.replaceChildren(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: 'your account' }), el('h1', { class: 'a-big', text: 'Loading…' }),
       el('p', { class: 'a-lede', text: 'Getting your account.' })));
   }
 
-  function viewTrouble() {   // the profile did not load: say so, a way to try again, and what comes next for someone new
+  function viewTrouble() {   // the profile did not load: say so, a way to try again, and support
     $app.replaceChildren(el('section', { class: 'a-hero' },
-      el('p', { class: 'a-k', text: 'access list' }),
+      el('p', { class: 'a-k', text: 'your account' }),
       el('h1', { class: 'a-big', text: 'Your account did not load.' }),
-      el('p', { class: 'err', role: 'alert', text: S.trouble + ' You are still signed in.' }),
+      el('p', { class: 'err', role: 'alert', text: String(S.trouble || 'Something went wrong.').replace(/([^.!?])$/, '$1.') + ' You are still signed in.' }),
       el('div', { class: 'a-row' }, el('button', { class: 'go big', type: 'button', text: 'Try again', onclick: () => load() })),
-      el('p', { class: 'a-note', text: 'New here? Next you pick your handle.' }),
       el('p', { class: 'a-note' }, 'Still stuck? ', el('a', { href: '/access/support/', text: 'Write to support' }), '.')));
   }
 
@@ -698,16 +731,14 @@
     for (let i = 0; ; i++) {
       try { S.prof = await call('/v1/web/access/me', { token: S.me.token }, 'POST', 12000); break; }
       catch (x) {
-        if (x.status === 401) { forget(); S.msg = 'Your sign-in expired. Sign in again.'; return render(); }
+        if (x.status === 401) { forget(); S.msg = S.fromLink ? 'That sign-in link was used or has expired. Sign in again.' : 'Your sign-in expired. Sign in again.'; return render(); }
         if (i === 0 && x.status === 0 && !x.slow) { await new Promise((ok) => setTimeout(ok, 800)); continue; }   // a dropped connection: once more
         S.trouble = x.message; return render();
       }
     }
+    S.fromLink = false;
     if (S.prof.handle !== S.me.handle) save({ token: S.me.token, handle: S.prof.handle });
-    try {
-      const r = await fetch(API + '/ai/v1/account/balance', { headers: { Authorization: 'Bearer ' + S.me.token }, signal: AbortSignal.timeout(5000) });   // optional: never holds the page
-      S.ai = r.ok ? await r.json() : null;
-    } catch { S.ai = null; }
+    // (no /ai/v1/account/balance call: nothing here showed it, and it logged a 403 on every load for accounts without the AI service)
     if (S.paidBack && S.prof && S.prof.paid) {   // back from the card page: the webhook may take a few seconds
       if (['active', 'canceling'].includes(S.prof.paid.state)) { S.paidBack = 0; S.msg = 'Payment received. Your $1 plan is on.'; }
       else if (S.paidBack++ < 10) { S.msg = 'Thanks. We are confirming your payment…'; setTimeout(load, 3000); }
@@ -739,7 +770,7 @@
 
   async function tokenLink(t) {
     const cur = S.me;
-    if (!cur || !cur.token || cur.token === t) return save({ token: t, handle: '' });
+    if (!cur || !cur.token || cur.token === t) { S.fromLink = true; return save({ token: t, handle: '' }); }
     const who = async (tok) => { try { return await call('/v1/web/access/me', { token: tok }, 'POST', 12000); } catch (x) { return x.status === 401 ? null : { failed: true }; } };
     const [mine, theirs] = await Promise.all([who(cur.token), who(t)]);
     if (theirs === null) { S.msg = 'That sign-in link was used or has expired. You are still signed in here.'; return; }
@@ -757,9 +788,22 @@
       d.addEventListener('cancel', (e) => { e.preventDefault(); d.close(); d.remove(); done(false); });   // Esc = Stay here
       document.body.append(d); d.showModal(); stay.focus();
     });
-    if (ok) save({ token: t, handle: b || '' });
+    if (ok) { save({ token: t, handle: b || '' }); call('/v1/web/logout', { token: cur.token }, 'POST', 5000).catch(() => {}); }
     else S.msg = 'You stayed signed in as ' + (a ? '@' + a : 'before') + '.';
   }
+
+  // Another tab signed out or switched accounts (the session is one localStorage key for every tab): follow it at once instead of
+  // acting as the old account (r2-signin-signout-other-tab-stale-signed-in, r4-signin-switch-account-other-tab-stale).
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* */ }
+    const tok = s && s.token ? s.token : null;
+    if ((S.me && S.me.token) === tok) return;
+    document.querySelectorAll('dialog').forEach((d) => { try { d.close(); } catch { /* */ } d.remove(); });
+    S.prof = null; S.trouble = null; S.tab = 'grants';
+    if (!tok) { S.me = null; S.msg = null; S.note = 'You signed out in another tab.'; return render(); }
+    S.me = s; S.msg = 'You switched accounts in another tab.'; load();
+  });
 
   // ------------------------------------------------------------------ start
   const qs = new URLSearchParams(location.search);

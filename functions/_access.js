@@ -1,4 +1,4 @@
-// logicpacks.io/a/<supportID>: the share page of a person on the access list ("@x is on the LogicPacks access list").
+// logicpacks.io/a/<supportID>: a person's share page ("@x is building on LogicPacks"; the old 'access list' words went, r2-signin-old-access-list-wording).
 //   GET /a/LP-7K3Q        page with link-preview tags (public card only: handle, tier, since, what they build if they made it public)
 //   GET /a/LP-7K3Q/og     the 1200x630 preview picture (not .png: _routes.json keeps picture extensions away from Functions) (made with the site's own card renderer in _og.js)
 // Data: GET https://api.logicpacks.io/v1/web/access/card/<id> (registry/access.py). Nothing private is asked for or shown.
@@ -25,11 +25,11 @@ export async function accessRoute(request, env) {
   if (d === undefined) return new Response('Could not load this card. Try again in a minute.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '30' } });
   const sid = d.support_id;
   if (m[2]) {
-    const body = await card({ big: `@${d.handle}`, line: `is on the access list · ${sid}`, addr: `logicpacks.io/a/${sid}` });
+    const body = await card({ big: `@${d.handle}`, line: `is building on LogicPacks · ${sid}`, addr: `logicpacks.io/a/${sid}` });
     return new Response(body, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' } });
   }
-  const title = `@${d.handle} is on the LogicPacks access list`;
-  const desc = d.building ? `Building: ${d.building}` : 'Machines, apps and AI credits for builders. Get on the list.';
+  const title = `@${d.handle} is building on LogicPacks`;
+  const desc = d.building ? `Building: ${d.building}` : 'Ready-to-use workspaces, apps and AI for builders. Sign in to start.';
   const img = `${url.origin}/a/${sid}/og`;
   const links = (d.links || []).map((l) => `<li><a href="${esc(l)}" rel="nofollow noopener" target="_blank">${esc(l.replace(/^https?:\/\//, ''))}</a></li>`).join('');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,9 +41,9 @@ export async function accessRoute(request, env) {
 <link rel="canonical" href="${esc(url.origin + '/a/' + sid)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/space/space.css"><link rel="stylesheet" href="/access/access.css"></head>
 <body class="acc"><header class="nav"><a class="brand" href="/"><span>logicpacks</span></a></header>
-<main><section class="a-hero"><p class="a-k">on the access list · since ${esc(d.since)}</p><h1 class="a-big sid">${esc(sid)}</h1>
+<main><section class="a-hero"><p class="a-k">on logicpacks · since ${esc(d.since)}</p><h1 class="a-big sid">${esc(sid)}</h1>
 <p class="a-lede"><a href="/@${esc(d.handle)}">@${esc(d.handle)}</a>${d.building ? ' is building ' + esc(d.building) : ' is building on LogicPacks'}.</p>
 ${links ? `<ul class="a-note" style="list-style:none;padding:0">${links}</ul>` : ''}
-<div class="a-row"><a class="go big" href="/access">Get on the list</a></div></section></main></body></html>`;
+<div class="a-row"><a class="go big" href="/access">Start on LogicPacks</a></div></section></main></body></html>`;
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
 }

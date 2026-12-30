@@ -13,7 +13,7 @@ body.acc { background: var(--void); }
 
 /* the one code field: same everywhere */
 .code { display: flex; align-items: stretch; max-width: 420px; border: 1.5px solid rgba(134,239,172,.45); border-radius: 10px; overflow: hidden; background: rgba(8,23,15,.6); }
-.code input { flex: 1; min-width: 0; border: 0; background: none; color: #eaf3ff; padding: 13px 14px; font: 500 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.code input { flex: 1; min-width: 0; width: 0; border: 0; background: none; color: #eaf3ff; padding: 13px 14px; font: 500 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .code input::placeholder { color: rgba(234,243,255,.4); letter-spacing: .02em; text-transform: none; font-family: var(--f); }
 .code button { border: 0; background: var(--green); color: #03140b; font: 600 14px var(--f); padding: 0 18px; }
 .code.plain input { text-transform: none; letter-spacing: 0; font-family: var(--f); }
@@ -179,3 +179,9 @@ dialog.paydlg .plabel { margin: 0 0 4px; font: 500 12px var(--mono); letter-spac
   .pmore tr { display: block; padding: 7px 0; border-top: 1px solid #edf2fa; }
   .pmore td { display: block; border: 0; padding: 1px 0; }
 }
+
+/* 320 px phones: the input's own default width (about 20 letters) made the email and code rows 306 px wide, past the screen
+   (r2-signin-form-overflow-320px, r5-billing-mobile-320-pricing-access); the rows and their message lines now shrink with the page */
+.a-row > div { min-width: 0; max-width: 100%; }
+/* the account tabs scroll sideways on a narrow phone: a fade at the edge says there is more (r5-keys-access-keys-page-handle-only-oddities) */
+@media (max-width: 420px) { .tabs { gap: 20px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); } .tabs button { font-size: 16px; } }
