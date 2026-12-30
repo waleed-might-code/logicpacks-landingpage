@@ -195,7 +195,7 @@
 
   // ---------------------------------------------------------------- profile picture: stored by the site (/api/avatar), two squares made here
   async function loadAvatar() {
-    try { const r = await fetch('/api/avatar/' + S.handle, { method: 'HEAD', cache: 'no-store' }); S.avatar = r.ok ? '/api/avatar/' + S.handle + '?t=' + Date.now().toString(36) : null; } catch { S.avatar = null; }
+    try { const r = await fetch('/api/avatar/' + S.handle + '?has=1', { cache: 'no-store' }); const d = r.ok ? await r.json() : null; S.avatar = d && d.has ? '/api/avatar/' + S.handle + '?t=' + Date.now().toString(36) : null; } catch { S.avatar = null; }
   }
   function square(img, n) {
     const c = document.createElement('canvas');
@@ -736,6 +736,8 @@
   // the filter bar: one search, category, labels, type, order; all of it in the address
   function filterBar(items) {
     const owner = isOwner();
+    // a space with no public packs: say so, instead of a 'Search 0 packs' bar and empty menus (r5-packs-handle-page-empty-state-avatar-404)
+    if (!items.length && !isOwner()) return el('p', { class: 'addr found-none', 'data-testid': 'space-no-packs', text: '@' + S.handle + ' has no public packs yet.' });
     const find = el('input', { class: 'find', type: 'search', placeholder: 'Search ' + items.length + ' packs', 'aria-label': 'Search packs', value: S.q,
       oninput: (e) => { S.q = e.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { rerender(); const f = document.querySelector('.bar .find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200); } });
     const cats = catsOf().filter((c) => items.some((it) => it.cat && it.cat.id === c.id));

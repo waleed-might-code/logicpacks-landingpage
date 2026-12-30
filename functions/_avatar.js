@@ -67,6 +67,8 @@ export async function avatarRoute(request, env) {
     await table(db);
     const s = url.searchParams.get('s') === '64' ? 64 : 256;
     const r = await db.prepare('SELECT mime, data FROM avatar WHERE handle = ? AND s = ?').bind(h, s).first();
+    // ?has=1: the page asks whether there is a picture; no picture is an answer then, not a 404 in every visitor's console (r5-packs-handle-page-empty-state-avatar-404)
+    if (url.searchParams.get('has') === '1') return new Response(JSON.stringify({ has: !!r }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
     if (!r) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'public, max-age=60' } });
     return new Response(new Uint8Array(r.data), { headers: { 'Content-Type': r.mime, 'Cache-Control': url.searchParams.get('v') ? 'public, max-age=31536000, immutable' : 'public, max-age=300', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
   }

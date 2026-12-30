@@ -116,6 +116,9 @@ export async function spaceRoute(request, env) {
     alias = m[2];
     door = m[1] !== '@';
     if (!door && /\.(json|md)$/.test(alias)) return null;   // /@handle.json and /@handle.md are the data twins (_identity.js)
+    // /u/<handle>.md and .json: the door page tells agents to add .md or .json, so send them to the same twins (r2-packs-profile-md-json-404-jsonld-version)
+    const twin = door && alias.match(/^([a-z][a-z0-9_]{2,29})\.(json|md)$/);
+    if (twin) return new Response(null, { status: 301, headers: { Location: `${url.origin}/@${twin[1]}.${twin[2]}`, 'Cache-Control': 'public, max-age=3600' } });
     const r = await api(env, `/v1/web/who/${encodeURIComponent(alias)}`);
     handle = (r.status === 200 && r.data && r.data.handle) || null;
     // Only a clear "no such alias" is a 404. A registry that did not answer is not: the page asks again itself and offers a retry.
