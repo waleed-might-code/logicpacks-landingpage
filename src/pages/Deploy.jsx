@@ -30,7 +30,7 @@ function Waitlist({ source = 'site', label = 'Join the waitlist', testid = 'wait
   return (
     <form onSubmit={submit} data-testid={testid} className="mt-6 flex max-w-[34rem] flex-wrap gap-3">
       <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-label="Email"
-        className="h-11 min-w-0 flex-1 rounded-full border border-line bg-transparent px-5 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none" />
+        className="h-11 min-w-[13rem] flex-[1_1_14rem] rounded-full border border-line bg-transparent px-5 text-[15px] text-ink placeholder:text-faint focus:border-muted focus:outline-none" />
       <button type="submit" className="h-11 rounded-full bg-ink px-6 text-[14px] font-medium text-page hover:bg-white">{label}</button>
       {msg && <p className="w-full text-[14px] text-muted">{msg}</p>}
     </form>
@@ -88,7 +88,7 @@ export default function Deploy() {
         </div>
         <div data-testid="free-tier-notice" className="mt-4 max-w-[42rem] rounded-2xl border border-line p-6">
           <p className="text-[15px] leading-relaxed text-muted">{FREE_TIER_NOTICE}</p>
-          <p id="paid" className="mt-4 text-[15px] leading-relaxed text-ink">{PAID_TIER_WAITLIST}</p>
+          <p id="paid" className="mt-4 scroll-mt-24 text-[15px] leading-relaxed text-ink">{PAID_TIER_WAITLIST}</p>
           <Waitlist source="paid-site" label="Join the paid-tier waitlist" testid="paid-waitlist" />
           <p className="mt-3 text-[13px] text-faint">{PAID_TIER_NOTE}</p>
         </div>

@@ -49,7 +49,7 @@ export default function Machines({ termsOnly = false }) {
             <p data-testid="machines-notice" className="mt-6 max-w-[44rem] border-l border-line pl-4 text-[15px] leading-relaxed text-muted">
               <WithHostInfo text={M.notice} />
             </p>
-            <p className="mt-3 max-w-[44rem] text-[13px] text-faint">{M.paid} {M.paidNote}</p>
+            <p className="mt-3 max-w-[44rem] text-[13px] text-faint">{M.paid.replace(/: join the waitlist\.$/, ':')} <a href="/deploy#paid" className="underline decoration-line underline-offset-4 hover:text-muted">join the waitlist</a>. {M.paidNote}</p>
 
             <section id="start" data-sublabel="Start" className="scroll-mt-28">
               <h2 style={serif} className="mt-16 text-[28px] text-ink">Start</h2>

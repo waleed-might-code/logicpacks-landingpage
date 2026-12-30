@@ -7,7 +7,7 @@ export const TERMS = [
   'We can stop or suspend any app at any time to protect the service or others (every deployment has an operator kill switch), and tell you why when we can.',
   'You are responsible for your app and its data. /data is snapshotted daily on the same server (the last 7 days are kept); that is not an off-site backup, so keep anything important in a real database too.',
   'We store your email, handle, credit balance and use, deploy logs and the env values you set for your app. We never receive your Cloudflare token.',
-  'Waitlist: we store your email only and send nothing until deploy opens in your country.',
+  'Waitlist (the global servers, and deploy updates): we store your email only and send nothing until there is news.',   // the country wording was from the country-limited launch (r3-site-deploy-waitlist-country-text)
   'Early access is open globally.',
   'Backends run on compute credits: your plan\'s hours, an invite code, a grant, or pay as you go credits bought in Billing. Credits have no cash value. At zero credits your apps sleep until you have time or credits again; nothing is deleted.',
   'Early access: features, limits, credit amounts and burn rates can change.',
