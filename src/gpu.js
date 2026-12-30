@@ -98,7 +98,8 @@ export const GPU_TERMS = [
   'We log usage of grant GPUs (account, GPU, price, start, end, credits). We do not read what is inside your box.',
   'GPUs come from independent GPU cloud providers. Availability and speed vary; we promise no uptime. If a box fails to start, nothing is billed.',
   'With your own provider account, you are the provider\'s customer: their terms and prices apply, and you pay them directly. Your key stays on your machine.',
-  'We aim to review grant applications within 24 hours. That is a target, not a guarantee.',
+  // r2-site-grants-terms-contradictions: two programs, two answers; /grants says its own requests have no fixed answer time
+  'We aim to review GPU grant applications (this form) within 24 hours. That is a target, not a guarantee. The other grants on /grants are read by a person and have no fixed answer time.',
 ];
 
 export const FAQ = [

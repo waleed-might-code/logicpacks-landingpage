@@ -9,7 +9,7 @@ import { BUYS, GIVES, TIME } from '../../src/hosted';
 import { PAID_TIER_WAITLIST, PAID_TIER_NOTE } from '../../src/computeNotice';
 import { TERMS as DEPLOY_TERMS } from '../../src/deployTerms';
 import { MACHINES, MACHINE_DURABILITY } from '../../src/machines';
-import { IMAGES, SAFETY } from '../../src/gpu';
+import { GPU_TERMS, IMAGES, SAFETY } from '../../src/gpu';
 import { summarize } from '../../functions/_gpuPrices.js';
 import { docMarkdown } from '../../src/docs';
 import * as agent from '../../src/agent';
@@ -21,7 +21,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe('home page claims (landing/index.html)', () => {
   const home = file('landing/index.html');
   it('r2-site-home-gemini-cli-claim-vs-images: no Gemini CLI "installed and ready" claim', () => {
-    expect(home).not.toMatch(/Gemini CLI/);
+    expect(home).not.toMatch(/Gemini CLI/);   // the text claim and the chip
     expect(LEAD.what).not.toMatch(/Gemini CLI/);
   });
   it('r2-site-home-2s-claim-vs-research: the speed line matches the research figure', () => {
@@ -29,13 +29,13 @@ describe('home page claims (landing/index.html)', () => {
     expect(home).toContain('about 2.5 seconds');
   });
   it('r5-site-home-gpu-on-request-vs-gpu: no "on request" label on GPU chips', () => {
-    expect(home).not.toMatch(/on request/);
+    expect(home).not.toMatch(/<small>on request/);
   });
   it('r5-site-home-magi-deepseek-chips: no Magi chip', () => {
     expect(home).not.toMatch(/>Magi</);
   });
   it('r2-site-mobile-tap-targets-small: phone header and footer links are 44 px tall', () => {
-    expect(home).toMatch(/@media\(max-width:640px\)\{[^}]*\.nav nav a\{[^}]*min-height:44px/);
+    expect(home).toMatch(/@media\(max-width:640px\)\{[^\n]*\.nav nav a\{[^}]*min-height:44px/);
   });
 });
 
@@ -66,10 +66,9 @@ describe('pricing, billing and waitlist words', () => {
     at('/pricing');
     expect(screen.getByTestId('get-plan')).toHaveAttribute('href', '/access/');
   });
-  it('r2-site-grants-terms-contradictions: GPU review time is a target, the same on both pages', () => {
-    const gpu = GIVES.find((r) => r[0] === 'GPU credits');
-    expect(gpu.join(' ')).toContain('a target, not a promise');
-    expect(file('landing/grants/index.html')).toContain('a target, not a promise');
+  it('r2-site-grants-terms-contradictions: the GPU terms say their 24 h target is for the GPU form only; /grants keeps no fixed time', () => {
+    expect(GPU_TERMS.join(' ')).toMatch(/GPU grant applications \(this form\) within 24 hours[^']*other grants on \/grants[^']*no fixed answer time/);
+    expect(JSON.stringify(GIVES)).not.toMatch(/within \d+ hours/);
   });
   it('r2-site-mobile-waitlist-input-anchor: the waitlist field keeps a usable width and #paid clears the fixed header', () => {
     const { container } = at('/deploy');

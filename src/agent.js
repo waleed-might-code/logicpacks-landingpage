@@ -169,7 +169,7 @@ ${table(
   b.suites.map((s) => [s.title, s.detail, suite(s), s.date ?? 'not recorded']),
 )}
 
-## Member sandbox (security checks, our cloud, coming soon)
+## Member sandbox (security checks, on the earlier cloud host)
 
 ${table(
   ['Check', 'How', 'Result', 'Date'],
