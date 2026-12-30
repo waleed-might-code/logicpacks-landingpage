@@ -188,6 +188,7 @@
       el('p', { class: 'a-note' }, 'Can\'t sign in? ', el('a', { href: '/access/support/', text: 'Get help' }), '.')));
   }
 
+  const fromSpace = () => new URLSearchParams(location.search).get('from') === 'space';
   function viewJoin(ticket, suggested) {
     $app.textContent = '';
     const err = el('p', { class: 'err', role: 'alert' });
@@ -219,7 +220,10 @@
     el('label', { class: 'chk' }, pub, 'Show what I am building on my share card'),
     err, el('div', {}, btn));
     $app.append(el('section', { class: 'a-hero' }, el('p', { class: 'a-k', text: ticket ? 'new account' : 'one step left' }), el('h1', { class: 'a-big', text: ticket ? 'Almost in.' : 'Finish setup.' }),
-      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null),
+      S.msg ? el('p', { class: 'a-note', role: 'status', text: S.msg }) : null,
+      // `lp space web` for an account with no space page opens /access?from=space (registry webspaces.py session): say where packs are
+      // instead of a bare setup form (r2-packs-space-web-opens-finish-setup)
+      !ticket && fromSpace() ? el('p', { class: 'a-note', text: 'Spaces on the web are not open for your account yet. Your packs stay in lp on your computer, as before. This page is your account: finish setup to get a workspace, API keys and grants.' }) : null),
       el('section', { class: 'sheet' }, f));
   }
 

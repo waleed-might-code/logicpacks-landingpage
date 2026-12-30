@@ -162,6 +162,12 @@ describe('r2-signin-old-access-list-wording + r2-signin-account-page-misleading-
     expect(app().textContent).toContain('Finish setup.');
     expect(app().textContent).toContain('Google is connected.');
   });
+  it('r2-packs-space-web-opens-finish-setup: from `lp space web` (no space page) the setup view says where packs are', async () => {
+    boot({ stored: { token: 'lpw_a', handle: 'n' }, url: '/access/?from=space', tokens: { lpw_a: ME('n', { onboarded: false, building: '' }) } });
+    await tick();
+    expect(app().textContent).toContain('Finish setup.');
+    expect(app().textContent).toContain('Spaces on the web are not open for your account yet.');
+  });
   it('no AI balance call on load (403 on every load without the AI service)', async () => {
     boot({ stored: { token: 'lpw_a', handle: 'lpqa98' }, tokens: { lpw_a: 'lpqa98' } });
     await tick();
