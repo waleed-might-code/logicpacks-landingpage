@@ -216,13 +216,17 @@ try {
   writeFileSync('dist/llms-full.txt', full);
 
   const today = new Date().toISOString().slice(0, 10);
+  // A page that is a landing folder (landing/grants/index.html) lives at /grants/ (/grants 308s there), and /research/ is only a
+  // landing folder: both listed at their real address (r2-site-sitemap-research-missing-grants-redirect)
+  const folder = (path) => path !== '/' && existsSync(`landing${path}/index.html`);
   const urls = [
     ...PAGES.filter((p) => !p.noindex).flatMap((p) => [
-      `  <url>\n    <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}${p.md}" />\n  </url>`,
+      `  <url>\n    <loc>${SITE_URL}${p.path === '/' ? '/' : folder(p.path) ? `${p.path}/` : p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}${p.md}" />\n  </url>`,
     ]),
+    ...(folder('/research') && !PAGES.some((p) => p.path === '/research') ? [`  <url>\n    <loc>${SITE_URL}/research/</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/research.md" />\n  </url>`] : []),
     ...docs.DOCS.map((d) => `  <url>\n    <loc>${SITE_URL}/docs/${d.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/${d.slug}.md" />\n  </url>`),
     ...PACKS.packs.map((p) => `  <url>\n    <loc>${SITE_URL}/packs/${p.id}</loc>\n    <lastmod>${today}</lastmod>\n    <xhtml:link rel="alternate" type="text/markdown" href="${SITE_URL}/packs/${p.id}.md" />\n  </url>`),
-    ...['/about.md', '/why.md', '/compare.md', '/safety.md', '/flood.md', '/packs.json', '/llms.txt', '/llms-full.txt', '/AGENTS.md', '/spaces.json', ...docs.DOCS.map((d) => `/${docs.docFile(d.slug)}.md`)].map(
+    ...['/about.md', '/research.md', '/why.md', '/compare.md', '/safety.md', '/flood.md', '/packs.json', '/llms.txt', '/llms-full.txt', '/AGENTS.md', '/spaces.json', ...docs.DOCS.map((d) => `/${docs.docFile(d.slug)}.md`)].map(
       (u) => `  <url>\n    <loc>${SITE_URL}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
     ),
   ];

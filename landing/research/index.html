@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://logicpacks.io/assets/research/walkthrough.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://logicpacks.io/research/">
+<link rel="alternate" type="text/markdown" href="https://logicpacks.io/research.md" title="LogicPacks research (markdown)">
 <style>
 :root{--ink:#191919;--ink2:#5c5c5c;--rule:#e4e2dc;--bg:#fff;--soft:#f6f5f1;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--green:#15803d}
 *{box-sizing:border-box}
@@ -93,6 +94,9 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
  .figbox{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 4px}
  .figbox .fig-svg{min-width:620px}
  .figbox.wide .fig-svg{min-width:760px}
+ /* phones: say the figure scrolls, and shade the edge that has more (r4-site-research-figures-overflow-mobile) */
+ .figbox::before{content:"Swipe sideways to see the whole figure.";position:sticky;left:0;display:block;margin:0 0 6px;font:12px/1.4 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink2)}
+ .figbox{background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) 0 0/28px 100% no-repeat local,linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) 100% 0/28px 100% no-repeat local,linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0)) 100% 0/14px 100% no-repeat scroll,linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0)) 0 0/14px 100% no-repeat scroll,#fff}
  .scrollhint{display:block}
 }
 .scrollhint{display:none;font:12px/1.4 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink2);margin:4px 2px 0}
@@ -103,7 +107,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font
 
 <div class="top">
   <a class="brand" href="/" aria-label="LogicPacks home"><svg><use href="#mark"/></svg><span>logicpacks</span></a>
-  <nav><a href="/research/#results">Results</a><a class="hide-s" href="/research/#method">Method</a><a href="/docs">Docs</a><a href="https://machines.techrealm.online/">Try it</a></nav>
+  <nav><a href="/research/#results">Results</a><a class="hide-s" href="/research/#method">Method</a><a href="/docs">Docs</a><a class="hide-s" href="/pricing">Pricing</a><a class="hide-s" href="/access/">Sign in</a><a href="https://machines.techrealm.online/">Try it</a></nav>
 </div>
 
 <main>

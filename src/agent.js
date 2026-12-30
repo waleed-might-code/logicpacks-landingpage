@@ -157,8 +157,8 @@ What we measure, how, and the latest results. Updated ${b.updated}. Only measure
 
 ## Methodology
 
-- **Test suites** are automated end to end runs of the real app (Playwright driving a browser against the app, including runs against our cloud host before it was set to coming soon) and the server's own unit and integration tests. A result is the number of tests that passed out of the total, on the date of the run.
-- **Member sandbox checks** are run on our cloud host (coming soon, not available to use yet) as one member trying to reach the host or another member. A result is what the system returned.
+- **Test suites** are automated end to end runs of the real app (Playwright driving a browser against the app, including runs against the earlier cloud host of the desktop app era) and the server's own unit and integration tests. A result is the number of tests that passed out of the total, on the date of the run.
+- **Member sandbox checks** were run on the earlier cloud host of the desktop app era (since replaced by today's hosted workspaces) as one member trying to reach the host or another member. A result is what the system returned.
 - **App sharing benchmarks** measure a shared app view (DaVinci Resolve playback, a heavy Blender viewport, a text editor): input to screen latency and frame rate. Machine: ${b.machine ?? 'not recorded'}. How they are measured:
 ${(b.methodology ?? []).map((m) => `  - ${m}`).join('\n')}
 

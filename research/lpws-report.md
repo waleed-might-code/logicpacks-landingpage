@@ -67,4 +67,4 @@ Apps hold a placeholder key (`lp_sealed_...`), never the real one. The relay swa
 - Workspace creation still runs one step of the old T3 server; it is most of lpws's 8.4 s.
 - No video of the token fix "before": the old build is no longer deployed; the ledger numbers are used instead.
 - lpws runs no MCP servers; the model is text only.
-- The lpws source is not public yet; the lp CLI is: https://github.com/Tech-Realm/logicpacks
+- The lpws source is not public yet; the lp CLI is: https://github.com/Tech-Realm/logicpacks-cli
