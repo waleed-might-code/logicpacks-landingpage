@@ -85,8 +85,12 @@ describe('grants and research pages', () => {
     expect(grants).not.toContain('href="/grants#mark"');
     expect(grants).toContain('href="/grants/#mark"');
   });
-  it('r3-site-small-copy-mistakes: the banner names what grants give today', () => {
+  it('r3-site-small-copy-mistakes: the banner names what grants give today; the value page shows $19.99 as $19.99', () => {
     expect(grants).not.toMatch(/domains, AI keys, managed apps/);
+    const line = file('landing/value/index.html').split('\n').find((l) => l.includes('const usd = v =>'));
+    const usd = new Function(`${line.trim()} return usd;`)();
+    expect(usd(19.99)).toBe('$19.99');
+    expect(usd(239.88)).toBe('$239.88');
   });
   it('r3-site-nav-inconsistent-stale-download: grants footer GitHub is the CLI repo; research header has Pricing and Sign in', () => {
     expect(grants).not.toContain('href="https://github.com/Tech-Realm/logicpacks"');

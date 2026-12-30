@@ -98,7 +98,7 @@ footer { margin: 10vh 0 0; padding: 26px 0 40px; border-top: 1px solid var(--lin
   if (!P || !Array.isArray(P.apps) || !P.apps.length) return;
   const $ = s => document.querySelector(s), esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), url = u => typeof u === 'string' && /^https?:\/\//.test(u) ? u : '';
-  const usd = v => Number.isFinite(v) && v >= 0 ? '$' + (Math.floor(v * 100) / 100).toLocaleString('en', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) : '';
+  const usd = v => Number.isFinite(v) && v >= 0 ? '$' + (Math.floor(v * 100 + 1e-6) / 100).toLocaleString('en', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) : '';
   const yr = o => !o ? NaN : Number.isFinite(o.usd_per_year) ? o.usd_per_year : Number.isFinite(o.usd_per_month) ? o.usd_per_month * 12 : NaN;
   const mo = o => !o ? NaN : Number.isFinite(o.usd_per_month) ? o.usd_per_month : Number.isFinite(o.usd_per_year) ? o.usd_per_year / 12 : NaN;
   // each licence name was read from the project's own repository on 2026-12-10; the link is that file
