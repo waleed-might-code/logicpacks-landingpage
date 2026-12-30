@@ -51,8 +51,11 @@
     offboard: (i) => ({ big: 'Remove ' + at(i.who) + '?', yes: 'Remove ' + at(i.who), done: ['Removed.', 'Now run the same command again on your computer, so it finishes there too.'],
       body: [say(b(at(i.who)), ' loses all of this now:'), el('ul', { class: 'cf-list' }, i.loses.map((x) => el('li', {}, b(x.what), ' ' + x.name))),
         i.total > i.loses.length ? el('p', { class: 'a-note', text: 'And ' + (i.total - i.loses.length) + ' more.' }) : null] }),
-    device: (i) => ({ big: 'Let in a new key?', yes: 'Let it in', done: ['Done.', 'The other computer or app is signed in. Go back to it.'],
-      body: [say('The code is ', b(i.code), ', asked for at ' + new Date(i.asked * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.'),
+    // i.again: a computer that "sign out on every device" ended asks back in (registry confirm.py AGAIN). Often that sign-out was for a
+    // lost computer, so the registry's warning comes first, in the device page's warning style (r3-keys-logout-all-signing-key-survives).
+    device: (i) => ({ big: i.again ? 'Let a signed-out computer back in?' : 'Let in a new key?', yes: 'Let it in', done: ['Done.', 'The other computer or app is signed in. Go back to it.'],
+      body: [i.warning ? el('p', { class: 'a-note dv-warn', role: 'note', text: i.warning }) : null,
+        say('The code is ', b(i.code), ', asked for at ' + new Date(i.asked * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.'),
         say('Whoever holds this key can act as ', b('@' + i.handle), ': read your packs, push to them and use keys shared with you.'),
         el('p', { class: 'a-note', text: 'Only let it in if you started this yourself and the other computer or app shows the same code. LogicPacks never asks you for it.' })] }),
   };
