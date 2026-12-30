@@ -9,6 +9,11 @@
 <meta property="og:description" content="What each LogicPacks grant gives, who can apply, how review works, when credits expire and how to ask again.">
 <meta name="description" content="What each LogicPacks grant gives, who can apply, how review works, when credits expire and how to ask again.">
 <meta name="theme-color" content="#1257d6">
+<link rel="canonical" href="https://logicpacks.io/grants/">
+<link rel="alternate" type="text/markdown" href="https://logicpacks.io/grants.md" title="LogicPacks grants (markdown)">
+<meta property="og:url" content="https://logicpacks.io/grants/">
+<meta property="og:image" content="https://logicpacks.io/og/pricing.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
@@ -39,18 +44,18 @@ body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
 <script>try{if(localStorage.getItem('lp-bar-x')==='1'&&!/[?&](cap=offline|session=ended)/.test(location.search))document.documentElement.classList.add('no-bar')}catch(e){}</script>
 </head>
 <body>
-<div class="bar" id="bar"><a id="barA" href="/access"><span id="barT">Apply for a grant<i>: compute, domains, AI keys, managed apps</i>.</span></a><button id="barX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="bar" id="bar"><a id="barA" href="/access"><span id="barT">Apply for a grant<i>: GPUs, workspace time, coding tokens, images and video</i>.</span></a><button id="barX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <!-- the pack: a ring of the fullerene, atoms and bonds -->
   <symbol id="mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M16 9.6 22.1 14 19.8 21.2H12.2L9.9 14Z"/><path d="M16 9.6V3M22.1 14l6.2-2M19.8 21.2l3.8 5.3M12.2 21.2l-3.8 5.3M9.9 14 3.7 12"/></g></symbol>
 </defs></svg>
 
 <header class="nav" id="nav">
-  <a class="brand" href="/" aria-label="LogicPacks home"><svg class="spinmark"><use href="/grants#mark"/></svg><span>logicpacks</span></a>
+  <a class="brand" href="/" aria-label="LogicPacks home"><svg class="spinmark"><use href="/grants/#mark"/></svg><span>logicpacks</span></a>
   <!-- one header for every logicpacks.io page (fresh eyes #22): Workspaces · Pricing · Docs · Grants, then Sign in and Start -->
   <nav class="nav-r" aria-label="Main">
     <a class="gw-nav hide-s" href="https://machines.techrealm.online/">Workspaces</a><a class="gw-nav" href="/pricing">Pricing</a><a class="gw-nav" href="/docs">Docs</a><a class="gw-nav hide-s" href="/grants/" aria-current="page">Grants</a><a class="gw-nav" href="/access/">Sign in</a>
-    <a class="go" href="https://machines.techrealm.online/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="/grants#mark"/></svg><span>Start</span></a>
+    <a class="go" href="https://machines.techrealm.online/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="/grants/#mark"/></svg><span>Start</span></a>
   </nav>
 </header>
 
@@ -60,7 +65,7 @@ body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
     <h2 class="h2 rv">How grants work.</h2>
     <div class="gw-go"><a class="cc on" href="/access">Apply for a grant</a><a class="cc" href="/gpu#apply">GPU form</a><a class="cc" href="/pricing">Pricing</a></div>
     <div class="comm-grid">
-      <div class="cg"><h3>What you get</h3><ul class="gw-c"><li><b>Coding tokens</b><strong>450,000</strong><p>For OpenCode, your managed key and your apps.</p><small>Once per account.</small></li><li><b>Creative credits</b><strong>Up to 2,000</strong><p>An image uses about 5. A 5 second video uses about 36.</p><small>Up to 500 a day. We set the amount for each request.</small></li><li><b>GPU credits</b><strong>60 by default</strong><p>Over an hour on an RTX 4090, longer on a smaller card. The GPU tab shows the price per hour before you start.</p><small>One GPU at a time, up to 2 hours a run.</small></li><li><b>Workspace credits</b><strong>1 credit = 1 hour</strong><p>A small workspace or a small app, after any time your plan includes.</p><small>No daily limit. We set the amount for each request.</small></li><li><b>The paid plan</b><strong>1 to 12 months</strong><p>Everything in the paid plan, its monthly balance included, without paying.</p><small>We set the months for each request.</small></li></ul><p class="gw-n">With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.</p></div>
+      <div class="cg"><h3>What you get</h3><ul class="gw-c"><li><b>Coding tokens</b><strong>450,000</strong><p>For OpenCode, your managed key and your apps.</p><small>Once per account.</small></li><li><b>Creative credits</b><strong>Up to 2,000</strong><p>An image uses about 5. A 5 second video uses about 31.</p><small>Up to 500 a day. We set the amount for each request.</small></li><li><b>GPU credits</b><strong>60 by default</strong><p>Over an hour on an RTX 4090, longer on a smaller card. The GPU tab shows the price per hour before you start.</p><small>One GPU at a time, up to 2 hours a run. We aim to answer GPU requests within 24 hours, a target, not a promise.</small></li><li><b>Workspace credits</b><strong>1 credit = 1 hour</strong><p>A small workspace or a small app, after any time your plan includes.</p><small>No daily limit. We set the amount for each request.</small></li><li><b>The paid plan</b><strong>1 to 12 months</strong><p>Everything in the paid plan, its monthly balance included, without paying.</p><small>We set the months for each request.</small></li></ul><p class="gw-n">With a grant, your coding, images and video share one daily limit: 500 creative credits, or 2,250,000 tokens. If you reach it, it opens again at 00:00 UTC and you keep your credits.</p></div>
       <div class="cg"><h3>No card, no bill</h3><ul class="gw-c"><li><b>No card</b><p>We never ask for a payment method for a grant.</p></li><li><b>No bill</b><p>No invoice, no auto-recharge and no paid fallback. When credits run out, the work stops.</p></li><li><b>No GPU cloud account</b><p>Grant GPUs run on our account. You bring only an SSH key.</p></li><li><b>Nothing to publish</b><p>We do not ask for branding, a post or a case study.</p></li></ul></div>
       <div class="cg gw-3"><div><h3>What you need</h3><ul class="gw-l"><li>A LogicPacks account with a verified email. Sign in with Google or an email code.</li><li>A sentence about what you will use it for.</li><li>For the GPU form: your idea in 30 to 2,000 characters, a GitHub link, and how long you need, from 15 to 60 minutes.</li></ul></div><div><h3>Who can apply</h3><ul class="gw-l"><li>Anyone with a LogicPacks account. You do not need the Free plan or an invite.</li><li>One account per mailbox.</li></ul></div><div><h3>Who can't</h3><ul class="gw-l"><li>Guests, except on the GPU form. You need an account to use the GPU credits.</li><li>Throwaway or unverified email addresses.</li><li>Paused accounts. Send an unblock request first.</li><li>Crypto mining, spam or attacks on other people's systems.</li></ul></div></div>
       <div class="cg"><h3>Step by step</h3><ol class="gw-c gw-s"><li><i>1</i><b>Apply</b><p>Open <a href="/access">logicpacks.io/access</a>, pick a credit type and tell us why. You can have one request waiting per type.</p></li><li><i>2</i><b>Review</b><p>A person reads every request. We do not have a fixed answer time.</p></li><li><i>3</i><b>Decision</b><p>It shows on your access page. GPU form requests have their own status link. With a confirmed email you get a mail when we reply or decide. Without one, look at your status link.</p></li><li><i>4</i><b>Credits arrive</b><p>Tokens and creative credits work at once. Workspace and GPU credits take about a minute, after you have opened a workspace.</p></li><li><i>5</i><b>Use them</b><p>Workspaces and apps use any time your plan includes first, then credits.</p></li><li><i>6</i><b>Rebalance</b><p>On the paid plan, this moves what you have not used of the month's balance to GPU or extra workspace hours. Grant credits stay in their own type.</p></li></ol></div>
@@ -74,7 +79,7 @@ body.nav-solid:not(.nav-dark) .nav { color: var(--ink); }
 <footer class="foot" data-nav="dark">
   <div class="wrap">
     <div class="foot-word fit" data-fit="1">logicpacks</div>
-    <div class="foot-base"><nav><a href="https://github.com/Tech-Realm/logicpacks">GitHub</a><a href="https://logicpacks.io/setup.md">Docs</a><a href="value/">Value</a><a href="mailto:hello@logicpacks.io">Contact</a></nav></div>
+    <div class="foot-base"><nav><a href="https://github.com/Tech-Realm/logicpacks-cli">GitHub</a><a href="https://logicpacks.io/setup.md">Docs</a><a href="value/">Value</a><a href="mailto:hello@logicpacks.io">Contact</a></nav></div>
   </div>
   <a class="ostrich" href="https://ostrich.logicpacks.io" target="_blank" rel="noopener" aria-label="meet ostrich"><img src="assets/img/ostrich-cut.png" alt="" loading="lazy"><span>meet ostrich.</span></a>
 </footer>

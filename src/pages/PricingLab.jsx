@@ -101,7 +101,7 @@ export default function PricingLab() {
         <p className="mt-6 flex flex-wrap gap-3">
           {/* invite-only launch (Waleed 2026-12-24): pay as you go is the main way up; the $1 plan takes a founder code */}
           {PAYG.live ? <><a href={PAYG.href} data-testid="add-credits" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-page hover:bg-white">Add credits (pay as you go)</a>{' '}</> : null}
-          <a href="/access/?plan=1" data-testid="get-plan" className={`inline-flex h-10 items-center rounded-full px-5 text-[14px] ${PAYG.live ? 'border border-line text-ink hover:border-muted' : 'bg-ink font-medium text-page hover:bg-white'}`}>Have an invite code?</a>{' '}
+          <a href="/access/" data-testid="get-plan" className={`inline-flex h-10 items-center rounded-full px-5 text-[14px] ${PAYG.live ? 'border border-line text-ink hover:border-muted' : 'bg-ink font-medium text-page hover:bg-white'}`}>Have an invite code?</a>{' '}
           <a href="/grants/#grants" className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[14px] text-ink hover:border-muted">How grants work</a>
         </p>
       </section>

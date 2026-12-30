@@ -19,7 +19,7 @@ export const MONTHLY_LIVE = true;
 export const MONTHLY_HOURS = { guest: 10, free: 40, paid: 200, grant: 160 };   // active hours a month (an idle, asleep workspace does not count)
 const hours = (t) => `${MONTHLY_HOURS[t]} active hours a month`;
 export const TIME = MONTHLY_LIVE
-  ? { guest: hours('guest'), free: 'Hours from an invite code, or pay as you go credits', paid: hours('paid'), grant: hours('grant') + ', plus workspace credits' }
+  ? { guest: hours('guest'), free: hours('free') + ' on the Free plan, unlocked with an invite code, or pay as you go credits', paid: hours('paid'), grant: hours('grant') + ' of plan time while the grant lasts (it comes back each month), plus workspace credits (these do not refill)' }
   : { guest: '15 minutes in 24 hours', free: 'Workspaces: invite code or add credits.', paid: 'Same as Free', grant: 'Same as Free, plus workspace credits' };
 // Free = compute only, the $1 plan = everything (Waleed 2026-12-23): no AI tokens or credits on Free or for guests.
 export const PLANS = ['Guest', 'Free', PAID.name + ' · invite only (founder code)', 'Grant'];   // invite-only during launch (Waleed 2026-12-24)
@@ -46,8 +46,9 @@ export const PLAN_NOTE = 'Small: 1 vCPU, 1 GB RAM, 10 GB disk, 1 workspace credi
 
 export const BUYS = [
   ['AI tokens', 'Multiplayer Coding, OpenCode, your managed key and your apps.', 'On the paid plan, part of the month\'s one balance: up to 940 million on Default. No daily limit.'],
-  ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 36. Other models can use more.'],
-  ['GPU credits', 'A rented GPU, used per started minute.', `An RTX 4090 uses about 47 credits an hour, an RTX 3060 about 8 (${CHECKED}).`],
+  // r5-billing-video-estimate-36-vs-31, r2-billing-gpu-credit-rate-three-ways: the registry's plan rates (pool about: video 31, RTX 4090 46-53 an hour, 28-29 Dec); no single GPU figure, it moves daily
+  ['Creative credits', 'Images and video.', 'An image uses about 5 credits. A 5 second video uses about 31. Other models can use more.'],
+  ['GPU credits', 'A rented GPU, used per started minute.', 'An RTX 4090 uses about 45 to 55 credits an hour, as GPU prices move from day to day; the GPU tab and Billing show today\'s rate before you start.'],
   ['Workspace credits', 'Time for workspaces and apps, after any time your plan includes.', '1 credit is 1 hour of a small workspace. Medium uses 2 an hour.'],
 ];
 export const REBALANCE = 'On the paid plan, AI, images and video use the month\'s one balance as you go. Rebalance moves what you have not used to GPU or extra workspace hours, up to 10 times a day. What is left ends with the month. Credits from grants stay in the type they were given for.';
@@ -63,8 +64,8 @@ export const ZERO_NEXT = 'What to do next: wait for your plan\'s time to come ba
 // ---- grants
 export const GIVES = [
   ['Coding tokens', '450,000', 'For OpenCode, your managed key and your apps.', 'Once per account.'],
-  ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 36.', 'Up to 500 a day. We set the amount for each request.'],
-  ['GPU credits', '60 by default', 'Over an hour on an RTX 4090, longer on a smaller card. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run.'],
+  ['Creative credits', 'Up to 2,000', 'An image uses about 5. A 5 second video uses about 31.', 'Up to 500 a day. We set the amount for each request.'],
+  ['GPU credits', '60 by default', 'Over an hour on an RTX 4090, longer on a smaller card. The GPU tab shows the price per hour before you start.', 'One GPU at a time, up to 2 hours a run. We aim to answer GPU requests within 24 hours, a target, not a promise.'],
   ['Workspace credits', '1 credit = 1 hour', 'A small workspace or a small app, after any time your plan includes.', 'No daily limit. We set the amount for each request.'],
   ['The paid plan', '1 to 12 months', 'Everything in the paid plan, its monthly balance included, without paying.', 'We set the months for each request.'],
 ];

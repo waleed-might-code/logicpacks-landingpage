@@ -249,7 +249,8 @@ describe('Story, research and pricing', () => {
     expect(screen.queryByTestId('plan-managed')).toBeNull();
     // Waleed 2026-12-23: Pro became the $1 plan (launch price); nothing on the page is "coming soon"
     expect(container.textContent).not.toMatch(/launching soon|coming soon|\$2(?![\d.])/i);
-    expect(screen.getByTestId('get-plan')).toHaveAttribute('href', '/access/?plan=1');
+    // r2-site-invite-code-goes-to-paid-checkout: the plain code box (a founder code typed there still opens the $1 plan box), not the $1 checkout page
+    expect(screen.getByTestId('get-plan')).toHaveAttribute('href', '/access/');
     expect(screen.queryByTestId('reference')).toBeNull();
     expect(screen.getByTestId('compute-price')).toHaveTextContent("Optional rented GPUs: provider's price");
     expect(within(screen.getByTestId('plan-enterprise')).getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/17136322262');
