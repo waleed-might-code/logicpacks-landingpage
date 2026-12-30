@@ -113,7 +113,7 @@ window.LPKeys = (() => {
 
     // an expired key: marked as such, with its old secret off for good; reviving it is a new secret plus a new end date, asked for here
     function gone(k, act) {
-      const head = el('div', { class: 'k-top' }, el('b', { text: k.name }), el('span', { class: 'tag no k-expired', text: 'Expired' }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint }));
+      const head = el('div', { class: 'k-top' }, el('b', { text: k.name }), el('span', { class: 'tag no k-expired', text: 'Expired' }), el('code', { text: where(k) + k.hint }));
       const when = el('p', { class: 'k-dim', text: 'Made ' + day(k.created) + (k.last_used ? ' · last used ' + day(k.last_used) : '') + ' · ended ' + day(k.expires || (k.limits || {}).expires) });
       const why = el('p', { text: 'This key has expired and no longer works. Its secret stays off: to use it again, get a new secret with a new end date, or make a new key.' });
       if (ui.open === 'renew:' + k.id) {
