@@ -28,10 +28,16 @@
 
   function askCode(msg) {
     const inp = el('input', { type: 'text', required: true, autocomplete: 'off', spellcheck: 'false', placeholder: 'ABCD-EFGH', 'aria-label': 'Code from your terminal' });
-    hero('lp login', 'Sign in lp.',
+    // r2-signin-device-page-wording ('Sign in lp.'), r2-signin-device-code-wrong-format-no-message (a wrong format did nothing)
+    const err = el('p', { class: 'err', role: 'alert', text: msg || '' });
+    hero('lp login', 'Sign in your terminal.',
       el('p', { class: 'a-lede', text: 'Type the code your terminal shows.' }),
-      el('div', { class: 'a-row' }, el('form', { class: 'code', onsubmit: (e) => { e.preventDefault(); const c = norm(inp.value); if (c) location.search = '?code=' + c; } }, inp, el('button', { type: 'submit', text: 'Next' }))),
-      msg ? el('p', { class: 'err', role: 'alert', text: msg }) : null);
+      el('div', { class: 'a-row' }, el('form', { class: 'code', onsubmit: (e) => {
+        e.preventDefault(); const c = norm(inp.value);
+        if (c) location.search = '?code=' + c;
+        else { err.textContent = 'That doesn\'t look like the code your terminal shows: 8 letters, like ABCD-EFGH.'; inp.focus(); }
+      } }, inp, el('button', { type: 'submit', text: 'Next' }))),
+      err);
     inp.focus();
   }
 
@@ -59,7 +65,7 @@
         if (!approve) return hero('lp login', 'Cancelled.', el('p', { class: 'a-lede', text: 'Nothing was given to that computer. You can close this tab.' }));
         hero('lp login', 'Done.',
           el('p', { class: 'a-lede', text: 'The terminal is signed in as @' + r.handle + '. Go back to it; you can close this tab.' }),
-          el('p', { class: 'a-note' }, 'It got its own key ("' + r.key.name + '": ' + r.key.services.join(', ') + '). Switch it off any time under ', el('a', { href: '/access?tab=keys', text: 'API keys' }), '.'));
+          el('p', { class: 'a-note' }, 'It got its own key ("' + r.key.name + '": ' + r.key.services.join(', ') + '). Switch it off any time under ', el('a', { href: '/access?tab=keys', text: 'API keys' }), ' (your workspace lists it under Devices too).'));
       } catch (x) { err.textContent = x.message; yes.disabled = no.disabled = false; }
     };
     yes.addEventListener('click', () => answer(true)); no.addEventListener('click', () => answer(false));

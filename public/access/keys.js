@@ -12,6 +12,12 @@ window.LPKeys = (() => {
   };
   const SOON = [];                   // service ids the server does not take yet (shown as "Opening soon")
   const MACHINE_KEYS = true;         // a signed-in person's machine gets its own key at every start (it ends when the machine stops)
+  // Where a key lives: "<workspace>.tt.<...>" and "<workspace>.own.<...>" are a person's turns in someone else's shared workspace
+  // (launcher minst.py / mown.py), not their own workspace (r2-keys-shared-workspace-label).
+  const where = (k) => (!k.machine ? '' : /\.(tt|own)\./.test(k.machine) ? 'Your turns in a shared workspace · ' : 'In your workspace · ');
+  // A new secret made in one tab is told to the others (localStorage event): a tab still showing an older "shown once" secret for the
+  // same key says it no longer works (r4-keys-rotate-two-tabs-dead-secret).
+  const ROT = 'lp-keys-rotated', TAB = Math.random().toString(36).slice(2);
   const LIMITS = [['day_usd', 'AI spend per day', '$'], ['total_usd', 'AI spend in total', '$'], ['gpu_day_credits', 'GPU credits per day', ''], ['compute_day_credits', 'Compute credits per day', '']].filter(([id]) => !SOON.some((x) => id.startsWith(x)));
 
   // AI limits are dollars here and credits in the launcher and the CLI (1 credit = $0.01). A limit set there can be under a cent
@@ -24,7 +30,7 @@ window.LPKeys = (() => {
   const ENDS = [['30', '30 days from now'], ['90', '90 days from now'], ['365', 'A year from now'], ['', 'No end date']];
 
   function keys(box, { el, call, token, num, day }) {
-    const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b));
+    const post = (a, b) => call('/v1/web/access/keys/' + a, Object.assign({ token }, b)).then((r) => { if (a === 'rotate' && r && r.secret) { try { localStorage.setItem(ROT, JSON.stringify({ id: b.id, tab: TAB, t: Date.now() })); } catch { /* */ } } return r; });
     const ui = { open: null, secret: null, msg: '', focus: null };
     let data = null;
 
@@ -86,14 +92,14 @@ window.LPKeys = (() => {
       const amt = (unit, n) => (unit === '$' ? '$' + usd(n, num) : num(n));
       const use = LIMITS.filter(([id]) => l[id] != null || u[id]).map(([id, label, unit]) => label + ': ' + amt(unit, u[id] || 0) + (l[id] != null ? ' of ' + amt(unit, l[id]) + (unit === '$' ? ' (' + credits(l[id]) + ' credits)' : '') : ''));
       const zl = [['models', 'Only models'], ['gpus', 'Only GPUs']].filter(([id]) => l[id]).map(([id, t]) => t + ': ' + l[id].join(', '));
-      const tries = Object.values(k.blocked || {}).reduce((n, x) => n + x.tries, 0);
+      const tries = Object.entries(k.blocked || {}).filter(([area]) => area !== 'account').reduce((n, [, x]) => n + x.tries, 0);   // account calls (lp's own) are not something Change can allow
       const act = (a, ask) => async () => {
         if (!window.confirm(ask)) return;
         try { const r = await post(a, { id: k.id }); ui.secret = r.secret ? { id: k.id, text: r.secret } : null; ui.msg = a === 'revoke' ? 'Key deleted. It no longer works.' : ''; load(); } catch (x) { ui.msg = x.message; draw(); }
       };
       if (ended(k)) return gone(k, act);
       return el('div', { class: 'acard k-item' },
-        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: (k.machine ? 'In your workspace · ' : '') + k.hint })),
+        el('div', { class: 'k-top' }, el('b', { text: k.name }), el('code', { text: where(k) + k.hint })),
         el('p', { class: 'k-tags' }, Object.keys(NAMES).map((id) => el('span', { class: 'tag' + (k.services.includes(id) ? ' ok' : ''), text: NAMES[id][0] + (k.services.includes(id) ? '' : ': off') }))),
         use.length ? el('p', { text: use.join(' · ') }) : el('p', { text: 'No limits set. It stops when your own balance runs out.' }),
         zl.length ? el('p', { text: zl.join(' · ') }) : null,
@@ -152,6 +158,15 @@ window.LPKeys = (() => {
       try { data = await post('list', {}); draw(); }
       catch (x) { box.replaceChildren(el('div', { class: 'acard' }, el('h2', { text: 'API keys' }), el('p', { text: x.status === 404 ? 'Keys open very soon.' : x.message }))); }
     }
+    const rotated = (e) => {
+      if (e.key !== ROT || !e.newValue) return;
+      if (!box.isConnected) { window.removeEventListener('storage', rotated); return; }
+      let m = null; try { m = JSON.parse(e.newValue); } catch { return; }
+      if (!m || m.tab === TAB) return;
+      if (ui.secret && ui.secret.id === m.id) { ui.secret = null; ui.msg = 'This key got a newer secret in another tab, so the secret shown here no longer works. Use the one from the other tab.'; }
+      if (data) load();
+    };
+    window.addEventListener('storage', rotated);
     box.replaceChildren(el('p', { text: 'Loading…' })); load();
   }
 
