@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.0.46",
+    "summary": "keyd refuses to put a key into a plain http:// request to another machine (403 https-only, nothing is sent), so an own-provider key with an http:// base URL on your network stops working: use https or a localhost tunnel."
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.0.45",
     "summary": "lp deploy of a static site no longer uploads key or credential files: .npmrc, .netrc, .git-credentials, id_rsa and other SSH keys, *.key, *.pem, *.p12, *.pfx, service-account.json, .env files and dot folders such as .aws/ and .ssh/ stay…"
   },
