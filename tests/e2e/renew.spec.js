@@ -39,7 +39,7 @@ test('signed out: sign-in words for renewing, Google asked with next=machines; a
   const calls = await fake(page);
   await page.goto('/access/?renew=1&next=machines');
   await expect(page.getByRole('heading', { name: 'Sign in to renew.' })).toBeVisible();
-  await expect(page.getByText('renews for 7 more days as soon as you are signed in')).toBeVisible();
+  await expect(page.getByText('renewed if it is in its last 3 days', { exact: false })).toBeVisible();   // not 'renews for 7 more days': only the last 3 days renew (r2-signin-account-page-misleading-text)
   expect(await page.locator('a.gbtn').getAttribute('href')).toContain('/v1/web/google/start?next=machines');
   expect(calls).not.toContain('renew');
   // back from Google in the same tab (the registry's callback: /access#t=<token>&next=machines); the renew wish is kept in this tab
