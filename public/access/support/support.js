@@ -20,7 +20,12 @@
     return d;
   }
   const when = (t) => new Date(t * 1000).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const signin = () => $.replaceChildren(el('h1', { text: 'Support' }), el('p', {}, el('a', { class: 'btn solid', href: '/access', text: 'Sign in to ask a question' })));
+  // Signed out: sign in and come back here (next=support), or write by email: people who cannot sign in need help most
+  // (r2-signin-support-unreachable-signed-out).
+  const signin = () => $.replaceChildren(el('h1', { text: 'Support' }),
+    el('p', {}, el('a', { class: 'btn solid', href: '/access/?next=support', text: 'Sign in to ask a question' })),
+    el('p', { class: 'sup-mail' }, 'Can\'t sign in? Write to ', el('a', { href: 'mailto:hello@logicpacks.io?subject=' + encodeURIComponent('Sign-in help'), text: 'hello@logicpacks.io' }),
+      ' with what happened and the email or @handle you use. Please leave out passwords and keys. We answer by email.'));
   function box(label, button, body) {
     const t = el('textarea', { required: '', maxlength: '4000' }), err = el('p', { class: 'err', role: 'alert' }), b = el('button', { class: 'btn solid go1', text: button });
     return el('form', { class: 'form', onsubmit: async (e) => {
