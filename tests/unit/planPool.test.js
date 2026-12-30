@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { poolFromLive, poolLine, snapOk, tokensWords } from '../../src/planPoolLive.js';
-import { POOL_EQ, POOL_LINE, PLAN_ROWS } from '../../src/hosted.js';
+import { POOL_EQ, POOL_FALLBACK, POOL_LINE, PLAN_ROWS } from '../../src/hosted.js';
 
 // coordinator 2026-12-24: the $1 plan's public numbers follow the registry's live plan. Waleed 29 Dec: GPU minutes exact, never
 // rounded down to 15 minute steps (r1-billing-gpu-minutes-figures-disagree: Pricing 75 or 90 while Billing said 86)
@@ -25,5 +25,7 @@ describe('the $1 plan numbers from the live plan', () => {
     expect(PLAN_ROWS.find((r) => r[0] === 'AI, images and video')[3]).toBe(POOL_LINE);
     expect(POOL_LINE).not.toMatch(/\$/);
     expect(Number.isInteger(POOL_EQ.gpu_minutes) && POOL_EQ.gpu_minutes > 0).toBe(true);
+    // the fallback never promises more than the registry gives: Waleed's exact 86, not the 96 of the registry's offline price
+    expect(POOL_FALLBACK.gpu_minutes).toBe(86);
   });
 });
