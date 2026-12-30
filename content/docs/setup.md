@@ -172,4 +172,4 @@ first workspace with `lp device approve <code>`, then open the link it prints an
 Registry API: `https://api.logicpacks.io` (override with `LP_REGISTRY` or `lp login --registry <url>`).
 
 More: [packs.md](packs.md) (format, routes, verification levels), [spaces.md](spaces.md), [keys.md](keys.md),
-[sharing.md](sharing.md), [security.md](security.md), [updating.md](updating.md), [mcp.md](mcp.md), [protocol.md](protocol.md).
+[sharing.md](sharing.md), [security.md](security.md), [mcp.md](mcp.md), [protocol.md](protocol.md).

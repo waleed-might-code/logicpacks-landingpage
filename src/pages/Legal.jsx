@@ -60,6 +60,15 @@ function Part({ title, children, id }) {
   );
 }
 
+// Turning the pixel off removes what Meta's script kept in this browser, not only its two cookies
+// (r4-site-meta-pixel-optout-localstorage: multiFbc held the ad click id). scripts/measure/measure.js does the same.
+export const PIXEL_KEYS = ['multiFbc', 'lastExternalReferrer', 'lastExternalReferrerTime'];
+export function forgetPixel() {
+  for (const k of PIXEL_KEYS) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* blocked */ } }
+  const h = window.location.hostname.split('.');
+  for (const c of ['_fbp', '_fbc']) for (const d of ['', ...h.slice(1).map((_, i) => `; domain=.${h.slice(i).join('.')}`)]) document.cookie = `${c}=; path=/; max-age=0${d}`;
+}
+
 // This browser's answer (localStorage lp-ads = yes | no). The script on the page (scripts/measure/measure.js) does the rest.
 function AdChoice() {
   const [v, setV] = useState(null);
@@ -71,6 +80,7 @@ function AdChoice() {
   if (v === 'gpc') return <p data-md-skip="true" role="status" className="text-ink">Your browser sends Global Privacy Control, so the pixel is off here.</p>;
   const set = (n) => {
     try { localStorage.setItem('lp-ads', n); } catch { return; }
+    if (n === 'no') forgetPixel();
     window.dispatchEvent(new CustomEvent('lp-ads', { detail: n }));
     setV(n);
   };
@@ -153,7 +163,7 @@ export function Privacy() {
           </p>
           <p>
             In the EU, the EEA, the UK and Switzerland, or when we cannot tell the country, nothing loads unless you say yes. If your browser sends Global
-            Privacy Control, it never loads. Anyone can change their choice here, for this browser. Turning it off also deletes the two cookies.
+            Privacy Control, it never loads. Anyone can change their choice here, for this browser. Turning it off also deletes the two cookies and what Meta&rsquo;s script kept in this browser&rsquo;s storage.
           </p>
           <AdChoice />
         </Part>
@@ -166,6 +176,13 @@ export function Privacy() {
           <p>We delete the messages{MAIL ? ' and the email' : ''} 180 days after the last message or the decision. A request that still waits for a decision is kept until then.{!MAIL ? ' An email you sent with a request is kept as long as that request.' : ' An email that is never confirmed is deleted 14 days after you typed it. An email sent with a request before we had mails is kept as long as that request.'}{MAIL ? ' You can remove your email on the request\u2019s page at any time.' : ''}</p>
         </Part>
       )}
+      {/* r2-site-privacy-missing-cloudflare-rum: the host's page-load beacon (/cdn-cgi/rum), disclosed without naming the host */}
+      <Part title="Page speed" id="speed">
+        <p>
+          Our website host measures how fast our pages load. A page sends one report to logicpacks.io/cdn-cgi/rum with the page address, load
+          times, the browser type and the device&rsquo;s memory size. It sets no cookies and has no account or name in it; we see only totals.
+        </p>
+      </Part>
       <Part title="Your choices">
         <p>
           Remove LogicPacks from your machine with logicpacks uninstall. To delete your @handle and everything the registry holds for it, or to ask

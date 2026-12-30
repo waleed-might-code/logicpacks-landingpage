@@ -66,6 +66,8 @@ a{color:inherit}button{font:inherit;font-weight:600;min-width:56px;padding:7px 1
       if (window.fbq && live) window.fbq('consent', 'revoke');
       const h = location.hostname.split('.');   // Meta's script sets them on the widest domain the browser allows
       for (const c of ['_fbp', '_fbc']) for (const d of ['', ...h.slice(1).map((_, i) => `; domain=.${h.slice(i).join('.')}`)]) document.cookie = `${c}=; path=/; max-age=0${d}`;
+      // and what fbevents.js keeps in storage, the ad click id included (r4-site-meta-pixel-optout-localstorage)
+      for (const k of ['multiFbc', 'lastExternalReferrer', 'lastExternalReferrerTime']) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* blocked */ } }
     }
   }
   addEventListener('lp-ads', (e) => { if ((e.detail === 'yes' && !navigator.globalPrivacyControl) || e.detail === 'no') choose(e.detail); });

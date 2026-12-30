@@ -70,7 +70,7 @@ export const MACHINES = {
     ['ls · credits · images · whoami · help', 'your workspaces, credits and images'],
     ['snapshot [name] · snapshots · restore <snapshot> · snapshots rm <name>', 'instant snapshots (copy-on-write); the last 3 automatic ones on session end are kept too. new --from <snapshot> starts another machine from one. In the browser: the Snapshots tab of each machine'],
     ['archive [workspace] · restore <workspace>', 'compress a workspace to archive storage and bring it back'],
-    ['stop · start · rm <workspace> · size <size>', 'stopped workspaces cost nothing; deleting keeps your named snapshots'],
+    ['stop · start · rm <workspace> · size <size>', 'stopped workspaces use no compute credits; deleting keeps your named snapshots'],
     ['ports · ports add 22', 'the direct ssh port for VS Code / Cursor Remote-SSH (ssh -p 4xxxx dev@m.logicpacks.io)'],
     ['web · jupyter', 'a one-time sign-in link to your workspaces in the browser (machines.techrealm.online, or logicpacks.io/m): terminal, Jupyter, Multiplayer Coding, snapshots and files. VS Code in the browser is coming soon; VS Code or Cursor on your computer connect over Remote-SSH (ports add 22)'],
     ['keys · keys add', 'add another computer\'s ssh key to your account'],
@@ -91,10 +91,10 @@ export const MACHINES = {
     ['large', '4 vCPU, 4 GB RAM, 40 GB disk (students, when capacity allows)', 'uses credits 4x as fast'],
   ],
   credits: [
-    'Same credits as LogicPacks Deploy. A workspace uses credits only while it runs; a stopped workspace costs nothing.',
+    'Same credits as LogicPacks Deploy. A workspace uses compute credits only while it runs; a stopped workspace uses none (only what it stores counts toward storage, below).',   // r2-site-machines-storage-cost-contradiction
     'A workspace stops by itself after 30 minutes with no ssh session and no work (busy CPU counts as work); any ssh brings it back in about a second.',
     `A new key starts as a guest: 1 small workspace, ${MONTHLY_HOURS.guest} active hours a month (UTC calendar month; asleep time does not count), no public ports. Signing in (Google or an email code on logicpacks.io/access) gives more workspaces and public ports. Workspaces: invite code or add credits.`,
-    'Storage (disks, snapshots, archives) is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
+    'Storage counts what you store (your files in workspaces, snapshots and archives), not the size of the disk or the system image, so a fresh 10 GB workspace counts almost nothing. It is free up to 5 GB (3 GB for guests), then 1 credit per GB a day. Stopped workspaces are archived automatically after 14 days (7 for guests) and come back with restore.',
     'At zero credits workspaces stop and are never deleted.',
   ],
   agentsSoon: 'With lp 1.0.22 (next release): logicpacks machine up for agents and scripts, and the same as MCP tools. Until then everything works over ssh.',
@@ -113,7 +113,7 @@ export const MACHINE_DURABILITY = [
   'Your files are never deleted because you ran out of credits: at zero credits a workspace stops and waits for you.',
   'Every session end takes an automatic snapshot (the last 3 are kept), on top of the snapshots you make yourself.',
   'Before a planned stop, every open terminal gets a warning about 6 minutes ahead, with reminders at 5, 2 and 1 minute; then each workspace is snapshotted and stopped. In a power emergency the warning can be shorter.',
-  'Stopped workspaces are archived, not deleted: after 7 days for guests and 14 days with an account. `restore` brings one back, and archives stay restorable for at least 30 days.',
+  'Stopped workspaces are archived, not deleted: after 7 days for guests and 14 days with an account. The restore command brings one back, and archives stay restorable for at least 30 days.',
   'If our main server goes down, cloud servers take over for signed-in people. Workspaces made there are temporary; your own workspaces come back with the main server.',
 ];
 

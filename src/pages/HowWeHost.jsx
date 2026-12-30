@@ -162,7 +162,7 @@ export default function HowWeHost() {
 
       {v ? (
         <Block id="uptime" kicker="Uptime" sprite="scroll" title="Every minute, checked.">
-          <Fig title="Uptime, day by day" caption={`Since ${v.uptime.newFrom}: ${v.uptime.since_new_monitor.up_pct}% over ${v.uptime.newHours} hours. Earlier days have gaps where the monitor was not running.`}>
+          <Fig title="Uptime, day by day" caption={`Since ${v.uptime.newFrom}: ${v.uptime.since_new_monitor.up_pct}% over ${v.uptime.newHours} hours. Earlier days have gaps where the monitor was not running. The status page measures on its own (a check every 2 minutes, over the last 30 days, updated live), so its figure differs from this one.`}>
             <Bars
               testid="uptime-days" unit="minutes (a full day)" n={v.d.n} max={1440} label="Minutes per day the main server answered, did not answer, or has no record"
               series={[{ values: v.d.up_min, color: C.mint }, { values: v.d.down_min, color: C.rose }, { values: v.d.norecord_min, color: '#3a404b' }]}
