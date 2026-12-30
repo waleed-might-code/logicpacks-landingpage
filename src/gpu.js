@@ -31,7 +31,10 @@ export const GRANT_GPUS = ['RTX 3060', 'RTX A4000', 'RTX 4060 Ti', 'RTX 3090', '
 export const ASK_GPUS = ['RTX 3080', 'RTX 4080', 'RTX 5060 Ti', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090', 'RTX A5000', 'A100 PCIE', 'A100 SXM4', 'H100 PCIE', 'H100 SXM', 'H100 NVL', 'H200', 'H200 NVL', 'B200'];
 // /gpu?gpu=RTX%205090#apply opens the form with that card; anything that is not on the lists stays "any".
 export const askedGpu = (search) => { const g = new URLSearchParams(search).get('gpu'); return GRANT_GPUS.includes(g) || ASK_GPUS.includes(g) ? g : 'any'; };
+// lp is what a launch gets without --image (r2-gpu-default-image-lp-undocumented): the standard setup, PyTorch 2.11 on CUDA 12.8
+export const DEFAULT_IMAGE = ['lp', 'the standard setup: PyTorch 2.11, CUDA 12.8; used when you leave out --image'];
 export const IMAGES = [
+  DEFAULT_IMAGE,
   ['pytorch', 'PyTorch 2.5.1, CUDA 12.4, cuDNN 9'],
   ['cuda', 'CUDA 12.4 + cuDNN runtime, Ubuntu 22.04'],
   ['comfyui', 'ComfyUI on PyTorch (UI over an SSH tunnel)'],

@@ -33,12 +33,29 @@ export function query(gpu) {
   };
 }
 
+// Card specs, not the provider's usable memory (r2-site-gpu-vram-a100-h200-wrong: L40S 45, H200 140, A100 SXM4 60 = the median of
+// 40 and 80 GB offers). Each offer is snapped to the nearest real size of its card, then the most common size is shown.
+export const VRAM_SPECS = {
+  'RTX 3060': [12], 'RTX A4000': [16], 'RTX 4060 Ti': [8, 16], 'RTX 3090': [24], 'RTX 4090': [24], 'RTX A6000': [48], L40S: [48], 'RTX 3080': [10, 12],
+  'RTX 4080': [16], 'RTX 5060 Ti': [8, 16], 'RTX 5070 Ti': [16], 'RTX 5080': [16], 'RTX 5090': [32], 'RTX A5000': [24], 'A100 PCIE': [40, 80], 'A100 SXM4': [40, 80],
+  'H100 PCIE': [80], 'H100 SXM': [80], 'H100 NVL': [94], H200: [141], 'H200 NVL': [141], B200: [180],
+};
+export function cardVram(gpu, offers) {
+  const gb = offers.map((o) => Number(o.gpu_ram || 0) / 1024).filter((x) => x > 0);
+  const spec = VRAM_SPECS[gpu];
+  if (!gb.length) return 0;
+  if (!spec) return Math.round(median(gb));
+  const n = {};
+  for (const x of gb) { const v = spec.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a)); n[v] = (n[v] || 0) + 1; }
+  return Number(Object.keys(n).sort((a, b) => n[b] - n[a] || b - a)[0]);
+}
+
 export function summarize(gpu, offers) {
   const p = offers.map((o) => Number(o.dph_total)).filter((x) => x > 0);
   if (!p.length) return { gpu, available: 0, grant_ok: GRANT_GPUS.includes(gpu) };
   return {
     gpu,
-    vram_gb: Math.round(median(offers.map((o) => Number(o.gpu_ram || 0) / 1024))),
+    vram_gb: cardVram(gpu, offers),
     available: p.length,
     lowest_credits_h: c1(Math.min(...p)),
     median_credits_h: c1(median(p)),

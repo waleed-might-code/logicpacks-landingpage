@@ -56,7 +56,7 @@ export function PriceTable({ data }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-[12px] text-faint">{data?.filter}. Refreshed about every {Math.round((data?.refresh_seconds || 1200) / 60)} minutes. JSON: <a href="/gpu.json" className="underline decoration-line underline-offset-4 hover:text-muted">/gpu.json</a>.</p>
+      <p className="mt-3 text-[12px] text-faint">{data?.filter}. The table shows the prices of the time above; the page loads the live prices when it opens. Live copies, refreshed about every {Math.round((data?.refresh_seconds || 1200) / 60)} minutes: <a href="/gpu.json" className="underline decoration-line underline-offset-4 hover:text-muted">/gpu.json</a> and <a href="/gpu.md" className="underline decoration-line underline-offset-4 hover:text-muted">/gpu.md</a>.</p>
     </div>
   );
 }
@@ -80,12 +80,13 @@ function GrantForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idea: withLinkedIn(f.get('idea'), f.get('linkedin')), github: f.get('github'), sdg: f.get('sdg') || null, gpu: f.get('gpu'), minutes: Number(f.get('minutes')), email: f.get('email') || undefined, once: key.current }),
       });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(d.error || `The grant service did not answer (error ${r.status}). Your text is kept: try again in a minute.`), { ours: true });
       setState({ busy: false, err: null, done: d });
       sent('gpu_grant');
     } catch (err) {
-      setState({ busy: false, err: String(err.message || err), done: null });
+      // a network failure is the browser's own TypeError ('Failed to fetch'): plain words instead (r2-site-gpu-form-raw-fetch-error)
+      setState({ busy: false, err: err && err.ours ? String(err.message) : 'We could not reach LogicPacks. Check your connection; your text is kept, so try again.', done: null });
     }
   };
   if (state.done) {
