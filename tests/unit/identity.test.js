@@ -81,7 +81,7 @@ describe('/j/<code> join pages', () => {
     stubApi({});
     const a = await identityRoute(req('/j/LP-AAAA-BBBB-CCCC'), {});
     expect(a.status).toBe(404);
-    expect(await a.text()).toContain('This link is not valid');
+    expect(await a.text()).toContain('This link is used up or revoked');
     expect(await identityRoute(req('/j/not-a-code'), {})).toBeNull(); // not ours: the rest of the site (or the converter) decides
   });
   it('leaves other paths alone', async () => {

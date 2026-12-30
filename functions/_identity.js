@@ -91,9 +91,13 @@ function joinPrompt(link) {
   return `Use LogicPacks to join this link: ${link}. Read https://logicpacks.io/setup.md first, then run: logicpacks join ${link}`;
 }
 
+// The same words as lp ('used up or revoked'), for every bad code alike, so the page tells nobody which one it was (no oracle)
+// (r2-packs-sharing-ledger-wording-r2, item h: agents read '# Not found').
+const LINK_GONE = 'This link is used up or revoked';
+const LINK_GONE_WHY = 'A link works a set number of times, and whoever made it can revoke it. It may also have expired, or the address may be mistyped. Ask whoever shared it for a new one.';
 function linkInvalid(md) {
-  if (md) return text('# Not found\n\nThis LogicPacks link is not valid. Ask whoever shared it for a new one.\n', 404, 'text/markdown; charset=utf-8', PRIVATE);
-  return page('Link not valid · LogicPacks', '<h1>This link is not valid</h1><p class="muted">It may be mistyped, used up, expired or revoked. Ask whoever shared it for a new one.</p>', 404, PRIVATE);
+  if (md) return text(`# ${LINK_GONE}\n\n${LINK_GONE_WHY}\n\nHow sharing works: ${SITE}/docs/sharing\n`, 404, 'text/markdown; charset=utf-8', PRIVATE);
+  return page('Link used up or revoked · LogicPacks', `<h1>${LINK_GONE}</h1><p class="muted">${LINK_GONE_WHY}</p><p><a href="/packs">Browse public packs</a></p>`, 404, PRIVATE);
 }
 
 function what(info) {
