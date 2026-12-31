@@ -274,12 +274,32 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
   });
 
-  test('the download page offers the Mac and Windows installers', async ({ page }) => {
+  test('the download page: install lpc, the line for this system, copy, checksums, and the scripts it names', async ({ page, context, request }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/download');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Download LogicPacks.');
-    await expect(page).toHaveTitle('Download LogicPacks');
-    await expect(page.getByRole('link', { name: 'Download .dmg' })).toHaveAttribute('href', /^https:\/\/downloads\.logicpacks\.io\/mac\/LogicPacks-[\d.]+-arm64\.dmg/);
-    await expect(page.getByRole('link', { name: 'Download .exe' })).toHaveAttribute('href', /^https:\/\/downloads\.logicpacks\.io\/win\/LogicPacks-[\d.]+-x64\.exe/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install lpc.');
+    await expect(page).toHaveTitle('Install lpc · LogicPacks');
+    // the system is detected after load (Playwright's Desktop Chrome sends a Windows user agent)
+    await expect(page.getByRole('tabpanel')).toHaveAttribute('data-os', 'windows');
+    await expect(page.getByRole('tab', { name: 'Windows' })).toHaveAttribute('aria-selected', 'true');
+    await page.getByRole('tab', { name: 'Linux' }).click();
+    await expect(page.getByRole('tabpanel')).toContainText('curl -fsSL https://logicpacks.io/install.sh | sh');
+    await page.getByRole('tab', { name: 'Windows' }).click();
+    const win = page.getByRole('tabpanel');
+    await expect(win).toContainText('irm https://logicpacks.io/install.ps1 | iex');
+    await win.getByRole('button', { name: 'Copy' }).first().click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('irm https://logicpacks.io/install.ps1 | iex');
+    await page.getByRole('tab', { name: 'macOS' }).click();
+    await expect(page.getByRole('tabpanel')).toContainText('brew install tech-realm/tap/lpc');
+    await expect(page.getByTestId('cloud-soon')).toHaveText('Cloud coming soon');
+    // the checksums on the page are the files served next to them
+    const sh = await (await request.get('/install.sh')).text();
+    expect(sh.startsWith('#!/bin/sh')).toBe(true);
+    const sum = (await (await request.get('/install.sh.sha256')).text()).split(' ')[0];
+    await expect(page.getByTestId('checksums')).toContainText(sum);
+    const ps = await request.get('/install.ps1');
+    expect(ps.ok()).toBe(true);
+    expect(await ps.text()).toContain('uv tool install');
   });
 
   for (const path of ['/build', '/build/clean-energy', '/install', '/install/git', '/thesis', '/protocol', '/learn', '/learn/share-safely', '/about', '/how-it-works', '/spaces', '/docs', '/docs/keys', '/overview', '/download', '/new', '/story', '/research', '/pricing', '/whats-new']) {

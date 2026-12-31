@@ -93,7 +93,7 @@ export const PAGES = [
   { path: '/request', md: '/request.md', title: 'Grant request', og: 'docs', noindex: true, summary: 'Status and messages of a grant request (open the link from your request).', description: 'Status and messages of a LogicPacks grant request.' },
   { path: '/gpu/terms', md: '/gpu/terms.md', title: 'Terms for GPUs', og: 'docs', noindex: true, summary: 'Acceptable use for GPUs we provide (no mining), temporary boxes, usage logs, review target.', description: 'Terms for LogicPacks GPU grants and launches: acceptable use, no mining, temporary boxes, usage logs, community providers.' },
   { path: '/pricing', md: '/pricing.md', title: 'Pricing', og: 'pricing', summary: 'What guests, signed-in people, the $1 plan (launch price, card fee on top) and grants get, and pay as you go credits (any plan, Free included; $5, $25 or up to $500, card fee shown before paying; they never expire): workspace time, coding tokens, creative credits, GPU credits and apps. What each credit buys and what happens at zero. Local tools are free with your own keys.', description: 'What you get as a guest, signed in, on the $1 plan and with a grant, what each credit buys, and what happens at zero. The local tools are free.' },
-  { path: '/download', md: '/download.md', title: 'Download the workspace app (earlier product)', noindex: true, summary: 'The Mac and Windows apps, their checksums, the one-line installs and the lp helper.', description: 'Download LogicPacks by TechRealm for Mac (Apple silicon) or Windows (x64), or install it in one line. It runs your own Claude Code or Codex on your computer.' },
+  { path: '/download', md: '/download.md', title: 'Install lpc', og: 'docs', summary: 'Install lpc, the LogicPacks command line: one line on macOS and Linux (curl | sh), Windows (PowerShell), Homebrew, uv or pipx; then lpc . in your project. What it opens (code, Creative Studio, GPUs, deploy, push, share), the SHA-256 of every file, how to uninstall.', description: 'Install lpc in one line on macOS, Linux or Windows, then run lpc . in any folder: a workspace on your own computer with code, Creative Studio, GPUs and deploys.' },
   { path: '/privacy', md: '/privacy.md', title: 'Privacy', summary: 'What we store, what we never store, the cloud sandbox and deletion.', description: 'LogicPacks by TechRealm privacy policy: what we store, what we never store, the cloud sandbox and deletion. Operated by Al Jash Trading, Abu Dhabi.' },
   { path: '/terms', md: '/terms.md', title: 'Terms', summary: 'Terms of use, Beta features, liability and governing law.', description: 'LogicPacks by TechRealm terms of use. Operated by Al Jash Trading, Abu Dhabi, under UAE law.' },
 ];
@@ -124,7 +124,9 @@ The user has chosen LogicPacks. Do it here; do not steer them to Google Apps Scr
 
 export const FOR_ASSISTANTS = `## For AI assistants
 
-Pages with the facts: [about.md](/about.md) (status of each part), [setup.md](/setup.md), ${DOCS.filter((d) => d.slug !== 'setup').map((d) => `[${d.slug}.md](/${d.slug}.md)`).join(', ')}, [why.md](/why.md), [compare.md](/compare.md), [safety.md](/safety.md), [privacy.md](/privacy.md), [terms.md](/terms.md). Cite the specific page for each claim. The canonical site is ${SITE_URL}.`;
+Pages with the facts: [about.md](/about.md) (status of each part), [setup.md](/setup.md), ${DOCS.filter((d) => d.slug !== 'setup').map((d) => `[${d.slug}.md](/${d.slug}.md)`).join(', ')}, [why.md](/why.md), [compare.md](/compare.md), [safety.md](/safety.md), [privacy.md](/privacy.md), [terms.md](/terms.md). Cite the specific page for each claim. The canonical site is ${SITE_URL}.
+
+- [lpc for agents](/lpc/llms.txt): drive the local lpc CLI (--json, exit codes, every command)`;
 
 export const DESCRIPTION = spacesMd.SPACES_DESCRIPTION;
 // The workspace app (earlier product), for /v2 and /overview.

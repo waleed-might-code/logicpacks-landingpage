@@ -5,7 +5,7 @@ const pub = (f) => readFileSync('public/' + f, 'utf8');   // vitest runs from th
 
 // Low-bug sweep (29 Dec), e2e-swarm/bugs/r1-*.md: one test per bug that is checked without a browser.
 describe('r1-site-install-fallback-manifest-404: the installers only try manifests that exist', () => {
-  for (const f of ['install.sh', 'lp.sh', 'install.ps1', 'lp.ps1', 'start.ps1']) {
+  for (const f of ['lp.sh', 'lp.ps1', 'start.ps1']) {
     it(f, () => {
       const s = pub(f);
       expect(s).toContain('https://downloads.logicpacks.io/lp/latest.json');

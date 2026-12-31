@@ -1,7 +1,7 @@
 // Pull the shipped Spaces 1.0 pieces into the site from the other builds:
 //   core    ../logicpacks-spaces/install/setup.md (install bootstrap) + docs/setup.md (agent phrasebook) -> content/docs/setup.md
 //           ../logicpacks-spaces/docs/{spaces,packs,keys,sharing,security}.md                       -> content/docs/
-//           ../logicpacks-spaces/install/lp.sh, lp.ps1                                               -> public/
+//           ../logicpacks-spaces/install/lp.sh, lp.ps1, install.sh, install.ps1 (lpc)                 -> public/
 //   content ../spaces/export/spaces.json, outcomes-stats.json                                         -> content/, public/
 // Missing sources are reported and left alone. After syncing, flip LIVE flags in
 // src/release.js only for parts verified from the site's own URLs.
@@ -51,9 +51,9 @@ if (machines) {
   console.log(`${machines} -> content/docs/machines.md`);
 }
 for (const f of ['lp.sh', 'lp.ps1', 'app.sh']) copy(pick(join(core, 'install', f)), `public/${f}`);
-// One installer, several names: /install (and /start, served by functions/_middleware.js) = install.sh = lp.sh;
-// install.ps1 = start.ps1 = lp.ps1. The old workspace-app installers live at /download/install.sh|.ps1.
-for (const [from, to] of [['lp.sh', 'install.sh'], ['lp.ps1', 'install.ps1'], ['lp.ps1', 'start.ps1']]) copy(pick(join(core, 'install', from)), `public/${to}`);
+// The lpc installers: /install (functions/_middleware.js) = install.sh, install.ps1. The lp start flow: /start = lp.sh,
+// start.ps1 = lp.ps1. The old workspace-app installers live at /download/install.sh|.ps1.
+for (const [from, to] of [['install.sh', 'install.sh'], ['install.ps1', 'install.ps1'], ['lp.ps1', 'start.ps1']]) copy(pick(join(core, 'install', from)), `public/${to}`);
 copy(pick(join(lp, 'spaces', 'export', 'spaces.json')), 'content/spaces.json');
 // Verified-outcome stats from the harvester (only unique L2+ is shown on the site).
 copy(pick(join(lp, 'spaces', 'export', 'outcomes-stats.json')), 'public/outcomes-stats.json');

@@ -1,9 +1,17 @@
 {
   "install.sh": {
+    "sha256": "5a5774b4ed4bf1d2dfbe403f5174d66eaac87009a091e3299a5607bf7237e1b9",
+    "lines": 226
+  },
+  "install.ps1": {
+    "sha256": "8374c7c4055215bed1429b6afced1bc44530bb54c0b6fd1429ce8b35bead402c",
+    "lines": 190
+  },
+  "lp.sh": {
     "sha256": "329b226e14abb03939dcc2c1ab26c3a1a8abfc7ad319884643775e0f58da860d",
     "lines": 258
   },
-  "install.ps1": {
+  "lp.ps1": {
     "sha256": "8cfae5d1f3d56951534f24a1f1960c4d6d86095be715399fb5970b3914dcc878",
     "lines": 244
   }

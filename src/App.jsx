@@ -58,7 +58,7 @@ function HomeHop() {
   useEffect(() => { window.location.replace('/'); }, []);
   return <div className="min-h-screen bg-[#0f0f0e]" />;
 }
-const LEGACY = new Set(['/overview', '/download', '/new', '/privacy', '/terms', '/pricing-old', '/story', '/releases', '/whats-new']);
+const LEGACY = new Set(['/overview', '/new', '/privacy', '/terms', '/pricing-old', '/story', '/releases', '/whats-new']);
 import Thesis from './pages/Thesis';
 import { DocPage, DocsIndex } from './pages/Docs';
 
@@ -77,7 +77,7 @@ const TITLES = {
   '/spaces/all': 'Spaces for teams and agencies · LogicPacks',
   '/docs': 'Docs · LogicPacks',
   '/overview': 'LogicPacks workspace app',
-  '/download': 'Download LogicPacks',
+  '/download': 'Install lpc · LogicPacks',
   '/new': 'What\'s new in LogicPacks',
   '/privacy': 'Privacy · LogicPacks by TechRealm',
   '/terms': 'Terms · LogicPacks by TechRealm',
@@ -162,6 +162,7 @@ export default function App() {
   if (pathname === '/for-everyone') return <ForEveryone />;
   if (pathname === '/status') return <Status />;
   if (pathname === '/start') return <Start />;
+  if (pathname === '/download' || pathname === '/download/') return <Download />;
   if (pathname === '/deploy') return <Deploy />;
   if (pathname === '/changelog') return <Changelog />;
   if (pathname === '/thesis') return <Thesis />;
@@ -187,7 +188,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/overview" element={<Landing />} />
-          <Route path="/download" element={<Download />} />
           <Route path="/new" element={<WhatsNew />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

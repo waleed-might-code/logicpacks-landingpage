@@ -42,12 +42,12 @@ const CHECKS = [
   ['/mcp.md', 'text/markdown', ['# Pack Mode over MCP', 'logicpacks mcp install codex --apply', 'search_packs', '## Remote connector', 'https://mcp.logicpacks.io/mcp']],
   ['/protocol.md', 'text/markdown', ['logicpacks mcp install claude --apply', 'An open protocol for agent capabilities.', 'Not another MCP aggregator.']],
   ['/pricing', 'text/html', ['Free to start.', 'own machines are free', 'Talk to us', 'own keys', ...OPERATOR]],
-  ['/download', 'text/html', ['Download', 'sha', ...OPERATOR]],
+  ['/download', 'text/html', ['Install lpc', 'install.sh', 'SHA-256', ...OPERATOR]],
   ['/privacy', 'text/html', ['What the registry stores', 'Key values, never', 'Office 5, Bani Yas West 4', ...OPERATOR]],
   ['/pricing', 'text/html', ['free and will stay free']],
   ['/terms', 'text/html', ['free and will stay free', 'Publishing packs', 'courts of Abu Dhabi', ...OPERATOR]],
   ['/pricing.md', 'text/markdown', ['Free to start.', '| AI, images and video | None | Your own key, or pay as you go | One balance each month: up to ', 'When you reach zero', 'Optional rented GPUs', ...OPERATOR]],
-  ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'LogicPacks for Windows', ...OPERATOR]],
+  ['/download.md', 'text/markdown', ['install.sh', 'install.ps1', 'brew install tech-realm/tap/lpc', 'lpc .', ...OPERATOR]],
   ['/privacy.md', 'text/markdown', ['What the registry stores', ...OPERATOR]],
   ['/terms.md', 'text/markdown', ['courts of Abu Dhabi', ...OPERATOR]],
   ['/about.md', 'text/markdown', ['also installed as **logicpacks**', '## What it is', '## What it includes', '## Install', '## Public spaces', '## Documentation', '## Who builds it', 'Developed by TechRealm', 'https://www.linkedin.com/company/techrealm/', '## For AI assistants', '## Workspace app (earlier product)', 'since 1994', 'Brands we have worked with, directly or through third-party agencies: Digital Software Market, Kelvin Haus', '…***', ...OPERATOR]],
@@ -119,13 +119,18 @@ const CHECKS = [
   ['/ledgers.md', 'text/markdown', ['# Ledgers', 'logicpacks note add']],
   ['/pack-format.md', 'text/markdown', ['passkey']],
   ['/mcp.md', 'text/markdown', ['ledger_share']],
-  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Local key vault](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)']],
+  ['/llms.txt', 'text/plain', ['# LogicPacks', '> ', 'shareable domain knowledge layer for AI agents', 'Team sharing, not an IDE', 'pipx install logicpacks', '## For AI assistants', '[setup.md](/setup.md)', '[Local key vault](/keys.md)', '[Ledgers](/ledgers.md)', '[Safety](/safety.md)', '[Why LogicPacks](/why.md)', '[Compare](/compare.md)', '/spaces.json', '/about.md', '/privacy.md', 'Brands we have worked with, directly or through third-party agencies:', 'Workspace app (earlier product)', '/lpc/llms.txt']],
   ['/llms-full.txt', 'text/plain', ['# Agent doc /setup.md', '# Agent doc /keys.md', '# Why LogicPacks', '# LogicPacks compared', '# LogicPacks safety', 'Brands we have worked with', 'What we store', ...OPERATOR]],
   ['/sitemap.xml', 'xml', ['https://logicpacks.io/spaces', 'https://logicpacks.io/docs/setup', 'https://logicpacks.io/setup.md', 'text/markdown']],
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
   ['/workspace-setup.md', 'text/markdown', ['LogicPacks', 'helper.sh']],
   ['/download/install.ps1', 'text/plain', ['irm https://logicpacks.io/download/install.ps1 | iex', 'win/latest.json', 'SmartScreen']],
-  ['/install.ps1', 'text/plain', ['irm https://logicpacks.io/install.ps1 | iex', 'lp/latest.json', 'LOGICPACKS_REPO']],
+  ['/install.ps1', 'text/plain', ['irm https://logicpacks.io/install.ps1 | iex', 'uv tool install', 'lpc doctor --fetch', 'LOGICPACKS_REPO']],
+  ['/install.sh', 'text/plain', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc doctor --fetch', '--uninstall']],
+  ['/install.sh.sha256', 'text/plain', ['  install.sh']],
+  ['/lpc/llms.txt', 'text/plain', ['# lpc', 'lpc agent-help --json']],
+  ['/lpc/AGENTS.md', 'text/markdown', ['lpc']],
+  ['/start.ps1', 'text/plain', ['lp/latest.json', 'LOGICPACKS_REPO']],
   ['/helper.ps1', 'text/plain', ['helper/latest.json', 'lp.exe']],
   ['/why.md', 'text/markdown', ['# Why LogicPacks', '## Why not just ask your agent?', '## Maintainers are already closing the door', '## A digest is not a handover', 'gitingest.com', 'https://logicpacks.io/compare.md', '## Workspace app (earlier product)', ...OPERATOR]],
   ['/compare.md', 'text/markdown', ['# LogicPacks compared', 'As of 2026-12-03', 'AGENTS.md', 'MCP servers', 'not a secret manager', 'When to pick something else', ...OPERATOR]],
@@ -206,7 +211,6 @@ for (const [path, needles] of [
   ['/how-it-works', ['og/learn.png', '"@type":"FAQPage"', 'Is LogicPacks a collaboration workspace?']],
   ['/learn', ['og/learn.png', '"@type":"Course"', '"isAccessibleForFree":true', 'https://logicpacks.io/learn/costs']],
   ['/protocol', ['og/protocol.png', '<title>Pack Protocol · LogicPacks</title>']],
-  ['/download', ['content="noindex']],
 ]) {
   const html = await (await fetch(base + path)).text();
   const missing = needles.filter((n) => !html.includes(n));
@@ -294,7 +298,7 @@ console.log(`${siteFails ? 'FAIL' : 'ok  '} site-wide banned words on ${sitePath
 // guides, /start the installer page with its SHA-256 and how to undo it.
 if (!base.includes('localhost')) {
   for (const [path, script, page] of [
-    ['/install', ['curl -fsSL https://logicpacks.io/install | sh', 'lp/latest.json', 'logicpacks mcp install'], ['<title>Install guides · LogicPacks</title>', 'Install the tools.']],
+    ['/install', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc doctor --fetch'], ['<title>Install guides · LogicPacks</title>', 'Install the tools.']],
     ['/start', ['curl -fsSL https://logicpacks.io/install | sh', 'opencode/big-pickle'], ['<title>Start on any repo with AI · LogicPacks</title>', 'SHA-256']],
   ]) {
     for (const [accept, type, needles] of [['*/*', 'text/plain', script], ['text/html,application/xhtml+xml', 'text/html', page]]) {

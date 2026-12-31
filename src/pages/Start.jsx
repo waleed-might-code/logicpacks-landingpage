@@ -3,7 +3,8 @@ import { ANY_OS_ADD, LIVE } from '../release';
 import SUMS from '../installSums.json';
 
 // /start (also /install in a browser): the one-line installer. curl gets the script itself (functions/_middleware.js);
-// this page says what it does, shows its SHA-256 and how to undo it. Script source: install/lp.sh in Tech-Realm/logicpacks-cli.
+// this page says what it does, shows its SHA-256 and how to undo it. Script source: install/lp.sh in Tech-Realm/logicpacks-cli
+// (/install.sh is the lpc installer now; given a repo or --start it hands over to lp.sh, so these lines keep working).
 export const START = {
   line: 'curl -fsSL https://logicpacks.io/install | sh -s -- github.com/owner/repo',
   cliOnly: 'curl -fsSL https://logicpacks.io/install | sh',
@@ -99,13 +100,13 @@ export default function Start() {
           <h2 style={serif} className="text-[36px] leading-none text-ink md:col-span-4">Read it first</h2>
           <div className="min-w-0 space-y-4 text-[15px] leading-relaxed text-muted [overflow-wrap:anywhere] md:col-span-8">
             <p>
-              The script is <a className={link} href="/install.sh">/install.sh</a> ({SUMS['install.sh'].lines} lines of plain sh). /install, /start and /lp.sh serve the same file.
-              Windows: <a className={link} href="/install.ps1">/install.ps1</a>.
+              The script is <a className={link} href="/lp.sh">/lp.sh</a> ({SUMS['lp.sh'].lines} lines of plain sh); /start serves the same file. /install is the lpc installer: given a repo it runs this script.
+              Windows: <a className={link} href="/start.ps1">/start.ps1</a>.
             </p>
-            <p className="break-all font-mono text-[12px] text-ink" data-testid="sha-sh">SHA-256 install.sh {SUMS['install.sh'].sha256}</p>
-            <p className="break-all font-mono text-[12px] text-ink" data-testid="sha-ps1">SHA-256 install.ps1 {SUMS['install.ps1'].sha256}</p>
+            <p className="break-all font-mono text-[12px] text-ink" data-testid="sha-sh">SHA-256 lp.sh {SUMS['lp.sh'].sha256}</p>
+            <p className="break-all font-mono text-[12px] text-ink" data-testid="sha-ps1">SHA-256 lp.ps1 {SUMS['lp.ps1'].sha256}</p>
             <p>To check the file before you run it:</p>
-            <Cmd text="curl -fsSL https://logicpacks.io/install.sh -o install.sh && shasum -a 256 install.sh && sh install.sh github.com/owner/repo" />
+            <Cmd text="curl -fsSL https://logicpacks.io/lp.sh -o lp.sh && shasum -a 256 lp.sh && sh lp.sh github.com/owner/repo" />
             <p>
               Options: <code className="font-mono text-ink">-y</code> answers yes, <code className="font-mono text-ink">--agent opencode|claude|codex|cursor</code> picks the agent, <code className="font-mono text-ink">--model provider/model</code> sets the OpenCode model.
               Without a repo, it asks you for one or starts an empty project.

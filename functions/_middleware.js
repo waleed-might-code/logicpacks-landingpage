@@ -109,8 +109,8 @@ import { withLiveGpu } from './_gpuMd.js';
 import { oldRedirect } from '../src/oldRedirects.js';
 import { gpuPricesResponse } from './api/gpu-prices.js';
 
-// One-line installer: `curl -fsSL logicpacks.io/install | sh` (and /start) gets the script; a browser asking for HTML
-// gets the page (/start: what it does, the checksum, how to undo; /install: the install guides). Same file as /install.sh and /lp.sh.
+// One-line installers: `curl -fsSL logicpacks.io/install | sh` gets the lpc installer (= /install.sh), /start the lp start flow
+// (= /lp.sh); a browser asking for HTML gets the page (/start: what it does, the checksum, how to undo; /install: the install guides).
 async function installerRoute(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
@@ -118,7 +118,7 @@ async function installerRoute(request, env) {
   const accept = request.headers.get('Accept') || '';
   // browsers and agents asking for markdown get the pages (/install = install guides, /start = this installer's page)
   if (accept.includes('text/html') || accept.includes('text/markdown')) return null;
-  const res = await env.ASSETS.fetch(new URL('/install.sh', url));
+  const res = await env.ASSETS.fetch(new URL(path === '/start' ? '/lp.sh' : '/install.sh', url));
   return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60', Vary: 'Accept', 'X-Content-Type-Options': 'nosniff' } });
 }
 
