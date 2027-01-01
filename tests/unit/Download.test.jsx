@@ -161,14 +161,18 @@ describe('the install script routes', () => {
 
 describe('lpc for agents (M14b files)', () => {
   const headers = readFileSync('public/_headers', 'utf8');
+  // the llms.txt full-reference link points at a file this site serves
+  const llmsFullLinked = () => readFileSync('public/lpc/llms.txt', 'utf8').includes('https://logicpacks.io/lpc/llms-full.md') && readFileSync('public/lpc/llms-full.md', 'utf8').startsWith('# ');
   it('serves /lpc/llms.txt and /lpc/AGENTS.md with their types', () => {
     expect(headers).toMatch(/\/lpc\/llms\.txt\n  Content-Type: text\/plain; charset=utf-8/);
     expect(headers).toMatch(/\/lpc\/AGENTS\.md\n  Content-Type: text\/markdown; charset=utf-8/);
+    expect(headers).toMatch(/\/lpc\/llms-full\.md\n  Content-Type: text\/markdown; charset=utf-8/);
+    expect(llmsFullLinked()).toBe(true);
     const llms = readFileSync('public/lpc/llms.txt', 'utf8');
     expect(llms.startsWith('# lpc\n')).toBe(true);
     expect(llms).toContain('lpc agent-help --json');
     expect(readFileSync('public/lpc/AGENTS.md', 'utf8')).toContain('lpc');
-    for (const f of ['public/lpc/llms.txt', 'public/lpc/AGENTS.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/downloads\.logicpacks\.io|[\u2013\u2014]/);
+    for (const f of ['public/lpc/llms.txt', 'public/lpc/AGENTS.md', 'public/lpc/llms-full.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/downloads\.logicpacks\.io|[\u2013\u2014]/);
   });
   it('the main llms.txt points agents at it', async () => {
     const { FOR_ASSISTANTS } = await import('../../src/agent.js');

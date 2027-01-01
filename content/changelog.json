@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "version": "1.1.1",
+    "summary": "lpc gpu rents on RunPod, Lambda, TensorDock and Modal too, with your own key or token (--provider, or the cheapest ready one), next to Vast.ai and LogicPacks credits."
+  },
+  {
     "date": "2027-01-01",
     "version": "1.1.0",
     "summary": "New: lpc, LogicPacks on your own computer. lpc . opens a folder's workspace in your browser, with your own AI keys or local models (Ollama, LM Studio). pipx install logicpacks gives you lpc next to lp;"

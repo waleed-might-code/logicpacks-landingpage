@@ -25,7 +25,7 @@
 # The older `lp` start flow is still here: `sh -s -- github.com/owner/repo` (or --start) runs https://logicpacks.io/lp.sh.
 set -eu
 
-LPC_VERSION_PIN="1.1.0"   # the logicpacks release this installer installs (bumped at each release)
+LPC_VERSION_PIN="1.1.1"   # the logicpacks release this installer installs (bumped at each release)
 UV_VERSION="0.14.0"       # uv used when none is installed; SHA-256 from its GitHub release
 SITE="${LOGICPACKS_SITE:-https://logicpacks.io}"
 LP_DIR="$HOME/.logicpacks"
@@ -33,6 +33,37 @@ MARK="# lpc (LogicPacks)"
 
 say() { printf '%s\n' "$*"; }
 warn() { printf 'lpc install: %s\n' "$*" >&2; }
+
+# >>> lpc-clash-check (copied from install/distros/clash-check.sh by install/distros/meta.py; edit it there)
+lpc_clash_check() {
+    # lpc_clash_check [PATHLIST]: walk PATHLIST (default $PATH) in order and find the first executable lpc.
+    # Sets LPC_CLASH_FIRST (that file, or empty) and LPC_CLASH_OTHERS (non-LogicPacks lpc files, space separated).
+    # Returns 0 when the first lpc is LogicPacks, 1 when another lpc comes first, 2 when there is no lpc at all.
+    LPC_CLASH_FIRST=""
+    LPC_CLASH_OTHERS=""
+    _lcc_rc=2
+    _lcc_seen=" "
+    _lcc_rest="${1-$PATH}:"
+    while [ -n "$_lcc_rest" ]; do
+        _lcc_d=${_lcc_rest%%:*}
+        _lcc_rest=${_lcc_rest#*:}
+        [ -n "$_lcc_d" ] || continue
+        _lcc_f="${_lcc_d%/}/lpc"
+        [ -f "$_lcc_f" ] && [ -x "$_lcc_f" ] || continue
+        _lcc_r=$(readlink -f "$_lcc_f" 2>/dev/null) || _lcc_r=""
+        [ -n "$_lcc_r" ] || _lcc_r=$_lcc_f
+        case "$_lcc_seen" in *" $_lcc_r "*) continue ;; esac
+        _lcc_seen="$_lcc_seen$_lcc_r "
+        if grep -qi logicpacks "$_lcc_r" 2>/dev/null; then
+            [ -n "$LPC_CLASH_FIRST" ] || { LPC_CLASH_FIRST=$_lcc_f; _lcc_rc=0; }
+        else
+            LPC_CLASH_OTHERS="$LPC_CLASH_OTHERS${LPC_CLASH_OTHERS:+ }$_lcc_f"
+            [ -n "$LPC_CLASH_FIRST" ] || { LPC_CLASH_FIRST=$_lcc_f; _lcc_rc=1; }
+        fi
+    done
+    return $_lcc_rc
+}
+# <<< lpc-clash-check
 fail() { printf 'lpc install: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -203,6 +234,17 @@ case ":$PATH:" in *":$BIN:"*) ;; *)
   fi
   NEW_SHELL=1 ;;
 esac
+
+# another program called lpc (the CUPS printer tool: /usr/sbin/lpc on macOS and Debian/Ubuntu, /usr/bin/lpc on Arch and
+# Fedora) may come before $BIN on PATH; then typing lpc runs the printer tool. Say so plainly (docs/lpc/name-clash.md).
+CPATH="$PATH"; [ -n "$NEW_SHELL" ] && [ -z "$NO_PATH" ] && CPATH="$BIN:$PATH"
+CLASH=0; lpc_clash_check "$CPATH" || CLASH=$?
+if [ "$CLASH" = 1 ]; then
+  case "$BIN" in "$HOME"/*) SHOWN="\$HOME/${BIN#"$HOME"/}" ;; *) SHOWN="$BIN" ;; esac
+  warn "\`lpc\` runs $LPC_CLASH_FIRST here, another program with the same name (usually the CUPS printer tool; printing uses it, leave it)."
+  warn "Put LogicPacks first: add this line LAST in your shell file (~/.zshrc, ~/.bashrc):  export PATH=\"$SHOWN:\$PATH\""
+  warn "or call it by its full path: $LPC"
+fi
 
 # remember how lpc was installed (lpc update reads it)
 mkdir -p "$LP_DIR"

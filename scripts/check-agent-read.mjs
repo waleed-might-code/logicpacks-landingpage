@@ -130,6 +130,7 @@ const CHECKS = [
   ['/install.sh.sha256', 'text/plain', ['  install.sh']],
   ['/lpc/llms.txt', 'text/plain', ['# lpc', 'lpc agent-help --json']],
   ['/lpc/AGENTS.md', 'text/markdown', ['lpc']],
+  ['/lpc/llms-full.md', 'text/markdown', ['lpc', 'exit']],
   ['/start.ps1', 'text/plain', ['lp/latest.json', 'LOGICPACKS_REPO']],
   ['/helper.ps1', 'text/plain', ['helper/latest.json', 'lp.exe']],
   ['/why.md', 'text/markdown', ['# Why LogicPacks', '## Why not just ask your agent?', '## Maintainers are already closing the door', '## A digest is not a handover', 'gitingest.com', 'https://logicpacks.io/compare.md', '## Workspace app (earlier product)', ...OPERATOR]],
