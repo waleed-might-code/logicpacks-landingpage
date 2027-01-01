@@ -179,7 +179,7 @@ fi
 BIN="$("$UV" tool dir --bin 2>/dev/null)" || fail "uv tool dir --bin failed."
 LPC="$BIN/lpc"
 if [ ! -x "$LPC" ]; then
-  [ -z "$HAD" ] && "$UV" tool uninstall logicpacks >/dev/null 2>&1 || true   # leave nothing half-done behind
+  if [ -z "$HAD" ]; then "$UV" tool uninstall logicpacks >/dev/null 2>&1 || true; fi   # leave nothing half-done behind
   fail "$SPEC has no lpc command ($LPC). Pick a newer version: --version X.Y.Z"
 fi
 LPC_V="$("$LPC" --version 2>/dev/null)" || fail "lpc was installed but does not run: $LPC --version"
