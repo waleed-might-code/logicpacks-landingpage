@@ -10,7 +10,7 @@
 #      Python 3.12 that uv manages (no system Python needed). uv checks every file against the hashes PyPI lists.
 #      This gives you `lpc` (and `logicpacks`).
 #   3. puts uv's tool folder (`uv tool dir --bin`, usually %USERPROFILE%\.local\bin) on your user PATH.
-#   4. `lpc doctor --fetch`: downloads the native parts lpc runs (the workspace server and Creative Studio) for this
+#   4. `lpc update`: downloads the native parts lpc runs (the workspace server and Creative Studio) for this
 #      computer from the LogicPacks GitHub releases, each checked against its SHA-256, into %USERPROFILE%\.logicpacks\bin.
 #   5. prints the next step: `lpc .` in your project folder (and `lpc login`, optional).
 #
@@ -185,11 +185,16 @@ New-Item -ItemType Directory -Force -Path $LpDir | Out-Null
 # ---------------------------------------------------------------- 4. native parts
 if ($NoFetch) {
   Say 'Skipped the native download (LPC_NO_FETCH): lpc gets it on first run.'
-} elseif ((Invoke-Native { & $Lpc doctor --fetch }) -eq 0) {
-  Say 'Native parts ready.'
 } else {
-  Warn 'could not download the native parts now (see above). lpc tries again on first run; or run: lpc doctor --fetch'
+  # the binaries this lpc was tested with: "lpc 1.1.0 (binaries 0.1.0)"
+  $Bv = (Read-Native { & $Lpc --version }) -join ' '
+  if ($Bv -match '\(binaries ([^)]+)\)' -and (Invoke-Native { & $Lpc update --version $Matches[1] }) -eq 0) {
+    Say 'Native parts ready.'
+  } else {
+    Warn 'could not download the native parts now (see above). lpc tries again on first run; or run: lpc update'
+  }
 }
+$global:LASTEXITCODE = 0   # lpc is installed: the one-liner succeeds (scripts and CI read this)
 
 # ---------------------------------------------------------------- 5. next step
 Say ''

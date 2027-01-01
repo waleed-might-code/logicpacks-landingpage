@@ -12,7 +12,7 @@
 #      This gives you `lpc` (and `logicpacks`).
 #   3. makes sure uv's tool folder (`uv tool dir --bin`, usually ~/.local/bin) is on your PATH: if it is not, adds
 #      one line marked "# lpc (LogicPacks)" to your shell rc files.
-#   4. `lpc doctor --fetch`: downloads the native parts lpc runs (the workspace server and Creative Studio) for this
+#   4. `lpc update`: downloads the native parts lpc runs (the workspace server and Creative Studio) for this
 #      computer from the LogicPacks GitHub releases, each checked against its SHA-256, into ~/.logicpacks/bin.
 #   5. prints the next step: `lpc .` in your project folder (and `lpc login`, optional).
 #
@@ -211,10 +211,10 @@ printf '{"method": "install.sh", "uv": "%s", "spec": "%s", "bin": "%s"}\n' "$UV"
 # ---------------------------------------------------------------- 4. native parts
 if [ -n "$NO_FETCH" ]; then
   say "Skipped the native download (--no-fetch): lpc gets it on first run."
-elif "$LPC" doctor --fetch; then
+elif BV=$("$LPC" --version 2>/dev/null | sed -n 's/.*(binaries \([^)]*\)).*/\1/p') && [ -n "$BV" ] && "$LPC" update --version "$BV"; then
   say "Native parts ready."
 else
-  warn "could not download the native parts now (see above). lpc tries again on first run; or run: lpc doctor --fetch"
+  warn "could not download the native parts now (see above). lpc tries again on first run; or run: lpc update"
 fi
 
 # ---------------------------------------------------------------- 5. next step

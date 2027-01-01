@@ -125,8 +125,8 @@ const CHECKS = [
   ['/robots.txt', 'text/plain', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Allow: /']],
   ['/workspace-setup.md', 'text/markdown', ['LogicPacks', 'helper.sh']],
   ['/download/install.ps1', 'text/plain', ['irm https://logicpacks.io/download/install.ps1 | iex', 'win/latest.json', 'SmartScreen']],
-  ['/install.ps1', 'text/plain', ['irm https://logicpacks.io/install.ps1 | iex', 'uv tool install', 'lpc doctor --fetch', 'LOGICPACKS_REPO']],
-  ['/install.sh', 'text/plain', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc doctor --fetch', '--uninstall']],
+  ['/install.ps1', 'text/plain', ['irm https://logicpacks.io/install.ps1 | iex', 'uv tool install', 'lpc update', 'LOGICPACKS_REPO']],
+  ['/install.sh', 'text/plain', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc update', '--uninstall']],
   ['/install.sh.sha256', 'text/plain', ['  install.sh']],
   ['/lpc/llms.txt', 'text/plain', ['# lpc', 'lpc agent-help --json']],
   ['/lpc/AGENTS.md', 'text/markdown', ['lpc']],
@@ -298,7 +298,7 @@ console.log(`${siteFails ? 'FAIL' : 'ok  '} site-wide banned words on ${sitePath
 // guides, /start the installer page with its SHA-256 and how to undo it.
 if (!base.includes('localhost')) {
   for (const [path, script, page] of [
-    ['/install', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc doctor --fetch'], ['<title>Install guides · LogicPacks</title>', 'Install the tools.']],
+    ['/install', ['curl -fsSL https://logicpacks.io/install.sh | sh', 'uv tool install', 'lpc update'], ['<title>Install guides · LogicPacks</title>', 'Install the tools.']],
     ['/start', ['curl -fsSL https://logicpacks.io/install | sh', 'opencode/big-pickle'], ['<title>Start on any repo with AI · LogicPacks</title>', 'SHA-256']],
   ]) {
     for (const [accept, type, needles] of [['*/*', 'text/plain', script], ['text/html,application/xhtml+xml', 'text/html', page]]) {

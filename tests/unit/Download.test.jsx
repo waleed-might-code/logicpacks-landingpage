@@ -136,7 +136,7 @@ describe('the install script routes', () => {
     expect(sh.startsWith('#!/bin/sh\n')).toBe(true);
     for (const s of [sh, ps]) {
       expect(s).toContain('uv tool install');
-      expect(s).toContain('doctor --fetch');
+      expect(s).toContain('update --version');
       expect(s).not.toContain('downloads.logicpacks.io');
     }
     expect(sh.match(/^LPC_VERSION_PIN="([^"]+)"/m)[1]).toBe(ps.match(/^\$LpcVersionPin = '([^']+)'/m)[1]);
