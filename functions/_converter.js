@@ -13,6 +13,8 @@ export const RESERVED = new Set([
   'api', 'assets', 'space', 'spaces-dir', 'vendor', 'value', 'home-classic', 'labs', 'badge', 'bg', 'brands', 'fonts', 'helper', 'og', 'outcomes', 'shots', 'windows', 'content',
   // legacy URLs that 301 to site pages (src/agent.js OLD_REDIRECTS)
   'pack', 'product',
+  // lpc docs for agents: public/lpc/llms.txt, public/lpc/AGENTS.md (served in place, never a GitHub owner)
+  'lpc',
   // /m/... redirects to the machines launcher (public/_redirects: /m/embed, /m/embed.js, /m/verify, /m/abuse)
   'm',
   // /ssh and /ssh.ps1 redirect to the one-line connect scripts (ssh.logicpacks.io)
