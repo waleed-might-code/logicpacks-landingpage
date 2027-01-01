@@ -74,6 +74,17 @@ function Find-Uv {
   if ($c) { return $c.Source }
   return $null
 }
+# SHA-256 and unzip through .NET, not Get-FileHash / Expand-Archive: Windows PowerShell 5.1 started from PowerShell 7 inherits
+# PS7's PSModulePath and then cannot load those script-module commands ("Get-FileHash is not recognized").
+function Get-Sha256([string]$path) {
+  $s = [IO.File]::OpenRead($path)
+  try { $h = [Security.Cryptography.SHA256]::Create(); try { return (-join ($h.ComputeHash($s) | ForEach-Object { $_.ToString('x2') })) } finally { $h.Dispose() } }
+  finally { $s.Dispose() }
+}
+function Expand-Zip([string]$zip, [string]$dest) {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  [IO.Compression.ZipFile]::ExtractToDirectory($zip, $dest)
+}
 function Get-UserPath { $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if ($p) { return $p } else { return '' } }
 function Test-InPath([string]$list, [string]$dir) {
   $d = $dir.TrimEnd('\')
@@ -119,10 +130,10 @@ if ($Uv) {
   try {
     $zip = Join-Path $work 'uv.zip'
     try { Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip } catch { Fail "could not download uv ($url): $($_.Exception.Message)" }
-    $got = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLower()
+    $got = Get-Sha256 $zip
     if ($got -ne $UvSums[$target]) { Fail "uv checksum mismatch (expected $($UvSums[$target]), got $got). Nothing was installed." }
     Say 'uv checksum OK.'
-    Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $work 'x') -Force
+    Expand-Zip $zip (Join-Path $work 'x')
     New-Item -ItemType Directory -Force -Path $UvDir | Out-Null
     foreach ($f in 'uv.exe', 'uvx.exe', 'uvw.exe') {
       $src = Get-ChildItem -Recurse -Filter $f -LiteralPath (Join-Path $work 'x') | Select-Object -First 1
