@@ -6,6 +6,7 @@ import App from '../../src/App';
 import { RunningAt } from '../../src/pages/Landing';
 import { researchMarkdown } from '../../src/agent';
 import { CONNECT_PROMPT, EXPERT_PORTRAITS_READY, HAS_SETUP, TOOLS } from '../../src/site';
+import { FUNDERS, hashedHits } from '../lib/hashed-words.js';
 
 function renderAt(path = '/overview') {
   return render(
@@ -182,7 +183,8 @@ describe('Trust details', () => {
     const { container } = renderAt('/overview');
     expect(screen.queryByRole('region', { name: /Brands we/ })).toBeNull();
     expect(container.querySelector('img[src^="/brands/"]')).toBeNull();
-    expect(container.textContent).not.toMatch(/Bank Muscat|Toshiba|Running at|Your team|small team|Aljash/);
+    expect(container.textContent).not.toMatch(/Bank Muscat|Toshiba|Running at|Your team|small team/);
+    expect(hashedHits(container.textContent, FUNDERS)).toEqual([]);
   });
 
   it('labels the connect prompt as text to paste into your own agent', () => {

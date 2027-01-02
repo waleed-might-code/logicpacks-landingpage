@@ -6,10 +6,12 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { INFRA, hashedHits } from '../lib/hashed-words.js';
+import { FUNDERS, INFRA, PLACES, hashedHits, noTz } from '../lib/hashed-words.js';
 
 // phrases that are fine to spell out here: they name no machine, only the kind of detail that stays out of site copy
-const BAD = [/home (uplink|connection|network|server)/i, /engineering log/i];
+const BAD = [/home (uplink|connection|network|server)/i, /engineering log/i,
+  // a rented server's price: cents per day or hour ("about $0.50 a day"); limits people see ("$25 a day") have no cents
+  /\$\s?\d*\.\d+\s*(a|per|\/)\s*(day|hour|hr)\b/i];
 const COPY = ['landing', 'content', 'public', 'src', 'research'];
 const TEXT = /\.(html|md|js|jsx|cjs|mjs|ts|tsx|json|txt|svg|css|py|sh|ya?ml|toml)$/;
 const SKIP = new Set(['node_modules', 'dist', '.git', 'coverage', 'playwright-report', 'test-results', '.playwright', '.wrangler', '.review']);
@@ -40,6 +42,10 @@ describe('no internal infrastructure details in the public repo', () => {
     const files = walk('.');
     expect(files.length).toBeGreaterThan(200);
     const hits = files.flatMap((f) => hashedHits(readFileSync(f, 'utf8'), INFRA).map((w) => f + ': ' + w));
+    expect(hits).toEqual([]);
+  });
+  it('every text file in the repo: no funder name and no city (a time zone id such as Area/City is fine)', () => {
+    const hits = walk('.').flatMap((f) => { const s = noTz(readFileSync(f, 'utf8')); return [...hashedHits(s, FUNDERS), ...hashedHits(s, PLACES)].map((w) => f + ': ' + w); });
     expect(hits).toEqual([]);
   });
   it('the word list works: a known word is found, plain copy is not', () => {

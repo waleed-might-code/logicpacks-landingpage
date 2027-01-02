@@ -3,12 +3,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import App from '../../src/App';
-import { INFRA, hashedHits } from '../lib/hashed-words.js';
+import { FUNDERS, GRANT_FUNDERS, INFRA, PLACES, hashedHits } from '../lib/hashed-words.js';
 import { GRANT_API, MEDIA, MODELS, MODEL_COUNT, PROGRAMS, BY_REQUEST } from '../../src/grants';
 import { GUEST_FREE } from '../../src/machines';
 
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
-const FORBIDDEN = /higgs|pakistan|lahore|homelab|home-hosted|\bVPS\b|solar/i;
+const FORBIDDEN = /pakistan|homelab|home-hosted|\bVPS\b|solar/i;
 
 describe('/grants', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -32,7 +32,10 @@ describe('/grants', () => {
     expect(container.innerHTML).not.toMatch(FORBIDDEN);
     expect(readFileSync('src/grants.js', 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')).not.toMatch(FORBIDDEN);
     expect(JSON.stringify(MODELS)).not.toMatch(FORBIDDEN);
-    expect(hashedHits(container.innerHTML + JSON.stringify(MODELS), INFRA)).toEqual([]);   // no internal host name (tests/lib/hashed-words.js)
+    // the reseller, funders, cities and internal host names: by hash (tests/lib/hashed-words.js)
+    const code = readFileSync('src/grants.js', 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+    for (const set of [GRANT_FUNDERS, FUNDERS, PLACES]) expect(hashedHits(container.innerHTML + JSON.stringify(MODELS) + code, set)).toEqual([]);
+    expect(hashedHits(container.innerHTML + JSON.stringify(MODELS), INFRA)).toEqual([]);
   });
 
   it('model counts add up and every media file exists, small', () => {

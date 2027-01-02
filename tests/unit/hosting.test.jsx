@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { readFileSync, readdirSync } from 'node:fs';
 import App from '../../src/App';
-import { INFRA, hashedHits } from '../lib/hashed-words.js';
+import { INFRA, PLACES, hashedHits, noTz } from '../lib/hashed-words.js';
 import { HOSTING, HOSTING_LEAD, HOSTING_TITLE, PLANNED_STOP, PLANNED_STOP_LIVE, hostingView } from '../../src/hosting';
 import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { TERMS } from '../../src/deployTerms';
@@ -53,7 +53,8 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     const text = readdirSync(dir).filter((f) => /\.(json|csv)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
     expect(text).not.toMatch(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
     expect(text).not.toMatch(/(?:[0-9a-f]{2}:){5}[0-9a-f]{2}/i);
-    expect(text).not.toMatch(/@|lahore|karachi|islamabad|waleed|techrealm|bringit|phone|camera|presence/i);
+    expect(text).not.toMatch(/@|waleed|techrealm|bringit|phone|camera|presence/i);
+    for (const set of [PLACES, INFRA]) expect(hashedHits(text, set)).toEqual([]);   // cities, internal names: by hash (tests/lib/hashed-words.js)
   });
 
   it('host-neutral (2026-12-24): leads with Hosted by LogicPacks and uptime; no place, hardware, power or setup details', () => {
@@ -92,11 +93,12 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
   });
 
   it('never calls our hosting home-hosted, a homelab or a home, and names no city (Waleed 2026-12-06)', () => {
-    const NOT_HOME = /home-hosted|homelab|home ?lab|in a home|home in pakistan|home server|lahore|karachi|islamabad|rawalpindi|raspberry|data cent(er|re)|devices are secured|solar|inverter|battery bank/i;
+    const NOT_HOME = /home-hosted|homelab|home ?lab|in a home|home in pakistan|home server|raspberry|data cent(er|re)|devices are secured|solar|inverter|battery bank/i;
     const texts = [FREE_TIER_NOTICE, ...TERMS, ...MACHINE_TERMS, MACHINES.notice2, readFileSync('src/agent.js', 'utf8'), readFileSync('src/release.js', 'utf8'), readFileSync('src/components/TerminalPopup.jsx', 'utf8'), readFileSync('src/App.jsx', 'utf8'), readFileSync('src/pages/HowWeHost.jsx', 'utf8')];
-    for (const t of texts) expect(t).not.toMatch(NOT_HOME);
+    for (const t of texts) { expect(t).not.toMatch(NOT_HOME); expect(hashedHits(noTz(t), PLACES)).toEqual([]); }   // cities: by hash (tests/lib/hashed-words.js)
     at('/how-we-host');
     expect(document.body.textContent).not.toMatch(NOT_HOME);
+    expect(hashedHits(document.body.textContent, PLACES)).toEqual([]);
     expect(document.body.textContent).not.toMatch(/\bVPS\b|\bPi\b/);
     expect(JSON.stringify(HOSTING)).not.toMatch(/homelab|\bVPS\b|\bPi\b|raspberry/i);
   });

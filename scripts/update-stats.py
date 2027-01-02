@@ -8,8 +8,8 @@ Usage (no token is stored anywhere; read-only API calls only):
   python3 scripts/update-stats.py --private-report /tmp/x.json        # full zone ranking, NEVER commit it
   LP_STATS_HOSTS="Global compute=root@host,Cluster Pi=user@host" python3 scripts/update-stats.py   # add machines (ssh, read-only)
 
-Public rules (Waleed 2026-12-05): only our own apps on the allowlist below (no client sites, no Nabeel hosting stores,
-nothing bringit or sevenarts.media); numbers are never rounded up; token usage is "processed by our team's AI agents",
+Public rules (Waleed 2026-12-05): only our own apps on the allowlist below (no client sites, stores or other businesses);
+numbers are never rounded up; token usage is "processed by our team's AI agents",
 read from usage fields only (no conversation content leaves the machine).
 """
 import argparse, datetime as dt, json, os, re, subprocess, sys, urllib.error, urllib.request
@@ -27,14 +27,10 @@ APPS = [
     {'id': 'waleeds-world', 'name': 'waleeds.world', 'zone': 'waleeds.world', 'hosts': ['waleeds.world', 'www.waleeds.world']},
     {'id': 'techrealm', 'name': 'techrealm.online', 'zone': 'techrealm.online', 'hosts': ['techrealm.online', 'www.techrealm.online', 'services.techrealm.online']},
 ]
-# Never shown, never fetched per host (client sites, stores, bringit, sevenarts.media). Listed for the private report.
-EXCLUDED_ZONES = {'bringit.now': 'bringit', 'sevenarts.media': 'sevenarts.media', 'techrealm.ai': 'client APIs + bringit host',
-                  'zuhd.au': 'client', 'zuhd.store': 'client', 'digitalsoftwaremarket.ai': 'client (DSM)',
-                  'digitalsoftwaremarket.online': 'client (DSM)', 'digitalsoftwaremarekt.ai': 'client (DSM)',
-                  'digitalsoftwareplanet.com': 'client (DSM)', 'digitechtrading.net': 'client', 'bullnhen.com': 'client (7arts)',
-                  'oleaf.store': 'client store', 'aureate.agency': 'client', 'heyharoon.io': 'personal', 'salesaaz.com': 'client',
-                  'rukhsaredil.com': 'client', 'areu.cool': 'unclear owner', 'mealgenerator.app': 'unclear owner',
-                  'doless.work': 'test domain', 'preserved.world': 'redirect'}
+# Zones off the allowlist are never shown and never fetched per host. Why each one is left out (client site, store, other business)
+# is only for the private report: it is read from an untracked file (JSON {zone: reason}), not kept in this public repo.
+EXCLUDED_ZONES_FILE = os.environ.get('LP_STATS_EXCLUDED', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'excluded-zones.local.json'))
+EXCLUDED_ZONES = json.load(open(EXCLUDED_ZONES_FILE)) if os.path.exists(EXCLUDED_ZONES_FILE) else {}
 
 
 def cf_token():

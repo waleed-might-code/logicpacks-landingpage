@@ -6,6 +6,7 @@ import App from '../../src/App';
 import { TEAM, ROLE } from '../../src/team';
 import { aboutMarkdown, jsonLd, llmsTxt, safetyMarkdown, LP_VERSION } from '../../src/agent';
 import { TRUST_FACTS, PQ_LIVE, PROOF, SECURITY_PROOF } from '../../src/handover';
+import { FUNDERS, hashedHits } from '../lib/hashed-words.js';
 
 const renderAt = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
@@ -23,9 +24,10 @@ describe('team, funding and accountability (Waleed 2026-12-06)', () => {
   it('about.md, llms.txt and JSON-LD carry the same facts', () => {
     const md = aboutMarkdown();
     expect(md).toContain('## Team');
-    expect(md).not.toMatch(/DSM Ventures|Funded by|## Funding/);
+    expect(md).not.toMatch(/Funded by|## Funding/);
+    expect(hashedHits(md + llmsTxt(), FUNDERS)).toEqual([]);   // funders: by hash (tests/lib/hashed-words.js)
     expect(md).not.toContain('standard library only');
-    expect(llmsTxt()).not.toMatch(/DSM Ventures|Funded by|\/funding/);
+    expect(llmsTxt()).not.toMatch(/Funded by|\/funding/);
     const g = jsonLd('/about')['@graph'] ?? jsonLd('/about');
     const nodes = JSON.stringify(g);
     for (const p of TEAM) expect(nodes).toContain(`"name":"${p.name}"`);
@@ -35,7 +37,7 @@ describe('team, funding and accountability (Waleed 2026-12-06)', () => {
   });
 
   it('no one spells the funder differently', () => {
-    for (const f of ['src/grants.js', 'src/team.js', 'src/spacesMd.js']) expect(readFileSync(f, 'utf8')).not.toMatch(/Aljash/);
+    for (const f of ['src/grants.js', 'src/team.js', 'src/spacesMd.js']) expect(hashedHits(readFileSync(f, 'utf8'), FUNDERS), f).toEqual([]);
   });
 });
 

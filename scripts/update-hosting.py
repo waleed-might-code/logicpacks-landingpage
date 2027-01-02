@@ -42,7 +42,7 @@ SCAN = [
     ("place or time zone", re.compile(r"asia/|utc\+", re.I)),
     ("internal words", re.compile(r"homelab|\bVPS\b|\bPi\b|raspberry", re.I)),
     ("power or setup", re.compile(r"grid|solar|inverter|battery|\bsoc\b|guard|gateway|forecast|watt|kwh|power|cut\b|bare.?metal", re.I)),
-    ("other services", re.compile(r"bringit|phone|pbx|\bpay|s10\b|camera|photovault|studiolib|presence|speedtest|internet", re.I)),
+    ("other services", re.compile(r"phone|pbx|\bpay|camera|presence|speedtest|internet", re.I)),
     ("coordinates", re.compile(r"\b[23]\d\.\d{3,}\s*,\s*[67]\d\.\d{3,}\b")),
     ("serial or key", re.compile(r"serial|password|passwd|token|secret|ssid|wi-?fi", re.I)),
 ]

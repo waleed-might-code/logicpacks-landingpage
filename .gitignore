@@ -22,3 +22,6 @@ yarn-error.log*
 .idea/
 .review/
 .wrangler/
+
+# private lists read by scripts (never commit)
+*.local.json

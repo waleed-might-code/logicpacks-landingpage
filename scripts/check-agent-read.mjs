@@ -1,16 +1,18 @@
 // Fetch every route and every markdown file the way an agent would (plain HTTP,
 // no JavaScript) and check the content is really there.
 // Usage: node scripts/check-agent-read.mjs [base]   (default http://localhost:7131)
-import { INFRA, hashedHits, hashedPattern } from '../tests/lib/hashed-words.js';
+import { INFRA, FUNDERS, GRANT_FUNDERS, PLACES, hashedHits, hashedPattern, noTz } from '../tests/lib/hashed-words.js';
+// names and places are checked by hash (tests/lib/hashed-words.js), so this public file does not list them
+const PLACE = hashedPattern(PLACES, noTz), FUNDER = hashedPattern(FUNDERS), GRANT_FUNDER = hashedPattern(GRANT_FUNDERS);
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 // production (logicpacks.io or a main/live-* build) hides parts that are not live yet; staged previews show them
 const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_CHECK_PROD === '1';
 const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 // Host-neutral (2026-12-24): "hosted by LogicPacks"; no place, hardware, power or setup words (never home-hosted / homelab / in a home).
-const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', 'Lahore', 'Karachi', 'Islamabad', 'data centre', 'data center'];
+const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', PLACE, 'data centre', 'data center'];
 // Never on /grants or its twin (Waleed 2026-12-06): a reseller's name, the hosting place, or hosting-location words.
 // (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
-const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar'];
+const GRANTS_FORBIDDEN = [GRANT_FUNDER, FUNDER, ' Pakistan', '>Pakistan', PLACE, 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar'];
 const CHECKS = [
   ['/home-classic', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: ready-to-use workspaces for the agentic era</title>', 'name="description" content="Ready-to-use workspaces for the agentic era.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
@@ -72,7 +74,7 @@ const CHECKS = [
   // /how-we-host: host-neutral (2026-12-24): uptime only; no place, hardware, power or setup details on the page or its twin
   ['/how-we-host', 'text/html', ['Hosted by LogicPacks.', 'cloud servers take over', 'uptime', 'Off cleanly, back on by itself.', 'Android workspaces', 'planned', 'type="text/markdown" href="https://logicpacks.io/how-we-host.md"', ...OPERATOR], [...NOT_HOME, ' Pakistan', '>Pakistan', 'power cut', 'Power cut', 'grid power', 'bare-metal', 'community gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
   ['/how-we-host.md', 'text/markdown', ['# Hosted by LogicPacks.', 'cloud servers take over', 'uptime', 'Android workspaces'], [...NOT_HOME, ' Pakistan', 'power cut', 'grid', 'bare-metal', 'gateway', 'Contribute your RAM', '192.168.', 'waleeds.world', 'VPS', 'Raspberry', 'solar', 'Solar', 'inverter', 'Inverter']],
-  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"uptime"'], ['Lahore', 'Pakistan', 'UTC+', '192.168.', '@', 'VPS', 'gateway', 'homelab', 'grid', 'solar', 'guard', 'forecast', 'cause', 'server_w', 'kwh', 'internet', 'dataset']],
+  ['/hosting/summary.json', 'application/json', ['"data_through"', '"norecord_min"', '"incidents"', '"uptime"'], [PLACE, 'Pakistan', 'UTC+', '192.168.', '@', 'VPS', 'gateway', 'homelab', 'grid', 'solar', 'guard', 'forecast', 'cause', 'server_w', 'kwh', 'internet', 'dataset']],
   ['/hosting/daily.csv', 'text/csv', ['day,up_min,down_min,norecord_min\n'], ['grid', 'solar', 'soc', 'server_', 'net_']],
   ['/hosting/hourly.csv', 'text/csv', ['hour_utc,server_answered_share\n'], ['pakistan', 'watts']],
   ['/hosting/incidents.csv', 'text/csv', ['start_hour_utc,minutes\n'], ['cause', 'guard', 'grid', 'pakistan']],
@@ -86,11 +88,11 @@ const CHECKS = [
   // /grants is the landing folder page since 2026-12-18 (landing-editable/grants); grants.md is the React page's text without what
   // the landing page does not offer (programs by request, 70mm models, the request API).
   ['/grants/', 'text/html', ['How grants work.', 'What you get', 'Apply for a grant', 'No card, no bill', 'Grants do not renew by themselves'], GRANTS_FORBIDDEN],   // the landing page has no operator footer; grants.md keeps it
-  ['/grants.md', 'text/markdown', ['# Compute for your idea.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'https://logicpacks.io/access', 'https://logicpacks.io/gpu#apply'], [...GRANTS_FORBIDDEN, 'Coming soon', 'Aljash', '70mm', 'Ads grants', 'apply-ads', 'deploy.logicpacks.io/v1/grants']],   // grants.md = what /grants/ shows (e2e r2-site-grants-md-extra-programs)
+  ['/grants.md', 'text/markdown', ['# Compute for your idea.', '## How grants work', 'Grants do not renew by themselves', '1 small workspace, 10 active hours a month', 'https://logicpacks.io/access', 'https://logicpacks.io/gpu#apply'], [...GRANTS_FORBIDDEN, 'Coming soon', '70mm', 'Ads grants', 'apply-ads', 'deploy.logicpacks.io/v1/grants']],   // grants.md = what /grants/ shows (e2e r2-site-grants-md-extra-programs)
   ['/llms.txt', 'text/plain', ['[Grants](/grants.md)']],
   // /reviewers (2026-12-06, v2): review packs or machine security in the browser (sign-up, live machine, form); /review redirects.
-  ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
-  ['/reviewers.md', 'text/markdown', ['# Review with us', 'Send your reviewer ID', 'Rules of engagement', 'Findings stay private', '/v1/web/packs'], ['paid', 'payment', 'bounty', 'homelab', 'Lahore', 'solar']],
+  ['/reviewers', 'text/html', ['Review with us', 'No passkey? Use a password', 'Review workspace security', 'hello@logicpacks.io', 'type="text/markdown" href="https://logicpacks.io/reviewers.md"'], ['paid', 'payment', 'bounty', 'homelab', PLACE, 'solar']],
+  ['/reviewers.md', 'text/markdown', ['# Review with us', 'Send your reviewer ID', 'Rules of engagement', 'Findings stay private', '/v1/web/packs'], ['paid', 'payment', 'bounty', 'homelab', PLACE, 'solar']],
   ['/llms.txt', 'text/plain', ['[Review with us](/reviewers.md)']],
   ['/grants/media/wan22.webm', 'video/webm', []],
   ['/grants/media/flux2.webp', 'image/webp', []],
@@ -143,7 +145,7 @@ const CHECKS = [
   ['/llms.txt', 'text/plain', ['## Starter templates', 'Tech-Realm/starter-landing']],
   // Trust pass (Waleed 2026-12-06, after an outside review): team + funding + contact, security copy = lp 1.0.23, no headline
   // self-reported numbers, leaderboard hidden behind a 301 to /build#share.
-  ['/about', 'text/html', ['Huzaifa Shafi', 'Ahad Ather', 'Waleed Ajmal', 'Haroon Ajmal', 'hello@logicpacks.io', '"@type":"Person"'], ['"funder"', 'jobTitle', 'Aljash']],
+  ['/about', 'text/html', ['Huzaifa Shafi', 'Ahad Ather', 'Waleed Ajmal', 'Haroon Ajmal', 'hello@logicpacks.io', '"@type":"Person"'], ['"funder"', 'jobTitle', FUNDER]],
   ['/about.md', 'text/markdown', ['## Team', 'cryptography'], ['standard library only']],
   ['/llms.txt', 'text/plain', ['## Share your AI-for-good', 'stats push'], ['## Leaderboard', '400+ repos', 'By the numbers']],
   ['/index.md', 'text/markdown', ['internally since April 2026'], ['400+ repos', '## By the numbers', 'Tested by independent']],
@@ -256,7 +258,7 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
   // React escapes ' as &#x27; in HTML text; compare the text as a reader sees it.
   const body = (await res.text()).replace(/&#x27;/g, "'");
   const ctype = res.headers.get('content-type') || '';
-  const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => body.includes(n)).map((n) => `FORBIDDEN "${n}"`),
+  const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => (typeof n === 'string' ? body.includes(n) : n.test(body))).map((n) => `FORBIDDEN "${typeof n === 'string' ? n : body.match(n)[0]}"`),
     ...(/^\/(packs|changelog)/.test(path) ? [] : hashedHits(body, INFRA).map((w) => `FORBIDDEN infra word "${w}"`))];
   const typeOk = ctype.includes(type) || (base.includes('localhost') && type !== 'text/html');
   const ok = res.ok && missing.length === 0 && typeOk;
@@ -268,16 +270,17 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
 // no "solar" (say "supported by clean energy"). "Pakistan" stays only in the terms (and /deploy's own pages).
 // Skipped: /hosting/* data files (field names) and /grants (being written by its own agent under the same rule;
 // drop it from SITE_SKIP once it is live and clean). Pack pages and llms-full.txt carry pack text from the registry, so the
-// homelab and city needles skip them (osm-business-leads uses a Lahore example) until the registry packs are renamed; /build ideas are about users' solar, not ours.
+// homelab and city needles skip them (osm-business-leads uses a city example) until the registry packs are renamed; /build ideas are about users' solar, not ours.
 const SITE_BANNED = [
   // Coordinator 2026-12-28: no hosting claims we can't back (the old 'production-grade servers with redundancy' line).
   ['hosting-claim', /production-grade|with redundancy/i, /^\/(packs|changelog)/],
   ['homelab/home-hosted', /home[ -]?lab|home-hosted|in a home\b/i, /^\/(packs|llms-full\.txt)/],
-  ['city', /\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|gulberg)\b/i, /^\/packs/],
+  ['city', PLACE, /^\/packs/],
   ['VPS', /\bVPS\b/, null],
   ['solar', /\bsolar\b/i, /^\/(build|llms-full\.txt)/],
   // Waleed 2026-12-21: no funders, own costs, own spending limits, hardware models or internal counts in public. Ask him first.
-  ['oversharing', /DSM Ventures|sister company|\bAJT\b|funded by al jash|we raised|provider cost|no markup|sponsor account|hard ceiling of|registered machine keys/i, /^\/(packs|changelog)/],
+  ['funder', FUNDER, /^\/(packs|changelog)/],
+  ['oversharing', /sister company|funded by al jash|we raised|provider cost|no markup|sponsor account|hard ceiling of|registered machine keys/i, /^\/(packs|changelog)/],
   // hardware models, internal host names and addresses, our server supplier: checked by hash so this public file does not list them
   ['infra', hashedPattern(INFRA), /^\/(packs|changelog)/],
   // Shipped features never described as planned or missing (trust plan S1). Each phrase maps to a CHANGELOG release:
@@ -286,7 +289,7 @@ const SITE_BANNED = [
   ['shipped-as-missing', /no spend cap|spend cap per key yet|per-key spend caps are not there yet|a call log you can (view|browse) per person|allow or block specific endpoints per person \(today|changing the rules by asking your agent\.|windows support for the cli \(today|HMAC-SHA256 keystream|standard library only|tested by independent security researchers/i, /^\/(changelog|packs|llms-full\.txt)/], // packs: pack text; llms-full: a course video transcript (lesson share-safely) still says "no spend cap per key yet" until it is re-recorded
 ];
 const SITE_SKIP = /^\/(hosting\/|grants)/; // /hosting/* data files are checked by their own needles above
-const SITE_ALLOW = ['Honest home solar sizing calculator', 'Asia/Karachi', 'CHASE/HIS solar H-alpha'];   // enCHASE pack: the Sun's spectra, not our power
+const SITE_ALLOW = ['Honest home solar sizing calculator', 'CHASE/HIS solar H-alpha'];   // a time zone id (Area/City) is skipped by the city check itself   // enCHASE pack: the Sun's spectra, not our power
 let siteFails = 0;
 const sitePaths = [...new Set([...CHECKS.map((c) => c[0]), '/machines/terms', '/deploy/terms', '/deploy/terms.md', '/docs/machines', '/machines.md', '/changelog.md', '/build', '/llms-full.txt', '/sitemap.xml'])];
 for (const path of sitePaths.filter((p) => !SITE_SKIP.test(p))) {

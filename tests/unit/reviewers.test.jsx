@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Reviewers from '../../src/pages/Reviewers';
 import { REVIEWERS, handleProblem, lastOutput } from '../../src/reviewers';
 import { OLD_REDIRECTS } from '../../src/agent';
+import { PLACES, hashedHits } from '../lib/hashed-words.js';
 
 describe('/reviewers', () => {
   it('says what is wrong with a handle, inline (no hyphens)', () => {
@@ -25,7 +26,8 @@ describe('/reviewers', () => {
     expect(screen.getByTestId('security-rules').textContent).toContain('No denial of service');
     expect(screen.getByTestId('security-areas').textContent).toContain('runsc-lpmvps');
     expect(document.body.textContent).toContain('hello@logicpacks.io');
-    expect(document.body.textContent).not.toMatch(/homelab|Lahore|solar|bounty|paid/i);
+    expect(document.body.textContent).not.toMatch(/homelab|solar|bounty|paid/i);
+    expect(hashedHits(document.body.textContent, PLACES)).toEqual([]);   // no city (tests/lib/hashed-words.js)
   });
   it('/review redirects to /reviewers', () => {
     expect(OLD_REDIRECTS).toContainEqual(['/review', '/reviewers']);
