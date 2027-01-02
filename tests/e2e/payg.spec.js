@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { SUPPLIERS, hashedHits } from '../lib/hashed-words.js';
 
 // Pay as you go on /access (public/access/access.js) and /pricing. The registry is faked in the browser: nothing leaves this computer.
 // PAYG_PICTURES=<folder> also saves desktop and phone pictures.
@@ -101,7 +102,9 @@ test.describe('Add credits on /access', () => {
       await expect(b.locator('table')).toContainText('480p $0.04 · 720p $0.08 per second');
       await expect(b.locator('table')).toContainText('$0.0336 per image');
       await expect(b).toContainText('GPUs: the live GPU price list, per minute of use.');
-      expect(await b.textContent()).not.toMatch(/groq|deepinfra|https?:|our cost/i);
+      const t = await b.textContent();
+      expect(t).not.toMatch(/https?:|our cost/i);
+      expect(hashedHits(t, SUPPLIERS)).toEqual([]);
       await b.locator('table').scrollIntoViewIfNeeded();
       await shot(page, 'what-a-call-costs-' + name);
     });
@@ -209,9 +212,10 @@ test.describe('/pricing', () => {
 
 // Suppliers and our own costs never appear on the built site (Waleed 2026-12-21). The checkout page itself is fine to open.
 test('no supplier names or our costs in the built pages people pay from', () => {
-  const bad = /martllm|api-?finder|\bvast(\.ai)?\b|whop|deepinfra|\bgroq\b|replicate|apify|our cost/i;
+  // supplier names are checked by hash (tests/lib/hashed-words.js) so this public file does not list them
+  const bad = /our cost/i;
   const hits = [];
-  const look = (p) => { const m = readFileSync(p, 'utf8').match(bad); if (m) hits.push(p + ': ' + m[0]); };
+  const look = (p) => { const s = readFileSync(p, 'utf8'), m = s.match(bad); if (m) hits.push(p + ': ' + m[0]); for (const w of hashedHits(s, SUPPLIERS)) hits.push(p + ': ' + w); };
   // the team's own queue (/access/admin) is left out: it shows the team our costs on purpose
   const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === 'admin') continue; if (statSync(p).isDirectory()) walk(p); else if (/\.(html|md|txt|js|css|json)$/.test(f)) look(p); } };
   walk('dist/access');

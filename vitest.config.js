@@ -15,7 +15,7 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.{js,jsx}'],
     exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
     css: false,
-    // the Home pop-up terminal test took 9 s on the loaded T430 lane (5 s default): slow boxes are not failures
+    // the Home pop-up terminal test took 9 s on slow CI boxes (5 s default): slow boxes are not failures
     testTimeout: 30000,
   },
 });

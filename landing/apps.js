@@ -29,7 +29,7 @@
   // our instances live on one host. Its edge serves an "offline" page when it is down, and that page must never show here:
   // nothing of ours is framed unless the status feed says the host is up (asked again whenever a window comes to the front).
   async function probe(force) { const now = Date.now(); if (!force && now - hostAt < 30000) return hostUp; hostAt = now;
-    try { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000); const j = await (await fetch('https://status.logicpacks.io/api.json', { cache: 'no-store', signal: ctl.signal })).json(); clearTimeout(to); hostUp = j?.machines?.t430?.now?.up === true; } catch (e) { hostUp = false; }
+    try { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000); const j = await (await fetch('https://status.logicpacks.io/api.json', { cache: 'no-store', signal: ctl.signal })).json(); clearTimeout(to); const ms = j?.machines || {}; hostUp = (ms.main || ms['main server'])?.now?.up === true; } catch (e) { hostUp = false; }
     return hostUp; }
   const liveOf = a => hostUp && a.live ? a.live : '', embedOf = liveOf, prevOf = liveOf, signOf = a => a.launch || '', openOf = signOf;
   // ONE way in for every app: the launcher route machines.techrealm.online/?run=<app> (sign in, then the app on the visitor's own machine). An app without that

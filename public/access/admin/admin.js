@@ -345,9 +345,14 @@
 
   let mstate = 'running';
   // Rented cloud nodes (deployd/miso.py, movf.py): one isolated machine per node, or the overflow server.
-  const onNode = (m) => m.node && m.node !== 't430' && !String(m.node).startsWith('moving');
-  const nodeActs = (m) => m.node === 't430'
-    ? (m.state === 'archived' ? null : btn('Isolate', () => ask('Isolate ' + m.name + ' (' + m.owner + ')? It stops, is snapshotted and moves to its own rented CubePath node (about $0.18 a day), cut off from our network. It starts there again if it was running; the owner keeps their files and keeps using it.', [{ name: 'reason' }], 'Isolate',
+  // A machine on our main host: the launcher says home: true (newer) or gives no rented node (lp-*), copy (fo:*) or move. This file is
+  // public, so it names no host, supplier or price; where Isolate rents and about what it costs come from the admin API
+  // (ops nodes -> isolate.text), only for a signed-in operator.
+  let isoText = '';
+  const atHome = (m) => typeof m.home === 'boolean' ? m.home : !m.node || !/^(lp-|fo:|moving)/.test(String(m.node));
+  const onNode = (m) => !atHome(m) && !String(m.node).startsWith('moving');
+  const nodeActs = (m) => atHome(m)
+    ? (m.state === 'archived' ? null : btn('Isolate', () => ask('Isolate ' + m.name + ' (' + m.owner + ')? It stops, is snapshotted and moves to its own rented node' + (isoText ? ' (' + isoText + ')' : '') + ', cut off from our network. It starts there again if it was running; the owner keeps their files and keeps using it.', [{ name: 'reason' }], 'Isolate',
       async (v) => { await ops('isolate', { id: m.id, reason: v.reason }); go('Machines'); })))
     : onNode(m) ? btn('Bring back', () => ask('Bring ' + m.name + ' back to our main host with the changes made on ' + m.node + '? It stops for the copy and starts here again if it was running.', [{ name: 'reason' }], 'Bring back',
       async (v) => { await ops('bring-back', { id: m.id, reason: v.reason }); go('Machines'); })) : null;
@@ -357,6 +362,7 @@
     let d;
     try { d = await ops('nodes'); } catch (x) { return [h2('Cloud nodes'), warn(x.message)]; }
     const live = (d.nodes || []).filter((n) => !n.deleted), ov = d.overflow || {}, sp = d.spent_today_usd || {}, caps = d.caps_usd || {};
+    isoText = String((d.isolate || {}).text || '');
     return [h2('Cloud nodes', live.length),
       el('p', { class: 'dim', text: 'Today: isolate $' + (sp.iso || 0).toFixed(2) + ' of $' + (caps.iso || 0) + ', overflow $' + (sp.ovf || 0).toFixed(2) + ' of $' + (caps.ovf || 0) +
         '. Overflow ' + (ov.on ? 'on: rents when more than ' + ov.at + ' signed-in people wait or the wait passes ' + ov.wait_min + ' min' : 'off') + (ov.why ? ' (now: ' + ov.why + ')' : '') + '.' }),
@@ -372,7 +378,7 @@
       table(['Machine', 'Owner', 'Image', 'State', 'Age', 'Last used', 'Usage left', 'Memory', 'CPU', 'Node', ''], d.machines.map((m) => [
         el('b', { text: m.name }), el('span', {}, m.owner || '', m.registry_handle ? el('small', { text: ' @' + m.registry_handle }) : null, el('small', { text: ' ' + (m.plan || '') })),
         m.image + ' · ' + m.size, tag(m.frozen ? 'frozen' : m.state, m.state === 'running' ? 'ok' : ''), ago(m.created), ago(m.last_active),
-        m.usage ? mins(m.usage.left_s) + ' of ' + m.usage.allow_min + 'm' : 'no limit', m.state === 'running' ? (m.mem || '?') + ' / ' + m.mem_limit : '', m.cpu || '', m.node,
+        m.usage ? mins(m.usage.left_s) + ' of ' + m.usage.allow_min + 'm' : 'no limit', m.state === 'running' ? (m.mem || '?') + ' / ' + m.mem_limit : '', m.cpu || '', atHome(m) ? 'main host' : m.node,
         el('span', { class: 'acts' }, btn('Logs', () => logs(box, m)), nodeActs(m), m.state === 'running' ? btn('Stop', () => ask('Stop ' + m.name + ' (' + m.owner + ')? Their files are kept.', [{ name: 'reason' }], 'Stop machine',
           async (v) => { await ops('stop', { id: m.id, reason: v.reason }); go('Machines'); })) : null)]), 'No ' + mstate + ' machines.'),
       ...np,

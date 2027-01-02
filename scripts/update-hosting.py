@@ -21,7 +21,7 @@ Usage (machine addresses come from the environment, never from this repo):
 
 Then commit public/hosting/ (a push to main deploys it). Nothing here publishes on its own.
 """
-import argparse, csv, json, os, re, subprocess, sys, tempfile
+import argparse, csv, hashlib, json, os, re, subprocess, sys, tempfile
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,15 +38,34 @@ SCAN = [
     ("MAC address", re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.I)),
     ("email", re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")),
     ("phone number", re.compile(r"\+\d{10,13}\b|\b03\d{2}[ -]?\d{7}\b|\b923\d{9}\b")),
-    ("internal hostname", re.compile(r"waleeds\.world|techrealm|\.local\b|\.lan\b|pve\b|rpi\b|idrac", re.I)),
-    ("place or time zone", re.compile(r"pakistan|asia/|utc\+|lahore|karachi|islamabad|rawalpindi|punjab|sindh|johar|gulberg|dha\b|model town", re.I)),
-    ("person or account", re.compile(r"waleed|ajmal|majboor|hico\b|optix|ptcl|nayatel|storm ?fiber|wapda|lesco", re.I)),
+    ("internal hostname", re.compile(r"techrealm|\.local\b|\.lan\b", re.I)),
+    ("place or time zone", re.compile(r"asia/|utc\+", re.I)),
     ("internal words", re.compile(r"homelab|\bVPS\b|\bPi\b|raspberry", re.I)),
     ("power or setup", re.compile(r"grid|solar|inverter|battery|\bsoc\b|guard|gateway|forecast|watt|kwh|power|cut\b|bare.?metal", re.I)),
     ("other services", re.compile(r"bringit|phone|pbx|\bpay|s10\b|camera|photovault|studiolib|presence|speedtest|internet", re.I)),
     ("coordinates", re.compile(r"\b[23]\d\.\d{3,}\s*,\s*[67]\d\.\d{3,}\b")),
     ("serial or key", re.compile(r"serial|password|passwd|token|secret|ssid|wi-?fi", re.I)),
 ]
+
+# Names this public file does not spell out (internal host names, places, people and accounts, providers, other services of ours):
+# the first 16 hex digits of sha256 of a lowercase word (a run of letters and digits) or of two such words joined by one space,
+# the same scheme as tests/lib/hashed-words.js.
+NAMES = frozenset("""0e3726a3a8665f5f 159c81665fdbadb3 168a3276263242e0 1b269162f8eeb4c2 2790db957ff457e0 2963107981e1c5b4 2a495a6770e82bae
+    2fc349fac9e66844 3271881e8910b4d9 33f3e9c1145dc4f5 3c6da283e23f81ab 5a4a5de9d3203d34 65d906f4c511d149 69b249e891888df8 72f17d76c6d4e5d9
+    7758c9f9b98cf92b 7d2241f644828344 83525b1cea2974db 847904a1916bb66c 997f1d59436bf743 ad1d0a33d1475e29 af7b981b26a5a477 bd5cee23f3bc6476
+    d2c6253d1af4222f d34beeb70cddcc1f dcf41e7a0305d821 e8bfacb0a90e39b0 eca1dbf552edfe30 f4e6f4dc80f8552d feb81ca45117d135""".split())
+
+
+def named(text):
+    """The words of text whose hash is in NAMES."""
+    words = [w for w in re.split(r"[^a-z0-9]+", text.lower()) if w]
+    seen, hits = set(), []
+    for w in words + [a + " " + b for a, b in zip(words, words[1:])]:
+        if w not in seen:
+            seen.add(w)
+            if hashlib.sha256(w.encode()).hexdigest()[:16] in NAMES:
+                hits.append(w)
+    return hits
 
 
 def sh(cmd, timeout=120):
@@ -144,6 +163,8 @@ def scan():
             for label, rx in SCAN:
                 for m in rx.finditer(text):
                     bad.append((rel, label, m.group(0)))
+            for w in named(text):
+                bad.append((rel, "internal name, place, person or provider", w))
     return bad
 
 
@@ -164,7 +185,7 @@ def main():
                 out = build(tmp)
         print(f"wrote public/hosting: {out['days']['n']} days from {out['from']}, through {out['data_through']} UTC, {len(out['incidents'])} incidents")
     bad = scan()
-    print("privacy scan:", ", ".join(l for l, _ in SCAN), "->", "clean" if not bad else f"{len(bad)} hit(s)")
+    print("privacy scan:", ", ".join(l for l, _ in SCAN), "+ internal names ->", "clean" if not bad else f"{len(bad)} hit(s)")
     for name, label, hit in bad[:20]:
         print(f"  {name}: {label}: {hit!r}")
     sys.exit(1 if bad else 0)

@@ -3,11 +3,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import App from '../../src/App';
+import { INFRA, hashedHits } from '../lib/hashed-words.js';
 import { GRANT_API, MEDIA, MODELS, MODEL_COUNT, PROGRAMS, BY_REQUEST } from '../../src/grants';
 import { GUEST_FREE } from '../../src/machines';
 
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
-const FORBIDDEN = /higgs|pakistan|lahore|homelab|home-hosted|\bVPS\b|solar|comfybox/i;
+const FORBIDDEN = /higgs|pakistan|lahore|homelab|home-hosted|\bVPS\b|solar/i;
 
 describe('/grants', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -31,6 +32,7 @@ describe('/grants', () => {
     expect(container.innerHTML).not.toMatch(FORBIDDEN);
     expect(readFileSync('src/grants.js', 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')).not.toMatch(FORBIDDEN);
     expect(JSON.stringify(MODELS)).not.toMatch(FORBIDDEN);
+    expect(hashedHits(container.innerHTML + JSON.stringify(MODELS), INFRA)).toEqual([]);   // no internal host name (tests/lib/hashed-words.js)
   });
 
   it('model counts add up and every media file exists, small', () => {

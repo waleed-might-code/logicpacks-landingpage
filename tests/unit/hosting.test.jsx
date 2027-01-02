@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { readFileSync, readdirSync } from 'node:fs';
 import App from '../../src/App';
+import { INFRA, hashedHits } from '../lib/hashed-words.js';
 import { HOSTING, HOSTING_LEAD, HOSTING_TITLE, PLANNED_STOP, PLANNED_STOP_LIVE, hostingView } from '../../src/hosting';
 import { FREE_TIER_NOTICE } from '../../src/computeNotice';
 import { TERMS } from '../../src/deployTerms';
@@ -66,7 +67,8 @@ describe('/how-we-host (public/hosting/summary.json)', () => {
     expect(screen.getByTestId('host-we-host')).toHaveTextContent(/Android workspacesplanned/);
     const page = document.body.textContent;
     expect(page).not.toMatch(/pakistan|power cut|grid|bare-metal|gateway|clean energy|reserve|guard|cluster|\bRAM\b|forecast|data points|photo/i);
-    expect(page).not.toMatch(/PowerEdge|Xeon|T3500|R740|300 Mbps/);
+    expect(page).not.toMatch(/300 Mbps/);
+    expect(hashedHits(page, INFRA)).toEqual([]);   // no hardware model (tests/lib/hashed-words.js)
     expect(screen.queryByTestId('host-photo')).toBeNull();
     expect(screen.queryByTestId('support-open')).toBeNull();
     expect(screen.queryByTestId('cluster-waitlist')).toBeNull();

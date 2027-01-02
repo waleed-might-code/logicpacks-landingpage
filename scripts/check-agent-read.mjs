@@ -1,6 +1,7 @@
 // Fetch every route and every markdown file the way an agent would (plain HTTP,
 // no JavaScript) and check the content is really there.
 // Usage: node scripts/check-agent-read.mjs [base]   (default http://localhost:7131)
+import { INFRA, hashedHits, hashedPattern } from '../tests/lib/hashed-words.js';
 const base = (process.argv[2] || 'http://localhost:7131').replace(/\/$/, '');
 // production (logicpacks.io or a main/live-* build) hides parts that are not live yet; staged previews show them
 const PROD = /^https:\/\/(www\.)?logicpacks\.io$/.test(base) || process.env.LP_CHECK_PROD === '1';
@@ -9,7 +10,7 @@ const OPERATOR = ['Al Jash Trading', 'CN-1030597', 'TechRealm'];
 const NOT_HOME = ['home-hosted', 'Home-hosted', 'homelab', 'Homelab', 'in a home', 'home in Pakistan', 'home server', 'Lahore', 'Karachi', 'Islamabad', 'data centre', 'data center'];
 // Never on /grants or its twin (Waleed 2026-12-06): a reseller's name, the hosting place, or hosting-location words.
 // (The site-wide JSON-LD links TechRealm's facebook.com/TechRealm.Pakistan page: copy is checked as ' Pakistan' / '>Pakistan'.)
-const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar', 'comfybox'];
+const GRANTS_FORBIDDEN = ['higgs', 'Higgs', 'HIGGS', ' Pakistan', '>Pakistan', 'Lahore', 'homelab', 'Homelab', 'home-hosted', 'VPS', 'solar', 'Solar'];
 const CHECKS = [
   ['/home-classic', 'text/html', ['Use logicpacks.io to', 'A safe way to share access to your codebase', 'internally since April 2026 across our own projects', 'We never store your keys.', 'For AI agents &amp; details', 'From us, with love.', '/Majboor/cherry-note-taker', '/shots/from-us/cherry-note-taker.webp', 'href="/how-it-works"', '<title>LogicPacks: ready-to-use workspaces for the agentic era</title>', 'name="description" content="Ready-to-use workspaces for the agentic era.', 'Al Jash Trading'], ['Coming', 'Beta', '\u2014', 'of our apps measured', 'tokens built with AI', '400+ repos', 'href="/leaderboard"']],
   // The flood and the two-week case moved off the home page (2026-12-05 motion redesign) to /how-it-works.
@@ -255,7 +256,8 @@ for (const [path, type, needles, forbidden = []] of CHECKS) {
   // React escapes ' as &#x27; in HTML text; compare the text as a reader sees it.
   const body = (await res.text()).replace(/&#x27;/g, "'");
   const ctype = res.headers.get('content-type') || '';
-  const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => body.includes(n)).map((n) => `FORBIDDEN "${n}"`)];
+  const missing = [...needles.filter((n) => !body.includes(n)), ...forbidden.filter((n) => body.includes(n)).map((n) => `FORBIDDEN "${n}"`),
+    ...(/^\/(packs|changelog)/.test(path) ? [] : hashedHits(body, INFRA).map((w) => `FORBIDDEN infra word "${w}"`))];
   const typeOk = ctype.includes(type) || (base.includes('localhost') && type !== 'text/html');
   const ok = res.ok && missing.length === 0 && typeOk;
   if (!ok) failed++;
@@ -275,7 +277,9 @@ const SITE_BANNED = [
   ['VPS', /\bVPS\b/, null],
   ['solar', /\bsolar\b/i, /^\/(build|llms-full\.txt)/],
   // Waleed 2026-12-21: no funders, own costs, own spending limits, hardware models or internal counts in public. Ask him first.
-  ['oversharing', /DSM Ventures|sister company|\bAJT\b|funded by al jash|we raised|provider cost|no markup|sponsor account|hard ceiling of|PowerEdge|\bXeon\b|registered machine keys/i, /^\/(packs|changelog)/],
+  ['oversharing', /DSM Ventures|sister company|\bAJT\b|funded by al jash|we raised|provider cost|no markup|sponsor account|hard ceiling of|registered machine keys/i, /^\/(packs|changelog)/],
+  // hardware models, internal host names and addresses, our server supplier: checked by hash so this public file does not list them
+  ['infra', hashedPattern(INFRA), /^\/(packs|changelog)/],
   // Shipped features never described as planned or missing (trust plan S1). Each phrase maps to a CHANGELOG release:
   // spend caps, endpoint rules, call log, agent-set rules, CLI invite (1.0.22); Windows (1.0.23); library crypto (1.0.22).
   // Add a phrase here whenever a release ships something the site used to call "not built".

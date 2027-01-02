@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { INFRA, hashedHits } from '../lib/hashed-words.js';
 
 // Flip with EXPERT_PORTRAITS_READY in src/site.js.
 const PORTRAITS = false; // portraits were removed with Request assistance (0.1.14)
@@ -22,7 +23,8 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.locator('main a.btn.ghost')).toHaveAttribute('href', '/research/');
     await expect(page.locator('#bg')).toHaveAttribute('aria-hidden', 'true');
     // Public-text rules: no funders, own costs, spending limits, hardware or places.
-    await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|funded by|funder|our costs|Dell|PowerEdge|Xeon|spending limit/i);
+    await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|funded by|funder|our costs|spending limit/i);
+    expect(hashedHits(await page.locator('body').innerText(), INFRA)).toEqual([]);   // no hardware model (tests/lib/hashed-words.js)
   });
 
   test('the films, posters and portraits are served', async ({ request }) => {
@@ -238,7 +240,8 @@ test.describe('LogicPacks landing: smoke', () => {
     await expect(page.getByRole('heading', { level: 3, name: 'What you get' })).toBeVisible();
     await expect(page.locator('#grants').getByRole('link', { name: 'Apply for a grant' })).toHaveAttribute('href', '/access');
     await expect(page.locator('body')).toContainText('We never ask for a payment method for a grant.');
-    await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|funded by|funder|our costs|Dell|PowerEdge|Xeon/i);
+    await expect(page.locator('body')).not.toContainText(/Pakistan|power cut|bare-metal|funded by|funder|our costs/i);
+    expect(hashedHits(await page.locator('body').innerText(), INFRA)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect(errors).toEqual([]);
     expect((await page.request.get('/grants.md')).status()).toBe(200);

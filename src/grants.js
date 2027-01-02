@@ -85,7 +85,7 @@ export const PROGRAMS = [
   },
 ];
 
-// 70mm's models, from the 70mm codebase (p300-comfybox, 2026-12-06):
+// 70mm's models, from the 70mm codebase (2026-12-06):
 // - hosted: web/app/src/content/pricing.models.json `partners` with credits: true (groups video / image);
 // - open: the live 70mm catalog (/v1/catalog, provider = our own GPUs) families with text/image-to-video, video edit,
 //   text-to-image or image edit entries, named with FAMILY_NAMES from web/app/src/lib/studio/engines.ts. Utility entries
