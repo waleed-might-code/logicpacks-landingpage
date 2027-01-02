@@ -17,7 +17,7 @@ function short(s, max = 240) {
 export function parseChangelog(md) {
   const out = [];
   for (const part of md.split(/\n(?=## )/)) {
-    const h = part.match(/^## (\d+\.\d+\.\d+) \((\d{4}-\d\d-\d\d)\)/);
+    const h = part.match(/^## (\d+(?:\.\d+){2,3}) \((\d{4}-\d\d-\d\d)\)/);   // X.Y.Z or a hotfix X.Y.Z.W
     if (!h) continue;
     const bullets = [...part.matchAll(/^- (.+)$/gm)].map((m) => plain(m[1]));
     if (!bullets.length) continue;
@@ -29,7 +29,7 @@ export function parseChangelog(md) {
   return out;
 }
 
-const vnum = (v) => v.split('.').map(Number).reduce((a, n) => a * 1000 + n, 0);
+const vnum = (v) => [...v.split('.'), '0', '0', '0', '0'].slice(0, 4).map(Number).reduce((a, n) => a * 1000 + n, 0);   // 1.1.1 = 1.1.1.0 < 1.1.1.1 < 1.1.2
 export function mergeChangelog(fresh, old) {
   const have = new Set(fresh.map((e) => e.version));
   return [...fresh, ...old.filter((e) => !have.has(e.version))].sort((a, b) => vnum(b.version) - vnum(a.version));

@@ -28,6 +28,13 @@ describe('r2-site-changelog-stops-1014-latest-1023', () => {
     expect(fresh).toEqual([{ date: '2026-12-30', version: '1.0.44', summary: 'lp x does y.' }, { date: '2026-12-29', version: '1.0.43', summary: 'New commands: lp a: b' }]);
     expect(mergeChangelog(fresh, [{ version: '1.0.14', date: '2026-12-04', summary: 'old' }, { version: '1.0.43', date: 'x', summary: 'dup' }]).map((e) => e.version)).toEqual(['1.0.44', '1.0.43', '1.0.14']);
   });
+  it('sync-changelog takes a four-part hotfix version and orders it between its neighbours', async () => {
+    const { parseChangelog, mergeChangelog } = await import('../../scripts/sync-changelog.mjs');
+    const fresh = parseChangelog('# Changelog\n\n## 1.1.1.1 (2027-01-02)\n\n- Security: a fix.\n\n## 1.1.1 (2027-01-02)\n\n- one\n');
+    expect(fresh.map((e) => e.version)).toEqual(['1.1.1.1', '1.1.1']);
+    const old = [{ version: '1.1.2', date: '2027-01-05', summary: 'later' }, { version: '1.1.0', date: '2027-01-01', summary: 'earlier' }];
+    expect(mergeChangelog(fresh, old).map((e) => e.version)).toEqual(['1.1.2', '1.1.1.1', '1.1.1', '1.1.0']);
+  });
 });
 
 describe('r2-site-grants-md-extra-programs', () => {
