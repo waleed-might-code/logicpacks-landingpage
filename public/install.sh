@@ -49,7 +49,7 @@ lpc_clash_check() {
         _lcc_rest=${_lcc_rest#*:}
         [ -n "$_lcc_d" ] || continue
         _lcc_f="${_lcc_d%/}/lpc"
-        [ -f "$_lcc_f" ] && [ -x "$_lcc_f" ] || continue
+        if [ ! -f "$_lcc_f" ] || [ ! -x "$_lcc_f" ]; then continue; fi
         _lcc_r=$(readlink -f "$_lcc_f" 2>/dev/null) || _lcc_r=""
         [ -n "$_lcc_r" ] || _lcc_r=$_lcc_f
         case "$_lcc_seen" in *" $_lcc_r "*) continue ;; esac
