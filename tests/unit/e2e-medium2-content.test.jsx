@@ -12,7 +12,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 describe('r2-site-changelog-stops-1014-latest-1023', () => {
   it('the changelog lists the current releases, newest first, and "latest" follows it', async () => {
     const changes = JSON.parse(readFileSync('content/changelog.json', 'utf8'));
-    const v = (s) => s.split('.').map(Number).reduce((a, n) => a * 1000 + n, 0);
+    const v = (s) => [...s.split('.'), '0', '0', '0', '0'].slice(0, 4).map(Number).reduce((a, n) => a * 1000 + n, 0);   // 1.1.1.1 < 1.1.2
     expect(v(changes[0].version)).toBeGreaterThanOrEqual(v('1.0.43'));
     expect(changes.map((e) => v(e.version))).toEqual([...changes.map((e) => v(e.version))].sort((a, b) => b - a));
     const { LP_VERSION } = await import('../../src/agent');

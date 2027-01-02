@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-02",
+    "version": "1.1.2",
+    "summary": "lpc gpu does more once the GPU is up: --terminal opens a terminal on it, --sync keeps this folder in live sync both ways, --note writes an access note (GPU-ACCESS.md) for your agents, and --move moves the workspace onto the GPU, with the…"
+  },
+  {
+    "date": "2027-01-02",
     "version": "1.1.1.1",
     "summary": "Security: lpc mail no longer attaches or saves secret files (ssh keys, credentials, .env); an agent can't be tricked into sending them. A refused file stops the command with exit 13 before anything is sent or drafted."
   },
